@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amice Care — Милый друг · Studio Factura</title>
+<meta name="description" content="Милый друг — связь только со своими: большие лица близких, голосовые и текстовые сообщения, чтение вслух, звонок одним нажатием.">
+<link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest"><meta name="theme-color" content="#0f1312"><link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&family=PT+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#0f1312;--panel:#18201e;--panel2:#202b28;--ink:#eef4f1;--muted:#aec2bb;--line:#2c3b37;--gold:#f6cf63;--leaf:#8fd6a8;--warn:#ff9a7a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#24413a,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--gold)}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--gold)}
+h3{margin:0 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+.main{border:2px solid var(--gold)}
+.say{font:italic 1.12rem/1.6 "PT Serif",serif;color:#f6ecd4;border-left:4px solid var(--gold);padding:4px 0 4px 16px;margin:10px 0}
+.say small{display:block;font:800 14px "Nunito",sans-serif;color:var(--muted);font-style:normal;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:16px;padding:14px;background:var(--panel2)}
+.two .bad{border:1px solid #ff9a7a66}.two .good{border:1px solid #8fd6a866}
+.two .bad h3{color:var(--warn)}.two .good h3{color:var(--leaf)}
+.two ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.w{display:grid;gap:12px}
+.w article{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.w .q{font:600 1.12rem/1.45 "PT Serif",serif;margin:0}
+.w .src{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:4px 0 6px}
+.w .take{color:var(--leaf);font-weight:700;margin:4px 0 0}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.words div{background:var(--panel2);border-radius:14px;padding:10px 12px;font-size:15.5px}
+.words .x{border-left:4px solid var(--warn)}.words .v{border-left:4px solid var(--leaf)}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.quiz label{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:6px 0;cursor:pointer}
+.quiz input{width:18px;height:18px;margin-top:4px;accent-color:var(--leaf)}
+#qr{margin-top:10px;font-weight:700}
+.note{color:var(--muted);font-size:14px}
+a{color:var(--gold)}
+@media(max-width:600px){.two,.words{grid-template-columns:1fr}}
+main.wrap{padding-bottom:150px}
+
+
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.face{background:var(--panel2);border:2px solid var(--line);border-radius:22px;padding:14px 8px;display:grid;justify-items:center;gap:8px;cursor:pointer;color:var(--ink);font:800 20px Nunito,sans-serif;position:relative}
+.face .av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:800 44px Rubik,sans-serif;color:#1a1406}
+.face .dot{position:absolute;top:10px;right:14px;background:#ff6b6b;color:#fff;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:16px;padding:0 6px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:18px;font:800 22px Nunito,sans-serif;cursor:pointer;color:#1a1406;background:var(--gold);text-decoration:none}
+.bigbtn.g{background:var(--leaf)}.bigbtn.s{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}.bigbtn.r{background:#ff8a8a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inp{width:100%;border-radius:16px;padding:14px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);font:700 22px Nunito,sans-serif}
+.thread{display:grid;gap:10px;max-height:52vh;overflow:auto;padding:4px}
+.msg{max-width:85%;padding:12px 14px;border-radius:18px;font:600 20px/1.45 Nunito,sans-serif;background:var(--panel2)}
+.msg.mine{justify-self:end;background:#2b3a2a}
+.msg small{display:block;color:var(--muted);font-size:14px;font-weight:700;margin-top:4px}
+.msg button{background:none;border:0;color:var(--gold);font:800 18px Nunito,sans-serif;cursor:pointer;padding:0}
+.top2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></nav>
+<h1>💛 Amice Care</h1>
+<p class="lead" style="font-weight:800;color:var(--gold);margin-top:-6px">Милый друг!</p>
+<img id="amPoster" src="/nbn-zerkalo/img/amice/poster.webp?v=3" alt="Amice Care: робот-друг обнимает улыбающуюся девушку, рядом спит кошка" style="width:100%;max-width:520px;justify-self:center;border-radius:22px;display:block"><script>/* литовская картинка (без русского текста): для литовского телефона или когда браузер перевёл страницу на литовский */
+(function(){var im=document.getElementById("amPoster");if(!im)return;function lt(){var l=(document.documentElement.lang||"")+"|"+(navigator.language||"");return /(^|\|)lt/i.test(l)}
+function sw(){if(!lt()||im.dataset.lt)return;im.dataset.lt=1;var t=new Image();t.onload=function(){im.src=t.src};t.src="/nbn-zerkalo/img/amice/poster-lt.webp"}
+sw();try{new MutationObserver(sw).observe(document.documentElement,{attributes:true,attributeFilter:["lang","class"]})}catch(e){}})();</script>
+<p class="lead" id="sub">Только свои. Большие лица близких, голос и текст, чтение вслух, звонок одним нажатием.</p>
+
+<section class="card main" id="vStart" hidden>
+<h2 id="stTitle">Давайте познакомимся</h2>
+<p id="stText">Как вас зовут? Так вас увидят близкие.</p>
+<div style="display:grid;gap:12px">
+<input class="inp" id="nm" placeholder="Ваше имя, например: Бабушка Люда" autocomplete="name">
+<input class="inp" id="ph" placeholder="Ваш телефон (чтобы вам могли позвонить)" inputmode="tel" autocomplete="tel">
+<input class="inp" id="cn" placeholder="Название кружка, например: Наша семья">
+<button class="bigbtn" id="go" type="button">Начать</button>
+<p id="stMsg" class="note" style="color:var(--muted);margin:0" aria-live="polite"></p>
+</div>
+</section>
+
+<section class="card" id="vHome" hidden>
+<div class="top2"><h2 id="cName" style="margin:0">Наша семья</h2><button class="bigbtn s" id="rd" type="button" style="width:auto;padding:10px 14px;font-size:16px" aria-pressed="true">🔊 Читать вслух</button></div>
+<p class="note" style="color:var(--muted)">Нажмите на близкого — позвонить, написать или сказать голосом. В беде — подержите красную кнопку SOS: всем своим уйдёт сигнал с вашим местом, и телефон позвонит 112.</p>
+<div class="faces" id="faces"></div>
+<div style="display:grid;gap:10px;margin-top:16px"><button class="bigbtn r" id="sos" type="button" aria-label="SOS: подержите три секунды — всем своим уйдёт сигнал с вашим местом, и телефон позвонит 112" style="font-size:26px;touch-action:none;-webkit-user-select:none;user-select:none">🆘 SOS — подержите 3 секунды</button><button class="bigbtn g" id="inv" type="button">➕ Пригласить близкого</button></div>
+</section>
+
+<section class="card" id="vChat" hidden>
+<div class="top2"><button class="bigbtn s" id="back" type="button" style="width:auto;padding:10px 16px;font-size:18px">← Назад</button><h2 id="chName" style="margin:0;text-align:right"></h2></div>
+<div class="thread" id="thread" aria-live="polite" style="margin:12px 0"></div>
+<div style="display:grid;gap:10px">
+<a class="bigbtn" id="call" href="#">📞 Позвонить</a>
+<div class="row"><button class="bigbtn g" id="dict" type="button">🗣 Сказать — напишется</button><button class="bigbtn s" id="rec" type="button">🎙 Голосовое</button></div>
+<div style="display:grid;grid-template-columns:1fr auto;gap:10px"><input class="inp" id="tx" placeholder="Написать…"><button class="bigbtn" id="snd" type="button" style="width:auto">➤</button></div>
+<p id="chMsg" class="note" style="color:var(--muted);margin:0" aria-live="polite"></p>
+</div>
+</section>
+
+<section class="card">
+<h2>🏛 Что значит Amice Care?</h2>
+<p><b>Amice Care</b> [а́мике ка́ре] — по-латыни «Милый друг!». Так в Древнем Риме обращались к самому близкому человеку: <i>amice</i> — «друг», <i>care</i> — «милый, дорогой». В церковной латыни читают [а́миче ка́ре]. Латынь давно называют мёртвым языком — а в нашей Вселенной она снова оживает.</p>
+<div class="words" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:10px">
+<div>🇬🇧 Dear friend!</div><div>🇮🇹 Caro amico!</div><div>🇫🇷 Cher ami !</div><div>🇪🇸 ¡Querido amigo!</div><div>🇩🇪 Lieber Freund!</div><div>🇵🇹 Caro amigo!</div><div>🇵🇱 Drogi przyjacielu!</div><div>🇱🇹 Mielas drauge!</div><div>🇱🇻 Mīļais draugs!</div><div>🇺🇦 Любий друже!</div><div>🇷🇺 Милый друг!</div><div>🇮🇱 !חבר יקר</div>
+</div>
+</section>
+<section class="card">
+<h2>🔒 Только свои</h2>
+<p>В Amice Care нельзя попасть без приглашения от близкого человека. Чужие не напишут и не позвонят — так мы бережём пожилых и людей с ограниченными возможностями от мошенников. Голос для чтения вслух создан Иным Разумом.</p>
+</section>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search),api=b=>fetch("/api/drug",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({error:"net",text:"Нет связи. Попробуйте ещё раз."}));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let key=LS.get("df-key"),me=null,members=[],msgs=[],last=+LS.get("df-last")||0,cur=null,read=LS.get("df-read")!=="0",unread={};
+const COL=["#f6cf63","#8fd6a8","#ffb38a","#9fc5ff","#e6a8ff","#ffd6e0","#c8e68f"];
+const col=id=>COL[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
+const show=v=>["vStart","vHome","vChat"].forEach(x=>$(x).hidden=x!==v);
+const nameOf=id=>(members.find(m=>m.id===id)||{}).name||"?";
+const voicePreset=LS.get("gb-voice")||"zhen-srednyaya";
+function speakT(t){return new Promise(async r=>{if(!read)return r();try{const x=await fetch("/api/tts",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,preset:voicePreset,speed:.9})});if(x.ok&&/audio/.test(x.headers.get("content-type")||"")){const a=new Audio(URL.createObjectURL(await x.blob()));a.onended=r;a.onerror=r;a.play().catch(r);return}}catch(e){}try{const s=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";u.onend=r;u.onerror=r;s.speak(u)}catch(e){r()}})}
+// ——— старт
+function start(){if(key){home();return}
+const code=Q.get("join");show("vStart");
+if(code){$("stTitle").textContent="Вас пригласили в Amice Care — «Милый друг»";$("stText").textContent="Как вас зовут? Так вас увидят близкие.";$("cn").hidden=true}
+$("go").onclick=async()=>{const n=$("nm").value.trim();if(!n){$("stMsg").textContent="Напишите, как вас зовут.";$("nm").focus();return}
+$("stMsg").textContent="Минутку…";const r=code?await api({a:"join",code,me:n,phone:$("ph").value}):await api({a:"create",me:n,phone:$("ph").value,circle:$("cn").value});
+if(!r.ok){$("stMsg").textContent=r.text||"Не получилось.";return}key=r.key;LS.set("df-key",key);history.replaceState(null,"",location.pathname);home()}}
+// ——— дом
+async function home(){const r=await api({a:"who",key});if(!r.ok){if(r.error==="key"){key=null;try{localStorage.removeItem("df-key")}catch(e){}start()}return}
+me=r.me;members=r.members;$("cName").textContent=r.circle;window._inv=r.invite;renderFaces();show(cur?"vChat":"vHome");poll()}
+function renderFaces(){const L=[{id:"",name:"Все вместе"}].concat(members.filter(m=>m.id!==me));
+$("faces").innerHTML=L.map(m=>`<button type="button" class="face" data-id="${m.id}" aria-label="${esc(m.name)}${unread[m.id]?", новых сообщений: "+unread[m.id]:""}"><span class="av" style="background:${m.id?col(m.id):"#f6cf63"}">${m.id?esc(m.name.trim()[0]||"?").toUpperCase():"👪"}</span>${esc(m.name)}${unread[m.id]?`<span class="dot">${unread[m.id]}</span>`:""}</button>`).join("")+(L.length<2?'<p class="note" style="color:var(--muted);grid-column:1/-1">Пока здесь только вы. Нажмите «Пригласить близкого».</p>':"");
+document.querySelectorAll(".face").forEach(b=>b.onclick=()=>openChat(b.dataset.id))}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("rd").onclick=()=>{read=!read;LS.set("df-read",read?"1":"0");$("rd").textContent=read?"🔊 Читать вслух":"🔇 Не читать";$("rd").setAttribute("aria-pressed",read)};
+$("rd").textContent=read?"🔊 Читать вслух":"🔇 Не читать";
+$("inv").onclick=async()=>{const link=location.origin+"/amice-care/?join="+window._inv,t="Присоединяйся ко мне в Amice Care («Милый друг») — связь только для своих: ";
+if(navigator.share){try{await navigator.share({title:"Amice Care",text:t,url:link});return}catch(e){}}
+try{await navigator.clipboard.writeText(t+link);alert("Ссылка скопирована. Отправьте её близкому в WhatsApp или Viber.")}catch(e){prompt("Отправьте эту ссылку близкому:",link)}};
+// ——— разговор
+function openChat(id){cur={id};$("chName").textContent=id?nameOf(id):"Все вместе";const m=members.find(x=>x.id===id);
+const ph=m&&m.phone&&m.phone.replace(/[^+\d]/g,"");$("call").hidden=!ph;if(ph)$("call").href="tel:"+ph;unread[id]=0;show("vChat");renderThread();$("tx").focus()}
+$("back").onclick=()=>{cur=null;renderFaces();show("vHome")};
+const inThread=m=>cur&&(cur.id===""?!m.too:(!!m.too&&((m.frm===cur.id&&m.too===me)||(m.frm===me&&m.too===cur.id))));
+function renderThread(){const L=msgs.filter(inThread);$("thread").innerHTML=L.map(m=>`<div class="msg${m.frm===me?" mine":""}">${m.voice?`<button type="button" data-a="${m.id}">▶ Голосовое${m.dur?" · "+Math.round(m.dur)+" с":""}</button>`:""}${m.text?esc(m.text):""}<small>${m.frm===me?"Вы":esc(nameOf(m.frm))} · ${new Date(m.created_at).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})}</small></div>`).join("")||'<p class="note" style="color:var(--muted)">Сообщений пока нет.</p>';
+$("thread").querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>playAudio(b.dataset.a));$("thread").scrollTop=1e6}
+async function playAudio(id){const r=await fetch("/api/drug",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({a:"audio",key,id})});if(!r.ok)return;const a=new Audio(URL.createObjectURL(await r.blob()));a.play().catch(()=>{})}
+async function send(body){$("chMsg").textContent="Отправляю…";const r=await api(Object.assign({a:"send",key,to:cur.id||""},body));$("chMsg").textContent=r.ok?"":(r.text||"Не отправилось.");if(r.ok)poll()}
+$("snd").onclick=()=>{const t=$("tx").value.trim();if(!t)return;$("tx").value="";send({text:t})};
+$("tx").addEventListener("keydown",e=>{if(e.key==="Enter")$("snd").click()});
+// голос → текст
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("dict").onclick=()=>{if(!SR){$("chMsg").textContent="Этот браузер не умеет слушать. Откройте в Chrome.";return}const r=new SR();r.lang="ru-RU";r.interimResults=true;let fin="";$("dict").textContent="🔴 Говорите…";
+r.onresult=e=>{let t="";for(const x of e.results)t+=x[0].transcript;fin=t;$("tx").value=t};r.onend=()=>{$("dict").textContent="🗣 Сказать — напишется";if(fin.trim()){$("tx").value="";send({text:fin.trim()})}};r.onerror=()=>{};r.start()};
+// голосовое
+let mr=null,chunks=[],t0=0;
+$("rec").onclick=async()=>{if(mr&&mr.state==="recording"){mr.stop();return}
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mime=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":(MediaRecorder.isTypeSupported("audio/mp4")?"audio/mp4":"");
+mr=new MediaRecorder(st,mime?{mimeType:mime,audioBitsPerSecond:24000}:{});chunks=[];t0=Date.now();mr.ondataavailable=e=>chunks.push(e.data);
+mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());$("rec").textContent="🎙 Голосовое";const bl=new Blob(chunks,{type:mr.mimeType||"audio/webm"});const dur=(Date.now()-t0)/1000;if(dur<0.8)return;
+const b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(bl)});if(b64.length>900000){$("chMsg").textContent="Слишком длинное. Не больше минуты.";return}send({audio:b64,mime:bl.type,dur})};
+mr.start();$("rec").textContent="⏹ Отправить";setTimeout(()=>{if(mr&&mr.state==="recording")mr.stop()},60000)}catch(e){$("chMsg").textContent="Нет доступа к микрофону."}};
+// ——— SOS: всем своим — тревога с местом, потом звонок 112
+(()=>{const B=$("sos");let t=null,t0=0;const lab="🆘 SOS — подержите 3 секунды";
+const fire=async()=>{B.textContent="🆘 Отправляю сигнал…";if(navigator.vibrate)navigator.vibrate([300,100,300]);
+let where="";try{const p=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,timeout:8000}));where=" Моё место: https://maps.google.com/?q="+p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5)}catch(e){}
+await api({a:"send",key,to:"",text:"🆘 SOS! Мне нужна помощь! Позвоните мне."+where});
+B.textContent="📞 Звоню 112…";setTimeout(()=>{location.href="tel:112";B.textContent=lab},1200)};
+B.addEventListener("pointerdown",e=>{e.preventDefault();t0=Date.now();B.textContent="🆘 Держите…";t=setTimeout(fire,3000)});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>B.addEventListener(ev,()=>{if(Date.now()-t0<3000){clearTimeout(t);B.textContent=lab}}));
+B.addEventListener("contextmenu",e=>{e.preventDefault();clearTimeout(t);fire()});B.addEventListener("click",e=>{if(e.detail===0)fire()})})();
+// ——— новые сообщения
+let busy=false;async function poll(){if(busy||!key)return;busy=true;const r=await api({a:"inbox",key,since:last});busy=false;if(!r.ok)return;
+const fresh=r.msgs.filter(m=>!msgs.some(x=>x.id===m.id));msgs=msgs.concat(fresh).slice(-400);
+for(const m of fresh){if(m.id>last)last=m.id;if(m.frm!==me&&!inThread(m)){const k=m.too?m.frm:"";unread[k]=(unread[k]||0)+1}}
+LS.set("df-last",String(Math.max(0,last-100)));
+if(cur)renderThread();else renderFaces();
+const inc=fresh.filter(m=>m.frm!==me&&m.created_at>Date.now()-120000);for(const m of inc){if(/^🆘/.test(m.text||"")){try{navigator.vibrate&&navigator.vibrate([500,200,500,200,500])}catch(e){}}await speakT((m.too?"":"В общий кружок. ")+nameOf(m.frm)+(m.voice?" прислал голосовое сообщение.":" пишет: "+m.text))}}
+setInterval(poll,8000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
+start()})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

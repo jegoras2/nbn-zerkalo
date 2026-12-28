@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Factura — творческая мастерская</title>
+<meta name="description" content="Студио Фактура — творческая мастерская, лаборатория идей и кузница реализованных возможностей! Сайты, приложения, мультсериалы, «Взгляд со стороны». Наша Вселенная — notebynote.world.">
+<meta property="og:title" content="Studio Factura — творческая мастерская">
+<meta property="og:description" content="Творческая мастерская, лаборатория идей и кузница реализованных возможностей. Наша Вселенная — Note by Note.">
+<meta property="og:image" content="https://studiofactura.com/img/medal-logo.webp">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#14110c;--panel:#211b13;--ink:#f4ede1;--muted:#c9bda7;--gold:#e2b25a;--red:#d8392b;--line:#3b311f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 55% at 50% 0%,#3a2a14,var(--bg) 62%) fixed;color:var(--ink);font:18px/1.6 "Nunito Sans",system-ui,sans-serif}
+a{color:var(--gold)}
+.w{max-width:1060px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 70px max(16px,env(safe-area-inset-left,0px));display:grid;gap:34px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-top:10px}
+.hero img{width:clamp(120px,22vw,190px);height:auto;display:block;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
+.hero{grid-template-columns:1fr}.hero img.hero-logo{width:100%;max-width:none;border-radius:0;filter:none;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.kick{margin:0 0 8px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-size:14px}
+h1{margin:0;font:700 clamp(1.9rem,5vw,3.2rem)/1.08 "Cormorant Garamond",Georgia,serif}
+h1 em{font-style:normal;color:var(--gold)}
+.universe{position:relative;overflow:hidden;border-radius:22px;border:1px solid #5a4724;background:linear-gradient(135deg,#2b2012,#17120b 60%);padding:28px 26px;display:grid;gap:14px}
+.universe::after{content:"♪ ♫ ♩ ♬";position:absolute;right:18px;top:6px;font-size:54px;letter-spacing:10px;color:rgba(226,178,90,.12);pointer-events:none}
+.universe h2{margin:0;font:700 clamp(1.6rem,4vw,2.3rem)/1.15 "Cormorant Garamond",Georgia,serif}
+.universe p{margin:0;color:var(--muted);max-width:760px}
+.go{justify-self:start;display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1a1406;border-radius:999px;padding:15px 28px;font-weight:800;font-size:1.1rem;text-decoration:none;box-shadow:0 8px 24px rgba(226,178,90,.25)}
+.go:hover{background:#f0c56e}
+.sec h2{margin:0 0 14px;font:800 1.45rem "Nunito Sans",sans-serif;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c,var(--gold));border-radius:18px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.card .i{font-size:30px;line-height:1}
+.card img.i{width:76px;height:76px;border-radius:16px;display:block;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.card h3{margin:4px 0 0;font:800 1.15rem/1.3 "Nunito Sans",sans-serif;color:var(--c,var(--gold))}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.card details.more{margin:6px 0 4px;background:#ffffff0d;border-radius:12px;padding:8px 12px}.card details.more summary{cursor:pointer;font-weight:800;color:var(--c,var(--gold))}.card details.more ul{margin:6px 0 2px;padding-left:18px;display:grid;gap:5px;color:var(--ink,#eee);font-size:15px}
+.card a{margin-top:auto;padding-top:8px;font-weight:800;font-size:15px;text-decoration:none}
+.note{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:16px;padding:18px 22px;margin:0;color:var(--muted)}
+.note b{color:var(--ink)}
+.contacts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.contacts .c{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.contacts h3{margin:0 0 6px;font:800 1.1rem "Nunito Sans",sans-serif;color:var(--gold)}
+.contacts p{margin:2px 0}
+.contacts a{font-weight:700;text-decoration:none}
+footer{color:#8d8370;font-size:14px;text-align:center}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.grid,.contacts{grid-template-columns:1fr}.go{justify-self:stretch;justify-content:center}}
+</style>
+</head>
+<body>
+<main class="w">
+
+<header class="hero">
+  <img class="hero-logo" src="/nbn-zerkalo/img/logo-plastinka.webp" alt="Studio Factura — логотип с золотой пластинкой" width="1819" height="576">
+  <div>
+    <p class="kick">Studio Factura · Вильнюс</p>
+    <h1>Студио Фактура — творческая мастерская, <em>лаборатория идей</em> и кузница реализованных возможностей!</h1>
+  </div>
+</header>
+
+<section class="universe" aria-labelledby="u">
+  <h2 id="u">Вселенная <span translate="no" class="notranslate">Note by Note</span></h2>
+  <p>Всё, что мы создали, живёт в одной Вселенной: Древо памяти и Камешки, мультфильмы и песни, народы мира, наставники, Ляля-защитница, приложение Жорик и ещё десятки разделов. «От нотки к нотке рождается мелодия», и Вселенная растёт так же.</p>
+  <a class="go" href="/nbn-zerkalo/">Войти во Вселенную →</a>
+</section>
+
+<section class="universe" aria-labelledby="kn">
+  <h2 id="kn">Книжная лавка для авторов</h2>
+  <p>Авторы продают здесь свои книги, как на Амазоне. А если у вас есть рассказ или сказка — пришлите: мы проиллюстрируем его и издадим сами.</p>
+  <a class="go" href="/nbn-zerkalo/knigi/">Открыть книжную лавку →</a>
+</section>
+
+<section class="sec" aria-labelledby="s">
+  <h2 id="s">Что делает мастерская</h2>
+  <div class="grid">
+    <article class="card" style="--c:#e2b25a"><img class="i" src="/nbn-zerkalo/img/mastera/ico/situs.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>Сайты любой сложности</h3><p>На любом языке, с мобильной версией и своим приложением. От визитки до целой Вселенной.</p></article>
+    <article class="card" style="--c:#6fb7ff"><img class="i" src="/nbn-zerkalo/img/mastera/ico/applicationes.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>Мобильные приложения</h3><p>Голосовые помощники, защита детей и близких, рации, напоминания, сейф для документов: то, чем пользуемся сами каждый день.</p><a href="#apps">Наши приложения ↓</a></article>
+    <article class="card" style="--c:#4fd1c5"><img class="i" src="/nbn-zerkalo/img/mastera/ico/aspectus.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>«Взгляд со стороны»</h3><p>Независимый взгляд на ваш бизнес: как он выглядит, что мешает и что поправить, чтобы он работал лучше.</p><a href="/nbn-zerkalo/outside-view/">Подробнее →</a></article>
+    <article class="card" style="--c:#ff8a65"><img class="i" src="/nbn-zerkalo/img/mastera/ico/animatio.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>Мультсериалы для партнёров</h3><p>Наши герои путешествуют по миру и могут путешествовать вместе с вашим брендом: настоящие серии с настоящим сценарием.</p><a href="/nbn-zerkalo/vselennaya-chasov/#puteshestviya" style="color:var(--c)">Смотреть, как герои путешествуют →</a></article>
+    <article class="card" style="--c:#c6a4ff"><img class="i" src="/nbn-zerkalo/img/mastera/ico/interpres.webp?v=4" alt="" width="76" height="76" loading="lazy"><h3>Переводчики</h3><p>Синхронный перевод звонков и мастер-классов: каждый говорит на своём языке и видит слова собеседника в переводе.</p><a href="/call/">Переводчик звонков →</a></article>
+    <article class="card" style="--c:#9ccc65"><img class="i" src="/nbn-zerkalo/img/mastera/ico/forma.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>3D-программы для производств</h3><p>3D-конструкторы памятников, кухонь и мебели с CRM для производителей. Заказчик видит изделие до того, как его сделают.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="apps" aria-labelledby="ap">
+  <h2 id="ap">Наши приложения</h2>
+  <div class="grid">
+    <article class="card" style="--c:#e2b25a"><img class="i" src="/nbn-zerkalo/img/mastera/ico/zhorik.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>Жорик</h3><p>Голосовой помощник для всей семьи: SOS, Ляля-защитница для детей, рация, песни, напоминания, сейф «Семь печатей».</p><details class="more" open><summary>Что это даёт</summary><ul><li>Скажи «Привет, Жорик» — и он ответит голосом, не нужно искать кнопки: удобно за рулём и когда заняты руки</li><li>SOS: одним нажатием близкие получают сообщение и место, где ты находишься</li><li>Ляля-защитница для детей, рация для семьи и друзей, напоминания и песни</li><li>Внутри живут и другие наши приложения: сейф, документы, переводчик, помощник для машины</li></ul></details><a href="/nbn-zerkalo/zhorik/">Подробнее и скачать →</a></article>
+    <article class="card" style="--c:#c6a4ff"><img class="i" src="/nbn-zerkalo/img/mastera/ico/amicus.webp?v=4" alt="" width="76" height="76" loading="lazy"><h3>Amice Care — Милый друг</h3><p>Простой и полезный мессенджер: сначала для своей семьи, потом для всех, со спасением SOS.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Мессенджер для своей семьи: переписка, голосовые, фото — без рекламы и лишних людей</li><li>Рядом всегда кнопка SOS: близкие узнают, что нужна помощь</li><li>Подойдёт тем, кому сложно в больших мессенджерах: всё крупно и просто</li></ul></details><a href="/nbn-zerkalo/dear-friend/">Подробнее →</a></article>
+    <article class="card" style="--c:#5fd3c4"><img class="i" src="/nbn-zerkalo/medicus/logo.webp" alt="" width="76" height="76" loading="lazy"><h3>Amice Care Medicus</h3><p>Медкарта всей семьи, доктор по фото, лекарства с напоминаниями, анализы, дневник давления и сахара для врача.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Медкарта всей семьи в телефоне: диагнозы, прививки, справки — под рукой у врача</li><li>«Доктор по фото»: покажи сыпь, ранку или упаковку лекарства — получишь подсказку по первой помощи</li><li>Напоминания о лекарствах, учёт анализов, дневник давления и сахара, который можно показать врачу</li><li>Это не замена врачу: приложение помогает не растеряться и вовремя обратиться за помощью</li></ul></details><a href="/nbn-zerkalo/medicus/">Подробнее и скачать →</a></article>
+    <article class="card" style="--c:#4fd1c5"><img class="i" src="/nbn-zerkalo/img/mastera/ico/imago.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>Живые 4D-360 объёмные обои</h3><p>Герои Вселенной живут на экране телефона и сами сообщают о звонках и сообщениях.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Герои нашей Вселенной оживают на экране телефона и двигаются, когда ты наклоняешь его</li><li>Они сами сообщают о звонках и сообщениях — можно не доставать телефон</li><li>Каждый герой — отдельные обои, меняй под настроение</li></ul></details><a href="/nbn-zerkalo/oboi/">Подробнее и скачать →</a></article>
+    <article class="card" style="--c:#ff8a65"><img class="i" src="/nbn-zerkalo/img/mastera/ico/vectura.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>Своя служба такси и доставки</h3><p>Приложение для небольших служб такси и курьеров: заказы, рация для водителей, SOS.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Для небольших служб такси и курьеров, которым не нужен огромный сервис</li><li>Заказы, рация для водителей и кнопка SOS в одном приложении</li><li>Можно сделать под свой город и своё название</li></ul></details><a href="/nbn-zerkalo/taksi/">Подробнее →</a></article>
+    <article class="card" style="--c:#9ccc65"><img class="i" src="/nbn-zerkalo/img/mastera/ico/rimal.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>RIMAL</h3><p>Приложение для магазина шин и дисков, сделанное для партнёра.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Приложение магазина шин и дисков: каталог, цены и заказ в телефоне</li><li>Мы сделали его для нашего партнёра — как пример приложения «под ключ»</li></ul></details><a href="/nbn-zerkalo/shiny/app/">Подробнее →</a></article>
+    <article class="card" style="--c:#6fb7ff"><img class="i" src="/nbn-zerkalo/img/mastera/ico/interpres.webp?v=4" alt="" width="76" height="76" loading="lazy"><h3>Amice Care — Interpres</h3><p>Переводчик звонков и разговоров: каждый говорит на своём языке и видит слова собеседника в переводе.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Переводчик звонков и разговоров: каждый говорит на своём языке</li><li>Ты видишь слова собеседника в переводе на экране и слышишь их голосом</li><li>Подходит для поездок, врача, магазина, общения с родными за границей</li></ul></details><a href="/call/">Подробнее →</a></article>
+      <article class="card" style="--c:#ffb74d"><img class="i" src="/nbn-zerkalo/img/mastera/ico/auto.webp?v=4" alt="" width="76" height="76" loading="lazy"><h3>Amice Care Auto</h3><p>Помощник для любой машины: ТО и напоминания, страховка, свой сервис, Никола-персонаж и часы с глазками.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Помощник для любой машины: напомнит про ТО, страховку, техосмотр и замену шин</li><li>Хранит данные автомобиля и записи обслуживания, можно вести свой сервис</li><li>Никола — весёлый персонаж-машинка, который делает уход за машиной интереснее</li><li>Часы с глазками для приборной панели</li></ul></details><a href="/nbn-zerkalo/zhorik/">Подробнее и скачать →</a></article>
+    <article class="card" style="--c:#ff8a65"><img class="i" src="/nbn-zerkalo/img/mastera/ico/automedicus.webp?v=4" alt="" width="76" height="76" loading="lazy"><h3>Amice Care — Auto-Medicus</h3><p>Авто-доктор: подключается к машине через OBD-адаптер, читает ошибки и объясняет их простыми словами.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Подключается к машине через OBD-адаптер (его продают в магазинах автозапчастей)</li><li>Читает ошибки двигателя и объясняет их простыми словами: что это, насколько опасно, что делать</li><li>Помогает не переплатить в сервисе: ты заранее понимаешь, в чём дело</li></ul></details><a href="/nbn-zerkalo/zhorik/AvtoDoktor.apk" download>⬇ Скачать приложение</a></article>
+    <article class="card" style="--c:#e2b25a"><img class="i" src="/nbn-zerkalo/img/mastera/ico/arca.webp?v=3" alt="" width="76" height="76" loading="lazy"><h3>Amice Care Arca</h3><p>«Сейф с семью печатями»: пароли, ключи и документы под шифрованием, только в вашем телефоне, работает без интернета.</p><details class="more" open><summary>Что это даёт</summary><ul><li>«Сейф с семью печатями»: пароли, ключи и документы под шифрованием</li><li>Всё хранится только в твоём телефоне и работает без интернета</li><li>Защита по отпечатку, ПИН или узору, плюс зашифрованный файл-копия, который ты хранишь сам</li><li>Платное приложение: оплата один раз, без подписки</li></ul></details><a href="/nbn-zerkalo/zhorik/">Подробнее и скачать →</a></article>
+    <article class="card" style="--c:#6fb7ff"><img class="i" src="/nbn-zerkalo/img/mastera/ico/tabularium.webp?v=4" alt="" loading="lazy" width="76" height="76"><h3>Amice Care Tabularium</h3><p>«Мои документы»: паспорт, права, страховки и карты в телефоне — чтобы не носить кошелёк. Бесплатно.</p><details class="more" open><summary>Что это даёт</summary><ul><li>«Мои документы»: копии паспорта, прав, страховок и карт в телефоне</li><li>Не нужно носить с собой кошелёк и бумаги — всё под рукой</li><li>Бесплатно, данные остаются у тебя на телефоне</li></ul></details><a href="/nbn-zerkalo/zhorik/">Подробнее и скачать →</a></article>
+    <article class="card" style="--c:#c6a4ff"><img class="i" src="/nbn-zerkalo/img/mastera/ico/horologium.webp?v=4" alt="" width="76" height="76" loading="lazy"><h3>Amice Care — Horologium</h3><p>Живые часики на экране: моргают, меняются по погоде и времени суток, часы с кукушкой.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Живые часики на экране: моргают, меняются по погоде и времени суток</li><li>Часы с кукушкой — как в детстве у бабушки</li><li>Красиво и приятно смотреть, при этом показывают точное время</li></ul></details><a href="/nbn-zerkalo/zhorik/">Подробнее и скачать →</a></article>
+    <article class="card" style="--c:#ff7aa8"><img class="i" src="/nbn-zerkalo/img/mastera/ico/custos.webp?v=4" alt="" width="76" height="76" loading="lazy"><h3>Amice Care — Lialia Custos</h3><p>Ляля-защитница: ребёнок говорит «Ляля, мне страшно» — родители сразу получают сообщение и место.</p><details class="more" open><summary>Что это даёт</summary><ul><li>Ляля-защитница рядом с ребёнком в страшный момент</li><li>Ребёнок говорит «Ляля, мне страшно» — родители сразу получают сообщение и место</li><li>Ничего не записывается и не подсматривается: приложение просто ждёт, пока ребёнок позовёт</li></ul></details><a href="/nbn-zerkalo/lyalya/">Подробнее →</a></article>
+</div>
+</section>
+<section class="sec" id="biz3d" aria-labelledby="b3">
+  <h2 id="b3">Бизнес 3D-Вселенная для производителей</h2>
+  <p class="note" style="margin:0 0 14px">Три программы: 3D-конструктор + CRM + ERP + учёт. Заказчик видит изделие до того, как его сделают; менеджер, производство и бухгалтерия — каждый этап.</p>
+  <div class="grid">
+    <article class="card" style="--c:#9ccc65"><img class="i" src="/nbn-zerkalo/img/universum-ico/monumenti.webp?v=1" alt="" width="76" height="76" loading="lazy"><h3>Monumenti Universum</h3><p>3D-конструктор памятников для производителей: заказчик собирает памятник сам и видит его в 3D, заказ сразу идёт в CRM и производство.</p><a href="mailto:partners@studiofactura.com?subject=Monumenti%20Universum">Показ по запросу →</a></article>
+    <article class="card" style="--c:#e2b25a"><img class="i" src="/nbn-zerkalo/img/universum-ico/culinae.webp?v=1" alt="" width="76" height="76" loading="lazy"><h3>Culinae Universum</h3><p>3D-конструктор кухонь: фасады, столешницы, техника — клиент видит свою кухню, производство получает точный заказ.</p><a href="mailto:partners@studiofactura.com?subject=Culinae%20Universum">Показ по запросу →</a></article>
+    <article class="card" style="--c:#c6a4ff"><img class="i" src="/nbn-zerkalo/img/universum-ico/supellectilis.webp?v=1" alt="" width="76" height="76" loading="lazy"><h3>Supellectilis Universum</h3><p>3D-конструктор мебели (в разработке): шкафы, кровати, столы — от эскиза до производства в одной программе.</p><a href="mailto:partners@studiofactura.com?subject=Supellectilis%20Universum">Показ по запросу →</a></article>
+  </div>
+</section>
+
+
+<p class="note"><b>Наша лучшая визитка — сама Вселенная.</b> Сайты, приложения, мультфильмы и песни сделаны своими руками, с минимальным бюджетом и с помощью Иного Разума. То же самое мы можем сделать и для вас.</p>
+
+<section class="sec" aria-labelledby="k">
+  <h2 id="k">Связаться с мастерской</h2>
+  <div class="contacts">
+    <div class="c"><h3>Сотрудничество</h3><p><a href="mailto:partners@studiofactura.com">partners@studiofactura.com</a></p></div>
+    <div class="c"><h3>UAB Studio Factura</h3><p>Įmonės kodas 308177870</p><p>Vilnius, Lietuva</p><p>Yehor Bolotin, генеральный продюсер</p></div>
+  </div>
+</section>
+
+<footer>© Studio Factura · <a href="/nbn-zerkalo/">notebynote.world</a></footer>
+</main>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

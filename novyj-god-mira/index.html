@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новый год у народов мира — Studio Factura</title>
+<meta name="description" content="Когда встречают Новый год разные народы и страны в 2027 году — чтобы подготовить поздравления заранее.">
+<style>
+:root{--bg:#0e1220;--panel:#161c30;--line:#2c3758;--ink:#eef2fb;--mut:#b6c0d8;--gold:#ffd166;--soon:#ff9f6e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(130% 70% at 50% 0%,#1f2a4a,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px)}.hrow>div{min-width:0}
+.hava{flex:none;width:clamp(110px,24vw,220px);aspect-ratio:1;border-radius:22%;object-fit:cover}
+h1{color:var(--gold);font-size:clamp(26px,5vw,40px);margin:4px 0}p{color:var(--mut);margin:0 0 8px}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:110px 1fr;gap:12px}
+.it.past{opacity:.45}.it.soon{border-color:var(--soon)}
+.d{font-weight:800;color:var(--gold);font-size:18px}.d small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.it.soon .d small{color:var(--soon)}
+h3{margin:0 0 4px}.m{font-size:15px}
+@media(max-width:520px){.it{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/galaktika/universum.webp" alt="Наша планета с нотой"><div>
+<h1>Новый год у народов мира</h1>
+<p>Не все встречают Новый год 1 января. Здесь все праздники 2027 года, чтобы заранее, за месяц, подготовить поздравления, песни и картинки для каждого народа.</p>
+<p>Оранжевым подсвечены праздники ближайших 6 недель — их пора готовить.</p></div></div>
+<div id="list"></div>
+</div>
+<script>
+fetch("data.json").then(r=>r.json()).then(L=>{const now=new Date();now.setHours(0,0,0,0);const box=document.getElementById("list");
+for(const [d,t,who,how,our] of L){const dt=new Date(d+"T00:00:00");const days=Math.round((dt-now)/864e5);
+const cls=days<0?"past":days<=42?"soon":"";const when=days<0?"прошёл":days===0?"сегодня!":"через "+days+" дн.";
+const el=document.createElement("div");el.className="it "+cls;el.innerHTML=`<div class="d">${dt.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}<small>${when}</small></div><div><h3>${t}</h3><p class="m"><b>Где:</b> ${who}</p><p class="m"><b>Как встречают:</b> ${how}</p>${our?`<p class="m"><b>Наши герои и наставники:</b> ${our}</p>`:""}</div>`;box.append(el)}});
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+</body>
+</html>

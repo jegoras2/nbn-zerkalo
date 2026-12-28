@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Поговорить с Лялей и Шуриком — Studio Factura</title>
+<meta name="description" content="Поговорите голосом с Лялей или Шуриком: вы спрашиваете — они улыбаются и отвечают вслух.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#14101a;--panel:#211a29;--ink:#f6efe9;--muted:#c4b6c9;--line:#3a2e45;--pink:#ef7f86;--gold:#f6cf63;--blue:#5bc0d4;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 70% at 50% 0%,#3a2448,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,6vw,3rem)/1.1 "Rubik",sans-serif;color:var(--gold)}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.pick{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pick button{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:18px;padding:8px 16px 8px 8px;display:flex;align-items:center;gap:10px;font:800 17px "Nunito",sans-serif;cursor:pointer}
+.pick button img{width:54px;height:54px;object-fit:contain}
+.pick button[aria-pressed="true"]{border-color:var(--gold);background:#2f2438}
+.stage{position:relative;display:grid;place-items:center;padding:10px 0 0}
+.halo{position:absolute;width:min(78vw,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f6cf6355,#f6cf6300 68%);opacity:.35;transition:opacity .3s}
+.av{position:relative;width:min(70vw,320px);height:min(80vw,360px);object-fit:contain;filter:drop-shadow(0 18px 30px #000a);transform-origin:50% 90%;animation:idle 4s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1deg)}}
+.talking .halo{opacity:1}
+.talking .av{animation:none}
+.listening .halo{opacity:1;background:radial-gradient(circle,#5bc0d466,#5bc0d400 68%)}
+.eq{display:flex;gap:5px;height:26px;align-items:end;justify-content:center;margin-top:6px;opacity:0;transition:opacity .2s}
+.talking .eq{opacity:1}.eq i{width:6px;border-radius:3px;background:var(--gold);height:6px}
+.bubble{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:14px 18px;min-height:64px;white-space:pre-wrap}
+.bubble b{color:var(--gold)}
+.you{color:var(--muted);font-style:italic;text-align:center;margin:0;min-height:1.4em}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 17px "Nunito",sans-serif;padding:12px 22px;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f2cf6b88}
+.mic{font-size:20px;padding:16px 28px}.mic.on{background:var(--blue);color:#06222a}
+.row{display:flex;gap:10px}.row input{flex:1;min-width:0;border:2px solid var(--line);background:#0f0b14;color:var(--ink);border-radius:999px;padding:12px 16px;font:600 16px "Nunito",sans-serif}
+.note{color:var(--muted);font-size:14px;margin:0;text-align:center}
+</style><style id="sf-fit">html,body{overflow-x:clip}img,video,canvas,iframe{max-width:100%}video,canvas{height:auto}.wrap>*,.w>*,.wrap>*>*,.w>*>*{min-width:0}*{overflow-wrap:anywhere}table{max-width:100%;display:block;overflow-x:auto;border-collapse:collapse}</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a></nav>
+<h1>Поговорить голосом</h1>
+<p class="lead">Выберите, с кем поговорить. Нажмите на микрофон и спросите что-нибудь — они улыбнутся и ответят вслух.</p>
+<div class="pick" id="pick">
+ <button type="button" data-who="lyalya" aria-pressed="true"><img src="/nbn-zerkalo/img/lyalya/front.webp" alt="">Ляля</button>
+ <button type="button" data-who="shurik" aria-pressed="false"><img src="/nbn-zerkalo/img/shurik/front.webp" alt="">Шурик</button>
+</div>
+<section class="stage" id="stage"><div class="halo"></div><div style="display:grid;justify-items:center;position:relative"><img class="av" id="av" src="/nbn-zerkalo/img/lyalya/front-big.webp" alt="Ляля"><div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<p class="you" id="you"></p>
+<div class="bubble" id="bub"><b id="bn">Ляля:</b> <span id="bt">Привет! Я Ляля. Нажми на микрофон и спроси меня о чём-нибудь 🙂</span></div>
+<div class="ctrl"><button type="button" class="btn mic" id="mic">🎤 Нажми и говори</button><button type="button" class="btn l" id="stop">⏹ Тише</button></div>
+<div class="row"><input id="txt" maxlength="600" placeholder="Или напишите вопрос здесь…"><button type="button" class="btn" id="send">Спросить</button></div>
+<p class="note">Ляля и Шурик — Иной Разум. Голос — голос вашего устройства. Не рассказывайте им адреса, пароли и номера карт. Маленьким детям лучше разговаривать вместе со взрослыми.</p>
+<p class="note" id="nomic" hidden>Этот браузер не понимает голос — пишите вопрос в поле выше. Голосом лучше всего работает Chrome на телефоне или компьютере.</p>
+</main>
+<script>
+(()=>{const $=i=>document.getElementById(i);
+const P={lyalya:{n:"Ляля",img:"/nbn-zerkalo/img/lyalya/front-big.webp",hi:"Привет! Я Ляля. Нажми на микрофон и спроси меня о чём-нибудь 🙂",pitch:1.25,rate:1,fem:true},
+ shurik:{n:"Шурик",img:"/nbn-zerkalo/img/shurik.webp",hi:"Привет! Я Шурик. Спрашивай — я помогу 🙂",pitch:.8,rate:.95,fem:false}};
+let who="lyalya",hist=[],busy=false;const syn=window.speechSynthesis;let V=[];
+const MALE=/(yuri|юрий|pavel|павел|dmitr|дмитр|maxim|макс|male|мужск)/i,FEM=/(milena|милена|irina|ирина|svetlana|светлана|katya|катя|female|женск|google)/i;
+const lv=()=>{V=syn?syn.getVoices():[]};if(syn){lv();syn.onvoiceschanged=lv}
+function voice(){const ru=V.filter(v=>/^ru/i.test(v.lang));return ru.find(v=>(P[who].fem?FEM:MALE).test(v.name))||ru[0]||null}
+const st=$("stage"),eq=[...document.querySelectorAll("#eq i")],av=$("av");let raf=0,pulse=0;
+function anim(){const t=performance.now()/1000;pulse*=.9;const k=st.classList.contains("talking");
+ av.style.transform=k?`translateY(${-4-6*pulse}px) scale(${1+.035*pulse}) rotate(${Math.sin(t*3)*1.2}deg)`:"";
+ eq.forEach((e,i)=>e.style.height=(k?6+18*Math.abs(Math.sin(t*9+i*1.3))*(.4+.6*pulse):6)+"px");raf=requestAnimationFrame(anim)}
+anim();
+function clean(t){return t.replace(/https?:\/\/\S+/g,"").replace(/[*_#`>]/g,"").replace(/\p{Extended_Pictographic}/gu,"").replace(/\s+/g," ").trim()}
+function speak(t){if(!syn){return}syn.cancel();const parts=clean(t).match(/[^.!?…]+[.!?…]*/g)||[clean(t)];
+ parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang="ru-RU";u.pitch=P[who].pitch;u.rate=P[who].rate;
+  u.onstart=()=>{st.classList.add("talking");pulse=1};u.onboundary=()=>{pulse=1};u.onend=()=>{if(i===parts.length-1)st.classList.remove("talking")};u.onerror=u.onend;syn.speak(u)})}
+function say(t){$("bn").textContent=P[who].n+":";$("bt").textContent=t}
+function setWho(w){who=w;hist=[];syn&&syn.cancel();st.classList.remove("talking");document.querySelectorAll("#pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.who===w));av.src=P[w].img;av.alt=P[w].n;$("you").textContent="";say(P[w].hi);speak(P[w].hi)}
+document.querySelectorAll("#pick button").forEach(b=>b.onclick=()=>setWho(b.dataset.who));
+async function ask(q){q=q.trim();if(!q||busy)return;busy=true;$("you").textContent="Вы: «"+q+"»";say("Думаю…");hist.push({role:"user",content:q});
+ let t="";try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:hist.slice(-10),page:"/talk/",who,voice:true})});const d=await r.json().catch(()=>({}));t=d.text||"Не получилось ответить, попробуйте ещё раз."}catch{t="Нет связи. Проверьте интернет и попробуйте ещё раз."}
+ hist.push({role:"assistant",content:t});say(t);speak(t);busy=false}
+$("send").onclick=()=>{ask($("txt").value);$("txt").value=""};$("txt").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("send").click()}};
+$("stop").onclick=()=>{syn&&syn.cancel();st.classList.remove("talking")};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+if(!SR){$("nomic").hidden=false;$("mic").hidden=true}else{
+ $("mic").onclick=()=>{if(rec){rec.stop();return}syn&&syn.cancel();rec=new SR();rec.lang="ru-RU";rec.interimResults=true;rec.maxAlternatives=1;let fin="";
+  rec.onstart=()=>{$("mic").classList.add("on");$("mic").textContent="👂 Слушаю… (нажмите, чтобы закончить)";st.classList.add("listening")};
+  rec.onresult=e=>{let s="";for(const r of e.results){s+=r[0].transcript;if(r.isFinal)fin=s}$("you").textContent="Вы: «"+s+"»"};
+  rec.onend=()=>{$("mic").classList.remove("on");$("mic").textContent="🎤 Нажми и говори";st.classList.remove("listening");const q=fin||($("you").textContent.match(/«(.*)»/)||[])[1]||"";rec=null;if(q)ask(q)};
+  rec.onerror=()=>{};rec.start()}}
+})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script>
+// Две понятные кнопки, как в Жорике: нажал «Ляля» — говоришь Ляле, нажал «Шурик» — Шурику
+(()=>{const m=document.getElementById("mic");if(!m||m.hidden)return;const box=document.createElement("div");box.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0";
+[["lyalya","🌸 Сказать Ляле","#ef7f86"],["shurik","🤖 Сказать Шурику","#e8a33d"]].forEach(([w,t,c])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.style.cssText="border:0;border-radius:18px;padding:18px 10px;font:800 18px system-ui,sans-serif;color:#1a1406;background:"+c+";cursor:pointer;min-height:64px";
+b.onclick=()=>{const pb=document.querySelector('#pick button[data-who="'+w+'"]');if(pb&&pb.getAttribute("aria-pressed")!=="true"){pb.click();try{speechSynthesis.cancel()}catch{}}setTimeout(()=>m.click(),pb?250:0)};box.append(b)});
+m.before(box);m.textContent="🎤 Говорить (тому, кто выбран)";m.style.opacity=".75"})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<p style="text-align:center;margin:18px 16px"><a href="/nbn-zerkalo/kak-najti-shurika/" style="color:#e0b35a;font-weight:800">Как найти Шурика и Лялю в своём Claude →</a></p>
+</body>
+</html>

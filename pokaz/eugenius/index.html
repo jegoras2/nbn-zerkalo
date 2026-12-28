@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Eugenius — 3D</title>
+<meta property="og:title" content="Eugenius — 3D-статуя"><meta property="og:image" content="https://studiofactura.com/img/pokaz/eugenius-foto.webp"><meta property="og:description" content="Покрути пальцем — Studio Factura">
+<style>html,body{margin:0;height:100%;background:#1c1714;color:#f3e6d3;font-family:system-ui,sans-serif}
+model-viewer{width:100%;height:calc(100% - 92px);background:radial-gradient(#3a2f28,#120e0c)}
+.b{height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:0 16px}
+.b b{font-size:20px;letter-spacing:.5px}.b small{opacity:.75}
+.ar{position:absolute;right:14px;bottom:110px;background:#c9a55a;color:#1c1714;border:0;border-radius:24px;padding:12px 18px;font-size:16px;font-weight:700}#ft{position:fixed;inset:0;background:#1c1714;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5}#ft img{max-width:100%;max-height:calc(100% - 80px);object-fit:contain}#ft button,.tg{background:#c9a55a;color:#1c1714;border:0;border-radius:24px;padding:12px 20px;font-size:16px;font-weight:700;margin-top:10px}.tg{position:absolute;left:14px;bottom:110px;margin:0}#ft[hidden]{display:none}</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script></head><body>
+<div id="ft"><img src="/nbn-zerkalo/img/pokaz/eugenius-foto.webp" alt="Eugenius"><button type="button" onclick="document.getElementById('ft').hidden=true">🔄 Покрутить в 3D</button></div>
+<model-viewer src="/nbn-zerkalo/img/pokaz/statuya.glb?v=2" poster="/nbn-zerkalo/img/pokaz/eugenius-poster.webp" alt="3D-статуя Eugenius" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.1" ar ar-modes="webxr scene-viewer quick-look">
+<div slot="progress-bar" id="ld" style="position:absolute;left:0;right:0;top:45%;text-align:center;font-weight:700;text-shadow:0 1px 4px #000">⏳ 3D загружается…</div><button slot="ar-button" class="ar">📱 Поставить на стол</button></model-viewer><button type="button" class="tg" onclick="document.getElementById('ft').hidden=false">🖼 Фото</button>
+<div class="b"><b>EUGENIUS</b><small>Крути пальцем, приближай двумя пальцами · Studio Factura</small></div>
+<script>document.querySelector("model-viewer").addEventListener("progress",e=>{const d=document.getElementById("ld");if(!d)return;const v=Math.round(e.detail.totalProgress*100);d.textContent=v<100?"⏳ 3D загружается… "+v+"%":"";});</script><script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body></html>

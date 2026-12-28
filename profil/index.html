@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой профиль — Note by Note</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0d0a;--panel:#1b1712;--line:#3a3226;--ink:#f3ecdf;--muted:#b9ad98;--gold:#e8b84a;--err:#ff8a7a;--ok:#7fd6a8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a2114,transparent),var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:22px 16px 60px}
+nav{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}nav a{color:var(--gold);text-decoration:none;font-weight:800}
+h1{font-size:28px;margin:0 0 6px}.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0006;border-radius:14px;padding:5px;margin-bottom:16px}
+.tabs button{border:0;border-radius:10px;padding:11px;font:800 16px Nunito,sans-serif;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:#1a1406}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b0a08;color:var(--ink);font:16px Nunito,sans-serif}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--muted)}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.btn{display:block;width:100%;margin-top:16px;border:0;border-radius:999px;padding:14px;font:800 17px Nunito,sans-serif;background:var(--gold);color:#1a1406;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}.btn:disabled{opacity:.6}
+.err{color:var(--err);min-height:1.2em;margin:10px 0 0;font-weight:700}.ok{color:var(--ok);font-weight:700;margin:10px 0 0}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:6px}.ava{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 28px Nunito;background:var(--gold);color:#1a1406;flex:none}
+.who b{font-size:22px;display:block}.who span{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:800;color:var(--gold)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/nbn-zerkalo/">← Note by Note</a><a href="mailto:partners@studiofactura.com">Помощь</a></nav>
+
+<section id="out">
+<h1>👤 Мой профиль</h1>
+<p class="lead">Зарегистрируйтесь один раз — и входите в свой профиль с любого телефона или компьютера.</p>
+<div class="card">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tb-in" aria-selected="true">Войти</button>
+    <button type="button" role="tab" id="tb-reg" aria-selected="false">Регистрация</button>
+  </div>
+  <form id="f-in" novalidate>
+    <label for="in-mail">Почта</label><input id="in-mail" type="email" autocomplete="email" required>
+    <label for="in-pass">Пароль</label><input id="in-pass" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Войти</button>
+    <a id="g-btn" class="btn" href="/api/akk-google?next=/nbn-zerkalo/profil/" hidden style="text-align:center;text-decoration:none;background:#fff;color:#222;margin-top:10px">Войти через Google</a>
+    <p class="err" id="in-err" role="alert"></p>
+    <p class="note">Забыли пароль? Напишите на <a href="mailto:partners@studiofactura.com" style="color:var(--gold)">partners@studiofactura.com</a> с той почты, на которую регистрировались.</p>
+  </form>
+  <form id="f-reg" novalidate hidden>
+    <label for="r-name">Как вас называть</label><input id="r-name" type="text" maxlength="40" autocomplete="nickname" required>
+    <label for="r-mail">Почта</label><input id="r-mail" type="email" autocomplete="email" required>
+    <label for="r-pass">Пароль (не меньше 6 знаков)</label><input id="r-pass" type="password" minlength="6" autocomplete="new-password" required>
+    <label for="r-lang">Язык</label>
+    <select id="r-lang"><option value="ru">Русский</option><option value="lt">Lietuvių</option><option value="uk">Українська</option><option value="en">English</option><option value="it">Italiano</option><option value="pl">Polski</option></select>
+    <label class="chk"><input id="r-minor" type="checkbox"> Мне меньше 14 лет — регистрируюсь вместе с родителями</label>
+    <label class="chk"><input id="r-agree" type="checkbox"> Я согласен(на) с правилами сайта: уважать других, не выкладывать чужое и ничего обидного</label>
+    <button class="btn" type="submit">Зарегистрироваться</button>
+    <p class="err" id="r-err" role="alert"></p>
+  </form>
+</div>
+</section>
+
+<section id="in" hidden>
+<div class="card">
+  <div class="who"><div class="ava" id="ava">?</div><div><b id="p-name"></b><span id="p-mail"></span></div></div>
+  <p class="note" id="p-since"></p>
+  <form id="f-save" novalidate>
+    <label for="p-n">Имя</label><input id="p-n" type="text" maxlength="40">
+    <label for="p-lang">Язык</label>
+    <select id="p-lang"><option value="ru">Русский</option><option value="lt">Lietuvių</option><option value="uk">Українська</option><option value="en">English</option><option value="it">Italiano</option><option value="pl">Polski</option></select>
+    <label for="p-about">О себе (необязательно)</label><input id="p-about" type="text" maxlength="200" placeholder="Например: люблю музыку и мультфильмы">
+    <button class="btn" type="submit">Сохранить</button>
+    <p class="ok" id="s-ok" role="status"></p>
+  </form>
+  <details><summary>🔑 Сменить пароль</summary>
+    <form id="f-pass" novalidate>
+      <label for="pw-old">Старый пароль</label><input id="pw-old" type="password" autocomplete="current-password">
+      <label for="pw-new">Новый пароль</label><input id="pw-new" type="password" minlength="6" autocomplete="new-password">
+      <button class="btn ghost" type="submit">Сменить</button><p class="err" id="pw-err" role="alert"></p>
+    </form>
+  </details>
+  <button class="btn ghost" type="button" id="out-btn">Выйти</button>
+  <details><summary>🗑 Удалить профиль</summary>
+    <form id="f-del" novalidate><label for="del-pass">Пароль для подтверждения</label><input id="del-pass" type="password" autocomplete="current-password">
+      <button class="btn ghost" type="submit" style="border-color:var(--err);color:var(--err)">Удалить навсегда</button><p class="err" id="del-err" role="alert"></p></form>
+  </details>
+</div>
+</section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const api = async (body) => { const r = await fetch("/api/akk", { method: body ? "POST" : "GET", headers: { "content-type": "application/json" }, credentials: "same-origin", body: body ? JSON.stringify(body) : undefined }); let d = {}; try { d = await r.json(); } catch {} return d; };
+const back = new URLSearchParams(location.search).get("back");
+function show(user) {
+  $("out").hidden = !!user; $("in").hidden = !user;
+  try { if (user) localStorage.setItem("sf_akk_name", user.name); else localStorage.removeItem("sf_akk_name"); } catch {}
+  if (!user) return;
+  $("ava").textContent = (user.name || "?").trim().charAt(0).toUpperCase();
+  $("p-name").textContent = user.name; $("p-mail").textContent = user.email;
+  $("p-since").textContent = "С нами с " + new Date(user.since).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  $("p-n").value = user.name; $("p-lang").value = (user.profile && user.profile.lang) || "ru"; $("p-about").value = (user.profile && user.profile.about) || "";
+}
+function tab(reg) { $("tb-in").setAttribute("aria-selected", !reg); $("tb-reg").setAttribute("aria-selected", reg); $("f-in").hidden = reg; $("f-reg").hidden = !reg; }
+$("tb-in").onclick = () => tab(false); $("tb-reg").onclick = () => tab(true);
+if (location.hash === "#reg") tab(true);
+fetch("/api/akk-google?probe=1").then(r=>r.json()).then(j=>{if(j.google)$("g-btn").hidden=false}).catch(()=>{});
+if(location.hash==="#google-fail")$("in-err").textContent="Вход через Google не получился, попробуйте ещё раз.";
+const after = (d) => { show(d.user); if (back && back.startsWith("/")) location.href = back; };
+$("f-in").onsubmit = async (e) => { e.preventDefault(); const b = e.submitter; b.disabled = true; $("in-err").textContent = "";
+  const d = await api({ op: "login", email: $("in-mail").value, pass: $("in-pass").value }); b.disabled = false;
+  d.ok ? after(d) : ($("in-err").textContent = d.error || "Не получилось войти"); };
+$("f-reg").onsubmit = async (e) => { e.preventDefault(); const b = e.submitter; b.disabled = true; $("r-err").textContent = "";
+  const d = await api({ op: "reg", name: $("r-name").value, email: $("r-mail").value, pass: $("r-pass").value, lang: $("r-lang").value, minor: $("r-minor").checked, agree: $("r-agree").checked }); b.disabled = false;
+  d.ok ? after(d) : ($("r-err").textContent = d.error || "Не получилось зарегистрироваться"); };
+$("f-save").onsubmit = async (e) => { e.preventDefault(); $("s-ok").textContent = "";
+  const d = await api({ op: "save", name: $("p-n").value, profile: { lang: $("p-lang").value, about: $("p-about").value } });
+  if (d.ok) { show(d.user); $("s-ok").textContent = "✅ Сохранено"; } else $("s-ok").textContent = d.error || ""; };
+$("f-pass").onsubmit = async (e) => { e.preventDefault(); $("pw-err").textContent = "";
+  const d = await api({ op: "pass", old: $("pw-old").value, pass: $("pw-new").value });
+  if (d.ok) { $("pw-err").style.color = "var(--ok)"; $("pw-err").textContent = "✅ Пароль сменён"; $("pw-old").value = $("pw-new").value = ""; } else { $("pw-err").style.color = ""; $("pw-err").textContent = d.error || ""; } };
+$("out-btn").onclick = async () => { await api({ op: "logout" }); show(null); };
+$("f-del").onsubmit = async (e) => { e.preventDefault(); $("del-err").textContent = "";
+  const d = await api({ op: "delete", pass: $("del-pass").value }); d.ok ? show(null) : ($("del-err").textContent = d.error || ""); };
+api().then((d) => show(d.ok ? d.user : null));
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

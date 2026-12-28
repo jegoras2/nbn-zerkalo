@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мастерская рингтонов Campanula — Studio Factura</title>
+<meta name="description" content="Сделайте свой рингтон для телефона бесплатно: из загруженной песни или звука, из своего голоса или пения, или сочините мелодию сами. Обрезка, плавное начало и конец, громкость, скачивание MP3.">
+<meta property="og:title" content="Мастерская рингтонов Campanula — Note by Note">
+<meta property="og:description" content="Свой рингтон из песни, голоса, пения или своей мелодии — прямо в браузере, бесплатно.">
+<meta property="og:image" content="https://notebynote.world/img/emblemy/campanula.webp">
+<link rel="canonical" href="https://notebynote.world/rington/">
+<style>
+:root{--bg:#15131d;--panel:#211e2c;--panel2:#2b2738;--line:#3b3650;--ink:#f5ecdc;--muted:#b9ae9c;--gold:#e7b75c;--sel:#e7b75c33;--ok:#7fd1a0;--red:#ff7a6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2c2540,var(--bg));color:var(--ink);font:17px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.w{max-width:980px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 60px}
+.top a{color:var(--gold);text-decoration:none}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin:14px 0 6px}.hrow>div{min-width:0}
+.hava{flex:none;width:clamp(120px,26vw,240px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0008;cursor:zoom-in;object-fit:cover}
+@media(max-width:600px){.hrow{flex-direction:column;align-items:flex-start}.hava{width:min(62vw,240px)}}
+.kick{margin:0;font:800 13px/1.3 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{margin:4px 0 4px;font-size:clamp(26px,5vw,40px);line-height:1.1;overflow-wrap:anywhere}
+.lat{margin:4px 0 8px;font-size:14px;color:var(--muted)}
+h2{margin:0 0 10px;font-size:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.tabs{grid-template-columns:1fr}}
+.tab{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:16px;padding:14px 10px;font:800 17px system-ui,sans-serif;cursor:pointer;text-align:center}
+.tab small{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}
+.tab.on{background:var(--gold);color:#241a05;border-color:var(--gold)}.tab.on small{color:#4a3a14}
+.pane{display:none;margin-top:14px}.pane.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:999px;padding:10px 20px;font:800 17px system-ui,sans-serif;background:var(--gold);color:#241a05;cursor:pointer;text-decoration:none}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.r{background:var(--red);color:#2a0b06}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.hov{border-color:var(--gold);color:var(--ink)}
+.note{font-size:14px;color:var(--muted)}
+#recTime{font:800 28px ui-monospace,monospace;min-width:90px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);display:inline-block;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+/* piano */
+.pw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}.piano{position:relative;display:flex;height:150px;min-width:600px;user-select:none;touch-action:pan-x}
+.wk{flex:1;background:linear-gradient(#fffaf0,#e9dfcc);border:1px solid #6b6252;border-radius:0 0 10px 10px;margin:0 1px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:700 12px system-ui;color:#5a5040;cursor:pointer}
+.bk{position:absolute;top:0;height:92px;background:linear-gradient(#3a3448,#14121b);border-radius:0 0 7px 7px;z-index:2;cursor:pointer}
+.wk.hit,.bk.hit{filter:brightness(.8) sepia(.6)}
+.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:8px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.chip{background:#3a3550;border-radius:10px;padding:4px 9px;font:700 14px system-ui;cursor:pointer}
+.chip.rest{opacity:.6}
+.chip.cur{background:var(--gold);color:#241a05}
+select,input[type=text],input[type=number]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:600 16px system-ui}
+label.l{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+/* editor */
+#ed[hidden]{display:none}
+.wave{position:relative;height:150px;border-radius:14px;background:#0f0d16;border:1px solid var(--line);touch-action:none;overflow:hidden}
+.wave canvas{width:100%;height:100%;display:block}
+.hd{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--gold);cursor:ew-resize}
+.hd::after{content:"";position:absolute;top:50%;left:50%;width:26px;height:40px;margin:-20px 0 0 -13px;border-radius:9px;background:var(--gold);box-shadow:0 2px 8px #0009}
+.hd b{position:absolute;top:4px;left:8px;font:700 12px system-ui;color:var(--gold);white-space:nowrap}
+.hd.e b{left:auto;right:8px}
+.shade{position:absolute;top:0;bottom:0;background:#000a;pointer-events:none}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none;display:none}
+.info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:600 15px system-ui;color:var(--muted);margin:8px 0}
+.info b{color:var(--ink)}
+.ctrls{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;margin-top:12px}
+/* vertical triangle controls: point at bottom, wide at top */
+.tri{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 14px system-ui;color:var(--muted)}
+.tri .t{position:relative;width:70px;height:130px;clip-path:polygon(0 0,100% 0,50% 100%);background:#3a3550;cursor:ns-resize;touch-action:none}
+.tri .f{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#b9822b,var(--gold))}
+.tri .v{color:var(--ink);font-size:15px}
+.tg{display:flex;align-items:center;gap:8px;font:600 15px system-ui;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--gold)}
+.steps{margin:0;padding-left:22px}.steps li{margin:4px 0}
+details{background:var(--panel2);border-radius:14px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:800}
+.err{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<header>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/campanula.webp" alt="Studio Factura · Campanula — мастерская рингтонов" width="512" height="512"><div>
+<p class="kick">Вселенная звука · мастерская</p>
+<h1>Мастерская рингтонов Campanula</h1>
+<p class="lat"><b>Campanula</b> (лат.) — колокольчик · <i>bell</i> · <i>varpelis</i> · <i>дзвіночок</i> · <i>Glöckchen</i> · <i>campanella</i> · <i>clochette</i></p>
+<p style="margin:0">Свой рингтон для телефона за пару минут: из любимой песни или звука, из своего голоса или песни, которую вы спели сами, или из мелодии, которую вы сочините прямо здесь. Всё работает в браузере, бесплатно, звук никуда не отправляется.</p>
+</div></div>
+</header>
+
+<section class="card">
+<h2>1. Откуда возьмём звук</h2>
+<div class="tabs">
+<button class="tab on" data-p="pFile">Загрузить звук<small>песня, мелодия, видео</small></button>
+<button class="tab" data-p="pRec">Записать голос<small>скажите или спойте</small></button>
+<button class="tab" data-p="pCompose">Сочинить самому<small>мелодия на клавишах</small></button>
+</div>
+
+<div class="pane on" id="pFile">
+<label class="drop" id="drop"><input type="file" id="file" accept="audio/*,video/*" hidden>
+<b style="color:var(--ink)">Нажмите, чтобы выбрать файл</b><br>или перетащите его сюда. Подойдут MP3, M4A, WAV, OGG, а также видео — звук возьмём из него.</label>
+<p class="note" id="fileMsg"></p>
+</div>
+
+<div class="pane" id="pRec">
+<p style="margin:0 0 10px">Скажите что-нибудь смешное, позовите себя по имени или спойте куплет — получится рингтон вашим голосом. Браузер спросит разрешение на микрофон.</p>
+<div class="row"><button class="btn r" id="recBtn">● Начать запись</button><span id="recState" class="row" style="gap:8px"></span></div>
+<p class="note">Совет: держите телефон в 15–20 см ото рта и записывайте в тишине. Запись можно повторить сколько угодно раз.</p>
+</div>
+
+<div class="pane" id="pCompose">
+<p style="margin:0 0 6px">Нажимайте клавиши — ноты встанут в мелодию по очереди. «Пауза» добавляет тишину, нажатие на ноту в мелодии убирает её.</p>
+<div class="row">
+<label class="l">Инструмент<select id="inst"><option value="bell">Колокольчик</option><option value="piano">Пианино</option><option value="marimba">Маримба</option><option value="flute">Свирель</option><option value="retro">Ретро-телефон</option></select></label>
+<label class="l">Темп<select id="tempo"><option value="0.32">Медленно</option><option value="0.22" selected>Средне</option><option value="0.15">Быстро</option></select></label>
+<label class="l">Повторить<select id="reps"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+</div>
+<div class="pw"><div class="piano" id="piano"></div></div>
+<p class="note" style="margin:0">На телефоне клавиатуру можно прокрутить пальцем вбок.</p>
+<div class="row" style="margin-bottom:8px"><button class="btn o" id="addRest">Пауза</button><button class="btn o" id="undo">↶ Убрать последнюю</button><button class="btn o" id="clr">Очистить</button><button class="btn o" id="demo">Пример мелодии</button></div>
+<div class="seq" id="seq"><span class="note">Мелодия пока пустая</span></div>
+<div class="row" style="margin-top:10px"><button class="btn o" id="playMel">▶ Послушать</button><button class="btn" id="useMel">Сделать рингтон из мелодии →</button></div>
+</div>
+<p class="err" id="err"></p>
+</section>
+
+<section class="card" id="ed" hidden>
+<h2>2. Выберите кусочек и настройте</h2>
+<p class="note" style="margin-top:0">Двигайте жёлтые ручки: левая — начало рингтона, правая — конец. Рингтон лучше делать 15–30 секунд (на iPhone — не длиннее 30 секунд).</p>
+<div class="wave" id="wave"><canvas id="cv"></canvas><div class="shade" id="shL"></div><div class="shade" id="shR"></div><div class="hd s" id="hS"><b id="tS"></b></div><div class="hd e" id="hE"><b id="tE"></b></div><div class="ph" id="ph"></div></div>
+<div class="info"><span>Длина рингтона: <b id="len">0</b> с</span><span>Весь звук: <b id="tot">0</b> с</span></div>
+<div class="row">
+<button class="btn" id="play">▶ Прослушать</button>
+<button class="btn o" id="loop">🔁 По кругу: выкл</button>
+<button class="btn o" id="cut30">Сделать 30 с</button>
+</div>
+<div class="ctrls">
+<div class="tri"><span>Громкость</span><div class="t" id="tVol"><div class="f"></div></div><span class="v" id="vVol"></span></div>
+<div class="tri"><span>Скорость</span><div class="t" id="tSpd"><div class="f"></div></div><span class="v" id="vSpd"></span></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<label class="tg"><input type="checkbox" id="fin" checked> Плавное начало</label>
+<label class="tg"><input type="checkbox" id="fout" checked> Плавный конец</label>
+<label class="tg"><input type="checkbox" id="norm" checked> Выровнять громкость</label>
+<label class="tg"><input type="checkbox" id="rep2"> Повторить кусочек 2 раза</label>
+</div>
+</div>
+</section>
+
+<section class="card" id="ex" hidden>
+<h2>3. Скачайте рингтон</h2>
+<div class="row"><label class="l" style="flex:1 1 240px">Название<input type="text" id="name" value="Мой рингтон" maxlength="60"></label></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="mp3">⬇ Скачать MP3 (Android)</button><button class="btn o" id="wav">⬇ Скачать WAV</button></div>
+<p class="note" id="exMsg"></p>
+<details open><summary>Как поставить на Android</summary><ol class="steps">
+<li>Скачайте MP3 — он сохранится в «Загрузки».</li>
+<li>Откройте «Настройки» → «Звук» → «Рингтон».</li>
+<li>Нажмите «Добавить» или «+» (на некоторых телефонах — «Мои звуки») и выберите скачанный файл.</li>
+<li>Можно поставить на отдельный контакт: «Контакты» → контакт → «Изменить» → «Рингтон».</li></ol></details>
+<details><summary>Как поставить на iPhone</summary><ol class="steps">
+<li>Скачайте MP3 (длина — до 30 секунд).</li>
+<li>Установите бесплатное приложение Apple <b>GarageBand</b>.</li>
+<li>В GarageBand создайте проект «Аудиорекордер», откройте вид дорожек и перетащите туда файл из «Файлы» (значок петли справа вверху).</li>
+<li>Нажмите стрелку слева вверху → «Мои песни». Удерживайте проект → «Поделиться» → «Рингтон» → «Экспортировать».</li>
+<li>Выберите «Использовать звук как…» → «Стандартный рингтон».</li></ol></details>
+</section>
+
+<section class="card">
+<h2>Идеи для своего рингтона</h2>
+<ul class="steps" style="padding-left:20px">
+<li>Внучка поёт «Дедушка, возьми трубку!» — и звонок сразу узнаёшь.</li>
+<li>Свой голос: «Это звонит начальник, лучше ответь» — на рабочий контакт.</li>
+<li>Припев любимой песни — 20 секунд с плавным началом.</li>
+<li>Своя мелодия на колокольчике — ни у кого в мире такой нет.</li>
+</ul>
+<p style="margin:10px 0 0">А какой рингтон сделали бы вы? Расскажите — самую интересную идею опубликуем здесь как главную.</p>
+</section>
+</div>
+
+<script src="/nbn-zerkalo/rington/lame.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let AC=null;const ac=()=>{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+const err=m=>{$('err').textContent=m||''};
+/* tabs */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p));err()});
+
+/* ===== state ===== */
+let buf=null,sel={s:0,e:0},vol=1,spd=1,src=null,loopOn=false,playT0=0,raf=0;
+
+/* ===== load file ===== */
+const drop=$('drop');
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('hov')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('hov')}));
+drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0];if(f)loadFile(f)});
+$('file').onchange=e=>{const f=e.target.files[0];if(f)loadFile(f)};
+async function loadFile(f){err();$('fileMsg').textContent='Открываю «'+f.name+'»…';
+ try{const ab=await f.arrayBuffer();const b=await decode(ab);$('fileMsg').textContent='Готово: «'+f.name+'»';
+  const base=f.name.replace(/\.[^.]+$/,'');$('name').value=base.slice(0,60)||'Мой рингтон';setBuf(b,true)}
+ catch(e){$('fileMsg').textContent='';err('Этот файл не открылся. Попробуйте MP3, M4A или WAV.')}}
+function decode(ab){return new Promise((res,rej)=>{const p=ac().decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)})}
+
+/* ===== record ===== */
+let mr=null,chunks=[],recT=0,recTimer=0,stream=null;
+$('recBtn').onclick=async()=>{err();
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+ catch(e){err('Нет доступа к микрофону. Разрешите его в настройках браузера и попробуйте ещё раз.');return}
+ chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ mr.onstop=async()=>{clearInterval(recTimer);stream.getTracks().forEach(t=>t.stop());$('recBtn').textContent='● Записать заново';$('recState').innerHTML='Обрабатываю…';
+  try{const b=await decode(await new Blob(chunks).arrayBuffer());$('recState').innerHTML='<span style="color:var(--ok)">✓ Записано '+b.duration.toFixed(1)+' с</span>';$('name').value='Мой голос';setBuf(b,true)}
+  catch(e){$('recState').textContent='';err('Запись не получилась, попробуйте ещё раз.')}};
+ mr.start();recT=Date.now();$('recBtn').textContent='■ Остановить';
+ const tick=()=>{const s=(Date.now()-recT)/1000;$('recState').innerHTML='<span class="dot"></span><span id="recTime">'+fmt(s)+'</span>';if(s>=120)mr.stop()};tick();recTimer=setInterval(tick,200)};
+
+/* ===== compose ===== */
+const NAMES=['До','Ре','Ми','Фа','Соль','Ля','Си'],SEMI=[0,2,4,5,7,9,11],BLK=[1,3,6,8,10];
+const piano=$('piano');let melody=[];
+const KEYS=[];for(let o=0;o<2;o++){SEMI.forEach((s,i)=>KEYS.push({m:60+12*o+s,n:NAMES[i]+(o?'²':''),w:1}))}KEYS.push({m:84,n:'До³',w:1});
+const whites=KEYS.length;
+KEYS.forEach((k,i)=>{const d=document.createElement('div');d.className='wk';d.textContent=k.n;d.onpointerdown=e=>{e.preventDefault();hit(d,k.m,k.n)};piano.appendChild(d)});
+for(let o=0;o<2;o++)[[0,1],[1,3],[3,6],[4,8],[5,10]].forEach(([wi,s])=>{const m=60+12*o+s,i=o*7+wi,d=document.createElement('div');d.className='bk';
+ d.style.left=`calc(${(i+1)/whites*100}% - ${100/whites*0.32}%)`;d.style.width=`${100/whites*0.64}%`;
+ const nm=NAMES[wi]+'♯'+(o?'²':'');d.onpointerdown=e=>{e.preventDefault();hit(d,m,nm)};piano.appendChild(d)});
+function hit(el,m,n){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),160);const c=ac();voice(c,c.destination,m,c.currentTime,+$('tempo').value*1.6,$('inst').value);melody.push({m,n});drawSeq()}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function voice(c,dest,m,t,dur,inst){const f=mf(m),g=c.createGain();g.connect(dest);
+ const P={bell:[[1,1],[2.76,.35],[5.4,.15]],piano:[[1,1],[2,.4],[3,.2],[4,.1]],marimba:[[1,1],[4,.25],[10,.05]],flute:[[1,1],[2,.15],[3,.05]],retro:[[1,1]]}[inst];
+ const dec={bell:2.2,piano:1.2,marimba:.45,flute:dur,retro:dur}[inst];
+ P.forEach(([r,a],i)=>{const o=c.createOscillator();o.type=inst==='retro'?'square':'sine';o.frequency.value=f*r;const og=c.createGain();og.gain.value=a*(inst==='retro'?.25:1);o.connect(og);og.connect(g);o.start(t);o.stop(t+dec+.1)});
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+(inst==='flute'?.05:.006));
+ if(inst==='flute'||inst==='retro'){g.gain.setValueAtTime(.32,t+dur*.85);g.gain.linearRampToValueAtTime(0,t+dur)}else g.gain.exponentialRampToValueAtTime(.0005,t+dec)}
+function drawSeq(cur){const s=$('seq');s.innerHTML='';if(!melody.length){s.innerHTML='<span class="note">Мелодия пока пустая</span>';return}
+ melody.forEach((x,i)=>{const c=document.createElement('span');c.className='chip'+(x.m?'':' rest')+(i===cur?' cur':'');c.textContent=x.m?x.n:'пауза';c.title='Убрать';c.onclick=()=>{melody.splice(i,1);drawSeq()};s.appendChild(c)})}
+$('addRest').onclick=()=>{melody.push({m:0});drawSeq()};
+$('undo').onclick=()=>{melody.pop();drawSeq()};
+$('clr').onclick=()=>{melody=[];drawSeq()};
+$('demo').onclick=()=>{const d=[[64,'Ми'],[67,'Соль'],[72,'До²'],[71,'Си'],[67,'Соль'],[0],[64,'Ми'],[65,'Фа'],[67,'Соль'],[69,'Ля'],[67,'Соль'],[0]];melody=d.map(([m,n])=>({m,n}));drawSeq()};
+function schedule(c,dest,t0){const st=+$('tempo').value,inst=$('inst').value,reps=+$('reps').value;let t=t0;
+ for(let r=0;r<reps;r++){melody.forEach(x=>{if(x.m)voice(c,dest,x.m,t,st*1.6,inst);t+=st});t+=st}return t-t0}
+$('playMel').onclick=()=>{if(!melody.length){err('Сначала нажмите несколько клавиш.');return}err();const c=ac();schedule(c,c.destination,c.currentTime+.05)};
+$('useMel').onclick=async()=>{if(!melody.some(x=>x.m)){err('Сначала нажмите несколько клавиш.');return}err();
+ const st=+$('tempo').value,reps=+$('reps').value,len=(melody.length+1)*st*reps+2.4,sr=44100;
+ const oc=new OfflineAudioContext(2,Math.ceil(len*sr),sr);schedule(oc,oc.destination,.02);const b=await oc.startRendering();$('name').value='Моя мелодия';setBuf(b,true)};
+
+/* ===== editor ===== */
+const cv=$('cv'),wave=$('wave');let peaks=null;
+function setBuf(b,reset){stop();buf=b;sel={s:0,e:Math.min(b.duration,30)};$('ed').hidden=false;$('ex').hidden=false;$('tot').textContent=b.duration.toFixed(1);calcPeaks();draw();$('ed').scrollIntoView({behavior:'smooth',block:'start'})}
+function calcPeaks(){const W=1000,d=buf.getChannelData(0),d2=buf.numberOfChannels>1?buf.getChannelData(1):d,step=Math.max(1,Math.floor(d.length/W));peaks=new Float32Array(W);
+ for(let i=0;i<W;i++){let m=0;for(let j=i*step,e=Math.min(d.length,j+step);j<e;j+=4){const v=Math.abs(d[j])+Math.abs(d2[j]);if(v>m)m=v}peaks[i]=m/2}let mx=0;peaks.forEach(v=>mx=Math.max(mx,v));if(mx>0)for(let i=0;i<W;i++)peaks[i]/=mx}
+function draw(){if(!buf)return;const r=wave.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);
+ const n=peaks.length;for(let x=0;x<W;x++){const p=peaks[Math.floor(x/W*n)],h=Math.max(1,p*H*.9),t=x/W*buf.duration;g.fillStyle=(t>=sel.s&&t<=sel.e)?'#e7b75c':'#6b6385';g.fillRect(x,(H-h)/2,1,h)}
+ const ps=sel.s/buf.duration*100,pe=sel.e/buf.duration*100;$('hS').style.left=ps+'%';$('hE').style.left=pe+'%';$('shL').style.cssText=`left:0;width:${ps}%`;$('shR').style.cssText=`left:${pe}%;right:0`;
+ $('tS').textContent=fmt(sel.s);$('tE').textContent=fmt(sel.e);$('len').textContent=((sel.e-sel.s)/spd*($('rep2').checked?2:1)).toFixed(1)}
+addEventListener('resize',draw);
+function fmt(s){s=Math.max(0,s);const m=Math.floor(s/60),x=(s-m*60);return m+':'+(x<10?'0':'')+x.toFixed(1)}
+let drag=null;
+wave.addEventListener('pointerdown',e=>{if(!buf)return;const r=wave.getBoundingClientRect(),t=(e.clientX-r.left)/r.width*buf.duration;drag=Math.abs(t-sel.s)<Math.abs(t-sel.e)?'s':'e';wave.setPointerCapture(e.pointerId);move(e)});
+wave.addEventListener('pointermove',e=>{if(drag)move(e)});
+wave.addEventListener('pointerup',()=>{if(drag){drag=null;if(src)play()}});
+function move(e){const r=wave.getBoundingClientRect();let t=Math.min(buf.duration,Math.max(0,(e.clientX-r.left)/r.width*buf.duration));
+ if(drag==='s')sel.s=Math.min(t,sel.e-.5);else sel.e=Math.max(t,sel.s+.5);sel.s=Math.max(0,sel.s);sel.e=Math.min(buf.duration,sel.e);draw()}
+$('cut30').onclick=()=>{sel.e=Math.min(buf.duration,sel.s+30);draw()};
+['fin','fout','norm','rep2'].forEach(id=>$(id).onchange=()=>{draw();if(src)play()});
+
+/* vertical triangles */
+function tri(el,valEl,min,max,init,fmtv,on){const f=el.querySelector('.f');let v=init;
+ const set=nv=>{v=Math.min(max,Math.max(min,nv));f.style.height=((v-min)/(max-min)*100)+'%';valEl.textContent=fmtv(v);on(v)};
+ const fromY=e=>{const r=el.getBoundingClientRect();set(min+(1-(e.clientY-r.top)/r.height)*(max-min))};
+ el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);fromY(e);el.onpointermove=fromY});
+ el.addEventListener('pointerup',()=>{el.onpointermove=null;if(src)play()});set(init)}
+tri($('tVol'),$('vVol'),0,2,1,v=>Math.round(v*100)+'%',v=>{vol=v});
+tri($('tSpd'),$('vSpd'),.5,1.5,1,v=>v.toFixed(2)+'×',v=>{spd=v;draw()});
+
+/* render selection with effects (shared by play and export) */
+async function render(){const sr=44100,ch=Math.min(2,buf.numberOfChannels),segLen=sel.e-sel.s,reps=$('rep2').checked?2:1,dur=segLen/spd*reps;
+ const oc=new OfflineAudioContext(ch,Math.ceil(dur*sr)+1,sr);
+ for(let r=0;r<reps;r++){const s=oc.createBufferSource();s.buffer=buf;s.playbackRate.value=spd;const g=oc.createGain();s.connect(g);g.connect(oc.destination);
+  const t0=r*segLen/spd,L=segLen/spd,fi=$('fin').checked?Math.min(1.5,L/4):0,fo=$('fout').checked?Math.min(2.5,L/3):0;
+  g.gain.setValueAtTime(fi?0:1,t0);if(fi)g.gain.linearRampToValueAtTime(1,t0+fi);if(fo){g.gain.setValueAtTime(1,t0+L-fo);g.gain.linearRampToValueAtTime(0,t0+L)}
+  s.start(t0,sel.s,segLen)}
+ const out=await oc.startRendering();let k=vol;
+ if($('norm').checked){let m=0;for(let c=0;c<out.numberOfChannels;c++){const d=out.getChannelData(c);for(let i=0;i<d.length;i++){const a=Math.abs(d[i]);if(a>m)m=a}}if(m>0)k=vol*(.95/m)}
+ for(let c=0;c<out.numberOfChannels;c++){const d=out.getChannelData(c);for(let i=0;i<d.length;i++){let x=d[i]*k;d[i]=x>1?1:x<-1?-1:x}}return out}
+
+
+async function play(){stop();const out=await render(),c=ac();src=c.createBufferSource();src.buffer=out;src.loop=loopOn;src.connect(c.destination);src.start();playT0=c.currentTime;$('play').textContent='■ Стоп';
+ const L=out.duration,ph=$('ph');ph.style.display='block';const segLen=sel.e-sel.s,reps=$('rep2').checked?2:1;
+ const tick=()=>{if(!src)return;let el=(c.currentTime-playT0);if(!loopOn&&el>L){stop();return}el%=L;const inSeg=(el*spd)%segLen;ph.style.left=((sel.s+inSeg)/buf.duration*100)+'%';raf=requestAnimationFrame(tick)};tick()}
+function stop(){if(src){try{src.stop()}catch(e){}src=null}cancelAnimationFrame(raf);$('ph').style.display='none';$('play').textContent='▶ Прослушать'}
+$('play').onclick=()=>{if(src)stop();else play()};
+$('loop').onclick=()=>{loopOn=!loopOn;$('loop').textContent='🔁 По кругу: '+(loopOn?'вкл':'выкл');if(src)src.loop=loopOn};
+
+/* ===== export ===== */
+const safe=()=>($('name').value.trim()||'Мой рингтон').replace(/[\\\/:*?"<>|&#']/g,'').replace(/\s+/g,' ').slice(0,60);
+function save(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=safe()+'.'+ext;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+$('wav').onclick=async()=>{$('exMsg').textContent='Готовлю WAV…';const o=await render();save(toWav(o),'wav');$('exMsg').textContent='✓ WAV скачан: '+o.duration.toFixed(1)+' с.'};
+$('mp3').onclick=async()=>{const b=$('mp3');b.disabled=true;$('exMsg').textContent='Готовлю MP3…';await new Promise(r=>setTimeout(r,30));
+ try{const o=await render();save(toMp3(o),'mp3');$('exMsg').textContent='✓ MP3 скачан: '+o.duration.toFixed(1)+' с. Ищите его в «Загрузках».'}
+ catch(e){$('exMsg').textContent='MP3 не получился в этом браузере — скачайте WAV.'}b.disabled=false};
+function i16(d){const o=new Int16Array(d.length);for(let i=0;i<d.length;i++){const s=Math.max(-1,Math.min(1,d[i]));o[i]=s<0?s*32768:s*32767}return o}
+function toMp3(o){const ch=o.numberOfChannels,enc=new lamejs.Mp3Encoder(ch,o.sampleRate,192),L=i16(o.getChannelData(0)),R=ch>1?i16(o.getChannelData(1)):null,parts=[],B=1152;
+ for(let i=0;i<L.length;i+=B){const l=L.subarray(i,i+B),r=R?R.subarray(i,i+B):null;const m=ch>1?enc.encodeBuffer(l,r):enc.encodeBuffer(l);if(m.length)parts.push(new Uint8Array(m))}
+ const e=enc.flush();if(e.length)parts.push(new Uint8Array(e));return new Blob(parts,{type:'audio/mpeg'})}
+function toWav(o){const ch=o.numberOfChannels,sr=o.sampleRate,n=o.length,b=new ArrayBuffer(44+n*ch*2),v=new DataView(b);let p=0;
+ const w=s=>{for(const c of s)v.setUint8(p++,c.charCodeAt(0))},u32=x=>{v.setUint32(p,x,true);p+=4},u16=x=>{v.setUint16(p,x,true);p+=2};
+ w('RIFF');u32(36+n*ch*2);w('WAVE');w('fmt ');u32(16);u16(1);u16(ch);u32(sr);u32(sr*ch*2);u16(ch*2);u16(16);w('data');u32(n*ch*2);
+ const C=[];for(let c=0;c<ch;c++)C.push(o.getChannelData(c));for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const s=Math.max(-1,Math.min(1,C[c][i]));v.setInt16(p,s<0?s*32768:s*32767,true);p+=2}
+ return new Blob([b],{type:'audio/wav'})}
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

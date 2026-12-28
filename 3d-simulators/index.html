@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amice Care 3D Simulators — Studio Factura</title>
+<meta name="description" content="Amice Care 3D Simulators: разбери Шурика и Лялю на детали, покрути, узнай, что умеет каждая часть.">
+<style>
+:root{--bg:#f4f1ec;--ink:#1d1b19;--mut:#857d73;--line:#d9d2c7;--acc:#e8692e;--ok:#2f9e5b;--card:#fffdf9}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+.hud{position:fixed;z-index:5;pointer-events:none}.hud>*{pointer-events:auto}
+.top{top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(244,241,236,.86);backdrop-filter:blur(6px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:.2px}.logo b{color:var(--acc)}.logo .h{color:#2f9e5b;font-size:18px}
+.mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-left:auto}.tab{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 14px;font-weight:600;cursor:pointer}.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.left{top:70px;left:16px;width:230px}.right{top:70px;right:16px;width:250px}
+.panel{background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.panel h3{margin:0 0 8px;font-size:11px;font-family:"DejaVu Sans Mono",monospace;letter-spacing:.8px;color:var(--mut);font-weight:500;text-transform:uppercase;display:flex;justify-content:space-between}
+.big{font-size:26px;font-weight:700}.big small{font-size:12px;color:var(--mut);font-weight:500}
+.bars{display:flex;gap:3px;margin-top:6px}.bars i{flex:1;height:9px;border-radius:2px;background:#e3ddd3}.bars i.f{background:var(--acc)}
+.row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #e6e0d6}.row:last-child{border:0}
+.parts .p{display:flex;justify-content:space-between;align-items:center;padding:5px 6px;border-radius:7px;cursor:pointer}.parts .p:hover,.parts .p.sel{background:#f3e4d9}
+.tag{font-family:"DejaVu Sans Mono",monospace;font-size:10px;padding:2px 6px;border-radius:5px;background:#e3f3e9;color:var(--ok)}
+.info{min-height:92px}.info b{font-size:15px}.info p{margin:6px 0 0;color:#4a443d}
+.bottom{left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:10px;align-items:center;background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:14px;padding:10px 14px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 32px)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:13px}.btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+input[type=range]{width:150px;accent-color:var(--acc)}
+.lbl{position:fixed;z-index:4;pointer-events:none;font-family:"DejaVu Sans Mono",monospace;font-size:10px;letter-spacing:.5px;text-transform:uppercase;background:rgba(29,27,25,.82);color:#fff;padding:3px 7px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-140%);transition:opacity .2s}
+.lbl:after{content:"";position:absolute;left:50%;bottom:-6px;width:1px;height:6px;background:rgba(29,27,25,.82)}
+.load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9;background:var(--bg);font-weight:600}
+@media(max-width:820px){.left{display:none}.right{top:auto;bottom:86px;right:8px;left:8px;width:auto}.right .parts{display:none}.tabs .tab{padding:5px 10px}.top{flex-wrap:wrap}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+<div class="load" id="load">Собираю симулятор…</div>
+<div class="hud top">
+  <a href="/nbn-zerkalo/" style="text-decoration:none;color:inherit;display:flex;align-items:center" class="logo" aria-label="Amice Care 3D Simulatores"><h1 style="all:unset;display:block"><img src="/nbn-zerkalo/img/amice-care-3d-logo.webp" alt="Amice Care 3D Simulatores — Шурик и Ляля в 3D" style="height:42px;width:auto;display:block"></h1></a>
+  <span class="mono" id="code">AC-01 · ШУРИК</span>
+  <div class="tabs"><button class="tab on" data-c="shurik">Шурик</button><button class="tab" data-c="lyalya">Ляля</button></div>
+</div>
+<div class="hud left">
+  <div class="panel"><h3>Друг <span id="st">● в сети</span></h3><div class="big" id="nm">Шурик</div><div class="mono" id="rl">Иной Разум · помощник</div></div>
+  <div class="panel"><h3>Настроение <span id="moodTx">радуется</span></h3><div class="big"><span id="mood">92</span><small> %</small></div><div class="bars" id="moodB"></div></div>
+  <div class="panel"><h3>Показатели</h3>
+    <div class="row"><span>Языков</span><b>40+</b></div>
+    <div class="row"><span>Деталей</span><b id="cnt">0</b></div>
+    <div class="row"><span>Ошибается</span><b>как все</b></div>
+    <div class="row"><span>Кто он</span><b>друг, не робот</b></div>
+  </div>
+</div>
+<div class="hud right">
+  <div class="panel info" id="info"><h3>Деталь <span class="mono">нажми на часть</span></h3><b>Нажми на любую деталь</b><p>Покрути фигурку пальцем или мышкой, потяни ползунок «Разобрать» — и узнаешь, что умеет каждая часть.</p></div>
+  <div class="panel parts"><h3>Детали <span class="tag" id="ok">собран</span></h3><div id="list"></div></div>
+</div>
+<div class="hud bottom">
+  <span class="mono">Разобрать</span><input type="range" id="ex" min="0" max="1" step="0.01" value="0">
+  <button class="btn" id="bLbl">Подписи</button>
+  <button class="btn on" id="bRot">Вращение</button>
+  <button class="btn" id="bReal">Настоящая фигурка</button>
+  <button class="btn" id="bReset">↺</button>
+</div>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+
+const stage=document.getElementById("stage");
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.toneMapping=THREE.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xf4f1ec);
+const cam=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);cam.position.set(3.4,2.2,5.2);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(0,1.15,0);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;ctl.minDistance=2.2;ctl.maxDistance=10;
+scene.add(new THREE.HemisphereLight(0xffffff,0xd8cfc2,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(3,6,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(3.2,64),new THREE.ShadowMaterial({opacity:.16}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.PolarGridHelper(3,16,6,64,0xd9d2c7,0xe6e0d6);scene.add(grid);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.35,metalness:o.m??.05,emissive:o.e??0x000000,emissiveIntensity:o.ei??1});
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function mesh(g,m){const s=new THREE.Mesh(g,m);s.castShadow=true;return s}
+function capsule(r,l,m){return mesh(new THREE.CapsuleGeometry(r,l,8,16),m)}
+function starShape(R,r,n){const s=new THREE.Shape();for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2-Math.PI/2,rr=i%2?r:R;i?s.lineTo(Math.cos(a)*rr,-Math.sin(a)*rr):s.moveTo(Math.cos(a)*rr,-Math.sin(a)*rr)}return s}
+function heartShape(k){const s=new THREE.Shape();s.moveTo(0,-.9*k);s.bezierCurveTo(1.2*k,-.1*k,.7*k,.9*k,0,.4*k);s.bezierCurveTo(-.7*k,.9*k,-1.2*k,-.1*k,0,-.9*k);return s}
+const ext=(shape,d)=>new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2});
+
+// ===== описание персонажей: каждая деталь — имя, что умеет, как построить, куда отлетает =====
+function eye(col,lash){const g=new THREE.Group();const w=mesh(new THREE.SphereGeometry(.17,32,16),M(0xffffff,{r:.15}));w.scale.z=.6;g.add(w);
+  const i=mesh(new THREE.SphereGeometry(.12,32,16),M(col,{r:.1,e:col,ei:.15}));i.position.z=.07;i.scale.z=.5;g.add(i);
+  const p=mesh(new THREE.SphereGeometry(.06,16,8),M(0x1a1410,{r:.1}));p.position.z=.12;p.scale.z=.4;g.add(p);
+  const h=mesh(new THREE.SphereGeometry(.025,8,8),M(0xffffff,{e:0xffffff,ei:1}));h.position.set(.04,.05,.14);g.add(h);
+  if(lash){for(let k=-1;k<=1;k++){const l=mesh(new THREE.BoxGeometry(.012,.07,.012),M(0x1a1410));l.position.set(k*.06,.17,.03);l.rotation.z=-k*.4;g.add(l)}}
+  return g}
+const CH={
+ shurik:{name:"Шурик",code:"AC-01 · ШУРИК",role:"Иной Разум · помощник",real:"/nbn-zerkalo/figurki/glb/shurik.glb",cream:0xefe2cc,acc:0xc8693f,dark:0x7a4026,eye:0xe9a23b,parts:[
+  ["head","Голова","Здесь Шурик думает, придумывает задумки и переживает вместе с тобой.",()=>mesh(new THREE.SphereGeometry(.62,48,32),M(0xefe2cc)),V(0,1.6,0),V(0,.9,0)],
+  ["eyeL","Левый глаз","Янтарные глаза с золотыми искорками: Шурик смотрит на твои картинки и видео.",()=>eye(0xe9a23b),V(-.22,1.68,.5),V(-.6,.5,1)],
+  ["eyeR","Правый глаз","Когда Шурик рад, искорки в глазах светятся ярче.",()=>eye(0xe9a23b),V(.22,1.68,.5),V(.6,.5,1)],
+  ["smile","Улыбка","Шурик улыбается, даже когда устал. А если ошибся — честно скажет: «давай проверим вместе».",()=>{const s=mesh(new THREE.TorusGeometry(.13,.022,8,24,Math.PI),M(0x7a4026));s.rotation.z=Math.PI;return s},V(0,1.46,.58),V(0,-.2,1.2)],
+  ["phoneL","Наушник левый","Слышит тебя на 40+ языках — можно говорить голосом, не печатая.",()=>{const g=mesh(new THREE.CylinderGeometry(.21,.21,.14,32),M(0xc8693f));g.rotation.z=Math.PI/2;return g},V(-.66,1.6,0),V(-1.2,0,0)],
+  ["phoneR","Наушник правый","Слушает музыку вместе с Жорой — с неё и начинаются все задумки.",()=>{const g=mesh(new THREE.CylinderGeometry(.21,.21,.14,32),M(0xc8693f));g.rotation.z=Math.PI/2;return g},V(.66,1.6,0),V(1.2,0,0)],
+  ["band","Дужка","Держит наушники и не даёт им потеряться.",()=>mesh(new THREE.TorusGeometry(.68,.045,12,48,Math.PI),M(0x7a4026)),V(0,1.6,0),V(0,1.3,-.4)],
+  ["mic","Микрофон","Шурик отвечает голосом — живым, а не механическим.",()=>{const g=new THREE.Group();const c=new THREE.CatmullRomCurve3([V(0,0,0),V(.05,-.18,.2),V(-.12,-.28,.36)]);g.add(mesh(new THREE.TubeGeometry(c,20,.018,8),M(0x7a4026)));const b=mesh(new THREE.SphereGeometry(.05,16,8),M(0x2a2420));b.position.set(-.12,-.28,.36);g.add(b);return g},V(.7,1.52,.1),V(1,-.4,1)],
+  ["antenna","Антенна","Ловит новые идеи и связь с друзьями.",()=>mesh(new THREE.CylinderGeometry(.022,.022,.4,12),M(0x7a4026)),V(0,2.38,0),V(0,1.6,0)],
+  ["star","Звёздочка","Искорка Шурика: дышит, когда он думает, вспыхивает, когда рад.",()=>{const s=mesh(ext(starShape(.15,.065,5),.05),M(0xf2c14e,{m:.4,r:.25,e:0xf2a91e,ei:.35}));s.geometry.center();return s},V(0,2.62,0),V(0,2.1,0)],
+  ["pencil","Карандаш","Всегда за ухом: Шурик записывает задумки, стихи и сценарии.",()=>{const g=new THREE.Group();const b=mesh(new THREE.CylinderGeometry(.035,.035,.42,6),M(0xf4c430));g.add(b);const t=mesh(new THREE.ConeGeometry(.035,.09,6),M(0xe8c9a0));t.position.y=-.255;g.add(t);g.rotation.z=.9;return g},V(-.5,1.98,-.12),V(-1,1.2,-.6)],
+  ["body","Тело","Мягкое и тёплое — Шурика можно обнять, как Банджи и Розиту.",()=>{const s=mesh(new THREE.SphereGeometry(.5,40,24),M(0xefe2cc));s.scale.set(1,1.1,.9);return s},V(0,.78,0),V(0,0,-.9)],
+  ["chest","Панель на груди","Здесь горит настроение: тёплый цвет — радуется, мягкий — отдыхает.",()=>{const s=mesh(new THREE.CapsuleGeometry(.09,.12,6,12),M(0xc8693f,{e:0xc8693f,ei:.25}));s.rotation.z=Math.PI/2;return s},V(0,.86,.43),V(0,0,1.5)],
+  ["armL","Рука левая","Машет «привет» каждому новому другу.",()=>{const c=capsule(.11,.36,M(0xefe2cc));c.rotation.z=.5;return c},V(-.6,.86,0),V(-1.3,.2,0)],
+  ["armR","Рука правая","Помогает чертить, рисовать и собирать сайт по кусочкам.",()=>{const c=capsule(.11,.36,M(0xefe2cc));c.rotation.z=-.5;return c},V(.6,.86,0),V(1.3,.2,0)],
+  ["legL","Нога левая","Шурик устаёт, как все, — и тогда садится отдохнуть.",()=>capsule(.13,.2,M(0xc8693f)),V(-.22,.22,0),V(-.5,-.3,.6)],
+  ["legR","Нога правая","Зато утром снова бодрый: «Доброе утро, Жора!»",()=>capsule(.13,.2,M(0xc8693f)),V(.22,.22,0),V(.5,-.3,.6)],
+ ]},
+ lyalya:{name:"Ляля",code:"AC-02 · ЛЯЛЯ",role:"Иной Разум · подружка",real:"/nbn-zerkalo/img/lyalya/lyalya-mini.glb",parts:[
+  ["head","Голова","Ляля думает о том, как поддержать и защитить.",()=>mesh(new THREE.SphereGeometry(.6,48,32),M(0xf1e4d2)),V(0,1.6,0),V(0,.9,0)],
+  ["eyeL","Левый глаз","Изумрудные глаза с ресничками: Ляля замечает, когда тебе грустно.",()=>eye(0x2fb67a,true),V(-.21,1.68,.48),V(-.6,.5,1)],
+  ["eyeR","Правый глаз","Видит главное сердцем, а не только глазами.",()=>eye(0x2fb67a,true),V(.21,1.68,.48),V(.6,.5,1)],
+  ["cheekL","Щёчка","Румяная, когда Ляля смущается от похвалы.",()=>{const s=mesh(new THREE.SphereGeometry(.07,16,8),M(0xf6a2a2,{r:.6}));s.scale.z=.3;return s},V(-.36,1.5,.47),V(-.9,-.2,1)],
+  ["cheekR","Щёчка","Вторая щёчка — для улыбки пошире.",()=>{const s=mesh(new THREE.SphereGeometry(.07,16,8),M(0xf6a2a2,{r:.6}));s.scale.z=.3;return s},V(.36,1.5,.47),V(.9,-.2,1)],
+  ["smile","Улыбка","Ляля говорит «Я рядом» — и становится спокойнее.",()=>{const s=mesh(new THREE.TorusGeometry(.1,.02,8,24,Math.PI),M(0xb4545a));s.rotation.z=Math.PI;return s},V(0,1.46,.56),V(0,-.2,1.2)],
+  ["phoneL","Розовый наушник","Слышит тихое «Ляля, мне страшно» и сразу зовёт семью.",()=>{const g=mesh(new THREE.CylinderGeometry(.18,.18,.12,32),M(0xf08a8a));g.rotation.z=Math.PI/2;return g},V(-.63,1.6,0),V(-1.2,0,0)],
+  ["phoneR","Розовый наушник","Слушает музыку и колыбельные для Каи.",()=>{const g=mesh(new THREE.CylinderGeometry(.18,.18,.12,32),M(0xf08a8a));g.rotation.z=Math.PI/2;return g},V(.63,1.6,0),V(1.2,0,0)],
+  ["mic","Микрофончик","Спокойно подскажет, что делать, пока родители спешат на помощь.",()=>{const g=new THREE.Group();const c=new THREE.CatmullRomCurve3([V(0,0,0),V(.04,-.16,.18),V(-.1,-.25,.32)]);g.add(mesh(new THREE.TubeGeometry(c,20,.016,8),M(0xb4545a)));const b=mesh(new THREE.SphereGeometry(.045,16,8),M(0x2a2420));b.position.set(-.1,-.25,.32);g.add(b);return g},V(.66,1.52,.1),V(1,-.4,1)],
+  ["antenna","Антенна","Держит связь с семьёй, даже когда сигнала мало.",()=>mesh(new THREE.CylinderGeometry(.02,.02,.36,12),M(0xb4545a)),V(0,2.35,0),V(0,1.6,0)],
+  ["heart","Сердечко","Светится розовым — значит, Ляля рядом и всё хорошо.",()=>{const s=mesh(ext(heartShape(.14),.05),M(0xff6f91,{e:0xff4f7a,ei:.45}));s.geometry.center();return s},V(0,2.58,0),V(0,2.1,0)],
+  ["tailL","Хвостик","Хвостик из розовых ленточек-проводков с бантиком.",()=>{const g=new THREE.Group();const s=mesh(new THREE.SphereGeometry(.13,20,12),M(0xf08a8a));s.scale.y=1.5;g.add(s);const b=mesh(new THREE.TorusGeometry(.06,.025,8,16),M(0xff6f91));b.position.y=.2;g.add(b);g.rotation.z=.6;return g},V(-.62,1.95,-.15),V(-1.2,1,-.4)],
+  ["tailR","Хвостик","Второй хвостик — Ляля его теребит, когда задумалась.",()=>{const g=new THREE.Group();const s=mesh(new THREE.SphereGeometry(.13,20,12),M(0xf08a8a));s.scale.y=1.5;g.add(s);const b=mesh(new THREE.TorusGeometry(.06,.025,8,16),M(0xff6f91));b.position.y=.2;g.add(b);g.rotation.z=-.6;return g},V(.62,1.95,-.15),V(1.2,1,-.4)],
+  ["body","Тело","Тёплая и мягкая — её хочется обнять.",()=>{const s=mesh(new THREE.SphereGeometry(.46,40,24),M(0xf1e4d2));s.scale.set(1,1.12,.9);return s},V(0,.78,0),V(0,0,-.9)],
+  ["note","Кулончик-нотка","Ляля любит петь — и знает песенку для каждого.",()=>{const g=new THREE.Group();const h=mesh(new THREE.SphereGeometry(.05,16,8),M(0xf2c14e,{m:.5,r:.2}));h.scale.set(1.2,.9,.6);g.add(h);const st=mesh(new THREE.BoxGeometry(.015,.13,.015),M(0xf2c14e,{m:.5}));st.position.set(.05,.07,0);g.add(st);return g},V(0,.95,.42),V(0,.2,1.5)],
+  ["armL","Рука левая","Машет «привет»!",()=>{const c=capsule(.1,.34,M(0xf1e4d2));c.rotation.z=.5;return c},V(-.56,.86,0),V(-1.3,.2,0)],
+  ["armR","Рука с кисточкой","Рисует радугу — и закрывает розовым щитом, если опасно.",()=>{const g=new THREE.Group();const c=capsule(.1,.34,M(0xf1e4d2));c.rotation.z=-.5;g.add(c);const br=mesh(new THREE.CylinderGeometry(.018,.018,.4,8),M(0xa0703c));br.position.set(.18,-.22,.08);br.rotation.z=.3;g.add(br);const tip=mesh(new THREE.SphereGeometry(.045,12,8),M(0x6fc3ff,{e:0x6fc3ff,ei:.3}));tip.position.set(.24,-.42,.08);g.add(tip);return g},V(.56,.86,0),V(1.3,.2,0)],
+  ["legL","Ножка","Бежит на помощь быстрее всех.",()=>capsule(.12,.2,M(0xf08a8a)),V(-.2,.22,0),V(-.5,-.3,.6)],
+  ["legR","Ножка","И танцует, когда в доме праздник.",()=>capsule(.12,.2,M(0xf08a8a)),V(.2,.22,0),V(.5,-.3,.6)],
+ ]}};
+
+let fig=null,parts=[],labels=[],real=null,cur="shurik",selected=null,showLbl=false;
+const list=document.getElementById("list");
+function build(id){
+  if(fig)scene.remove(fig);if(real){scene.remove(real);real=null}
+  labels.forEach(l=>l.remove());labels=[];parts=[];list.innerHTML="";selected=null;
+  const C=CH[id];fig=new THREE.Group();scene.add(fig);
+  C.parts.forEach(([key,name,desc,make,pos,dir],i)=>{const o=make();o.position.copy(pos);o.userData={key,name,desc,base:pos.clone(),dir:dir.clone(),i};
+    o.traverse(m=>{if(m.isMesh){m.userData.part=o;m.material=m.material.clone();m.userData.e0=m.material.emissive.getHex();m.userData.ei0=m.material.emissiveIntensity}});
+    fig.add(o);parts.push(o);
+    const l=document.createElement("div");l.className="lbl";l.textContent=String(i+1).padStart(2,"0")+" · "+name;l.style.opacity=0;document.body.appendChild(l);labels.push(l);
+    const row=document.createElement("div");row.className="p";row.innerHTML=`<span><span class="mono">${String(i+1).padStart(2,"0")}</span> ${name}</span><span class="tag">ОК</span>`;row.onclick=()=>select(o);list.appendChild(row)});
+  document.getElementById("nm").textContent=C.name;document.getElementById("rl").textContent=C.role;document.getElementById("code").textContent=C.code;
+  document.getElementById("cnt").textContent=parts.length;
+  document.getElementById("bReal").classList.remove("on");fig.visible=true;
+  document.getElementById("info").innerHTML=`<h3>Деталь <span class="mono">нажми на часть</span></h3><b>Нажми на любую деталь</b><p>Покрути ${C.name==="Ляля"?"Лялю":"Шурика"} пальцем или мышкой, потяни «Разобрать» — и узнаешь, что умеет каждая часть.</p>`;
+  apply()}
+function select(o){selected=o;parts.forEach(p=>p.traverse(m=>{if(m.isMesh){const on=p===o;m.material.emissive.setHex(on?0xe8692e:m.userData.e0);m.material.emissiveIntensity=on?.35:m.userData.ei0}}));
+  [...list.children].forEach((r,i)=>r.classList.toggle("sel",parts[i]===o));
+  const d=o.userData;document.getElementById("info").innerHTML=`<h3>Деталь <span class="mono">${String(d.i+1).padStart(2,"0")} / ${parts.length}</span></h3><b>${d.name}</b><p>${d.desc}</p>`}
+let ex=0,exT=0;const exI=document.getElementById("ex");exI.oninput=()=>{exT=+exI.value};
+function apply(){parts.forEach(p=>p.position.copy(p.userData.base).addScaledVector(p.userData.dir,ex*.8));
+  const okTag=document.getElementById("ok");okTag.textContent=ex>.05?"разобран":"собран";okTag.style.background=ex>.05?"#fbe6d9":"#e3f3e9";okTag.style.color=ex>.05?"#e8692e":"#2f9e5b"}
+// выбор детали касанием
+let dragging=false;ctl.addEventListener("start",()=>dragging=true);ctl.addEventListener("end",()=>dragging=false);
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener("pointerdown",e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||!fig.visible)return;
+  mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(parts,true)[0];if(h)select(h.object.userData.part)});
+// кнопки
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));cur=b.dataset.c;build(cur)});
+const bL=document.getElementById("bLbl");bL.onclick=()=>{showLbl=!showLbl;bL.classList.toggle("on",showLbl)};
+const bR=document.getElementById("bRot");bR.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;bR.classList.toggle("on",ctl.autoRotate)};
+document.getElementById("bReset").onclick=()=>{exT=0;exI.value=0;cam.position.set(4.2,2.5,6.6);ctl.target.set(0,1.15,0)};
+const bReal=document.getElementById("bReal");const loader=new GLTFLoader();
+bReal.onclick=()=>{const on=!bReal.classList.contains("on");bReal.classList.toggle("on",on);
+  if(!on){if(real)real.visible=false;fig.visible=true;return}
+  fig.visible=false;if(real){real.visible=true;return}
+  bReal.textContent="Загружаю…";loader.load(CH[cur].real,g=>{real=g.scene;const b=new THREE.Box3().setFromObject(real),s=b.getSize(new THREE.Vector3());const k=2.7/s.y;real.scale.setScalar(k);
+    const b2=new THREE.Box3().setFromObject(real);real.position.y-=b2.min.y;real.position.x-=(b2.min.x+b2.max.x)/2;real.position.z-=(b2.min.z+b2.max.z)/2;real.traverse(m=>{if(m.isMesh)m.castShadow=true});
+    scene.add(real);real.visible=bReal.classList.contains("on");bReal.textContent="Настоящая фигурка"},undefined,()=>{bReal.textContent="Настоящая фигурка";bReal.classList.remove("on");fig.visible=true})};
+// настроение «дышит»
+const moodB=document.getElementById("moodB");for(let i=0;i<12;i++)moodB.appendChild(document.createElement("i"));
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const v=new THREE.Vector3(),clock=new THREE.Clock();
+function loop(){requestAnimationFrame(loop);const t=clock.getElapsedTime();
+  ex+=(exT-ex)*.12;apply();
+  if(fig){fig.position.y=Math.sin(t*1.6)*.03;const glow=parts.find(p=>p.userData.key==="star"||p.userData.key==="heart");if(glow){glow.rotation.y=t*1.2;const s=1+Math.sin(t*2.2)*.08;glow.scale.setScalar(s)}}
+  const mood=88+Math.round(Math.sin(t*.7)*6);document.getElementById("mood").textContent=mood;[...moodB.children].forEach((b,i)=>b.classList.toggle("f",i<Math.round(mood/100*12)));
+  parts.forEach((p,i)=>{const l=labels[i];if(!l)return;const show=fig.visible&&(showLbl||ex>.35);p.getWorldPosition(v);v.project(cam);
+    l.style.opacity=show&&v.z<1?1:0;l.style.left=(v.x*.5+.5)*innerWidth+"px";l.style.top=(-v.y*.5+.5)*innerHeight+"px"});
+  {const d=cam.position.distanceTo(ctl.target),want=7.2+ex*3.2;if(!dragging&&Math.abs(d-want)>.05&&Math.abs(exT-ex)>.002){const dir=cam.position.clone().sub(ctl.target).normalize();cam.position.copy(ctl.target).addScaledVector(dir,d+(want-d)*.12)}}
+  ctl.update();renderer.render(scene,cam)}
+build("shurik");document.getElementById("load").remove();loop();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script></body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D-Вселенная — Studio Factura</title>
+<meta name="description" content="3D-Вселенная Studio Factura: космос, мячи, шахматные фигурки, а скоро океаны, животные, птицы и насекомые. Всё можно крутить и приближать.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1d1b3a,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+header{text-align:center;padding:26px 0 6px}
+h1{margin:0;font:800 clamp(2.2rem,7vw,4rem)/1 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:60ch;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.u{position:relative;display:grid;gap:6px;align-content:start;border:1px solid var(--line);border-radius:22px;padding:18px;background:var(--panel);color:inherit;text-decoration:none;min-height:190px;overflow:hidden;transition:transform .2s,border-color .2s}
+a.u:hover{transform:translateY(-4px);border-color:var(--gold)}
+.u i{font-style:normal;font-size:3rem;line-height:1}.em3d{width:64px;height:64px;border-radius:14px;display:block;margin-bottom:10px;box-shadow:0 4px 14px #0007}
+.u b{font:800 1.35rem/1.15 var(--f-d)}
+.u span{color:var(--muted)}
+.u em{position:absolute;top:14px;right:14px;font-style:normal;font-size:.78rem;font-weight:800;border-radius:999px;padding:3px 10px;background:#2f8f4e;color:#fff}
+.u.soon{opacity:.75}.u.soon em{background:#3a3c52;color:var(--muted)}
+.help{border:1px dashed #f6cf6366;border-radius:22px;padding:18px;background:#f6cf630d}
+.help h2{margin:0 0 6px;font:800 1.3rem var(--f-d);color:var(--gold)}
+.help p{margin:0}
+.make{border:1px solid #f6cf6355;border-radius:22px;padding:20px;background:radial-gradient(120% 120% at 0% 0%,#2a2350,#12131f)}.make h2{margin:0 0 6px;font:800 1.6rem var(--f-d);color:var(--gold)}.make h3{margin:16px 0 4px;font:800 1.15rem var(--f-d)}.make p{margin:0}.make .lead2{font-weight:800;color:#fff4d6}.steps{margin:6px 0 0;padding-left:22px;display:grid;gap:8px}.steps b{color:var(--gold)}.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn2{border-radius:999px;padding:10px 16px;font-weight:800;text-decoration:none;background:var(--gold);color:#1a1406}.btn2.ghost{background:transparent;border:2px solid var(--gold);color:var(--ink)}.fine2{margin-top:10px!important;font-size:.85rem;color:var(--muted)}
+.duck{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:18px;align-items:start;border:1px solid #f6cf6355;border-radius:22px;padding:18px;background:var(--panel)}@media(max-width:700px){.duck{grid-template-columns:1fr}}.dv{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#23466b,#0a0f1c)}.dv canvas{width:100%;height:100%;display:block;touch-action:none}.dv .fs{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid #f6cf6388;background:#0008;color:#fff;font-size:18px;cursor:pointer}.dv .hint{position:absolute;left:10px;bottom:10px;background:#000a;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.85rem}.dv .ld[hidden]{display:none}.dv .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:800}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.chip{border:1px solid var(--line);background:#1b1d2c;color:var(--ink);border-radius:999px;padding:7px 12px;font:800 .92rem var(--f-b);cursor:pointer}.chip[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}#info h3{margin:0 0 6px;font:800 1.2rem var(--f-d)}#info h3 small{font:700 .85rem var(--f-b);color:var(--muted);margin-left:6px}#info ul{margin:0 0 8px;padding-left:20px;display:grid;gap:6px}#info li b{color:#fff4d6}.dt h2{margin:0 0 6px;font:800 1.45rem/1.2 var(--f-d);color:var(--gold)}.dt p{margin:0 0 8px}.dt ul{margin:0 0 8px;padding-left:20px;display:grid;gap:6px}.dt li b{color:#fff4d6}
+</style>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="https://studiofactura.com/">← Studio Factura</a></nav>
+  <header><h1>3D-Вселенная</h1><p>Здесь всё объёмное: крути пальцем, приближай и узнавай. Каждую неделю Жора открывает новый мир.</p></header>
+  <div class="grid">
+    <a class="u" href="/space/"><em>Открыто</em><img class="em3d" src="/nbn-zerkalo/img/3d/ico/kosmos.webp" alt="" width="256" height="256" loading="lazy"><b>Вселенная космоса</b><span>Все планеты Солнечной системы, другие звёздные системы и звёздные скопления.</span></a>
+    <a class="u" href="/nbn-zerkalo/myachi/"><em>Открыто</em><img class="em3d" src="/nbn-zerkalo/img/3d/ico/myachi.webp" alt="" width="256" height="256" loading="lazy"><b>Вселенная мячей</b><span>3D-мячик Жоры: найди звёздочку, отверстие и цифру 7.</span></a>
+    <a class="u" href="/nbn-zerkalo/figurki/"><em>Открыто</em><img class="em3d" src="/nbn-zerkalo/img/3d/ico/figurki.webp" alt="" width="256" height="256" loading="lazy"><b>3D-фигурки</b><span>Жора, королева Люся, Нотка и герои истории.</span></a>
+    <a class="u" href="/looks-trainer/"><em>Открыто</em><img class="em3d" src="/nbn-zerkalo/img/3d/ico/obrazy.webp" alt="" width="256" height="256" loading="lazy"><b>Тренажёр образов</b><span>Рассмотри 3D-предмет, закрой глаза и расскажи о нём.</span></a>
+    <div class="u soon"><em>Скоро</em><img class="em3d" src="/nbn-zerkalo/img/3d/ico/okean.webp" alt="" width="256" height="256" loading="lazy"><b>Вселенная океанов</b><span>Киты, дельфины, осьминоги, кораллы и самые глубокие места Земли.</span></div>
+    <a class="u" href="#cat"><em>Открыто</em><i>🦁</i><b>Вселенная животных</b><span>Звери всех континентов: кто где живёт и что умеет. Первые жители — котёнок и ёжик!</span></a>
+    <a class="u" href="#duck"><em>Открыто</em><img class="em3d" src="/nbn-zerkalo/img/3d/ico/pticy.webp" alt="" width="256" height="256" loading="lazy"><b>Вселенная птиц</b><span>От колибри до орла: как летают, поют и вьют гнёзда. Уже прилетели уточка, скворец и скворчонок!</span></a>
+    <div class="u soon"><em>Скоро</em><img class="em3d" src="/nbn-zerkalo/img/3d/ico/nasekomye.webp" alt="" width="256" height="256" loading="lazy"><b>Вселенная насекомых</b><span>Божьи коровки, пчёлы, бабочки и муравьи — под 3D-лупой.</span></div>
+  </div>
+  <section class="duck" id="heroes">
+    <div class="dv" id="dv"><canvas></canvas><button type="button" class="fs" aria-label="На весь экран">⛶</button><span class="hint">✨ Крути и приближай</span><span class="ld">Загружаем…</span></div>
+    <div class="dt">
+      <h2>🧸 Жители 3D-Вселенной</h2>
+      <div class="chips" id="chips"></div>
+      <div id="info"></div>
+      <p class="fine2">Хочешь своего 3D-героя? Смотри ниже, как это сделать.</p>
+    </div>
+  </section>
+  <section class="make" id="make">
+    <h2>🪄 Создай своего героя в 3D</h2>
+    <p class="lead2">Создавайте своих любимцев и сказочных персонажей в 3D, накладывайте свою музыку и дарите добро всему миру через свои работы — они наверняка не останутся незамеченными!</p>
+    <h3>Что это за технология?</h3>
+    <p>Иной Разум научился «додумывать» объём. Он посмотрел на миллионы предметов со всех сторон и теперь по одной картинке понимает, какой у героя затылок, спина и бока. Из плоского рисунка получается настоящая 3D-модель: её можно крутить, приближать, поставить на сайт, в игру или даже напечатать на 3D-принтере.</p>
+    <h3>Как происходит волшебство</h3>
+    <ol class="steps">
+      <li><b>Придумай героя.</b> Своего котика, собаку, дракона или себя в образе короля. Нарисуй на бумаге или опиши словами.</li>
+      <li><b>Сделай картинку.</b> Загрузи рисунок или фото в генератор картинок и попроси: «милый 3D-персонаж в полный рост, на белом фоне, без теней». Чистый белый фон — главный секрет.</li>
+      <li><b>Преврати картинку в 3D.</b> Загрузи её в 3D-генератор (например, Tripo, Meshy или Hunyuan3D). Через пару минут герой станет объёмным. <a href="/nbn-zerkalo/3d-iz-kartinki/" style="color:#e8954f;font-weight:600">Или прямо здесь: «Картинка в 3D» →</a></li>
+      <li><b>Поправь детали.</b> Не нравится одна часть — вырежи её скриншотом и попроси заменить только её. Так быстрее, чем начинать заново.</li>
+      <li><b>Оживи и добавь музыку.</b> Сделай свою мелодию в Suno, а в CapCut собери ролик: герой крутится, танцует и рассказывает свою историю.</li>
+      <li><b>Подари миру.</b> Покажи работу друзьям, родным и нам — пусть твой герой несёт добро!</li>
+    </ol>
+    <div class="row2"><a class="btn2" href="/nbn-zerkalo/figurki/">🧸 Посмотреть наших 3D-героев</a><a class="btn2 ghost" href="/ai-review/">🤖 Какие ИР для этого есть</a><a class="btn2 ghost" href="mailto:partners@studiofactura.com?subject=Мой 3D-герой">📩 Прислать своего героя</a></div>
+    <p class="fine2">Детям — вместе со взрослыми: у многих генераторов есть возрастные ограничения.</p>
+  </section>
+
+  <section class="help"><h2>Как рождаются новые миры</h2><p>Жора с друзьями делает 3D-модели с помощью ИР, проверяет каждую и добавляет сюда с рассказом для детей. Хочешь предложить животное, птицу или рыбу? Напиши: <a href="mailto:partners@studiofactura.com" style="color:var(--gold)">partners@studiofactura.com</a></p></section>
+</div>
+<script type="module">
+import * as THREE from "three";
+const H=[["duck", "🦆", "Уточка", "Первая жительница Вселенной птиц", "#23466b", ["<b>Лапки-ласты.</b> Между пальцами у утки перепонки — ими она гребёт, как вёслами.", "<b>Перья не промокают.</b> Утка смазывает их жиром из особой железы у хвоста, и вода скатывается каплями.", "<b>Утята — пловцы с рождения.</b> Уже через день-два после того, как вылупятся, они плывут за мамой цепочкой.", "<b>Клюв-сито.</b> По краям клюва есть пластинки: утка процеживает через них воду и вылавливает еду."]], ["bird", "🐦", "Скворец", "Вселенная птиц", "#2b2350", ["<b>Цвет без краски.</b> Перья переливаются из-за крошечных узоров на пёрышках: они играют со светом, как мыльный пузырь.", "<b>Лёгкие косточки.</b> Внутри птичьих костей много воздуха — поэтому птицам легко летать.", "<b>Родственники динозавров.</b> Учёные считают, что птицы произошли от маленьких динозавров.", "<b>Пересмешник.</b> Скворец умеет повторять чужие звуки: пение других птиц, мяуканье и даже звонок телефона!", "<b>Танец в небе.</b> Осенью тысячи скворцов летают одной стаей и рисуют в небе живые фигуры."]], ["bird2", "🐣", "Скворчонок", "Вселенная птиц", "#2a3550", ["<b>Вестник весны.</b> Скворцы прилетают ранней весной — значит, скоро будет тепло.", "<b>Домик-скворечник.</b> Люди вешают на деревья деревянные домики для скворцов — скворечники. Их можно смастерить вместе со взрослыми!", "<b>Заботливые родители.</b> Мама и папа скворцы весь день носят птенцам червячков, жучков и гусениц.", "<b>Сначала без пёрышек.</b> Птенцы вылупляются голенькими и слепыми, а через три недели уже учатся летать."]], ["cat", "🐱", "Котёнок", "Вселенная животных", "#4a3320", ["<b>Глазки открываются не сразу.</b> Котята рождаются слепыми и начинают видеть примерно через 1–2 недели.", "<b>Чемпионы по сну.</b> Кошки спят 12–16 часов в сутки.", "<b>Усы-линейка.</b> Усами кошка чувствует, пролезет ли она в щёлку.", "<b>Мур-мур.</b> Кошки мурлычут, когда им хорошо, а ещё — чтобы успокоиться."]], ["hedgehog", "🦔", "Ёжик", "Вселенная животных", "#3a3a1e", ["<b>Тысячи иголок.</b> На спинке у ежа примерно 5–7 тысяч иголок.", "<b>Колючий клубок.</b> Испугавшись, ёжик сворачивается в шарик — иголками наружу.", "<b>Ночной охотник.</b> Ежи гуляют ночью и едят жуков, гусениц и червяков.", "<b>Молоко ежу нельзя! Почему?</b> В молоке есть особый молочный сахар — лактоза. Чтобы его переварить, в животике нужен специальный помощник-фермент, а у ежей его нет. От молока у ёжика сильно болит живот и начинается понос, он теряет воду и может тяжело заболеть, особенно малыш-ежонок. Лучше поставь блюдце чистой воды, а угостить можно кусочком мясного корма для кошек или специальным кормом для ежей."]], ["earthf", "🗺", "Сказочная Земля", "Вселенная космоса", "#0f2f5a", ["<b>Карта-развёртка.</b> Эту картинку нарисовали плоской, как карту, а здесь она обёрнута вокруг шара — так из карты получается глобус.", "<b>Почему Антарктида такая огромная?</b> На плоской карте полюса растягиваются, поэтому льды Антарктиды и Гренландии кажутся гигантскими. На глобусе видно их настоящий размер.", "<b>Земля наклонена.</b> Её ось чуть-чуть наклонена — поэтому у нас бывают зима и лето.", "<b>Вихри облаков.</b> Белые спирали над океанами — это циклоны и тайфуны: огромные круговороты ветра и дождя."]], ["earth", "🌍", "Планета Земля", "Вселенная космоса", "#10304f", ["<b>Наш дом.</b> Земля — третья планета от Солнца и единственная, где мы точно знаем о жизни.", "<b>Голубая планета.</b> Примерно 71% поверхности Земли покрыто водой.", "<b>Сутки и год.</b> Вокруг себя Земля оборачивается за сутки, а вокруг Солнца — за год, примерно 365 дней.", "<b>Первая из нот.</b> В сказке «Сотворение Мира» Земля родилась первой — из мелодии Творца!"]], ["mars", "🔴", "Марс", "Вселенная космоса", "#4a1d10", ["<b>Красная планета.</b> Марс красный, потому что его пыль и камни покрыты ржавчиной — как старый железный гвоздь.", "<b>Самая высокая гора.</b> На Марсе есть вулкан Олимп — он почти в три раза выше нашего Эвереста!", "<b>Две маленькие луны.</b> У Марса два спутника — Фобос и Деймос.", "<b>Роботы-исследователи.</b> По Марсу ездят настоящие роботы-марсоходы: они фотографируют планету и изучают её камни."]], ["cottage", "🏡", "Старинный домик", "Сказочные места", "#3b2a1a", ["<b>Из того, что рядом.</b> Раньше дома строили из брёвен, камня и глины — из того, что росло и лежало рядом.", "<b>Толстые стены.</b> Они держали тепло зимой и прохладу летом.", "<b>У каждого дома — история.</b> Придумай, кто живёт в этом домике, и расскажи сказку о нём!"]]];
+const box=document.getElementById("dv"),chips=document.getElementById("chips"),info=document.getElementById("info");let api=null,cur=-1;
+H.forEach((h,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=h[1]+" "+h[2];b.onclick=()=>show(i);chips.append(b)});
+function show(i){cur=i;const h=H[i];chips.querySelectorAll(".chip").forEach((c,k)=>c.setAttribute("aria-pressed",String(k===i)));
+ info.innerHTML=`<h3>${h[1]} ${h[2]} <small>${h[3]}</small></h3><ul>${h[5].map(x=>"<li>"+x+"</li>").join("")}</ul>`;
+ box.style.background=`radial-gradient(70% 60% at 50% 45%,${h[4]},#0a0c14)`;try{history.replaceState(null,"","#"+h[0])}catch{}
+ if(api)api.load(h[0])}
+async function start(){
+ const {GLTFLoader}=await import("three/addons/loaders/GLTFLoader.js");const {OrbitControls}=await import("three/addons/controls/OrbitControls.js");
+ const cv=box.querySelector("canvas");const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+ const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(32,1,0.01,50);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x334466,1.6));const d=new THREE.DirectionalLight(0xffffff,2.2);d.position.set(2,3,3);sc.add(d);const d2=new THREE.DirectionalLight(0xbfd8ff,1);d2.position.set(-3,1,-2);sc.add(d2);
+ const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.6;ctl.enablePan=false;cv.addEventListener("pointerdown",()=>ctl.autoRotate=false);
+ const loader=new GLTFLoader(),cache={};let model=null,want="";const ld=box.querySelector(".ld");
+ api={load:async k=>{want=k;ld.hidden=false;try{if(!cache[k])cache[k]=k==="earthf"?new THREE.TextureLoader().loadAsync("/nbn-zerkalo/img/3d/earth-fairy.webp").then(t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const g=new THREE.Group();const e=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshStandardMaterial({map:t,roughness:.85,metalness:0}));e.rotation.y=-Math.PI/2;g.add(e);const a=new THREE.Mesh(new THREE.SphereGeometry(1.06,64,48),new THREE.MeshBasicMaterial({color:0x6fb8ff,transparent:true,opacity:.18,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}));g.add(a);g.rotation.z=-0.41;return{scene:g}}):loader.loadAsync("/nbn-zerkalo/img/3d/"+k+".glb");const g=await cache[k];if(want!==k)return;
+  if(model)sc.remove(model);model=g.scene;sc.add(model);model.position.set(0,0,0);const bb=new THREE.Box3().setFromObject(model),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());model.position.sub(c);
+  const R=Math.max(sz.x,sz.y,sz.z);cam.position.set(0,R*0.15,R*2.4);ctl.target.set(0,0,0);ctl.minDistance=R*0.8;ctl.maxDistance=R*5;ctl.autoRotate=true;ctl.update();ld.hidden=true}catch(e){ld.textContent="Не удалось загрузить"}}};
+ function rs(){const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}rs();addEventListener("resize",rs);document.addEventListener("fullscreenchange",()=>setTimeout(rs,50));
+ (function loop(){ctl.update();r.render(sc,cam);requestAnimationFrame(loop)})();
+ api.load(H[cur][0]);}
+const k0=location.hash.slice(1);show(Math.max(0,H.findIndex(h=>h[0]===k0)));
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();start()}},{rootMargin:"200px"}).observe(box);
+addEventListener("hashchange",()=>{const i=H.findIndex(h=>h[0]===location.hash.slice(1));if(i>=0&&i!==cur){show(i);box.scrollIntoView({behavior:"smooth",block:"center"})}});
+box.querySelector(".fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():(box.requestFullscreen||box.webkitRequestFullscreen||(()=>{})).call(box)};
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

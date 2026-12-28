@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Альбом с душой · Studio Factura</title>
+<meta name="description" content="Соберите семейный фотоальбом и книгу пожеланий для друзей на праздник: загрузите фото, расставьте по страницам, сохраните PDF для печати с твёрдой обложкой. Фотографии остаются на вашем устройстве.">
+<style>
+:root{--bg:#14120f;--panel:#1d1a15;--line:#3a352b;--ink:#f0ebe0;--mut:#b5ab97;--acc:#e8b85c;--ok:#8fd18a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 60px max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:26px;margin:6px 0 4px;text-wrap:balance}h2{font-size:18px;color:var(--acc);margin:22px 0 8px}
+p{margin:8px 0}.mut{color:var(--mut)}a{color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{border:1px solid var(--line);background:#1a1712;color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#2a1d05;border-color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}
+label{display:block;color:var(--mut);font-size:13px;margin:6px 0 3px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;background:#12100c;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);font:inherit}
+.btn{border:1px solid var(--line);background:#2a2418;color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
+.btn.gold{background:var(--acc);color:#2a1d05;border-color:var(--acc)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.gal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;max-height:220px;overflow:auto}
+.gal img{width:70px;height:70px;object-fit:cover;border-radius:6px;border:2px solid var(--line);cursor:pointer}
+.gal img.sel{border-color:var(--acc)}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:12px 0}
+.pw{background:#0e0c09;border:1px solid var(--line);border-radius:10px;padding:8px}
+.pw .ctl{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.pw .ctl button{border:1px solid var(--line);background:#2a2418;color:var(--ink);border-radius:6px;padding:3px 7px;font-size:12px;cursor:pointer}
+.pw .ctl select{width:auto;padding:3px 6px;font-size:12px}
+.pg{background:#fffdf6;color:#2b241a;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.pg .in{position:absolute;inset:0;display:flex;flex-direction:column}
+.grid{display:grid;gap:2%;flex:1;padding:6%}
+.slot{background:#e9e2d1;overflow:hidden;position:relative;border:1px dashed #cfc5ad;cursor:pointer}
+.slot.sel{outline:3px solid #e8b85c}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{padding:0 6% 5%;font-size:.9em;text-align:center;font-family:Georgia,serif;min-height:1.6em}
+.cover{align-items:center;justify-content:center;text-align:center;padding:12%;font-family:Georgia,serif}
+.cover .t{font-size:2.2em;font-weight:700;line-height:1.15}.cover .s{margin-top:.6em;font-size:1.1em;opacity:.8}
+.gl{padding:9% 9%;font-family:Georgia,serif;font-size:.95em}
+.gl .fr{border:2px dashed #b9ad90;flex:1;display:grid;place-items:center;color:#a1957a;overflow:hidden}
+.gl .fr img{width:100%;height:100%;object-fit:cover}
+.gr{padding:9% 9%;font-family:Georgia,serif;font-size:.95em}
+.gr h4{margin:0 0 .8em;font-size:1.15em}
+.ln{border-bottom:1px solid #8c8068;min-height:1.7em;margin:.35em 0 .6em;font-family:"Segoe Script","Bradley Hand",cursive;font-size:1.05em;padding-top:.2em}
+.ln small{display:block;font-family:Georgia,serif;color:#8c8068;font-size:.7em;margin-bottom:-.2em}
+#printArea{display:none}
+@media print{
+ body{background:#fff}.w>*:not(#printArea){display:none!important}
+ #printArea{display:block}
+ #printArea .pg{box-shadow:none;page-break-after:always;break-after:page;margin:0}
+}
+</style>
+<style id="pgsize"></style>
+</head>
+<body>
+<div class="w">
+<p class="mut"><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/nbn-zerkalo/prazdnik/">Праздник с душой</a></p>
+<h1>Альбом с душой</h1>
+<p class="mut">Два альбома для праздника: <b>семейный фотоальбом</b> (загружаете фото, программа расставляет по страницам) и <b>книга пожеланий</b> (на каждого друга разворот: фото и анкета: имя, фамилия, дата рождения, чем может помочь). Результат сохраняется в PDF и уходит в печать с твёрдой обложкой. Фото не загружаются на наш сервер и остаются в вашем браузере.</p>
+<div class="tabs"><button class="on" data-m="fam">Семейный альбом</button><button data-m="gst">Книга пожеланий</button></div>
+
+<div id="m-fam">
+<div class="card">
+<div class="row">
+<div><label>Формат страницы</label><select id="fmt"><option value="200,200">Квадрат 20×20 см</option><option value="210,210">Квадрат 21×21 см</option><option value="300,300">Квадрат 30×30 см</option><option value="210,297">А4 вертикально</option><option value="297,210">А4 горизонтально</option></select></div>
+<div><label>Название на обложке</label><input type="text" id="title" value="Наша семья"></div>
+<div><label>Подзаголовок</label><input type="text" id="sub" value="Моменты, которые мы храним"></div>
+<div><label>Фото на странице</label><select id="lay"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+</div>
+<input type="file" id="fl" accept="image/*" multiple>
+<div class="gal" id="gal"></div>
+<div class="btns"><button class="btn gold" id="auto">Расставить фото по страницам</button><button class="btn" id="add">Добавить страницу</button><button class="btn" id="pr1">Печать / сохранить PDF</button></div>
+<p class="mut" id="hint1" style="font-size:13px">Нажмите на место для фото на странице, потом на нужное фото в галерее выше, чтобы поменять. Подписи под фото редактируются прямо на странице.</p>
+</div>
+<div class="pages" id="pgs1"></div>
+</div>
+
+<div id="m-gst" hidden>
+<div class="card">
+<div class="row">
+<div><label>Для кого книга (имя именинника)</label><input type="text" id="gname" value="Даня"></div>
+<div><label>Название</label><input type="text" id="gtitle" value="Пожелания и добрые руки"></div>
+<div><label>Формат страницы</label><select id="gfmt"><option value="210,210">Квадрат 21×21 см</option><option value="148,210">А5 вертикально</option><option value="210,297">А4 вертикально</option></select></div>
+<div><label>Пустых разворотов для рукописных анкет</label><input type="number" id="gblank" min="0" max="60" value="12"></div>
+</div>
+<p class="mut" style="font-size:13px">Каждый разворот: слева рамка под приклеенное фото человека или совместное фото с именинником, справа анкета. Анкету можно заполнить от руки на празднике или заранее ввести данные друзей ниже, и они напечатаются.</p>
+<h2 style="margin-top:12px">Друзья (по желанию)</h2>
+<div id="fr"></div>
+<div class="btns"><button class="btn" id="addF">Добавить друга</button><button class="btn gold" id="pr2">Печать / сохранить PDF</button></div>
+</div>
+<div class="pages" id="pgs2"></div>
+</div>
+
+<h2>Как заказать печать с твёрдой обложкой</h2>
+<div class="card"><ol style="padding-left:20px;margin:0">
+<li>Нажмите «Печать / сохранить PDF», в окне печати выберите «Сохранить как PDF», поля «Нет», масштаб 100%.</li>
+<li>Отдайте PDF в типографию, делающую фотокниги или книги с твёрдой переплётной крышкой. Назовите формат страницы, как у вас выбран (например, 20×20 см).</li>
+<li>Страницы идут с запасом 3 мм под обрез, текст и лица отстоят от края не менее 9 мм. Обложку типография собирает отдельно: на ней обычно печатают название и главное фото.</li>
+</ol>
+<p class="mut" style="font-size:13px">Мы не привязаны к одному сервису печати. Сервис Zoombook делает фотокниги через своё приложение, но нам не удалось прочитать форматы на его сайте. Если пришлёте его размеры, подгоню формат под него.</p></div>
+<p class="mut" style="font-size:13px"><a href="/nbn-zerkalo/prazdnik/">Праздник с душой</a> · <a href="/nbn-zerkalo/">все проекты Studio Factura</a></p>
+</div>
+<div id="printArea"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BLEED=3;
+let photos=[],pages=[],sel=null,friends=[{n:'',s:'',b:'',h:'',w:'',ph:-1}];
+let mode='fam';
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('m-fam').hidden=mode!=='fam';$('m-gst').hidden=mode!=='gst';renderAll()});
+function dims(){const v=($(mode==='fam'?'fmt':'gfmt').value).split(',').map(Number);return {w:v[0],h:v[1]}}
+const SC=.95;// предпросмотр: мм → px
+function pgHTML(inner,w,h,scale){const W=(w+BLEED*2),H=(h+BLEED*2);return `<div class="pg" style="width:${W*scale}px;height:${H*scale}px;font-size:${scale*4.4}px"><div class="in" style="padding:${BLEED*scale}px">${inner}</div></div>`}
+function printHTML(inner,w,h){const W=w+BLEED*2,H=h+BLEED*2;return `<div class="pg" style="width:${W}mm;height:${H}mm;font-size:13pt"><div class="in" style="padding:${BLEED}mm">${inner}</div></div>`}
+/* семейный */
+$('fl').onchange=e=>{[...e.target.files].filter(f=>/^image\//.test(f.type)).forEach(f=>photos.push(URL.createObjectURL(f)));e.target.value='';renderGal()};
+function renderGal(){$('gal').innerHTML=photos.map((u,i)=>`<img src="${u}" data-i="${i}" alt="фото ${i+1}">`).join('')}
+$('gal').onclick=e=>{const im=e.target.closest('img');if(!im)return;const i=+im.dataset.i;
+ if(mode==='fam'&&sel){pages[sel.p].imgs[sel.s]=i;sel=null;renderAll()}
+ else if(mode==='gst'&&sel!=null){friends[sel].ph=i;sel=null;renderAll()}};
+function layN(){return +$('lay').value}
+$('auto').onclick=()=>{const n=layN();pages=[];for(let i=0;i<photos.length;i+=n){pages.push({lay:n,imgs:Array.from({length:n},(_,k)=>i+k<photos.length?i+k:-1),cap:''})}renderAll()};
+$('add').onclick=()=>{pages.push({lay:layN(),imgs:Array(layN()).fill(-1),cap:''});renderAll()};
+function famInner(p,scaleMode){
+ const g={1:'1fr',2:'1fr 1fr',3:'1fr 1fr',4:'1fr 1fr'}[p.lay];
+ const slots=Array.from({length:p.lay},(_,s)=>{const i=p.imgs[s];const span=(p.lay===3&&s===0)?'grid-column:1/3;':'';return `<div class="slot ${sel&&sel.p===p._i&&sel.s===s?'sel':''}" data-p="${p._i}" data-s="${s}" style="${span}">${i>=0&&photos[i]?`<img src="${photos[i]}" alt="">`:''}</div>`}).join('');
+ return `<div class="grid" style="grid-template-columns:${g};${p.lay===1?'grid-template-rows:1fr':''}">${slots}</div><div class="cap" ${scaleMode?'':''}>${esc(p.cap||'')}</div>`}
+function coverInner(){return `<div class="in cover" style="position:static;flex:1;display:flex"><div><div class="t">${esc($('title').value)}</div><div class="s">${esc($('sub').value)}</div></div></div>`}
+function renderFam(){
+ const d=dims();let h='';
+ h+=`<div class="pw">${pgHTML(coverInner(),d.w,d.h,SC)}<div class="mut" style="font-size:12px;margin-top:6px">Обложка / титул</div></div>`;
+ pages.forEach((p,i)=>{p._i=i;h+=`<div class="pw">${pgHTML(famInner(p),d.w,d.h,SC)}<input type="text" data-cap="${i}" value="${esc(p.cap||'')}" placeholder="подпись" style="margin-top:6px"><div class="ctl"><button data-up="${i}">←</button><button data-dn="${i}">→</button><select data-lay="${i}">${[1,2,3,4].map(n=>`<option ${n===p.lay?'selected':''}>${n}</option>`).join('')}</select><button data-del="${i}">Удалить</button></div></div>`});
+ $('pgs1').innerHTML=h;
+}
+$('pgs1').onclick=e=>{
+ const sl=e.target.closest('.slot');if(sl){sel={p:+sl.dataset.p,s:+sl.dataset.s};renderAll();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del!=null){pages.splice(+b.dataset.del,1)}
+ if(b.dataset.up!=null){const i=+b.dataset.up;if(i>0)[pages[i-1],pages[i]]=[pages[i],pages[i-1]]}
+ if(b.dataset.dn!=null){const i=+b.dataset.dn;if(i<pages.length-1)[pages[i+1],pages[i]]=[pages[i],pages[i+1]]}
+ renderAll()};
+$('pgs1').onchange=e=>{const t=e.target;if(t.dataset.lay!=null){const p=pages[+t.dataset.lay];p.lay=+t.value;p.imgs=Array.from({length:p.lay},(_,k)=>p.imgs[k]??-1);renderAll()}};
+$('pgs1').oninput=e=>{const t=e.target;if(t.dataset.cap!=null)pages[+t.dataset.cap].cap=t.value};
+['title','sub','fmt'].forEach(k=>$(k).addEventListener('input',renderAll));
+/* книга пожеланий */
+function renderFr(){
+ $('fr').innerHTML=friends.map((f,i)=>`<div class="card" style="margin:8px 0"><div class="row"><div><label>Имя</label><input type="text" data-f="${i}" data-k="n" value="${esc(f.n)}"></div><div><label>Фамилия</label><input type="text" data-f="${i}" data-k="s" value="${esc(f.s)}"></div><div><label>Дата рождения</label><input type="text" data-f="${i}" data-k="b" value="${esc(f.b)}" placeholder="15.11.1990"></div></div><label>Чем могу помочь</label><textarea data-f="${i}" data-k="h" rows="2">${esc(f.h)}</textarea><label>Пожелание</label><textarea data-f="${i}" data-k="w" rows="2">${esc(f.w)}</textarea><div class="btns"><button class="btn" data-ph="${i}">${f.ph>=0?'Фото выбрано (сменить)':'Выбрать фото из галереи'}</button><button class="btn" data-rm="${i}">Убрать друга</button></div></div>`).join('')}
+$('fr').oninput=e=>{const t=e.target;if(t.dataset.f!=null){friends[+t.dataset.f][t.dataset.k]=t.value;renderGst()}};
+$('fr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm!=null){friends.splice(+b.dataset.rm,1);if(!friends.length)friends=[{n:'',s:'',b:'',h:'',w:'',ph:-1}];renderAll()}
+ if(b.dataset.ph!=null){sel=+b.dataset.ph;$('fl2').click()}};
+$('addF').onclick=()=>{friends.push({n:'',s:'',b:'',h:'',w:'',ph:-1});renderAll()};
+function gspread(f){
+ const left=`<div class="gl in" style="position:static;flex:1;display:flex;flex-direction:column"><div class="fr">${f&&f.ph>=0&&photos[f.ph]?`<img src="${photos[f.ph]}" alt="">`:'<span>Здесь фото</span>'}</div><div style="text-align:center;margin-top:.6em">${esc(f&&f.n?f.n+' '+(f.s||''):'')}</div></div>`;
+ const L=(lbl,v)=>`<div class="ln"><small>${lbl}</small>${esc(v||'')}</div>`;
+ const right=`<div class="gr in" style="position:static;flex:1;display:flex;flex-direction:column"><h4>Для ${esc($('gname').value)} от меня</h4>${L('Имя',f&&f.n)}${L('Фамилия',f&&f.s)}${L('Дата рождения',f&&f.b)}${L('Чем могу помочь',f&&f.h)}${L('',(f&&f.h)?'':'')}${L('Пожелание',f&&f.w)}${L('',(f&&f.w)?'':'')}</div>`;
+ return [left,right]}
+function gcover(){return `<div class="cover in" style="position:static;flex:1;display:flex;align-items:center;justify-content:center;padding:12%"><div><div class="t">${esc($('gtitle').value)}</div><div class="s">для ${esc($('gname').value)}</div></div></div>`}
+function allG(){const arr=[];friends.filter(f=>f.n||f.s||f.h||f.w||f.ph>=0).forEach(f=>arr.push(gspread(f)));for(let i=0;i<(+$('gblank').value||0);i++)arr.push(gspread(null));return arr}
+function renderGst(){
+ const d=dims();let h=`<div class="pw">${pgHTML(gcover(),d.w,d.h,SC)}<div class="mut" style="font-size:12px;margin-top:6px">Титул</div></div>`;
+ allG().slice(0,40).forEach((sp,i)=>{h+=`<div class="pw" style="grid-column:span 2;display:flex;gap:6px">${pgHTML(sp[0],d.w,d.h,SC)}${pgHTML(sp[1],d.w,d.h,SC)}</div>`});
+ $('pgs2').innerHTML=h}
+['gname','gtitle','gfmt','gblank'].forEach(k=>$(k).addEventListener('input',renderGst));
+/* общий */
+function renderAll(){if(mode==='fam'){renderGal();renderFam()}else{renderFr();renderGst()}}
+function doPrint(inner){const d=dims();$('pgsize').textContent=`@page{size:${d.w+BLEED*2}mm ${d.h+BLEED*2}mm;margin:0}`;$('printArea').innerHTML=inner;setTimeout(()=>window.print(),150)}
+$('pr1').onclick=()=>{const d=dims();let s=printHTML(coverInner(),d.w,d.h);pages.forEach((p,i)=>{p._i=i;s+=printHTML(famInner({...p,_i:-1}),d.w,d.h)});doPrint(s.replace(/slot sel/g,'slot'))};
+$('pr2').onclick=()=>{const d=dims();let s=printHTML(gcover(),d.w,d.h);allG().forEach(sp=>{s+=printHTML(sp[0],d.w,d.h)+printHTML(sp[1],d.w,d.h)});doPrint(s)};
+/* общий загрузчик фото для друга: скрытый input */
+const fl2=document.createElement('input');fl2.type='file';fl2.accept='image/*';fl2.id='fl2';fl2.hidden=true;document.body.appendChild(fl2);
+fl2.onchange=e=>{const f=e.target.files[0];if(!f||sel==null)return;photos.push(URL.createObjectURL(f));friends[sel].ph=photos.length-1;sel=null;e.target.value='';renderAll()};
+renderAll();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

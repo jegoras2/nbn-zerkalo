@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Поэзия и колыбельные — Studio Factura</title>
+<meta name="description" content="Создай свою колыбельную для ребёнка с его именем и любимой игрушкой — и спой её или сделай песню в Suno. А ещё стихи классиков для детей и взрослых: Пушкин, Лермонтов, Тютчев, Есенин, Шевченко, Леся Украинка, Майронис, Стивенсон.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0b0d1c;--panel:#141833;--ink:#eef0fb;--muted:#a9aed0;--line:#272d55;--gold:#f4d27a;--moon:#cfd8ff;--f-d:"Lora",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(90% 55% at 70% 0%,#2a2f6a,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.6 var(--f-b);min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:8px;justify-items:center}
+h1{margin:0;font:700 clamp(2.2rem,7vw,3.8rem)/1.05 var(--f-d);color:var(--moon);text-wrap:balance}
+h1 span{color:var(--gold)}
+header p{margin:0;max-width:60ch;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:18px;display:grid;gap:12px;min-width:0}
+.panel h2{margin:0;font:700 1.7rem var(--f-d)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:600px){.f{grid-template-columns:1fr}}
+label{display:grid;gap:4px;font-weight:800;font-size:15px}
+input,select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0b0d1c;color:var(--ink);padding:0 12px;font:700 16px var(--f-b);width:100%}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 16px var(--f-b);padding:11px 20px;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f4d27a77}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.song{background:#0b0d1c;border:1px solid var(--line);border-radius:16px;padding:18px;white-space:pre-wrap;font:500 italic 1.2rem/1.6 var(--f-d);color:var(--moon);margin:0}
+details summary{cursor:pointer;font-weight:800;color:var(--gold)}
+details code{display:block;margin-top:6px;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;background:#0b0d1c;border:1px solid var(--line);border-radius:8px;padding:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:2px solid #f4d27a55;background:transparent;color:var(--ink);border-radius:999px;padding:8px 15px;font:800 15px var(--f-b);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.poems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:14px}
+.poem{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.poem h3{margin:0;font:700 1.35rem var(--f-d)}
+.poem .a{color:var(--gold);font-weight:800;font-size:14px}
+.poem pre{margin:0;white-space:pre-wrap;font:500 1.08rem/1.6 var(--f-d)}
+.poem p{margin:0;font-size:14px;color:var(--muted)}
+.poem summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.poem a{color:var(--muted);font-size:12px}
+footer{color:var(--muted);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/fairy-tales/">📖 Сказки народов мира</a><a href="/poetry-ring/">🥊 Стихотворный ринг</a></nav>
+<header><h1>🌙 Поэзия <span>и колыбельные</span></h1><p>Создай колыбельную для своего малыша — с его именем, любимой игрушкой и тихой сказкой. А ниже — стихи великих поэтов для детей и взрослых.</p></header>
+
+<section class="panel">
+<h2>🎶 Создай колыбельную своему ребёнку</h2>
+<div class="f">
+<label>Имя малыша<input id="nm" maxlength="20" placeholder="Например, Кая"></label>
+<label>Кто поёт<select id="who"><option>мама</option><option>папа</option><option>бабушка</option><option>дедушка</option></select></label>
+<label>Любимая игрушка или зверёк<input id="fr" maxlength="20" placeholder="Например, мишка"></label>
+<label>О чём сон<select id="pl"><option value="les">🌲 Лес</option><option value="more">🌊 Море</option><option value="zv">✨ Звёзды</option><option value="sad">🌼 Сад</option></select></label>
+</div>
+<div class="row"><button class="btn" id="mk" type="button">🌙 Создать колыбельную</button></div>
+<div id="out" hidden style="display:grid;gap:12px">
+<pre class="song" id="song"></pre>
+<div class="row"><button class="btn" id="cp" type="button">Копировать</button><button class="btn l" id="say" type="button">🔊 Прочитать вслух</button><button class="btn l" id="mk2" type="button">🔁 Другой вариант</button></div>
+<details><summary>🎵 Сделать песню в Suno</summary><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">Первое — в Lyrics, второе — в Style of Music.</p><code id="lyr"></code><code id="sty"></code></details>
+</div>
+</section>
+
+<section class="panel" style="background:transparent;border:0;padding:0">
+<h2>📜 Стихи великих поэтов</h2>
+<p style="margin:0;color:var(--muted)">Стихи, написанные больше ста лет назад, — их читали ещё наши прабабушки и прадедушки.</p>
+<div class="tabs" id="tabs"></div>
+<div class="poems" id="poems"></div>
+</section>
+<section class="panel" id="napravleniya" style="background:transparent;border:0;padding:0">
+<h2>🧭 Литературные направления и течения</h2>
+<p style="margin:0;color:var(--muted)">Течение — это группа авторов с общим взглядом: о чём писать и как. Нажми на название, чтобы прочитать коротко и понятно.</p>
+<div class="poems">
+<details class="poem"><summary><b>Классицизм</b> <span class="a">XVII — начало XIX века</span></summary><p style="margin-top:8px"><b>Суть.</b> Порядок, разум, долг. Строгие правила, ясный язык, герои делятся на добрых и злых. Три единства в драме: места, времени, действия.</p><p><b>Кто писал.</b> Ломоносов, Державин, Фонвизин; Мольер, Расин.</p><p><b>Что прочитать.</b> «Недоросль» Фонвизина.</p></details>
+<details class="poem"><summary><b>Сентиментализм</b> <span class="a">вторая половина XVIII века</span></summary><p style="margin-top:8px"><b>Суть.</b> Главное — чувство, а не разум. Простая жизнь, слёзы умиления, природа и добрые люди.</p><p><b>Кто писал.</b> Карамзин; Стерн, Руссо.</p><p><b>Что прочитать.</b> «Бедная Лиза» Карамзина.</p></details>
+<details class="poem"><summary><b>Романтизм</b> <span class="a">конец XVIII — первая половина XIX века</span></summary><p style="margin-top:8px"><b>Суть.</b> Яркая личность, одинокий герой против толпы, мечта и свобода, необычные страны и ночь. Реальность скучна, идеал далёк.</p><p><b>Кто писал.</b> Жуковский, молодой Пушкин, Лермонтов; Байрон, Гюго.</p><p><b>Что прочитать.</b> «Мцыри», «Парус» Лермонтова.</p></details>
+<details class="poem"><summary><b>Реализм</b> <span class="a">XIX век и дальше</span></summary><p style="margin-top:8px"><b>Суть.</b> Жизнь такой, какая она есть: типичные герои в типичных обстоятельствах, внимание к обществу и подробностям.</p><p><b>Кто писал.</b> Пушкин («Евгений Онегин»), Гоголь, Толстой, Достоевский, Чехов; Диккенс, Бальзак.</p><p><b>Что прочитать.</b> «Война и мир», «Преступление и наказание».</p></details>
+<details class="poem"><summary><b>Натурализм</b> <span class="a">вторая половина XIX века</span></summary><p style="margin-top:8px"><b>Суть.</b> Реализм «под микроскопом»: человек как часть природы, на него влияют наследственность и среда. Без прикрас.</p><p><b>Кто писал.</b> Золя; во многом Куприн, Боборыкин.</p><p><b>Что прочитать.</b> «Западня» Золя.</p></details>
+<details class="poem"><summary><b>Символизм</b> <span class="a">1890-е — 1910-е годы</span></summary><p style="margin-top:8px"><b>Суть.</b> Слово даёт намёк, а не точное описание. Музыкальность стиха, тайна, образы-символы, «мир видимый и мир скрытый».</p><p><b>Кто писал.</b> Блок, Брюсов, Бальмонт, Белый; Верлен, Рембо.</p><p><b>Что прочитать.</b> «Незнакомка» Блока.</p></details>
+<details class="poem"><summary><b>Акмеизм</b> <span class="a">1910-е годы</span></summary><p style="margin-top:8px"><b>Суть.</b> Ответ символизму: ясный образ, точное слово, видимый и вещественный мир. «Акме» по-гречески вершина, расцвет. Объединение «Цех поэтов», главные в нём Гумилёв и Городецкий.</p><p><b>Кто писал.</b> Ахматова, Гумилёв, Мандельштам.</p><p><b>Что прочитать.</b> «Сжала руки под тёмной вуалью…» Ахматовой.</p></details>
+<details class="poem"><summary><b>Футуризм</b> <span class="a">1910-е годы</span></summary><p style="margin-top:8px"><b>Суть.</b> Будущее, город, машина, скорость. Долой старые каноны: новые слова, рваный ритм, лесенка в строке. В России — кубофутуристы («Гилея»).</p><p><b>Кто писал.</b> Маяковский, Хлебников, Крученых; Маринетти в Италии.</p><p><b>Что прочитать.</b> «Облако в штанах» Маяковского.</p></details>
+<details class="poem"><summary><b>Имажинизм</b> <span class="a">1918 — середина 1920-х годов</span></summary><p style="margin-top:8px"><b>Суть.</b> От английского image, «образ». Стих — это цепочка ярких, неожиданных метафор: образ важнее смысла. Группа собиралась в Москве, шумела на вечерах и в кафе.</p><p><b>Кто писал.</b> Есенин, Мариенгоф, Шершеневич.</p><p><b>Что прочитать.</b> «Пугачёв» Есенина, «Кобыльи корабли».</p></details>
+<details class="poem"><summary><b>Экспрессионизм</b> <span class="a">1900–1920-е годы</span></summary><p style="margin-top:8px"><b>Суть.</b> Крик чувства, искажённый мир, тревога. Показан не предмет, а то, что человек чувствует.</p><p><b>Кто писал.</b> Кафка, Тракль, Леонид Андреев.</p><p><b>Что прочитать.</b> «Превращение» Кафки.</p></details>
+<details class="poem"><summary><b>Сюрреализм</b> <span class="a">1920-е годы и позже</span></summary><p style="margin-top:8px"><b>Суть.</b> Сны, подсознание, случайные сочетания. Автоматическое письмо: пишем быстро, не думая.</p><p><b>Кто писал.</b> Бретон, Элюар; на картинах Дали.</p><p><b>Что прочитать.</b> «Манифест сюрреализма» Бретона.</p></details>
+<details class="poem"><summary><b>Обэриу</b> <span class="a">1927–1930-е годы</span></summary><p style="margin-top:8px"><b>Суть.</b> «Объединение реального искусства». Абсурд, игра смыслами, детская логика взрослых слов.</p><p><b>Кто писал.</b> Хармс, Введенский, Заболоцкий в начале пути.</p><p><b>Что прочитать.</b> «Иван Иванович Самовар» Хармса.</p></details>
+<details class="poem"><summary><b>Социалистический реализм</b> <span class="a">1930–1980-е годы</span></summary><p style="margin-top:8px"><b>Суть.</b> Официальный метод в СССР: показывать жизнь «в её революционном развитии», герой — строитель нового общества.</p><p><b>Кто писал.</b> Горький, Шолохов, Островский.</p><p><b>Что прочитать.</b> «Как закалялась сталь» Островского.</p></details>
+<details class="poem"><summary><b>Постмодернизм</b> <span class="a">вторая половина XX века — наше время</span></summary><p style="margin-top:8px"><b>Суть.</b> Игра с чужими текстами, цитаты, ирония, граница между «высоким» и «низким» стирается.</p><p><b>Кто писал.</b> Умберто Эко, Венедикт Ерофеев, Пелевин, Сорокин.</p><p><b>Что прочитать.</b> «Москва — Петушки» Ерофеева.</p></details>
+</div></section>
+<section class="panel" id="ghostwriter" style="background:transparent;border:0;padding:0">
+<h2>👻 Литературный «раб» (писатель-призрак)</h2>
+<details class="poem" open><summary><b>Что это такое</b></summary>
+<p style="margin-top:8px">Человек пишет текст за другого, а на книге стоит чужое имя. Так создают мемуары знаменитостей, речи политиков и книги бизнесменов. Работу оплачивают, автором числится заказчик. В русском языке чаще говорят «литературный негр», но это выражение многие считают обидным, поэтому лучше сказать «литературный помощник» или «писатель-призрак». В английском это <i>ghostwriter</i>.</p>
+<p>Это законно, если автор получил плату и согласен. Спор возникает, когда заказчик делает вид, что написал всё сам.</p></details></section>
+<footer>© 2026 Studio Factura · Поэзия и колыбельные</footer>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const PL={les:[["Спит в лесу зелёный клён,","Видит ёжик тёплый сон,","Сосны шепчут: «Спать пора,","Баю-баю, до утра»."],["Тихо в чаще, тишина,","Сова села у окна,","Ухнет ласково: «Ух-ух,","Спи, мой маленький дружок»."]],
+ more:[["Тихо плещется волна,","Светит в небе нам луна,","Месяц лодочкой плывёт,","Сон тебе он привезёт."],["Спят ракушки на песке,","Спит кораблик вдалеке,","Ветер парус уложил","И до утра всё затих."]],
+ zv:[["Звёзды смотрят в тишине,","Улыбаются тебе,","Мягкий свет в окне горит,","«Доброй ночи» говорит."],["Месяц вышел погулять,","Звёздам сказки рассказать,","Самой маленькой звезде","Он расскажет и тебе."]],
+ sad:[["В нашем садике цветы","Закрывают лепестки,","Спит на яблоне скворец,","Дню хорошему конец."],["Спят пионы и сирень,","Убаюкал их весь день,","Пчёлка спит в своём дому,","Колыбельную пою."]]};
+let v=0,last="";
+function make(alt){const nm=$("nm").value.trim()||"малыш",who=$("who").value,fr=$("fr").value.trim(),pl=$("pl").value;if(alt)v++;
+ const p=PL[pl][v%PL[pl].length];
+ const S=[[`Спи, ${nm}, глазки закрывай,`,"Тихо-тихо засыпай.",`${cap(who)} рядом, ${who} тут,`,"Сны волшебные идут."],p];
+ if(fr)S.push([`И ${fr} с тобой в кроватке,`,"Спите оба сладко-сладко.","Пусть приснится вам двоим","Сказка с облаком большим."]);
+ S.push([`Баю-баю, ${nm}, спи,`,"Сил на завтра накопи.","Утром солнце позовёт —","Новый день тебя найдёт."]);
+ last=S.map(s=>s.join("\n")).join("\n\n");$("song").textContent=last;$("out").hidden=false;
+ const voice=/папа|дедушка/.test(who)?"soft warm male vocal":"soft tender female vocal";
+ $("sty").textContent=`Gentle lullaby, ${voice}, Russian lyrics, music box, soft acoustic guitar, warm felt piano, light strings, slow 60 bpm, calm and cozy, whispering ending, bedtime song for a small child`;
+ $("lyr").textContent=S.map((s,i)=>(i===S.length-1?"[Outro]\n":i===0?"[Verse 1]\n":`[Verse ${i+1}]\n`)+s.join("\n")).join("\n\n")}
+$("mk").onclick=()=>make(false);$("mk2").onclick=()=>make(true);
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(last)}catch{const r=document.createRange();r.selectNodeContents($("song"));const s=getSelection();s.removeAllRanges();s.addRange(r)}$("cp").textContent="Скопировано ✓";setTimeout(()=>$("cp").textContent="Копировать",1500)};
+$("say").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(last);u.lang="ru-RU";u.rate=.8;u.pitch=1.05;speechSynthesis.speak(u)}catch{}};
+let P=[],G="Все";
+function tabs(){const gs=["Все",...new Set(P.map(x=>x.g))];$("tabs").innerHTML=gs.map(g=>`<button type="button" aria-pressed="${g===G}">${g}</button>`).join("");$("tabs").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{G=gs[i];tabs();draw()})}
+function draw(){$("poems").innerHTML=P.filter(x=>G==="Все"||x.g===G).map(x=>`<article class="poem"><h3>${esc(x.t)}</h3><span class="a">${esc(x.a)}${x.y?" · "+esc(x.y):""}</span><pre lang="${x.lang||"ru"}">${esc(x.text)}</pre><p>${esc(x.note)}</p>${x.src?`<a href="${esc(x.src)}" target="_blank" rel="noopener">Источник текста</a>`:""}</article>`).join("")}
+fetch("/nbn-zerkalo/data/poeziya.json?v=1").then(r=>r.json()).then(j=>{P=j.p;tabs();draw()});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

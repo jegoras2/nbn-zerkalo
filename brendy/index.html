@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Стена брендов — Studio Factura</title>
+<meta name="description" content="Стена брендов Studio Factura: маленькие бренды, о которых ещё никто не знает. Поиск по разделам, странам и товарам, история каждого бренда и голос его основателя.">
+<meta property="og:title" content="🏷️ Стена брендов — их ещё никто не знает">
+<meta property="og:description" content="Не каталог рекламы, а витрина брендов с душой: маленькая обжарка кофе, семейная пасека, мастер обуви. Место наверху зарабатывается людьми, а не деньгами.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--bg:#12100b;--gold:#d9b25a;--ink:#ece9e2;--card:#24231f;--line:#3a3833;--mut:#a8a39a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--gold)}
+.w{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 70px max(16px,env(safe-area-inset-left));display:grid;gap:30px}
+.w>*{min-width:0}
+header{text-align:center;padding-top:6px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:12.5px;color:var(--gold);text-transform:uppercase}
+h1{margin:.25em 0 .35em;font:800 clamp(1.9rem,6.5vw,3.1rem)/1.1 system-ui,sans-serif;text-wrap:balance}
+header p{margin:0 auto 8px;max-width:70ch;color:var(--mut)}
+h2{margin:0 0 6px;font:800 clamp(1.3rem,4vw,1.7rem)/1.25 system-ui,sans-serif;text-wrap:balance}
+.sub{margin:0 0 14px;color:var(--mut);font-size:15.5px;max-width:75ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:0 0 10px}.card p:last-child{margin:0}
+.honest{background:#2e2415;border:1px solid var(--gold);border-radius:14px;padding:12px 16px;text-align:center;font-size:15.5px}
+.honest b{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0;border-radius:999px;padding:11px 20px;font:800 15.5px system-ui,sans-serif;background:var(--gold);color:#1a1510;cursor:pointer}
+.btn.o{background:#2c2b26;color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.srch{display:flex;gap:10px;flex-wrap:wrap}
+.srch input{flex:1 1 240px;min-width:0;background:#1b1a16;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:16px system-ui,sans-serif;padding:13px 18px}
+.srch input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.filters{display:grid;gap:12px;margin-top:14px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flab{color:var(--mut);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;width:100%;margin:0}
+.pill{border:1px solid var(--line);background:#2c2b26;color:var(--ink);border-radius:999px;padding:8px 14px;font:700 14.5px system-ui,sans-serif;cursor:pointer}
+.pill b{color:var(--mut);font-weight:800;margin-left:5px;font-size:13px}
+.pill[aria-pressed="true"]{background:var(--gold);color:#1a1510;border-color:var(--gold)}
+.pill[aria-pressed="true"] b{color:#1a1510}
+.found{margin:14px 0 0;color:var(--mut);font-size:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.found b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-items:start}
+.disc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tile .top{display:flex;gap:11px;align-items:center;min-width:0}
+.logo{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 21px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #0008}
+.nm{margin:0;font:800 17.5px/1.2 system-ui,sans-serif;word-break:break-word}
+.meta{margin:2px 0 0;color:var(--mut);font-size:13px}
+.about{margin:0;color:#d6d2c9;font-size:15px}
+.voice{margin:0;color:#e4cf9a;font:italic 15.5px/1.5 system-ui,sans-serif}
+.cnt{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px;font-weight:700}
+.cnt b{color:var(--gold)}
+.tacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.vb{border:1px solid var(--line);background:#2c2b26;color:var(--ink);border-radius:999px;padding:9px 13px;font:800 14px system-ui,sans-serif;cursor:pointer}
+.vb[aria-pressed="true"]{background:#3b3324;border-color:var(--gold);color:var(--gold)}
+.open{font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.uni{font-size:14px;font-weight:700;color:var(--gold);text-decoration:none}
+.det{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:8px;font-size:15px;color:#d6d2c9}
+.det b{color:var(--gold)}
+.det .ph{color:#e4cf9a}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#2c2b26;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;color:var(--mut)}
+.facts{color:var(--mut);font-size:14px;font-weight:700}
+.tile.m{background:#2a2924;border-color:#4a473f}
+.tile.l{background:#302e27;border-color:var(--gold);box-shadow:0 6px 24px #d9b25a22}
+.tile.l .logo{width:62px;height:62px;font-size:26px}
+.tile.l .nm{font-size:21px}
+.tile.dead{opacity:.5;filter:grayscale(1)}
+.rank{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.tile.big{background:linear-gradient(180deg,#2b2922,#221f1a);border-color:#56503f;padding:18px;gap:12px}
+.tile.big .logo{width:60px;height:60px;font-size:25px}
+.tile.big .nm{font-size:22px}
+@media(min-width:620px){.tile.m{grid-column:span 2}.tile.l{grid-column:1/-1}}
+@media(min-width:760px){
+.tile.l{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:18px}
+.tile.l .rank{flex:1 0 100%}
+.tile.l .top{flex:0 0 auto;max-width:100%}
+.tile.l .about{flex:1 1 200px}
+.tile.l .voice{flex:1 0 100%}
+.tile.l .cnt{flex:0 0 auto}
+.tile.l .tacts{margin-top:0;flex:0 0 auto}
+.tile.l .det{flex:1 0 100%}
+}
+ul{margin:6px 0 0;padding-left:20px;display:grid;gap:7px}
+.box{background:#2c2b26;border-radius:14px;padding:14px}
+.box b{display:block;color:var(--gold);margin-bottom:4px}
+.box p{margin:0;color:var(--mut);font-size:15.5px}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.li{display:flex;gap:10px;align-items:center;background:#2c2b26;border-radius:12px;padding:9px 12px;min-width:0}
+.li .n{color:var(--gold);font-weight:800;width:22px;flex:none}
+.li .t{flex:1 1 auto;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.li .s{color:var(--mut);font-size:14px;font-weight:700;flex:none}
+.li button{flex:none}
+.flags{display:flex;gap:8px;flex-wrap:wrap}
+.fl{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#2c2b26;color:var(--ink);border-radius:999px;padding:8px 14px;font:700 14.5px system-ui,sans-serif;cursor:pointer}
+.fl span.e{font-size:18px}
+.fl b{color:var(--gold)}
+.fl[aria-pressed="true"]{border-color:var(--gold);background:#3b3324}
+.known{display:flex;gap:8px;flex-wrap:wrap}
+.kn{display:inline-flex;align-items:center;gap:8px;background:#201f1b;border:1px solid #332f29;border-radius:999px;padding:6px 12px 6px 6px;color:var(--mut);font:700 13.5px system-ui,sans-serif;text-decoration:none}
+.kn i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 system-ui,sans-serif;color:#fff;font-style:normal;flex:none}
+.empty{color:var(--mut);text-align:center;padding:20px;background:#2c2b26;border-radius:14px}
+.note{color:var(--mut);font-size:14.5px;text-align:center}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:14px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+
+<p style="margin:0"><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/nbn-zerkalo/mare/sponsoram/">🎁 Спонсорам: подарок молодожёнам</a></p>
+
+<header>
+<p class="kick">Studio Factura</p>
+<img src="/nbn-zerkalo/brendy/img/znachok.webp" alt="Значок Стены брендов" loading="lazy" style="width:112px;height:112px;border-radius:18px;display:block;margin:0 auto 6px"><h1>🏷️ Стена брендов</h1>
+<p>Здесь не те марки, которые и так знают все. Здесь — маленькая обжарка кофе на пять человек, семейная пасека, мастер, который шьёт обувь на сменной подошве, двое часовщиков, собирающих часы по одним в неделю.</p>
+<p>Место наверху не покупается. Плитка растёт и светлеет от числа тех, кто нажал «♥ Нравится» и «Хочу купить», — и стена сама пересортировывается.</p>
+<p>Вы выбираете сами, от кого получать новости: новые коллекции, скидки и ранний доступ придут только от тех брендов, которых вы отметили.</p>
+</header>
+
+<p class="honest"><b>Примеры для показа:</b> как будет выглядеть стена. Настоящие бренды появятся, когда их добавят владельцы.</p>
+
+<img src="/nbn-zerkalo/brendy/img/stena-vecher.webp" alt="Стена с вывесками мастерских в сумерках" loading="lazy" style="width:100%;border-radius:16px;display:block;margin:14px 0 4px"><p style="opacity:.7;font-size:14px;margin:0 0 10px">Так это выглядит в жизни: у каждого мастера своя вывеска, и каждая горит своей лампочкой.</p><section>
+<h2>✨ Их ещё никто не знает</h2>
+<p class="sub">Эти бренды делают всё сами и ещё не знакомы миру. Загляни — может быть, именно твой.</p><div style="margin:10px 0 14px"><img src="/nbn-zerkalo/brendy/img/masterskaya.webp" alt="Маленькая мастерская: руки мастера и готовые вещи" loading="lazy" style="width:100%;border-radius:14px;display:block;"><p style="opacity:.7;font-size:14px;margin:6px 0 0">Вечер, стол, руки и то, что сделано за день. Отсюда и начинаются бренды.</p></div>
+<div class="disc" id="disc"></div>
+<p style="text-align:center;margin:14px 0 0"><button class="btn o" type="button" id="reshuffle">🔄 Показать других</button></p>
+</section>
+
+<section class="card">
+<h2>🎄 Новогодние подборки</h2>
+<p class="sub">Три готовые дорожки по стене — чтобы не искать подарок с нуля.</p>
+<div class="g4" id="gifts"></div>
+</section>
+
+<section class="card">
+<h2>🌍 Бренды по странам</h2>
+<p class="sub">Нажмите на страну — стена покажет только её мастеров.</p>
+<div class="flags" id="flags"></div>
+</section>
+
+<section id="wallzone">
+<h2>🔎 Найти свой бренд</h2>
+<p class="sub">Ищем сразу по названию, по товарам, по разделу и по стране. Фильтры складываются.</p>
+<div class="srch">
+<input type="search" id="q" placeholder="кофе в зёрнах, шерстяные пледы, Литва…" aria-label="Поиск по брендам и товарам" autocomplete="off">
+<button class="btn o" type="button" id="reset">✖ Сбросить</button>
+</div>
+<div class="filters">
+<div class="frow"><p class="flab">Раздел</p><div class="frow" id="fcat"></div></div>
+<div class="frow"><p class="flab">Страна</p><div class="frow" id="fcou"></div></div>
+<div class="frow"><p class="flab">Товар</p><div class="frow" id="fprod"></div></div>
+</div>
+<p class="found" id="found"></p>
+<div class="grid" id="wall" style="margin-top:14px"></div>
+<div class="empty" id="empty" hidden>
+<p style="margin:0 0 10px">Таких брендов пока нет — напиши нам, кого ты ищешь.</p>
+<a class="btn" href="mailto:partners@studiofactura.com?subject=%D0%A1%D1%82%D0%B5%D0%BD%D0%B0%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%3A%20%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%8F%20%D0%B8%D1%89%D1%83">✉️ Написать нам</a>
+</div>
+<p class="note" id="note" style="margin-top:14px">Плитка от 50 ♥ становится средней, от 200 ♥ — большой. Нажмите «Подробнее», чтобы прочитать историю бренда.</p>
+</section>
+
+<section class="card">
+<h2>💌 Мой список</h2>
+<p class="sub">Сюда попадает всё, что вы отметили «Хочу купить». Новые коллекции, скидки и ранний доступ придут только от этих брендов и только через нас — ваша почта остаётся у нас. Отписка в одно касание: нажали ✕ — и бренда в списке нет.</p>
+<ul class="list" id="mylist"></ul>
+<p class="note" id="mynote" hidden style="text-align:left">Пока пусто. Пройдитесь по стене и отметьте «Хочу купить» у тех, от кого вам интересны новости.</p>
+</section>
+
+<div class="g2">
+<section class="card">
+<h2>🔥 Кого выбирают сейчас</h2>
+<p class="sub">Пятёрка, которую люди выбирали чаще всего за всё время.</p>
+<ul class="list" id="top"></ul>
+</section>
+<section class="card">
+<h2>🆕 Новые на стене</h2>
+<p class="sub">Те, кто появился последними. У них меньше всего голосов — и больше всего нуждаются в вашем.</p>
+<ul class="list" id="fresh"></ul>
+</section>
+</div>
+
+<section class="card" style="border-color:var(--gold)">
+<h2>🌌 Бренд попадает не в каталог, а во Вселенную</h2>
+<p>У нас бренд не висит картинкой в списке. Он живёт внутри своей Вселенной — авто, часов, дома, еды, — где о его деле рассказано целиком: как это устроено, из чего делается и почему именно так.</p><div style="margin:10px 0 14px"><img src="/nbn-zerkalo/brendy/img/vselennaya-za-dvercey.webp" alt="За вывеской открывается целая мастерская" loading="lazy" style="width:100%;border-radius:14px;display:block;"><p style="opacity:.7;font-size:14px;margin:6px 0 0">Снаружи маленькая вывеска — внутри целый мир с его инструментами и историей.</p></div>
+<p>Человек приходит почитать про часы и остаётся у часовщика, который собирает их по одним в неделю. Так маленький бренд и находит своих — не рекламой, а смыслом.</p>
+<p class="acts" style="justify-content:flex-start;margin-top:12px">
+<a class="btn o" href="/nbn-zerkalo/avto/">🚗 Вселенная авто</a>
+<a class="btn o" href="/nbn-zerkalo/vselennaya-chasov/">⌚ Вселенная часов</a>
+<a class="btn o" href="/nbn-zerkalo/chasy/">🕰️ Швейцарские часы</a>
+</p>
+</section>
+
+<section class="card">
+<h2>Как это работает</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:10px 0 14px"><img src="/nbn-zerkalo/brendy/img/svet-ot-lyudey.webp" alt="Вывески, которые светятся от числа выбравших" loading="lazy" style="width:100%;border-radius:14px;display:block;"><img src="/nbn-zerkalo/brendy/img/svet-ot-lyudey-2.webp" alt="Чем больше людей, тем ярче вывеска" loading="lazy" style="width:100%;border-radius:14px;display:block;"></div><p style="opacity:.7;font-size:14px;margin:-4px 0 12px">Большие вывески стали большими не за деньги: вокруг них огоньки, которые люди принесли по одному.</p>
+<div class="g4">
+<div class="box"><b>1. Бренд сам ставит свою карточку</b><p>Логотип, название, строка о себе, страна, раздел, товары, история и ссылка на свой сайт. Размещение платное с самого начала — всё оформляется через Studio Factura.</p></div>
+<div class="box"><b>2. Человек ходит по стене и выбирает</b><p>«♥ Нравится» — просто нравится. «Хочу купить» — это подписка на намерение: новые коллекции, скидки и ранний доступ только от выбранных брендов.</p></div>
+<div class="box"><b>3. Плитка растёт от людей</b><p>Чем больше людей выбрали бренд, тем крупнее и светлее его плитка и тем выше он на стене. Размер нельзя купить ни за какие деньги.</p></div>
+<div class="box"><b>4. Стена честно гаснет</b><p>Если ссылка бренда перестала отвечать, плитка гаснет и уходит вниз — чтобы человек не тыкал в закрытую дверь.</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Ваши данные остаются у нас</h2>
+<p><b>Бренд НИКОГДА не получает вашу почту.</b> Мы не передаём и не продаём адреса — ни брендам, ни кому-либо ещё.</p>
+<p>Письма идут только через нас: бренд пишет новость нам, мы отправляем её тем, кто сам выбрал этот бренд.</p>
+<p>Отписка — в одно касание. Убрали бренд из списка — и писем от него больше нет, без вопросов и уговоров.</p>
+</section>
+
+<section class="card">
+<h2>🏅 Известные</h2>
+<p class="sub">Они и так всем знакомы, поэтому стоят здесь — скромной полоской. Верх стены занимают те, кого выбрали люди.</p>
+<div class="known" id="known"></div>
+</section>
+
+<section class="card" style="text-align:center;border-color:var(--gold)">
+<h2>Хотите стоять на этой стене?</h2>
+<p>Расскажите о бренде своими словами — кто вы, с чего начали, что делаете и ради чего. Историю и персонажа мы поможем собрать. Ответим очень быстро, в кратчайшие сроки.</p><div style="margin:10px 0 14px"><img src="/nbn-zerkalo/brendy/img/veshaet-vyvesku.webp" alt="Мастер вешает свою вывеску на стену" loading="lazy" style="width:100%;border-radius:14px;display:block;"><p style="opacity:.7;font-size:14px;margin:6px 0 0">Первый день бренда у нас выглядит так: соседние вывески уже горят, твоя пока ждёт.</p></div>
+<div class="acts" style="margin-top:14px">
+<a class="btn" href="mailto:partners@studiofactura.com?subject=%D0%A1%D1%82%D0%B5%D0%BD%D0%B0%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2">🏷️ Разместить свой бренд</a>
+<a class="btn o" href="/nbn-zerkalo/stena/" target="_blank" rel="noopener">🧱 Стена признаний</a>
+</div>
+<p class="note" style="margin-top:12px">Размещение и оплата — через Studio Factura. Напишите нам, и мы подберём место на стене.</p>
+</section>
+
+<p class="foot">UAB Studio Factura · Вильнюс · <a href="mailto:partners@studiofactura.com">partners@studiofactura.com</a><br>Все бренды на этой странице — вымышленные примеры для показа.</p>
+</div>
+
+<script id="brands-seed" type="application/json">[
+ {
+  "id": "vilno-coffee",
+  "name": "Vilno Coffee",
+  "cat": "Еда и напитки",
+  "country": "Литва",
+  "flag": "🇱🇹",
+  "about": "Обжариваем зерно малыми партиями и пишем на пачке день обжарки.",
+  "story": "Начиналось с одной старой обжарочной машины в гараже и привычки угощать соседей. Соседи стали приходить со своими банками — так появилась маленькая обжарка на пять человек. Мы до сих пор обжариваем столько, сколько успеваем выпить сами.",
+  "philosophy": "Свежесть важнее красивой пачки: кофе должен попасть в чашку, пока он живой.",
+  "hero": {
+   "name": "Марко Зёрнышко",
+   "line": "расскажет, чем сегодняшняя обжарка отличается от вчерашней, и подберёт зерно под вашу кофеварку"
+  },
+  "products": [
+   "кофе в зёрнах",
+   "молотый кофе",
+   "кофе без кофеина",
+   "подарочный набор кофе"
+  ],
+  "since": 2014,
+  "people": 5,
+  "added": "2026-11-18",
+  "gift": [
+   "mama",
+   "man"
+  ],
+  "url": "https://example.com/vilno-coffee",
+  "color": "#7a4a2b",
+  "hearts": 312,
+  "wants": 88,
+  "voice": "Я обжариваю по восемь килограммов за раз и пишу день обжарки от руки — так видно, что кофе живой.",
+  "known": false
+ },
+ {
+  "id": "lumen-shoes",
+  "name": "Lumen Shoes",
+  "cat": "Обувь",
+  "country": "Италия",
+  "flag": "🇮🇹",
+  "about": "Лёгкие ботинки на одной подошве, которую можно заменить, а не выбрасывать обувь.",
+  "story": "Дед основателя чинил обувь в маленькой мастерской и злился, когда к нему приносили ботинки, которые проще выбросить. Внук сделал обувь, которую можно чинить: подошва меняется за двадцать минут. Первую пару носят уже девятый год.",
+  "philosophy": "Хорошая вещь живёт дольше хозяина, если её можно починить.",
+  "hero": {
+   "name": "Пьетро Шаг",
+   "line": "подскажет размер по рисунку вашей старой подошвы и напомнит, когда пора на замену"
+  },
+  "products": [
+   "кожаные ботинки",
+   "сменные подошвы",
+   "летние лоферы",
+   "уход за кожей"
+  ],
+  "since": 2009,
+  "people": 23,
+  "added": "2026-11-20",
+  "gift": [
+   "man"
+  ],
+  "url": "https://example.com/lumen-shoes",
+  "color": "#2f5d7c",
+  "hearts": 241,
+  "wants": 120,
+  "voice": "Дед чинил обувь всю жизнь, а я сделал такую, которую не стыдно принести в починку через десять лет.",
+  "known": false
+ },
+ {
+  "id": "sartoria-nova",
+  "name": "Sartoria Nova",
+  "cat": "Одежда",
+  "country": "Италия",
+  "flag": "🇮🇹",
+  "about": "Шьём по мерке за три примерки и храним выкройку на будущее.",
+  "story": "Мастерская осталась от матери нынешней хозяйки вместе с коробкой выкроек заказчиков за сорок лет. Люди приходят через двадцать лет — и выкройка их ждёт. Мы продолжили эту коробку.",
+  "philosophy": "Одежда должна быть по человеку, а не человек по одежде.",
+  "hero": {
+   "name": "Нонна Нитка",
+   "line": "спросит, для какого случая вещь, и объяснит, какая ткань выдержит стирку"
+  },
+  "products": [
+   "пальто по мерке",
+   "рубашки на заказ",
+   "костюм",
+   "платье по мерке"
+  ],
+  "since": 1983,
+  "people": 11,
+  "added": "2026-11-22",
+  "gift": [
+   "mama",
+   "man"
+  ],
+  "url": "https://example.com/sartoria-nova",
+  "color": "#6b3550",
+  "hearts": 187,
+  "wants": 64,
+  "voice": "У меня в коробке лежат выкройки людей, которых мама обшивала сорок лет назад. Они до сих пор приходят.",
+  "known": false
+ },
+ {
+  "id": "argenta-rosa",
+  "name": "Argenta Rosa",
+  "cat": "Украшения",
+  "country": "Португалия",
+  "flag": "🇵🇹",
+  "about": "Серебро с гравировкой, которую делают руками, а не лазером.",
+  "story": "Двое ювелиров ушли с большой фабрики, когда там перестали гравировать вручную. Теперь на каждом кольце внутри остаётся имя мастера, который его закончил. Иногда люди возвращаются через годы — поправить гравировку перед свадьбой.",
+  "philosophy": "Украшение — это не блеск, а повод вспомнить, кто его подарил.",
+  "hero": {
+   "name": "Роза Серебро",
+   "line": "поможет выбрать слова для гравировки и честно скажет, сколько букв поместится"
+  },
+  "products": [
+   "серебряные кольца",
+   "подвески с инициалами",
+   "серьги",
+   "ручная гравировка"
+  ],
+  "since": 2016,
+  "people": 6,
+  "added": "2026-11-25",
+  "gift": [
+   "mama"
+  ],
+  "url": "https://example.com/argenta-rosa",
+  "color": "#5b4a6b",
+  "hearts": 164,
+  "wants": 93,
+  "voice": "Я режу гравировку руками, и поэтому знаю наизусть имена, которые люди просят написать внутри кольца.",
+  "known": false
+ },
+ {
+  "id": "verda-soap",
+  "name": "Verda Soap",
+  "cat": "Красота",
+  "country": "Польша",
+  "flag": "🇵🇱",
+  "about": "Мыло и шампуни из пяти понятных составляющих, без лишних слов на этикетке.",
+  "story": "Всё началось с ребёнка с больной кожей и длинного списка на флаконе, в котором мама не поняла ни строчки. Она сварила мыло сама, из пяти вещей, названия которых можно объяснить ребёнку. Так и осталось: пять строк на этикетке.",
+  "philosophy": "Если состав нельзя прочитать вслух, его не стоит наносить на кожу.",
+  "hero": {
+   "name": "Зелёная Ванда",
+   "line": "разберёт с вами этикетку и подскажет, что подойдёт чувствительной коже"
+  },
+  "products": [
+   "мыло ручной работы",
+   "твёрдый шампунь",
+   "бальзам для рук",
+   "набор для душа"
+  ],
+  "since": 2018,
+  "people": 9,
+  "added": "2026-11-28",
+  "gift": [
+   "mama"
+  ],
+  "url": "https://example.com/verda-soap",
+  "color": "#3f6b45",
+  "hearts": 96,
+  "wants": 41,
+  "voice": "Я варю мыло на кухне уже шесть лет, и каждый кусок пахнет по-своему.",
+  "known": false
+ },
+ {
+  "id": "kalnas-wool",
+  "name": "Kalnas Wool",
+  "cat": "Дом",
+  "country": "Литва",
+  "flag": "🇱🇹",
+  "about": "Пледы и свитера из овечьей шерсти с одной семейной фермы.",
+  "story": "Ферма на сорок овец и ткацкий станок в соседнем сарае. Шерсть не уезжает дальше трёх километров от того места, где её состригли. Каждый плед подписан годом стрижки.",
+  "philosophy": "Тепло должно быть честным: от овцы до пледа — три километра.",
+  "hero": {
+   "name": "Дядя Калнас",
+   "line": "объяснит, почему шерсть сначала колется, и научит её стирать"
+  },
+  "products": [
+   "шерстяные пледы",
+   "свитера",
+   "носки из шерсти",
+   "подушки"
+  ],
+  "since": 2011,
+  "people": 7,
+  "added": "2026-12-01",
+  "gift": [
+   "mama",
+   "man"
+  ],
+  "url": "https://example.com/kalnas-wool",
+  "color": "#8a6a2f",
+  "hearts": 73,
+  "wants": 29,
+  "voice": "Моя шерсть не уезжает дальше трёх километров от овцы — от стрижки до пледа.",
+  "known": false
+ },
+ {
+  "id": "tempo-audio",
+  "name": "Tempo Audio",
+  "cat": "Техника",
+  "country": "Германия",
+  "flag": "🇩🇪",
+  "about": "Колонки, которые разбираются обычной отвёрткой: динамик и плату можно поменять.",
+  "story": "Инженеры собирали колонки для школьного актового зала и устали от того, что через три года ломается одна деталь, а выбрасывают всё. Сделали корпус на винтах и выложили схему в открытый доступ. Запчасти шлём и через десять лет.",
+  "philosophy": "Техника, которую нельзя открыть, вам не принадлежит.",
+  "hero": {
+   "name": "Томас Винтик",
+   "line": "по фотографии платы подскажет, какую деталь менять, и проведёт по шагам"
+  },
+  "products": [
+   "настольная колонка",
+   "портативная колонка",
+   "запасной динамик",
+   "наушники"
+  ],
+  "since": 2013,
+  "people": 18,
+  "added": "2026-12-02",
+  "gift": [
+   "man"
+  ],
+  "url": "https://example.com/tempo-audio",
+  "color": "#3a3f6b",
+  "hearts": 58,
+  "wants": 77,
+  "voice": "Мы собираем колонки на винтах, чтобы вы могли их открыть. Схему я выложил в открытый доступ сам.",
+  "known": false
+ },
+ {
+  "id": "mishka-toys",
+  "name": "Mishka Toys",
+  "cat": "Детям",
+  "country": "Чехия",
+  "flag": "🇨🇿",
+  "about": "Деревянные игрушки без краски: дерево, воск и больше ничего.",
+  "story": "Столяр делал кубики внуку и красил их — внук тянул их в рот. Тогда он убрал краску совсем и оставил дерево и пчелиный воск. Теперь эти кубики стоят в детских садах трёх городов.",
+  "philosophy": "Игрушку ребёнок пробует на вкус — значит, в ней не должно быть ничего лишнего.",
+  "hero": {
+   "name": "Мишка Дубок",
+   "line": "подберёт игрушку по возрасту и расскажет, в какую игру в неё играть"
+  },
+  "products": [
+   "деревянные кубики",
+   "каталка",
+   "пазлы",
+   "мягкая игрушка"
+  ],
+  "since": 2015,
+  "people": 12,
+  "added": "2026-12-03",
+  "gift": [
+   "kid"
+  ],
+  "url": "https://example.com/mishka-toys",
+  "color": "#7a5a35",
+  "hearts": 142,
+  "wants": 102,
+  "voice": "Я убрал краску совсем, когда внук начал тянуть кубики в рот. Осталось дерево и воск.",
+  "known": false
+ },
+ {
+  "id": "papiro-books",
+  "name": "Papiro Books",
+  "cat": "Книги",
+  "country": "Испания",
+  "flag": "🇪🇸",
+  "about": "Печатаем детские книги на толстой бумаге, которую не рвут маленькие руки.",
+  "story": "Маленькое издательство двух подруг-иллюстраторов. Первую книгу печатали на свои деньги тиражом триста штук и развозили по магазинам в рюкзаках. Теперь книги выходят на двух языках сразу — чтобы бабушка и внук читали вместе.",
+  "philosophy": "Первая книга должна пережить первого читателя.",
+  "hero": {
+   "name": "Пабло Страничка",
+   "line": "подскажет книгу по возрасту и прочитает вслух кусочек, чтобы было слышно, как она звучит"
+  },
+  "products": [
+   "детские книги",
+   "книги-картонки",
+   "сказки на двух языках",
+   "книга-раскраска"
+  ],
+  "since": 2019,
+  "people": 4,
+  "added": "2026-12-04",
+  "gift": [
+   "kid"
+  ],
+  "url": "https://example.com/papiro-books",
+  "color": "#4a4a7a",
+  "hearts": 121,
+  "wants": 58,
+  "voice": "Первые триста книг мы развозили по магазинам в рюкзаках. Я и сейчас знаю каждый магазин по имени.",
+  "known": false
+ },
+ {
+  "id": "ruta-auto",
+  "name": "Ruta Auto",
+  "cat": "Авто",
+  "country": "Литва",
+  "flag": "🇱🇹",
+  "about": "Коврики и чехлы по мерке салона — выкройку снимают с вашей машины, а не с каталога.",
+  "story": "Хозяин двадцать лет работал в такси и устал от ковриков, которые ездят под педалями. Сделал свои — по обмеру салона, с креплением. Первыми покупателями были его же напарники по смене.",
+  "philosophy": "В машине человек проводит годы жизни — пусть ему там будет удобно.",
+  "hero": {
+   "name": "Руди Руль",
+   "line": "спросит марку и год машины и скажет, подойдёт ли готовый комплект или нужен обмер"
+  },
+  "products": [
+   "коврики в салон",
+   "чехлы на сиденья",
+   "держатель телефона",
+   "набор для мойки"
+  ],
+  "since": 2017,
+  "people": 8,
+  "added": "2026-12-05",
+  "gift": [
+   "man"
+  ],
+  "url": "https://example.com/ruta-auto",
+  "color": "#4a5c3a",
+  "hearts": 54,
+  "wants": 46,
+  "voice": "Двадцать лет в такси научили меня одному: коврик, который ездит под педалями, — это не мелочь.",
+  "known": false
+ },
+ {
+  "id": "pulsar-sport",
+  "name": "Pulsar Sport",
+  "cat": "Спорт",
+  "country": "Польша",
+  "flag": "🇵🇱",
+  "about": "Форма для тех, кто бегает в дождь и в минус, а не для витрины.",
+  "story": "Клуб любителей бега сам шил себе майки, потому что готовые натирали на длинных дистанциях. Шили по жалобам своих же: тут шов убрать, тут карман повыше. Так клуб стал маленькой маркой.",
+  "philosophy": "Вещь для спорта проверяется не в магазине, а на двадцатом километре.",
+  "hero": {
+   "name": "Пульс",
+   "line": "подберёт вещь под погоду и дистанцию и не станет продавать лишнее"
+  },
+  "products": [
+   "беговые майки",
+   "коврик для йоги",
+   "бутылка для воды",
+   "повязки на голову"
+  ],
+  "since": 2020,
+  "people": 10,
+  "added": "2026-12-06",
+  "gift": [
+   "man",
+   "kid"
+  ],
+  "url": "https://example.com/pulsar-sport",
+  "color": "#2f6b6b",
+  "hearts": 47,
+  "wants": 38,
+  "voice": "Мы шьём по жалобам своих же бегунов: тут шов убрать, тут карман повыше.",
+  "known": false
+ },
+ {
+  "id": "donum-box",
+  "name": "Donum Box",
+  "cat": "Подарки",
+  "country": "Латвия",
+  "flag": "🇱🇻",
+  "about": "Собираем подарок из вещей маленьких мастеров и пишем открытку от руки.",
+  "story": "Начиналось как помощь знакомым мастерам: у каждого по одной вещи, а подарок получается целый. Открытки пишет сама хозяйка, почерком, от руки. Говорит, что это единственное, что нельзя поручить машине.",
+  "philosophy": "Подарок — это не коробка, а внимание, которое в неё положили.",
+  "hero": {
+   "name": "Дона",
+   "line": "спросит пару слов о человеке и соберёт для него коробку из того, что ему правда подойдёт"
+  },
+  "products": [
+   "подарочная коробка",
+   "открытка ручной работы",
+   "набор «первый дом»",
+   "упаковка подарка"
+  ],
+  "since": 2021,
+  "people": 3,
+  "added": "2026-12-07",
+  "gift": [
+   "mama",
+   "man",
+   "kid"
+  ],
+  "url": "https://example.com/donum-box",
+  "color": "#8a4a4a",
+  "hearts": 203,
+  "wants": 141,
+  "voice": "Открытки я пишу от руки сама. Это единственное, что нельзя поручить машине.",
+  "known": false
+ },
+ {
+  "id": "mielo-honey",
+  "name": "Mielo Honey",
+  "cat": "Еда и напитки",
+  "country": "Украина",
+  "flag": "🇺🇦",
+  "about": "Мёд с одного поля: на банке стоит название поля и год.",
+  "story": "Семья держит пасеку в третьем поколении и возит ульи на одно и то же поле. Мёд не смешивают: каждое поле — своя банка и свой вкус. Люди выбирают поле, как другие выбирают виноградник.",
+  "philosophy": "У мёда есть место рождения, и его не стыдно называть.",
+  "hero": {
+   "name": "Пчёлка Мила",
+   "line": "расскажет, чем поле этого года отличается от прошлого, и подскажет, какой мёд не засахарится"
+  },
+  "products": [
+   "мёд с поля",
+   "медовые соты",
+   "прополис",
+   "подарочный набор мёда"
+  ],
+  "since": 1996,
+  "people": 6,
+  "added": "2026-12-07",
+  "gift": [
+   "mama"
+  ],
+  "url": "https://example.com/mielo-honey",
+  "color": "#916a1f",
+  "hearts": 37,
+  "wants": 22,
+  "voice": "Мы не смешиваем мёд: каждое поле — своя банка. Я вам скажу, какое поле в этом году удалось.",
+  "known": false
+ },
+ {
+  "id": "ferro-tools",
+  "name": "Ferro Tools",
+  "cat": "Дом",
+  "country": "Чехия",
+  "flag": "🇨🇿",
+  "about": "Ручной инструмент с пожизненной заточкой в нашей мастерской.",
+  "story": "Мастерская начиналась с заточки чужих ножей по дворам. Потом стали делать свои — такие, чтобы их не стыдно было точить всю жизнь. Пожизненная заточка — это не обещание в рекламе, а привычка: люди приносят ножи, которые старше нашей вывески.",
+  "philosophy": "Инструмент не покупают заново — его точат.",
+  "hero": {
+   "name": "Ферро",
+   "line": "по фотографии лезвия скажет, нужна заточка или правка, и научит держать угол"
+  },
+  "products": [
+   "кухонные ножи",
+   "точилка",
+   "садовый секатор",
+   "заточка в мастерской"
+  ],
+  "since": 2008,
+  "people": 14,
+  "added": "2026-12-08",
+  "gift": [
+   "man"
+  ],
+  "url": "https://example.com/ferro-tools",
+  "color": "#5c5248",
+  "hearts": 44,
+  "wants": 33,
+  "voice": "Ко мне приносят ножи старше моей вывески. Я их точу — и это не акция, это работа.",
+  "known": false
+ },
+ {
+  "id": "linea-casa",
+  "name": "Linea Casa",
+  "cat": "Дом",
+  "country": "Испания",
+  "flag": "🇪🇸",
+  "about": "Посуда из глины, обожжённая в дровяной печи, — каждая тарелка чуть-чуть своя.",
+  "story": "Гончар взял печь, которую в деревне собирались сломать, и восстановил её по кирпичику. Дровяной обжиг даёт неровный цвет, и первые покупатели считали это браком. Теперь ровные тарелки у нас спрашивают реже.",
+  "philosophy": "Неровность руки — это не брак, а подпись мастера.",
+  "hero": {
+   "name": "Марта Глина",
+   "line": "подскажет, какая посуда выдержит духовку, и объяснит, почему цвет у каждой свой"
+  },
+  "products": [
+   "керамические тарелки",
+   "кружки ручной работы",
+   "блюдо для запекания",
+   "набор для завтрака"
+  ],
+  "since": 2012,
+  "people": 5,
+  "added": "2026-12-08",
+  "gift": [
+   "mama"
+  ],
+  "url": "https://example.com/linea-casa",
+  "color": "#8a5a3a",
+  "hearts": 88,
+  "wants": 51,
+  "voice": "Я восстановил дровяную печь по кирпичику. Из-за неё цвет у каждой тарелки свой — и я этим горжусь.",
+  "known": false
+ },
+ {
+  "id": "stela-light",
+  "name": "Stela Light",
+  "cat": "Дом",
+  "country": "Латвия",
+  "flag": "🇱🇻",
+  "about": "Настольные лампы из дерева и стекла, собранные вручную.",
+  "story": "Две мастерские на одной улице: одна режет дерево, другая дует стекло. Лампы собирали вместе по вечерам. Пока их сайт не отвечает — мы оставили карточку, чтобы было видно, как стена ведёт себя честно.",
+  "philosophy": "Свет в доме должен быть тёплым, а не ярким.",
+  "hero": {
+   "name": "Стела",
+   "line": "подберёт лампу по размеру стола (сейчас не на связи)"
+  },
+  "products": [
+   "настольные лампы",
+   "абажуры",
+   "стеклянные плафоны"
+  ],
+  "since": 2010,
+  "people": 4,
+  "added": "2026-11-10",
+  "gift": [],
+  "url": "https://example.com/stela-light",
+  "color": "#2f6b6b",
+  "hearts": 9,
+  "wants": 4,
+  "dead": true,
+  "voice": "Мы собирали лампы по вечерам вдвоём с соседней мастерской — она дула стекло, я резал дерево.",
+  "known": false
+ },
+ {
+  "id": "horos-lab",
+  "name": "Horos Lab",
+  "cat": "Часы",
+  "country": "Швейцария",
+  "flag": "🇨🇭",
+  "about": "Механические часы, которые собирают двое: один мастер — одни часы, от начала до конца.",
+  "voice": "Я собираю часы один, от первого винта до последнего, и ставлю внутри свою метку — чтобы было с кого спросить.",
+  "story": "Двое часовщиков ушли из большой мануфактуры, где каждый всю жизнь ставил одну деталь. Теперь каждый собирает часы целиком и подписывает механизм изнутри. В год выходит меньше сотни штук, и это их устраивает.",
+  "philosophy": "Часы должны переживать хозяина и уходить дальше, к детям.",
+  "hero": {
+   "name": "Хронос",
+   "line": "объяснит, что происходит внутри механизма, и напомнит, когда пора на обслуживание"
+  },
+  "products": [
+   "механические часы",
+   "кожаные ремешки",
+   "сервис механизма",
+   "карманные часы"
+  ],
+  "since": 2016,
+  "people": 2,
+  "added": "2026-12-08",
+  "gift": [
+   "man"
+  ],
+  "url": "https://example.com/horos-lab",
+  "color": "#4a4a5c",
+  "hearts": 29,
+  "wants": 34,
+  "known": false
+ },
+ {
+  "id": "minuta-craft",
+  "name": "Minuta Craft",
+  "cat": "Часы",
+  "country": "Чехия",
+  "flag": "🇨🇿",
+  "about": "Наручные часы с корпусом из дерева и циферблатом, который рисуют вручную.",
+  "voice": "Я рисую циферблат кистью, и на нём всегда есть маленькая неровность — по ней я узнаю свою работу.",
+  "story": "Мастерская в две комнаты: в одной точат корпус, в другой рисуют циферблаты. Первые часы сделали в подарок отцу на шестидесятилетие, и он носит их до сих пор. С тех пор каждые часы делаются как подарок кому-то конкретному.",
+  "philosophy": "Время идёт у всех одинаково, а смотреть на него можно по-разному.",
+  "hero": {
+   "name": "Минутка",
+   "line": "подберёт размер корпуса по запястью и расскажет, как ухаживать за деревом"
+  },
+  "products": [
+   "наручные часы",
+   "деревянный корпус",
+   "ремешок из ткани",
+   "гравировка на крышке"
+  ],
+  "since": 2019,
+  "people": 3,
+  "added": "2026-12-09",
+  "gift": [
+   "man",
+   "mama"
+  ],
+  "url": "https://example.com/minuta-craft",
+  "color": "#6b5a3a",
+  "hearts": 18,
+  "wants": 21,
+  "known": false
+ },
+ {
+  "id": "nordvel",
+  "name": "Nordvel",
+  "cat": "Одежда",
+  "country": "Швеция",
+  "flag": "🇸🇪",
+  "about": "Известная марка — её и так знают.",
+  "voice": "",
+  "story": "",
+  "philosophy": "",
+  "hero": {
+   "name": "",
+   "line": ""
+  },
+  "products": [],
+  "since": null,
+  "people": null,
+  "added": "2026-12-01",
+  "gift": [],
+  "url": "https://example.com/nordvel",
+  "color": "#3a4a5c",
+  "hearts": 4120,
+  "wants": 0,
+  "known": true
+ },
+ {
+  "id": "soltana",
+  "name": "Soltana",
+  "cat": "Красота",
+  "country": "Франция",
+  "flag": "🇫🇷",
+  "about": "Известная марка — её и так знают.",
+  "voice": "",
+  "story": "",
+  "philosophy": "",
+  "hero": {
+   "name": "",
+   "line": ""
+  },
+  "products": [],
+  "since": null,
+  "people": null,
+  "added": "2026-12-01",
+  "gift": [],
+  "url": "https://example.com/soltana",
+  "color": "#6b3a4a",
+  "hearts": 3890,
+  "wants": 0,
+  "known": true
+ },
+ {
+  "id": "grandis-wear",
+  "name": "Grandis Wear",
+  "cat": "Обувь",
+  "country": "Германия",
+  "flag": "🇩🇪",
+  "about": "Известная марка — её и так знают.",
+  "voice": "",
+  "story": "",
+  "philosophy": "",
+  "hero": {
+   "name": "",
+   "line": ""
+  },
+  "products": [],
+  "since": null,
+  "people": null,
+  "added": "2026-12-01",
+  "gift": [],
+  "url": "https://example.com/grandis-wear",
+  "color": "#4a4a3a",
+  "hearts": 3510,
+  "wants": 0,
+  "known": true
+ },
+ {
+  "id": "elektra-max",
+  "name": "Elektra Max",
+  "cat": "Техника",
+  "country": "Япония",
+  "flag": "🇯🇵",
+  "about": "Известная марка — её и так знают.",
+  "voice": "",
+  "story": "",
+  "philosophy": "",
+  "hero": {
+   "name": "",
+   "line": ""
+  },
+  "products": [],
+  "since": null,
+  "people": null,
+  "added": "2026-12-01",
+  "gift": [],
+  "url": "https://example.com/elektra-max",
+  "color": "#3a5c5c",
+  "hearts": 2980,
+  "wants": 0,
+  "known": true
+ },
+ {
+  "id": "bonvia",
+  "name": "Bonvia",
+  "cat": "Еда и напитки",
+  "country": "Италия",
+  "flag": "🇮🇹",
+  "about": "Известная марка — её и так знают.",
+  "voice": "",
+  "story": "",
+  "philosophy": "",
+  "hero": {
+   "name": "",
+   "line": ""
+  },
+  "products": [],
+  "since": null,
+  "people": null,
+  "added": "2026-12-01",
+  "gift": [],
+  "url": "https://example.com/bonvia",
+  "color": "#7a4a2b",
+  "hearts": 2740,
+  "wants": 0,
+  "known": true
+ },
+ {
+  "id": "altero",
+  "name": "Altero",
+  "cat": "Авто",
+  "country": "Франция",
+  "flag": "🇫🇷",
+  "about": "Известная марка — её и так знают.",
+  "voice": "",
+  "story": "",
+  "philosophy": "",
+  "hero": {
+   "name": "",
+   "line": ""
+  },
+  "products": [],
+  "since": null,
+  "people": null,
+  "added": "2026-12-01",
+  "gift": [],
+  "url": "https://example.com/altero",
+  "color": "#4a3a5c",
+  "hearts": 2310,
+  "wants": 0,
+  "known": true
+ }
+]</script>
+<script>
+(() => {
+  const SEED = (() => { try { return JSON.parse(document.getElementById("brands-seed").textContent) || []; } catch { return []; } })();
+  const LS = "sf-brendy-v1";
+  const UNI = { "Авто": ["/nbn-zerkalo/avto/", "Вселенной авто"], "Часы": ["/nbn-zerkalo/vselennaya-chasov/", "Вселенной часов"] };
+  const CATS = ["Одежда", "Обувь", "Еда и напитки", "Дом", "Техника", "Авто", "Часы", "Книги", "Украшения", "Красота", "Спорт", "Детям", "Подарки"];
+  // Товары, которые ставим в фильтре первыми: по ним люди и ищут.
+  const TOPPROD = ["кофе в зёрнах", "шерстяные пледы", "кожаные ботинки", "мёд с поля", "механические часы",
+    "деревянные кубики", "детские книги", "мыло ручной работы", "керамические тарелки", "коврики в салон",
+    "серебряные кольца", "наручные часы", "беговые майки", "пальто по мерке"];
+  const GIFTS = [
+    ["mama", "🌷 Подарок маме", "Тёплое, душистое и сделанное руками."],
+    ["man", "🎁 Подарок мужчине", "Вещи, которые чинят, а не выбрасывают."],
+    ["kid", "🧸 Подарок ребёнку", "Дерево, толстая бумага и никакой краски."],
+  ];
+
+  const ALL = SEED.map((b) => ({ ...b, baseH: b.hearts || 0, baseW: b.wants || 0 }));
+  const WALL = ALL.filter((b) => !b.known);
+  const KNOWN = ALL.filter((b) => b.known);
+
+  let mine = { like: {}, want: {} };
+  let q = "", fCat = "Все", fCou = "Все", fProd = "Все", fGift = "";
+  let allProd = false, discIds = [];
+  const opened = new Set();
+
+  const $ = (id) => document.getElementById(id);
+  const load = () => { try { const r = JSON.parse(localStorage.getItem(LS) || "null"); if (r && typeof r === "object") mine = { like: r.like || {}, want: r.want || {} }; } catch {} };
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify(mine)); } catch {} };
+
+  const hearts = (b) => (b.baseH || 0) + (mine.like[b.id] ? 1 : 0);
+  const wants = (b) => (b.baseW || 0) + (mine.want[b.id] ? 1 : 0);
+  const size = (b) => (b.dead ? "" : hearts(b) >= 200 ? "l" : hearts(b) >= 50 ? "m" : "");
+  const norm = (s) => String(s || "").toLowerCase().replace(/ё/g, "е");
+  const facts = (b) => [b.people ? b.people + " " + (b.people === 1 ? "человек" : b.people < 5 ? "человека" : "человек") : "", b.since ? "с " + b.since + " года" : ""].filter(Boolean).join(", ");
+
+  function hay(b) { return norm([b.name, b.cat, b.country, b.about, b.voice, b.story, (b.products || []).join(" ")].join(" ")); }
+  function pass(b, skip) {
+    if (q && !hay(b).includes(norm(q))) return false;
+    if (skip !== "cat" && fCat !== "Все" && b.cat !== fCat) return false;
+    if (skip !== "cou" && fCou !== "Все" && b.country !== fCou) return false;
+    if (skip !== "prod" && fProd !== "Все" && !(b.products || []).includes(fProd)) return false;
+    if (fGift && !(b.gift || []).includes(fGift)) return false;
+    return true;
+  }
+  const sortWall = (a, z) => (a.dead ? 1 : 0) - (z.dead ? 1 : 0) || hearts(z) - hearts(a) || wants(z) - wants(a);
+
+  function vote(b, action) {
+    const on = !mine[action][b.id];
+    if (on) mine[action][b.id] = 1; else delete mine[action][b.id];
+    save(); render();
+    fetch("/api/brendy", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: b.id, action, on }) }).catch(() => {});
+  }
+
+  function logo(b, px) {
+    const lg = document.createElement("div");
+    lg.className = "logo";
+    if (px) { lg.style.width = lg.style.height = px + "px"; lg.style.fontSize = Math.round(px / 2.4) + "px"; }
+    lg.style.background = "linear-gradient(135deg," + (b.color || "#5c5248") + ",#1b1a16)";
+    lg.textContent = (b.name || "?").trim().charAt(0).toUpperCase();
+    lg.setAttribute("role", "img"); lg.setAttribute("aria-label", "Значок бренда " + b.name);
+    return lg;
+  }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function head(b, px) {
+    const top = el("div", "top");
+    const ttl = el("div"); ttl.style.minWidth = "0";
+    ttl.append(el("h3", "nm", b.name), el("p", "meta", (b.flag ? b.flag + " " : "") + b.country + " · " + b.cat));
+    top.append(logo(b, px), ttl);
+    return top;
+  }
+
+  function voteButtons(b) {
+    const ac = el("div", "tacts");
+    const bl = el("button", "vb"); bl.type = "button";
+    bl.setAttribute("aria-pressed", mine.like[b.id] ? "true" : "false");
+    bl.textContent = mine.like[b.id] ? "♥ Нравится ✓" : "♥ Нравится";
+    bl.addEventListener("click", () => vote(b, "like"));
+    const bw = el("button", "vb"); bw.type = "button";
+    bw.setAttribute("aria-pressed", mine.want[b.id] ? "true" : "false");
+    bw.textContent = mine.want[b.id] ? "Хочу купить ✓" : "Хочу купить";
+    bw.addEventListener("click", () => vote(b, "want"));
+    const op = el("a", "vb open", "Открыть сайт →");
+    op.href = b.url || "#"; op.target = "_blank"; op.rel = "noopener";
+    if (b.dead) { op.removeAttribute("target"); op.href = "#"; op.textContent = "Сайт не отвечает"; op.setAttribute("aria-disabled", "true"); op.addEventListener("click", (e) => e.preventDefault()); }
+    ac.append(bl, bw, op);
+    return ac;
+  }
+
+  function counters(b) {
+    const cn = el("div", "cnt");
+    const c1 = el("span"); c1.append("♥ ", el("b", null, String(hearts(b))), " выбрали");
+    const c2 = el("span"); c2.append("🛒 ", el("b", null, String(wants(b))), " хотят купить");
+    cn.append(c1, c2);
+    return cn;
+  }
+
+  function details(b) {
+    const d = el("div", "det");
+    if (b.story) { const p = el("p"); p.style.margin = "0"; p.append(el("b", null, "История: "), b.story); d.append(p); }
+    if (b.philosophy) { const p = el("p", "ph"); p.style.margin = "0"; p.textContent = "«" + b.philosophy + "»"; d.append(p); }
+    if (b.hero && b.hero.name) { const p = el("p"); p.style.margin = "0"; p.append(el("b", null, "Персонаж бренда: "), b.hero.name + " — " + b.hero.line + ". Отвечает живьём на вопросы."); d.append(p); }
+    if (b.products && b.products.length) {
+      const t = el("div", "tags");
+      b.products.forEach((pr) => {
+        const x = el("button", "tag", pr); x.type = "button";
+        x.addEventListener("click", () => { fProd = pr; fCat = "Все"; fCou = "Все"; fGift = ""; q = ""; $("q").value = ""; render(); toWall(); });
+        t.append(x);
+      });
+      d.append(t);
+    }
+    if (facts(b)) d.append(el("p", "facts", facts(b)));
+    if (UNI[b.cat]) { const a = el("a", "uni", "Этот бренд живёт во " + UNI[b.cat][1] + " →"); a.href = UNI[b.cat][0]; d.append(a); }
+    return d;
+  }
+
+  function tile(b) {
+    const s = size(b);
+    const e = el("article", "tile " + s + (b.dead ? " dead" : ""));
+    if (s === "l") e.append(el("div", "rank", "Выбор людей"));
+    e.append(head(b));
+    if (b.voice) e.append(el("p", "voice", "«" + b.voice + "»"));
+    e.append(el("p", "about", b.about || ""), counters(b));
+    const ac = voteButtons(b);
+    const more = el("button", "vb"); more.type = "button";
+    more.textContent = opened.has(b.id) ? "Свернуть ▴" : "Подробнее ▾";
+    more.setAttribute("aria-expanded", opened.has(b.id) ? "true" : "false");
+    more.addEventListener("click", () => { if (opened.has(b.id)) opened.delete(b.id); else opened.add(b.id); render(); });
+    ac.append(more);
+    e.append(ac);
+    if (opened.has(b.id)) e.append(details(b));
+    e.querySelector(".top").addEventListener("click", () => { if (opened.has(b.id)) opened.delete(b.id); else opened.add(b.id); render(); });
+    e.querySelector(".top").style.cursor = "pointer";
+    return e;
+  }
+
+  function discCard(b) {
+    const e = el("article", "tile big");
+    e.append(el("div", "rank", "Новое имя"), head(b, 60));
+    if (b.voice) e.append(el("p", "voice", "«" + b.voice + "»"));
+    e.append(el("p", "about", b.story || b.about || ""));
+    if (b.products && b.products.length) {
+      const t = el("div", "tags");
+      b.products.slice(0, 3).forEach((pr) => t.append(el("span", "tag", pr)));
+      e.append(t);
+    }
+    if (facts(b)) e.append(el("p", "facts", facts(b)));
+    e.append(counters(b));
+    const ac = voteButtons(b);
+    e.append(ac);
+    if (UNI[b.cat]) { const a = el("a", "uni", "Этот бренд живёт во " + UNI[b.cat][1] + " →"); a.href = UNI[b.cat][0]; e.append(a); }
+    return e;
+  }
+
+  function pickDisc() {
+    const pool = WALL.filter((b) => !b.dead).sort((a, z) => hearts(a) - hearts(z)).slice(0, 9);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    discIds = pool.slice(0, 5).map((b) => b.id);
+  }
+  function renderDisc() {
+    const host = $("disc"); host.textContent = "";
+    discIds.map((id) => WALL.find((b) => b.id === id)).filter(Boolean).forEach((b) => host.append(discCard(b)));
+  }
+
+  function pills(host, items, cur, pick) {
+    host.textContent = "";
+    items.forEach(([val, label, n, dis]) => {
+      const b = el("button", "pill"); b.type = "button";
+      b.append(document.createTextNode(label));
+      if (n !== null && n !== undefined) b.append(el("b", null, String(n)));
+      b.setAttribute("aria-pressed", val === cur ? "true" : "false");
+      if (dis) { b.disabled = true; b.style.opacity = ".45"; }
+      b.addEventListener("click", () => pick(val));
+      host.append(b);
+    });
+  }
+
+  function toWall() { const z = $("wallzone"); if (z && z.scrollIntoView) z.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+  function renderFilters() {
+    const nCat = (c) => WALL.filter((b) => pass(b, "cat") && b.cat === c).length;
+    pills($("fcat"), [["Все", "Все", WALL.filter((b) => pass(b, "cat")).length]].concat(CATS.map((c) => [c, c, nCat(c), nCat(c) === 0])), fCat, (v) => { fCat = v; render(); });
+
+    const cous = [...new Set(WALL.map((b) => b.country))].sort((a, z) => a.localeCompare(z, "ru"));
+    const nCou = (c) => WALL.filter((b) => pass(b, "cou") && b.country === c).length;
+    pills($("fcou"), [["Все", "Все", WALL.filter((b) => pass(b, "cou")).length]].concat(cous.map((c) => {
+      const f = (WALL.find((b) => b.country === c) || {}).flag || "";
+      return [c, (f ? f + " " : "") + c, nCou(c), nCou(c) === 0];
+    })), fCou, (v) => { fCou = v; render(); });
+
+    const base = WALL.filter((b) => pass(b, "prod"));
+    const cnt = {};
+    base.forEach((b) => (b.products || []).forEach((p) => { cnt[p] = (cnt[p] || 0) + 1; }));
+    const rank = (t) => { const i = TOPPROD.indexOf(t); return i < 0 ? 99 : i; };
+    let tags = Object.keys(cnt).sort((a, z) => rank(a) - rank(z) || cnt[z] - cnt[a] || a.localeCompare(z, "ru"));
+    if (fProd !== "Все" && !tags.includes(fProd)) tags.unshift(fProd);
+    const shown = allProd ? tags : tags.slice(0, 12);
+    const items = [["Все", "Все товары", base.length]].concat(shown.map((t) => [t, t, cnt[t] || 0]));
+    pills($("fprod"), items, fProd, (v) => { fProd = v; render(); });
+    if (tags.length > shown.length || allProd) {
+      const more = el("button", "pill", allProd ? "Свернуть товары" : "Ещё " + (tags.length - shown.length) + " товаров");
+      more.type = "button";
+      more.addEventListener("click", () => { allProd = !allProd; render(); });
+      $("fprod").append(more);
+    }
+  }
+
+  function renderWall() {
+    const list = WALL.filter((b) => pass(b)).sort(sortWall);
+    const wall = $("wall");
+    wall.textContent = "";
+    list.forEach((b) => wall.append(tile(b)));
+    $("empty").hidden = list.length > 0;
+    $("note").hidden = list.length === 0;
+
+    const f = $("found");
+    f.textContent = "";
+    f.append(document.createTextNode("Найдено: "), el("b", null, String(list.length)), document.createTextNode(" из " + WALL.length));
+    const marks = [];
+    if (q) marks.push("«" + q + "»");
+    if (fCat !== "Все") marks.push(fCat);
+    if (fCou !== "Все") marks.push(fCou);
+    if (fProd !== "Все") marks.push(fProd);
+    if (fGift) { const g = GIFTS.find((x) => x[0] === fGift); if (g) marks.push(g[1]); }
+    if (marks.length) f.append(document.createTextNode(" · " + marks.join(" · ")));
+  }
+
+  function renderGifts() {
+    const host = $("gifts"); host.textContent = "";
+    GIFTS.forEach(([key, label, why]) => {
+      const n = WALL.filter((b) => (b.gift || []).includes(key) && !b.dead).length;
+      const box = el("div", "box");
+      box.append(el("b", null, label), el("p", null, why));
+      const btn = el("button", "vb", "Показать " + n + " брендов");
+      btn.type = "button"; btn.style.marginTop = "10px";
+      btn.setAttribute("aria-pressed", fGift === key ? "true" : "false");
+      btn.addEventListener("click", () => { fGift = fGift === key ? "" : key; fCat = "Все"; fCou = "Все"; fProd = "Все"; q = ""; $("q").value = ""; render(); toWall(); });
+      box.append(btn);
+      host.append(box);
+    });
+  }
+
+  function renderFlags() {
+    const host = $("flags"); host.textContent = "";
+    const cous = [...new Set(WALL.map((b) => b.country))].sort((a, z) => a.localeCompare(z, "ru"));
+    cous.forEach((c) => {
+      const n = WALL.filter((b) => b.country === c).length;
+      const f = (WALL.find((b) => b.country === c) || {}).flag || "";
+      const btn = el("button", "fl"); btn.type = "button";
+      btn.setAttribute("aria-pressed", fCou === c ? "true" : "false");
+      btn.append(el("span", "e", f), document.createTextNode(c), el("b", null, String(n)));
+      btn.addEventListener("click", () => { fCou = fCou === c ? "Все" : c; fGift = ""; render(); toWall(); });
+      host.append(btn);
+    });
+  }
+
+  function row(b, n, extra) {
+    const li = el("li", "li");
+    if (n) li.append(el("span", "n", n + "."));
+    li.append(logo(b, 28));
+    const t = el("span", "t", b.name + " · " + b.cat);
+    li.append(t);
+    if (extra) li.append(el("span", "s", extra));
+    li.style.cursor = "pointer";
+    li.addEventListener("click", () => { opened.add(b.id); fCat = "Все"; fCou = "Все"; fProd = "Все"; fGift = ""; q = b.name; $("q").value = b.name; render(); toWall(); });
+    return li;
+  }
+
+  function renderTop() {
+    const host = $("top"); host.textContent = "";
+    WALL.filter((b) => !b.dead).sort((a, z) => hearts(z) - hearts(a)).slice(0, 5)
+      .forEach((b, i) => host.append(row(b, i + 1, "♥ " + hearts(b))));
+  }
+  function renderFresh() {
+    const host = $("fresh"); host.textContent = "";
+    WALL.filter((b) => !b.dead).sort((a, z) => String(z.added).localeCompare(String(a.added)) || hearts(a) - hearts(z)).slice(0, 5)
+      .forEach((b) => host.append(row(b, 0, "♥ " + hearts(b))));
+  }
+
+  function renderMine() {
+    const host = $("mylist"); host.textContent = "";
+    const list = WALL.filter((b) => mine.want[b.id]);
+    $("mynote").hidden = list.length > 0;
+    list.forEach((b) => {
+      const li = el("li", "li");
+      li.append(logo(b, 28), el("span", "t", b.name + " · " + b.cat));
+      const x = el("button", "vb", "✕ убрать"); x.type = "button";
+      x.addEventListener("click", () => vote(b, "want"));
+      li.append(x);
+      host.append(li);
+    });
+  }
+
+  function renderKnown() {
+    const host = $("known"); host.textContent = "";
+    KNOWN.forEach((b) => {
+      const a = el("a", "kn");
+      a.href = b.url; a.target = "_blank"; a.rel = "noopener";
+      const i = el("i", null, (b.name || "?").charAt(0));
+      i.style.background = "linear-gradient(135deg," + b.color + ",#1b1a16)";
+      a.append(i, document.createTextNode(b.name + " · " + b.cat));
+      host.append(a);
+    });
+  }
+
+  function render() {
+    renderFilters(); renderWall(); renderGifts(); renderFlags(); renderTop(); renderFresh(); renderMine(); renderDisc();
+  }
+
+  $("q").addEventListener("input", (e) => { q = e.target.value; render(); });
+  $("reset").addEventListener("click", () => { q = ""; $("q").value = ""; fCat = "Все"; fCou = "Все"; fProd = "Все"; fGift = ""; allProd = false; render(); });
+  $("reshuffle").addEventListener("click", () => { pickDisc(); renderDisc(); });
+
+  load(); pickDisc(); renderKnown(); render();
+
+  fetch("/api/brendy?action=list", { headers: { accept: "application/json" } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      const c = j && j.counts;
+      if (!c) return;
+      let changed = false;
+      ALL.forEach((b) => {
+        const v = c[b.id];
+        if (!v) return;
+        // Функция считает живые нажатия — они прибавляются к числам витрины.
+        if (typeof v.likes === "number" && v.likes > 0) { b.baseH = (b.hearts || 0) + v.likes; changed = true; }
+        if (typeof v.wants === "number" && v.wants > 0) { b.baseW = (b.wants || 0) + v.wants; changed = true; }
+      });
+      if (changed) render();
+    })
+    .catch(() => {});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

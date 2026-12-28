@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GIF из картинки — Studio Factura</title>
+<meta name="description" content="Загрузите картинку, выберите движение, и GIF собирается прямо в вашем телефоне или компьютере. Бесплатно, без регистрации, картинка никуда не отправляется.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0b0b12;--panel:#151624;--panel2:#1c1e30;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2e42;--gold:#f6cf63;--pink:#ff7eb6;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#2a2350,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;font:800 clamp(1.9rem,6vw,3rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff7eb6,#7fd7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:8px 0 0;color:var(--muted);max-width:66ch}
+.drop{border:2px dashed #5a4a86;border-radius:20px;background:var(--panel);padding:22px 16px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
+.drop.over{border-color:var(--gold);background:#1d1b30}
+.drop b{font:800 1.15rem var(--f-d)}
+.drop small{color:var(--muted)}
+.btn{border:0;cursor:pointer;background:linear-gradient(180deg,#f6cf63,#c99a2e);color:#201807;font:800 16px var(--f-b);padding:12px 20px;border-radius:12px;text-decoration:none;display:inline-block}
+.btn.sec{background:#2c2a40;color:var(--gold)}
+.btn[disabled]{opacity:.45;cursor:default}
+.stage{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) 190px;align-items:start}
+@media(max-width:700px){.stage{grid-template-columns:1fr}}
+.pv{border:1px solid var(--line);border-radius:18px;background:#000;display:grid;place-items:center;min-height:200px;overflow:hidden}
+.pv canvas,.pv img{max-width:100%;height:auto;display:block}
+.ctl{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:12px;display:flex;gap:14px;justify-content:space-around}
+.sl{display:grid;justify-items:center;gap:4px;font:800 12px var(--f-b);color:var(--muted);text-align:center}
+.fw{position:relative;width:40px;height:130px}
+.tri{position:absolute;inset:0;background:linear-gradient(0deg,#6a5420,#f6cf63);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);opacity:.6}
+.fw input{position:absolute;inset:0;width:40px;height:130px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;writing-mode:vertical-lr;direction:rtl;cursor:ns-resize;touch-action:none}
+.fw input::-webkit-slider-runnable-track{background:transparent;width:40px;height:130px}
+.fw input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:20px;border-radius:5px;background:linear-gradient(180deg,#ffe9a6,#c99a2e);border:1px solid #6b4f10;box-shadow:0 2px 6px #000a}
+.fw input::-moz-range-track{background:transparent}
+.fw input::-moz-range-thumb{width:40px;height:20px;border-radius:5px;background:linear-gradient(180deg,#ffe9a6,#c99a2e);border:1px solid #6b4f10}
+.sl output{color:var(--gold)}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.fx button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:10px 8px;font:800 .95rem var(--f-b);cursor:pointer;display:grid;gap:2px;justify-items:center;min-height:62px}
+.fx button span{font-size:1.5rem;line-height:1}
+.fx button[aria-pressed="true"]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{color:var(--muted);font-weight:700;min-height:26px}
+.bar{height:10px;border-radius:6px;background:#1a1a28;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6cf63,#ff7eb6)}
+.res{border:1px solid var(--gold);border-radius:18px;background:var(--panel);padding:14px;display:grid;gap:12px;justify-items:center}
+.res img{border-radius:12px;max-width:100%;height:auto}
+.tips{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 16px;color:var(--muted)}
+.tips b{color:var(--gold)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/dizain/">← Вселенная графики и дизайна</a></nav>
+<header>
+<h1>GIF из картинки</h1>
+<p>Загрузите любую картинку, выберите движение, и мы соберём живую GIF-открытку. Всё делается прямо у вас на телефоне или компьютере: картинка никуда не отправляется, это бесплатно и без регистрации.</p>
+</header>
+
+<section class="drop" id="drop" tabindex="0" aria-label="Загрузить картинку">
+<b>📷 Выберите или перетащите картинку</b>
+<small>JPG, PNG или WEBP. Можно вставить картинку из буфера (Ctrl + V).</small>
+<button class="btn" type="button" id="pick">Выбрать картинку</button>
+<input type="file" id="file" accept="image/*" hidden>
+</section>
+
+<section id="work" hidden>
+<div class="stage">
+<div class="pv"><canvas id="cv" width="480" height="480" aria-label="Предпросмотр движения"></canvas></div>
+<div class="ctl" aria-label="Настройки">
+<div class="sl"><div class="fw"><div class="tri"></div><input type="range" id="force" min="0" max="100" value="55" orient="vertical" aria-label="Сила"></div>Сила<output id="forceV">55</output></div>
+<div class="sl"><div class="fw"><div class="tri"></div><input type="range" id="speed" min="0" max="100" value="50" orient="vertical" aria-label="Скорость"></div>Скорость<output id="speedV">50</output></div>
+<div class="sl"><div class="fw"><div class="tri"></div><input type="range" id="size" min="0" max="100" value="33" orient="vertical" aria-label="Размер"></div>Размер<output id="sizeV">480</output></div>
+</div>
+</div>
+<div class="fx" id="fx" role="group" aria-label="Движение"></div>
+<div class="acts"><button class="btn" type="button" id="make">✨ Сделать GIF</button><button class="btn sec" type="button" id="again">Другая картинка</button></div>
+<div class="bar" id="bar" hidden><i id="barI"></i></div>
+</section>
+<div class="msg" id="msg">Начните с картинки.</div>
+
+<section class="res" id="res" hidden>
+<img id="out" alt="Готовая GIF-открытка">
+<div class="acts"><a class="btn" id="dl" download="studio-factura.gif">⬇ Скачать GIF</a><button class="btn sec" type="button" id="share">📤 Поделиться</button></div>
+<span id="info" class="msg"></span>
+</section>
+
+<section class="tips">
+<b>Как это работает.</b> Мы берём вашу картинку, двигаем её выбранным способом и склеиваем кадры в один файл GIF. Чем больше размер и сила, тем тяжелее файл. Для открытки в мессенджере хватит 480. Если GIF получился слишком тяжёлым, уменьшите размер.
+</section>
+</div>
+<script src="/nbn-zerkalo/dizain/gif/gifenc.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const FX=[
+ ['zoom','🔍','Приближение'],['sway','🎐','Покачивание'],['pulse','💓','Дыхание'],['shake','📳','Дрожь'],
+ ['pan','↔️','Панорама'],['shine','✨','Блеск'],['spark','⭐','Искры'],['snow','❄️','Снег'],['hearts','💖','Сердечки']
+];
+let img=null,fx='zoom',raf=0,busy=false;
+const FRAMES=24;
+const cv=$('cv'),cx=cv.getContext('2d');
+const sizeOf=()=>320+Math.round(+$('size').value/100*3)*160/3*1; // 320..640
+const SZ=()=>{const v=+$('size').value;return v<25?320:v<50?480:v<75?560:640};
+const force=()=>+$('force').value/100,delay=()=>Math.round(110-(+$('speed').value/100)*80); // 110..30 мс
+function rnd(seed){let s=seed>>>0;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+const P={};
+function parts(n,seed){const key=n+':'+seed;if(P[key])return P[key];const r=rnd(seed),a=[];for(let i=0;i<n;i++)a.push({x:r(),y:r(),s:r(),p:r(),k:1+Math.floor(r()*2),d:r()});return P[key]=a}
+function cover(c,w,h,sc,dx,dy,rot){
+ c.save();c.translate(w/2+dx,h/2+dy);if(rot)c.rotate(rot);c.scale(sc,sc);
+ c.drawImage(img,-w/2,-h/2,w,h);c.restore();
+}
+function star(c,x,y,r){c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.28:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill()}
+function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.35);c.bezierCurveTo(x-s,y-s*.3,x-s*.5,y-s,x,y-s*.4);c.bezierCurveTo(x+s*.5,y-s,x+s,y-s*.3,x,y+s*.35);c.fill()}
+function draw(c,w,h,t){
+ const A=force(),T=Math.PI*2*t;
+ c.fillStyle='#000';c.fillRect(0,0,w,h);
+ const e=fx;
+ if(e==='zoom'){const s=1+.22*A*(.5-.5*Math.cos(T));cover(c,w,h,s,0,0,0)}
+ else if(e==='sway'){cover(c,w,h,1.04+.14*A,0,0,.07*A*Math.sin(T))}
+ else if(e==='pulse'){const k=.5-.5*Math.cos(T*2);cover(c,w,h,1+.07*A*k,0,0,0);c.fillStyle='rgba(255,255,255,'+(.16*A*k)+')';c.fillRect(0,0,w,h)}
+ else if(e==='shake'){cover(c,w,h,1.05+.04*A,Math.sin(T*3)*w*.012*(.4+A*1.4),Math.cos(T*4)*h*.009*(.4+A*1.4),Math.sin(T*5)*.006*A)}
+ else if(e==='pan'){const m=(.12+.2*A)*w*.5,p=.5-.5*Math.cos(T);cover(c,w,h,1+.12+.28*A*.5,(p*2-1)*m,0,0)}
+ else if(e==='shine'){cover(c,w,h,1,0,0,0);const x=-.4*w+t*1.8*w;c.save();c.globalCompositeOperation='lighter';const g=c.createLinearGradient(x,0,x+w*.35,h*.5);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,'+(.25+.5*A)+')');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h);c.restore()}
+ else if(e==='spark'){cover(c,w,h,1,0,0,0);const L=parts(10+Math.round(24*A),7);L.forEach(o=>{const a=Math.max(0,Math.sin(Math.PI*((t*o.k+o.p)%1)));c.fillStyle='rgba(255,'+(235-o.d*40|0)+','+(160+o.d*60|0)+','+(a*a)+')';star(c,o.x*w,o.y*h,w*(.012+.03*o.s*(.4+A))*(.6+.6*a))})}
+ else if(e==='snow'){cover(c,w,h,1,0,0,0);const L=parts(30+Math.round(120*A),11);L.forEach(o=>{const y=((o.y+t*o.k*(.6+o.s*.8))%1)*h,x=((o.x+Math.sin(T*o.k+o.p*6)*.015)%1)*w;c.fillStyle='rgba(255,255,255,'+(.55+.4*o.s)+')';c.beginPath();c.arc(x,y,w*(.003+.007*o.s*(.5+A*.6)),0,7);c.fill()})}
+ else if(e==='hearts'){cover(c,w,h,1,0,0,0);const L=parts(8+Math.round(18*A),23);L.forEach(o=>{const ph=(o.y+t*o.k)%1,y=h*(1.05-ph*1.15),x=(o.x+Math.sin(T*o.k+o.p*6)*.03)*w,al=Math.sin(Math.PI*Math.min(1,ph*1.05));c.fillStyle='rgba(255,'+(90+o.d*70|0)+','+(140+o.d*60|0)+','+(.85*al)+')';heart(c,x,y,w*(.02+.04*o.s*(.5+A*.7)))})}
+}
+function dims(){const m=SZ(),r=img.naturalHeight/img.naturalWidth;let w=m,h=Math.round(m*r);if(h>m*1.4){h=Math.round(m*1.4);w=Math.round(h/r)}return[w&~1||2,h&~1||2]}
+function fit(){const[w,h]=dims();const pw=Math.min(w,480);cv.width=pw;cv.height=Math.round(pw*h/w);$('sizeV').textContent=SZ()}
+function loop(now){if(!img)return;const t=((now||0)/(FRAMES*delay()))%1;draw(cx,cv.width,cv.height,t);raf=requestAnimationFrame(loop)}
+function setFx(k){fx=k;document.querySelectorAll('#fx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+FX.forEach(([k,i,n])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<span>'+i+'</span>'+n;b.onclick=()=>setFx(k);$('fx').appendChild(b)});
+setFx('zoom');
+['force','speed'].forEach(id=>$(id).oninput=()=>{$(id+'V').textContent=$(id).value});
+$('size').oninput=()=>{if(img)fit();else $('sizeV').textContent=SZ()};
+function load(file){
+ if(!file||!file.type.startsWith('image/')){$('msg').textContent='Это не картинка. Выберите JPG, PNG или WEBP.';return}
+ const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{img=im;$('work').hidden=false;$('res').hidden=true;$('drop').hidden=true;fit();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);$('msg').textContent='Выберите движение и нажмите «Сделать GIF».'};
+ im.onerror=()=>{$('msg').textContent='Не получилось открыть эту картинку. Попробуйте другую.'};
+ im.src=u;
+}
+$('pick').onclick=e=>{e.stopPropagation();$('file').click()};
+$('drop').onclick=()=>$('file').click();
+$('file').onchange=e=>load(e.target.files[0]);
+['dragover','dragenter'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.add('over')}));
+['dragleave','drop'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.remove('over')}));
+$('drop').addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])][0];if(f)load(f)});
+$('again').onclick=()=>{img=null;cancelAnimationFrame(raf);$('work').hidden=true;$('res').hidden=true;$('drop').hidden=false;$('file').value='';$('msg').textContent='Начните с картинки.'};
+$('make').onclick=async()=>{
+ if(!img||busy)return;busy=true;$('make').disabled=true;$('bar').hidden=false;$('res').hidden=true;
+ const[w,h]=dims(),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
+ const fr=[];$('msg').textContent='Рисую кадры…';
+ for(let i=0;i<FRAMES;i++){draw(x,w,h,i/FRAMES);fr.push(x.getImageData(0,0,w,h).data);$('barI').style.width=(i+1)/FRAMES*45+'%';if(i%4===3)await new Promise(r=>setTimeout(r));}
+ $('msg').textContent='Собираю файл…';await new Promise(r=>setTimeout(r,20));
+ const bytes=await GifEnc.encode(w,h,fr,delay(),p=>{$('barI').style.width=45+p*55+'%'});
+ const blob=new Blob([bytes],{type:'image/gif'}),url=URL.createObjectURL(blob);
+ $('out').src=url;$('dl').href=url;$('res').hidden=false;$('res').scrollIntoView({behavior:'smooth',block:'center'});
+ const mb=blob.size/1048576;$('info').textContent=w+'×'+h+', '+FRAMES+' кадров, '+(mb<1?Math.round(blob.size/1024)+' КБ':mb.toFixed(1)+' МБ')+(mb>6?'. Файл тяжёлый: уменьшите размер, чтобы он отправлялся легче.':'');
+ $('msg').textContent='Готово.';$('bar').hidden=true;$('make').disabled=false;busy=false;
+ window.__gif={blob,w,h};
+};
+$('share').onclick=async()=>{
+ const g=window.__gif;if(!g)return;
+ const f=new File([g.blob],'studio-factura.gif',{type:'image/gif'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'GIF от Studio Factura'});return}}catch(e){if(e.name==='AbortError')return}
+ $('msg').textContent='Здесь поделиться файлом нельзя. Нажмите «Скачать GIF» и отправьте файл из галереи.';
+};
+$('sizeV').textContent=SZ();
+})();
+</script>
+<section style="max-width:900px;margin:28px auto;padding:0 16px"><h2 style="margin:0 0 6px">Сакурик: готовые GIF</h2><p style="opacity:.8;margin:0 0 12px">Живые открытки с Сакуриком. Нажми «Скачать», чтобы сохранить и отправить.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px"><figure style="margin:0;display:grid;gap:6px"><img src="sakurik/privet.gif" alt="Сакурик: Привет" loading="lazy" style="width:100%;border-radius:14px;display:block"><a href="sakurik/privet.gif" download style="text-align:center;font-weight:700">⬇ Привет</a></figure><figure style="margin:0;display:grid;gap:6px"><img src="sakurik/poklon.gif" alt="Сакурик: Поклон" loading="lazy" style="width:100%;border-radius:14px;display:block"><a href="sakurik/poklon.gif" download style="text-align:center;font-weight:700">⬇ Поклон</a></figure><figure style="margin:0;display:grid;gap:6px"><img src="sakurik/tanec.gif" alt="Сакурик: Танец" loading="lazy" style="width:100%;border-radius:14px;display:block"><a href="sakurik/tanec.gif" download style="text-align:center;font-weight:700">⬇ Танец</a></figure><figure style="margin:0;display:grid;gap:6px"><img src="sakurik/dyshit.gif" alt="Сакурик: Дышит" loading="lazy" style="width:100%;border-radius:14px;display:block"><a href="sakurik/dyshit.gif" download style="text-align:center;font-weight:700">⬇ Дышит</a></figure><figure style="margin:0;display:grid;gap:6px"><img src="sakurik/palec.gif" alt="Сакурик: Палец вверх" loading="lazy" style="width:100%;border-radius:14px;display:block"><a href="sakurik/palec.gif" download style="text-align:center;font-weight:700">⬇ Палец вверх</a></figure><figure style="margin:0;display:grid;gap:6px"><img src="sakurik/idet-na-kameru.gif" alt="Сакурик: Идёт на камеру" loading="lazy" style="width:100%;border-radius:14px;display:block"><a href="sakurik/idet-na-kameru.gif" download style="text-align:center;font-weight:700">⬇ Идёт на камеру</a></figure><figure style="margin:0;display:grid;gap:6px"><img src="sakurik/vzlet.gif" alt="Сакурик: Взлёт" loading="lazy" style="width:100%;border-radius:14px;display:block"><a href="sakurik/vzlet.gif" download style="text-align:center;font-weight:700">⬇ Взлёт</a></figure></div></section>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

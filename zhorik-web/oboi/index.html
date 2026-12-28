@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Обои для iPhone · Studio Factura</title>
+<meta name="description" content="Обои для iPhone и Android из героев Studio Factura: готовая картинка под размер экрана и живой экран с наклоном, звёздами и всплывающей Масяней.">
+<link rel="manifest" href="/nbn-zerkalo/zhorik-web/oboi/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0a10">
+<style>
+:root{--bg:#0b0a10;--panel:#16141f;--line:#2e2a40;--ink:#f1ecf8;--mut:#a9a2bd;--acc:#ffc766;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 60px max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:25px;margin:8px 0 4px;text-wrap:balance}h2{font-size:18px;color:var(--acc);margin:24px 0 8px}
+a{color:var(--acc)}.mut{color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+label{display:block;color:var(--mut);font-size:13px;margin-bottom:3px}
+select{width:100%;background:#0f0d16;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+input[type=range]{width:100%;accent-color:#ffc766}
+.btn{border:0;background:var(--acc);color:#2a1d02;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer}
+.btn.g{background:#2a2540;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pv{display:flex;justify-content:center}
+#cv{max-width:min(100%,300px);height:auto;border-radius:22px;border:2px solid var(--line);background:#000}
+.warn{border:1px solid #6a4a2a;background:#2a2014;border-radius:10px;padding:10px 12px;margin:10px 0;color:#f2d9b0}
+#res img{max-width:min(100%,300px);border-radius:16px;display:block;margin:8px auto}
+/* живой экран */
+#live{position:fixed;inset:0;z-index:50;background:#000;display:none;overflow:hidden;touch-action:none}
+#live.on{display:block}
+#lbg{position:absolute;inset:-8%;background-size:cover;background-position:center;will-change:transform}
+#lst{position:absolute;inset:0;width:100%;height:100%}
+#lx{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:3;background:#000a;color:#fff;border:1px solid #fff4;border-radius:999px;padding:8px 14px;font:700 15px system-ui}
+#pop{position:absolute;left:12px;bottom:calc(14% + env(safe-area-inset-bottom,0px));z-index:2;display:flex;align-items:flex-end;gap:8px;transform:translateX(-130%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2);max-width:90%}
+#pop.on{transform:none}
+#pop img{width:92px;height:92px;border-radius:50%;border:3px solid #ffc766;object-fit:cover;background:#222}
+#pop span{background:#fff;color:#1b1630;border-radius:16px 16px 16px 4px;padding:10px 13px;font:700 16px/1.3 system-ui;max-width:220px;box-shadow:0 6px 20px #0008}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="mut"><a href="/nbn-zerkalo/zhorik-web/">← Жорик для iPhone</a> · <a href="/nbn-zerkalo/">Studio Factura</a></p>
+<h1>Обои для iPhone</h1>
+<p class="mut">Герои Studio Factura на экране телефона. Живые обои, которые двигаются на экране «Домой», Apple сайтам не разрешает: такие есть только в приложении для Android. Здесь два честных способа для iPhone: <b>готовая картинка</b> под размер твоего экрана и <b>живой экран</b>, который открывается как приложение.</p>
+
+<h2>1. Картинка-обои</h2>
+<div class="card">
+<div class="row">
+<div><label>Сцена</label><select id="sc"></select></div>
+<div><label>Телефон</label><select id="ph"></select></div>
+</div>
+<div class="row">
+<div><label>Приближение</label><input id="zm" type="range" min="1" max="2.6" step=".02" value="1"></div>
+<div><label>Сдвиг влево-вправо</label><input id="px" type="range" min="0" max="100" value="50"></div>
+<div><label>Сдвиг вверх-вниз</label><input id="py" type="range" min="0" max="100" value="50"></div>
+<div><label>Затемнить верх и низ (под часы и значки)</label><input id="dk" type="range" min="0" max="70" value="25"></div>
+</div>
+<div class="btns"><button class="btn g" id="stars" type="button">✨ Звёзды: вкл</button><button class="btn g" id="guide" type="button">Подсказка: где часы</button></div>
+<div class="pv"><canvas id="cv"></canvas></div>
+<div class="btns"><button class="btn" id="mk" type="button">Сделать обои</button></div>
+<div id="res"></div>
+<p class="mut" style="font-size:14px">Как поставить на iPhone: нажми «Сделать обои», удерживай картинку и выбери «Сохранить в Фото». Затем «Настройки» → «Обои» → «Добавить новые обои» → «Фото». На Android удержи картинку и выбери «Сохранить», потом «Поставить как обои».</p>
+</div>
+
+<h2>2. Живой экран</h2>
+<div class="card">
+<p>Картинка, звёзды и объём: наклоняй телефон, и сцена двигается. Коснись экрана: посыплются искорки. Время от времени выглядывает <b>Масяня</b> и что-то говорит. Поставь страницу на экран «Домой» (Поделиться → На экран «Домой») и запускай как приложение.</p>
+<div class="btns"><button class="btn" id="go" type="button">Включить живой экран</button></div>
+<p class="warn"><b>Честно о Масяне:</b> на iPhone сайт не может всплывать поверх других приложений и не видит звонков и SMS. Масяня выглядывает только пока открыт этот экран. Чтобы она появлялась при звонках и сообщениях, нужна программа из App Store или приложение для Android.</p>
+</div>
+
+<h2>Другие приложения студии</h2>
+<p><a href="/nbn-zerkalo/zhorik-web/">Жорик</a> · <a href="/nbn-zerkalo/zhorik-web/lyalya/">Ляля-защитница</a> · <a href="/nbn-zerkalo/zhorik-web/lucy/">Люси</a> · <a href="/nbn-zerkalo/zhorik-web/safe/">Сейф</a> · <a href="/nbn-zerkalo/oboi/">Живые обои для Android</a></p>
+<p class="mut" style="font-size:13px">Вопросы: partners@studiofactura.com</p>
+</div>
+
+<div id="live"><div id="lbg"></div><canvas id="lst"></canvas><div id="pop"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Масяня"><span id="pt"></span></div><button id="lx" type="button">Закрыть</button></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const SC=[['Марс: команда','/nbn-zerkalo/img/geroi/mars-komanda.webp'],['Космос: каюта','/nbn-zerkalo/img/geroi/kosmos-kayuta.webp'],['Космос: диван','/nbn-zerkalo/img/geroi/kosmos-divan.webp'],['Космос: мопс','/nbn-zerkalo/img/geroi/mops-kosmos.webp'],['Космос: сфинкс','/nbn-zerkalo/img/geroi/sfinks-kosmos.webp'],['Космос','/nbn-zerkalo/oboi/kosmos.webp'],['Никола','/nbn-zerkalo/oboi/nikola.webp'],['Машинка','/nbn-zerkalo/img/mashinka/mashinka-2.webp'],['Ляля-защитница','/nbn-zerkalo/img/geroi/lyalya-zashchita.webp'],['Волк: рэп','/nbn-zerkalo/volk-i-luna/img/rap-cover.jpg?v=4','rap-cover'],['Волк: рэп, кадр','/nbn-zerkalo/volk-i-luna/img/rap-clip.jpg?v=4','rap-clip'],['Волк: хард-рок','/nbn-zerkalo/volk-i-luna/img/rock-cover.jpg?v=4','rock-cover'],['Волк: хард-рок, сцена','/nbn-zerkalo/volk-i-luna/img/rock-stage.jpg?v=4','rock-stage'],['Цыганский флаг','/nbn-zerkalo/img/cygane/flag.webp','flag1'],['Цыганский флаг: небо','/nbn-zerkalo/img/cygane/flag-video.webp','flag2'],['Цыганский флаг: плакат','/nbn-zerkalo/molitva-deda/img/romani-flag-poster.webp','flag3'],['Волк: русский хард-рок','/nbn-zerkalo/volk-i-luna/img/rusrock-cover.jpg?v=4','rusrock-cover'],['Волк: русский хард-рок, сцена','/nbn-zerkalo/volk-i-luna/img/rusrock-stage.jpg?v=4','rusrock-stage'],['Волк: ария','/nbn-zerkalo/volk-i-luna/img/aria-cover.jpg?v=4','aria-cover'],['Волк: ария, кадр','/nbn-zerkalo/volk-i-luna/img/aria-clip.jpg?v=4','aria-clip'],['Волк: цыганский романс','/nbn-zerkalo/volk-i-luna/img/roma-cover.jpg?v=4','roma-cover'],['Волк: цыганская пляска','/nbn-zerkalo/volk-i-luna/img/roma-band.jpg?v=4','roma-band'],['Волк: фолк-рок','/nbn-zerkalo/volk-i-luna/img/folk-cover.jpg?v=4','folk-cover'],['Волк: фолк-рок, сцена','/nbn-zerkalo/volk-i-luna/img/folk-stage.jpg?v=4','folk-stage'],['Волк: баллада','/nbn-zerkalo/volk-i-luna/img/ballad-cover.jpg?v=4','ballad-cover'],['Волк: баллада, круг слушателей','/nbn-zerkalo/volk-i-luna/img/ballad-circle.jpg?v=4','ballad-circle'],['Волк: шансон','/nbn-zerkalo/volk-i-luna/img/chanson-cover.jpg?v=4','chanson-cover'],['Волк: шансон, кадр','/nbn-zerkalo/volk-i-luna/img/chanson-frame.jpg?v=4','chanson-frame']];
+const PH=[['iPhone 15 / 16 (1179×2556)',1179,2556],['iPhone Pro Max (1290×2796)',1290,2796],['iPhone SE (750×1334)',750,1334],['Android (1080×2400)',1080,2400]];
+$('sc').innerHTML=SC.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+$('ph').innerHTML=PH.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+let img=new Image(),stars=true,guide=false;
+try{const q=new URLSearchParams(location.search).get('w');if(q){const i=SC.findIndex(x=>x[2]===q);if(i>=0)$('sc').value=i}}catch(e){}
+function load(){img=new Image();img.onload=draw;img.src=SC[+$('sc').value][1]}
+function paint(cv,W,H,pr){
+  const g=cv.getContext('2d');cv.width=W;cv.height=H;g.fillStyle='#000';g.fillRect(0,0,W,H);
+  if(!img.complete||!img.naturalWidth)return;
+  const z=+$('zm').value,s=Math.max(W/img.naturalWidth,H/img.naturalHeight)*z,w=img.naturalWidth*s,h=img.naturalHeight*s;
+  const x=-(w-W)*(+$('px').value/100),y=-(h-H)*(+$('py').value/100);g.drawImage(img,x,y,w,h);
+  const d=+$('dk').value/100;if(d>0){const a=g.createLinearGradient(0,0,0,H);a.addColorStop(0,`rgba(0,0,0,${d})`);a.addColorStop(.28,'rgba(0,0,0,0)');a.addColorStop(.72,'rgba(0,0,0,0)');a.addColorStop(1,`rgba(0,0,0,${d})`);g.fillStyle=a;g.fillRect(0,0,W,H)}
+  if(stars){let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;g.fillStyle='#fff';for(let i=0;i<70;i++){const sx=rnd()*W,sy=rnd()*H*.5,sz=(1+rnd()*2.4)*W/700;g.globalAlpha=.35+rnd()*.6;g.beginPath();g.arc(sx,sy,sz,0,7);g.fill()}g.globalAlpha=1}
+  if(pr&&guide){g.fillStyle='#ffffff30';g.fillRect(W*.1,H*.09,W*.8,H*.14);g.fillStyle='#fff';g.font=`${W*.05}px system-ui`;g.textAlign='center';g.fillText('часы',W/2,H*.17)}
+}
+function draw(){const p=PH[+$('ph').value];paint($('cv'),Math.round(p[1]/3),Math.round(p[2]/3),true)}
+['sc'].forEach(i=>$(i).addEventListener('change',load));
+['ph','zm','px','py','dk'].forEach(i=>$(i).addEventListener('input',draw));
+$('stars').onclick=()=>{stars=!stars;$('stars').textContent='✨ Звёзды: '+(stars?'вкл':'выкл');draw()};
+$('guide').onclick=()=>{guide=!guide;draw()};
+$('mk').onclick=()=>{const p=PH[+$('ph').value],c=document.createElement('canvas');paint(c,p[1],p[2],false);
+ c.toBlob(b=>{const u=URL.createObjectURL(b);$('res').innerHTML='<img src="'+u+'" alt="Готовые обои"><div class="btns" style="justify-content:center"><a class="btn" download="oboi-studio-factura.png" href="'+u+'">Скачать файл</a></div><p class="mut" style="font-size:14px;text-align:center">Если файл не скачался, удержи картинку и выбери «Сохранить в Фото».</p>'},'image/png')};
+load();
+// живой экран
+const MS=['Мур! Я тут.','Как ты? Попей воды.','Тебя кто-то очень любит.','Давай вместе придумаем что-нибудь хорошее.','Я Масяня. Погладь меня!','Не забудь улыбнуться.','Ты молодец сегодня.'];
+let on=false,sp=[],raf,tilt=[0,0],tm,ptm;
+const lv=$('live'),st=$('lst'),bg=$('lbg'),gg=st.getContext('2d');let S=[];
+function rs(){st.width=innerWidth*devicePixelRatio;st.height=innerHeight*devicePixelRatio;S=[...Array(90)].map(()=>({x:Math.random(),y:Math.random()*.6,r:.6+Math.random()*1.8,ph:Math.random()*6}))}
+function loop(t){if(!on)return;gg.clearRect(0,0,st.width,st.height);const dp=devicePixelRatio;
+ S.forEach(s=>{gg.globalAlpha=.3+.7*Math.abs(Math.sin(t/900+s.ph));gg.fillStyle='#fff';gg.beginPath();gg.arc((s.x*innerWidth+tilt[0]*s.r*2)*dp,(s.y*innerHeight+tilt[1]*s.r*2)*dp,s.r*dp,0,7);gg.fill()});
+ sp=sp.filter(p=>p.l>0);sp.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.l-=.03;gg.globalAlpha=Math.max(0,p.l);gg.fillStyle=p.c;gg.beginPath();gg.arc(p.x*dp,p.y*dp,3*dp,0,7);gg.fill()});
+ gg.globalAlpha=1;raf=requestAnimationFrame(loop)}
+function burst(x,y){for(let i=0;i<28;i++){const a=Math.random()*6.28,v=2+Math.random()*4;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,c:['#ffc766','#fff','#8fd3ff','#ff9ec4'][i%4]})}}
+function pop(){const p=$('pop');$('pt').textContent=MS[Math.floor(Math.random()*MS.length)];p.classList.add('on');clearTimeout(ptm);ptm=setTimeout(()=>p.classList.remove('on'),4200)}
+function setTilt(x,y){tilt=[x,y];bg.style.transform=`translate(${x*-1.2}px,${y*-1.2}px) scale(1)`}
+function ori(e){if(e.gamma==null)return;setTilt(Math.max(-30,Math.min(30,e.gamma))*1.1,Math.max(-30,Math.min(30,(e.beta||0)-45))*1.1)}
+$('go').onclick=async()=>{
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')throw 0}addEventListener('deviceorientation',ori)}catch(_){}
+ const p=PH[+$('ph').value];bg.style.backgroundImage=`url(${SC[+$('sc').value][1]})`;
+ on=true;lv.classList.add('on');rs();raf=requestAnimationFrame(loop);try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(_){}
+ clearInterval(tm);tm=setInterval(pop,22000);setTimeout(pop,2500)};
+lv.addEventListener('pointerdown',e=>{if(e.target.id==='lx')return;burst(e.clientX,e.clientY);if(e.target.closest('#pop'))pop()});
+lv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')setTilt((e.clientX/innerWidth-.5)*40,(e.clientY/innerHeight-.5)*40)});
+$('lx').onclick=()=>{on=false;lv.classList.remove('on');cancelAnimationFrame(raf);clearInterval(tm);removeEventListener('deviceorientation',ori)};
+addEventListener('resize',()=>{if(on)rs()});
+</script>
+</body>
+</html>

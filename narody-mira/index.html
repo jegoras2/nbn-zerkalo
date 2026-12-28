@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Народы мира — Studio Factura</title>
+<meta name="description" content="Все страны мира: флаг и что он означает, столица, история и национальный костюм мужчины и женщины. А ещё индейские народы Северной и Южной Америки.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0b0f0d;--panel:#141a17;--ink:#eef3ef;--muted:#a7b3ab;--line:#26302b;--gold:#f3c95a;--teal:#6fd3b4;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#17352b,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1160px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:10px;justify-items:center}
+h1{margin:0;font:800 clamp(2rem,6vw,3.6rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f3c95a,#ff8f6b,#6fd3b4,#7fb2ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+header p{margin:0;max-width:66ch;color:var(--muted)}
+.tabs,.regs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs button,.regs button{border:2px solid #f3c95a66;background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;font:800 16px var(--f-b);cursor:pointer}
+.regs button{padding:7px 14px;font-size:14px;border-color:#6fd3b455}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.regs button[aria-pressed=true]{background:var(--teal);color:#06231a;border-color:var(--teal)}
+small.n{opacity:.7}
+input[type=search]{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0a0d0c;color:var(--ink);padding:0 14px;font:600 16px var(--f-b)}
+.cnt{color:var(--muted);text-align:center;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.c{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;display:grid;align-content:start;min-width:0}
+.c .hd{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;background:none;border:0;color:inherit;text-align:left;font:inherit;width:100%}
+.c .fl{width:72px;height:54px;flex:none;border-radius:6px;object-fit:cover;box-shadow:0 0 0 1px #ffffff22;background:#222}
+.c .sym{width:72px;height:54px;flex:none;border-radius:6px;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle,#3a2a1a,#1a120b)}
+.c b{display:block;font:800 1.1rem/1.2 var(--f-d)}
+.c .sub{color:var(--muted);font-size:14px}
+.c .body{padding:0 14px 14px;display:grid;gap:10px}
+.pair{aspect-ratio:4/3;max-width:100%;border-radius:14px;background:radial-gradient(70% 70% at 50% 45%,#1f2a25,#0b0f0d);display:grid;place-items:center;text-align:center;color:var(--muted);font-weight:700;font-size:14px;padding:10px}
+.pair span{font-size:40px;display:block}
+.pairs{display:grid;gap:8px;max-width:100%}.pairs.two{grid-template-columns:1fr 1fr}.pairs img{width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:14px;background:#fff}
+.c h4{margin:0;color:var(--gold);font:800 15px var(--f-b)}
+.c p{margin:0;font-size:15px;line-height:1.55}
+.pr{background:#0a0d0c;border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px}
+.pr code{font:13px/1.45 ui-monospace,Consolas,monospace;color:#dfe7e1;white-space:pre-wrap;word-break:break-word}
+.pr .tr{font-size:13px;color:var(--muted)}
+.cp{justify-self:start;border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 14px var(--f-b);padding:7px 14px;cursor:pointer}
+.fix{margin:14px 2px;color:var(--muted);font-size:13px;text-align:center;overflow-wrap:anywhere}.fix a{color:inherit;text-decoration:underline}
+.note{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;color:var(--muted);font-size:15px}
+footer{color:var(--muted);text-align:center;font-size:.9rem}
+.fx{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 8px}.fx td{border-bottom:1px solid #ffffff1a;padding:6px 4px;vertical-align:top}.fx td:first-child{opacity:.75;width:42%}.fx a{color:var(--gold)}.lk{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.lk a,.lk .ask{border:1px solid #ffffff33;border-radius:999px;padding:6px 12px;color:var(--gold);font-weight:800;text-decoration:none;background:#0004;font:800 14px inherit;cursor:pointer}.askout{white-space:pre-wrap;background:#0004;border-radius:12px;padding:10px 12px;font-size:15px}.src{font-size:12px;opacity:.6;margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/peoples-chess/">♟ Шахматы народов</a><a href="/driving-abroad/">🚗 За рулём по миру</a></nav>
+<header>
+<h1>Народы мира</h1>
+<p>Все страны мира: флаг и что он означает, столица, история и национальный костюм. А ещё индейские народы Америки — от инуитов Арктики до мапуче Патагонии. Скоро у каждого народа появится портрет пары — мужчины и женщины в праздничных нарядах.</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<div class="regs" id="regs"></div>
+<input type="search" id="q" placeholder="Найти: Литва, Япония, навахо, майя…" aria-label="Поиск по народам">
+<p class="cnt" id="cnt"></p>
+<div class="grid" id="out"></div>
+<p class="fix">Нашли неточность в костюме или стране? Напишите нам — исправим: <a href="mailto:partners@studiofactura.com?subject=%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D1%8B%20%D0%BC%D0%B8%D1%80%D0%B0%3A%20%D0%BD%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C">partners@studiofactura.com</a></p>
+<p class="note">✍️ Как писали эти народы: чероки, инуиты, майя, ацтеки, кипу инков — в <a href="/nbn-zerkalo/pismennost/#narody">Вселенной письменности</a>.</p>
+<p class="note">🌍 В мире больше 190 стран и тысячи народов — в одной стране часто живёт много народов со своими нарядами. Мы показываем самый узнаваемый костюм каждой страны. Знаешь, как одеваются в твоём краю? Пришли фото на <b style="user-select:all;color:var(--gold)">partners@studiofactura.com</b> — добавим!</p>
+<footer>© 2026 Studio Factura · Народы мира · Флаги: flag-icons (MIT)</footer>
+</div>
+<script>
+(()=>{
+const RG={Europe:"Европа",Asia:"Азия",Africa:"Африка",Americas:"Америка",Oceania:"Океания"},TP={na:"Северная Америка",la:"Центральная и Южная Америка"};
+let D=null,tab="c",reg="all";const $=id=>document.getElementById(id),out=$("out"),q=$("q");
+const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+function drawTabs(){$("tabs").innerHTML=[["c","🌍 Страны мира",D?D.countries.length:""],["t","🪶 Индейские народы",D?D.tribes.length:""]].map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===tab}">${n} <small class="n">${c}</small></button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;reg="all";drawTabs();draw()});
+ const R=tab==="c"?RG:TP;$("regs").innerHTML=[["all","Все"],...Object.entries(R)].map(([k,n])=>`<button type="button" data-r="${k}" aria-pressed="${k===reg}">${n}</button>`).join("");
+ $("regs").querySelectorAll("button").forEach(b=>b.onclick=()=>{reg=b.dataset.r;drawTabs();draw()})}
+const REL={Christianity:"христианство",Islam:"ислам",Buddhism:"буддизм",Hinduism:"индуизм",Judaism:"иудаизм","Folk Religions":"народные верования"};
+let LN=null,CN=null;try{LN=new Intl.DisplayNames(["ru"],{type:"language"});CN=new Intl.DisplayNames(["ru"],{type:"currency"})}catch{}
+const ln=(c,e)=>{try{const v=LN&&LN.of(c);return v&&v!==c?v:e}catch{return e}},cn=c=>{try{return CN?CN.of(c):c}catch{return c}};
+const nm=k=>{const c=D&&D.countries.find(z=>z.k===k);return c?c.ru:k.toUpperCase()};
+function pp(n){if(!n)return"";if(n>=1e9)return"около "+(n/1e9).toFixed(1).replace(".",",")+" млрд";if(n>=1e6)return"около "+(n>=1e7?Math.round(n/1e6):(n/1e6).toFixed(1).replace(".",","))+" млн";if(n>=1e3)return"около "+Math.round(n/1e3)+" тыс.";return"около "+n}
+function facts(x){const s=ST&&ST[x.k];if(!s)return"";const R=[];
+ if(s.nat&&s.nat!==x.ru)R.push(["Как называют сами себя",esc(s.nat)]);
+ if(s.pop)R.push(["Население",pp(s.pop)+" человек"]);
+ if(x.area)R.push(["Площадь",Math.round(x.area).toLocaleString("ru-RU")+" км²"+(s.pop?` · ${Math.round(s.pop/x.area)} чел. на км²`:"")]);
+ if(s.lang.length)R.push(["Официальные языки",s.lang.map((c,i)=>esc(ln(c,s.langEn[i]))).join(", ")]);
+ if(s.rel)R.push(["Главная религия",REL[s.rel]||esc(s.rel)]);
+ if(s.cur.length)R.push(["Деньги",s.cur.map(c=>esc(cn(c))+" ("+c+")").join(", ")]);
+ if(s.ind)R.push(["Независимость",s.ind<0?Math.abs(s.ind)+" г. до н. э.":s.ind+" г."]);
+ if(s.nb.length)R.push(["Соседи",s.nb.map(k=>`<a href="#${k}" data-go="${k}">${esc(nm(k))}</a>`).join(", ")]);else R.push(["Соседи",s.land?"—":"нет сухопутных границ — кругом море"]);
+ R.push(["Телефонный код · домен",esc(s.tel)+" · "+esc(s.tld)]);
+ const g=encodeURIComponent("Гимн "+x.ru);
+ return `<h4>📊 Коротко о стране</h4><table class="fx">${R.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
+ <div class="lk"><a href="https://www.youtube.com/results?search_query=${g}" target="_blank" rel="noopener">🎵 Послушать гимн</a>${s.ll?`<a href="https://www.google.com/maps/@${s.ll[0]},${s.ll[1]},5z" target="_blank" rel="noopener">🗺 На карте</a>`:""}<button type="button" class="ask" data-n="${esc(x.ru)}">🤔 Шурик, расскажи подробнее</button></div><div class="askout" hidden></div>
+ <p class="src">Население — округлённо, по открытым данным (около 2018–2020 гг.).</p>`}
+let ST=null;
+function card(x,isT){const id=(isT?"t-":"")+x.k;
+ const head=isT?`<span class="sym" aria-hidden="true">🪶</span><span><b>${esc(x.ru)}</b><span class="sub">${esc(x.self?x.self+" · ":"")}${esc(TP[x.part])}</span></span>`
+  :`<img class="fl" src="/nbn-zerkalo/img/flags/${x.k}.svg" alt="Флаг: ${esc(x.ru)}" loading="lazy" width="72" height="54"><span><b>${esc(x.ru)}</b><span class="sub">${x.cap?"Столица: "+esc(x.cap)+" · ":""}${esc(RG[x.reg]||"")}</span></span>`;
+ const sec=(h,t)=>t?`<h4>${h}</h4><p>${esc(t)}</p>`:"";
+ const pv=PARY[x.k]||0, pairH=pv?`<div class="pairs${pv>1?" two":""}">${[...Array(pv)].map((_,i)=>`<img src="/nbn-zerkalo/img/pary/${x.k}${i?"-"+(i+1):""}.webp?v=3" alt="Мужчина и женщина в национальных костюмах: ${esc(x.ru)}${pv>1?" (вариант "+(i+1)+")":""}" loading="lazy">`).join("")}</div>`:`<div class="pair"><div><span>👫</span>Портрет пары в национальных костюмах — скоро</div></div>`;
+ const DEEP={cn:"kitaj"};const deep=(!isT&&DEEP[x.k])?`<p><a class="deep" href="/nbn-zerkalo/narody-mira/${DEEP[x.k]}/" style="display:inline-block;background:#f3c95a;color:#1a1406;font-weight:800;border-radius:12px;padding:10px 16px;text-decoration:none">🏯 Вся история: династии, флаг, сокровища →</a></p>`:"";
+ const body=`${deep}${pairH}${isT?sec("📍 Где живут",x.reg):""}${sec(isT?"🪶 О народе":"🗺 О стране",x.about)}${isT?"":facts(x)}${sec("📜 История",x.hist)}${sec(isT?"🏳 Флаг и символ":"🏳 Флаг",isT?x.symbol:x.flag)}${sec("👘 Национальный костюм",x.costume)}
+ ${x.prompt?`<div class="pr"><h4>🎨 Задумка для картинки</h4><code>${esc(x.prompt)}</code><span class="tr">${esc(x.promptRu)}</span><button class="cp" type="button">Копировать</button></div>`:""}`;
+ return `<article class="c" id="${id}"><button class="hd" type="button" aria-expanded="false">${head}</button><div class="body" hidden>${body}</div></article>`}
+function draw(){if(!D)return;const k=q.value.trim().toLowerCase();
+ let L=tab==="c"?D.countries:D.tribes;L=L.filter(x=>(reg==="all"||(tab==="c"?x.reg:x.part)===reg)&&(!k||[x.ru,x.cap,x.self,x.about,x.k].join(" ").toLowerCase().includes(k)));
+ $("cnt").textContent=L.length?`Показано: ${L.length}. Нажми на карточку, чтобы открыть историю.`:"Ничего не нашлось.";
+ out.innerHTML=L.map(x=>card(x,tab==="t")).join("");
+ out.querySelectorAll(".c").forEach(c=>{const h=c.querySelector(".hd"),b=c.querySelector(".body");h.onclick=()=>{b.hidden=!b.hidden;h.setAttribute("aria-expanded",!b.hidden)};
+  c.querySelectorAll("[data-go]").forEach(l=>l.onclick=e=>{e.preventDefault();go(l.dataset.go)});
+  const ak=c.querySelector(".ask");if(ak)ak.onclick=async()=>{const o=c.querySelector(".askout");o.hidden=false;o.textContent="Шурик вспоминает всё о стране…";ak.disabled=true;
+   try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"Расскажи подробно о стране: "+ak.dataset.n}],page:"/peoples-of-the-world/",task:"country"})});const d=await r.json().catch(()=>({}));o.textContent=d.text||"Не получилось, попробуй ещё раз."}catch{o.textContent="Нет связи."}ak.disabled=false};
+  const cp=c.querySelector(".cp");if(cp)cp.onclick=async()=>{const t=c.querySelector(".pr code").textContent;try{await navigator.clipboard.writeText(t)}catch{const r=document.createRange();r.selectNodeContents(c.querySelector(".pr code"));const s=getSelection();s.removeAllRanges();s.addRange(r)}cp.textContent="Скопировано ✓";setTimeout(()=>cp.textContent="Копировать",1500)}})}
+q.addEventListener("input",draw);
+function go(k){if(tab!=="c"||reg!=="all"||q.value){tab="c";reg="all";q.value="";drawTabs();draw()}const el=document.getElementById(k);if(!el)return;const b=el.querySelector(".body");if(b.hidden)el.querySelector(".hd").click();el.scrollIntoView({block:"start",behavior:"smooth"});try{history.replaceState(null,"","#"+k)}catch{}}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&!h.startsWith("t-"))go(h)});
+const PARY={so:3,kz:1,la:1,kw:1,ae:3,cu:1,ng:2,cr:2,cn:2,co:1,ki:1,ke:1,cy:1,cm:1,eg:1,dk:1,dj:2,cd:1,do:1,il:1,in:1,id:1,jo:2,iq:1,ir:1,is:2,es:2,it:1,ye:1,cv:1,kg:1,kh:2,zm:2,zw:2,tl:1,vn:1,ga:2,ht:2,gy:1,gm:1,gh:1,gt:1,gn:1,gw:1,gd:2,gr:1,vu:1,ve:2,hu:1,gb:2,bg:1,bt:1,bn:1,br:1,bw:2,bo:2,ba:1,bd:2,bs:1,af:2,bj:2,ar:2,ad:2,dz:1,az:1,al:1,at:1,au:1,ao:3,va:1,bb:1,bz:1,be:2,by:1,bh:1,de:2,ge:1,lakota:2,cherokee:2,blackfoot:2,zuni:1,inuit:2,tlingit:2,"nez-perce":2,haudenosaunee:1,apache:1,hopi:1,navajo:1,ojibwe:1,cree:1,cheyenne:1,seminole:1,haida:1,cz:1,hr:2,kn:1,kp:1,lb:2,lc:1,li:2,lr:2,ls:2,lt:2,lu:1,ma:1,mc:1,md:2,mg:1,mh:1,mk:2,ml:1,mm:1,mn:2,mr:1,mt:1,mu:2,mv:1,mw:1,mx:2,my:1,na:1,no:1,np:2,nr:1,nz:6,om:2,pa:1,pe:1,pg:1,pk:1,pl:1,ps:1,pt:1,pw:1,py:1,ro:1,rs:2,ru:1,rw:1,sa:1,sb:1,sd:2,sg:1,si:1,sk:1,sl:1,sm:1,sn:1,sr:1,st:1,sv:1,sy:2,sz:1,td:1,tg:1,th:2,tm:1,tr:1,tt:1,tv:2,tz:2,vc:1,ws:1,aleut:2,arapaho:1,aymara:1,ch:1,choctaw:2,crow:1,ec:1,ee:1,et:1,guarani:1,jm:1,jp:2,kayapo:1,kwakwakawakw:1,lk:1,mapuche:1,maya:1,mikmaq:1,mixtec:1,nahua:1,pawnee:1,raramuri:2,shoshone:1,shuar:1,ss:1,wixarika:2,yanomami:1,yupik:1,za:1,zapotec:2,gq:1,hn:1,cf:1,se:1,cg:1,ph:2,fj:1,me:1,uy:2,fm:1,to:1,fr:1,ug:1,fi:1,miskito:1,tehuelche:1,ticuna:1,quechua:1,diaguita:3,taino:2,guna:1,embera:1,comanche:2,ashaninka:1};
+fetch("/nbn-zerkalo/data/strany.json?v=1").then(r=>r.json()).then(j=>{ST=j;if(D)draw()}).catch(()=>{});
+fetch("/nbn-zerkalo/data/narody-mira.json?v=2").then(r=>r.json()).then(j=>{D=j;
+ const h=location.hash.slice(1);if(h.startsWith("t-"))tab="t";drawTabs();draw();
+ if(h){const el=document.getElementById(h);if(el){el.querySelector(".hd").click();el.scrollIntoView({block:"start"})}}});
+drawTabs();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script><section class="card" id="galereya" style="max-width:1000px;margin:18px auto;padding:0 14px"><h2>🖼 Галерея (17)</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px"><a href="/nbn-zerkalo/img/gal/narody/narody-01.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-01.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-02.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-02.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-03.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-03.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-04.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-04.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-05.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-05.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-06.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-06.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-07.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-07.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-08.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-08.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-09.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-09.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-10.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-10.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-11.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-11.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-12.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-12.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-13.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-13.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-14.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-14.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-15.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-15.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-16.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-16.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/narody/narody-17.webp"><img src="/nbn-zerkalo/img/gal/narody/narody-17.webp" loading="lazy" alt="Народы мира" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a></div></section><script>(function(){var g=document.getElementById("galereya");if(!g)return;g.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out";var i=document.createElement("img");i.src=a.href;i.style.cssText="max-width:96vw;max-height:96vh";o.appendChild(i);o.onclick=function(){o.remove()};document.body.appendChild(o)})})();</script></body>
+</html>

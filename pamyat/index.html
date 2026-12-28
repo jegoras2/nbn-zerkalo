@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Память о близких — Studio Factura</title>
+<meta name="description" content="Не памятник, а живое дерево. Посадите деревце памяти о бабушке и дедушке, сделайте камешек-фигурку для ушедшего питомца, соберите свой дом питомцев. Фото обрабатываются прямо в браузере и остаются у вас.">
+<meta property="og:title" content="Память о близких — деревья и камешки">
+<meta property="og:description" content="Не памятник, а живое дерево. Не печаль, а песня, которую поют для тебя.">
+<meta property="og:image" content="https://studiofactura.com/img/kameshki/hero-og.jpg">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#120f16;--panel:#1c1822;--ink:#f2ece0;--muted:#c2b8a8;--line:#352e3e;--gold:#e8c46a;--leaf:#8fd16a;--f-d:"Lora",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 55% at 50% 0%,#3a2f1a,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 var(--f-b);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;display:grid;gap:12px;justify-items:center;padding-top:18px}
+.eye{margin:0;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;color:var(--gold)}
+h1{margin:0;font:700 clamp(2.3rem,7vw,4rem)/1.05 var(--f-d);color:var(--ink);text-wrap:balance}
+.lead{margin:0;max-width:60ch;color:var(--muted);font-size:1.12rem}
+.big{font:italic 500 clamp(1.25rem,3.2vw,1.7rem)/1.4 var(--f-d);color:var(--gold);max-width:44ch;margin:0;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:22px;background:var(--panel);overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,border-color .25s;min-width:0}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#e8c46a99;outline:none}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#0004}
+.card .tx{padding:16px 18px 20px;display:grid;gap:6px;align-content:start}
+.card h2{margin:0;font:700 1.45rem/1.2 var(--f-d)}
+.card p{margin:0;color:var(--muted)}
+.card .go{margin-top:6px;color:var(--gold);font-weight:800}
+.panel{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:20px;display:grid;gap:12px;min-width:0}
+.panel h2{margin:0;font:700 1.5rem var(--f-d)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:#0003;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:4px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:900;display:grid;place-items:center}
+.xmas{border:1px solid #e8c46a88;border-radius:22px;padding:22px;background:linear-gradient(135deg,#2a2214,#1c1822);display:grid;gap:10px;text-align:center;justify-items:center}
+.xmas h2{margin:0;font:700 1.6rem var(--f-d);color:var(--gold)}
+.xmas p{margin:0;max-width:62ch;color:var(--ink)}
+.share{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.share button{border:0;border-radius:999px;padding:11px 20px;font:800 16px var(--f-b);cursor:pointer;background:var(--gold);color:#1a1406}
+.share button.o{background:transparent;color:var(--gold);border:2px solid #e8c46a88}
+.note{color:var(--muted);font-size:.95rem;text-align:center;margin:0}
+.q{margin:0;font:italic 500 1.15rem/1.5 var(--f-d);color:var(--ink);text-align:center}
+.q b{display:block;font:800 .95rem var(--f-b);color:var(--gold);font-style:normal;margin-top:4px}
+.love{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;max-width:900px;margin:0 auto}.love span{border:1px solid #e8c46a55;border-radius:999px;padding:4px 12px;font-size:.92rem;color:var(--ink);background:#0003}.love span:first-child{background:var(--gold);color:#1a1406;font-weight:800}
+.made{margin:0;font:700 1.25rem var(--f-d);color:var(--gold);text-align:center}
+.pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.pet{border:1px solid var(--line);border-radius:20px;background:#0003;padding:12px;display:grid;gap:10px;min-width:0}
+.pet .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pet img,.pet model-viewer{width:100%;aspect-ratio:4/5;height:auto;border-radius:14px;object-fit:cover;background:radial-gradient(#2a2420,#0d0b0a);display:block}
+.pet img{cursor:zoom-in}.pet .mvw{position:relative}.pet .zb{position:absolute;right:6px;bottom:6px;border:0;border-radius:999px;background:#000a;color:var(--gold);font:800 13px var(--f-b);padding:6px 10px;cursor:pointer}
+.pet h3{margin:0;font:700 1.35rem var(--f-d);color:var(--gold)}.pet .who{margin:0;color:var(--muted);font-size:.95rem}
+.pet .life{margin:0}.pet .doc{margin:0;font-size:.95rem;border-left:3px solid var(--gold);padding-left:10px;color:var(--ink)}
+.pet details summary{cursor:pointer;color:var(--gold);font-weight:800}
+.zv{position:fixed;inset:0;z-index:9998;background:#000d;display:grid;place-items:center;padding:16px}.zv>div{position:relative;width:min(900px,100%);height:min(86vh,900px)}
+.zv img,.zv model-viewer{width:100%;height:100%;object-fit:contain;border-radius:16px;background:radial-gradient(#2a2420,#0d0b0a)}
+.zv button{position:absolute;top:8px;right:8px;z-index:2;border:0;border-radius:50%;width:44px;height:44px;background:var(--gold);color:#1a1406;font:900 20px var(--f-b);cursor:pointer}
+.agent{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center}.agent img{width:140px;height:140px;border-radius:50%;border:4px solid var(--gold);object-fit:cover}
+@media(max-width:560px){.agent{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;font:800 17px var(--f-b);text-decoration:none;padding:13px 22px;border-radius:999px}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}.say div{background:#0003;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.say b{color:var(--gold)}
+details.how{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:#0002}details.how summary{cursor:pointer;font-weight:800;color:var(--gold)}details.how ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
+.honest{color:var(--muted);font-size:.95rem;margin:0}
+</style>
+<style>.card.soon{cursor:default;opacity:.8;position:relative}.card.soon img{filter:saturate(.7) brightness(.85)}.card.soon .go{color:#bfb4a0}</style><style id="sf-fit">html,body{overflow-x:clip}img,video,canvas,iframe{max-width:100%}.wrap>*{min-width:0}nav.top,.top{max-width:100%;box-sizing:border-box}table{display:block;overflow-x:auto}</style></head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/derevo/">Дерево</a><a href="/nbn-zerkalo/memory-stones/">Камешки</a><a href="/nbn-zerkalo/memoirs/">Мемуары</a><a href="/dom/">Мой дом питомцев</a></nav>
+<header>
+<p class="eye">Память о близких</p>
+<h1>Деревья и камешки памяти</h1>
+<p class="big">Не памятник, а живое дерево. Не печаль, а песня, которую поют для тебя.</p>
+<p class="made">💛 Сделано с любовью</p>
+<p class="lead">Посадите деревце для бабушки и дедушки, сделайте камешек-фигурку для ушедшего друга и соберите свой дом питомцев. Всё, что вы загружаете, обрабатывается прямо в вашем браузере и остаётся у вас.</p><p class="lead" style="border-left:3px solid #f6cb5c;padding-left:12px">🌱 <b>Древо памяти откроется в ближайшее время.</b> А пока познакомьтесь с <a href="/nbn-zerkalo/memory-stones/" style="color:#f6cb5c;font-weight:800">камешками питомцев →</a></p>
+</header>
+
+<section class="grid" aria-label="Что можно сделать">
+<a class="card" href="/nbn-zerkalo/derevo/#plant"><img src="/nbn-zerkalo/img/derevo/para-den.webp" alt="Дуб и берёзка вместе на солнечном холме" loading="lazy"><div class="tx"><h2>🌳 Дерево памяти</h2><p>Деревце растёт от фото бабушки или дедушки, качает ветками, встречает рассветы и звёздные ночи. Бабушка с дедушкой поют внукам «Мы с тобой».</p><span class="go">Посадить деревце →</span></div></a>
+<a class="card" href="/nbn-zerkalo/derevo/#lik"><img src="/nbn-zerkalo/img/derevo/dub.webp" alt="Волшебный дуб, в коре которого проступает доброе лицо" loading="lazy"><div class="tx"><h2>🖼 Лик памяти в дереве</h2><p>Выберите дерево, загрузите фото — и родное лицо мягко проступит в коре, с золотыми искорками и музыкой.</p><span class="go">Открыть →</span></div></a>
+<a class="card" href="/nbn-zerkalo/memoirs/"><img src="/nbn-zerkalo/img/memoirs/ded-i-vnuk.webp" alt="Дед рассказывает внуку у окна на закате, на столе между ними диктофон" loading="lazy"><div class="tx"><h2>🎙 Вселенная мемуаров</h2><p>Расскажите свою жизнь голосом — Жорик или Шурик запишут каждое слово. Текст и голос останутся внукам, прикреплённые к человеку на Дереве жизни. Видят только родные — по семейной ссылке.</p><span class="go">Начать рассказ →</span></div></a>
+<a class="card" href="/nbn-zerkalo/memory-stones/"><img src="/nbn-zerkalo/img/kameshki/bandzhi.webp" alt="Банджи — фигурка французского бульдога из розового кварца" loading="lazy"><div class="tx"><h2>💎 Камешки питомцев</h2><p>Каждый ушедший друг — фигурка из драгоценного камня: 3D, живые обои, летопись жизни, песенка. Банджи сам поёт «Я с вами».</p><span class="go">Смотреть камешки →</span></div></a>
+<a class="card" href="/dom/"><img src="/nbn-zerkalo/img/kameshki/kuzya.webp" alt="Кузя — фигурка серого рябого кота из серой яшмы" loading="lazy"><div class="tx"><h2>🏡 Мой дом питомцев</h2><p>Соберите свой дом: кто живёт с вами сейчас, а кто остался в сердце. Рядом можно посадить деревце.</p><span class="go">Создать свой дом →</span></div></a>
+</section>
+
+<section class="panel" id="moi">
+<h2>🐾 Мои питомцы — с них всё началось</h2>
+<p class="note" style="text-align:left;font-size:1rem">Это не витрина и не коммерческий проект. Это мои собаки, кошки, морская свинка и попугай, которых я любил и которые ушли. Для них я сделал эти камешки — и делюсь тем, что получилось, со всеми, кто тоже кого-то потерял. Слева фигурка, справа её можно покрутить пальцем и увеличить.</p>
+<div class="pets" id="pets"></div>
+</section>
+<section class="panel">
+<h2>Как это сделать</h2>
+<ol class="steps">
+<li><b>Выберите</b><span>дерево для бабушки или дедушки, или камешек для питомца.</span></li>
+<li><b>Загрузите фото</b><span>фон уберётся сам, прямо в браузере. Можно поправить кистью.</span></li>
+<li><b>Добавьте историю</b><span>годы, пару слов о жизни, песенку — свою или нашу.</span></li>
+<li><b>Сохраните и покажите</b><span>обои на телефон, печать, 3D и AR у себя дома.</span></li>
+</ol>
+<p class="note">Если что-то непонятно — слева на каждой странице есть кнопки «Как?» с инструкциями.</p>
+</section>
+
+<section class="panel" id="zhorik">
+<div class="agent"><img src="/nbn-zerkalo/apple-touch-icon.png" alt="Жорик — голосовой помощник"><div style="display:grid;gap:8px"><h2>📱 Жорик — карманный помощник, с которым можно поговорить</h2><p style="margin:0">Расскажите ему, что чувствуете: скучаю, переживаю, волнуюсь, благодарю. Жорик бережно выслушает и запишет ваши мысли и воспоминания, а когда будете готовы, из них можно сделать песню, мультик или даже фильм. Он же расскажет, что ждёт вас во Вселенной Studio Factura к Рождеству: шахматы «Два короля», Вселенная мастеров, невыдуманные истории, ангелы, космос, рыцари и многое другое.</p></div></div>
+<div class="say">
+<div><b>«Привет, Жорик, я скучаю по бабушке…»</b><br>выслушает и предложит записать воспоминание</div>
+<div><b>«Жорик, расскажи о проекте»</b><br>расскажет о Вселенной и о том, что готовится к Рождеству</div>
+<div><b>«Жорик, включи Мы с тобой»</b><br>включит песню; если вариантов несколько — спросит, какой: первый, второй…</div>
+<div><b>«Жорик, потише» · «погромче» · «пауза» · «дальше»</b><br>без кнопок, руки на руле</div>
+<div><b>⭐ Свой плейлист</b><br>в Жорике: 🎵 → «Добавить» ссылку YouTube, Spotify или файл; или «Поделиться» → Жорик</div>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn" href="/nbn-zerkalo/zhorik/Zhorik.apk" download>⬇ Скачать Жорика для Android</a><span class="honest">Android 8 и новее · бесплатно · на iPhone пока нет</span></div>
+<details class="how" open><summary>1. Как установить (2 минуты)</summary><ol>
+<li>Откройте эту страницу <b>на телефоне Android</b> и нажмите «Скачать Жорика».</li>
+<li>Откройте скачанный файл. Телефон спросит про «неизвестные источники» — разрешите установку для браузера или «Файлов».</li>
+<li>Если Play Protect скажет «приложение не проверено» — нажмите «Подробнее» → «Всё равно установить». Так бывает со всеми приложениями не из Google Play.</li>
+<li>Обновление ставится поверх старого — всё сохранится.</li></ol></details>
+<details class="how"><summary>2. Как подключить ключ Claude — чтобы Жорик думал и разговаривал</summary><ol>
+<li>Откройте <b>console.anthropic.com</b> (лучше на компьютере) и зарегистрируйтесь по почте.</li>
+<li>Раздел <b>Billing</b> → пополните баланс на небольшую сумму. Платите только за свои разговоры; там же можно поставить лимит, чтобы не потратить лишнего.</li>
+<li>Раздел <b>API Keys</b> → «Create Key» → скопируйте ключ. Он начинается с <b>sk-ant-</b>. Удобно переслать его себе на телефон в «Избранное» мессенджера.</li>
+<li>В Жорике: ⚙ Настройки → вставьте ключ → «Проверить ключ» → «Сохранить».</li>
+<li><b>Никому не передавайте ключ</b>: по нему платят с вашего счёта. Песни, плейлист и образы работают и без ключа.</li></ol></details>
+<details class="how"><summary>3. Как звать голосом — даже с выключенным экраном</summary><ol>
+<li>На главном экране включите «Вызов голосом «Привет, Жорик»» и разрешите микрофон и доступ к музыке.</li>
+<li>В первый раз Жорик скачает модель русской речи (около 45 МБ) — лучше по Wi-Fi.</li>
+<li>В настройках нажмите кнопку про батарею, чтобы телефон не усыплял Жорика.</li>
+<li>Говорите спокойно, как другу. Если Жорик не понял — он переспросит.</li></ol></details>
+<p class="honest">Честно: Жорик — это Иной Разум (Claude), он может ошибаться. Он не заменяет близких и врача. Если очень тяжело — позвоните близкому человеку; в Литве есть бесплатная линия эмоциональной поддержки 116 123, а при опасности — 112. Вопросы: partners@studiofactura.com</p>
+</section>
+<p class="q">«Камешки — не памятники. Дерево — не могила. Это что-то светлое, что дарит людям не печаль, а радость».<b>— Жора, основатель Studio Factura</b></p>
+
+<section class="panel" id="realnoe-derevo" style="border-color:#8fd16a88;background:linear-gradient(160deg,#1d2a17,#13190f)">
+<h2>🌍 Посади своё дерево и в реальной Вселенной</h2>
+<p>Ты вырастил дерево здесь, во Вселенной Studio Factura. Теперь постарайся сделать его и в жизни: <b>пойди и посади дерево, куст или цветок</b> — у дома, на даче, у школы, на могиле близкого. Пусть это будет твой вклад в развитие реальной Вселенной.</p>
+<p>Наше Древо Жизни — корни-предки, ствол-семья, ветви-дети и внуки, листья-память — растёт только тогда, когда растёт и живая планета. Не вырубая леса, а сажая их, мы оставляем будущее детям, внукам и правнукам.</p>
+<ul style="margin:6px 0 10px;padding-left:20px">
+<li>🌱 <b>Посади сам</b> — дерево, куст или цветок в память о близком или в честь рождения ребёнка.</li>
+<li>📸 <b>Сфотографируй</b> и пришли нам на <a href="mailto:partners@studiofactura.com?subject=Моё дерево в реальной Вселенной">partners@studiofactura.com</a> — мы соберём общий живой лес Вселенной.</li>
+<li>🌲 <b>Негде посадить?</b> В Литве деревья сажает инициатива <a href="https://myliumiska.lt/en/" target="_blank" rel="noopener">Myliu mišką</a> («Люблю лес») — весной и осенью, вместе с людьми.</li>
+</ul>
+<p>И пусть на твоём деревце, кустике и цветке поселится целый мир: жучки, паучки, улитки, бабочки, птицы. <b>Открой глаза — весь мир большой</b>, и в каждом листике кто-то живёт. Как в нашем мультике <a href="/cartoons/">«Весь мир большой»</a>.</p>
+<p style="margin:0;font-weight:800;color:#8fd16a">Одно дерево во Вселенной — одно дерево на Земле.</p>
+</section>
+<section class="xmas">
+<h2>🎄 К Рождеству готовим большой проект</h2>
+<p>То, что вы видите здесь, — только начало. Под Рождество откроется целая Вселенная таких же возможностей. А пока создавайте свои дома, наполняйте их питомцами и сажайте рядом деревья.</p>
+<div class="share"><button type="button" id="shr">📤 Поделиться с близкими</button><button type="button" class="o" id="cpy">🔗 Скопировать ссылку</button></div>
+<p class="note" id="shs" aria-live="polite"></p>
+</section>
+<section class="panel" style="text-align:center"><h2>💛 Сделано с любовью — для людей со всего мира</h2><p class="note" style="font-size:1rem">Страница доступна на 106 языках: нажмите кнопку 🌐 внизу слева и выберите свой.</p><div class="love" translate="no" aria-label="Сделано с любовью — на многих языках"><span>Сделано с любовью</span><span>Made with love</span><span>Sukurta su meile</span><span>Зроблено з любов’ю</span><span>Fatto con amore</span><span>Zrobione z miłością</span><span>Mit Liebe gemacht</span><span>Fait avec amour</span><span>Hecho con amor</span><span>Feito com amor</span><span>Met liefde gemaakt</span><span>Gjort med kärlek</span><span>Tehty rakkaudella</span><span>Armastusega tehtud</span><span>Radīts ar mīlestību</span><span>Vyrobeno s láskou</span><span>Sevgiyle yapıldı</span><span>Φτιαγμένο με αγάπη</span><span>სიყვარულით შექმნილი</span><span>Սիրով պատրաստված</span><span>נעשה באהבה</span><span>صُنع بحب</span><span>प्यार से बनाया गया</span><span>用爱制作</span><span>愛を込めて</span><span>사랑으로 만들었습니다</span><span>Imetengenezwa kwa upendo</span></div></section>
+</div>
+<script>(()=>{const u="https://studiofactura.com/memory/",t="Деревья и камешки памяти — Studio Factura",s=document.getElementById("shs");
+async function copy(){try{await navigator.clipboard.writeText(u);s.textContent="Ссылка скопирована ✓ — отправьте её близким"}catch{s.textContent=u}}
+document.getElementById("cpy").onclick=copy;
+document.getElementById("shr").onclick=async()=>{if(navigator.share){try{await navigator.share({title:t,text:"Не памятник, а живое дерево. Посмотри, что мы сделали:",url:u});return}catch(e){if(e&&e.name==="AbortError")return}}copy()};})();</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>(()=>{const M={"Чикита":"chikita","Розита":"rozita","Банджи":"bandzhi","Вуди":"vudi","Долли":"dolli","Котя":"kotya","Балу":"balu","Тинка":"tinka","Арчи":"archi","Нафаня":"nafanya","Кузя":"kuzya","Шурик":"shurik","Чика":"chika","Вася":"vasya","Веня":"venya"};
+const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+function zoom(html){const z=document.createElement("div");z.className="zv";z.innerHTML=`<div><button type="button" aria-label="Закрыть">✕</button>${html}</div>`;document.body.append(z);const c=()=>z.remove();z.querySelector("button").onclick=c;z.onclick=e=>{if(e.target===z)c()};addEventListener("keydown",function k(e){if(e.key==="Escape"){c();removeEventListener("keydown",k)}})}
+fetch("/nbn-zerkalo/data/pitomcy.json?v=16").then(r=>r.json()).then(j=>{const g=document.getElementById("pets");
+ g.innerHTML=j.p.map((x,i)=>{const k=M[x.n],im=x.img?`/nbn-zerkalo/img/kameshki/${x.img}.webp`:"";const yrs=x.y1||x.y2?` · ${esc(x.y1||"?")} — ${esc(x.y2||"?")}`:"";
+ return `<article class="pet" data-i="${i}"><div class="duo">${im?`<img src="${im}" alt="${esc(x.n)} — фигурка" loading="lazy" data-z="${im}">`:`<div></div>`}${k?`<div class="mvw"><model-viewer src="/nbn-zerkalo/img/kameshki/3d/mini/${k}.glb?v=4" loading="lazy" auto-rotate rotation-per-second="35deg" camera-controls touch-action="pan-y" interaction-prompt="none" environment-image="neutral" exposure="1.15" shadow-intensity="0.6" alt="${esc(x.n)} — 3D-фигурка"></model-viewer><button type="button" class="zb" data-k="${k}" data-n="${esc(x.n)}">🔍 3D</button></div>`:`<div style="display:grid;place-items:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:.9rem;text-align:center;padding:8px">3D скоро</div>`}</div>
+ <h3>${esc(x.n)}</h3><p class="who">${esc(x.who||"")}${x.stone?` · 💎 ${esc(x.stone)}`:""}${yrs}</p><p class="life">${esc(x.life||"")}</p>${x.doc?`<p class="doc">🩺 Лечил: <b>${esc(x.doc)}</b></p>`:""}</article>`}).join("");
+ g.querySelectorAll("img[data-z]").forEach(e=>e.onclick=()=>zoom(`<img src="${e.dataset.z}" alt="">`));
+ g.querySelectorAll(".zb").forEach(b=>b.onclick=()=>zoom(`<model-viewer src="/nbn-zerkalo/img/kameshki/3d/${b.dataset.k}.glb?v=4" camera-controls auto-rotate ar environment-image="neutral" exposure="1.15" shadow-intensity="0.8" alt="${b.dataset.n} — 3D"></model-viewer>`));});})();</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js?v=9" defer></script>
+
+<script src="/nbn-zerkalo/sf-3dsize.js?v=6"></script><script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

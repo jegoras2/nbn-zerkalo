@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Графики — Studio Factura</title>
+<meta name="description" content="Свои цифры превращаются в график: столбцы, линия, круг. Картинку можно скачать.">
+<link rel="stylesheet" href="/nbn-zerkalo/lib/office/office.css">
+<link rel="icon" href="favicon.png">
+<meta property="og:image" content="https://notebynote.world/grafiki/ico.webp">
+</head><body><div class="w">
+<p><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/pult/">Пульт Жоры</a></p>
+<img class="pgico" src="ico.webp" alt="Studio Factura">
+<h1>Графики</h1>
+<p class="lead">Вставь свои цифры и получи график: столбцы, линия, круг. Готовую картинку можно скачать. Всё рисуется в браузере, данные никуда не уходят.</p>
+<div class="card"><label>Данные: первая строка — заголовки, первый столбец — подписи, остальные — числа. Столбцы разделяй точкой с запятой или табуляцией (можно вставить из Excel).</label>
+<textarea id="dt" style="min-height:150px;font-family:ui-monospace,monospace"></textarea>
+<div class="row"><input type="text" id="ti" placeholder="Название графика" style="max-width:360px"><span id="ty"></span><span id="co"></span></div></div>
+<div class="card"><div style="position:relative;width:100%;max-width:820px;margin:0 auto;aspect-ratio:16/10"><canvas id="cv"></canvas></div></div>
+<div class="row"><button class="go" id="png" type="button">⬇ Скачать картинку</button><a class="chip" href="/nbn-zerkalo/tablicy/" style="text-decoration:none">← В таблицы</a></div>
+<p class="note" id="st"></p>
+
+<script src="/nbn-zerkalo/lib/office/chart.umd.js"></script><script src="/nbn-zerkalo/lib/office/office.js"></script>
+<script>
+(function(){
+var $=SFO.$,type="bar",pal="warm",ch=null;
+var P={warm:["Тёплая",["#d97757","#e8a33a","#6b8f71","#4a6fa5","#a0522d","#8e6bbf"]],cool:["Холодная",["#2f6f9f","#5aa9a0","#7b8fd1","#2b4162","#8cc084","#b0b7c6"]],bright:["Яркая",["#e63946","#f4a261","#2a9d8f","#457b9d","#9b5de5","#ffd23f"]]};
+var sample="Месяц;Продажи;Расходы\nЯнварь;120;80\nФевраль;150;90\nМарт;170;100\nАпрель;140;95";
+$("dt").value=sample;
+try{var t=sessionStorage.getItem("sf_tbl_to_chart");if(t){var a=JSON.parse(t);$("dt").value=a.map(function(r){return r.join(";")}).join("\n");sessionStorage.removeItem("sf_tbl_to_chart")}}catch(e){}
+function chips(id,obj,get,set){$(id).innerHTML="";Object.keys(obj).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="chip"+(get()===k?" on":"");b.textContent=obj[k];b.onclick=function(){set(k);build();draw()};$(id).appendChild(b)})}
+function build(){chips("ty",{bar:"Столбцы",line:"Линия",pie:"Круг",doughnut:"Кольцо"},function(){return type},function(k){type=k});var o={};Object.keys(P).forEach(function(k){o[k]=P[k][0]});chips("co",o,function(){return pal},function(k){pal=k})}
+function num(x){var s=String(x).trim().replace(/\s/g,"").replace(",",".");return s!==""&&!isNaN(s)?parseFloat(s):null}
+function parse(){var rows=$("dt").value.replace(/\r/g,"").split("\n").filter(function(l){return l.replace(/[;\t\s]/g,"")}).map(function(l){return l.split(l.indexOf("\t")>=0?"\t":";").map(function(x){return x.trim()})});if(rows.length<2)return null;var head=rows[0],body=rows.slice(1),ds=[];for(var c=1;c<head.length;c++){var v=body.map(function(r){var n=num(r[c]);return n===null?0:n});ds.push({label:head[c]||("Ряд "+c),data:v})}if(!ds.length)return null;return{labels:body.map(function(r){return r[0]}),ds:ds}}
+function draw(){var d=parse();if(!d){$("st").textContent="Нужны хотя бы заголовки и одна строка с числами.";return}$("st").textContent="";var cols=P[pal][1],pie=type==="pie"||type==="doughnut";
+ if(ch)ch.destroy();
+ ch=new Chart($("cv"),{type:type,data:{labels:d.labels,datasets:(pie?[d.ds[0]]:d.ds).map(function(s,i){return{label:s.label,data:s.data,backgroundColor:pie?d.labels.map(function(_,j){return cols[j%cols.length]}):cols[i%cols.length],borderColor:pie?"#fff":cols[i%cols.length],borderWidth:pie?2:3,tension:.3}})},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{title:{display:!!$("ti").value,text:$("ti").value,font:{size:18}},legend:{display:pie||d.ds.length>1}}}})}
+$("dt").oninput=draw;$("ti").oninput=draw;
+$("png").onclick=function(){if(!ch)return;var src=$("cv"),c=document.createElement("canvas");c.width=src.width;c.height=src.height;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0);c.toBlob(function(b){SFO.dl(b,"grafik.png");$("st").textContent="Готово: картинка скачана."})};
+build();draw();
+})();
+</script>
+</div>
+<script src="/nbn-zerkalo/sf-face.js"></script><script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script><script src="/nbn-zerkalo/sf-share.js" defer></script><script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body></html>

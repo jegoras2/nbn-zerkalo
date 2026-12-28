@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Учёные и их работы — Studio Factura</title>
+<meta name="description" content="У каждого научного сотрудника своя страничка: фото, регалии и все его работы на любых языках. Материалы в открытом доступе, обсуждаются с помощью Иного Разума и ребятишек. Часть вселенной Note by Note.">
+<meta property="og:title" content="Учёные и их работы">
+<meta property="og:description" content="Своя страничка для каждого научного сотрудника: фото, регалии, все работы на любых языках и живое обсуждение.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0e1420;--panel:#16202f;--panel2:#1d2a3d;--ink:#eef2f7;--muted:#aab8c8;--line:#2d3d55;--accent:#8fc4f4;--green:#f2c14e;--warm:#ff9a6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2d3d55,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:22px}
+a{color:var(--accent)}
+.top a{font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--green);text-transform:uppercase}
+h1{margin:.2em 0 .25em;font:800 clamp(2.2rem,7vw,3.6rem)/1.05 "Rubik",sans-serif}
+h1 em{font-style:normal;color:var(--accent)}
+header p{margin:0 auto;max-width:660px;color:var(--muted)}
+h2{margin:0 0 10px;font:800 1.35rem "Rubik",sans-serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.sos{border-left:5px solid var(--warm)}
+.steps,.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step,.way{background:var(--panel2);border-radius:14px;padding:14px}
+.step b,.way b{display:block;font-size:26px}
+.way a{display:inline-block;margin-top:6px;font-weight:800}
+.story{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:16px;padding:16px 18px}
+.story h3{margin:0 0 6px;font:800 1.15rem "Rubik",sans-serif}
+.story .who{color:var(--muted);font-size:14px;margin-bottom:8px}
+.story p{margin:0 0 8px;white-space:pre-line}
+.note{background:#3a1f2e;border-radius:12px;padding:10px 12px;font-size:15px;color:#fbdfe8}
+.note::before{content:"💗 Нежное в этой истории: ";font-weight:800;color:var(--green)}
+form{display:grid;gap:10px}
+label{font-weight:800;font-size:15px}
+input,select,textarea{width:100%;background:#10151d;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:200px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mic{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:14px 22px;font:800 1.05rem "Nunito",sans-serif;cursor:pointer}
+.go{background:var(--accent);color:#2b1f03}
+.voice{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.voice.on{background:#5a2a14;border-color:var(--warm)}
+.msg{font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 15px "Nunito";cursor:pointer}
+.chip.on{background:var(--green);color:#06221a;border-color:var(--green)}
+.list{display:grid;gap:12px}
+.adm{border:2px dashed var(--accent)}
+.adm .bad{color:#ff9b8a;font-weight:800}
+.adm button{margin:6px 8px 0 0}
+ul.rules{margin:6px 0 0;padding-left:1.2em}ul.rules li{margin:4px 0}
+footer{text-align:center;color:#8791a3;font-size:14px}
+@media(max-width:640px){.steps,.ways,.row{grid-template-columns:1fr}}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.tile{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}.tile b{display:block;font-size:26px}.tile span{color:var(--muted);font-size:15px}.tile em{display:block;margin-top:6px;color:var(--accent);font-style:normal;font-weight:800}
+.trad{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.trad div{background:var(--panel2);border-radius:14px;padding:12px 14px}.trad b{color:var(--accent)}
+.first{border-left:5px solid var(--accent);font-size:18px}.first .sign{color:var(--muted);font-size:15px;margin-top:8px}
+ul.tender{margin:6px 0 0;padding-left:1.2em}ul.tender li{margin:6px 0}
+
+.person{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}.ph{width:96px;height:96px;border-radius:50%;background:var(--panel2);border:2px dashed var(--line);display:grid;place-items:center;font-size:34px}.person h3{margin:0 0 4px}.person p{margin:4px 0}@media(max-width:480px){.person{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="w">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<header>
+  <p class="kick">Studio Factura · Scientia Universum</p>
+  <h1>Учёные и <em>их работы</em></h1>
+  <p>Это часть большой вселенной <a href="https://notebynote.world" style="color:var(--accent)">Note by Note</a>, а не отдельный проект. Здесь знания университетов и научных сотрудников встречаются с теми, кто хочет разобраться: взрослыми, студентами и ребятишками.</p>
+</header>
+
+<section class="card">
+  <h2>Как это устроено</h2>
+  <ul class="rules">
+    <li><b>Своя страничка у каждого.</b> Фотография, описание, все регалии и звания, а ниже его научные работы.</li>
+    <li><b>Все языки.</b> Мы принимаем материалы на любых языках, без исключений, и показываем рядом перевод.</li>
+    <li><b>Открытый доступ.</b> Работы может прочитать любой человек, а имя автора всегда стоит рядом.</li>
+    <li><b>Живое обсуждение.</b> Иной Разум (ИИ) и ребятишки, которые захотят, разбирают работу, задают вопросы и объясняют простыми словами.</li>
+    <li><b>Для взрослых только взрослое.</b> Материалы о строении тела и зачатии живут в разделе 18+ «Сад Адама и Евы», и обсуждают их только взрослые. Ребятишкам такие материалы не показываются.</li>
+    <li><b>Только с согласия.</b> Страничка появляется после того, как сам сотрудник сказал «да». Пока ответа нет, на сайте стоит приглашение.</li>
+  </ul>
+</section>
+
+<section class="card" id="primer">
+  <h2>Так будет выглядеть страничка</h2>
+  <div class="person">
+    <div class="ph" aria-hidden="true">👩‍🔬</div>
+    <div>
+      <h3>Здесь может быть ваша страничка</h3>
+      <p style="color:var(--muted)">Имя, должность, кафедра и университет.</p>
+      <p><b>Регалии:</b> учёная степень, звание, награды.</p>
+      <p><b>Работы:</b> статьи, книги, доклады. Рядом кнопка «Обсудить» и перевод на нужный язык.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Рядом в этой вселенной</h2>
+  <div class="tiles">
+    <a class="tile" href="/nbn-zerkalo/obrazovanie/"><b>🎓</b>Вселенная образования<span>Школы, колледжи и университеты рядом с нашими материалами.</span><em>Открыть →</em></a>
+    <a class="tile" href="/nbn-zerkalo/chelovek/"><b>🧬</b>Вселенная человека<span>Как устроен человек: тело, жизнь и происхождение.</span><em>Открыть →</em></a>
+    <a class="tile" href="/sad-adama-i-evy/"><b>🌳</b>Сад Адама и Евы<span>Строение тела и здоровье, только для взрослых (18+), с проверкой специалистов.</span><em>Открыть →</em></a>
+    <a class="tile" href="/pult/"><b>🧭</b>Все разделы<span>Весь сайт в одном месте.</span><em>Открыть →</em></a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Вы научный сотрудник или преподаватель?</h2>
+  <p>Напишите нам: <a href="mailto:partners@studiofactura.com" style="color:var(--accent)">partners@studiofactura.com</a>. Пришлите фото, краткое описание, регалии и работы, и мы сделаем вашу страничку.</p>
+</section>
+<footer>© Studio Factura · Scientia Universum · часть вселенной Note by Note</footer>
+</main>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

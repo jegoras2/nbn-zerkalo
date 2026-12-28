@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Друзья и одноклассники — REPERIO</title>
+<meta name="description" content="Поиск школьных друзей и одноклассников: как написать объявление и что ещё у нас для связи со своими.">
+<meta property="og:image" content="https://studiofactura.com/img/reperio/av-klyuchi.webp">
+<meta property="og:title" content="Друзья и одноклассники — REPERIO">
+<meta property="og:description" content="Поиск школьных друзей и одноклассников: как написать объявление и что ещё у нас для связи со своими.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#12100d;--panel:#1f1a14;--panel2:#2a231a;--ink:#f4ede1;--muted:#c4b8a2;--gold:#e2b25a;--good:#7bd389;--bad:#ff8a7a;--line:#3a3020;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 55% at 50% 0%,#33261a,var(--bg) 62%) fixed;color:var(--ink);font:18px/1.55 "Nunito Sans",system-ui,sans-serif}
+.w{max-width:940px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px));display:grid;gap:22px}
+a{color:var(--gold)}
+.top a{font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:10px;display:grid;justify-items:center;gap:4px}
+header .avatar{width:min(190px,48vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 40px #e2b25a55}
+header .brand{width:min(100%,520px);height:auto;aspect-ratio:1200/330;object-fit:cover;object-position:50% 49%;margin-top:-6px;border-radius:14px;box-shadow:0 0 0 1px #3a3020}
+h1{position:relative}
+.kick{margin:0;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-size:13px}
+h1{margin:6px 0 8px;font:700 clamp(2.4rem,8vw,4rem)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+.lead{margin:0 auto;color:var(--muted);max-width:700px}
+h2{margin:0 0 8px;font:700 1.6rem "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:var(--panel2);border-radius:14px;padding:12px;font-size:15px;color:var(--muted)}.step b{display:block;font-size:24px;color:var(--ink)}
+.safe{border-left:5px solid var(--good)}
+.safe ul{margin:4px 0 0;padding-left:1.2em;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:10px 16px;font:700 16px "Nunito Sans",sans-serif;cursor:pointer;min-height:44px}
+.ic{width:44px;height:44px;border-radius:12px;object-fit:cover;vertical-align:middle;display:inline-block}.step b .ic{width:56px;height:56px;border-radius:14px;margin-bottom:4px}.chip .ic{width:28px;height:28px;border-radius:8px;margin-right:4px;vertical-align:-8px}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:#3a2e17;color:#ffe2a6}
+form{display:grid;gap:10px}
+label{font-weight:800;font-size:15px}
+input,textarea,select{width:100%;background:#120f0b;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:15px;font-weight:600}.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--gold);flex:none}
+.go{background:var(--gold);color:#1a1406;border:0;border-radius:999px;padding:15px 28px;font:800 1.1rem "Nunito Sans",sans-serif;cursor:pointer;justify-self:start}
+.go:disabled{opacity:.5}.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+.msg{font-weight:700;margin:0}.err{color:var(--bad)}.ok{color:var(--good)}
+.keybox{background:#2d2410;border:2px dashed var(--gold);border-radius:14px;padding:14px;word-break:break-all;font:800 1.2rem ui-monospace,monospace;color:#ffe2a6}
+.list{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:14px 16px}
+.card h3{margin:0 0 4px;font:700 1.35rem "Cormorant Garamond",Georgia,serif}
+.card .who{color:var(--muted);font-size:14px}
+.phs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.phs figure{margin:0;position:relative}.phs img{display:block;width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.phs button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-weight:800;cursor:pointer;padding:0}
+.pbtn{display:inline-block;background:transparent;border:2px dashed var(--gold);color:var(--gold);border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;font:inherit}
+.cardph{float:right;margin:0 0 8px 12px}.cardph img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.card p{margin:6px 0;white-space:pre-line}
+.strong{border-left-color:var(--good)}
+.story{white-space:pre-line;background:var(--panel2);border-radius:14px;padding:16px 18px;font-size:17px}
+.story-w{font-size:14px;color:var(--muted);margin:0}
+footer{text-align:center;color:#8f8470;font-size:14px}
+@media(max-width:640px){.steps,.r2{grid-template-columns:1fr}.go{justify-self:stretch}}
+.lks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.lk{display:grid;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink)}.lk b{color:var(--gold);font-size:18px}.lk span{color:var(--muted);font-size:15px}.pic{width:min(260px,70vw);aspect-ratio:1;border-radius:24px;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 40px #e2b25a55}</style>
+</head>
+<body>
+<main class="w">
+<nav class="top"><a href="/nbn-zerkalo/reperio/">← REPERIO</a><a href="/nbn-zerkalo/">Studio Factura</a></nav>
+<header><img class="pic" src="/nbn-zerkalo/img/reperio/av-klyuchi.webp" alt="Друзья и одноклассники"><p class="kick">STUDIO FACTURA · REPERIO</p><h1 style="font-size:clamp(2rem,7vw,3.2rem)">Друзья и одноклассники</h1><p class="lead">Школьный друг уехал в другую страну, связь потерялась после армии или переезда. Расскажи, где и когда вы учились: сайт сам ищет совпадения.</p></header>
+<section class="box"><h2>Что написать в объявлении</h2><ul class="hint" style="font-size:16px;margin:0;padding-left:1.2em"><li>Имя и прозвища: как тебя звали во дворе и в классе.</li><li>Школа, город, годы учёбы, номер класса.</li><li>Что помнишь вместе: учитель, поездка, песня.</li><li>Контакты не публикуются: они открываются, только если согласны обе стороны.</li></ul></section>
+<section class="box"><h2>Что у нас есть</h2><div class="lks"><a class="lk" href="/nbn-zerkalo/reperio/#draft=friend"><b>Пример объявления</b><span>Готовый черновик: школьный друг, потерянный после армии.</span></a><a class="lk" href="/nbn-zerkalo/dear-friend/"><b>Милый друг</b><span>Связь только со своими: большие лица близких, голосовые, чтение вслух.</span></a><a class="lk" href="/nbn-zerkalo/spasibo/"><b>Скажи спасибо</b><span>Письмо, открытка или песня тому, кто этого заслужил.</span></a><a class="lk" href="/nbn-zerkalo/pamyat/"><b>Память о близких</b><span>Живое дерево памяти, камешек-фигурка, истории.</span></a><a class="lk" href="/nbn-zerkalo/dobrye-lyudi/"><b>Вселенная добрых людей</b><span>О настоящей помощи: прийти и выслушать. 🔒 по паролю</span></a><a class="lk" href="/nbn-zerkalo/reperio/yazyki/"><b>106 языков</b><span>Если друг живёт в другой стране и говорит на другом языке.</span></a></div></section>
+<section class="box"><p style="margin:0">Потерял школьного друга? Начни с объявления.</p><p style="margin:0"><a class="go" href="/nbn-zerkalo/reperio/" style="display:inline-block;text-decoration:none">Оставить объявление в REPERIO</a></p></section>
+<footer>© Studio Factura · REPERIO · <a href="mailto:reperio@studiofactura.com">reperio@studiofactura.com</a> · При опасности для жизни звоните 112</footer>
+</main>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

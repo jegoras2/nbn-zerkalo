@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Говорящий Шурик: звонок с живыми губами — Studio Factura</title>
+<meta name="description" content="Loquela — Шурик звонит сам и говорит по-украински, а его губы двигаются под звук. Открытый голос, всё работает в браузере.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#161018;--panel:#211822;--panel2:#2b2030;--ink:#f6eef3;--muted:#c4b5bf;--line:#473548;--acc:#f0b8c4;--gold:#ffd27a;--red:#ff7a7a;--green:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#4a2a40,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+.latin{margin:4px 0 0;text-align:center;letter-spacing:.25em;color:var(--gold);font:800 .9rem "Rubik",sans-serif}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif;color:var(--gold)}
+.lead{margin:6px 0 0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.note{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#voices[hidden]{display:none}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+a{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.tile b{display:block;font:800 1.02rem "Rubik",sans-serif;margin-bottom:4px}
+.rule{border-left:4px solid var(--gold);padding-left:12px}
+.warn{border-left:4px solid var(--red);padding-left:12px;background:#2d1a20;border-radius:0 12px 12px 0;padding-block:8px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--panel2);color:var(--acc)}
+.why{border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin:8px 0;padding:0 14px}.why summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--gold)}.why[open] summary{border-bottom:1px solid var(--line)}.why p{margin:10px 0 12px}
+.red{color:var(--red);font-weight:800}
+.phone{display:grid;gap:12px;justify-items:center;text-align:center}
+.who{display:grid;gap:2px}.who b{font:800 1.3rem "Rubik",sans-serif;color:var(--acc)}.who span{color:var(--gold);font-weight:800}
+.stage{width:min(100%,440px);aspect-ratio:1;border-radius:24px;background:radial-gradient(circle at 50% 40%,#5a3550,#1d1420 75%);border:1px solid var(--line);overflow:hidden}
+.stage canvas{width:100%;height:100%;display:block}
+.sub{min-height:3.4em;max-width:30em;font-weight:700;font-size:1.05rem;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.b{border:0;border-radius:999px;padding:13px 22px;font:800 1rem "Nunito",sans-serif;color:#10200f;cursor:pointer}
+.b.call{background:var(--gold)}.b.ok{background:var(--green)}.b.no{background:#ff8f8f}
+.b[hidden]{display:none}
+.tabs a.on{background:var(--acc);color:#2a1020}
+.chat{display:grid;gap:8px;justify-items:start}.bub{background:var(--panel2);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:9px 14px;max-width:34em}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<header>
+<h1>Говорящий Шурик</h1>
+<p class="latin">LOQUELA · ШУРИК ЗВОНИТ И ГОВОРИТ ГУБАМИ</p>
+<p class="lead">Пробный экран «Шурик звонит»: он набирает тебя сам, ты отвечаешь, и его губы двигаются под слова. Голос открытый, говорит по-украински. Всё работает прямо в браузере, без сервера и без затрат.</p>
+</header>
+
+<section class="card phone" id="phone">
+<div class="who"><b>Шурик</b><span id="st">Нажми «Позвонить мне»</span></div>
+<div class="stage"><canvas id="cv" width="720" height="720" aria-label="Говорящий Шурик"></canvas></div>
+<div class="sub" id="sub" aria-live="polite">&nbsp;</div>
+<div class="btns" id="btns">
+<button class="b call" id="bCall" type="button">📞 Позвонить мне</button>
+<button class="b ok" id="bOk" type="button" hidden>📞 Ответить</button>
+<button class="b no" id="bNo" type="button" hidden>✖ Отклонить</button>
+<button class="b no" id="bEnd" type="button" hidden>✖ Завершить</button>
+</div>
+<div class="tabs" id="voices" hidden aria-label="Голос">
+<a href="#" data-v="mykyta" class="on">Микита</a><a href="#" data-v="lada">Лада</a><a href="#" data-v="tetiana">Тетяна</a>
+</div>
+<p class="note">Звук включается после нажатия кнопки: так устроены все браузеры.</p>
+</section>
+
+<section class="card" id="sms" hidden>
+<h2>💬 Сообщения от Шурика</h2>
+<div class="chat" id="chat"></div>
+<p class="note">В приложении Жорик такие сообщения придут как уведомление, а звонок откроет этот же экран.</p>
+</section>
+
+<section class="card" id="how">
+<h2>Как это устроено</h2>
+<details class="why"><summary>Откуда губы</summary><p>Страничка слушает сам звук. Громче — рот открывается шире. Звуки «о» и «у» делают губы круглее и уже, «и» и «е» — шире. Поэтому так же будет работать любой голос и любой язык, даже тот, что говорит в прямом эфире.</p></details>
+<details class="why"><summary>Откуда голос</summary><p>Открытые голоса Piper (Микита, Лада, Тетяна). Это не закрытый платный сервис, ключей и абонентской платы нет.</p></details>
+<details class="why"><summary>Что дальше</summary><p>1. Живой разговор: ты говоришь в микрофон, ИР (ИИ) слышит, отвечает, и Шурик отвечает губами.<br>2. Звонок и сообщения в приложении Жорик по уведомлению.<br>3. Объёмный Шурик с настоящим ртом и живое лицо по фото: это уже требует видеокарты, поэтому для платных помощников.</p></details>
+</section>
+
+<section class="card" id="skazat">
+<h2>🗣 Живой вопрос</h2>
+<p><b>О чём вы хотели бы, чтобы вам позвонил ваш Шурик?</b> Что он спросил бы первым и в какое время дня звонил бы? Напишите в комментариях. Лучший ответ мы опубликуем главным на нашем ресурсе <a href="https://notebynote.world">notebynote.world</a>.</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),ctx=cv.getContext('2d'),Wq=+new URLSearchParams(location.search).get('w')||cv.width;cv.width=cv.height=Wq;const W=Wq;
+const img=new Image();img.src='shurik.webp';
+const CX=120,CY=20,CS=600,K=W/CS;
+let exact=false,voice='mykyta',open=0,wide=.5,level=0,peak=.05,blinkT=3,blinkP=0,talking=false,force=null;
+const audio=new Audio();audio.preload='auto';
+let ac,an,td,fd,ring=null;
+function setup(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;ac=new A();an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.25;
+ const s=ac.createMediaElementSource(audio);s.connect(an);an.connect(ac.destination);td=new Uint8Array(an.fftSize);fd=new Uint8Array(an.frequencyBinCount);}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+function analyse(){
+ if(force){open+=(force[0]-open)*.5;wide+=(force[1]-wide)*.5;level=open;return;}
+ if(!an||audio.paused){open*=.7;level=open;return;}
+ an.getByteTimeDomainData(td);let s=0;for(let i=0;i<td.length;i++){const v=(td[i]-128)/128;s+=v*v}
+ const rms=Math.sqrt(s/td.length);peak=Math.max(peak*.9995,rms,.03);
+ const tgt=rms<.012?0:Math.pow(clamp(rms/(peak*.85)),.75);
+ open+=(tgt-open)*(tgt>open?.55:.25);
+ an.getByteFrequencyData(fd);const bw=ac.sampleRate/an.fftSize;let lo=0,hi=0;
+ for(let i=0;i<fd.length;i++){const f=i*bw;if(f>=250&&f<900)lo+=fd[i];else if(f>=1500&&f<3600)hi+=fd[i]}
+ const r=hi/(lo+hi+1);wide+=(clamp((r-.18)/.45)-wide)*.3;level=open;
+}
+function mouth(t){
+ const speaking=!audio.paused||open>.03||force;
+ if(!speaking)return;
+ // закрываем исходную улыбку куском кожи ниже рта
+ const px=396,py=372,pw=96,ph=40,sx=px,sy=py+28;
+ const o=document.createElement('canvas');o.width=pw;o.height=ph;const c=o.getContext('2d');
+ c.drawImage(img,sx,sy,pw,ph,0,0,pw,ph);
+ c.globalCompositeOperation='destination-in';
+ c.save();c.translate(pw/2,ph/2);c.scale(1,ph/pw);
+ const g=c.createRadialGradient(0,0,pw*.2,0,0,pw/2);g.addColorStop(0,'#000');g.addColorStop(.55,'#000');g.addColorStop(1,'rgba(0,0,0,0)');
+ c.fillStyle=g;c.fillRect(-pw,-pw,2*pw,2*pw);c.restore();ctx.drawImage(o,px,py);
+ const round=(1-wide)*open;
+ const Lx=405+14*round,Rx=480-14*round,Ly=386,Ry=382,cx=(Lx+Rx)/2;
+ const h=2+32*open*(1+.45*round);
+ const cu=417-4*open,cl=cu+2*h;
+ const path=()=>{ctx.beginPath();ctx.moveTo(Lx,Ly);ctx.quadraticCurveTo(cx,cu,Rx,Ry);ctx.quadraticCurveTo(cx,cl,Lx,Ly);ctx.closePath()};
+ ctx.save();path();ctx.fillStyle='#3a1a12';ctx.fill();ctx.clip();
+ const midL=.25*(Ly+Ry)+.5*cl;
+ ctx.fillStyle='#c0574b';ctx.beginPath();ctx.ellipse(cx,midL-h*.18,(Rx-Lx)*.26,Math.max(1,h*.3),0,0,6.3);ctx.fill();
+ ctx.fillStyle='#f6eedf';ctx.fillRect(Lx+8,Math.min(Ly,Ry)+8,(Rx-Lx)-16,Math.min(6,h*.35)*(.4+.6*wide));
+ ctx.restore();
+ ctx.lineCap='round';ctx.strokeStyle='#3d2216';ctx.lineWidth=3.2;
+ ctx.beginPath();ctx.moveTo(Lx,Ly);ctx.quadraticCurveTo(cx,cu,Rx,Ry);ctx.stroke();
+ if(h>6){ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.moveTo(Lx,Ly);ctx.quadraticCurveTo(cx,cl,Rx,Ry);ctx.stroke();ctx.globalAlpha=1}
+}
+function eyes(){
+ if(blinkP<=0)return;
+ [[372,325],[505,320]].forEach(([x,y])=>{
+  ctx.save();ctx.beginPath();ctx.ellipse(x,y,50,48,0,0,6.3);ctx.clip();
+  const g=ctx.createLinearGradient(0,y-48,0,y+48);g.addColorStop(0,'#cdb392');g.addColorStop(1,'#e0c6a6');
+  ctx.fillStyle=g;ctx.fillRect(x-52,y-50,104,100*blinkP);ctx.restore();
+  if(blinkP>.85){ctx.strokeStyle='#5a3a28';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-38,y+4);ctx.quadraticCurveTo(x,y+24,x+38,y+4);ctx.stroke()}
+ });
+}
+let last=performance.now();
+function frame(now){
+ if(exact){requestAnimationFrame(frame);return}
+ const t=now/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+ analyse();
+ blinkT-=dt;if(blinkT<=0&&blinkP===0){blinkT=-1;blinkP=.01}
+ if(blinkT<0){blinkP+=dt*(blinkP<1&&!blinkUp?9:-9);if(blinkP>=1){blinkP=1;blinkUp=true}if(blinkUp&&blinkP<=0){blinkP=0;blinkUp=false;blinkT=2+Math.random()*3.5}}
+ render(t);requestAnimationFrame(frame);
+}
+function render(t){
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,W);
+ ctx.save();
+ const pv=[450,470],sway=Math.sin(t*.9)*.012+level*Math.sin(t*7.3)*.009,br=1+.004*Math.sin(t*1.6);
+ ctx.translate((pv[0]-CX)*K,(pv[1]-CY)*K);ctx.rotate(sway);ctx.scale(K,K*br);ctx.translate(-pv[0],-pv[1]);
+ if(img.complete&&img.naturalWidth){
+  ctx.drawImage(img,0,0);eyes();mouth(t);
+  const a=.25+.6*level,g=ctx.createRadialGradient(433,64,2,433,64,46);g.addColorStop(0,`rgba(255,214,120,${a})`);g.addColorStop(1,'rgba(255,214,120,0)');
+  ctx.fillStyle=g;ctx.fillRect(380,10,110,110);
+ }
+ ctx.restore();
+}
+let blinkUp=false;requestAnimationFrame(frame);
+window.sfTest={set:(o,w)=>{force=o==null?null:[o,w]},frame:(t,o,w)=>{exact=true;force=[o,w];open=o;wide=w;level=o;const ph=t%3.6;blinkP=ph<.2?Math.sin(Math.PI*ph/.2):0;render(t)}};
+
+const SAY=[
+ 'Привіт! Я Шурик. Подивись, як рухаються мої губи, коли я говорю.',
+ 'Я можу розмовляти будь-якою мовою, а ти бачиш мене й чуєш мене.',
+ 'Розкажи, що тобі найважливіше? Найкращу відповідь ми опублікуємо на нашому ресурсі.'
+];
+const st=$('#st'),sub=$('#sub'),B={call:$('#bCall'),ok:$('#bOk'),no:$('#bNo'),end:$('#bEnd')};
+let busy=false,sec=0,tick=null,idx=0,ended=false;
+function show(o){for(const k in B)B[k].hidden=!o.includes(k)}
+function beep(){ // телефонный звонок
+ const t=ac.currentTime;[0,.45].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=d?440:480;
+  g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.18,t+d+.02);g.gain.setValueAtTime(.18,t+d+.35);g.gain.linearRampToValueAtTime(0,t+d+.4);
+  o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.45)})}
+function startRing(){setup();ac.resume&&ac.resume();st.textContent='Шурик звонит…';sub.textContent='📞';show(['ok','no']);beep();let n=1;
+ ring=setInterval(()=>{if(n++>=5){stopRing();st.textContent='Пропущенный звонок';sub.textContent='Шурик звонил тебе';show(['call']);addSms(true);return}beep()},2200)}
+function stopRing(){clearInterval(ring);ring=null}
+function say(){
+ if(ended)return;
+ if(idx>=SAY.length){st.textContent='Звонок завершён';finish();return}
+ sub.textContent=SAY[idx];audio.src=`audio/${voice}-${idx+1}.mp3`;
+ audio.play().catch(()=>{});
+}
+audio.addEventListener('ended',()=>{if(busy){idx++;setTimeout(say,450)}});
+function clock(){sec++;const m=String(Math.floor(sec/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');st.textContent='Разговор '+m+':'+s}
+function answer(){stopRing();setup();ac.resume&&ac.resume();busy=true;ended=false;idx=0;sec=0;tick=setInterval(clock,1000);clock();show(['end']);say()}
+function finish(){busy=false;ended=true;clearInterval(tick);audio.pause();show(['call']);addSms(false)}
+B.call.onclick=()=>{$('#sms').hidden=true;startRing()};
+B.ok.onclick=answer;
+B.no.onclick=()=>{stopRing();st.textContent='Отклонён';sub.textContent='Шурик напишет сообщение';show(['call']);addSms(true)};
+B.end.onclick=()=>{st.textContent='Звонок завершён';sub.textContent=' ';finish()};
+document.querySelectorAll('#voices a').forEach(a=>a.onclick=e=>{e.preventDefault();voice=a.dataset.v;document.querySelectorAll('#voices a').forEach(x=>x.classList.toggle('on',x===a))});
+let smsDone=false;
+function addSms(missed){
+ const box=$('#sms'),chat=$('#chat');box.hidden=false;chat.innerHTML='';
+ const msgs=missed?['Привіт! Це Шурик. Я дзвонив, але ти не відповів.','Передзвони, коли буде хвилинка. Розкажи, що тобі зараз найважливіше.']:['Дякую, що поговорив зі мною! 😊','Напиши мені, що найважливіше для тебе. Найкращу відповідь ми опублікуємо.'];
+ msgs.forEach((m,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='bub';d.textContent=m;chat.appendChild(d)},700+i*1500));
+}
+})();
+</script>
+
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

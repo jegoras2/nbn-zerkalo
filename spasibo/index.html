@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Скажи спасибо — Studio Factura</title>
+<meta name="description" content="Создай свою благодарность тому, кто её заслужил: письмо, открытку, песню и фигурку героя. По примеру Жоры — песни и мультфильма для ветеринара Владаса и истории о незрячем массажисте Викторе.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#150d0f;--panel:#21151a;--ink:#f6ecee;--muted:#c3a9b0;--line:#3e2830;--gold:#f6c95c;--rose:#ff8fa8;--f-d:"Lora",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(100% 55% at 50% 0%,#4a1f2c,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.6 var(--f-b);min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:8px;justify-items:center}
+h1{margin:0;font:700 clamp(2.4rem,8vw,4rem)/1.05 var(--f-d);color:var(--rose)}
+header p{margin:0;max-width:62ch;color:var(--muted)}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:640px){.ex{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card h3{margin:0;font:700 1.4rem var(--f-d)}.card p{margin:0}.card a{color:var(--gold);font-weight:800}
+.card .who{color:var(--gold);font-weight:800;font-size:14px}
+.panel{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:18px;display:grid;gap:12px;min-width:0}
+.panel h2{margin:0;font:700 1.8rem var(--f-d)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:600px){.f{grid-template-columns:1fr}}
+.f .w{grid-column:1/-1}
+label{display:grid;gap:4px;font-weight:800;font-size:15px}
+input,select,textarea{border-radius:12px;border:1px solid var(--line);background:#120a0d;color:var(--ink);padding:10px 12px;font:700 16px var(--f-b);width:100%}
+textarea{min-height:84px;resize:vertical;font-weight:600}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1006;font:800 16px var(--f-b);padding:11px 20px;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f6c95c77}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.letter{background:#fbf3ea;color:#3a2420;border-radius:18px;padding:clamp(18px,4vw,34px);white-space:pre-wrap;font:500 1.12rem/1.7 var(--f-d);margin:0}
+canvas{max-width:100%;height:auto;border-radius:16px;display:block}
+details summary{cursor:pointer;font-weight:800;color:var(--gold)}
+details code{display:block;margin-top:6px;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;background:#120a0d;border:1px solid var(--line);border-radius:8px;padding:8px}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}.gift{border:2px solid #f6c95c66;border-radius:18px;padding:16px;display:grid;gap:12px;background:#f6c95c0d}.pc{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:4px;background:#120a0d}.pc b{color:var(--gold)}.pc code{font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}.pc small{color:var(--muted)}.pc button{justify-self:start;border:0;border-radius:999px;background:var(--gold);color:#1a1006;font:800 13px var(--f-b);padding:6px 12px;cursor:pointer}
+footer{color:var(--muted);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/angels/">😇 Недооценённые ангелы</a><a href="/professionals/">🏅 Профессионалы</a></nav>
+<header><h1>💌 Скажи спасибо</h1><p>Есть люди, которые сделали для тебя что-то важное: вылечили, научили, спасли, просто были рядом. Им часто так и не говорят главного слова. Давай скажем — красиво и от души.</p></header>
+
+<section class="ex">
+<article class="card"><span class="who">🩺 Пример Жоры · ветеринар</span><h3>Доктор Владас</h3><p>Много лет назад он спас нашу кошку, когда другой врач её чуть не погубил. Он лечит животных почти даром — «а куда пойдут бедные звери?». Жора сделал для него песню, мультфильм с героями и страницу на сайте, чтобы о нём узнал весь мир.</p><a href="/vladas/">История Владаса →</a></article>
+<article class="card"><span class="who">🤲 Пример Жоры · массажист</span><h3>Виктор</h3><p>Незрячий массажист, который избавил от боли тысячи людей. Он помнит каждого пациента по голосу и спустя годы спрашивает, как дела у его детей. Жора готовит для него песню-благодарность и фигурку — и хочет увидеть, как Виктор улыбнётся.</p><a href="/viktor/">История Виктора в кадрах →</a></article>
+</section>
+
+<section class="panel">
+<h2>✍️ Создай свою благодарность</h2>
+<ol class="steps"><li>Расскажи, кому и за что ты благодарен.</li><li>Получи письмо, открытку, задумки для песни и фигурки.</li><li>Подари — лично, по почте или прочитай вслух.</li></ol>
+<div class="f">
+<label>Кому спасибо (имя)<input id="nm" maxlength="40" placeholder="Например, доктор Анна"></label>
+<label>Он или она<select id="gd"><option value="f">👩 Она</option><option value="m">👨 Он</option></select></label>
+<label>Кто этот человек<input id="rl" maxlength="50" placeholder="врач, учитель, тренер, сосед…"></label>
+<label>Кого лечил(а) — имя питомца (если врач для животных)<input id="pn" maxlength="30" placeholder="Например, Балу"></label>
+<label>Кто питомец<input id="pk" maxlength="40" placeholder="ретривер, кошка, попугай…"></label>
+<label class="w">Что он(а) сделал(а)<textarea id="did" maxlength="400" placeholder="Пиши на «вы»: например, вылечили моего сына, когда никто не мог помочь"></textarea></label>
+<label class="w">Что изменилось для тебя<textarea id="chg" maxlength="300" placeholder="Например: теперь мы снова играем в футбол всей семьёй"></textarea></label>
+<label>Пожелание<input id="wish" maxlength="120" placeholder="Например, здоровья и сил"></label>
+<label>От кого<input id="from" maxlength="40" placeholder="Например, семья Ивановых"></label>
+<label class="w">Настроение<select id="tone"><option value="warm">💛 Тёплое</option><option value="solemn">🎖 Торжественное</option><option value="kids">🧸 От ребёнка</option></select></label>
+</div>
+<div class="row"><button class="btn" id="go" type="button">💌 Создать благодарность</button></div>
+<div id="out" hidden style="display:grid;gap:14px">
+<pre class="letter" id="letter"></pre>
+<div class="row"><button class="btn" id="cp" type="button">Копировать письмо</button><button class="btn l" id="say" type="button">🔊 Прочитать вслух</button></div>
+<h2 style="font-size:1.4rem">🖼 Открытка</h2>
+<canvas id="cv" width="1200" height="1500"></canvas>
+<div class="row"><a class="btn" id="dl" download="spasibo.png" href="#">⬇ Скачать открытку</a></div>
+<section class="gift"><h2 style="font-size:1.5rem;margin:0">🎬 Подарок: мультик о его доброте</h2>
+<p style="margin:0;color:var(--muted)">Готовый сценарий из 6 сцен, картинки для Arena, песня для Suno и план монтажа в CapCut. Сделай мультик сам — или закажи его у Studio Factura.</p>
+<pre class="letter" id="scen" style="font-size:1rem"></pre>
+<div id="scp" style="display:grid;gap:8px"></div>
+<details><summary>🎞 Как собрать мультик (5 шагов)</summary><ol style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px"><li>Сделай 6 картинок по задумкам в <a href="https://arena.ai/" target="_blank" rel="noopener" style="color:var(--gold)">Arena AI ↗</a> — для каждой сцены своя задумка. Чтобы врач был похож, прикрепи его фото как образец (только если он не против).</li><li>Сделай песню в Suno по задумке ниже.</li><li>Оживи каждую картинку (image-to-video) на 5–8 секунд — в Arena или CapCut.</li><li>В CapCut положи видео по порядку под песню, добавь титры «Спасибо, доктор!».</li><li>Подари: покажи на телефоне, отправь ссылкой или запиши на флешку вместе с открыткой.</li></ol></details>
+<div class="row"><button class="btn" id="ord" type="button">📩 Заказать мультик у Studio Factura</button></div><p id="ordt" class="letter" hidden style="font-size:.95rem"></p>
+</section>
+<details><summary>🎵 Песня-благодарность для Suno</summary><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">Первое — в Lyrics, второе — в Style of Music.</p><code id="lyr"></code><code id="sty"></code></details>
+<details><summary>🎨 Фигурка героя для Arena</summary><code id="fig"></code><p id="figru" style="font-size:14px;color:var(--muted)"></p></details>
+</div>
+</section>
+<footer>© 2026 Studio Factura · Скажи спасибо. Всё создаётся прямо в твоём браузере — мы ничего не сохраняем.</footer>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);const v=id=>$(id).value.trim();
+const lc=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
+
+function cartoon(nm,rl,did,f,from){const pn=v("pn"),pk=v("pk"),R=rl||"врач",he=f?"она":"он",His=f?"Её":"Его",doc=nm,pet=pn||"малыш",kind=pk||"пёсик";const vet=/вет|животн/i.test(R)||!!pn;
+ const S=[
+ ["1. Утро доброго доктора",`${cap(doc)} открывает дверь клиники. Солнце, на окне цветы. ${cap(he)} надевает халат и улыбается — день добрых дел начинается.`,`warm 3D cartoon, a kind ${f?"female":"male"} ${vet?"veterinarian":"doctor"} in a white coat opening the door of a cozy small ${vet?"vet clinic":"clinic"} in the morning, sunlight, flowers on the windowsill, gentle smile, Pixar-like soft style, no text, 16:9`,`Тёплый 3D-мультик: ${vet?"ветеринар":"врач"} в белом халате открывает дверь уютной клиники утром, солнце, цветы на окне.`],
+ ["2. Беда",`${vet?`${cap(pet)} — ${kind} — совсем загрустил и не может играть.`:"Человеку плохо, и рядом никого, кто знает, что делать."} Семья волнуется и спешит к доктору.`,`warm 3D cartoon, a worried family carrying a sad little ${vet?(pk||"dog"):"child"} wrapped in a blanket through the rain to a small glowing clinic, emotional but gentle, soft light from the windows, no text, 16:9`,`Семья под дождём несёт грустного ${vet?kind:"малыша"} в пледе к светящейся клинике.`],
+ ["3. Добрые руки",`${cap(doc)} не торопится: ${he} гладит, слушает и успокаивает. ${did?cap(did)+".":"И находит, как помочь."}`,`warm 3D cartoon close-up, the kind ${vet?"veterinarian":"doctor"} gently examining the little ${vet?(pk||"dog"):"patient"} with a stethoscope, caring hands, soft golden light, tiny glowing hearts in the air, tender mood, no text, 16:9`,`Крупно: добрые руки доктора, стетоскоп, золотой свет и маленькие светящиеся сердечки.`],
+ ["4. Чудо выздоровления",`Проходит время — и ${vet?`${pet} снова бегает и виляет хвостом`:"снова светит солнце, смех возвращается в дом"}. ${f?"Доктор радуется":"Доктор радуется"} вместе со всеми.`,`warm 3D cartoon, the healthy happy little ${vet?(pk||"dog"):"child"} jumping joyfully around the smiling ${vet?"veterinarian":"doctor"} in a sunny green yard, confetti of flower petals, joyful, no text, 16:9`,`Счастливый выздоровевший ${vet?kind:"малыш"} прыгает вокруг улыбающегося доктора, солнце и лепестки цветов.`],
+ ["5. Спасибо",`${from||"Семья"} приносит подарок и говорит главное слово: «Спасибо!» ${His} глаза сияют.`,`warm 3D cartoon, the family and the little ${vet?(pk||"dog"):"child"} giving a handmade thank-you card with a big heart to the touched ${vet?"veterinarian":"doctor"}, warm sunset light through the clinic window, heartfelt, no text, 16:9`,`Семья и ${vet?pet:"малыш"} дарят доктору открытку с большим сердцем, закатный свет.`],
+ ["6. Звезда доброты",`Ночью над клиникой загорается новая звезда — звезда доброты. Таких людей, как ${doc}, держит на себе весь мир.`,`warm 3D cartoon, night sky over the small cozy clinic, a bright golden star shaped like a heart shining above it, glowing windows, peaceful magical mood, no text, 16:9`,`Ночь, над клиникой загорается звезда в форме сердца — звезда доброты.`]];
+ $("scen").textContent=`«Спасибо, доктор!» — мультик для: ${doc}${rl?", "+rl:""}\n\n`+S.map(x=>x[0]+"\n"+x[1]).join("\n\n");
+ const lyr=`[Verse 1]\nКогда беда стучится в дверь,\nИ страшно, и темно,\nТы открываешь — и теперь\nНам снова всё равно светло.\n\n[Chorus]\nСпасибо, ${doc}, спасибо тебе\nЗа добрые руки, за свет в окне.\n${vet?`${cap(pet)} опять бежит по траве`:"Мы снова смеёмся, и всё в добре"},\nСпасибо, спасибо тебе!\n\n[Verse 2]\nТы не считаешь, сколько сил\nОтдал(а) за долгий день.\nТы просто взял(а) и защитил(а)\nОт боли, страха и потерь.\n\n[Chorus]\n\n[Outro]\nСпасибо тебе…`;
+ const P=[...S.map(x=>[x[0]+" — картинка для Arena",x[2],x[3]]),["Песня для Suno — Lyrics",lyr,"Стихи песни с именем доктора — вставь в поле Lyrics."],["Песня для Suno — Style of Music","Heartfelt warm acoustic children's song, joyful and touching, gentle female vocal with children's choir in the chorus, acoustic guitar, piano, soft strings, glockenspiel, major key, 96 bpm, gratitude and kindness, uplifting, not sad","Тёплая акустическая песня-благодарность: радостно и трогательно, детский хор, мажор."],["Оживить сцену (image-to-video)","gentle slow camera push-in, soft natural movement of characters, warm light flickers, tiny glowing particles float, calm and heartfelt, 6 seconds","Медленный наезд камеры, мягкое движение героев, тёплый свет и светящиеся частицы — для каждой картинки."]];
+ $("scp").innerHTML=P.map((x,i)=>`<div class="pc"><b>${esc(x[0])}</b><code>${esc(x[1])}</code><small>${esc(x[2])}</small><button type="button" data-i="${i}">Копировать</button></div>`).join("");
+ $("scp").querySelectorAll("button").forEach(b=>b.onclick=async()=>{const t=P[+b.dataset.i][1];try{await navigator.clipboard.writeText(t)}catch{}b.textContent="Скопировано ✓";setTimeout(()=>b.textContent="Копировать",1500)});
+ $("ord").onclick=()=>{const t=`Здравствуйте, Studio Factura!\nХочу заказать мультик-благодарность «Спасибо, доктор!».\nДля кого: ${doc}${rl?", "+rl:""}.\n${vet?`Питомец: ${pet}${pk?", "+pk:""}.\n`:""}За что спасибо: ${did||"…"}.\nОт кого: ${from||"…"}.\nМоё имя и как со мной связаться: …`;$("ordt").hidden=false;$("ordt").textContent=t+"\n\n→ Скопируй это письмо и отправь на partners@studiofactura.com";try{navigator.clipboard.writeText(t).catch(()=>{})}catch{}}}
+const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+function build(){const nm=v("nm")||"дорогой человек",rl=v("rl"),did=v("did").replace(/[.!]+$/,""),chg=v("chg").replace(/[.!]+$/,""),wish=v("wish")||"здоровья, сил и радости",from=v("from"),t=$("tone").value,f=$("gd").value==="f";const Dr=f?"Дорогая":"Дорогой",Uv=f?"Уважаемая":"Уважаемый";let L;
+ if(t==="kids")L=`${Dr} ${nm}!\n\nЯ хочу сказать тебе огромное СПАСИБО!${did?`\nЯ помню: ${lc(did)}.`:""}${chg?`\nА теперь ${lc(chg)}!`:""}\n\nТы ${f?"настоящая героиня":"настоящий герой"}${rl?` — самый лучший ${rl}`:""}. Я тебя никогда не забуду.\n\nЖелаю тебе ${wish}! 💛\n\n${from||"Твой маленький друг"}`;
+ else if(t==="solemn")L=`${Uv} ${nm}!\n\nПозвольте выразить Вам глубокую и искреннюю благодарность${rl?` — за Ваш труд и талант, как ${rl}`:""}.${did?`\n\nВы ${lc(did)}. Такое не забывается.`:""}${chg?`\n\nБлагодаря Вам ${lc(chg)}.`:""}\n\nТакие люди, как Вы, делают этот мир лучше — тихо, каждый день, без лишних слов. Пусть Ваша доброта возвращается к Вам сторицей.\n\nОт всего сердца желаем Вам ${wish}.\n\nС уважением и признательностью,\n${from||"благодарные люди"}`;
+ else L=`${Dr} ${nm}!\n\nЯ давно хотел(а) сказать Вам главное слово — спасибо.${did?`\n\nВы ${lc(did)}.`:""}${chg?` И теперь ${lc(chg)}.`:""}\n\n${rl?`Вы не просто ${rl} — вы человек с большим сердцем. `:""}Наверное, вы даже не знаете, как много это для меня значит. Теперь знаете.\n\nЖелаю Вам ${wish}. Пусть рядом всегда будут люди, которые вас ценят.\n\nС теплом,\n${from||"Ваш благодарный друг"}`;
+ $("letter").textContent=L;$("out").hidden=false;card(nm,rl,did,from);cartoon(nm,rl,did,f,from);
+ $("sty").textContent="Heartfelt warm acoustic ballad, Russian lyrics, gentle male and female vocals, piano and acoustic guitar, soft strings, uplifting chorus, 78 bpm, gratitude and kindness, emotional but hopeful";
+ $("lyr").textContent=`[Verse 1]\nЕсть на свете люди — тише всех других,\nНо весь мир держится на руках таких.\n${nm}${rl?", "+rl:""} — это про тебя,\nДобрым делом каждый день живя.\n\n[Chorus]\nСпасибо, спасибо — простые слова,\nНо от них теплеет вся земля.\nСпасибо за то, что ты есть у нас,\nМы скажем это — прямо сейчас!\n\n[Verse 2]\n${did?cap(did)+",":"Ты пришёл(а), когда было так трудно,"}\nИ надежда снова к нам вернулась.\n${chg?cap(chg)+",":"Жизнь опять зажглась, как свет в окне,"}\nИ за это — благодарны мы тебе.\n\n[Chorus]\n\n[Outro]\nСпасибо, ${nm}…`;
+ const R=rl||"kind helper";$("fig").textContent=`A heartwarming collectible figurine of a kind ${R} (${nm}), warm gentle smile, wearing typical work clothes of the profession, holding a small glowing golden heart, surrounded by tiny symbols of their good deeds, soft pastel colors, cute stylized 3D look, whole figure in frame, isolated on pure white background, soft even studio lighting, no shadow, no text, ready for image-to-3D conversion, 1:1`;
+ $("figru").textContent=`Тёплая коллекционная фигурка: ${rl||"добрый помощник"} (${nm}) с доброй улыбкой, в рабочей одежде, держит светящееся золотое сердечко, вокруг — маленькие символы добрых дел. Белый фон без тени — потом в 3D.`;
+ $("out").scrollIntoView({block:"start",behavior:"smooth"})}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function wrap(x,t,X,Y,W,lh){const w=t.split(" ");let l="",y=Y;for(const s of w){const tt=l?l+" "+s:s;if(x.measureText(tt).width>W&&l){x.fillText(l,X,y);l=s;y+=lh}else l=tt}if(l)x.fillText(l,X,y);return y}
+function card(nm,rl,did,from){const c=$("cv"),x=c.getContext("2d"),W=c.width,H=c.height;let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#fff4e6");g.addColorStop(1,"#ffd9df");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle="#d9a54a";x.lineWidth=10;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;x.strokeRect(62,62,W-124,H-124);
+ x.font="160px serif";x.textAlign="center";x.fillText("💛",W/2,300);
+ x.fillStyle="#a8323f";x.font="700 150px Lora, Georgia, serif";x.fillText("Спасибо!",W/2,500);
+ x.fillStyle="#3a2420";x.font="700 70px Lora, Georgia, serif";wrap(x,nm,W/2,640,W-240,80);
+ if(rl){x.font="italic 500 48px Lora, Georgia, serif";x.fillStyle="#7a4a3a";x.fillText(rl,W/2,730)}
+ x.font="500 46px Lora, Georgia, serif";x.fillStyle="#3a2420";const y=wrap(x,did?("За то, что "+lc(did)+"."):"За доброту, заботу и большое сердце.",W/2,860,W-260,62);
+ x.font="italic 600 50px Lora, Georgia, serif";x.fillStyle="#a8323f";x.fillText(from?"— "+from:"— с любовью",W/2,Math.min(H-200,y+150));
+ x.font="700 30px Nunito, sans-serif";x.fillStyle="#b08a6a";x.fillText("studiofactura.com · Скажи спасибо",W/2,H-110);
+ try{$("dl").href=c.toDataURL("image/png")}catch{}}
+$("go").onclick=build;
+const Q=new URLSearchParams(location.search);[["doc","nm"],["role","rl"],["pet","pn"],["kind","pk"],["did","did"]].forEach(([q,i])=>{const v0=Q.get(q);if(v0)$(i).value=v0.slice(0,200)});if(Q.get("doc")){$("nm").scrollIntoView({block:"center"})}
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("letter").textContent)}catch{const r=document.createRange();r.selectNodeContents($("letter"));const s=getSelection();s.removeAllRanges();s.addRange(r)}$("cp").textContent="Скопировано ✓";setTimeout(()=>$("cp").textContent="Копировать письмо",1500)};
+$("say").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($("letter").textContent);u.lang="ru-RU";u.rate=.9;speechSynthesis.speak(u)}catch{}};
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

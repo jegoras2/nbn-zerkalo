@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 0 84 100">
+<defs>
+<clipPath id="mid"><rect x="38" y="0" width="44" height="100"/></clipPath>
+<clipPath id="lft"><rect x="0" y="0" width="38" height="100"/></clipPath>
+<clipPath id="rgt"><rect x="82" y="0" width="38" height="100"/></clipPath>
+<linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#a51611"/><stop offset="1" stop-color="#c91d17"/></linearGradient>
+<linearGradient id="sr" x1="0" x2="1"><stop offset="0" stop-color="#c91d17"/><stop offset="1" stop-color="#a51611"/></linearGradient>
+<linearGradient id="wl" x1="0" x2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset="1" stop-color="#eeeeee"/></linearGradient>
+<linearGradient id="wr" x1="0" x2="1"><stop offset="0" stop-color="#eeeeee"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient>
+</defs>
+<rect x="56.5" y="1" width="7" height="98" rx="2" fill="#8a8f98"/>
+<g transform="translate(38 0) scale(.72 1) translate(-38 0)" clip-path="url(#lft)">
+<circle cx="60" cy="50" r="42" fill="url(#sl)"/><rect x="26" y="42" width="68" height="16" fill="url(#wl)"/></g>
+<g transform="translate(82 0) scale(.72 1) translate(-82 0)" clip-path="url(#rgt)">
+<circle cx="60" cy="50" r="42" fill="url(#sr)"/><rect x="26" y="42" width="68" height="16" fill="url(#wr)"/></g>
+<g clip-path="url(#mid)"><circle cx="60" cy="50" r="42" fill="#e3231c"/><rect x="26" y="42" width="68" height="16" fill="#fff"/></g>
+<path d="M38 14.3V85.7M82 14.3V85.7" stroke="#6b0c09" stroke-width="1"/>
+</svg>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Очередь проверки песен</title>
+<style>:root{--bg:#14110c;--card:#201b13;--fg:#f3e9d2;--mut:#b5a888;--gold:#d9b25a}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}.w{max-width:760px;margin:0 auto;padding:16px}
+button{font:inherit;background:var(--gold);color:#1a1408;border:0;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}button.g{background:transparent;color:var(--gold);border:1px solid var(--gold)}button.r{background:#e0705a}
+input{font:inherit;background:#0f0c08;color:var(--fg);border:1px solid #3a3322;border-radius:10px;padding:9px;width:100%;box-sizing:border-box}.s{background:var(--card);border-radius:12px;padding:12px;margin:10px 0}.s audio{width:100%;margin:8px 0}.a{display:flex;gap:8px;flex-wrap:wrap}small{color:var(--mut)}pre{white-space:pre-wrap;font:inherit;color:var(--mut)}a{color:var(--gold)}</style></head><body><div class="w">
+<a href="/nbn-zerkalo/stena/pesni-lyudi/">← Песни людей</a><h1>🛡 Очередь проверки</h1>
+<input id="k" type="password" placeholder="Ключ хозяина Стены" autocomplete="off">
+<div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button data-st="pending">Ждут проверки</button><button class="g" data-st="rejected">Отклонённые</button><button class="g" data-st="approved">Показанные</button></div>
+<div id="l"></div></div>
+<script>
+const $=id=>document.getElementById(id),API="/api/pesni-lyudi";let st="pending";$("k").value=sessionStorage.getItem("pk")||"";
+const post=b=>fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key:$("k").value,...b})}).then(r=>r.json());
+async function load(){sessionStorage.setItem("pk",$("k").value);const d=await post({act:"list",status:st});const box=$("l");box.textContent="";if(d.error){box.textContent="Неверный ключ";return}if(!d.songs.length){box.textContent="Пусто.";return}
+ d.songs.forEach(s=>{const c=document.createElement("div");c.className="s";const b=document.createElement("b");b.textContent=s.title+" · "+s.author+" ("+s.lang+(s.cc?", "+s.cc:"")+")";c.appendChild(b);
+  const sm=document.createElement("small");sm.textContent=" ♥"+s.likes+" · жалоб: "+s.reports+" · "+(s.reason||"");c.appendChild(sm);
+  if(st!=="rejected"){const au=document.createElement("audio");au.controls=true;au.preload="none";au.src=API+"?audio="+s.id+"&key="+encodeURIComponent($("k").value);c.appendChild(au)}
+  if(s.transcript){const p=document.createElement("pre");p.textContent="Распознано: "+s.transcript;c.appendChild(p)}
+  if(s.lyrics){const p=document.createElement("pre");p.textContent="Слова: "+s.lyrics;c.appendChild(p)}
+  const a=document.createElement("div");a.className="a";
+  const bt=(t,cl,act)=>{const x=document.createElement("button");x.textContent=t;x.className=cl;x.onclick=async()=>{await post({act,id:s.id});load()};a.appendChild(x)};
+  if(st!=="approved")bt("Показать","","approve");if(st==="approved")bt("Снять","g","reject");bt("Удалить","r","delete");c.appendChild(a);box.appendChild(c)})}
+document.querySelectorAll("button[data-st]").forEach(b=>b.onclick=()=>{st=b.dataset.st;load()});$("k").onchange=load;if($("k").value)load();
+</script></body></html>

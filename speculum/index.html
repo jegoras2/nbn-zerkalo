@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Комната зеркал: каким меня видят · Speculum — Note by Note</title>
+<meta name="description" content="Не «каким я стану», а «каким меня видят». Ответь о себе, позови близких по ссылке — и увидишь себя в зеркалах семьи, друзей, работы и незнакомца. Ответы видишь только ты.">
+<meta property="og:title" content="Комната зеркал: каким меня видят · Speculum — Note by Note">
+<meta property="og:description" content="Не «каким я стану», а «каким меня видят». Ответь о себе, позови близких по ссылке — и увидишь себя в зеркалах семьи, друзей, работы и незнакомца. Ответы видишь только ты.">
+<link rel="canonical" href="https://notebynote.world/speculum/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0f1210;--panel:#171c18;--panel2:#202721;--ink:#eef3ee;--muted:#a7b5a9;--line:#2e3a30;--green:#9fc2ff;--gold:#e9b44c;--red:#ef6b5b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1f2440,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:24px}
+.w>*{min-width:0}
+a{color:var(--green)}
+header{text-align:center;padding-top:8px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--green);text-transform:uppercase}
+h1{margin:.2em 0 .3em;font:800 clamp(2rem,6.5vw,3.3rem)/1.08 "Rubik",sans-serif;text-wrap:balance}
+h1 em{font-style:normal;color:var(--green)}
+header p{margin:0 auto;max-width:720px;color:var(--muted)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);cursor:zoom-in;margin-top:16px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+nav.jump a{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:800;color:var(--ink)}
+h2{margin:0 0 12px;font:800 1.5rem/1.2 "Rubik",sans-serif;text-wrap:balance}
+h3{margin:0 0 6px;font:800 1.1rem/1.25 "Rubik",sans-serif;color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card>p{margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.box{background:var(--panel2);border-radius:14px;padding:14px;min-width:0}
+.box p{margin:0;color:var(--muted);font-size:15.5px}
+.list{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.list label{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border-radius:10px;padding:9px 12px;cursor:pointer}
+.list input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none}
+.list span{min-width:0}
+.list small{display:block;color:var(--muted);font-size:14px}
+.list label:has(input:checked){outline:1px solid var(--green)}
+.prog{font-weight:800;color:var(--green);margin:6px 0 0}
+.warn{border-left:4px solid var(--red)}
+.note{border-left:4px solid var(--gold)}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:10px 18px;font:800 15px "Nunito",sans-serif;background:var(--green);color:#0b1d10;cursor:pointer}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--muted)}
+.lat{margin:6px auto 0;max-width:760px;font-size:14px;color:var(--muted)}
+.lat b{color:var(--gold)}
+.uni{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.uni a{display:block;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.uni a:hover{border-color:var(--green)}
+.uni b{display:block;font:800 1.08rem/1.25 "Rubik",sans-serif;color:var(--gold);margin-bottom:4px}
+.uni span{color:var(--muted);font-size:15px}
+.uni .big{border-color:var(--green)}
+ol.steps{margin:6px 0 0;padding-left:22px}
+ol.steps li{margin:4px 0}
+.src a{word-break:break-word}
+select.cty{font:800 16px "Nunito",sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--green);border-radius:12px;padding:10px 14px;max-width:100%;margin:4px 0 12px}
+table.kg{border-collapse:collapse;width:100%;font-size:15px}
+table.kg th,table.kg td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+table.kg th{background:var(--panel2);color:var(--gold)}
+table.kg td:first-child{text-align:left}
+.tw{overflow-x:auto}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left}.hrow>div{min-width:0}.hrow p{margin-left:0!important;margin-right:0!important}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover}
+</style>
+<style>
+[hidden]{display:none!important}
+.f label{display:block;font-weight:800;margin:12px 0 4px}
+.f input,.f textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink);font:16px/1.4 "Nunito",system-ui,sans-serif}
+.f textarea{min-height:64px;resize:vertical}
+.msg{font-weight:800;margin-top:10px}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.mir{background:var(--panel2);border-radius:14px;padding:14px;min-width:0;border:1px solid var(--line)}
+.mir h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mir h3 small{font:700 13px "Nunito",sans-serif;color:var(--muted)}
+.mir dl{margin:8px 0 0}.mir dt{font-weight:800;color:var(--muted);font-size:13.5px;margin-top:8px}.mir dd{margin:2px 0 0;overflow-wrap:anywhere}
+.mir dd+dd{border-top:1px dashed var(--line);padding-top:4px;margin-top:4px}
+.inv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.inv input{flex:1 1 220px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--muted);font:14px "Nunito",sans-serif}
+.cube{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:700;font-size:14px}
+.tags span b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<header>
+<p class="kick">Speculum · Комната зеркал</p>
+<h1>Комната <em>зеркал</em></h1>
+<p class="lat"><b>Speculum</b> (лат.) — зеркало · <i>mirror</i> · <i>veidrodis</i> · <i>дзеркало</i> · <i>Spiegel</i> · <i>specchio</i></p>
+<p style="margin-top:10px">Не «каким я стану», а «каким меня видят». Правда о человеке не в одной тени, а в целой фигуре: чтобы её увидеть, надо обойти человека кругом, посмотреть сверху и снизу, как в 3D. Здесь шесть зеркал: четыре вокруг, одно над тобой и одно под тобой.</p>
+</header>
+
+<section class="card" id="guest" hidden>
+<h2 id="g-title">Тебя позвали в комнату зеркал</h2>
+<p id="g-lead"></p>
+<div class="f">
+<label for="g0">Три слова об этом человеке</label><input id="g0" maxlength="120" autocomplete="off">
+<label for="g1">Его главная сила</label><textarea id="g1" maxlength="300"></textarea>
+<label for="g2">Что ему мешает (скажи по-доброму)</label><textarea id="g2" maxlength="300"></textarea>
+<label for="g3">Какой он в трудную минуту</label><textarea id="g3" maxlength="300"></textarea>
+<label for="g4">Одно пожелание</label><textarea id="g4" maxlength="300"></textarea>
+</div>
+<p style="color:var(--muted);margin-top:10px">Имя не спрашиваем. Ответ увидит только хозяин комнаты, он нигде не публикуется. Пиши честно и по-доброму: так, как сказал бы в глаза.</p>
+<div class="acts" style="margin-top:10px"><button class="btn" id="g-send">Отправить в зеркало</button></div>
+<p class="msg" id="g-msg"></p>
+</section>
+
+<section class="card" id="make">
+<h2>Создать свою комнату</h2>
+<p>Сначала посмотри на себя сам. Потом позовёшь близких: каждый ответит на те же вопросы о тебе.</p>
+<div class="f">
+<label for="m-name">Как тебя называть</label><input id="m-name" maxlength="40" autocomplete="off" placeholder="Имя, как тебя зовут близкие">
+<label for="m0">Три слова о себе</label><input id="m0" maxlength="120" autocomplete="off">
+<label for="m1">Моя главная сила</label><textarea id="m1" maxlength="300"></textarea>
+<label for="m2">Что мне мешает</label><textarea id="m2" maxlength="300"></textarea>
+<label for="m3">Какой я в трудную минуту</label><textarea id="m3" maxlength="300"></textarea>
+<label for="m4">Чего я себе желаю</label><textarea id="m4" maxlength="300"></textarea>
+<label for="m5">Каким я хочу стать (одной фразой)</label><textarea id="m5" maxlength="300"></textarea>
+</div>
+<div class="acts" style="margin-top:12px"><button class="btn" id="m-go">Открыть комнату</button></div>
+<p class="msg" id="m-msg"></p>
+</section>
+
+<section class="card" id="room" hidden>
+<h2 id="r-title">Моя комната зеркал</h2>
+<p>Отправь каждую ссылку тем, кого она касается. Ответы безымянные и видны только тебе. Сохрани ссылку хозяина и никому её не давай: по ней комната открывается на любом твоём устройстве.</p>
+<div class="inv"><input id="own-link" readonly><button class="btn o" data-copy="own-link">Копировать ссылку хозяина</button></div>
+<h3 style="margin-top:16px">Четыре зеркала вокруг</h3>
+<div class="cube" id="around"></div>
+<h3 style="margin-top:16px">Зеркало под тобой и зеркало над тобой</h3>
+<div class="cube" id="updown"></div>
+<h3 style="margin-top:16px">Слова, которыми тебя называют</h3>
+<p style="color:var(--muted)">Золотым — слова, которые совпали с твоими собственными.</p>
+<div class="tags" id="tags"></div>
+<div class="acts" style="margin-top:14px"><button class="btn" id="r-refresh">Обновить зеркала</button><button class="btn o" id="r-leave">Выйти из комнаты на этом устройстве</button></div>
+<p class="msg" id="r-msg"></p>
+</section>
+
+<section class="card" id="kartinki">
+<h2>Как это выглядит</h2>
+<style>.gal2{display:flex;gap:10px;overflow-x:auto;margin:12px 0;padding-bottom:4px}.gal2 img{flex:none;height:clamp(170px,40vw,300px);width:auto;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}</style>
+<div class="gal2">
+<img src="/nbn-zerkalo/img/speculum/komnata-zerkal-chetyre.webp" alt="Комната четырёх зеркал: человек стоит спиной, в зеркалах его видят семья, друзья, работа и незнакомец" loading="lazy">
+<img src="/nbn-zerkalo/img/speculum/krivoe-zerkalo-luchshiy-ya.webp" alt="Зал кривых зеркал: в одном зеркале человек видит лучшего себя" loading="lazy">
+<img src="/nbn-zerkalo/img/speculum/teni-rycar-i-rebyonok.webp" alt="Две тени на стене: рыцарь и ребёнок с шариком" loading="lazy">
+<img src="/nbn-zerkalo/img/speculum/vid-sverkhu-pyat-lyudey.webp" alt="Вид сверху: пять людей вокруг человека, у каждого свой цветной луч" loading="lazy">
+<img src="/nbn-zerkalo/img/speculum/malchik-i-zerkalo-mastera.webp" alt="Мальчик смотрит в зеркало и видит себя взрослым мастером с инструментом и чертежом; к зеркалу ведёт лестница из нот" loading="lazy">
+</div>
+<p class="note">Четыре зеркала вокруг, зал кривых зеркал, тени на стене, пять лучей сверху и мальчик, который видит в зеркале взрослого мастера: так человек видит себя и так его видят другие.</p>
+</section>
+
+<section class="card">
+<h2>Как это устроено</h2>
+<div class="grid">
+<div class="box"><h3>Вокруг</h3><p>Семья, друзья, работа и незнакомец видят тебя с четырёх сторон. Каждый прав по-своему.</p></div>
+<div class="box"><h3>Снизу</h3><p>Зеркало корней: каким ты видишь себя сам, изнутри.</p></div>
+<div class="box"><h3>Сверху</h3><p>Зеркало неба: каким ты хочешь стать.</p></div>
+<div class="box"><h3>Целое</h3><p>Где зеркала сходятся — там твоя опора. Где расходятся — там есть над чем подумать.</p></div>
+</div>
+<div class="acts" style="margin-top:12px"><a class="btn o" href="/nbn-zerkalo/compitum/">Компас судьбы</a><a class="btn o" href="/nbn-zerkalo/harakter/">Вселенная характера</a><a class="btn o" href="/nbn-zerkalo/">Главная</a></div>
+</section>
+</div>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var Q=["Три слова","Главная сила","Что мешает","В трудную минуту","Пожелание"];
+var M=[["semya","Зеркало семьи","родным"],["druzya","Зеркало друзей","друзьям"],["rabota","Зеркало работы","коллегам и партнёрам"],["neznakomec","Зеркало незнакомца","тому, кто знает тебя недавно"]];
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function say(el,t,c){el.textContent=t;el.className="msg "+(c||"")}
+async function api(b){var r=await fetch("/api/speculum",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});var d=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(d.error||("Ошибка "+r.status));return d}
+function store(v){try{if(v)localStorage.setItem("speculum-room",JSON.stringify(v));else localStorage.removeItem("speculum-room")}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem("speculum-room")||"null")}catch(e){return null}}
+var P=new URLSearchParams(location.search),rid=P.get("r")||"",mir=P.get("m")||"",okey=(/[#&]o=([a-z0-9]+)/.exec(location.hash)||[])[1]||"";
+function words(t){return String(t||"").toLowerCase().split(/[^a-zа-яёіїєґąčęėįšųūž-]+/i).filter(function(w){return w.length>2})}
+function mirrorCard(title,sub,list){
+  var h='<div class="mir"><h3>'+esc(title)+'<small>'+esc(sub)+'</small></h3>';
+  if(!list.length)return h+'<p style="color:var(--muted);margin:8px 0 0">Пока пусто.</p></div>';
+  h+='<dl>';Q.forEach(function(q,i){var a=list.map(function(x){return x[i]}).filter(Boolean);if(!a.length)return;h+='<dt>'+q+'</dt>'+a.map(function(t){return '<dd>'+esc(t)+'</dd>'}).join("")});
+  return h+'</dl></div>';
+}
+async function showRoom(me){
+  $("#make").hidden=true;$("#guest").hidden=true;$("#room").hidden=false;
+  var base=location.origin+"/nbn-zerkalo/speculum/?r="+me.id;
+  $("#own-link").value=base+"#o="+me.key;
+  try{
+    var d=await api({a:"room",id:me.id,key:me.key});
+    $("#r-title").textContent="Комната зеркал: "+d.name;
+    $("#around").innerHTML=M.map(function(m){var l=d.mirrors[m[0]]||[];
+      return mirrorCard(m[1],l.length?("ответов: "+l.length):"ждёт ответов",l).replace(/<\/div>$/,'<div class="inv"><input id="lnk-'+m[0]+'" readonly value="'+esc(base+"&m="+m[0])+'"><button class="btn o" data-copy="lnk-'+m[0]+'">Ссылка '+m[2]+'</button></div></div>')}).join("");
+    var self=d.self||[];
+    $("#updown").innerHTML=mirrorCard("Зеркало корней","каким я вижу себя",[self.slice(0,5)])+'<div class="mir"><h3>Зеркало неба<small>каким я хочу стать</small></h3><p style="margin:8px 0 0">'+(self[5]?esc(self[5]):'<span style="color:var(--muted)">Ты пока не написал.</span>')+'</p></div>';
+    var mine={};words(self[0]).forEach(function(w){mine[w]=1});var cnt={};
+    M.forEach(function(m){(d.mirrors[m[0]]||[]).forEach(function(a){words(a[0]).forEach(function(w){cnt[w]=(cnt[w]||0)+1})})});
+    var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,30);
+    $("#tags").innerHTML=ks.length?ks.map(function(w){return '<span>'+(mine[w]?'<b>'+esc(w)+'</b>':esc(w))+(cnt[w]>1?' ×'+cnt[w]:'')+'</span>'}).join(""):'<span>Появятся, когда придут первые ответы.</span>';
+    say($("#r-msg"),"","");
+  }catch(e){say($("#r-msg"),String(e.message||e),"err")}
+}
+document.addEventListener("click",function(ev){var b=ev.target.closest("[data-copy]");if(!b)return;var i=document.getElementById(b.getAttribute("data-copy"));if(!i)return;
+  var t=b.textContent,done=function(){b.textContent="Скопировано";setTimeout(function(){b.textContent=t},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(done,function(){i.select()});else i.select()});
+$("#m-go").onclick=async function(){var b=this,self=[0,1,2,3,4,5].map(function(i){return $("#m"+i).value.trim()});
+  b.disabled=true;say($("#m-msg"),"Открываю…","");
+  try{var d=await api({a:"create",name:$("#m-name").value.trim(),self:self});var me={id:d.id,key:d.key};store(me);await showRoom(me);window.scrollTo(0,0)}
+  catch(e){say($("#m-msg"),String(e.message||e),"err")}b.disabled=false};
+$("#r-refresh").onclick=function(){var me=load();if(me)showRoom(me)};
+$("#r-leave").onclick=function(){if(this.dataset.sure!=="1"){this.dataset.sure="1";this.textContent="Точно выйти? Ссылку хозяина сохранил?";return}store(null);location.href="/nbn-zerkalo/speculum/"};
+$("#g-send").onclick=async function(){var b=this,ans=[0,1,2,3,4].map(function(i){return $("#g"+i).value.trim()});
+  b.disabled=true;say($("#g-msg"),"Отправляю…","");
+  try{await api({a:"answer",id:rid,mirror:mir,ans:ans});say($("#g-msg"),"Спасибо. Твой ответ лёг в зеркало.","ok");[0,1,2,3,4].forEach(function(i){$("#g"+i).value=""})}
+  catch(e){say($("#g-msg"),String(e.message||e),"err");b.disabled=false}};
+(async function(){
+  if(rid&&okey){var me={id:rid,key:okey};store(me);history.replaceState(null,"","/nbn-zerkalo/speculum/");showRoom(me);return}
+  if(rid&&mir){$("#make").hidden=true;$("#guest").hidden=false;
+    var mm=M.filter(function(m){return m[0]===mir})[0];
+    try{var d=await api({a:"info",id:rid});$("#g-title").textContent=d.name+" зовёт тебя в комнату зеркал";
+      $("#g-lead").textContent="Это "+(mm?mm[1].toLowerCase():"зеркало")+". "+d.name+" хочет понять, каким его видят со стороны. Ответь на пять коротких вопросов."}
+    catch(e){say($("#g-msg"),String(e.message||e),"err");$("#g-send").disabled=true}
+    return}
+  var me0=load();if(me0&&me0.id&&me0.key)showRoom(me0);
+})();
+})();
+</script>
+</body>
+</html>

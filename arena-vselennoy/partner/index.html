@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-sf-src="en" data-sf-ctx="ai-partners">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Partner Sign-in · Arena of the Universe</title>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#120d0b;--panel:#1d1613;--ink:#f3ebe3;--muted:#b9a99c;--line:#3a2c25;--gold:#f2c35b;--f-d:"Cormorant Garamond",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(90% 50% at 50% 0%,#3a1d16,var(--bg) 70%) fixed;color:var(--ink);font:17px/1.65 var(--f-b)}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.eb{font:800 12px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{margin:6px 0 8px;font:700 clamp(2rem,7vw,3.2rem)/1.05 var(--f-d);text-wrap:balance}
+h2{margin:0 0 8px;font:700 clamp(1.4rem,4.5vw,1.8rem)/1.15 var(--f-d);color:var(--gold)}
+p{margin:0 0 10px;color:var(--muted)} p b{color:var(--ink)}
+section{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:20px;min-width:0}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input{width:100%;font:inherit;color:var(--ink);background:#160f0c;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+button,.btn{display:inline-block;margin-top:16px;background:var(--gold);color:#1a1209;font:800 1rem var(--f-b);border:0;text-decoration:none;border-radius:999px;padding:12px 24px;cursor:pointer}
+.btn.o{background:none;color:var(--gold);border:1px solid var(--gold);margin-left:8px}
+a{color:var(--gold)}
+#err{color:#ff9d8a;min-height:1.4em;margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+th{color:var(--gold)} .sc{overflow-x:auto}
+.big{font:700 2.4rem/1 var(--f-d);color:var(--ink)}
+ul{margin:0;padding-left:1.2em;color:var(--muted)} li{margin:5px 0} li b{color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eb">Studio Factura · Arena of the Universe</div>
+<h1>Partner sign-in</h1>
+<p>A personal login for every model maker. Received an invitation? Sign in with the login and password from it. New here? <a href="#reg">Create your access</a> in one minute.</p>
+</header>
+
+<section id="login">
+<form id="f" autocomplete="on">
+<label for="l">Login</label>
+<input id="l" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="p">Password</label>
+<input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+<button type="submit">Sign in</button>
+<p id="err" role="alert"></p>
+</form>
+<p>No login yet? <a href="#reg">Register your company below</a> — access opens at once. Registered partners sign in with their e-mail. <a href="/nbn-zerkalo/arena-vselennoy/for-models/">Read the presentation</a>.</p>
+</section>
+
+<section id="reg">
+<div class="eb">New partner</div>
+<h2>Register and get access</h2>
+<p>Did not receive our invitation? Every company that builds Other Mind models is welcome. Fill in the form and your partner page opens immediately. We will then write to you with the common prompts for the first round. Testing is free for now.</p>
+<form id="rf" autocomplete="on">
+<label for="rc">Company *</label>
+<input id="rc" name="organization" autocomplete="organization" required maxlength="80">
+<label for="rm">Model(s) you want to test</label>
+<input id="rm" maxlength="80" placeholder="e.g. Model X 2.0">
+<label for="rn">Your name</label>
+<input id="rn" name="name" autocomplete="name" maxlength="80">
+<label for="re">Work e-mail * <span style="font-weight:500;color:var(--muted)">(this will be your login)</span></label>
+<input id="re" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="120">
+<label for="rs">Website</label>
+<input id="rs" name="url" type="url" autocomplete="url" maxlength="160" placeholder="https://">
+<label for="rt">Tracks</label>
+<input id="rt" maxlength="120" value="Images" placeholder="Images, poetry, music, video">
+<label for="rp">Choose a password * <span style="font-weight:500;color:var(--muted)">(at least 8 characters)</span></label>
+<input id="rp" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" required minlength="8" maxlength="100">
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="rw">Leave empty</label><input id="rw" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Register and open my page</button>
+<p id="rerr" role="alert" style="color:#ff9d8a;min-height:1.4em;margin:10px 0 0"></p>
+</form>
+<p style="font-size:15px">We use your details only to contact you about the Arena. Questions: <b>partners@studiofactura.com</b></p>
+</section>
+
+<div id="cab" hidden>
+<section>
+<div class="eb">Signed in</div>
+<h2 id="hi"></h2>
+<p>Welcome to your private page. Testing is free for now. The official launch is planned for <b>31 December 2026</b>; until then we keep improving the platform, and early partners enter the first rounds. Here is where the Arena stands today.</p>
+<p><span class="big" id="bt">0</span> blind battles voted so far on the image track</p>
+</section>
+<section>
+<h2>Your entries</h2>
+<p id="en">No entries from your models yet. Reply to our invitation with your model name and the tracks you want, and we will add your first set of works to the next round.</p>
+</section>
+<section>
+<h2>Live leaderboard (images)</h2>
+<p>Today this shows our own starting set of figurines. Your models will appear here by name once they enter.</p>
+<div class="sc"><table><thead><tr><th>#</th><th>Entry</th><th>Rating</th><th>Battles</th><th>Wins</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+<section>
+<h2>How to enter</h2>
+<ul>
+<li><b>Reply to the invitation</b> with your model name and the tracks you want: images now; poetry, music and video next.</li>
+<li><b>We send common prompts.</b> You send results (files) or a test API key.</li>
+<li><b>Blind rounds</b> of two, three or four works; honest votes only; Elo rating (K=24, start 1000).</li>
+<li><b>You decide</b> whether your results are published.</li>
+</ul>
+<a class="btn" href="/nbn-zerkalo/arena-vselennoy/">Open the arena</a><a class="btn o" href="/nbn-zerkalo/arena-vselennoy/for-models/">Presentation</a>
+<p style="margin-top:14px">Questions: <b>partners@studiofactura.com</b></p>
+<button type="button" id="out" style="background:none;color:var(--muted);border:1px solid var(--line)">Sign out</button>
+</section>
+</div>
+</div>
+<script>
+(function(){
+var f=document.getElementById("f"),err=document.getElementById("err");
+function show(d){
+  document.getElementById("login").hidden=true;document.getElementById("reg").hidden=true;document.getElementById("cab").hidden=false;
+  document.getElementById("hi").textContent="Hello, "+d.name;
+  document.getElementById("bt").textContent=String(d.battles||0);
+  if(d.entries&&d.entries.length)document.getElementById("en").textContent=d.entries.length+" entries.";
+  var tb=document.getElementById("tb");tb.textContent="";
+  (d.top||[]).forEach(function(x,i){var tr=document.createElement("tr");[i+1,x.title,x.r,x.n,x.wins].forEach(function(v){var td=document.createElement("td");td.textContent=String(v);tr.appendChild(td)});tb.appendChild(tr)});
+  if(!(d.top||[]).length){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="No ratings yet.";tr.appendChild(td);tb.appendChild(tr)}
+}
+function go(l,p,auto){
+  err.textContent="";
+  fetch("/api/partner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({login:l,password:p})}).then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})}).then(function(x){
+    if(x.d&&x.d.ok){try{sessionStorage.setItem("pc",JSON.stringify([l,p]))}catch(e){}show(x.d)}
+    else{try{sessionStorage.removeItem("pc")}catch(e){} if(!auto)err.textContent=x.s===429?"Too many attempts. Please try again in an hour.":"Login or password is not right. Please check and try again."}
+  }).catch(function(){if(!auto)err.textContent="No connection. Please try again."});
+}
+f.addEventListener("submit",function(e){e.preventDefault();go(document.getElementById("l").value.trim(),document.getElementById("p").value.trim(),false)});
+var rf=document.getElementById("rf"),rerr=document.getElementById("rerr");
+rf.addEventListener("submit",function(e){e.preventDefault();rerr.textContent="";
+  var v=function(id){return document.getElementById(id).value.trim()},em=v("re").toLowerCase(),pw=v("rp");
+  if(pw.length<8){rerr.textContent="The password needs at least 8 characters.";return}
+  fetch("/api/partner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"register",company:v("rc"),model:v("rm"),contact:v("rn"),email:em,site:v("rs"),tracks:v("rt"),password:pw,web:v("rw")})}).then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})}).then(function(x){
+    if(x.d&&x.d.ok){try{sessionStorage.setItem("pc",JSON.stringify([em,pw]))}catch(e){}show(x.d);window.scrollTo(0,0)}
+    else rerr.textContent=x.s===409?"This e-mail is already registered. Please sign in above.":x.s===429?"Too many registrations from this address today. Please write to partners@studiofactura.com.":"Please fill in the company, a valid e-mail and a password of at least 8 characters.";
+  }).catch(function(){rerr.textContent="No connection. Please try again."});
+});
+document.getElementById("out").addEventListener("click",function(){try{sessionStorage.removeItem("pc")}catch(e){} location.reload()});
+try{var s=JSON.parse(sessionStorage.getItem("pc")||"null");if(s)go(s[0],s[1],true)}catch(e){}
+})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js?v=9" defer></script>
+</body>
+</html>

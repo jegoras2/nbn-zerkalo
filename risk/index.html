@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная риска — Studio Factura</title>
+<meta name="description" content="Оправданный и неоправданный риск: как получать адреналин с головой и всегда возвращаться домой. Игра «Рискнуть или нет?» с кошкой Масяней.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--paper:#fbf8f1;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:20px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.masya{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;color:var(--gold);font-weight:700}
+.masya img{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.st{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start}
+.st .em{font-size:2.2rem}.st h2{margin:0;font:800 1.25rem/1.25 var(--f-d);color:var(--gold)}
+.st p{margin:0;color:var(--ink)}.st .tag{justify-self:start;font:800 .78rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#1a1406;background:var(--gold);border-radius:999px;padding:4px 10px}
+.st .tag.soon{background:#2a2c3d;color:var(--muted)}
+.truth{border:1px solid var(--gold);border-radius:18px;padding:14px 16px;text-align:center;font-weight:800;color:var(--gold);background:#1a1508}
+.invite{border:1px dashed var(--line);border-radius:20px;padding:18px;text-align:center;color:var(--muted)}.invite a{color:var(--gold);font-weight:800}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.w{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px;text-align:center}.w b{display:block;font:800 1.15rem var(--f-d);color:var(--gold)}.w small{color:var(--muted);font-weight:700}
+.big{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px;text-align:center}
+.big h2{margin:0;font:800 1.6rem var(--f-d);color:var(--gold)}
+.rules{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px}.rules h2{margin:0 0 8px;font:800 1.3rem var(--f-d);color:var(--gold)}.rules ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.game{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px}.game h2{margin:0;font:800 1.3rem var(--f-d);color:var(--gold)}
+.sit{font-size:1.1rem;font-weight:700}.opts{display:grid;gap:8px}.opts button{text-align:left;border:1px solid var(--line);background:#0c0d16;color:var(--ink);border-radius:12px;padding:12px 14px;font:700 1rem var(--f-b);cursor:pointer;min-height:44px}
+.opts button.ok{border-color:#7fd18b;background:#11241a}.opts button.no{border-color:#c0563f;background:#24120f}
+.fb{min-height:1.5em;font-weight:800}.go{border:0;border-radius:999px;padding:10px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px;justify-self:start}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.col{border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start}.col h2{margin:0;font:800 1.2rem var(--f-d)}
+.col.ok{background:#0f1f17;border:1px solid #3f9a62}.col.ok h2{color:#8fe0a8}.col.no{background:#24120f;border:1px solid #c0563f}.col.no h2{color:#ff9a7a}
+.col ul{margin:0;padding-left:20px;display:grid;gap:6px}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/angels/">😇 Ангелы</a></nav>
+<header>
+<h1>Вселенная риска</h1>
+<p>Мотоциклисты, альпинисты, дайверы ищут адреналин. Адреналин — это не плохо. Но иногда он зашкаливает, и люди уходят из этого мира слишком рано, не успев оставить свой след. Здесь мы учимся отличать <b>оправданный риск</b> от <b>неоправданного</b>.</p>
+<div class="masya"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Кошка Масяня"><span>🐾 Мур… Смелый — не тот, кто не боится, а тот, кто думает. И возвращается домой.</span></div>
+</header>
+<section class="big" aria-label="Главное правило">
+<h2>🏠 Главная цель любого приключения — вернуться домой</h2>
+<p>К тем, кто тебя ждёт. Настоящие профессионалы риска готовятся, учатся и страхуются — поэтому они возвращаются.</p>
+</section>
+<section class="vs" aria-label="Оправданно или нет">
+<div class="col ok"><h2>✅ Оправданный риск</h2><ul><li>Горы — со снаряжением, инструктором и прогнозом погоды.</li><li>Мотоцикл — в шлеме и экипировке, без спешки.</li><li>Дайвинг — после курсов и всегда с напарником.</li><li>Прыжок с парашютом — с опытным инструктором.</li><li>Предупредил близких, куда идёшь и когда вернёшься.</li></ul></div>
+<div class="col no"><h2>⛔ Неоправданный риск</h2><ul><li>Горы — без подготовки, в одиночку, «авось пронесёт».</li><li>Мотоцикл — без шлема и на огромной скорости.</li><li>Нырнуть одному или «на спор».</li><li>Селфи на крыше, на рельсах или на краю обрыва.</li><li>Никому не сказал, куда пошёл.</li></ul></div>
+</section>
+<section class="rules" aria-label="Опасные вызовы">
+<h2>📱 Опасные «вызовы» и селфи</h2>
+<ul>
+<li>Ни одно фото и ни один лайк не стоят жизни.</li>
+<li>Крыши, рельсы, обрывы, мосты — не место для селфи.</li>
+<li>Опасный «вызов» в интернете — повод отказаться и рассказать взрослым.</li>
+<li>Помни урок дяди Володи у железной дороги: «Сначала посмотри налево, потом направо. Убедись, что нет поезда».</li>
+</ul>
+</section>
+<section class="game" aria-label="Игра Рискнуть или нет">
+<h2>🎮 Игра «Рискнуть или нет?»</h2>
+<p class="cnt" id="gc"></p>
+<p class="sit" id="gs"></p>
+<div class="opts" id="go"></div>
+<p class="fb" id="gf" role="status"></p>
+<button class="go" type="button" id="gn" hidden>Дальше ›</button>
+</section>
+<p class="invite">Есть правдивая история о риске — оправданном или нет? Расскажите её, чтобы она уберегла других.<br>Напишите нам: <a href="mailto:info@studiofactura.com">info@studiofactura.com</a></p>
+</div>
+<script>
+(() => {
+  const G = [["Друзья зовут сделать селфи на крыше многоэтажки.", ["Полезу — будет классное фото", "Откажусь и предложу сфотографироваться в парке", "Полезу, но осторожно"], 1], ["Хочешь срезать путь через железнодорожные пути.", ["Перебегу, поезда же нет", "Пойду по переходу и посмотрю налево и направо", "Пройду в наушниках"], 1], ["Друг предлагает прокатиться на мотоцикле, а шлема нет.", ["Поеду, мы недалеко", "Не поеду без шлема", "Поеду, но буду держаться крепко"], 1], ["В походе начинается гроза, а до вершины осталось немного.", ["Дойду до вершины — я так долго шёл", "Спущусь и переждём в безопасном месте", "Спрячусь под одиноким деревом"], 1], ["В интернете «вызов»: задержать дыхание как можно дольше.", ["Попробую, все пробуют", "Не буду и расскажу взрослым", "Попробую один, чтобы никто не видел"], 1], ["Хочешь пойти в горы с друзьями.", ["Пойдём без снаряжения — так интереснее", "Возьмём снаряжение, проверим погоду и скажем родителям маршрут", "Никому не скажем — это сюрприз"], 1]];
+  let i = 0, score = 0, done = false;
+  const $ = (id) => document.getElementById(id);
+  function show() {
+    done = false; $("gf").textContent = ""; $("gn").hidden = true;
+    if (i >= G.length) {
+      $("gc").textContent = "";
+      $("gs").textContent = `Готово! Разумных решений: ${score} из ${G.length}. ` + (score === G.length ? "Мур! Ты думаешь головой — и всегда вернёшься домой 🏠" : "Мур! Попробуй ещё раз — подумай, как вернуться домой 🐾");
+      $("go").replaceChildren(); const b = document.createElement("button"); b.type = "button"; b.textContent = "Играть снова"; b.onclick = () => { i = 0; score = 0; show(); }; $("go").append(b); return;
+    }
+    const [s, o0, k0] = G[i]; const ord = o0.map((_, j) => j).sort(() => Math.random() - 0.5); const opts = ord.map((j) => o0[j]); const ok = ord.indexOf(k0);
+    $("gc").textContent = `Ситуация ${i + 1} из ${G.length}`; $("gs").textContent = s; $("go").replaceChildren();
+    opts.forEach((t, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+      b.onclick = () => { if (done) return; done = true; const right = k === ok; if (right) score++;
+        b.classList.add(right ? "ok" : "no"); if (!right) $("go").children[ok].classList.add("ok");
+        $("gf").textContent = right ? "✅ Мур! Разумно!" : "🙀 Это неоправданный риск… Разумный ответ отмечен зелёным.";
+        $("gn").hidden = false; };
+      $("go").append(b); });
+  }
+  $("gn").onclick = () => { i++; show(); };
+  show();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

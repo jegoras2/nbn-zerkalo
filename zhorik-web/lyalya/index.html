@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ляля-защитница для iPhone — Studio Factura</title>
+<meta name="description" content="Ляля-защитница для iPhone и любого телефона: кнопка «Мне страшно», сирена, проверка сообщений на мошенников, советы если потерялся.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/nbn-zerkalo/zhorik-web/lyalya/apple-touch-icon.png">
+<link rel="manifest" href="/nbn-zerkalo/zhorik-web/lyalya/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ляля">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e1d1a">
+<style>
+:root{--bg:#0e1d1a;--panel:#17302a;--line:#24453b;--ink:#f4f1e8;--mut:#b9c9c2;--gold:#f2b544;--pink:#ff8fb1;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#1f4a3e,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) 16px max(60px,env(safe-area-inset-bottom,0px))}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;font-size:15px}
+.hero{display:grid;justify-items:center;gap:6px;padding:10px 0}
+.hero img{width:130px;height:130px;border-radius:50%;border:4px solid var(--pink);object-fit:cover}
+h1{margin:0;font-size:1.7rem}.hero p{margin:0;color:var(--mut);text-align:center;max-width:36ch}
+.big{display:block;width:100%;border:0;border-radius:22px;padding:22px 16px;font:800 1.35rem system-ui,sans-serif;cursor:pointer;margin:10px 0;color:#14070c;background:var(--pink)}
+.big.s{background:#ff5a5a}.big.y{background:var(--gold);color:#241a05}.big.o{background:transparent;color:var(--ink);border:2px solid #ffffff44}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:1.2rem}.k{color:var(--gold);font-weight:800;letter-spacing:.12em;font-size:.75rem;text-transform:uppercase}
+input,textarea{width:100%;background:#0b1714;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:17px system-ui,sans-serif;margin:4px 0}
+textarea{min-height:110px}label{display:block;color:var(--mut);font-size:.9rem;margin-top:8px}
+.say{font-size:1.15rem;line-height:1.5;background:#0b1714;border:1px solid var(--pink);border-radius:14px;padding:14px;margin:8px 0}
+ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
+.res{border-radius:14px;padding:14px;margin-top:8px;font-weight:700}.bad{background:#4a1d28;border:1px solid #ff6b81}.ok{background:#173a2a;border:1px solid #4ade80}
+.note{color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/nbn-zerkalo/zhorik/roditelyam/">← Для родителей</a></div>
+<div class="hero"><img src="/nbn-zerkalo/img/lyalya-ava.webp" alt="Ляля-защитница"><h1>Ляля-защитница</h1><p>Рядом, когда страшно. Защищает, а не следит: ничего не записывает и никому не пишет, пока ты сам не нажмёшь.</p></div>
+
+<button class="big" id="scared">💗 Мне страшно</button>
+<button class="big s" id="siren">🚨 Сирена</button>
+<a class="big y" href="tel:112" style="text-align:center;text-decoration:none">📞 Позвонить 112</a>
+
+<div id="calm" class="card" hidden>
+<div class="k">Ляля рядом</div>
+<div class="say" id="calmText"></div>
+<button class="big o" id="cancelBtn" hidden>Ой, ошибся — отмена</button>
+<p class="note" id="smsNote"></p>
+</div>
+
+<div class="card">
+<div class="k">Кому написать</div><h2>Мои близкие</h2>
+<label for="who">Моё имя</label><input id="who" placeholder="Например: Катя" autocomplete="off">
+<label for="nums">Номера родителей или близких (через запятую)</label><input id="nums" inputmode="tel" placeholder="+370..., +370..." autocomplete="off">
+<button class="big y" id="save" style="font-size:1.05rem;padding:14px">Сохранить на этом телефоне</button>
+<p class="note">Имя и номера хранятся только в этом телефоне и никуда не отправляются.</p>
+</div>
+
+<div class="card">
+<div class="k">Мошенники и шантаж</div><h2>Проверить сообщение</h2>
+<p class="note">Вставь текст сообщения, и Ляля скажет, похоже ли оно на обман. Проверка идёт только в телефоне.</p>
+<textarea id="msg" placeholder="Вставь сюда текст сообщения или пересказ звонка"></textarea>
+<button class="big y" id="check" style="font-size:1.05rem;padding:14px">Проверить</button>
+<div id="res"></div>
+</div>
+
+<div class="card">
+<div class="k">Все функции Ляли</div><h2>Что она делает</h2>
+<p class="note">Галочка ✅ значит, что это работает в этой странице на iPhone. Значок 🤖 значит, что функция есть в полной версии для Android: на iPhone её пока нет.</p>
+<ul>
+<li>✅ <b>«Ляля, мне страшно».</b> Нажал кнопку: 5 секунд на отмену, потом откроется готовое SMS близким с местом на карте. Тебе остаётся нажать «Отправить».</li>
+<li>🤖 <b>То же в полной версии.</b> SMS уходит само, звучит особая тревога у родителей, 3 минуты записи звука остаются в телефоне.</li>
+<li>🤖 <b>Тайная фраза.</b> Тихое SMS близким с координатами, на экране ничего не меняется.</li>
+<li>🤖 <b>Крик «Помогите».</b> Сирена на весь экран, SMS с местом и звонок близкому, место повторно уходит через 3 и 10 минут.</li>
+<li>✅ <b>Сирена.</b> Громкий сигнал по кнопке.</li>
+<li>✅ <b>Звонок 112</b> одной кнопкой.</li>
+<li>✅ <b>Мошенники и шантаж.</b> Вставь текст сообщения, и Ляля скажет, похоже ли оно на обман: паспорт, коды, карта, «служба безопасности», срочность, угрозы.</li>
+<li>🤖 <b>Предупреждение при звонке и SMS</b> само, пока ты занят другим, и сохранение улики.</li>
+<li>🤖 <b>Опасные «задания».</b> Если приложение или чат толкает ребёнка «укради», «подожги», «никому не говори», Ляля прячет это, пишет «Стоп. Это не игра» и сообщает родителям.</li>
+<li>🤖 <b>Найди телефон.</b> SMS с другого телефона: где он, громкая сирена на минуту, экран «Телефон потерян, верните».</li>
+<li>✅ <b>Если потерялся.</b> Подсказки, что делать, ниже на этой странице.</li>
+<li>✅ <b>Договор.</b> Ляля защищает, а не следит: ничего не записывает и никому не пишет, пока ты сам не нажмёшь.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="k">Если потерялся</div><h2>Что делать</h2>
+<ul><li>Оставайся на месте: так тебя найдут быстрее.</li><li>Сядь на открытом месте, чтобы было видно сверху.</li><li>Кричи «Я здесь!» и слушай. Нажми «Сирена».</li><li>Береги телефон: убавь яркость, закрой лишнее.</li><li>Позвони 112 и скажи, где ты.</li><li>Не ешь незнакомые ягоды и грибы. Перед выходом в лес скажи маме или папе, куда идёшь.</li></ul>
+</div>
+
+<div class="card">
+<div class="k">Честно</div><h2>Чего на iPhone нельзя</h2>
+<p class="note">Apple не разрешает сайтам слушать микрофон при выключенном экране, сами отправлять SMS, читать чужие уведомления и включать фонарик. Поэтому на iPhone Ляля работает, пока ты нажал кнопку и телефон включён. Полная версия с тайной фразой, криком «Помогите» и блокатором опасных «заданий» есть для Android: <a href="/nbn-zerkalo/zhorik/" style="color:var(--gold)">скачать</a>. Для iPhone нужна отдельная программа из App Store.</p>
+<p class="note">Как поставить на экран «Домой»: открой страницу в Safari → «Поделиться» → «На экран „Домой“». Ляля не заменяет взрослых, спасателей и 112.</p>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}};
+$('who').value=store('ly_who');$('nums').value=store('ly_nums');
+$('save').onclick=()=>{store('ly_who',$('who').value.trim());store('ly_nums',$('nums').value.trim());$('save').textContent='Сохранено ✓';setTimeout(()=>$('save').textContent='Сохранить на этом телефоне',1800)};
+
+// сирена (WebAudio, после нажатия)
+let ac=null,osc=null,timer=null,on=false;
+$('siren').onclick=()=>{
+  if(on){clearInterval(timer);try{osc.stop()}catch(e){}on=false;$('siren').textContent='🚨 Сирена';return}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A){alert('Звук не поддерживается');return}
+  ac=ac||new A();ac.resume&&ac.resume();osc=ac.createOscillator();const g=ac.createGain();g.gain.value=1;osc.type='square';osc.connect(g);g.connect(ac.destination);osc.start();
+  let hi=false;const f=()=>{osc.frequency.setValueAtTime(hi?1000:650,ac.currentTime);hi=!hi};f();timer=setInterval(f,420);on=true;$('siren').textContent='⏹ Выключить сирену';
+};
+
+// «Мне страшно»: 5 секунд на отмену → SMS близким с местом
+let cd=null;
+function getPos(){return new Promise(r=>{if(!navigator.geolocation)return r(null);navigator.geolocation.getCurrentPosition(p=>r(p.coords),()=>r(null),{enableHighAccuracy:true,timeout:8000,maximumAge:30000})})}
+function smsUrl(nums,body){const sep=/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?';return 'sms:'+nums.replace(/\s+/g,'')+sep+'body='+encodeURIComponent(body)}
+$('scared').onclick=()=>{
+  $('calm').hidden=false;$('cancelBtn').hidden=false;$('smsNote').textContent='';
+  let s=5;const tick=()=>{ $('calmText').textContent='Я рядом. Тебе не нужно ничего бояться. Дыши медленно. Через '+s+' с. я напишу твоим близким, где ты. Если нажал случайно, нажми «Ой, ошибся».' };
+  tick();clearInterval(cd);
+  cd=setInterval(async()=>{s--;if(s>0){tick();return}
+    clearInterval(cd);$('cancelBtn').hidden=true;
+    const nums=store('ly_nums');const who=store('ly_who')||'Твой близкий';
+    $('calmText').textContent='Я рядом. Мама или папа сейчас узнают. Оставайся на месте, дыши медленно. Если рядом опасность, позвони 112.';
+    if(!nums){$('smsNote').textContent='Номера близких не заданы: сохрани их ниже, тогда я подготовлю сообщение.';return}
+    const c=await getPos();const place=c?('Я здесь: https://maps.google.com/?q='+c.latitude.toFixed(5)+','+c.longitude.toFixed(5)):'Место определить не удалось.';
+    $('smsNote').textContent='Открываю готовое сообщение: осталось нажать «Отправить».';
+    location.href=smsUrl(nums,'🆘 '+who+': мне страшно, нужна помощь. '+place);
+  },1000);
+};
+$('cancelBtn').onclick=()=>{clearInterval(cd);$('calmText').textContent='Хорошо, всё в порядке. Я здесь, если понадоблюсь.';$('cancelBtn').hidden=true};
+
+// проверка сообщений: только в телефоне
+const RULES=[
+ [/паспорт|passport|ид[\s-]?карт|id[\s-]?card/i,'просят документы'],
+ [/код.{0,20}(sms|смс|из сообщен|подтвержд)|smart-?id|смарт-?ид|cvv|cvc|pin|пин-?код/i,'просят код, Smart-ID или PIN'],
+ [/номер.{0,15}карт|данные карт|реквизит/i,'просят данные карты'],
+ [/служба безопасности|безопасност.{0,20}банк|банк.{0,20}безопасност|сотрудник банка|следовател|полиц|прокуратур/i,'представляются банком или властью'],
+ [/посылк|курьер|доставк|таможн/i,'повод — посылка'],
+ [/выигр|приз|наследств|компенсац/i,'обещают выигрыш или деньги'],
+ [/мама.{0,10}новый номер|папа.{0,10}новый номер|это я.{0,20}новый номер|попал.{0,15}в беду|срочно.{0,15}(переведи|деньги)/i,'«родственник в беде»'],
+ [/заплат.{0,30}(иначе|а то)|разошл.{0,20}(фото|видео)|перевед.{0,20}(биткоин|bitcoin|usdt|крипт)/i,'шантаж или требуют перевод'],
+ [/срочно|немедленно|в течение \d+ (мин|час)|аккаунт.{0,10}заблокир/i,'давят срочностью'],
+ [/перейд.{0,10}по ссылк|нажм.{0,10}на ссылк|https?:\/\/|bit\.ly/i,'просят перейти по ссылке']
+];
+$('check').onclick=()=>{
+  const t=$('msg').value;const hits=RULES.filter(r=>r[0].test(t)).map(r=>r[1]);const el=$('res');
+  if(!t.trim()){el.innerHTML='';return}
+  if(hits.length>=2||/шантаж|требуют перевод/.test(hits.join())){
+    el.innerHTML='<div class="res bad">🛑 Похоже на обман ('+hits.join(', ')+').<br>Не отвечай, не переходи по ссылкам, не называй коды, паспорт и данные карты. Расскажи близким. Если уже что-то отправил, сразу позвони в банк.</div>';
+  }else if(hits.length===1){
+    el.innerHTML='<div class="res bad">⚠️ Есть признак обмана: '+hits[0]+'.<br>Проверь сам: позвони в банк или родным по знакомому номеру, не по номеру из сообщения.</div>';
+  }else{
+    el.innerHTML='<div class="res ok">Явных признаков не нашла, но я могу ошибаться. Если просят деньги, коды или данные, сначала позвони близким.</div>';
+  }
+};
+</script>
+<div style="max-width:760px;margin:24px auto;padding:16px;border:1px solid #8884;border-radius:14px;font:15px/1.6 system-ui,sans-serif"><b>Другие приложения студии</b><br><a href="/nbn-zerkalo/zhorik/" style="color:#e0b55a">Жорик</a> · <a href="/nbn-zerkalo/zhorik-web/lyalya/" style="color:#ff8fb1">Ляля-защитница</a> · <a href="/nbn-zerkalo/zhorik-web/lucy/" style="color:#e0b55a">Люси</a> · <a href="/nbn-zerkalo/zhorik/roditelyam/" style="color:#ff8fb1">Для родителей</a></div>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

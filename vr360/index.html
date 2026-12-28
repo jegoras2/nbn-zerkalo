@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Смотрелка 360° и VR — Studio Factura</title>
+<meta name="description" content="Откройте своё 360°-фото или видео с телефона и смотрите вокруг: пальцем, поворачивая телефон, или в очках VR. Файл никуда не загружается.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+:root{--bg:#0d1016;--panel:#161b24;--ink:#eef2f8;--muted:#a7b1c2;--line:#2a3242;--gold:#f2cf6b;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding-block:12px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;font:900 clamp(2rem,6vw,3.2rem)/1.1 "Nunito",sans-serif;color:var(--gold)}
+p{margin:0}.muted{color:var(--muted)}
+.drop{border:2px dashed #f2cf6b77;border-radius:20px;padding:22px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--panel)}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 16px "Nunito",sans-serif;padding:11px 20px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f2cf6b88}
+.btn[aria-pressed=true]{background:var(--gold);color:#1a1406}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;border-radius:18px;overflow:hidden;background:#000;touch-action:none;cursor:grab}
+#stage canvas{width:100%;height:100%;display:block}
+#stage.vr{position:fixed;inset:0;aspect-ratio:auto;border-radius:0;z-index:50}
+#vrx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:3;background:#000a;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:800 15px "Nunito",sans-serif}
+#stage.vr::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#000;transform:translateX(-1px)}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px}
+.how h2{margin:0;font-size:1.25rem}.how li{margin:4px 0}
+#msg{color:var(--gold);font-weight:800}
+.gal{display:grid;gap:10px}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gg button{display:grid;gap:4px;text-align:left;padding:8px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit}
+.gg button:hover{border-color:var(--gold)}.gg img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;display:block}.gg b{font-size:1rem}.gg small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/tree-of-life/">🌳 Дерево жизни</a></nav>
+<h1>🥽 Смотрелка 360° и VR</h1>
+<p class="muted">Снимали камерой 360° или телефоном в режиме «панорама 360»? Откройте файл — и окажитесь внутри снимка снова. Смотрите пальцем, поворачивая телефон или в очках VR (Cardboard и похожие). Файл открывается только у вас и никуда не загружается.</p>
+<label class="drop" id="drop"><b style="font-size:1.2rem">📂 Открыть 360°-фото или видео</b><span class="muted">Формат «развёртка» 2:1 (equirectangular) — так снимают Insta360, Ricoh Theta, GoPro Max, Samsung Gear 360 и телефоны</span><span class="btn">Выбрать файл</span><input type="file" id="file" accept="image/*,video/*" hidden></label>
+<p><a class="btn" href="/nbn-zerkalo/tour360/" style="text-decoration:none">🚪 Новое: тур по помещению — ходите из комнаты в комнату, как в Matterport</a></p>
+<section class="gal" aria-label="Готовые панорамы"><h2 style="margin:4px 0 0;font-size:1.25rem">🌐 Наши панорамы — нажмите и оглядитесь</h2><div class="gg">
+<button type="button" data-u="/nbn-zerkalo/media/pharaoh-360.mp4" data-v="1"><img src="/nbn-zerkalo/media/pharaoh-360.jpg" alt="" loading="lazy"><b>🏛 Гробница фараона</b><small>видео 360°</small></button>
+<button type="button" data-u="/nbn-zerkalo/img/tokvila/kruzikas/360-1.webp"><img src="/nbn-zerkalo/img/tokvila/kruzikas/360-1.webp" alt="" loading="lazy"><b>🚙 Крузик — весь салон</b><small>Toyota Land Cruiser внутри</small></button>
+<button type="button" data-u="/nbn-zerkalo/img/tokvila/kruzikas/360-2.webp"><img src="/nbn-zerkalo/img/tokvila/kruzikas/360-2.webp" alt="" loading="lazy"><b>🚙 Крузик — с заднего ряда</b><small>вид из-за спины</small></button>
+<button type="button" data-u="/nbn-zerkalo/img/tokvila/kruzikas/360-3.webp"><img src="/nbn-zerkalo/img/tokvila/kruzikas/360-3.webp" alt="" loading="lazy"><b>🚙 Крузик — место водителя</b><small>за рулём</small></button>
+</div></section>
+<p id="msg" hidden></p>
+<div id="stage" hidden><canvas id="gl"></canvas><button type="button" id="vrx" hidden>✕ Выйти</button></div>
+<div class="bar" id="bar" hidden>
+<button type="button" class="btn" id="bgyro">📱 Поворачивать телефоном</button>
+<button type="button" class="btn" id="bvr">🥽 Очки VR</button>
+<button type="button" class="btn l" id="bauto" aria-pressed="true">🔄 Само вращается</button>
+<button type="button" class="btn l" id="bplay" hidden>⏸ Пауза</button>
+<button type="button" class="btn l" id="bmute" hidden>🔇 Звук</button>
+<button type="button" class="btn l" id="bfs">⛶ Во весь экран</button>
+</div>
+<section class="how"><h2>Как смотреть</h2><ul>
+<li><b>Пальцем или мышкой</b> — тяните картинку в любую сторону, двумя пальцами (или колёсиком) приближайте.</li>
+<li><b>📱 Поворачивать телефоном</b> — держите телефон перед собой и поворачивайтесь сами: картинка будет вокруг вас. На iPhone нужно один раз разрешить доступ к движению.</li>
+<li><b>🥽 Очки VR</b> — экран делится на два глаза. Поверните телефон боком, вставьте в очки VR (Google Cardboard или любые для телефона) и смотрите по сторонам.</li>
+<li><b>Поделиться видео 360°</b> — загрузите исходный файл с камеры на YouTube или Facebook: они сами узнают видео 360° и покажут его со смотрелкой и режимом VR.</li>
+</ul></section>
+</div>
+<script>
+(()=>{const $=i=>document.getElementById(i),cv=$("gl"),st=$("stage");
+const gl=cv.getContext("webgl",{antialias:false,preserveDrawingBuffer:false});
+if(!gl){$("msg").hidden=false;$("msg").textContent="Ваш браузер не поддерживает WebGL — смотрелка не запустится.";return}
+const VS="attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}";
+const FS="precision highp float;varying vec2 v;uniform sampler2D t;uniform mat3 R;uniform float k,a;void main(){vec3 d=normalize(R*vec3(v.x*k*a,v.y*k,-1.));float lon=atan(d.x,-d.z),lat=asin(clamp(d.y,-1.,1.));gl_FragColor=texture2D(t,vec2(lon/6.2831853+.5,.5-lat/3.1415926));}";
+const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o};const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const lp=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const uR=gl.getUniformLocation(pr,"R"),uK=gl.getUniformLocation(pr,"k"),uA=gl.getUniformLocation(pr,"a");
+const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
+const MAX=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),8192);let src=null,vid=null,fitC=null;
+function upload(el,w,h){let s=el;if(w>MAX){if(!fitC){fitC=document.createElement("canvas")}fitC.width=MAX;fitC.height=Math.round(h*MAX/w);fitC.getContext("2d").drawImage(el,0,0,fitC.width,fitC.height);s=fitC}gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s)}
+// --- взгляд
+let yaw=0,pitch=0,fov=85,auto=true,gyro=false,vr=false,q=null,yaw0=0,last=performance.now(),idle=0;
+const mul=(A,B)=>{const C=new Array(9);for(let r=0;r<3;r++)for(let c=0;c<3;c++)C[r*3+c]=A[r*3]*B[c]+A[r*3+1]*B[3+c]+A[r*3+2]*B[6+c];return C};
+const Ry=a=>[Math.cos(a),0,Math.sin(a),0,1,0,-Math.sin(a),0,Math.cos(a)],Rx=a=>[1,0,0,0,Math.cos(a),-Math.sin(a),0,Math.sin(a),Math.cos(a)];
+const qm=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)];
+const qmul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function devQ(e){const D=Math.PI/180,al=(e.alpha||0)*D,be=(e.beta||0)*D,ga=(e.gamma||0)*D,or=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*D;
+ const c1=Math.cos(be/2),c2=Math.cos(al/2),c3=Math.cos(-ga/2),s1=Math.sin(be/2),s2=Math.sin(al/2),s3=Math.sin(-ga/2);// euler YXZ (beta, alpha, -gamma)
+ let r=[s1*c2*c3+c1*s2*s3,c1*s2*c3-s1*c2*s3,c1*c2*s3-s1*s2*c3,c1*c2*c3+s1*s2*s3];r=qmul(r,[-Math.SQRT1_2,0,0,Math.SQRT1_2]);r=qmul(r,[0,0,-Math.sin(or/2),Math.cos(or/2)]);return r}
+window.addEventListener("deviceorientation",e=>{if(gyro&&e.alpha!=null)q=devQ(e)});
+function R(){return gyro&&q?mul(Ry(yaw),qm(q)):mul(Ry(yaw),Rx(pitch))}
+function size(){const d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
+function draw(){size();const W=cv.width,H=cv.height,M=R();const Mt=[M[0],M[3],M[6],M[1],M[4],M[7],M[2],M[5],M[8]];gl.uniformMatrix3fv(uR,false,Mt);const k=Math.tan(fov*Math.PI/360);gl.uniform1f(uK,k);
+ if(vr){gl.uniform1f(uA,(W/2)/H);gl.viewport(0,0,W/2,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.viewport(W/2,0,W/2,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ else{gl.uniform1f(uA,W/H);gl.viewport(0,0,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
+function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;idle+=dt;if(auto&&!gyro&&idle>1.5)yaw-=dt*.12;if(vid&&vid.readyState>=2&&!vid.paused)upload(vid,vid.videoWidth,vid.videoHeight);if(src)draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+// --- пальцы и мышь
+const pts=new Map();let pd=0;
+st.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;st.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0});
+st.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const [x0,y0]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0;
+ if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)fov=Math.max(30,Math.min(110,fov*pd/d));pd=d;return}
+ const s=fov/cv.getBoundingClientRect().height*Math.PI/180;yaw+=(e.clientX-x0)*s;if(!gyro)pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-y0)*s))});
+const up=e=>{pts.delete(e.pointerId);pd=0};st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+st.addEventListener("wheel",e=>{e.preventDefault();fov=Math.max(30,Math.min(110,fov*(1+e.deltaY*.001)))},{passive:false});
+// --- файл
+function show(){st.hidden=false;$("bar").hidden=false;$("msg").hidden=true}
+function open(f){if(!f)return;openU(URL.createObjectURL(f),f.type.startsWith("video"))}
+function openU(u,isV){if(vid){vid.pause();vid=null}
+ if(isV){const v=document.createElement("video");v.src=u;v.loop=true;v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.crossOrigin="anonymous";v.onloadeddata=()=>{vid=v;src=v;upload(v,v.videoWidth,v.videoHeight);show();ratio(v.videoWidth,v.videoHeight)};v.play().catch(()=>{});$("bplay").hidden=false;$("bmute").hidden=false;$("bplay").textContent="⏸ Пауза";$("bmute").textContent="🔇 Звук"}
+ else{const i=new Image();i.onload=()=>{src=i;upload(i,i.naturalWidth,i.naturalHeight);show();ratio(i.naturalWidth,i.naturalHeight)};i.src=u;$("bplay").hidden=true;$("bmute").hidden=true}
+ yaw=0;pitch=0;fov=85}
+function ratio(w,h){const r=w/h;if(Math.abs(r-2)>.15){$("msg").hidden=false;$("msg").textContent="Похоже, это не 360°-развёртка (у неё ширина вдвое больше высоты). Картинка может выглядеть растянутой."}}
+$("file").onchange=e=>open(e.target.files[0]);
+document.querySelectorAll(".gg button").forEach(b=>b.onclick=()=>{openU(b.dataset.u,!!b.dataset.v);setTimeout(()=>st.scrollIntoView({behavior:"smooth",block:"center"}),300)});
+["dragover","drop"].forEach(n=>$("drop").addEventListener(n,e=>{e.preventDefault();if(n==="drop")open(e.dataTransfer.files[0])}));
+// --- кнопки
+$("bauto").onclick=()=>{auto=!auto;$("bauto").setAttribute("aria-pressed",auto)};
+async function gyroOn(){if(gyro){gyro=false;$("bgyro").textContent="📱 Поворачивать телефоном";return true}
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted")throw 0}}catch{$("msg").hidden=false;$("msg").textContent="Телефон не дал доступ к датчику движения. Смотрите пальцем.";return false}
+ gyro=true;q=null;yaw=0;$("bgyro").textContent="✋ Смотреть пальцем";setTimeout(()=>{if(gyro&&!q){$("msg").hidden=false;$("msg").textContent="Датчик поворота не отвечает (на компьютере его нет). Смотрите пальцем или мышкой."}},1500);return true}
+$("bgyro").onclick=gyroOn;
+async function vrOn(){vr=true;st.classList.add("vr");$("vrx").hidden=false;try{await st.requestFullscreen()}catch{}try{await screen.orientation.lock("landscape")}catch{}if(!gyro)await gyroOn();fov=90}
+function vrOff(){vr=false;st.classList.remove("vr");$("vrx").hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});try{screen.orientation.unlock()}catch{}fov=85}
+$("bvr").onclick=vrOn;$("vrx").onclick=vrOff;document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&vr)vrOff()});
+$("bfs").onclick=()=>{(document.fullscreenElement?document.exitFullscreen():st.requestFullscreen()).catch(()=>{})};
+$("bplay").onclick=()=>{if(!vid)return;if(vid.paused){vid.play();$("bplay").textContent="⏸ Пауза"}else{vid.pause();$("bplay").textContent="▶ Играть"}};
+$("bmute").onclick=()=>{if(!vid)return;vid.muted=!vid.muted;$("bmute").textContent=vid.muted?"🔇 Звук":"🔊 Звук включён";vid.play().catch(()=>{})};
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

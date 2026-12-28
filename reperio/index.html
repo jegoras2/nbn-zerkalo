@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REPERIO — вселенная потерянных людей</title>
+<meta name="description" content="Люди ищут друг друга: родных, друзей, одноклассников. Оставь объявление, сайт сам найдёт совпадения на любом языке. Контакты открываются, только если согласны оба.">
+<meta property="og:image" content="https://studiofactura.com/img/reperio/logo-slovo.webp">
+<meta property="og:title" content="REPERIO — вселенная потерянных людей">
+<meta property="og:description" content="Оставь объявление: сайт сам ищет совпадения. Контакты открываются только по согласию обоих.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#12100d;--panel:#1f1a14;--panel2:#2a231a;--ink:#f4ede1;--muted:#c4b8a2;--gold:#e2b25a;--good:#7bd389;--bad:#ff8a7a;--line:#3a3020;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 55% at 50% 0%,#33261a,var(--bg) 62%) fixed;color:var(--ink);font:18px/1.55 "Nunito Sans",system-ui,sans-serif}
+.w{max-width:940px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px));display:grid;gap:22px}
+a{color:var(--gold)}
+.top a{font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:10px;display:grid;justify-items:center;gap:4px}
+header .avatar{width:min(190px,48vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 40px #e2b25a55}
+header .brand{width:min(100%,520px);height:auto;aspect-ratio:1200/330;object-fit:cover;object-position:50% 49%;margin-top:-6px;border-radius:14px;box-shadow:0 0 0 1px #3a3020}
+h1{position:relative}
+.kick{margin:0;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-size:13px}
+h1{margin:6px 0 8px;font:700 clamp(2.4rem,8vw,4rem)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+.lead{margin:0 auto;color:var(--muted);max-width:700px}
+h2{margin:0 0 8px;font:700 1.6rem "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:var(--panel2);border-radius:14px;padding:12px;font-size:15px;color:var(--muted)}.step b{display:block;font-size:24px;color:var(--ink)}
+.safe{border-left:5px solid var(--good)}
+.safe ul{margin:4px 0 0;padding-left:1.2em;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:10px 16px;font:700 16px "Nunito Sans",sans-serif;cursor:pointer;min-height:44px}
+.ic{width:44px;height:44px;border-radius:12px;object-fit:cover;vertical-align:middle;display:inline-block}.step b .ic{width:56px;height:56px;border-radius:14px;margin-bottom:4px}.chip .ic{width:28px;height:28px;border-radius:8px;margin-right:4px;vertical-align:-8px}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:#3a2e17;color:#ffe2a6}
+form{display:grid;gap:10px}
+label{font-weight:800;font-size:15px}
+input,textarea,select{width:100%;background:#120f0b;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:15px;font-weight:600}.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--gold);flex:none}
+.go{background:var(--gold);color:#1a1406;border:0;border-radius:999px;padding:15px 28px;font:800 1.1rem "Nunito Sans",sans-serif;cursor:pointer;justify-self:start}
+.go:disabled{opacity:.5}.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+.msg{font-weight:700;margin:0}.err{color:var(--bad)}.ok{color:var(--good)}
+.keybox{background:#2d2410;border:2px dashed var(--gold);border-radius:14px;padding:14px;word-break:break-all;font:800 1.2rem ui-monospace,monospace;color:#ffe2a6}
+.list{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:14px 16px}
+.card h3{margin:0 0 4px;font:700 1.35rem "Cormorant Garamond",Georgia,serif}
+.card .who{color:var(--muted);font-size:14px}
+.phs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.phs figure{margin:0;position:relative}.phs img{display:block;width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.phs button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-weight:800;cursor:pointer;padding:0}
+.pbtn{display:inline-block;background:transparent;border:2px dashed var(--gold);color:var(--gold);border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;font:inherit}
+.cardph{float:right;margin:0 0 8px 12px}.cardph img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.card p{margin:6px 0;white-space:pre-line}
+.strong{border-left-color:var(--good)}
+.story{white-space:pre-line;background:var(--panel2);border-radius:14px;padding:16px 18px;font-size:17px}
+.story-w{font-size:14px;color:var(--muted);margin:0}
+footer{text-align:center;color:#8f8470;font-size:14px}
+@media(max-width:640px){.steps,.r2{grid-template-columns:1fr}.go{justify-self:stretch}}
+#onekeyrow:not([hidden]){display:flex}</style>
+</head>
+<body>
+<main class="w">
+<div class="top"><a href="/nbn-zerkalo/">← На главную</a><a href="/nbn-zerkalo/derevo/">Дерево жизни</a><a href="/nbn-zerkalo/cherez-gody/">Каким ты будешь через годы</a><a href="/nbn-zerkalo/pomosch/">Помощь</a></div>
+
+<header>
+  <img class="avatar" src="/nbn-zerkalo/img/reperio/av-lyalya.webp" alt="Ляля-защитница с фонарём-компасом: проводник Вселенной потерянных людей" width="1200" height="1200">
+  <img class="brand" src="/nbn-zerkalo/img/reperio/logo-slovo.webp" alt="" width="1200" height="675">
+  <p class="kick">Вселенная <span translate="no" class="notranslate">Note by Note</span> · <span translate="no" class="notranslate">Studio Factura</span></p>
+  <h1 translate="no" class="notranslate" style="position:absolute;left:-9999px">REPERIO</h1>
+  <p class="lead"><b>Вселенная потерянных людей.</b> Здесь люди ищут друг друга: родных, друзей, одноклассников, потерянную связь. Оставь объявление один раз, а сайт сам сравнит его со всеми остальными, на любом языке, пока ты живёшь своей жизнью.</p>
+</header>
+
+<section class="box">
+  <h2>Как это работает</h2>
+  <div class="steps">
+    <div class="step"><b><img class="ic" src="/nbn-zerkalo/img/reperio/ic-pero.webp" alt="" width="192" height="192" loading="lazy" onerror="this.replaceWith(document.createTextNode('✍️'))"></b>Пишешь объявление: кого ищешь, откуда и когда потерялись.</div>
+    <div class="step"><b><img class="ic" src="/nbn-zerkalo/img/reperio/ic-globus.webp" alt="" width="192" height="192" loading="lazy" onerror="this.replaceWith(document.createTextNode('🌍'))"></b>Сайт сравнивает имена по звучанию на любых языках: Белоусов, Belousov и Bielousow для него один человек.</div>
+    <div class="step"><b><img class="ic" src="/nbn-zerkalo/img/reperio/ic-kolokol.webp" alt="" width="192" height="192" loading="lazy" onerror="this.replaceWith(document.createTextNode('🔔'))"></b>Нашлось возможное совпадение: приходит письмо со ссылкой в твой кабинет.</div>
+    <div class="step"><b><img class="ic" src="/nbn-zerkalo/img/reperio/ic-druzhba.webp" alt="" width="192" height="192" loading="lazy" onerror="this.replaceWith(document.createTextNode('🤝'))"></b>Если оба сказали «да», каждый видит почту другого. Не раньше.</div>
+  </div>
+</section>
+
+<section class="box safe">
+  <h2>Как мы защищаем людей</h2>
+  <ul>
+    <li>Объявления «я здесь» и «нашёл человека» в общий список <b>никогда не попадают</b>. Их видит только совпавший с ними человек, и то без контактов.</li>
+    <li>Никто не получает чужую почту, пока человек, которого нашли, сам не ответил «да, свяжитесь со мной». Это защита тех, кто прячется от насилия.</li>
+    <li>Объявления о тех, кому нет 18 лет, в общий список не попадают. Если пропал ребёнок, звони в полицию <b>112</b> и на линию для пропавших детей <b>116 000</b>.</li>
+    <li>Любое объявление можно закрыть или полностью удалить по своему ключу в любую минуту.</li>
+    <li>Мы не просим денег за поиск. Если кто-то пишет от нашего имени и просит перевод, это мошенник.</li>
+  </ul>
+</section>
+
+<section class="box" id="post">
+  <h2>Оставить объявление</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Что вы хотите сделать">
+    <button class="chip" type="button" data-k="search" aria-pressed="true"><img class="ic" src="/nbn-zerkalo/img/reperio/ic-lupa.webp" alt="" width="192" height="192" loading="lazy" onerror="this.replaceWith(document.createTextNode('🔎'))"> Ищу человека</button>
+    <button class="chip" type="button" data-k="here" aria-pressed="false"><img class="ic" src="/nbn-zerkalo/img/reperio/ic-ruka.webp" alt="" width="192" height="192" loading="lazy" onerror="this.replaceWith(document.createTextNode('🙋'))"> Я здесь, найдите меня</button>
+    <button class="chip" type="button" data-k="found" aria-pressed="false"><img class="ic" src="/nbn-zerkalo/img/reperio/ic-ruki.webp" alt="" width="192" height="192" loading="lazy" onerror="this.replaceWith(document.createTextNode('🤲'))"> Нашёл человека</button>
+  </div>
+  <p class="hint" id="kindhint"></p>
+  <p class="hint">Готовые черновики: <a href="#draft=friend" id="d2">школьный друг во Франции</a> · <a href="#draft=icon" id="d3">икона и родные Белоусовых</a> · <a href="#draft=titov" id="d4">Игорь Петрович Титов</a> · <a href="#draft=zotova" id="d5">Валентина Зотова</a></p>
+  <form id="f">
+    <div><label for="seeker" id="lseeker">Твоё имя (кто ищет)</label><input id="seeker" maxlength="60" autocomplete="given-name" placeholder="Например: Жора" required><p class="hint">Имя увидят в общем списке и тот, кого ты ищешь, когда вы подтвердите друг друга. Фамилию можно не писать.</p></div>
+    <div><label for="name" id="lname">Имя и фамилия того, кого ищешь</label><input id="name" maxlength="120" placeholder="Например: Юрий Поздняков"><p class="hint">Можно писать на любом языке и любым алфавитом.</p></div>
+    <div><label for="aliases">Другие написания, девичья фамилия, прозвище</label><input id="aliases" maxlength="200" placeholder="Юра, Georges, Pozdniakov…"></div>
+    <div class="r2">
+      <div><label for="by" id="lby">Год рождения (примерно)</label><input id="by" inputmode="numeric" maxlength="4" placeholder="1970"></div>
+      <div><label for="ly" id="lly">В каком году потерялись</label><input id="ly" inputmode="numeric" maxlength="4" placeholder="1988"></div>
+    </div>
+    <div class="r2">
+      <div><label for="bp">Где родился или жил раньше</label><input id="bp" maxlength="80" placeholder="Город, село, страна"></div>
+      <div><label for="place" id="lplace">Где мог оказаться сейчас</label><input id="place" maxlength="120" placeholder="Париж, Франция"></div>
+    </div>
+    <div><label for="anc">Предки и родня: родители, деды, братья и сёстры</label><textarea id="anc" maxlength="400" placeholder="Имена, отчества, девичьи фамилии, деревни. Для больших семей это главное."></textarea></div>
+    <div><label for="marks">Приметы (шрам, родинка, рост, цвет глаз)</label><input id="marks" maxlength="300"></div>
+    <div><label for="note">Расскажи, что важно знать</label><textarea id="note" maxlength="1200" placeholder="Кем вы друг другу приходитесь, как потерялись, что помнишь."></textarea></div>
+    <div id="phbox"><label>Фото (до 3 штук)</label>
+      <div class="phs" id="phs"></div>
+      <button type="button" class="pbtn" id="phadd">📷 Добавить фото</button><input type="file" id="phfile" accept="image/*" multiple hidden>
+      <p class="hint" id="phlink">Если на снимке несколько людей, а нужен один, или фото в другом формате (например HEIC с телефона): <a href="/nbn-zerkalo/foto/" target="_blank" rel="noopener"><b>✂️ Фото-мастерская</b></a> обрежет кадр и переведёт в JPG, PNG или WebP прямо в твоём браузере, ничего никуда не отправляя. Потом вернись сюда и добавь готовое фото.</p>
+      <p class="hint" id="phhint">Старое фото, где человек молодой, подойдёт лучше всего; можно и фото иконы, дома, места. Фото сжимается прямо в телефоне.</p>
+      <label class="consent" id="phokrow" hidden><input type="checkbox" id="phok"> Я вправе загрузить эти фото, а люди на них не против или это мои близкие. Фото ребёнка до 18 лет показывается в общем списке только если объявление подал его родитель или опекун и подтвердил это; иначе только второй стороне после «да» обоих.</label>
+    </div>
+    <div><label for="email">Твоя почта (обязательно)</label><input id="email" type="email" maxlength="254" autocomplete="email" required><p class="hint">Регистрация простая: на почту придёт письмо со ссылкой, и объявление начнёт работать только после того, как ты по ней перейдёшь. Это защищает людей и детей от ложных объявлений. Почту никто не увидит, пока оба не скажут «да».</p></div>
+    <div id="gdrow" hidden><div><label for="police">Номер заявления в полиции (если уже подавали; можно оставить пустым)</label><input id="police" maxlength="60"><p class="hint">Не обязательно, но объявление с номером проверяется быстрее. Номер видят читатели списка, так им проще поверить, что ищут по-настоящему.</p></div><label class="consent"><input type="checkbox" id="gd"> Я родитель или законный опекун этого ребёнка и сам(а) решаю опубликовать объявление и его фото. Если ребёнок пропал сейчас, сначала звоните 112 и 116 000.</label></div>
+    <div id="pubrow"><label class="consent"><input type="checkbox" id="pub" checked> Показать моё объявление в общем списке ниже, чтобы его могли узнать другие люди</label></div>
+    <label class="consent"><input type="checkbox" id="consent"> Я согласен(на) на обработку этих данных, чтобы сайт мог искать совпадения. Это данные о людях, поэтому я пишу только то, что имею право рассказать.</label>
+    <label id="onekeyrow" hidden style="gap:10px;gap:10px;align-items:flex-start"><input type="checkbox" id="onekey" checked style="width:22px;height:22px;flex:none"><span>Один ключ на все мои объявления — добавить это к моему кабинету (не создавать новый ключ)</span></label>
+    <div><button class="go" type="submit" id="send">Оставить объявление</button></div>
+    <p class="msg" id="st"></p>
+  </form>
+  <div id="keyres" hidden>
+    <p class="msg ok" id="pend">Объявление принято. Проверьте почту и перейдите по ссылке из письма: пока этого не сделано, объявление не работает. Вот ваш ключ. Он показывается один раз и открывает ваш кабинет. Сохраните его.</p>
+    <div class="keybox" id="keyshow"></div>
+    <p><button class="go" type="button" id="keycopy">📋 Скопировать ключ</button> <span class="hint" id="keycopymsg"></span></p>
+    <p><button class="sec" type="button" id="resend">Отправить письмо ещё раз</button> <span class="hint" id="resmsg"></span></p>
+    <p class="hint">Ключ запомнен и в этом браузере. Потеряете ключ: объявление можно будет закрыть только заново.</p>
+  </div>
+  <p class="hint">Фото можно добавить прямо в объявление. Сравнение лиц, чтобы находить и тех, кто сильно изменился за годы, появится следующим этапом и только по вашему согласию. В общем списке фото видно только у объявлений «ищу», где ты сам поставил «показать», и никогда у «я здесь» и «нашёл»; фото ребёнка до 18 лет видно только если объявление подал его родитель или опекун и подтвердил это. Фото у «я здесь» и «нашёл» увидит лишь человек, с которым вы оба сказали «да».</p>
+</section>
+
+<section class="box" id="cab">
+  <h2>Мой кабинет</h2>
+  <form id="kf" style="grid-template-columns:1fr auto;align-items:end"><div><label for="key">Мой ключ</label><input id="key" maxlength="40" autocomplete="off"></div><button class="go" type="submit">Открыть</button></form>
+  <p class="hint">Ключ вы получаете, когда оставляете объявление: он показывается на экране один раз и приходит в письме-подтверждении (в ссылке). Объявления ещё нет? Тогда ключа нет, сначала оставьте объявление выше.</p>
+  <div><label for="cemail">Почта для ответа (нужна, если согласитесь на связь)</label><input id="cemail" type="email" maxlength="254" autocomplete="email"></div>
+  <p class="msg" id="kst"></p>
+  <details id="lostbox" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">Потерял ключ</summary>
+    <form id="lf" style="grid-template-columns:1fr auto;align-items:end;margin-top:8px"><div><label for="lemail">Почта, которую ты указал(а) в объявлении</label><input id="lemail" type="email" maxlength="254"></div><button class="go" type="submit">Прислать ссылку</button></form>
+    <p class="hint">Придёт письмо со ссылкой: по ней сайт выдаст один новый ключ для всех твоих объявлений с этой почтой (старые ключи перестанут работать). Работает только для объявлений с подтверждённой почтой.</p></details>
+  <details id="mergebox" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">У меня несколько ключей — объединить в один кабинет</summary>
+    <form id="mf" style="grid-template-columns:1fr auto;align-items:end;margin-top:8px"><div><label for="okey">Другой ключ</label><input id="okey" maxlength="40" autocomplete="off"></div><button class="go" type="submit">Добавить сюда</button></form>
+    <p class="hint">Сначала откройте кабинет по одному ключу, потом впишите сюда остальные: все их объявления соберутся в один кабинет, и хватит одного ключа.</p></details>
+  <div class="list" id="mine"></div>
+</section>
+
+<section class="box" id="first">
+  <h2>История, с которой всё началось</h2>
+  <p class="story-w">Это письмо написано в программу о поиске людей: родных и семейной иконы. Пусть оно будет первым объявлением этой вселенной.</p>
+  <div class="story">Мой отец Белоусов Николай Никифорович родился в 1917 году и был последним, 19-м ребёнком в семье. Мой дедушка Белоусов Никифор Яковлевич в 1938 году заказал у иконописца икону с ликами всех своих детей среднего возраста и самого себя. На позолоченных нимбах были написаны имена детей. Икона была размером примерно 1,5 × 1 метр, в деревянном футляре со стеклом, и закрывалась на ключ. В нише был ящик для молитвенника, тоже закрывающийся на ключ. Выглядела она в лилово-сиренево-розовых тонах.
+
+Моя мама Белоусова Вера Михайловна, 1921 года рождения, будучи тяжело больной, в 1965 году отдала икону на сохранение священнику Перемиловской церкви города Яхрома Дмитровского района Московской области.
+
+Для меня эта икона — семейная реликвия и история моей семьи. Прошу вас разыскать эту икону и, возможно, моих родственников по линии моего отца.</div>
+  <p class="hint">Ищем: икону с 19 лицами (2 метра примерно, 1938 год), Перемиловскую церковь в Яхроме и потомков семьи Белоусовых.</p>
+  <div><a class="sec" href="#draft=icon" id="d1" style="text-decoration:none;display:inline-block">Подготовить это объявление в форме</a></div>
+</section>
+
+<section class="box" id="open">
+  <h2>Кого ищут сейчас</h2>
+  <p class="hint">Здесь только объявления тех, кто ищет, и только с их согласия. Если вы узнали человека или семью, нажмите «Я знаю».</p>
+  <div class="list" id="list"><p class="hint">Загружаю…</p></div>
+</section>
+
+<section class="box" id="lyalya" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+  <img src="/nbn-zerkalo/img/zhorik/lyalya-devochka.webp" alt="Ляля-защитница со щитом закрывает девочку куполом света" width="300" height="169" loading="lazy" style="max-width:100%;height:auto;border-radius:14px;flex:0 1 300px">
+  <div style="flex:1 1 260px;min-width:0">
+    <h2>Дети пропадают. Ляля-защитница рядом с ребёнком</h2>
+    <p>В Европе за год поступает порядка 250 000 обращений о пропавших детях (оценка организации Missing Children Europe). Часто дело начинается с того, что ребёнку стало страшно, а рядом нет взрослого.</p>
+    <p>Ляля-защитница ставится на телефон ребёнка: большая кнопка «Мне страшно», звонок маме и папе, тайная фраза «Ляля, мне страшно». Родители сразу получают сигнал и видят, где ребёнок. Это не поиск пропавших, а возможность вмешаться вовремя. Бесплатно, для Android.</p>
+    <p><a class="go" href="/nbn-zerkalo/zhorik/roditelyam/" style="display:inline-block;text-decoration:none">🛡 Узнать о Ляле-защитнице</a></p>
+  </div>
+</section>
+
+<section class="box" id="znak">
+  <h2>Знак и образы REPERIO</h2>
+  <p>Две нити, которые встречаются, огонёк, который ведёт домой, и руки, тянущиеся друг к другу. Это образы вселенной REPERIO.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:12px 0"><figure style="margin:0;min-width:0"><img src="/nbn-zerkalo/img/reperio/logo-slovo.webp" alt="Логотип REPERIO, вселенная потерянных людей" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"><figcaption style="font-size:13px;opacity:.8;margin-top:6px">Логотип</figcaption></figure><figure style="margin:0;min-width:0"><img src="/nbn-zerkalo/img/reperio/logo-niti.webp" alt="Две золотые нити сходятся в светящийся узел" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"><figcaption style="font-size:13px;opacity:.8;margin-top:6px">Знак: две нити встречаются</figcaption></figure><figure style="margin:0;min-width:0"><img src="/nbn-zerkalo/img/reperio/logo-kompas.webp" alt="Золотая роза ветров с огоньком фонаря" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"><figcaption style="font-size:13px;opacity:.8;margin-top:6px">Знак: компас с огоньком</figcaption></figure></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:12px 0"><figure style="margin:0;min-width:0"><a href="/nbn-zerkalo/zhorik/roditelyam/" style="display:block"><img src="/nbn-zerkalo/img/reperio/av-lyalya.webp" alt="Ляля-защитница в мягком плаще с светящимся фонарём" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:13px;opacity:.8;margin-top:6px"><a href="/nbn-zerkalo/zhorik/roditelyam/" style="color:inherit">Ляля-защитница с фонарём</a></figcaption></figure><figure style="margin:0;min-width:0"><img src="/nbn-zerkalo/img/reperio/av-uzel.webp" alt="Золотое сердце из двух нитей с узлом" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"><figcaption style="font-size:13px;opacity:.8;margin-top:6px">Главный образ</figcaption></figure><figure style="margin:0;min-width:0"><img src="/nbn-zerkalo/img/reperio/av-ruki.webp" alt="Две золотые руки тянутся друг к другу" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"><figcaption style="font-size:13px;opacity:.8;margin-top:6px">Родные</figcaption></figure><figure style="margin:0;min-width:0"><a href="/nbn-zerkalo/reperio/druzya/" style="display:block"><img src="/nbn-zerkalo/img/reperio/av-klyuchi.webp" alt="Два старинных ключа с сердечками и колокольчиком" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:13px;opacity:.8;margin-top:6px"><a href="/nbn-zerkalo/reperio/druzya/" style="color:inherit">Друзья и одноклассники</a></figcaption></figure><figure style="margin:0;min-width:0"><a href="/nbn-zerkalo/reperio/yazyki/" style="display:block"><img src="/nbn-zerkalo/img/reperio/av-globus.webp" alt="Глобус из золотых огоньков с нитями связи" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:13px;opacity:.8;margin-top:6px"><a href="/nbn-zerkalo/reperio/yazyki/" style="color:inherit">106 языков</a></figcaption></figure></div>
+</section>
+
+<footer>© Studio Factura · REPERIO · Вопросы: <a href="mailto:reperio@studiofactura.com">reperio@studiofactura.com</a> · При опасности для жизни звоните 112</footer>
+</main>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KL={search:["Имя и фамилия того, кого ищешь","Год рождения (примерно)","В каком году потерялись","Где мог оказаться сейчас","Опиши, кого ты ищешь, и оставь почту: сайт сам сравнит объявление со всеми остальными."],
+ here:["Моё имя и фамилия","Мой год рождения","В каком году потерялась связь с близкими","Где я живу сейчас","Ты ничего не публикуешь. Объявление видит только тот, чьё объявление совпало, и без твоих контактов, пока ты сам не ответишь «да»."],
+ found:["Имя человека, если известно (можно пусто)","Примерный год рождения","В каком году найден","Где найден","Ты нашёл человека, который не знает, кто он, или не помнит родных. Объявление не публикуется: сайт тихо ищет совпадения среди тех, кто ищет."]};
+let kind="search",lastKey="";
+function gdShow(){const y=+$("by").value;$("gdrow").hidden=!(kind==="search"&&y>1900&&new Date().getFullYear()-y<18);}
+function setKind(k){kind=k;$("lseeker").textContent=k==="search"?"Твоё имя (кто ищет)":"Твоё имя";[...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));const t=KL[k];$("lname").textContent=t[0];$("lby").textContent=t[1];$("lly").textContent=t[2];$("lplace").textContent=t[3];$("kindhint").textContent=t[4];$("pubrow").style.display=k==="search"?"":"none";gdShow();}
+$("tabs").onclick=e=>{if(e.target.dataset.k)setKind(e.target.dataset.k);};
+setKind("search");$("by").addEventListener("input",gdShow);
+const DRAFTS={
+ icon:{kind:"search",name:"Икона семьи Белоусовых, 19 детей (Никифор Яковлевич Белоусов)",aliases:"Белоусов, Белоусова, Belousov, Молчанов, Молчанова, Титов, Титова",by:"1917",ly:"1965",bp:"Москва, Тимирязевская; Деденево, Дмитровский район",place:"Перемиловская церковь, Яхрома",anc:"Белоусов Никифор Яковлевич (заказал икону в 1938 г.); Ксения Максимовна Молчанова; сын Белоусов Николай Никифорович, 1917 г.р., 19-й ребёнок; Вера Михайловна Белоусова (урождённая Титова), 1921 г.р.",marks:"икона примерно 1,5 × 1 м, деревянный футляр со стеклом на ключ, лилово-сиренево-розовые тона, на позолоченных нимбах имена детей",note:"Ищем семейную икону с ликами 19 детей и родственников по линии отца. В 1965 году икону отдали на хранение священнику Перемиловской церкви в Яхроме."},
+ titov:{kind:"search",name:"Титов Игорь Петрович",aliases:"Игорь Титов, Titov, Titow",by:"1950",ly:"",bp:"",place:"Санкт-Петербург",anc:"Титовы; его тётя (вероятно) — Вера Михайловна Белоусова, урождённая Титова, 1921 г.р.; её муж — Белоусов Николай Никифорович, 1917 г.р., Деденево Дмитровского района",marks:"",note:"Ищу двоюродного брата моей мамы — Титова Игоря Петровича, 1950–1951 года рождения, по последним сведениям живёт в Санкт-Петербурге. Моя мама — дочь Николая Никифоровича и Веры Михайловны Белоусовых (урождённой Титовой). Маме 84 года, она очень хочет найти родных. Будем рады любой весточке от Игоря Петровича, его детей или внуков."},
+ zotova:{kind:"search",name:"Зотова Валентина",aliases:"Валентина Зотова, Белоусова, Zotova",by:"1938",ly:"",bp:"Деденево, Дмитровский район",place:"Дмитровский район Московской области",anc:"мама — Вера Никифоровна Белоусова; дед — Белоусов Никифор Яковлевич (19 детей, Деденево); брат — Юрий Кудрявцев",marks:"",note:"Ищем Валентину Зотову, 1938–1939 года рождения, дочь Веры Никифоровны Белоусовой из Деденева, а также её детей и внуков. Мы — потомки её родного дяди Николая Никифоровича Белоусова. Будем рады любой весточке."},
+ friend:{kind:"search",name:"Юрий Поздняков",aliases:"Юра, Юрий, Pozdnyakov, Pozdniakov",by:"1970",ly:"",bp:"",place:"Париж, Франция",anc:"Мама вышла замуж за француза и уехала во Францию",marks:"",note:"Школьный друг, учились вместе. После школы он уехал к маме во Францию, в Париж. Мы потеряли связь, когда я ушёл в армию. Очень хочу его найти."}
+};
+function draft(n){let d=DRAFTS[n];if(n==="tree"){try{d=JSON.parse(localStorage.getItem("rp-draft")||"null")}catch{d=null}}if(!d)return;setKind(d.kind);["name","aliases","by","ly","bp","place","anc","marks","note"].forEach(i=>{$(i).value=d[i]||"";});$("post").scrollIntoView({behavior:"smooth"});$("st").textContent="Черновик готов. Проверьте, добавьте почту, поставьте согласие и отправьте.";}
+function fromHash(){const m=/#draft=(\w+)/.exec(location.hash);if(m)draft(m[1]);const k=/#k=([a-z0-9]+)/.exec(location.hash);if(k){$("key").value=k[1];openCab(k[1]);}}
+[["d1","icon"],["d2","friend"],["d3","icon"],["d4","titov"],["d5","zotova"]].forEach(([i,n])=>{$(i).onclick=e=>{e.preventDefault();draft(n);};});
+const lang=()=>{try{const l=(localStorage.getItem("sf-site-lang")||navigator.language||"ru").slice(0,2);return["ru","en","lt","uk","pl","fr"].includes(l)?l:"en";}catch{return"en";}};
+let PH=[];
+function drawPh(){$("phs").innerHTML=PH.map((d,i)=>`<figure><img src="${d}" alt="Фото ${i+1}"><button type="button" data-rm="${i}" aria-label="Убрать фото">×</button></figure>`).join("");$("phokrow").hidden=!PH.length;$("phadd").style.display=PH.length>=3?"none":"";}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);let W=900;const go=()=>{const k=Math.min(1,W/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);for(const q of[.82,.7,.58,.46]){const d=c.toDataURL("image/jpeg",q);if(d.length<=320000)return ok(d);}if(W>300){W=Math.round(W*.75);go();}else no(new Error("big"));};go();};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("bad"));};im.src=u;});}
+$("phadd").onclick=()=>$("phfile").click();
+$("phfile").onchange=async e=>{const fs=[...e.target.files];e.target.value="";for(const f of fs){if(PH.length>=3)break;if(!/^image\//.test(f.type)){$("st").className="msg err";$("st").textContent="Это не фото: нужен снимок или картинка.";continue;}try{PH.push(await shrink(f));}catch{$("st").className="msg err";$("st").textContent="Не удалось подготовить одно из фото. Попробуй другое.";}}drawPh();};
+$("phs").onclick=e=>{const i=e.target.dataset.rm;if(i!==undefined){PH.splice(+i,1);drawPh();}};
+const phStrip=a=>a&&a.length?`<div class="phs">${a.map(d=>`<figure><img src="${esc(d)}" alt="Фото" loading="lazy"></figure>`).join("")}</div>`:"";
+async function api(body){const r=await fetch("/api/reperio",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});return r.json().catch(()=>({error:"net"}));}
+$("f").onsubmit=async e=>{e.preventDefault();$("st").className="msg";
+ if(!$("consent").checked){$("st").className="msg err";$("st").textContent="Поставьте галочку согласия.";return;}
+ $("send").disabled=true;$("st").textContent="Отправляю…";
+ if(PH.length&&!$("phok").checked){$("st").className="msg err";$("st").textContent="Поставь галочку про право на фото или убери фото.";return;}
+ const d=await api({a:"post",key:(()=>{try{const a=JSON.parse(localStorage.getItem("rp-keys")||"[]");return $("onekey")&&$("onekey").checked?(a[a.length-1]||""):""}catch{return""}})(),photos:PH,photo_ok:$("phok").checked,guardian:!$("gdrow").hidden&&$("gd").checked,police:$("police").value,kind,seeker:$("seeker").value,name:$("name").value,aliases:$("aliases").value,birth_year:$("by").value,lost_year:$("ly").value,birth_place:$("bp").value,place:$("place").value,ancestors:$("anc").value,marks:$("marks").value,note:$("note").value,email:$("email").value,pub:$("pub").checked,consent:true,lang:lang()});
+ $("send").disabled=false;
+ if(!d.ok){$("st").className="msg err";$("st").textContent=d.text||"Не получилось отправить. Попробуйте ещё раз.";return;}
+ lastKey=d.key;try{const a=JSON.parse(localStorage.getItem("rp-keys")||"[]");if(a[a.length-1]!==d.key)a.push(d.key);localStorage.setItem("rp-keys",JSON.stringify(a.slice(-10)));}catch{}
+ PH=[];drawPh();$("keyshow").textContent=d.key;$("keyres").hidden=false;$("f").hidden=true;
+ $("st").textContent=d.mailed===false?"Письмо сейчас не отправилось. Нажмите «Отправить письмо ещё раз» ниже или напишите на reperio@studiofactura.com.":"Письмо отправлено. После подтверждения почты сайт начнёт искать совпадения.";
+ if(d.minor){$("st").textContent+=d.guardian?" Объявление о ребёнке появится в общем списке с фото после быстрой проверки. Если ребёнок пропал, звоните также 112 и 116 000.":" Объявление о том, кому нет 18 лет, не показывается в общем списке: не отмечено, что вы родитель или опекун. Звоните также 112 и 116 000.";}
+ $("key").value=d.key;openCab(d.key);};
+$("resend").onclick=async()=>{const d=await api({a:"resend",key:lastKey});$("resmsg").textContent=d.sent?"Отправили. Проверьте также «Спам».":"Письмо не ушло. Попробуйте позже.";};
+const RS={name:"имя звучит похоже",year:"близкий год рождения",place:"совпадает место",ancestors:"общие предки или фамилии",marks:"совпадают приметы"};
+const KN={search:"ищет человека",here:"оставил(а) объявление «я здесь»",found:"нашёл(ла) человека"};
+async function openCab(k){$("kst").className="msg";$("kst").textContent="Открываю…";const d=await api({a:"mine",key:k});
+ if(!d.ok){$("kst").className="msg err";$("kst").textContent=d.text||"Ключ не найден.";$("mine").innerHTML="";return;}
+ $("kst").textContent=d.posts.length?"":"Объявлений пока нет.";
+ $("mine").innerHTML=d.posts.map(p=>`<article class="card"><h3>${esc(p.name||"Без имени")} <span class="who">· ${esc(KN[p.kind]||"")} · ${p.status==="open"?"открыто":"закрыто"}</span></h3>
+  ${!p.confirmed?`<p class="msg err">Почта не подтверждена: объявление пока не работает. Перейдите по ссылке из письма.</p>`:p.guardian&&p.minor&&p.status==="open"?(p.hidden?`<p class="msg err">Объявление скрыто после жалобы и ждёт проверки.</p>`:!p.approved?`<p class="msg">Объявление ищет совпадения. В общий список оно попадёт после проверки.</p>`:""):""}
+  ${phStrip(p.photos)}${p.matches.length?p.matches.map(m=>mcard(m)).join(""):`<p class="hint">Совпадений пока нет. Сайт продолжает искать.</p>`}
+  ${p.tips.length?`<p><b>Подсказки от людей:</b></p>`+p.tips.map(t=>`<p>${esc(t.text)}${t.contact?`<br><span class="who">Связь: ${esc(t.contact)}</span>`:""}</p>`).join(""):""}
+  <button class="sec" data-close="${esc(k)}">Закрыть объявление</button> <button class="sec" data-del="${esc(k)}">Удалить всё</button></article>`).join("");}
+function mcard(m){
+ const why=(m.reasons||[]).map(r=>RS[r]).filter(Boolean).join(", ");
+ const who=m.type==="family"?"Другой человек ищет ту же семью или предков":"Возможное совпадение";
+ let h=`<div class="card ${m.band==="strong"?"strong":""}" style="margin-top:8px"><b>${who}${m.band==="strong"?" (сильное)":""}</b><p class="who">Совпало: ${esc(why||"—")}</p>`;
+ if(m.kind==="search"||m.both){h+=`${m.seeker?`<p>Ищет: <b>${esc(m.seeker)}</b></p>`:""}<p>${m.name?`<b>${esc(m.name)}</b><br>`:""}${[m.birth_year,m.place,m.lost_year?"потерялись в "+m.lost_year:""].filter(Boolean).map(esc).join(" · ")}</p>${m.note?`<p>${esc(m.note)}</p>`:""}${m.ancestors?`<p class="who">Родня: ${esc(m.ancestors)}</p>`:""}`;}
+ else h+=`<p class="hint">Человек, который ${esc(KN[m.kind]||"оставил объявление")}. Подробности откроются, когда оба согласитесь на связь.</p>`;
+ if(m.both)h+=phStrip(m.photos);
+ if(m.both)h+=`<p class="msg ok">Вы оба согласились. Почта: ${m.contact?`<a href="mailto:${esc(m.contact)}">${esc(m.contact)}</a>`:"не оставлена, дождитесь письма"}</p>`;
+ else if(m.my_ok===1)h+=`<p class="msg ok">Вы ответили «да». Ждём ответа второй стороны.</p>`;
+ else if(m.my_ok===0)h+=`<p class="hint">Вы ответили «нет».</p>`;
+ else h+=`<button class="go" data-yes="${esc(m.match)}">Да, хочу связаться</button> <button class="sec" data-no="${esc(m.match)}">Нет, это не он(а)</button>`;
+ return h+"</div>";}
+$("mine").onclick=async e=>{const t=e.target,k=$("key").value.trim();
+ if(t.dataset.yes){const em=$("cemail").value.trim();const d=await api({a:"answer",key:k,match:t.dataset.yes,ok:true,email:em});if(d.error==="email"){$("kst").className="msg err";$("kst").textContent=d.text;$("cemail").focus();return;}openCab(k);}
+ else if(t.dataset.no){await api({a:"answer",key:k,match:t.dataset.no,ok:false});openCab(k);}
+ else if(t.dataset.close){await api({a:"close",key:k});openCab(k);}
+ else if(t.dataset.del){if(!t.dataset.sure){t.dataset.sure="1";t.textContent="Нажмите ещё раз: удалится навсегда";return;}await api({a:"delete",key:k});$("mine").innerHTML="";$("kst").textContent="Всё удалено.";}};
+$("kf").onsubmit=e=>{e.preventDefault();openCab($("key").value.trim());};
+function loadList(){fetch("/api/reperio").then(r=>r.json()).then(d=>{const a=d.items||[];
+ $("list").innerHTML=a.length?a.map(p=>`<article class="card">${p.photo?`<div class="cardph"><img src="/api/reperio?photo=${esc(p.photo)}" alt="Фото" loading="lazy"></div>`:""}<h3>${esc(p.name)}</h3>${p.seeker?`<div class="who">Ищет: <b>${esc(p.seeker)}</b></div>`:""}<div class="who">${[p.birth_year?"род. "+p.birth_year:"",p.birth_place,p.place,p.lost_year?"потерялись в "+p.lost_year:""].filter(Boolean).map(esc).join(" · ")}</div>${p.ancestors?`<p class="who">Родня: ${esc(p.ancestors)}</p>`:""}<p>${esc(p.note||"")}</p>${p.police?`<p class="who">Заявление в полиции: ${esc(p.police)}</p>`:""}<button class="sec" data-rep="${esc(p.id)}" type="button">Пожаловаться</button></article>`).join(""):`<p class="hint">Пока здесь пусто. Ваше объявление может стать первым.</p>`;}).catch(()=>{$("list").innerHTML=`<p class="hint">Список сейчас недоступен.</p>`;});}
+$("list").onclick=async e=>{const t=e.target.closest("[data-rep]");if(!t)return;if(!t.dataset.sure){t.dataset.sure="1";t.textContent="Нажмите ещё раз: объявление будет проверено";return;}await api({a:"report",id:t.dataset.rep});t.disabled=true;t.textContent="Спасибо, жалоба отправлена";};
+$("lf").onsubmit=async e=>{e.preventDefault();await api({a:"recover",email:$("lemail").value});$("kst").className="msg";$("kst").textContent="Если такая почта есть в объявлениях, мы отправили на неё письмо со ссылкой. Проверь и «Спам»."};
+(async()=>{const m=/#r=([^~]+)~([a-f0-9]+)/.exec(location.hash);if(!m)return;const d=await api({a:"recover2",email:decodeURIComponent(m[1]),token:m[2]});if(d.ok){try{const a=JSON.parse(localStorage.getItem("rp-keys")||"[]");a.push(d.key);localStorage.setItem("rp-keys",JSON.stringify(a.slice(-10)))}catch{}history.replaceState(null,"",location.pathname);$("key").value=d.key;openCab(d.key);$("kst").className="msg";setTimeout(()=>{$("kst").textContent="Новый ключ: "+d.key+" — сохрани его (скопируй в заметки)."},1200)}else{$("kst").className="msg err";$("kst").textContent=d.text||"Не получилось."}})();
+$("mf").onsubmit=async e=>{e.preventDefault();const k=$("key").value.trim(),o=$("okey").value.trim();if(!k){$("kst").className="msg err";$("kst").textContent="Сначала откройте кабинет по одному из ключей.";return}const d=await api({a:"merge",key:k,other:o});if(d.ok){$("okey").value="";$("kst").className="msg";$("kst").textContent="Готово: объявлений добавлено — "+d.moved;openCab(k)}else{$("kst").className="msg err";$("kst").textContent=d.text||"Не получилось."}};
+(function(){let a=[];try{a=JSON.parse(localStorage.getItem("rp-keys")||"[]")}catch{}const last=a[a.length-1];if(last){$("onekeyrow").hidden=false;if(!/#k=/.test(location.hash)){$("key").value=last;openCab(last)}}})();
+loadList();fromHash();window.addEventListener("hashchange",fromHash);
+
+$("keycopy").onclick=async()=>{const t=$("keyshow").textContent,m=$("keycopymsg");try{await navigator.clipboard.writeText(t);m.textContent="Скопировано ✓"}catch(e){const r=document.createRange();r.selectNodeContents($("keyshow"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand("copy");m.textContent="Скопировано ✓"}catch(e2){m.textContent="Нажмите на ключ и скопируйте вручную"}}};
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

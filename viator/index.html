@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Viator: топливомер и камеры · Note by Note</title>
+<meta name="description" content="Своя программа для автомобиля: предупреждает голосом о камерах, считает среднюю скорость на участке, ведёт заправки, расходы и запас хода.">
+<meta property="og:title" content="Viator: топливомер и детектор камер"><meta property="og:description" content="Камеры на онлайн-карте с голосом, заправки, расход и запас хода. Для любой машины."><meta property="og:image" content="https://notebynote.world/img/emblemy/via-omnis.webp">
+<meta name="theme-color" content="#0b1218"><link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/viator/icon-180.png"><link rel="manifest" href="/nbn-zerkalo/viator/app.webmanifest">
+<link rel="stylesheet" href="/nbn-zerkalo/lib/leaflet/leaflet.css"><link rel="stylesheet" href="/nbn-zerkalo/viator/viator.css?v=2">
+</head><body><main class="w">
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/via-omnis.webp" alt="Крузик в золотом кольце, подпись Studio Factura Via Omnis"><div><h1>Viator</h1><p class="lead">По-латыни «путник». Предупреждает о камерах голосом и знает, на сколько километров хватит бака.</p></div></div>
+<nav class="tabs" role="tablist" aria-label="Разделы"><button type="button" role="tab" id="t-doroga" aria-controls="doroga">Дорога</button><button type="button" role="tab" id="t-toplivo" aria-controls="toplivo">Топливо</button></nav>
+
+<section id="doroga" role="tabpanel" aria-labelledby="t-doroga">
+ <div id="stage"><div id="map"></div>
+  <div class="spd" id="spd"><b id="v">0</b><span>км/ч</span></div><div class="lim" id="lim" hidden></div>
+  <div class="al" id="al" role="status" hidden><b id="al-d"></b><span id="al-t"></span><i id="al-p"></i></div>
+  <div class="avg" id="avg" hidden><span>Средняя на участке</span><b id="avg-v"></b><small id="avg-d"></small></div>
+  <div class="mb"><button type="button" id="b-me" aria-label="Показать, где я">Я</button><button type="button" id="b-fs" aria-label="На весь экран">⛶</button></div>
+  <div class="vote" id="vote" hidden><span id="vote-t"></span><button type="button" data-v="1">Ещё стоит</button><button type="button" data-v="-1">Уже нет</button></div>
+ </div>
+ <div class="dock"><button type="button" class="btn main" id="b-go">Поехали</button><button type="button" class="btn" id="b-snd" aria-pressed="true">Голос включён</button><button type="button" class="btn" id="b-mark">Отметить</button><button type="button" class="btn" id="b-demo">Пробная поездка</button></div>
+ <div class="mark" id="mark" hidden><p>Что ты видишь на дороге?</p><button type="button" class="btn" data-k="k">Камера на столбе</button><button type="button" class="btn" data-k="p">Передвижной радар</button><button type="button" class="btn" data-k="d">Опасность</button></div>
+ <p class="st" id="st">Нажми «Поехали» и разреши доступ к местоположению.</p>
+ <div class="row"><label>Предупреждать, если быстрее знака на <select id="s-tol"><option value="0">0 км/ч</option><option value="5">5 км/ч</option><option value="10">10 км/ч</option></select></label><label>Голос <select id="s-lang"><option value="ru">русский</option><option value="lt">литовский</option><option value="en">английский</option></select></label></div>
+ <h2>Вместе с навигатором</h2>
+ <p>Viator не прокладывает маршрут. Открой его рядом с навигатором, на разделённом экране: пока страница видна, она говорит.</p>
+ <div class="dock"><a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">Google Карты</a><a class="btn" href="https://waze.com/ul" target="_blank" rel="noopener">Waze</a></div>
+ <h2>Что важно знать</h2>
+ <ul><li>Камеры берутся из открытой карты OpenStreetMap и от водителей, которые нажали «Отметить». Новую камеру или засаду программа может не знать: соблюдай знаки.</li><li>Радиосигнал радара телефон не ловит, такого датчика в нём нет.</li><li>В Германии, Швейцарии, Франции и Австрии предупреждения о камерах запрещены или ограничены. Там Viator сам замолкает и прячет камеры. В других странах проверь правила перед поездкой.</li><li>Экран должен быть включён: свёрнутая страница замолкает. Настраивай всё до поездки.</li></ul>
+</section>
+
+<section id="toplivo" role="tabpanel" aria-labelledby="t-toplivo" hidden>
+ <div class="car"><label>Машина <select id="car"></select></label><button type="button" class="btn sm" id="c-edit">Настроить</button><button type="button" class="btn sm" id="c-add">Добавить машину</button></div>
+ <div class="gauge"><svg viewBox="0 0 320 190" role="img" aria-label="Остаток топлива"><path class="g0" d="M40 160A120 120 0 0 1 280 160"/><path class="g1" id="g1" d="M40 160A120 120 0 0 1 280 160" pathLength="100"/><g id="ticks"></g><g id="needle"><path d="M156 160L160 62L164 160Z"/></g><circle cx="160" cy="160" r="11"/><text x="34" y="184">0</text><text x="286" y="184" text-anchor="end">полный</text></svg><div><b id="g-km">—</b><span id="g-t"></span></div></div>
+ <div class="dock"><button type="button" class="btn main" id="f-add">Заправился</button><button type="button" class="btn" id="e-add">Расход</button><button type="button" class="btn" id="r-add">Напоминание</button><button type="button" class="btn" id="o-add">Пробег сейчас</button></div>
+ <div id="rem"></div>
+ <div class="nums" id="nums"></div>
+ <h2>Расход по заправкам</h2><div id="ch1" class="ch"></div>
+ <h2>Траты по месяцам</h2><div id="ch2" class="ch"></div>
+ <h2>Журнал</h2><div id="log"></div>
+ <h2>Калькулятор поездки</h2>
+ <div class="row calc"><label>Путь, км <input id="k-s" inputmode="decimal" value="300"></label><label>Расход, л/100 км <input id="k-r" inputmode="decimal"></label><label>Цена литра <input id="k-p" inputmode="decimal"></label><label>Людей в машине <input id="k-n" inputmode="numeric" value="1"></label></div><p class="big" id="k-o" aria-live="polite"></p>
+ <h2>Сохранить записи</h2><p>Записи лежат только в этом телефоне. Сохраняй копию, чтобы не потерять их вместе с ним.</p>
+ <div class="dock"><button type="button" class="btn" id="x-out">Сохранить копию</button><button type="button" class="btn" id="x-csv">Таблица для Excel</button><label class="btn">Вернуть из копии<input type="file" id="x-in" accept="application/json,.json" hidden></label></div>
+ <p class="st" id="fst" role="status"></p>
+</section></main>
+<dialog id="dlg"><form method="dialog" id="frm"></form></dialog>
+<script src="/nbn-zerkalo/lib/leaflet/leaflet.js"></script><script src="/nbn-zerkalo/viator/doroga.js?v=3"></script><script src="/nbn-zerkalo/viator/toplivo.js?v=2"></script>
+<script src="/nbn-zerkalo/sf-back.js" defer></script><script src="/nbn-zerkalo/sf-share.js" defer></script>
+</body></html>

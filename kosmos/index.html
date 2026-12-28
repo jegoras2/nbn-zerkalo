@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная космоса — Studio Factura</title>
+<meta name="description" content="Солнечная система в 3D: все планеты с подробным описанием, другие звёздные системы и звёздные скопления. Крути, приближай и слушай рассказ Жоры.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--red:#ff7a5c;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b)}
+.wrap{max-width:1200px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:16px}
+.top{display:flex;gap:14px;flex-wrap:wrap}.top a{color:var(--gold);font-weight:800;text-decoration:none}
+h1{margin:0;font:800 clamp(1.8rem,5vw,2.8rem)/1.05 var(--f-d)}
+.lead{margin:6px 0 0;color:var(--muted)}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.modes button,.chips button,.ctl button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;font:800 .95rem var(--f-b);cursor:pointer}
+.modes button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1406}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;height:min(72vh,680px);min-height:420px}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctl{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.ctl button{padding:7px 11px;font-size:.88rem;background:#12131fcc;backdrop-filter:blur(6px)}
+.ctl label{display:flex;align-items:center;gap:6px;background:#12131fcc;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800;font-size:.85rem}
+.hint{position:absolute;right:12px;bottom:10px;font-size:.8rem;color:#ffffffaa;z-index:2;pointer-events:none}
+.labels{position:absolute;inset:0;pointer-events:none;z-index:1}
+.labels span{position:absolute;transform:translate(-50%,-150%);font:800 12px var(--f-b);color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:auto;cursor:pointer;padding:2px 6px;border-radius:8px}
+.labels span:hover{background:#0008}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;grid-template-columns:1fr 300px;gap:18px}
+.info h2{margin:0;font:800 1.7rem/1.1 var(--f-d);color:var(--gold)}.info .kind{color:var(--muted);font-weight:700;margin:2px 0 10px}
+.info p{margin:0 0 10px}
+.facts{display:grid;gap:6px;align-content:start}.facts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}.facts b{text-align:right}
+.wow{background:#f6cf6314;border:1px solid #f6cf6340;border-radius:14px;padding:10px 12px;margin-top:6px}
+.btn{border:0;border-radius:999px;padding:10px 16px;font:800 .95rem var(--f-b);cursor:pointer;background:var(--gold);color:#1a1406}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.q h3{margin:0 0 8px;font:800 1.25rem var(--f-d)}.q .opts{display:flex;gap:8px;flex-wrap:wrap}.q .opts button{border:2px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font:800 .95rem var(--f-b);cursor:pointer}
+.q .opts button.ok{background:#2f8f4e;border-color:#2f8f4e}.q .opts button.no{opacity:.45}
+@media(max-width:820px){.info{grid-template-columns:1fr}}
+.info .ph{float:right;width:min(42%,220px);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 0 10px 14px;box-shadow:0 0 30px #000}
+.rol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:14px 0 18px}.rol figure{margin:0;min-width:0}.rol video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;object-fit:cover}.rol figcaption{margin-top:6px;font-weight:700;color:#ffd27a}
+.pes2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;background:#141c33;border:1px solid #2b3a63;border-radius:14px;padding:12px 14px;margin:0 0 12px;color:#ffd27a}.pes2 label{display:block;min-width:0}.pes2 audio{display:block;width:100%;margin-top:6px}.pes2 a{color:#ffd27a;font-weight:700;grid-column:1/-1;padding:8px 0}
+</style>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/3d/">🧊 3D-Вселенная</a><a href="/nbn-zerkalo/myachi/">⚽ Мячи</a><a href="/nbn-zerkalo/kosmos/polet/">🚀 Полёт по космосу</a><a href="/nbn-zerkalo/kosmos/planetarij/">🔭 Планетарий</a><a href="/nbn-zerkalo/kosmos/ochki/">🥽 Космос 360° · VR</a><a href="/nbn-zerkalo/kosmos/muzyka/">🎵 Музыка в космосе</a></nav>
+  <header><h1>Вселенная космоса</h1><p class="lead">Крути пальцем, приближай и нажимай на планеты и звёзды — Жора расскажет о каждой. Размеры и расстояния уменьшены, чтобы всё поместилось на экране.</p></header>
+  <div class="pes2"><label><b>Песня «Навис Стелларис», русский</b><audio controls preload="none" src="/nbn-zerkalo/media/kosmos/navis-stellaris-song-ru.mp3"></audio></label><label><b>Navis Stellaris, English</b><audio controls preload="none" src="/nbn-zerkalo/media/kosmos/navis-stellaris-song-en.mp3"></audio></label><a href="/nbn-zerkalo/kosmos/muzyka/">Увидеть музыку в космосе</a></div>
+  <div class="rol" id="roliki"><figure><video controls preload="none" playsinline poster="/nbn-zerkalo/img/kosmos/roliki/vzlet.webp" src="/nbn-zerkalo/media/raketa/raketa-vzlet.mp4"></video><figcaption>Старт ракеты: взлёт до орбиты</figcaption></figure><figure><video controls preload="none" playsinline poster="/nbn-zerkalo/img/kosmos/roliki/start.webp" src="/nbn-zerkalo/media/kosmos/navis-stellaris-en.mp4"></video><figcaption>NAVIS STELLARIS: от старта до звёзд</figcaption></figure><figure><video controls preload="none" playsinline poster="/nbn-zerkalo/img/kosmos/roliki/polet-ru.webp" src="/nbn-zerkalo/media/reels/polet-ru-16x9.mp4"></video><figcaption>Полёт по космосу</figcaption></figure><figure><video controls preload="none" playsinline poster="/nbn-zerkalo/img/kosmos/roliki/planetarij-ru.webp" src="/nbn-zerkalo/media/reels/planetarij-ru-16x9.mp4"></video><figcaption>Планетарий: небо твоего города</figcaption></figure></div>
+  <div class="modes" id="modes">
+    <button type="button" data-m="sun" aria-pressed="true">☀️ Солнечная система</button>
+    <button type="button" data-m="sys">🪐 Другие звёздные системы</button>
+    <button type="button" data-m="clu">✨ Звёздные скопления</button>
+    <button type="button" data-m="neb">🌌 Туманности в 3D</button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="ctl"><button type="button" id="pause">⏸ Пауза</button><button type="button" id="home">🏠 Обзор</button><label>Скорость <input type="range" id="spd" min="0" max="4" step="0.1" value="1"></label><button type="button" id="lbl">🏷 Подписи</button></div>
+    <div class="labels" id="labels"></div>
+    <div class="hint">Крути · колёсико или два пальца — приблизить</div>
+  </div>
+  <p style="margin:0"><a href="/nbn-zerkalo/sputniki-i-agentstva/" style="color:var(--gold);font-weight:800">🛰 Все спутники от Спутника-1 до сегодняшних, зонды и космические агентства мира →</a></p>
+  <p style="margin:0"><a href="/nbn-zerkalo/energetika/" style="color:var(--gold)">⚡ Вселенная энергетики: от Теслы до токамаков и коллайдера →</a></p>
+  <div class="chips" id="chips"></div>
+  <section class="info" id="info" aria-live="polite"></section>
+  <section class="q" id="quiz"></section>
+  <section class="sky" id="where" aria-labelledby="where-h">
+    <h2 id="where-h">🧭 Кто мы и куда мы летим?</h2>
+    <p>Мы никогда не стоим на месте. Нажми на карточку, и узнаешь, как далеко мы летим, даже когда спим.</p>
+    <details class="wh"><summary>📮 Наш космический адрес</summary><div class="whb">
+      <p>Земля → Солнечная система → рукав Ориона → галактика Млечный Путь → Местная группа галактик → сверхскопление Ланиакея → наблюдаемая Вселенная.</p>
+      <p>Млечный Путь — это спираль из сотен миллиардов звёзд. Ближайшая большая соседка — галактика Андромеды. Вместе с ними в Местной группе несколько десятков галактик.</p></div></details>
+    <details class="wh"><summary>🎢 Как быстро мы летим</summary><div class="whb">
+      <p>Земля вращается вокруг своей оси: на широте Вильнюса это около 1000 км/ч. Вокруг Солнца мы мчимся примерно 30 км/с. Солнце обходит центр Галактики со скоростью около 230 км/с. А сам Млечный Путь вместе с соседями движется относительно реликтового излучения со скоростью около 600–630 км/с.</p>
+      <p>Это больше двух миллионов километров в час, а мы этого не чувствуем, потому что летим все вместе и очень ровно.</p></div></details>
+    <details class="wh"><summary>🧲 Великий Аттрактор: куда нас тянет</summary><div class="whb">
+      <p>Направление нашего движения указывает на Великий Аттрактор (от английского attract, «притягивать»). Это гравитационная аномалия в центре сверхскопления Ланиакея, в сторону созвездий Центавра и Наугольника. Она притягивает нашу Галактику и сотни тысяч других.</p>
+      <p>Долго было непонятно, что это такое, потому что он скрыт за «зоной избегания»: пыль и газ нашего Млечного Пути закрывают этот участок неба. Рентгеновские и радиотелескопы показали, что это не одна гигантская чёрная дыра, а огромное скопление галактик. Его сердце — скопление Abell 3627. Это не магия, а место, где очень много вещества.</p></div></details>
+    <details class="wh"><summary>🪜 А что тянет сам Аттрактор?</summary><div class="whb">
+      <p>Дальше за ним находится ещё более массивное сверхскопление Шепли, и оно притягивает даже сам Великий Аттрактор. Получается цепочка: мы летим к Аттрактору, Аттрактор летит к Шепли, а всё вместе плывёт в течениях огромной «космической паутины» из нитей и скоплений галактик.</p>
+      <p>По оценкам учёных, на сам Великий Аттрактор приходится только около 44 процентов нашей скорости, остальное — течение к Шепли и ещё кое-что, о чём в соседней карточке.</p></div></details>
+    <details class="wh"><summary>🕳 Пустота, которая «подталкивает»</summary><div class="whb">
+      <p>В 2017 году астрономы нашли огромную пустоту, где почти нет вещества. Её назвали Дипольным Репеллером («отталкивателем»). Это не антигравитация. Просто с её стороны притяжение слабее, и галактики «скатываются» от неё к массе с другой стороны, как шарик, который катится с горки в ложбину.</p>
+      <p>Выходит, мы падаем не в пустоту, а в гравитационный колодец сверхскопления Шепли, а пустота позади лишь добавляет скорости. Исследования ещё продолжаются, и мнения учёных об этом расходятся.</p></div></details>
+    <details class="wh"><summary>🌀 Долетим ли мы?</summary><div class="whb">
+      <p>Нет. Вселенная расширяется, и на очень больших расстояниях расширение побеждает притяжение. Многие скопления никогда не соединятся, а мы не успеем долететь ни до чего, даже за миллиарды лет. Поэтому главная мысль в том, что мы часть огромного движущегося мира, а не космические путешественники с конечной целью.</p>
+      <p>А кто мы? Мы жители маленькой голубой планеты, которая несётся через космос вместе со всей Вселенной, и нам повезло это видеть.</p></div></details>
+    <details class="wh"><summary>🍎 Правда ли, что мы падаем?</summary><div class="whb">
+      <p>Да, и не в одном смысле. По общей теории относительности Эйнштейна гравитация — это не «верёвка», которая тянет, а искривление пространства и времени массой. Земля свободно падает вокруг Солнца по самой «ленивой» траектории, и мы падаем вместе с ней. Космонавты на МКС тоже падают: просто они очень быстро летят вбок и всё время «промахиваются» мимо Земли. Поэтому они парят.</p>
+      <p>Мы не чувствуем падения, потому что падаем все вместе. Вес мы чувствуем только тогда, когда что-то мешает нам падать: пол, земля, кресло. Это опора давит на нас вверх. Если тебя разгонять в ракете, ты почувствуешь такой же вес, как на Земле. Эйнштейн заметил, что изнутри это не отличить.</p></div></details>
+    <details class="wh"><summary>🚀 Как же тогда взлететь?</summary><div class="whb">
+      <p>Для школьной задачки удобно думать, что ракета борется с силой тяжести, и это работает. По Эйнштейну точнее так: двигатель сводит нас с траектории свободного падения. Энергию мы тратим на то, чтобы изменить путь, а не на борьбу с мистической силой. Это как катиться на скейте по чаше и отталкиваться, чтобы заехать выше.</p></div></details>
+    <details class="wh"><summary>🌬 Есть ли в космосе сопротивление?</summary><div class="whb">
+      <p>Да, но совсем крошечное. Это не идеальная пустота, а очень хорошее разрежение.</p>
+      <p><b>Верхняя атмосфера.</b> На высоте МКС (около 400 км) остались редкие молекулы газа, давление там в триллионы раз меньше земного. Но станция летит 7,8 км/с, поэтому они медленно её тормозят, и орбиту приходится регулярно поднимать двигателями. Ниже 500 км спутники без коррекции живут от месяцев до нескольких лет, а выше 1000 км тысячи лет.</p>
+      <p><b>Солнечный ветер и свет.</b> Поток заряженных частиц и давление солнечного света. Они почти не тормозят, но их учитывают при точных расчётах, а у солнечных парусов именно на этом всё и держится.</p>
+      <p><b>Межпланетная и межзвёздная среда.</b> В среднем около одного атома водорода на кубический сантиметр. Для зондов вроде «Вояджеров» это ничтожно мало, и сопротивлением среды в расчётах пренебрегают.</p>
+      <p><b>Пыль и свет.</b> У мелких пылинок есть эффект Пойнтинга — Робертсона: они поглощают и переизлучают солнечный свет и постепенно по спирали падают на Солнце.</p></div></details>
+    <details class="wh"><summary>🫁 Дышит ли Вселенная?</summary><div class="whb">
+      <p>Идея «дышащей Вселенной» называется циклической космологией: она расширяется, потом сжимается, потом снова расширяется, и так по кругу. Она красиво отвечает на вопрос «а что было до Большого взрыва?»: был предыдущий цикл. Но это гипотезы, а не доказанные факты.</p>
+      <p><b>Осциллирующая Вселенная (1920-е).</b> Взрыв, расширение, сжатие, «Большое схлопывание», новый взрыв. Проблема: с каждым циклом беспорядок (энтропия) растёт, и каждый следующий цикл получался бы больше и дольше предыдущего. И непонятно, что заставляет Вселенную отскочить от схлопывания.</p>
+      <p><b>Столкновение бран (Стейнхардт и Тьюрок).</b> Наша Вселенная — «плёнка» (брана) в многомерном пространстве. Периодически она сталкивается с другой браной, и для нас это выглядит как Большой взрыв. Модель опирается на теорию струн, которая пока не подтверждена опытом.</p>
+      <p><b>Эоны Пенроуза.</b> В далёком будущем Вселенная станет пустой и холодной, и тогда понятие масштаба теряет смысл. «Бесконечно большое холодное ничто» математически выглядит как «бесконечно маленькая горячая точка» нового взрыва. Пенроуз искал следы прошлого эона в реликтовом излучении («точки Хокинга»), но учёные в основном считают, что это случайные колебания данных.</p>
+      <p><b>Большой Отскок.</b> Когда Вселенная сожмётся до ничтожных размеров, квантовая гравитация создаст отталкивание, которое не даст ей стать точкой и «отбросит» её обратно.</p></div></details>
+    <details class="wh"><summary>🎈 Вселенная как воздушный шар</summary><div class="whb">
+      <p>Шар хорош как картинка расширения. Представь, что галактики — точки на поверхности шара. Когда шар надувают, все точки удаляются друг от друга, и у расширения нет центра. Галактики не летят сквозь пространство, их разносит растущее пространство между ними. А «снаружи», куда Вселенная расширяется, по современной космологии нет: растёт само пространство.</p>
+      <p>Но у картинки есть ограничения. Во-первых, наблюдения последних лет показывают, что расширение не замедляется, а ускоряется из-за тёмной энергии. Шар как будто надувают всё быстрее, поэтому «сдувание» (Большое схлопывание) маловероятно. Скорее всего, Вселенная будет расширяться вечно, остывая и разрежаясь. Во-вторых, настоящее сжатие означало бы схлопывание в сингулярность, а это не просто «шар стал меньше».</p>
+      <p>Более точная картинка — бесконечное резиновое полотно, которое растягивается во всех точках сразу.</p></div></details>
+    <details class="wh"><summary>📏 Есть ли у «надувания» пределы?</summary><div class="whb">
+      <p>У шара есть предел растяжения и упругость материала, которая сжимает его обратно. А у Вселенной?</p>
+      <p><b>Границы.</b> Вселенная либо бесконечна, и тогда ей просто нечем «упереться», либо конечна, но без края, как поверхность шара, только трёхмерная. В любом случае стены нет, и «предел» — это не размер, а состояние вещества и пространства.</p>
+      <p><b>Упругость.</b> Роль «резинки» могла бы играть гравитация, которая тормозит расширение. Но тёмная энергия, наоборот, толкает расширение вперёд, как «анти-упругость». Шар из такого материала сам не начнёт сжиматься.</p>
+      <p><b>Верхний и нижний пределы.</b> Возможный «верхний предел» — какой-то фазовый переход, например, распад тёмной энергии, после которого гравитация снова победит. Возможный «нижний предел» — максимальная плотность, которую допускает квантовая гравитация, после чего происходит «отскок». Пока это только идеи, наблюдения их не подтверждают.</p>
+      <p>Вывод: мысль о пределах глубокая, и физики ищут их именно так. Но больше они похожи не на стенки шара, а на переходы льда в воду и пар. Что было до Большого взрыва, мы пока не знаем.</p></div></details>
+  </section>
+  <section class="sky" id="small-bodies" aria-labelledby="small-h">
+    <h2 id="small-h">☄️ Звездопады, метеориты, кометы и другие тела</h2>
+    <p>Кроме планет и звёзд, в космосе летает множество малых тел. Нажми на карточку.</p>
+    <details class="wh"><summary>🌠 Что такое звездопад?</summary><div class="whb">
+      <p>Звездопад (метеорный поток) — это когда в ночном небе видно много метеоров, то есть светящихся следов. «Падающие звёзды» не имеют отношения к настоящим звёздам. Это маленькие частицы космической пыли и камня, от песчинки до горошины, которые влетают в атмосферу Земли со скоростью от 11 до 72 км/с и сгорают от трения о воздух.</p>
+      <p><b>Откуда они берутся.</b> Чаще всего это следы комет и астероидов: комета оставляет за собой шлейф из пыли, и когда Земля пересекает этот шлейф, начинается звездопад.</p>
+      <p><b>Какие бывают.</b> Регулярные потоки повторяются каждый год. Спорадические метеоры — одиночные, случайные. Метеорный шторм — очень редкий поток с сотнями и тысячами метеоров в час.</p></div></details>
+    <details class="wh"><summary>📅 Когда смотреть: календарь звездопадов</summary><div class="whb">
+      <p><b>Персеиды</b> — июль–август, пик около 12 августа. Оставила их комета Свифта — Туттля.</p>
+      <p><b>Леониды</b> — ноябрь, пик около 17–18 ноября. Их порождает комета Темпеля — Туттля. Раз в несколько десятилетий бывают штормы.</p>
+      <p><b>Геминиды</b> — декабрь, пик 13–14 декабря. Их источник не комета, а астероид Фаэтон, и это один из самых обильных потоков года.</p>
+      <p><b>Ориониды</b> (октябрь) и <b>Эта-Аквариды</b> (май) — это следы кометы Галлея.</p>
+      <p>Чтобы увидеть: выбери ясную ночь без Луны, уйди от городских огней, подожди 20–30 минут, пока глаза привыкнут. Телескоп не нужен, лучше смотреть сразу на всё небо.</p></div></details>
+    <details class="wh"><summary>🪨 Метеор, метеороид, метеорит: в чём разница</summary><div class="whb">
+      <p><b>Метеороид</b> — камешек или пылинка в космосе. <b>Метеор</b> — вспышка света, когда он сгорает в атмосфере. <b>Метеорит</b> — то, что долетело до земли. Большинство метеоров сгорает полностью, а на Землю долетает совсем немного.</p>
+      <p><b>Три главных типа метеоритов.</b> Каменные (большинство падений, среди них хондриты, самые древние, ровесники Солнечной системы), железные (железо и никель) и каменно-железные. Метеориты учёные изучают, как капсулы времени: по ним узнают, из чего и как образовались планеты.</p>
+      <p><b>Если ты нашёл похожий камень.</b> Метеориты тяжелее обычных камней, притягивают магнит и часто покрыты тёмной оплавленной коркой. Но чаще всего это обычный камень, лучше показать его специалисту.</p></div></details>
+    <details class="wh"><summary>🪐 Астероиды</summary><div class="whb">
+      <p>Астероиды — каменные и металлические «остатки строительства» планет. Большинство живёт в главном поясе между Марсом и Юпитером. Самый большой там Церера (она считается карликовой планетой), диаметром около 940 км. Многие астероиды — просто груды камней, которые держит слабая гравитация.</p>
+      <p>В 2022 году аппарат DART нарочно врезался в астероид Диморф и изменил его орбиту. Это первая проверка защиты Земли, и она удалась.</p></div></details>
+    <details class="wh"><summary>☄️ Кометы</summary><div class="whb">
+      <p>Комета — это «грязный снежный ком» из льда, пыли и замёрзших газов. Когда она подлетает к Солнцу, лёд превращается в пар, и появляются светящаяся голова (кома) и хвосты. Важная деталь: хвост всегда направлен от Солнца, потому что его отталкивают солнечный ветер и свет, даже если комета летит от Солнца.</p>
+      <p><b>Комета Галлея</b> возвращается каждые 75–76 лет. В последний раз её видели в 1986 году, а в следующий раз она придёт в 2061 году.</p>
+      <p>Короткопериодические кометы приходят из пояса Койпера, а долгопериодические, возможно, из далёкого облака Оорта.</p></div></details>
+    <details class="wh"><summary>🧊 Пояс Койпера, облако Оорта и карликовые планеты</summary><div class="whb">
+      <p><b>Пояс Койпера</b> — огромное кольцо ледяных тел за орбитой Нептуна. Там живёт Плутон, карликовая планета, и другие, например, Эрида и Макемаке. В 2015 году к Плутону подлетел зонд «Новые горизонты».</p>
+      <p><b>Облако Оорта</b> — предположительно гигантская сфера из ледяных тел на самом краю Солнечной системы, на расстоянии до десятков тысяч раз дальше Земли от Солнца. Прямо его никто не видел, о нём судят по орбитам комет.</p>
+      <p><b>Карликовая планета</b> — это тело, которое достаточно массивно, чтобы стать круглым, но не очистило свою орбиту от других тел. Поэтому в 2006 году Плутон переименовали из планеты в карликовую.</p></div></details>
+    <details class="wh"><summary>💥 Большие столкновения в истории</summary><div class="whb">
+      <p><b>Чиксулуб, около 66 миллионов лет назад.</b> Астероид шириной около 10 км упал на нынешний Мексиканский полуостров. Считается, что это главная причина вымирания динозавров.</p>
+      <p><b>Метеоритный кратер Аризоны,</b> около 50 тысяч лет назад. Кратер шириной больше километра.</p>
+      <p><b>Тунгусское событие, 1908 год.</b> Над Сибирью взорвалось в воздухе небесное тело, повалив лес на площади больше двух тысяч квадратных километров.</p>
+      <p><b>Челябинск, 2013 год.</b> Небесное тело размером около 20 метров взорвалось над городом, ударная волна выбила окна, около полутора тысяч человек получили ранения, в основном от стекла. Это видели миллионы людей, и теперь за небом следят специально.</p>
+      <p>Крупные падения случаются очень редко, а за опасными астероидами следят телескопы по всему миру.</p></div></details>
+    <details class="wh"><summary>✨ Космическая пыль и зодиакальный свет</summary><div class="whb">
+      <p>На Землю каждый день падают тонны космической пыли. Она совсем незаметна, но в ясную ночь после заката или перед рассветом можно увидеть зодиакальный свет — слабый светящийся «конус» вдоль эклиптики. Это солнечный свет, рассеянный на пыли в Солнечной системе.</p></div></details>
+  </section>
+  <section class="sky" id="mars-trip" aria-labelledby="mars-h">
+    <h2 id="mars-h">🚀 Ракета летит на Марс</h2>
+    <p>Новая героиня — смелая серебряная ракета в красной маске. Она везёт Шурика, Лялю, мопса и кошку-сфинкса мимо Луны на Марс. Там экипаж ставит флажок с сердечком, строит теплицу и солнечные батареи, а добрая машинка катается по красным дюнам.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><figure style="margin:0"><img src="/nbn-zerkalo/img/mir/raketa-start.webp" alt="Серебряная ракета в красной маске взлетает со стартовой площадки у моря" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:6px;opacity:.8">🚀 Старт</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/mir/raketa-luna.webp" alt="Шурик, Ляля, кошка-сфинкс и мопс смотрят в иллюминатор на ракету, Луну и Землю" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:6px;opacity:.8">🌙 Мимо Луны</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/mir/raketa-mars.webp" alt="Ракета летит к красной планете Марс" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:6px;opacity:.8">🔴 Курс на Марс</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/mir/mars-flag.webp" alt="Экипаж высадился на Марсе и ставит флажок с сердечком" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:6px;opacity:.8">❤️ Флажок с сердечком</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/mir/mars-ferma.webp" alt="База на Марсе: теплица под куполом и солнечные батареи, роботы несут панель, кошка дремлет" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:6px;opacity:.8">🌱 Теплица на Марсе</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/mir/mars-teplica.webp" alt="В теплице под куполом Ляля поливает первый цветок на Марсе, Шурик смотрит в планшет, мопс и кошка рядом" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="margin-top:6px;opacity:.8">🌸 Первый цветок на Марсе</figcaption></figure><figure style="margin:0"><video src="/nbn-zerkalo/media/mir/mars-vecher.mp4" poster="/nbn-zerkalo/img/mir/mars-vecher.webp" muted loop playsinline controls preload="none" aria-label="Вечер на Марсе: экипаж под пледами смотрит на Землю в звёздном небе, за окном ракета" style="width:100%;height:auto;display:block;border-radius:16px"></video><figcaption style="margin-top:6px;opacity:.8">🌍 Вечером смотрим на Землю</figcaption></figure><figure style="margin:0"><video src="/nbn-zerkalo/media/mir/mars-mashinka.mp4" poster="/nbn-zerkalo/img/mir/mars-mashinka.webp" muted loop playsinline controls preload="none" aria-label="Добрая машинка на больших колёсах едет по марсианским дюнам, на крыше кошка и мопс" style="width:100%;height:auto;display:block;border-radius:16px"></video><figcaption style="margin-top:6px;opacity:.8">🚗 Добрая машинка на Марсе</figcaption></figure></div>
+  </section>
+  <section class="sky" id="start" aria-labelledby="start-h">
+    <h2 id="start-h">🔥 Старт ракеты: от рассвета до орбиты</h2>
+    <p>От рассвета на стартовой площадке до отделения ступени. А дальше корабль NAVIS STELLARIS, который мы придумываем для себя, семьи и международного экипажа.</p>
+    <style>.nrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0;min-width:0}.nrow figure{margin:0;display:grid;gap:4px;justify-items:center;min-width:0}.nrow img{height:clamp(170px,20vw,280px);width:auto;max-width:100%;object-fit:contain;border-radius:12px;cursor:zoom-in;display:block}.nrow figcaption{font-size:.86rem;opacity:.8;text-align:center;max-width:340px}.embl{display:block;width:170px;height:170px;margin:8px auto;border-radius:22px;cursor:zoom-in}</style><div class="nrow"><figure><img src="/nbn-zerkalo/img/kosmos/start/rassvet.webp" alt="Ракета на стартовом столе на рассвете" loading="lazy"><figcaption>Рассвет перед стартом</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/ekipazh-1.webp" alt="Экипаж идёт к ракете" loading="lazy"><figcaption>Экипаж идёт к кораблю</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/ekipazh-2.webp" alt="Экипаж машет на прощание у ракеты" loading="lazy"><figcaption>Прощальный взмах</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/ekipazh-3.webp" alt="Экипаж у корабля перед посадкой" loading="lazy"><figcaption>Перед посадкой</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/zazhiganie.webp" alt="Зажигание: двигатели ракеты крупным планом, пламя и пар" loading="lazy"><figcaption>Зажигание</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/otryv-1.webp" alt="Ракета отрывается от стола" loading="lazy"><figcaption>Отрыв</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/otryv-2.webp" alt="Ракета поднялась над башней" loading="lazy"><figcaption>Над башней</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/otryv-3.webp" alt="Ракета поднимается над башней на закате, над морем летят птицы" loading="lazy"><figcaption>Пошла!</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/otryv-5.webp" alt="Ракета с золотой ноткой уходит вверх, стая птиц в розовом небе" loading="lazy"><figcaption>Золотая нотка на борту</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/oblaka-1.webp" alt="Ракета проходит сквозь облака" loading="lazy"><figcaption>Сквозь облака</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/oblaka-2.webp" alt="Ракета над облаками" loading="lazy"><figcaption>Выше облаков</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/oblaka-3.webp" alt="Ракета пробивает облака навстречу солнцу" loading="lazy"><figcaption>Навстречу солнцу</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/oblaka-4.webp" alt="Ракета над облаками, внизу изгиб Земли" loading="lazy"><figcaption>Небо темнеет</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/stupen-1.webp" alt="Отделение ступени" loading="lazy"><figcaption>Отделение ступени</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/stupen-2.webp" alt="Ступень уходит вниз, корабль летит дальше над Землёй" loading="lazy"><figcaption>Дальше — сами</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/start/orbita.webp" alt="Корабль NAVIS STELLARIS на орбите над ночной Землёй, вдали Луна" loading="lazy"><figcaption>На орбите: Земля внизу, курс к звёздам</figcaption></figure></div>
+    <p style="text-align:center;margin:6px 0 0"><a href="#roliki" style="color:#ffd27a;font-weight:800">Смотреть ролики старта и полёта</a> · <a href="/nbn-zerkalo/media/kosmos/navis-stellaris-en.mp4" download style="color:#ffd27a">Скачать ролик «от старта до звёзд»</a></p>
+    <h3 style="margin:18px 0 6px">🛸 NAVIS STELLARIS — наш корабль</h3>
+    <img class="embl" src="/nbn-zerkalo/img/emblemy/navis-stellaris.webp" alt="Значок STUDIO FACTURA · NAVIS STELLARIS" loading="lazy">
+    <div class="nrow"><figure><img src="/nbn-zerkalo/img/kosmos/navis/korabl-1.webp" alt="Корабль NAVIS STELLARIS у Сатурна" loading="lazy"><figcaption>Корабль у колец Сатурна</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/navis/korabl-2.webp" alt="Корабль проходит мимо Сатурна" loading="lazy"><figcaption>Мимо Сатурна</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/navis/mostik.webp" alt="Мостик с приборами и звёздной картой" loading="lazy"><figcaption>Мостик: приборы и карта неба</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/navis/kayuta-1.webp" alt="Каюта с круглым окном на Землю" loading="lazy"><figcaption>Каюта с окном на Землю</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/navis/kayuta-2.webp" alt="Семейная каюта: диван, пианино, детские рисунки" loading="lazy"><figcaption>Семейная каюта</figcaption></figure></div>
+    <h3 style="margin:18px 0 6px">🌍 Международный экипаж</h3>
+    <div class="nrow"><figure><img src="/nbn-zerkalo/img/kosmos/navis/ekipazh.webp" alt="Международный экипаж NAVIS STELLARIS и два помощника — Иных Разума" loading="lazy"><figcaption>Восемь стран и два помощника — Иных Разума</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/navis/ekipazh-rost.webp" alt="Экипаж в полный рост на мостике" loading="lazy"><figcaption>В полный рост на мостике</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/navis/semya.webp" alt="Семья в скафандрах NAVIS STELLARIS на смотровой палубе" loading="lazy"><figcaption>Семейный экипаж на смотровой палубе</figcaption></figure></div>
+    <figure style="max-width:640px;margin:12px auto 0"><img src="/nbn-zerkalo/img/kosmos/navis/kollazh.webp" alt="NAVIS STELLARIS: корабль, мостик, нашивка миссии, семейная каюта и экипаж" loading="lazy" style="width:100%;height:auto;border-radius:14px"><figcaption>Корабль, мостик, нашивка миссии, каюта семьи и весь экипаж</figcaption></figure>
+    <div class="nrow"><figure><img src="/nbn-zerkalo/img/kosmos/navis/start-1.webp" alt="Экипаж NAVIS STELLARIS у стартовой башни" loading="lazy"><figcaption>Экипаж у ракеты перед стартом</figcaption></figure><figure><img src="/nbn-zerkalo/img/kosmos/navis/start-2.webp" alt="Экипаж идёт по мостику к ракете с золотой нотой" loading="lazy"><figcaption>По мостику — к ракете с золотой нотой</figcaption></figure></div>
+    <div class="nrow"><figure><img src="/nbn-zerkalo/img/kosmos/navis-stellaris.webp" alt="NAVIS STELLARIS: корабль снаружи, рубка, каюты и экипаж" loading="lazy"><figcaption>Корабль, рубка, каюты, экипаж</figcaption></figure></div>
+    <p style="text-align:center"><a href="/nbn-zerkalo/kosmos-3d/" style="color:#ffd27a;font-weight:800">Полетать самому — Космос в 3D →</a></p>
+  </section>
+  <section class="sky" id="sky" aria-labelledby="sky-h">
+    <p style="text-align:center;margin:10px 0"><a href="/nbn-zerkalo/kosmos-3d/" style="display:inline-block;background:#ffd27a;color:#1a1406;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 18px">🚀 Космос в 3D: лети к звёздам и галактикам (VR и стерео) →</a></p><h2 id="sky-h">🔭 Звёздное небо: справочник Жоры</h2>
+    <div class="sky-tabs" role="tablist"><button type="button" data-t="c" aria-pressed="true">⭐ 88 созвездий</button><button type="button" data-t="n">🌌 Туманности</button><button type="button" data-t="k">☄️ Кометы</button></div>
+    <div class="sky-bar" id="sky-bar"><input type="search" id="sky-q" placeholder="Найти созвездие или звезду…" aria-label="Найти созвездие"><div class="sky-f"><button type="button" data-h="" aria-pressed="true">Все</button><button type="button" data-h="N">Северное небо</button><button type="button" data-h="E">У экватора</button><button type="button" data-h="S">Южное небо</button></div></div>
+    <p class="sky-note" id="sky-note"></p>
+    <div class="sky-g" id="sky-g"></div>
+  </section>
+</div>
+<style>
+.sky{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:18px;display:grid;gap:12px;margin-top:8px}
+.sky h2{margin:0;font:800 1.5rem/1.2 var(--f-d)}
+.sky-tabs,.sky-f{display:flex;flex-wrap:wrap;gap:8px}
+.sky-tabs button,.sky-f button{border:2px solid #f6cf6366;background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font:800 15px var(--f-b);cursor:pointer}
+.sky-tabs button[aria-pressed=true],.sky-f button[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.sky-bar{display:grid;gap:8px}
+.sky-bar input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0b0c15;color:var(--ink);padding:0 14px;font:600 16px var(--f-b)}
+.sky-note{margin:0;color:var(--muted);font-size:14px}
+.sky-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.sky-c{border:1px solid var(--line);border-radius:16px;background:#0e0f19;padding:12px 14px;display:grid;gap:4px;align-content:start;min-width:0}
+.sky-c b{font:800 1.05rem/1.2 var(--f-d)}
+.sky-c i{font-style:normal;color:var(--gold);font-size:13px;font-weight:800}
+.sky-c small{color:var(--muted);font-size:13px}
+.sky-c p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.sky-c .tag{justify-self:start;font:800 12px var(--f-b);border-radius:999px;padding:2px 8px;background:#f6cf6322;color:var(--gold)}
+.wh{border:1px solid var(--line);border-radius:16px;background:#0e0f19;padding:0}.wh summary{cursor:pointer;padding:14px 16px;font:800 1.05rem var(--f-d);min-height:48px}.wh[open]{border-color:var(--gold)}.whb{padding:0 16px 14px;display:grid;gap:8px}.whb p{margin:0;line-height:1.55}
+.sky-c.big{grid-column:1/-1}
+.sky-c .sz{display:block;margin:-4px -6px 6px;border-radius:12px;overflow:hidden;background:#000}.sky-c .sz img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.sky-c .szt{margin:0 0 4px!important;padding:6px 12px!important;font-size:13px!important}
+.sky-c button{justify-self:start;margin-top:6px;border:0;border-radius:999px;padding:7px 14px;background:var(--gold);color:#1a1406;font:800 14px var(--f-b);cursor:pointer}
+</style>
+<script>
+(() => {
+  const H = { N: "Северное небо — видно из Литвы", E: "У небесного экватора — видно почти отовсюду", S: "Южное небо" };
+  let D = null, tab = "c", hem = "";
+  const g = document.getElementById("sky-g"), q = document.getElementById("sky-q"), note = document.getElementById("sky-note"), bar = document.getElementById("sky-bar");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
+  const SZ = {"Близнецы": "bliznecy", "Водолей": "vodolej", "Возничий": "voznichij", "Волопас": "volopas", "Голубь": "golub", "Гончие Псы": "gonchie-psy", "Жертвенник": "zhertvennik", "Жираф": "zhiraf", "Кассиопея": "kassiopeya", "Кит": "kit", "Лев": "lev", "Насос": "nasos", "Овен": "oven", "Орёл": "oryol", "Райская Птица": "rajskaya-ptica", "Резец": "rezec", "Рыбы": "ryby", "Скорпион": "skorpion", "Телец": "telec", "Цефей": "cefej", "Циркуль": "cirkul", "Большой Пёс": "bolshoj-pyos", "Весы": "vesy", "Дева": "deva", "Козерог": "kozerog", "Рак": "rak", "Стрелец": "strelec", "Хамелеон": "hameleon", "Волк": "volk", "Ворон": "voron", "Единорог": "edinorog", "Живописец": "zhivopisec", "Змееносец": "zmeenosec", "Индеец": "indeec", "Корма": "korma", "Лебедь": "lebed", "Лира": "lira", "Лисичка": "lisichka", "Микроскоп": "mikroskop", "Паруса": "parusa", "Пегас": "pegas", "Персей": "persej", "Печь": "pech", "Рысь": "rys", "Секстант": "sekstant", "Сетка": "setka", "Стрела": "strela", "Телескоп": "teleskop", "Тукан": "tukan", "Феникс": "feniks", "Часы": "chasy", "Чаша": "chasha", "Щит": "shchit", "Эридан": "eridan", "Геркулес": "gerkules", "Гидра": "gidra", "Дельфин": "delfin", "Дракон": "drakon", "Журавль": "zhuravl", "Заяц": "zayac", "Змея": "zmeya", "Киль": "kil", "Компас": "kompas", "Малый Лев": "malyj-lev", "Малый Пёс": "malyj-pyos", "Муха": "muha", "Октант": "oktant", "Орион": "orion", "Павлин": "pavlin", "Скульптор": "skulptor", "Ящерица": "yashcherica", "Большая Медведица": "bolshaya-medvedica", "Золотая Рыба": "zolotaya-ryba", "Малый Конь": "malyj-kon", "Наугольник": "naugolnik", "Северная Корона": "severnaya-korona", "Треугольник": "treugolnik", "Южная Гидра": "yuzhnaya-gidra", "Южный Крест": "yuzhnyj-krest", "Южный Треугольник": "yuzhnyj-treugolnik", "Летучая Рыба": "letuchaya-ryba", "Малая Медведица": "malaya-medvedica", "Столовая Гора": "stolovaya-gora", "Южная Корона": "yuzhnaya-korona", "Южная Рыба": "yuzhnaya-ryba", "Центавр": "centavr", "Андромеда": "andromeda", "Волосы Вероники": "volosy-veroniki"};
+  const NB = {"Андромеда": "andromeda", "Насос": "nasos", "Райская Птица": "rajskaya-ptica", "Водолей": "vodolej", "Орёл": "oryol", "Жертвенник": "zhertvennik", "Овен": "oven", "Возничий": "voznichij", "Волопас": "volopas", "Резец": "rezec", "Жираф": "zhiraf", "Рак": "rak", "Гончие Псы": "gonchie-psy", "Большой Пёс": "bolshoj-pyos", "Малый Пёс": "malyj-pyos", "Козерог": "kozerog", "Киль": "kil", "Кассиопея": "kassiopeya", "Центавр": "centavr", "Цефей": "cefej", "Кит": "kit", "Хамелеон": "hameleon", "Циркуль": "cirkul", "Голубь": "golub", "Волосы Вероники": "volosy-veroniki", "Северная Корона": "severnaya-korona", "Ворон": "voron", "Чаша": "chasha", "Южный Крест": "yuzhnyj-krest", "Лебедь": "lebed", "Дельфин": "delfin", "Золотая Рыба": "zolotaya-ryba", "Дракон": "drakon", "Малый Конь": "malyj-kon", "Эридан": "eridan", "Печь": "pech", "Близнецы": "bliznecy", "Журавль": "zhuravl", "Геркулес": "gerkules", "Часы": "chasy", "Гидра": "gidra", "Южная Гидра": "yuzhnaya-gidra", "Индеец": "indeec", "Ящерица": "yashcherica", "Лев": "lev", "Малый Лев": "malyj-lev", "Заяц": "zayac", "Весы": "vesy", "Волк": "volk", "Рысь": "rys", "Лира": "lira", "Столовая Гора": "stolovaya-gora", "Микроскоп": "mikroskop", "Единорог": "edinorog", "Муха": "muha", "Наугольник": "naugolnik", "Октант": "oktant", "Змееносец": "zmeenosec", "Орион": "orion", "Павлин": "pavlin", "Пегас": "pegas", "Персей": "persej", "Феникс": "feniks", "Живописец": "zhivopisec", "Рыбы": "ryby", "Южная Рыба": "yuzhnaya-ryba", "Корма": "korma", "Компас": "kompas", "Сетка": "setka", "Стрела": "strela", "Стрелец": "strelec", "Скорпион": "skorpion", "Скульптор": "skulptor", "Щит": "shchit", "Змея": "zmeya", "Секстант": "sekstant", "Телец": "telec", "Телескоп": "teleskop", "Треугольник": "treugolnik", "Южный Треугольник": "yuzhnyj-treugolnik", "Тукан": "tukan", "Большая Медведица": "bolshaya-medvedica", "Малая Медведица": "malaya-medvedica", "Паруса": "parusa", "Дева": "deva", "Летучая Рыба": "letuchaya-ryba", "Лисичка": "lisichka", "Южная Корона": "yuzhnaya-korona"};
+  const in3d = { "Туманность Ориона": 0, "Туманность Кольцо": 1, "Крабовидная туманность": 2, "Туманность Орёл и Столпы Творения": 3 };
+  function draw() {
+    if (!D) return; bar.hidden = tab !== "c"; const k = q.value.trim().toLowerCase();
+    if (tab === "c") {
+      const L = D.c.filter((c) => (!hem || c[3] === hem) && (!k || (c[0] + " " + c[1] + " " + c[2]).toLowerCase().includes(k)));
+      note.textContent = "Всё небо поделено на 88 созвездий — как карта мира на страны. Найдено: " + L.length + ". У " + L.filter((c) => SZ[c[0]]).length + " из них уже есть рисунок, у всех — схема настоящего неба.";
+      g.innerHTML = L.map((c) => `<article class="sky-c">${SZ[c[0]] ? `<a class="sz" href="/nbn-zerkalo/img/kosmos/sozvezdiya/${SZ[c[0]]}.webp?v=3" target="_blank"><img src="/nbn-zerkalo/img/kosmos/sozvezdiya/${SZ[c[0]]}.webp?v=3" data-art="/nbn-zerkalo/img/kosmos/sozvezdiya/${SZ[c[0]]}.webp?v=3" data-sky="/nbn-zerkalo/img/kosmos/sozvezdiya/nebo/${NB[c[0]]}.webp" alt="Созвездие ${esc(c[0])} на звёздном небе" loading="lazy"></a><button type="button" class="szt">🔭 Как на настоящем небе</button>` : NB[c[0]] ? `<a class="sz" href="/nbn-zerkalo/img/kosmos/sozvezdiya/nebo/${NB[c[0]]}.webp" target="_blank"><img src="/nbn-zerkalo/img/kosmos/sozvezdiya/nebo/${NB[c[0]]}.webp" alt="Созвездие ${esc(c[0])}: схема настоящего неба" loading="lazy"></a><small>🔭 Схема настоящего неба</small>` : ""}<b>${esc(c[0])}</b><i>${esc(c[1])}</i><small>⭐ Ярче всех: ${esc(c[2])}</small><span class="tag">${esc(H[c[3]])}</span><p>${esc(c[4])}</p></article>`).join("");
+    } else if (tab === "n") {
+      note.textContent = "Туманности — огромные облака газа и пыли. В одних рождаются звёзды, другие остаются после смерти звезды.";
+      g.innerHTML = D.n.map((n) => `<article class="sky-c"><b>${esc(n[0])}</b><i>${esc(n[1])} · ${esc(n[4])}</i><small>📍 ${esc(n[2])} · 📏 ${esc(n[3])}</small><p>${esc(n[5])}</p>${n[0] in in3d ? `<button type="button" data-n="${in3d[n[0]]}">🌌 Смотреть в 3D</button>` : ""}</article>`).join("");
+      g.querySelectorAll("button[data-n]").forEach((b) => (b.onclick = () => { const m = document.querySelector('#modes button[data-m="neb"]'); m && m.click(); setTimeout(() => { const c = document.querySelectorAll("#chips button")[+b.dataset.n]; c && c.click(); document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "center" }); }, 120); }));
+    } else {
+      note.textContent = "Кометы — «грязные снежки» из льда и пыли. Подлетая к Солнцу, они тают и распускают хвост длиной в миллионы километров.";
+      g.innerHTML = D.k.map((c) => `<article class="sky-c big"><b>☄️ ${esc(c[0])}</b><i>${esc(c[1])} · ${esc(c[2])}</i><p>${esc(c[3])}</p></article>`).join("");
+    }
+  }
+  document.querySelectorAll(".sky-tabs button").forEach((b) => (b.onclick = () => { tab = b.dataset.t; document.querySelectorAll(".sky-tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+  document.querySelectorAll(".sky-f button").forEach((b) => (b.onclick = () => { hem = b.dataset.h; document.querySelectorAll(".sky-f button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+  q.addEventListener("input", draw);
+  g.addEventListener("click", (e) => { const b = e.target.closest(".szt"); if (!b) return; const im = b.parentNode.querySelector(".sz img"), a = b.parentNode.querySelector(".sz"); const sky = im.src.indexOf("/nebo/") < 0; im.src = sky ? im.dataset.sky : im.dataset.art; a.href = im.src; b.textContent = sky ? "✨ Обратно к рисунку" : "🔭 Как на настоящем небе"; });
+  fetch("/nbn-zerkalo/data/nebo.json?v=1").then((r) => r.json()).then((j) => { D = j; draw(); }).catch(() => { note.textContent = "Не удалось загрузить справочник."; });
+})();
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// ---------- данные ----------
+const SUN = [
+  { id: "sun", n: "Солнце", k: "Звезда — жёлтый карлик", r: 5, col: "#ffcc55", tex: "sun",
+    d: "Солнце — это огромный горячий шар из газа. Оно светит и греет все планеты. Без Солнца на Земле не было бы ни дня, ни растений, ни нас с тобой.",
+    f: [["Диаметр", "1,39 млн км"], ["Поверхность", "около 5500 °C"], ["В центре", "около 15 млн °C"], ["Возраст", "4,6 млрд лет"]],
+    w: "В Солнце поместилось бы больше миллиона таких планет, как Земля! А его свет летит до нас 8 минут." },
+  { id: "mercury", n: "Меркурий", k: "Планета № 1 — самая маленькая", r: 0.55, a: 9, p: 88, tex: "rock", c1: "#9a948c", c2: "#5e5a55",
+    d: "Меркурий — ближайшая к Солнцу планета. Он весь в кратерах, как наша Луна. Воздуха там почти нет, поэтому днём очень жарко, а ночью очень холодно.",
+    f: [["Диаметр", "4879 км"], ["От Солнца", "58 млн км"], ["Год", "88 земных дней"], ["Спутники", "нет"], ["Температура", "от −180 до +430 °C"]],
+    w: "Год на Меркурии короче, чем один день на нём: от рассвета до рассвета проходит 176 земных дней!" },
+  { id: "venus", n: "Венера", k: "Планета № 2 — самая горячая", r: 0.95, a: 12.5, p: 225, tex: "venus",
+    d: "Венера почти такого же размера, как Земля, но её укрывают толстые жёлтые облака. Под ними жарче, чем в духовке, — жарче даже, чем на Меркурии.",
+    f: [["Диаметр", "12 104 км"], ["От Солнца", "108 млн км"], ["Год", "225 земных дней"], ["Спутники", "нет"], ["Температура", "около +465 °C"]],
+    w: "Венера крутится в обратную сторону: там Солнце встаёт на западе! И это самая яркая «звёздочка» на нашем небе после Луны." },
+  { id: "earth", n: "Земля", k: "Планета № 3 — наш дом", r: 1, a: 16.5, p: 365, tex: "earth", moon: 1,
+    d: "Земля — единственная известная нам планета, где есть жизнь. У неё есть океаны с водой, воздух, которым мы дышим, и одна Луна.",
+    f: [["Диаметр", "12 742 км"], ["От Солнца", "150 млн км"], ["Сутки", "24 часа"], ["Год", "365 дней"], ["Спутники", "1 — Луна"]],
+    w: "Больше двух третей Земли покрыто водой. Поэтому из космоса она голубая — «голубая планета»!" },
+  { id: "mars", n: "Марс", img: "/space/img/mars.webp", k: "Планета № 4 — красная", r: 0.7, a: 21, p: 687, tex: "mars",
+    d: "Марс красный, потому что его песок похож на ржавчину. Там есть горы, долины и белые шапки льда на полюсах. По Марсу ездят роботы-марсоходы.",
+    f: [["Диаметр", "6779 км"], ["От Солнца", "228 млн км"], ["Сутки", "24 ч 37 мин"], ["Год", "687 земных дней"], ["Спутники", "2 — Фобос и Деймос"]],
+    w: "На Марсе стоит самая высокая гора в Солнечной системе — Олимп. Она почти в три раза выше Эвереста!" },
+  { id: "jupiter", n: "Юпитер", k: "Планета № 5 — самая большая", r: 2.9, a: 30, p: 4333, tex: "jupiter",
+    d: "Юпитер — газовый великан. У него нет твёрдой поверхности, на которую можно встать. Его полоски — это облака и бури, которые дуют очень быстро.",
+    f: [["Диаметр", "139 820 км"], ["От Солнца", "778 млн км"], ["Сутки", "около 10 часов"], ["Год", "почти 12 земных лет"], ["Спутники", "около 100"]],
+    w: "Большое красное пятно на Юпитере — это буря, которая бушует сотни лет. В ней поместилась бы вся Земля!" },
+  { id: "saturn", n: "Сатурн", k: "Планета № 6 — с кольцами", r: 2.4, a: 40, p: 10759, tex: "saturn", ring: 1,
+    d: "Сатурн знаменит своими кольцами. Они состоят из миллиардов кусочков льда и камня: одни маленькие, как песчинки, другие большие, как дом.",
+    f: [["Диаметр", "116 460 км"], ["От Солнца", "1,43 млрд км"], ["Сутки", "около 10,7 часа"], ["Год", "29 земных лет"], ["Спутники", "больше 270"]],
+    w: "Сатурн такой лёгкий, что если бы нашлась огромная ванна с водой, он бы в ней плавал!" },
+  { id: "uranus", n: "Уран", k: "Планета № 7 — лежит на боку", r: 1.6, a: 49, p: 30687, tex: "flat", c1: "#9fe3e6", c2: "#7fcfd6", tilt: 1.7,
+    d: "Уран — ледяной великан голубого цвета. Он вращается, лёжа на боку, будто катится по своей дороге вокруг Солнца.",
+    f: [["Диаметр", "50 724 км"], ["От Солнца", "2,87 млрд км"], ["Сутки", "около 17 часов"], ["Год", "84 земных года"], ["Спутники", "около 29"]],
+    w: "Многие спутники Урана названы в честь героев пьес Шекспира: Джульетта, Офелия, Миранда!" },
+  { id: "neptune", n: "Нептун", k: "Планета № 8 — самая далёкая", r: 1.55, a: 57, p: 60190, tex: "neptune",
+    d: "Нептун — самая далёкая планета от Солнца. Он синий и очень холодный, а ветры на нём — самые быстрые в Солнечной системе.",
+    f: [["Диаметр", "49 244 км"], ["От Солнца", "4,5 млрд км"], ["Сутки", "около 16 часов"], ["Год", "165 земных лет"], ["Спутники", "16"]],
+    w: "Ветер на Нептуне дует со скоростью до 2000 км/ч — быстрее самолёта!" },
+];
+const MOON = { n: "Луна", img: "/space/img/moon.webp", k: "Спутник Земли", d: "Луна — наш верный спутник. Она не светит сама: её освещает Солнце. Поэтому мы видим то тонкий месяц, то полную Луну.",
+  f: [["Диаметр", "3474 км"], ["От Земли", "384 400 км"], ["Оборот вокруг Земли", "27 дней"]], w: "На Луне побывали 12 человек. Их следы там до сих пор: ветра на Луне нет, и сдуть их некому." };
+const SYS = [
+  { id: "trappist", n: "TRAPPIST-1", k: "Красный карлик и 7 планет", star: "#ff6a3d", sr: 1.6, pl: [[0.35, 4, 1.5], [0.35, 5.2, 2.4], [0.28, 6.6, 4], [0.32, 8, 6.1], [0.36, 9.6, 9.2], [0.38, 11.2, 12.4], [0.3, 12.8, 18.8]],
+    d: "Вокруг маленькой красной звезды кружатся семь планет размером с Землю. Все они ближе к своей звезде, чем Меркурий к Солнцу.",
+    f: [["Расстояние", "около 40 световых лет"], ["Планет", "7"], ["Год на планетах", "от 1,5 до 19 дней"]],
+    w: "Три планеты TRAPPIST-1 находятся в «зоне жизни»: там не слишком жарко и не слишком холодно для воды." },
+  { id: "alpha", n: "Альфа Центавра", k: "Ближайшие к нам звёзды", stars: [["#fff1c2", 1.5, 3.2], ["#ffcf8a", 1.2, 3.2], ["#ff5a3a", 0.6, 16]], pl: [[0.35, 2.2, 11, 2]],
+    d: "Это ближайшая к нам звёздная система. Две похожие на Солнце звезды кружатся друг вокруг друга, а чуть дальше светит маленькая красная Проксима.",
+    f: [["Расстояние", "около 4,2 световых года"], ["Звёзд", "3"], ["Известная планета", "Проксима b"]],
+    w: "Если бы ты жил на планете у Альфы Центавра, у тебя на небе было бы два солнца сразу!" },
+  { id: "kepler90", n: "Кеплер-90", k: "Двойник Солнечной системы", star: "#fff0c8", sr: 2.2, pl: [[0.3, 4, 7], [0.32, 5, 9], [0.45, 6.2, 14], [0.7, 8, 30], [0.75, 10, 45], [0.6, 12, 60], [1.1, 15, 110], [1.3, 19, 160]],
+    d: "У звезды Кеплер-90 целых восемь планет — столько же, сколько у нашего Солнца! Маленькие планеты ближе к звезде, а большие газовые — дальше, почти как у нас.",
+    f: [["Расстояние", "около 2500 световых лет"], ["Планет", "8"], ["Нашли", "телескоп «Кеплер» и Иной Разум"]],
+    w: "Восьмую планету Кеплер-90 помог найти Иной Разум — как наш Жора!" },
+];
+const CLU = [
+  { id: "pleiades", n: "Плеяды", k: "Рассеянное скопление «Семь сестёр»", N: 900, spread: 9, col: ["#bcd4ff", "#e3ecff", "#ffffff"], bright: 9, neb: "#6f95ff",
+    d: "Плеяды — это семья молодых голубых звёзд. Их видно на зимнем небе даже без телескопа: маленький ковшик из ярких точек.",
+    f: [["Расстояние", "около 440 световых лет"], ["Звёзд", "больше 1000"], ["Возраст", "около 100 млн лет"]],
+    w: "В Японии Плеяды называют «Субару» — и шесть звёздочек нарисованы на логотипе машин с таким названием." },
+  { id: "hyades", n: "Гиады", k: "Ближайшее к нам скопление", N: 500, spread: 14, col: ["#ffe3b0", "#fff4dc", "#ffcf8a"], bright: 5,
+    d: "Гиады похожи на букву V в созвездии Тельца. Это ближайшее к нам звёздное скопление.",
+    f: [["Расстояние", "около 150 световых лет"], ["Звёзд", "несколько сотен"], ["Возраст", "около 625 млн лет"]],
+    w: "Рядом с Гиадами на небе видна яркая оранжевая звезда Альдебаран — «глаз Тельца». Но она не из этой семьи, а гораздо ближе к нам." },
+  { id: "omega", n: "Омега Центавра", k: "Шаровое скопление — великан", N: 9000, spread: 5, glob: 1, col: ["#ffe6b8", "#fff6e0", "#ffd28f", "#ffffff"],
+    d: "Это огромный шар из миллионов старых звёзд. Они стоят так тесно, что в центре на небе было бы светло даже ночью.",
+    f: [["Расстояние", "около 17 000 световых лет"], ["Звёзд", "около 10 миллионов"], ["Возраст", "около 12 млрд лет"]],
+    w: "Возможно, Омега Центавра — это остаток маленькой галактики, которую когда-то «съел» наш Млечный Путь!" },
+  { id: "m13", n: "M13 в Геркулесе", k: "Шаровое скопление", N: 6000, spread: 4, glob: 1, col: ["#fff1d0", "#ffffff", "#ffd9a0"],
+    d: "M13 — одно из самых красивых шаровых скоплений северного неба. В нём сотни тысяч звёзд.",
+    f: [["Расстояние", "около 22 000 световых лет"], ["Звёзд", "несколько сотен тысяч"], ["Возраст", "около 12 млрд лет"]],
+    w: "В 1974 году люди отправили в сторону M13 радиопослание о Земле. Оно долетит туда только через 22 000 лет!" },
+];
+
+// ---------- текстуры (рисуем сами, без загрузки картинок) ----------
+const P = new Uint8Array(512); { const r = []; for (let i = 0; i < 256; i++) r[i] = i; let s = 7; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } for (let i = 0; i < 512; i++) P[i] = r[i & 255]; }
+const fade = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+function vn(x, y, z) {
+  const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), fx = fade(x - X), fy = fade(y - Y), fz = fade(z - Z);
+  const h = (i, j, k) => P[(P[(P[(X + i) & 255] + Y + j) & 255] + Z + k) & 255] / 255;
+  return lerp(lerp(lerp(h(0, 0, 0), h(1, 0, 0), fx), lerp(h(0, 1, 0), h(1, 1, 0), fx), fy), lerp(lerp(h(0, 0, 1), h(1, 0, 1), fx), lerp(h(0, 1, 1), h(1, 1, 1), fx), fy), fz);
+}
+const fbm = (x, y, z, o = 5) => { let v = 0, a = 0.5, f = 1; for (let i = 0; i < o; i++) { v += a * vn(x * f, y * f, z * f); f *= 2; a *= 0.5; } return v / (1 - Math.pow(0.5, o)); };
+const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+function paint(W, H, fn) {
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), im = g.createImageData(W, H), d = im.data;
+  for (let y = 0; y < H; y++) { const lat = (y / H - 0.5) * Math.PI; for (let x = 0; x < W; x++) { const lon = (x / W) * Math.PI * 2, cl = Math.cos(lat); const px = cl * Math.cos(lon), py = Math.sin(lat), pz = cl * Math.sin(lon); const [r, gg, b] = fn(px, py, pz, -lat); const i = (y * W + x) * 4; d[i] = r; d[i + 1] = gg; d[i + 2] = b; d[i + 3] = 255; } }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function bands(cols, warp, extra) {
+  const C = cols.map(hex);
+  return (x, y, z, lat) => { const n = fbm(x * 3, y * 3, z * 3, 4); let t = (lat / Math.PI + 0.5) * (C.length - 1) * 3 + (n - 0.5) * warp; t = ((t % (C.length - 1)) + (C.length - 1)) % (C.length - 1); const i = Math.floor(t); let c = mix(C[i], C[i + 1], fade(t - i)); return extra ? extra(c, x, y, z, lat) : c; };
+}
+const TEX = {
+  sun: () => paint(512, 256, (x, y, z) => { const n = fbm(x * 6, y * 6, z * 6, 5); return mix([255, 140, 20], [255, 236, 150], n); }),
+  rock: (b) => { const a = hex(b.c1), c = hex(b.c2); return paint(512, 256, (x, y, z) => { const n = fbm(x * 5, y * 5, z * 5, 6), cr = vn(x * 18, y * 18, z * 18); let k = mix(c, a, n); if (cr > 0.78) k = mix(k, c, 0.6); if (cr > 0.72 && cr < 0.76) k = mix(k, [230, 225, 215], 0.4); return k; }); },
+  venus: () => paint(512, 256, bands(["#c9a35e", "#e7cf8f", "#d9b46e", "#f0dca6", "#c99c55"], 5)),
+  mars: () => paint(512, 256, (x, y, z, lat) => { const n = fbm(x * 4, y * 4, z * 4, 6); let k = mix([140, 60, 30], [214, 110, 60], n); if (fbm(x * 2 + 9, y * 2, z * 2, 3) < 0.38) k = mix(k, [90, 45, 30], 0.5); if (Math.abs(lat) > 1.33 + (n - 0.5) * 0.2) k = [240, 236, 230]; return k; }),
+  earth: () => paint(1024, 512, (x, y, z, lat) => {
+    const h = fbm(x * 2.2 + 3, y * 2.2, z * 2.2 + 1, 6), ice = Math.abs(lat) > 1.36 + (h - 0.5) * 0.25;
+    if (ice) return [245, 248, 252];
+    if (h < 0.53) return mix([10, 40, 110], [30, 100, 180], Math.max(0, (h - 0.3) / 0.23));
+    const dry = fbm(x * 4, y * 4 + 5, z * 4, 4), e = (h - 0.53) / 0.3;
+    let k = Math.abs(lat) < 0.45 && dry > 0.55 ? [196, 168, 110] : mix([46, 120, 50], [96, 140, 60], dry);
+    return mix(k, [130, 110, 85], Math.min(1, e * 1.4));
+  }),
+  clouds: () => { const c = document.createElement("canvas"); c.width = 1024; c.height = 512; const g = c.getContext("2d"), im = g.createImageData(1024, 512), d = im.data;
+    for (let y = 0; y < 512; y++) { const lat = (y / 512 - 0.5) * Math.PI; for (let x = 0; x < 1024; x++) { const lon = (x / 1024) * Math.PI * 2, cl = Math.cos(lat); const n = fbm(cl * Math.cos(lon) * 3 + 7, Math.sin(lat) * 6, cl * Math.sin(lon) * 3, 5); const a = Math.max(0, Math.min(1, (n - 0.52) * 4)); const i = (y * 1024 + x) * 4; d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = a * 230; } }
+    g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; },
+  jupiter: () => paint(1024, 512, bands(["#d8c3a0", "#b07c55", "#efe2c8", "#a8683f", "#e2cfae", "#c49064", "#f2e6cf", "#b8835c"], 3, (c, x, y, z, lat) => { const dx = Math.atan2(z, x) - 0.6, dy = lat - 0.38; const e = (dx * dx) / 0.05 + (dy * dy) / 0.008; return e < 1 ? mix([196, 84, 52], c, e * e) : c; })),
+  saturn: () => paint(1024, 512, bands(["#e9d7a8", "#d4b77c", "#efe0b8", "#c9a86a", "#e3cc96"], 1.5)),
+  flat: (b) => { const a = hex(b.c1), c = hex(b.c2); return paint(256, 128, (x, y, z, lat) => mix(c, a, 0.5 + 0.5 * Math.cos(lat * 3) * 0.4 + (fbm(x * 3, y * 3, z * 3, 3) - 0.5) * 0.3)); },
+  neptune: () => paint(512, 256, bands(["#3355d8", "#4a72ec", "#2a46b8", "#5b86f0"], 2.5, (c, x, y, z, lat) => { const dx = Math.atan2(z, x) + 1.2, dy = lat + 0.35; return (dx * dx) / 0.04 + (dy * dy) / 0.01 < 1 ? mix(c, [20, 30, 90], 0.6) : c; })),
+};
+function ringTex() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 8; const g = c.getContext("2d");
+  for (let x = 0; x < 512; x++) { const t = x / 512, gap = t > 0.62 && t < 0.67 ? 0.05 : 1, n = 0.55 + 0.45 * Math.sin(t * 90) * Math.sin(t * 23 + 1); g.fillStyle = `rgba(${220 - t * 40},${200 - t * 50},${160 - t * 60},${(0.25 + 0.6 * n) * gap})`; g.fillRect(x, 0, 1, 8); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+// ---------- сцена ----------
+const stage = document.getElementById("stage"), labels = document.getElementById("labels");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.05, 4000);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.minDistance = 1.5; controls.maxDistance = 400;
+scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+{ // звёздный фон
+  const g = new THREE.BufferGeometry(), N = 4000, a = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, r = 900 + Math.random() * 600, s = Math.sqrt(1 - u * u); a.set([r * s * Math.cos(t), r * u, r * s * Math.sin(t)], i * 3); }
+  g.setAttribute("position", new THREE.BufferAttribute(a, 3)); scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false })));
+}
+function glow(color, size) {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, color); gr.addColorStop(0.25, color + "88"); gr.addColorStop(1, color + "00"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(size, size, 1); return s;
+}
+const world = new THREE.Group(); scene.add(world);
+let bodies = [], pickables = [], tick = null, showLabels = true, paused = false, speed = 1, focus = null, mode = "sun";
+const texCache = {};
+const tex = (k, b) => texCache[k + (b ? b.id : "")] || (texCache[k + (b ? b.id : "")] = TEX[k](b));
+const orbit = (r, col = 0x5d6080) => { const g = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 161 }, (_, i) => new THREE.Vector3(Math.cos((i / 160) * Math.PI * 2) * r, 0, Math.sin((i / 160) * Math.PI * 2) * r))); return new THREE.Line(g, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.45 })); };
+function clear() { world.clear(); bodies = []; pickables = []; labels.innerHTML = ""; focus = null; }
+function addBody(mesh, data, label) { mesh.userData = data; pickables.push(mesh); const sp = document.createElement("span"); sp.textContent = label; sp.onclick = () => select(data); labels.append(sp); bodies.push({ mesh, sp, data }); }
+
+function buildSun() {
+  clear(); camera.position.set(0, 38, 78); controls.target.set(0, 0, 0);
+  const light = new THREE.PointLight(0xffffff, 3.2, 0, 0); world.add(light);
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(SUN[0].r, 64, 32), new THREE.MeshBasicMaterial({ map: tex("sun") })); world.add(sun); sun.add(glow("#ffb347", 22)); addBody(sun, SUN[0], "Солнце");
+  const items = [];
+  for (const b of SUN.slice(1)) {
+    world.add(orbit(b.a));
+    const piv = new THREE.Group(); piv.rotation.y = Math.random() * Math.PI * 2; world.add(piv);
+    const holder = new THREE.Group(); holder.position.x = b.a; piv.add(holder);
+    const mat = new THREE.MeshStandardMaterial({ map: tex(b.tex, b.tex === "rock" || b.tex === "flat" ? b : null), roughness: 0.9, metalness: 0 });
+    const m = new THREE.Mesh(new THREE.SphereGeometry(b.r, 64, 32), mat); m.rotation.z = b.tilt || 0.4; holder.add(m);
+    if (b.tex === "earth") { const cl = new THREE.Mesh(new THREE.SphereGeometry(b.r * 1.02, 64, 32), new THREE.MeshStandardMaterial({ map: tex("clouds"), transparent: true, depthWrite: false })); m.add(cl); m.userData.cl = cl;
+      const atm = glow("#6fb6ff", b.r * 3.1); atm.material.opacity = 0.35; holder.add(atm); }
+    if (b.ring) { const rg = new THREE.RingGeometry(b.r * 1.3, b.r * 2.3, 128, 1), pos = rg.attributes.position, uv = rg.attributes.uv, v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); uv.setXY(i, (v.length() - b.r * 1.3) / (b.r * 1.0), 0.5); }
+      const ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ map: ringTex(), side: THREE.DoubleSide, transparent: true, depthWrite: false })); ring.rotation.x = -Math.PI / 2 + 0.47; holder.add(ring); }
+    if (b.moon) { const mp = new THREE.Group(); holder.add(mp); const mo = new THREE.Mesh(new THREE.SphereGeometry(0.27, 32, 16), new THREE.MeshStandardMaterial({ map: tex("rock", { id: "moon", c1: "#c9c6bf", c2: "#77746f" }), roughness: 1 })); mo.position.x = 2; mp.add(mo); addBody(mo, MOON, "Луна"); items.push({ piv: mp, p: 27, spin: null }); }
+    addBody(m, b, b.n); items.push({ piv, p: b.p, spin: m });
+  }
+  tick = (dt) => { sun.rotation.y += dt * 0.05; for (const it of items) { it.piv.rotation.y += (dt * speed * 2 * Math.PI * 6) / it.p; if (it.spin) { it.spin.rotation.y += dt * speed * 0.8; if (it.spin.userData.cl) it.spin.userData.cl.rotation.y += dt * speed * 0.15; } } };
+  chips(SUN.concat([MOON]));
+}
+function buildSystem(s) {
+  clear(); camera.position.set(0, 18, 34); controls.target.set(0, 0, 0);
+  const items = [];
+  world.add(new THREE.PointLight(0xffffff, 3, 0, 0));
+  const stars = s.stars || [[s.star, s.sr, 0]];
+  stars.forEach(([c, r, d], i) => { const piv = new THREE.Group(); world.add(piv); const st = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 24), new THREE.MeshBasicMaterial({ color: c })); st.position.x = i === 0 ? d * 0.25 : i === 1 ? -d * 0.75 : d; piv.add(st); st.add(glow(c, r * 6));
+    if (i === 2) { world.add(orbit(d, 0x80405a)); } if (stars.length > 1) items.push({ piv, p: i < 2 ? 40 : 400 });
+    addBody(st, s, i === 2 ? "Проксима" : s.stars ? ["Альфа Центавра A", "Альфа Центавра B"][i] : s.n); });
+  s.pl.forEach(([r, a, p, host], i) => { const center = host === 2 ? new THREE.Group() : world; if (host === 2) { const hp = bodies.find((b) => b.sp.textContent === "Проксима").mesh; hp.add(center); }
+    center.add(orbit(a)); const piv = new THREE.Group(); piv.rotation.y = i * 1.3; center.add(piv);
+    const hue = [0.06, 0.55, 0.1, 0.6, 0.02, 0.45, 0.12, 0.58][i % 8];
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(hue, 0.45, 0.55), roughness: 0.85 })); m.position.x = a; piv.add(m);
+    items.push({ piv, p: p * 3 }); pickables.push(m); m.userData = s; });
+  tick = (dt) => { for (const it of items) it.piv.rotation.y += (dt * speed * 2 * Math.PI * 6) / it.p; };
+  chips(SYS); select(s, true);
+}
+const NEB = [
+  { id: "orion", n: "Туманность Ориона", k: "Звёздная колыбель · M42", shape: "cloud", col: ["#ff6f9a", "#ff9fb8", "#8fb8ff", "#ffd3a0", "#b48cff"], N: 26000, R: 12, stars: 4,
+    d: "Огромное облако светящегося газа, где прямо сейчас рождаются тысячи звёзд. Его видно даже глазом — туманное пятнышко под «поясом» Ориона.",
+    f: [["Расстояние", "около 1300 световых лет"], ["Размер", "около 24 световых лет"], ["Где на небе", "созвездие Орион"]],
+    w: "В самом центре сияют четыре молодые звезды «Трапеции» — это они освещают всю туманность!" },
+  { id: "ring", n: "Туманность Кольцо", k: "Планетарная туманность · M57", shape: "ring", col: ["#7fd4ff", "#a6ffe0", "#ffd07a", "#ff7a5c"], N: 22000, R: 9, stars: 1,
+    d: "Звезда, похожая на наше Солнце, состарилась и сбросила свою оболочку. Получилось светящееся кольцо газа, а в центре осталась маленькая горячая звезда — белый карлик.",
+    f: [["Расстояние", "около 2300 световых лет"], ["Где на небе", "созвездие Лира"], ["Возраст", "несколько тысяч лет"]],
+    w: "Через много миллиардов лет наше Солнце тоже превратится в такое кольцо!" },
+  { id: "crab", n: "Крабовидная туманность", k: "Остаток взрыва звезды · M1", shape: "crab", col: ["#ff6a3d", "#ffb36b", "#7fb8ff", "#9fd0ff"], N: 22000, R: 10, pulsar: 1,
+    d: "В 1054 году китайские астрономы увидели «звезду-гостью» — она светила даже днём. Это взорвалась звезда, и её осколки до сих пор разлетаются во все стороны.",
+    f: [["Расстояние", "около 6500 световых лет"], ["Взрыв видели", "в 1054 году"], ["Где на небе", "созвездие Телец"]],
+    w: "В центре крутится пульсар — сверхплотная звезда размером с город. Она делает 30 оборотов в секунду!" },
+  { id: "pillars", n: "Столпы Творения", k: "Туманность Орёл · M16", shape: "pillars", col: ["#c9a36a", "#e8c48a", "#6fb5a8", "#8ecfff"], N: 24000, R: 10, stars: 6,
+    d: "Три огромных столба из газа и пыли. Внутри них, как в коконах, рождаются новые звёзды. Знаменитую фотографию сделал телескоп «Хаббл» в 1995 году.",
+    f: [["Расстояние", "около 6000 световых лет"], ["Высота столба", "около 4 световых лет"], ["Где на небе", "созвездие Змея"]],
+    w: "Свет от Столпов летит к нам 6000 лет — мы видим их такими, какими они были, когда на Земле строили первые города." },
+];
+function buildNebula(c) {
+  clear(); camera.position.set(0, 5, 30); controls.target.set(0, 0, 0);
+  const N = c.N, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), C = c.col.map((h) => new THREE.Color(h)), R = c.R;
+  const g = () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  for (let i = 0; i < N; i++) {
+    let x, y, z, k = Math.random();
+    if (c.shape === "ring") { const a = Math.random() * Math.PI * 2, r = R * (0.62 + Math.abs(g()) * 0.12); x = Math.cos(a) * r; y = Math.sin(a) * r * 0.85; z = g() * R * 0.22; k = Math.min(0.999, (r / R - 0.6) * 2.2); }
+    else if (c.shape === "crab") { const t = Math.random() * Math.PI * 2, u = Math.random() * 2 - 1, s = Math.sqrt(1 - u * u), f = Math.pow(Math.random(), 0.35) * (0.85 + 0.25 * Math.sin(t * 7 + u * 9)); x = R * 1.3 * f * s * Math.cos(t); y = R * 0.85 * f * u; z = R * 0.9 * f * s * Math.sin(t); k = f > 0.8 ? Math.random() * 0.5 : 0.5 + Math.random() * 0.5; }
+    else if (c.shape === "pillars") { const p = i % 3, base = [[-R * 0.55, -R * 0.2, 0, 1.0], [0.15 * R, -R * 0.35, -2, 0.6], [R * 0.6, -R * 0.45, 1, 0.45]][p], h = Math.random(); x = base[0] + g() * R * 0.11 * (1.2 - h * 0.5) + h * R * 0.12; y = base[1] + h * R * 1.5 * base[3]; z = base[2] + g() * R * 0.1; k = Math.random() < 0.8 ? Math.random() * 0.5 : 0.5 + Math.random() * 0.5; if (Math.random() < 0.25) { x = g() * R * 1.4; y = g() * R; z = -R * 0.6 + g() * 2; k = 0.6 + Math.random() * 0.39; } }
+    else { const a = Math.random() * Math.PI * 2, r = Math.pow(Math.random(), 0.6) * R * (0.7 + 0.5 * Math.sin(a * 3 + 1)); x = Math.cos(a) * r + g() * 1.5; y = Math.sin(a) * r * 0.7 + g() * 1.5; z = g() * R * 0.25; k = r / R; }
+    pos.set([x, y, z], i * 3); const cc = C[Math.min(C.length - 1, (k * C.length) | 0)], b = 0.55 + Math.random() * 0.45; col.set([cc.r * b, cc.g * b, cc.b * b], i * 3);
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const dot = document.createElement("canvas"); dot.width = dot.height = 64; const dg = dot.getContext("2d"), gr = dg.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "#ffffffcc"); gr.addColorStop(0.4, "#ffffff44"); gr.addColorStop(1, "#fff0"); dg.fillStyle = gr; dg.fillRect(0, 0, 64, 64);
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.55, map: new THREE.CanvasTexture(dot), vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending })); world.add(pts);
+  const haze = glow(c.col[0], R * 3.2); haze.material.opacity = 0.18; world.add(haze);
+  if (c.stars) for (let i = 0; i < c.stars; i++) { const st = glow("#ffffff", c.shape === "ring" ? 1.6 : 2.4); if (c.shape === "ring") st.position.set(0, 0, 0); else st.position.set(g() * 1.6, g() * 1.2, g() * 1.2); world.add(st); }
+  let pulsar = null; if (c.pulsar) { pulsar = glow("#cfe8ff", 2.2); world.add(pulsar); }
+  const bg = new Float32Array(1500 * 3); for (let i = 0; i < 1500; i++) bg.set([g() * 60, g() * 60, g() * 60], i * 3); const bgg = new THREE.BufferGeometry(); bgg.setAttribute("position", new THREE.BufferAttribute(bg, 3)); world.add(new THREE.Points(bgg, new THREE.PointsMaterial({ size: 0.12, color: 0xffffff, transparent: true, opacity: 0.6 })));
+  pickables.push(pts); pts.userData = c; let t = 0;
+  tick = (dt) => { t += dt; world.rotation.y += dt * speed * 0.04; if (pulsar) pulsar.material.opacity = 0.5 + 0.5 * Math.abs(Math.sin(t * 30 * Math.PI * 0.05)); };
+  chips(NEB); select(c, true);
+}
+function buildCluster(c) {
+  clear(); camera.position.set(0, 6, 34); controls.target.set(0, 0, 0);
+  const N = c.N, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), C = c.col.map((h) => new THREE.Color(h));
+  const g = () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  for (let i = 0; i < N; i++) { let r = c.glob ? Math.pow(Math.random(), 2.4) * c.spread * 3 : Math.abs(g()) * c.spread * 0.6, t = Math.random() * Math.PI * 2, u = Math.random() * 2 - 1, s = Math.sqrt(1 - u * u); pos.set([r * s * Math.cos(t), r * u, r * s * Math.sin(t)], i * 3); const k = C[(Math.random() * C.length) | 0]; col.set([k.r, k.g, k.b], i * 3); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const dot = document.createElement("canvas"); dot.width = dot.height = 64; const dg = dot.getContext("2d"), gr = dg.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "#fff"); gr.addColorStop(0.3, "#ffffffaa"); gr.addColorStop(1, "#fff0"); dg.fillStyle = gr; dg.fillRect(0, 0, 64, 64);
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: c.glob ? 0.35 : 0.5, map: new THREE.CanvasTexture(dot), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); world.add(pts);
+  if (c.glob) world.add(glow("#ffdca0", c.spread * 4));
+  if (c.bright) for (let i = 0; i < c.bright; i++) { const s = glow("#cfe0ff", 3 + Math.random() * 2.5); s.position.set(g() * c.spread * 0.7, g() * c.spread * 0.35, g() * c.spread * 0.5); world.add(s); }
+  if (c.neb) { const n = glow(c.neb, c.spread * 5); n.material.opacity = 0.25; world.add(n); }
+  pickables.push(pts); pts.userData = c;
+  tick = (dt) => { world.rotation.y += dt * speed * 0.05; };
+  chips(CLU); select(c, true);
+}
+
+// ---------- выбор, подписи, информация ----------
+const info = document.getElementById("info"), chipBox = document.getElementById("chips");
+function chips(list) { chipBox.innerHTML = list.map((b, i) => `<button type="button" data-i="${i}">${b.n}</button>`).join(""); chipBox.querySelectorAll("button").forEach((x) => (x.onclick = () => (mode === "sun" ? select(list[+x.dataset.i]) : mode === "sys" ? buildSystem(SYS[+x.dataset.i]) : mode === "neb" ? buildNebula(NEB[+x.dataset.i]) : buildCluster(CLU[+x.dataset.i])))); }
+function select(d, noFly) {
+  chipBox.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.textContent === d.n));
+  info.innerHTML = `<div>${d.img ? `<img class="ph" src="${d.img}" alt="${d.n} — фото">` : ""}<h2>${d.n}</h2><div class="kind">${d.k}</div><p>${d.d}</p><div class="wow">✨ <b>А знаешь ли ты?</b> ${d.w}</div><p style="margin-top:12px"><button class="btn" type="button" id="say">🔊 Расскажи, Жора</button></p></div><div class="facts">${d.f.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`;
+  document.getElementById("say").onclick = () => { if (!("speechSynthesis" in self)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(`${d.n}. ${d.d} А знаешь ли ты? ${d.w}`); u.lang = "ru-RU"; u.rate = 0.95; speechSynthesis.speak(u); };
+  if (noFly) return;
+  const b = bodies.find((x) => x.data === d); focus = b ? b.mesh : null;
+  if (!focus) return;
+  const r = d.r || 0.27; controls.minDistance = r * 1.6;
+  flyDist = Math.max(r * 4.5, 3);
+  // смотрим на освещённую сторону: камера между Солнцем и планетой, чуть сбоку и сверху
+  const wp = new THREE.Vector3(); focus.getWorldPosition(wp);
+  flyDir = wp.lengthSq() > 1 ? wp.clone().negate().normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.6).add(new THREE.Vector3(0, 0.35, 0)).normalize() : new THREE.Vector3(0, 0.4, 1).normalize();
+}
+let flyDist = 0, flyDir = new THREE.Vector3(0, 0.4, 1);
+const ray = new THREE.Raycaster(), mv = new THREE.Vector2(); let down = null;
+renderer.domElement.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
+renderer.domElement.addEventListener("pointerup", (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const rc = renderer.domElement.getBoundingClientRect(); mv.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+  ray.setFromCamera(mv, camera); ray.params.Points.threshold = 0.5; const hit = ray.intersectObjects(pickables, false)[0];
+  if (hit && hit.object.userData && hit.object.userData.n) select(hit.object.userData);
+});
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+const clock = new THREE.Clock(), tmp = new THREE.Vector3(), last = new THREE.Vector3();
+let lastFocus = null;
+function loop() {
+  const dt = Math.min(clock.getDelta(), 0.05), calm = document.documentElement.classList.contains("calm");
+  if (!paused && tick) tick(calm ? dt * 0.3 : dt);
+  if (focus) { focus.getWorldPosition(tmp); if (lastFocus !== focus) { last.copy(tmp); lastFocus = focus; } const delta = tmp.clone().sub(last); camera.position.add(delta); controls.target.add(delta); last.copy(tmp);
+    if (flyDist) { const goal = controls.target.clone().lerp(tmp, 0.12); controls.target.copy(goal); const want = tmp.clone().add(flyDir.clone().multiplyScalar(flyDist)); camera.position.lerp(want, 0.07); if (camera.position.distanceTo(want) < 0.05 && controls.target.distanceTo(tmp) < 0.05) flyDist = 0; } }
+  controls.update(); renderer.render(scene, camera);
+  if (showLabels) { const W = stage.clientWidth, H = stage.clientHeight; for (const b of bodies) { b.mesh.getWorldPosition(tmp); tmp.project(camera); const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1; b.sp.style.display = vis ? "" : "none"; if (vis) { b.sp.style.left = ((tmp.x + 1) / 2) * W + "px"; b.sp.style.top = ((1 - tmp.y) / 2) * H + "px"; } } }
+  requestAnimationFrame(loop);
+}
+loop();
+document.getElementById("pause").onclick = (e) => { paused = !paused; e.target.textContent = paused ? "▶ Дальше" : "⏸ Пауза"; };
+document.getElementById("spd").oninput = (e) => (speed = +e.target.value);
+document.getElementById("lbl").onclick = () => { showLabels = !showLabels; labels.style.display = showLabels ? "" : "none"; };
+document.getElementById("home").onclick = () => { focus = null; lastFocus = null; flyDist = 0; controls.minDistance = 1.5; if (mode === "sun") { camera.position.set(0, 38, 78); controls.target.set(0, 0, 0); } else { camera.position.set(0, 14, 34); controls.target.set(0, 0, 0); } };
+document.querySelectorAll("#modes button").forEach((b) => (b.onclick = () => {
+  mode = b.dataset.m; document.querySelectorAll("#modes button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  mode === "sun" ? (buildSun(), select(SUN[0], true)) : mode === "sys" ? buildSystem(SYS[0]) : mode === "neb" ? buildNebula(NEB[0]) : buildCluster(CLU[0]);
+}));
+buildSun(); select(SUN[0], true);
+
+// ---------- викторина ----------
+const QZ = [["Какая планета самая большая?", ["Юпитер", "Марс", "Земля"], 0], ["Какую планету называют красной?", ["Венера", "Марс", "Нептун"], 1], ["У какой планеты самые красивые кольца?", ["Меркурий", "Сатурн", "Земля"], 1], ["Какая планета лежит на боку?", ["Уран", "Юпитер", "Венера"], 0], ["Сколько планет в Солнечной системе?", ["7", "8", "10"], 1], ["Что светит само?", ["Луна", "Солнце", "Марс"], 1]];
+let qi = 0; const qz = document.getElementById("quiz");
+function quiz() { const [q, o, ok] = QZ[qi % QZ.length]; qz.innerHTML = `<h3>🚀 Вопрос от Жоры: ${q}</h3><div class="opts">${o.map((x, i) => `<button type="button" data-i="${i}">${x}</button>`).join("")}</div><p id="qr" aria-live="polite"></p>`;
+  qz.querySelectorAll(".opts button").forEach((b) => (b.onclick = () => { const r = +b.dataset.i === ok; qz.querySelectorAll(".opts button").forEach((x, i) => x.classList.add(i === ok ? "ok" : "no")); document.getElementById("qr").innerHTML = (r ? "🎉 Правильно! Ты настоящий космонавт!" : "Почти! Правильный ответ: <b>" + o[ok] + "</b>.") + ' <button class="btn" type="button" id="qn">Следующий вопрос →</button>'; document.getElementById("qn").onclick = () => { qi++; quiz(); }; })); }
+quiz();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script><script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+</body>
+</html>

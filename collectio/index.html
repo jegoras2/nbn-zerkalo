@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collectio Universum — определитель и каталог коллекции · Studio Factura</title>
+<meta name="description" content="Сфотографируйте монету, банкноту, орден, медаль, значок, марку, оружие или картину: программа определит предмет, расскажет историю и назовёт ориентировочную цену, а вы сохраните его в свой каталог со состоянием, ценой покупки и рыночной ценой в евро и долларах.">
+<script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
+<style>
+:root{--bg:#0e1424;--panel:#161e33;--line:#2a3554;--ink:#ecebe6;--mut:#9aa3bd;--gold:#e0b45c;--ok:#6fcf8c;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:50px}
+header{padding:16px max(16px,env(safe-area-inset-left,0px)) 6px;max-width:1300px;margin:0 auto}
+h1{margin:0;font-size:22px;letter-spacing:.4px}h1 b{color:var(--gold)}
+header p{margin:4px 0 0;color:var(--mut);font-size:13.5px;max-width:780px}
+main{max-width:1300px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.bar div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.bar b{display:block;font-size:17px;color:var(--gold);overflow-wrap:anywhere}.bar span{font-size:12px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0}
+.tools>*{min-width:0}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;background:#0f1730;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical;min-height:60px}
+label{display:block;color:var(--mut);font-size:12.5px;margin:9px 0 3px}
+.btn{border:1px solid var(--line);background:#1d2848;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--gold)}.btn.gold{background:var(--gold);color:#1b1405;border-color:var(--gold)}.btn.bad{color:var(--bad)}.btn[disabled]{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.it:hover{border-color:var(--gold)}
+.it img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#0b1020;display:block}
+.it .ph{aspect-ratio:4/3;display:grid;place-items:center;font-size:40px;background:#0b1020}
+.it .b{padding:8px 10px}.it b{font-size:14px;display:block;overflow-wrap:anywhere}
+.it small{color:var(--mut);display:block;font-size:12px}
+.it .p{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-top:4px}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.ov{position:fixed;inset:0;background:rgba(5,8,18,.8);display:none;overflow:auto;z-index:20;padding:16px max(16px,env(safe-area-inset-left,0px))}
+.ov.on{display:block}
+.md{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 18px}
+.md h2{margin:0 0 6px;font-size:17px;color:var(--gold)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.drop{border:1px dashed var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12.5px;color:var(--mut)}
+.drop img{width:100%;max-height:180px;object-fit:contain;border-radius:8px;display:block;margin-bottom:6px;background:#0b1020}
+.note{color:var(--mut);font-size:12.5px;margin:6px 0}
+.warn{background:#2a1e1e;border:1px solid #5a3535;color:#ffc9c4;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:8px 0}
+.ai{background:#111a32;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:13.5px}
+.ai h3{margin:0 0 4px;font-size:14px;color:var(--gold)}.ai p{margin:4px 0}.ai ul{margin:4px 0;padding-left:18px}
+.ai a{color:var(--gold)}
+.tg{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0;color:var(--mut)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+@media(max-width:700px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <h1><b>COLLECTIO</b> UNIVERSUM</h1>
+ <p>Сфотографируйте предмет: монету, банкноту, орден, медаль, значок, марку, оружие, картину. Программа определит, что это, расскажет историю и назовёт ориентир цены, а вы сохраните находку в свой каталог.</p>
+</header>
+<main>
+ <div class="bar" id="bar"></div>
+ <div class="tools">
+  <button class="btn gold" id="add">＋ Добавить по фото</button>
+  <div style="flex:1 1 180px"><label for="q">Поиск</label><input type="text" id="q" placeholder="название, страна, заметка"></div>
+  <div style="flex:0 1 170px"><label for="fc">Раздел</label><select id="fc"></select></div>
+  <div style="flex:0 1 170px"><label for="so">Порядок</label><select id="so"><option value="new">Сначала новые</option><option value="mv">Дороже на рынке</option><option value="gain">Больше выросли</option><option value="name">По названию</option></select></div>
+  <div style="flex:0 1 110px"><label for="rate">$ за 1 €</label><input type="number" id="rate" step="0.01" min="0.1"></div>
+ </div>
+ <div class="btns" style="margin:0 0 6px"><button class="btn" id="csv">Скачать таблицу (CSV)</button><button class="btn" id="exp">Сохранить копию каталога</button><button class="btn" id="imp">Открыть копию</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
+ <p class="note" id="msg"></p>
+ <div class="grid" id="grid"></div>
+ <div class="warn">Цены в программе ориентировочные: это знания модели о рынке, а не свежие торги и не оценка эксперта. Дорогие предметы (ордена, оружие, картины, редкие монеты) обязательно показывайте специалисту. Оружие и награды могут требовать лицензии и ограничений на вывоз в вашей стране.</div>
+</main>
+
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<canvas id="cv" hidden></canvas>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=['монета','банкнота','орден','медаль','значок','марка','оружие','картина','открытка','часы','другое'];
+const ICON={монета:'🪙',банкнота:'💶',орден:'🎖',медаль:'🏅',значок:'📍',марка:'✉️',оружие:'🗡',картина:'🖼',открытка:'💌',часы:'⌚',другое:'📦'};
+const CONDS=['идеальное','отличное','хорошее','среднее','плохое','не ясно'];
+const RARE=['обычный','нечастый','редкий','очень редкий','не ясно'];
+let items=[],mem=false,RATE=1.08;
+try{const r=parseFloat(localStorage.getItem('col-rate'));if(r>0)RATE=r}catch(e){}
+$('rate').value=RATE;
+$('rate').onchange=()=>{const r=parseFloat($('rate').value);if(r>0){RATE=r;try{localStorage.setItem('col-rate',r)}catch(e){}}render()};
+const fm=(n,c)=>(n==null||isNaN(n)?'—':Math.round(n).toLocaleString('ru-RU'))+' '+c;
+const toEUR=(v,cur)=>cur==='USD'?v/RATE:v;
+
+/* ---------- IndexedDB ---------- */
+let db=null;
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('collectio',1);r.onupgradeneeded=()=>r.result.createObjectStore('items',{keyPath:'id'});r.onsuccess=()=>{db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})}
+function dbAll(){return new Promise(res=>{if(!db)return res([]);const q=db.transaction('items').objectStore('items').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})}
+function dbPut(o){return new Promise(res=>{if(!db){mem=true;return res()}try{const t=db.transaction('items','readwrite');t.objectStore('items').put(o);t.oncomplete=res;t.onerror=()=>{mem=true;res()}}catch(e){mem=true;res()}})}
+function dbDel(id){return new Promise(res=>{if(!db)return res();const t=db.transaction('items','readwrite');t.objectStore('items').delete(id);t.oncomplete=res;t.onerror=res})}
+
+/* ---------- список ---------- */
+function marketEUR(i){return +i.market||0}
+function paidEUR(i){return i.paid>0?toEUR(+i.paid,i.paidCur):0}
+function render(){
+ const fcv=$('fc').value||'';
+ const fc=$('fc');const cur=fc.value;
+ fc.innerHTML='<option value="">Все разделы ('+items.length+')</option>'+CATS.filter(c=>items.some(i=>i.category===c)).map(c=>`<option value="${c}" ${c===cur?'selected':''}>${ICON[c]} ${c} (${items.filter(i=>i.category===c).length})</option>`).join('');
+ const q=$('q').value.trim().toLowerCase();
+ let L=items.filter(i=>(!fc.value||i.category===fc.value)&&(!q||[i.name,i.country,i.period,i.notes,i.source,i.loc,i.material].join(' ').toLowerCase().includes(q)));
+ const so=$('so').value;
+ L.sort((a,b)=>so==='mv'?marketEUR(b)-marketEUR(a):so==='gain'?(marketEUR(b)-paidEUR(b))-(marketEUR(a)-paidEUR(a)):so==='name'?String(a.name).localeCompare(String(b.name),'ru'):b.created-a.created);
+ const P=items.reduce((s,i)=>s+paidEUR(i),0),M=items.reduce((s,i)=>s+marketEUR(i),0),G=items.filter(i=>i.paid>0&&i.market>0).reduce((s,i)=>s+marketEUR(i)-paidEUR(i),0);
+ $('bar').innerHTML=`<div><b>${items.length}</b><span>предметов в каталоге</span></div><div><b>${fm(P,'€')}<br>${fm(P*RATE,'$')}</b><span>потрачено (где указано)</span></div><div><b>${fm(M,'€')}<br>${fm(M*RATE,'$')}</b><span>рыночная стоимость</span></div><div><b class="${G>=0?'up':'dn'}">${G>=0?'+':''}${fm(G,'€')}<br>${G>=0?'+':''}${fm(G*RATE,'$')}</b><span>разница по оценённым</span></div>`;
+ $('grid').innerHTML=L.length?L.map(i=>{const m=marketEUR(i),p=paidEUR(i),g=p>0&&m>0?m-p:null;return `<div class="it" data-id="${i.id}">${i.img?`<img src="${i.img}" alt="">`:`<div class="ph">${ICON[i.category]||'📦'}</div>`}<div class="b"><b>${esc(i.name||'Без названия')}</b><small>${ICON[i.category]||''} ${esc(i.category)}${i.country?' · '+esc(i.country):''}${i.period?' · '+esc(i.period):''}</small><small>Состояние: ${esc(i.condition||'—')}</small><div class="p"><span>Рынок: ${m?fm(m,'€'):'—'}</span><span>Куплено: ${i.paid>0?fm(i.paid,i.paidCur==='USD'?'$':'€'):'—'}</span></div>${g!=null?`<small class="${g>=0?'up':'dn'}">${g>=0?'+':''}${fm(g,'€')} / ${g>=0?'+':''}${fm(g*RATE,'$')}</small>`:''}</div></div>`}).join(''):`<p class="note">${items.length?'Ничего не найдено.':'Каталог пока пуст. Нажмите «Добавить по фото», сфотографируйте первый предмет коллекции.'}</p>`;
+ $('grid').querySelectorAll('.it').forEach(d=>d.onclick=()=>edit(items.find(i=>i.id===d.dataset.id)));
+ $('msg').textContent=mem?'Браузер не даёт сохранять на этом устройстве: каталог живёт только пока страница открыта. Сохраните копию каталога.':'';
+}
+['q','fc','so'].forEach(i=>$(i).oninput=render);
+
+/* ---------- фото ---------- */
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+function scaled(im,w,q){const k=Math.min(1,w/Math.max(im.width,im.height)),c=$('cv');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+
+/* ---------- окно предмета ---------- */
+let cur=null,ph=[null,null];
+function sel(arr,v){return arr.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')}
+function edit(it){
+ cur=it?{...it}:{id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),category:'монета',condition:'не ясно',paidCur:'EUR',paid:0,market:0,name:'',img:'',img2:'',acq:new Date().toISOString().slice(0,10)};
+ ph=[cur.img||null,cur.img2||null];
+ const m=$('md');
+ m.innerHTML=`<h2>${it?'Предмет каталога':'Новый предмет'}</h2>
+ <div class="ph2"><div class="drop" id="d0">${ph[0]?`<img src="${ph[0]}" alt="">`:''}<label style="margin:0;cursor:pointer">📷 Лицевая сторона<input type="file" accept="image/*" id="f0" style="display:none"></label></div><div class="drop" id="d1">${ph[1]?`<img src="${ph[1]}" alt="">`:''}<label style="margin:0;cursor:pointer">📷 Оборот (если есть)<input type="file" accept="image/*" id="f1" style="display:none"></label></div></div>
+ <div class="btns"><button class="btn gold" id="idf">Определить по фото</button></div>
+ <p class="note" id="ist">Снимайте при дневном свете на ровном фоне, ближе и без бликов, обе стороны. Лучшее определение получается по двум фото.</p>
+ <div id="ai"></div>
+ <label for="n">Название</label><input type="text" id="n" value="${esc(cur.name)}" maxlength="120">
+ <div class="row3"><div><label for="c">Раздел</label><select id="c">${sel(CATS,cur.category)}</select></div><div><label for="co">Страна</label><input type="text" id="co" value="${esc(cur.country||'')}"></div><div><label for="pe">Год или эпоха</label><input type="text" id="pe" value="${esc(cur.period||'')}"></div></div>
+ <div class="row3"><div><label for="ma">Материал</label><input type="text" id="ma" value="${esc(cur.material||'')}"></div><div><label for="cd">Состояние</label><select id="cd">${sel(CONDS,cur.condition)}</select></div><div><label for="ra">Редкость</label><select id="ra">${sel(RARE,cur.rarity||'не ясно')}</select></div></div>
+ <label for="cn">Описание состояния</label><input type="text" id="cn" value="${esc(cur.condNote||'')}" placeholder="потёртости, царапины, сколы">
+ <div class="row2"><div><label for="pd">Сколько заплатил</label><div class="row2" style="gap:4px"><input type="number" id="pd" step="0.01" min="0" value="${cur.paid||''}"><select id="pc"><option value="EUR" ${cur.paidCur!=='USD'?'selected':''}>€ евро</option><option value="USD" ${cur.paidCur==='USD'?'selected':''}>$ доллары</option></select></div></div>
+ <div><label for="mk">Рыночная стоимость, €</label><input type="number" id="mk" step="1" min="0" value="${cur.market||''}"><p class="note" id="mku" style="margin:2px 0 0"></p></div></div>
+ <div class="row2"><div><label for="aq">Дата приобретения</label><input type="date" id="aq" value="${esc(cur.acq||'')}"></div><div><label for="so2">Где и у кого куплено</label><input type="text" id="so2" value="${esc(cur.source||'')}"></div></div>
+ <label for="lo">Где хранится</label><input type="text" id="lo" value="${esc(cur.loc||'')}">
+ <label for="hi">История предмета</label><textarea id="hi">${esc(cur.history||'')}</textarea>
+ <label for="no">Заметки</label><textarea id="no">${esc(cur.notes||'')}</textarea>
+ <div class="btns"><button class="btn gold" id="sv">Сохранить в каталог</button><button class="btn" id="cl">Закрыть</button>${it?'<button class="btn bad" id="dl" style="margin-left:auto">Удалить</button>':''}</div>`;
+ $('ov').classList.add('on');$('ov').scrollTop=0;
+ if(cur.ai)showAI(cur.ai);
+ const mku=()=>{const v=parseFloat($('mk').value);$('mku').textContent=v>0?'≈ '+fm(v*RATE,'$'):''};mku();$('mk').oninput=mku;
+ [0,1].forEach(k=>$('f'+k).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const im=await loadImg(f);ph[k]=scaled(im,1024,.82);const d=$('d'+k);let t=d.querySelector('img');if(!t){t=document.createElement('img');d.prepend(t)}t.src=ph[k]}catch(x){$('ist').textContent='Не получилось открыть фото.'}});
+ $('idf').onclick=identify;$('cl').onclick=close;
+ $('sv').onclick=save;
+ if(it){let armed=false;$('dl').onclick=async()=>{if(!armed){armed=true;$('dl').textContent='Точно удалить? Нажмите ещё раз';return}await dbDel(cur.id);items=items.filter(x=>x.id!==cur.id);close();render()}}
+}
+function close(){$('ov').classList.remove('on')}
+$('ov').onclick=e=>{if(e.target===$('ov'))close()};
+function thumbOf(d){return new Promise(res=>{if(!d)return res('');const im=new Image();im.onload=()=>res(scaled(im,640,.72));im.onerror=()=>res('');im.src=d})}
+async function save(){
+ const g=id=>$(id).value;
+ const o={...cur,name:g('n').trim()||'Без названия',category:g('c'),country:g('co').trim(),period:g('pe').trim(),material:g('ma').trim(),condition:g('cd'),rarity:g('ra'),condNote:g('cn').trim(),paid:parseFloat(g('pd'))||0,paidCur:g('pc'),market:parseFloat(g('mk'))||0,acq:g('aq'),source:g('so2').trim(),loc:g('lo').trim(),history:g('hi').trim(),notes:g('no').trim()};
+ o.img=await thumbOf(ph[0]);o.img2=await thumbOf(ph[1]);
+ await dbPut(o);const i=items.findIndex(x=>x.id===o.id);if(i<0)items.push(o);else items[i]=o;
+ close();render();
+}
+
+/* ---------- определение ---------- */
+function showAI(a){
+ const lnk=q=>encodeURIComponent(q);
+ const nm=a.name||'';
+ const links=[`<a href="https://www.ebay.com/sch/i.html?_nkw=${lnk(nm)}&LH_Sold=1&LH_Complete=1" target="_blank" rel="noopener">Проданные лоты на eBay</a>`,`<a href="https://www.google.com/search?tbm=isch&q=${lnk(nm)}" target="_blank" rel="noopener">Похожие картинки</a>`];
+ if(/монета|банкнота/.test(a.category))links.push(`<a href="https://en.numista.com/catalogue/index.php?r=${lnk(nm)}" target="_blank" rel="noopener">Каталог Numista</a>`);
+ $('ai').innerHTML=`<div class="ai"><h3>Что определила программа (уверенность ${a.confidence||0}%)</h3><p><b>${esc(a.name)}</b>${a.country?' · '+esc(a.country):''}${a.period?' · '+esc(a.period):''}</p><p>${esc(a.description||'')}</p>${a.est_high>0?`<p><b>Ориентир цены: ${fm(a.est_low,'€')} – ${fm(a.est_high,'€')}</b> (≈ ${fm(a.est_low*RATE,'$')} – ${fm(a.est_high*RATE,'$')})</p>`:'<p>Цену по фото назвать нельзя.</p>'}<p class="note">${esc(a.price_note||'')}</p><p>Риск подделки: <b>${esc(a.fake_risk||'не ясно')}</b></p>${(a.check&&a.check.length)?'<p>Что проверить:</p><ul>'+a.check.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}${a.where?`<p>Где оценить: ${esc(a.where)}</p>`:''}<p>${links.join(' · ')}</p></div>`;
+}
+async function identify(){
+ if(!ph[0]&&!ph[1]){$('ist').textContent='Сначала добавьте фото.';return}
+ $('idf').disabled=true;$('ist').textContent='Рассматриваю предмет… обычно 10–20 секунд.';
+ try{
+  const imgs=[];
+  for(const d of ph){if(!d)continue;const im=await new Promise((r,j)=>{const x=new Image();x.onload=()=>r(x);x.onerror=j;x.src=d});imgs.push(scaled(im,1024,.8).split(',')[1])}
+  const hint=$('c').value,nt=$('no').value.trim().slice(0,300);
+  const msg=`Определи предмет коллекции по фото. Раздел, который я предполагаю: ${hint}.${nt?' Мои заметки: '+nt:''}${$('n').value.trim()?' Предполагаемое название: '+$('n').value.trim().slice(0,100)+'.':''}`.slice(0,1190);
+  const r=await fetch('/api/shurik',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:'collect',page:'/nbn-zerkalo/collectio/',messages:[{role:'user',content:msg}],images:imgs})});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok){$('ist').textContent=d.text||'Не получилось. Попробуйте ещё раз чуть позже.';$('idf').disabled=false;return}
+  let a=null;try{const t=(d.text||'').trim(),m=t.match(/\{[\s\S]*\}/);a=JSON.parse(m?m[0]:t)}catch(e){}
+  if(!a){$('ist').textContent=(d.text||'Ответ не разобрать, попробуйте переснять фото ближе.').slice(0,300);$('idf').disabled=false;return}
+  const num=v=>Math.max(0,+v||0);a.est_low=num(a.est_low);a.est_high=num(a.est_high);a.confidence=Math.max(0,Math.min(100,+a.confidence||0));
+  cur.ai=a;showAI(a);
+  const set=(id,v)=>{if(v!=null&&v!=='')$(id).value=v};
+  set('n',a.name);if(CATS.includes(a.category))$('c').value=a.category;set('co',a.country);set('pe',a.period);set('ma',a.material);
+  if(CONDS.includes(a.condition))$('cd').value=a.condition;if(RARE.includes(a.rarity))$('ra').value=a.rarity;set('cn',a.condition_note);
+  const h=[a.history,a.where?'':''].filter(Boolean).join(' ');if(h&&!$('hi').value)$('hi').value=h;
+  if(a.est_high>0&&!(parseFloat($('mk').value)>0)){$('mk').value=Math.round((a.est_low+a.est_high)/2);$('mk').dispatchEvent(new Event('input'))}
+  $('ist').textContent='Готово. Проверьте поля, поправьте и сохраните в каталог.';
+ }catch(e){$('ist').textContent='Что-то пошло не так. Попробуйте ещё раз.'}
+ $('idf').disabled=false;
+}
+$('add').onclick=()=>edit(null);
+
+/* ---------- выгрузка ---------- */
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('csv').onclick=()=>{
+ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const H=['Название','Раздел','Страна','Год','Материал','Состояние','Редкость','Куплено','Валюта покупки','Куплено, €','Рынок, €','Рынок, $','Дата покупки','Где куплено','Где хранится','Заметки'];
+ const rows=items.map(i=>[i.name,i.category,i.country,i.period,i.material,i.condition,i.rarity,i.paid||'',i.paidCur,Math.round(paidEUR(i)),Math.round(marketEUR(i)),Math.round(marketEUR(i)*RATE),i.acq,i.source,i.loc,i.notes]);
+ dl('kollekciya.csv',new Blob(['﻿'+[H,...rows].map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}));
+};
+$('exp').onclick=()=>dl('kollekciya-kopiya.json',new Blob([JSON.stringify({v:1,rate:RATE,items})],{type:'application/json'}));
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.items))throw 0;let n=0;
+  for(const o of d.items){if(!o||!o.id)continue;await dbPut(o);const i=items.findIndex(x=>x.id===o.id);if(i<0)items.push(o);else items[i]=o;n++}
+  $('msg').textContent='Загружено предметов: '+n+'.';render()}
+ catch(x){$('msg').textContent='Не получилось открыть копию. Нужен файл, сохранённый в этой программе.'}
+};
+(async()=>{const ok=await openDB();if(!ok)mem=true;items=await dbAll();render()})();
+</script>
+<style>.sfx{max-width:1200px;margin:24px auto 0;padding:0 16px}.sfx h2{font-size:15px;color:#e0b45c;margin:0 0 8px}.sfx div{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.sfx a{display:block;background:#161e33;border:1px solid #2a3554;border-radius:10px;padding:9px 12px;color:#ecebe6;text-decoration:none;font-size:14px}.sfx a:hover{border-color:#e0b45c}.sfx small{display:block;color:#9aa3bd;font-size:12px}</style>
+<nav class="sfx" aria-label="Другие программы студии"><h2>Другие программы Studio Factura</h2><div>
+<a href="/nbn-zerkalo/vehiculorum/">🚕 Реклама на транспорте в 3D<small>Vehiculorum</small></a>
+<a href="/nbn-zerkalo/arbitrium/">⚽ Разбор матча по видео<small>Arbitrium</small></a>
+<a href="/nbn-zerkalo/collectio/">🪙 Каталог коллекции по фото<small>Collectio</small></a>
+<a href="/nbn-zerkalo/gestus/">🤟 Переводчик жестов<small>Gestus</small></a>
+<a href="/nbn-zerkalo/talentus/">🌟 Поиск и рост талантов<small>Talentus</small></a>
+<a href="/nbn-zerkalo/zhorik/">🎙 Жорик — голосовой помощник<small>приложение для Android</small></a>
+<a href="/safe/">🔐 Сейф с семью печатями<small>документы и пароли</small></a>
+<a href="/nbn-zerkalo/lyalya/">💛 Шурик и Ляля<small>друзья и помощники</small></a>
+<a href="/nbn-zerkalo/">🏠 Весь сайт студии<small>studiofactura.com</small></a>
+</div></nav>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script><script src="/nbn-zerkalo/sf-ai-note.js?v=2" defer></script></body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html><html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказ такси и доставки</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/taxi/tx.css?v=1"><link rel="icon" href="/nbn-zerkalo/img/taksi/app-icon-512.png">
+</head><body><main class="w">
+<div id="lb"></div>
+<h1 id="pn">🚕</h1><p class="mut" id="pinfo"></p>
+
+<section id="form" class="c">
+  <div class="tabs" id="kinds"></div>
+  <label><span id="lFrom"></span><input id="from" autocomplete="street-address"></label>
+  <button type="button" class="btn l" id="here"></button>
+  <label><span id="lTo"></span><input id="to"></label>
+  <div id="rideX"><label class="ck"><input type="checkbox" id="seat"><span id="lSeat"></span></label><label class="ck"><input type="checkbox" id="cage"><span id="lCage"></span></label></div>
+  <div id="delX" class="row" hidden><label><span id="lKg"></span><input id="kg" type="number" min="0" max="30" step="0.5"></label><label><span id="lCm"></span><input id="cm" type="number" min="0" max="80"></label></div>
+  <div id="carX" hidden class="row">
+    <label><span id="lCar"></span><select id="ccar"><option value="kablukas">Каблук / Caddy</option><option value="furgon">Фургон</option><option value="gazel">«Газель» / 3,5 т</option><option value="bortas">С бортом</option></select></label>
+    <label><span id="lMov"></span><input id="mov" type="number" min="0" max="6" value="0"></label>
+    <label><span id="lFl"></span><input id="fl" type="number" min="0" max="40" value="0"></label>
+    <label class="ck"><input type="checkbox" id="lift"><span id="lLift"></span></label>
+    <label style="flex-basis:100%"><span id="lWhat"></span><input id="what"></label>
+  </div>
+  <div class="row"><label><span id="lName"></span><input id="nm" autocomplete="name"></label><label><span id="lPh"></span><input id="ph" type="tel" autocomplete="tel"></label></div>
+  <label><span id="lNotes"></span><input id="nt"></label>
+  <button type="button" class="btn" id="go"></button>
+  <p class="mut" id="err" style="color:#ff8a95"></p>
+</section>
+
+<section id="wait" class="c" hidden>
+  <h2 id="wh"></h2><p class="mut" id="wroute"></p>
+  <div id="offers" style="display:grid;gap:8px"></div>
+  <button type="button" class="btn l" id="cancel"></button>
+</section>
+</main>
+<script src="/taxi/tx.js?v=1"></script>
+<script>
+const {t,api,esc}=TX;const $=i=>document.getElementById(i);
+$("lb").innerHTML=TX.langBar();
+const P=new URLSearchParams(location.search).get("park")||"demo";let kind="ride",F=null,cur=null;
+try{cur=JSON.parse(localStorage.getItem("tx-order-"+P)||"null")}catch{}
+for(const[k,i]of[["lFrom","from"],["lTo","to"],["lSeat","seat"],["lCage","cage"],["lKg","kg"],["lCm","cm"],["lCar","car_kind"],["lMov","movers"],["lFl","floor"],["lLift","lift"],["lWhat","what"],["lName","name"],["lPh","phone"],["lNotes","notes"]])$(k).textContent=t(i);
+$("here").textContent=t("here");$("go").textContent=t("order");$("cancel").textContent=t("cancel");
+$("kinds").innerHTML=["ride","delivery","cargo"].map(k=>`<button type="button" data-k="${k}">${{ride:"🚕",delivery:"📦",cargo:"🚚"}[k]} ${t(k)}</button>`).join("");
+const setKind=k=>{kind=k;document.querySelectorAll("#kinds button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("rideX").hidden=k!=="ride";$("delX").hidden=k!=="delivery";$("carX").hidden=k!=="cargo"};
+document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>setKind(b.dataset.k));setKind("ride");
+api("park_info",null,{},"&park="+encodeURIComponent(P)).then(j=>{if(j.park){$("pn").textContent="🚕 "+j.park.name;$("pinfo").textContent=(j.park.city||"")+(j.online?" · 🟢 "+j.online+" "+t("online").toLowerCase():"")+(j.park.phone?" · ☎ "+j.park.phone:"")}else{$("pn").textContent="🚕";$("pinfo").textContent="Служба не найдена / Service not found"}});
+$("here").onclick=async()=>{$("here").disabled=true;F=await TX.where();$("here").disabled=false;if(F){$("from").value=$("from").value||"📍 "+F.lat.toFixed(5)+", "+F.lng.toFixed(5)}};
+$("go").onclick=async()=>{$("err").textContent="";const from=$("from").value.trim(),to=$("to").value.trim();if(!from||!to){$("err").textContent=t("from")+" / "+t("to")+"?";return}
+  $("go").disabled=true;let A=F;if(!A&&!from.startsWith("📍"))A=await TX.geocode(from);const B=await TX.geocode(to);
+  const body={park:P,kind,from,to,flat:A?.lat,flng:A?.lng,tlat:B?.lat,tlng:B?.lng,name:$("nm").value,phone:$("ph").value,notes:$("nt").value,seat:$("seat").checked,cage:$("cage").checked,kg:$("kg").value,cm:$("cm").value,cargo:{car:$("ccar").value,movers:$("mov").value,floor:$("fl").value,lift:$("lift").checked,what:$("what").value}};
+  const j=await api("order_new",body);$("go").disabled=false;
+  if(j.error==="too_big"){$("err").textContent=t("too_big");return}if(!j.ok){$("err").textContent="Ошибка: "+j.error;return}
+  cur={id:j.id,key:j.key};try{localStorage.setItem("tx-order-"+P,JSON.stringify(cur))}catch{}show()};
+$("cancel").onclick=async()=>{if(cur)await api("cl_cancel",cur);done()};
+const done=()=>{try{localStorage.removeItem("tx-order-"+P)}catch{};cur=null;$("form").hidden=false;$("wait").hidden=true};
+let tm=0;async function show(){$("form").hidden=true;$("wait").hidden=false;clearTimeout(tm);if(!cur)return;
+  const j=await api("cl_get",null,{},`&id=${cur.id}&key=${cur.key}`);if(j.error){done();return}
+  const o=j.order;$("wroute").textContent=o.from+" → "+o.to;
+  const st=o.status;$("cancel").hidden=!["open","assigned"].includes(st);
+  if(st==="open"){$("wh").textContent=j.offers.length?t("offers"):t("waiting");
+    $("offers").innerHTML=j.offers.map(d=>`<div class="of">${d.photo?`<img src="${d.photo}" alt="">`:'<div class="ph">🙂</div>'}<div><b>${esc(d.name)}</b>${d.verified?' <span class="tag g">✓</span>':""}<br><span class="mut">${esc(d.car||"")} · ${t(d.cls)}${d.rating?" · ⭐ "+d.rating+" ("+d.trips+")":""}</span><br>${d.seat?'<span class="tag y">👶</span>':""}${d.cage?'<span class="tag y">🐾</span>':""}${d.price?'<span class="tag">€ '+d.price+"</span>":""}</div><div><div class="eta">${d.eta}<small>${t("min")}</small></div><button type="button" class="btn g" data-d="${d.id}" style="padding:9px 12px;margin-top:6px">${t("choose")}</button></div></div>`).join("");
+    $("offers").querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{b.disabled=true;await api("cl_choose",{...cur,driver_id:+b.dataset.d});show()})}
+  else{const d=j.driver;$("wh").textContent=t(st)+(st==="assigned"&&o.eta?" · ~"+o.eta+" "+t("min"):"");
+    let h=d?`<div class="of">${d.photo?`<img src="${d.photo}" alt="">`:'<div class="ph">🙂</div>'}<div><b>${esc(d.name)}</b><br><span class="mut">${esc(d.car||"")} ${esc(d.plate||"")}${d.km!=null&&st==="assigned"?" · "+d.km.toFixed(1)+" км":""}</span></div><div>${d.lat?`<a href="${TX.map(d.lat,d.lng)}" target="_blank" rel="noopener">🗺</a>`:""}</div></div>`:"";
+    if(["assigned","arrived"].includes(st))h+=`<button type="button" class="btn r" id="wrong">${t("wrong")}</button>`;
+    if(st==="done"&&!o.stars)h+=`<h2>${t("rate")}</h2><div class="etas">${[1,2,3,4,5].map(s=>`<button type="button" data-s="${s}">${"⭐".repeat(1)}${s}</button>`).join("")}</div>`.replace('grid-template-columns:repeat(4','');
+    if(st==="done"&&o.stars)h+=`<p class="big">${t("thanks")} ⭐${o.stars}</p><button type="button" class="btn" id="new">${t("order")}</button>`;
+    if(st==="cancelled")h+=`<button type="button" class="btn" id="new">${t("order")}</button>`;
+    $("offers").innerHTML=h;
+    $("wrong")&&($("wrong").onclick=async()=>{await api("cl_wrong",cur);show()});
+    $("offers").querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{await api("cl_rate",{...cur,stars:+b.dataset.s});show()});
+    $("new")&&($("new").onclick=done);
+    if(["done","cancelled"].includes(st)&&(o.stars||st==="cancelled"))return}
+  tm=setTimeout(show,4000)}
+if(cur)show();
+</script><script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body></html>

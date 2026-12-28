@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проекты Вселенной — Studio Factura</title>
+<meta name="description" content="Все проекты Studio Factura по папкам: у каждого своя шахматная фигура, чтобы легко найти и запомнить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root {
+  --bg: #f4f1ea; --panel: #ffffff; --ink: #1f1d1a; --muted: #6c675f; --line: #e2dccf;
+  --stage: #1a1a2e; --stage-2: #2a2747; --accent: #e8a33a; --red: #d9412b;
+  --f-display: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #12131a; --panel: #1b1d27; --ink: #f1efe9; --muted: #a7a3b4; --line: #2c2f3d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #12131a; --panel: #1b1d27; --ink: #f1efe9; --muted: #a7a3b4; --line: #2c2f3d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--f-body); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 12px 16px 48px; display: grid; gap: 18px; }
+.top a { color: var(--red); text-decoration: none; font-weight: 800; font-size: .9rem; }
+h1 { margin: 0; font: 800 clamp(1.9rem, 5.5vw, 3rem)/1.02 var(--f-display); text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px #0002; }
+.pic { height: 200px; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 15%, var(--stage-2), var(--stage)); position: relative; }
+.pic img { height: 180px; width: auto; object-fit: contain; filter: drop-shadow(0 8px 14px #0007); }
+.pic.logo { padding: 0; background: #0a1640; overflow: hidden; }
+.pic.logo img { height: 200px; width: 100%; object-fit: contain; filter: none; }
+.pic .soon { color: #fffc; font: 800 1rem/1.3 var(--f-display); text-align: center; padding: 0 16px; }
+.tag { position: absolute; left: 10px; top: 10px; background: var(--accent); color: #2a1a00; font-weight: 800; font-size: .72rem; padding: 4px 9px; border-radius: 999px; }
+.body { padding: 14px; display: grid; gap: 4px; align-content: start; }
+.body h2 { margin: 0; font: 800 1.15rem/1.2 var(--f-display); }
+.body .fig { font-size: .8rem; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: .08em; }
+.body p { margin: 0; color: var(--muted); font-size: .92rem; }
+.voice { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line)); border-radius: 18px; padding: 14px 16px; }
+.voice .mic { font-size: 2.4rem; text-align: center; }
+.voice h2 { margin: 0 0 2px; font: 800 1.2rem/1.2 var(--f-display); }
+.voice p { margin: 0; color: var(--muted); }
+.note { color: var(--muted); font-size: .9rem; max-width: 70ch; }
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></nav>
+  <header>
+    <h1>Проекты Вселенной</h1>
+    <p class="lead">Порядок на столе — порядок в голове. У каждого проекта своя шахматная фигура: увидели фигуру — сразу знаете, куда попали.</p>
+  </header>
+
+  <section class="voice"><span class="mic" aria-hidden="true">👧</span><div><h2>Зачем всё это</h2><p>Я делаю этот сайт для того, чтобы моя трёхлетняя внучка погрузилась во Вселенную знаний и смогла стать экспертом во всех областях. — Yehor Bolotin</p></div></section>
+  <section class="voice"><span class="mic" aria-hidden="true">🎙</span><div><h2>Говорите — а ИР сделает</h2><p>Все эти проекты созданы не за клавиатурой. Не сидишь, не печатаешь с ошибками — наговорил задачу голосом, и ИР всё взял и сделал. Попробуйте сами: кнопка 🎙 есть в чате с Жорой и в редакторах.</p></div></section>
+
+  <main class="grid">
+    <a class="card" href="/creation/">
+      <div class="pic"><span class="tag">Клип + материалы</span><img src="/nbn-zerkalo/img/disc-notes.webp" alt="Золотая пластинка из нот" loading="lazy" style="object-fit:contain;background:#0b0a14"></div>
+      <div class="body"><span class="fig">Нотка</span><h2>Как создавалось «Сотворение Мира»</h2><p>Идея, музыка в Suno, сцены, монтаж и релиз — со всеми задумками. Есть рождественская версия!</p></div>
+    </a>
+    <a class="card" href="/nbn-zerkalo/figurki/">
+      <div class="pic"><span class="tag">Мультфильм</span><img src="/nbn-zerkalo/figurki/thumbs/zhora.webp" alt="Фигура «Просто Жора»" loading="lazy"></div>
+      <div class="body"><span class="fig">Просто Жора</span><h2>Жора не жмот</h2><p>Смешной мультфильм о банке мёда, майке с надписью и двух красных буквах «НЕ».</p></div>
+    </a>
+    <a class="card" href="/nbn-zerkalo/figurki/">
+      <div class="pic"><span class="tag">Песня</span><img src="/nbn-zerkalo/figurki/thumbs/notka.webp" alt="Фигура «Нотка — душа музыки»" loading="lazy"></div>
+      <div class="body"><span class="fig">Нотка</span><h2>От нотки к нотке</h2><p>Песня о том, как меняться к лучшему маленькими шагами. На русском и английском.</p></div>
+    </a>
+    <a class="card" href="/nbn-zerkalo/figurki/">
+      <div class="pic"><span class="tag">Игра</span><img src="/nbn-zerkalo/figurki/thumbs/korol.webp" alt="Фигура «Король Жора»" loading="lazy"></div>
+      <div class="body"><span class="fig">Король Жора</span><h2>Шахматы Жизни</h2><p>Пусть все битвы будут только на шахматной доске. Армии героев всех эпох в 3D.</p></div>
+    </a>
+    <a class="card" href="/peoples-chess/">
+      <div class="pic"><span class="tag">Конкурс</span><img src="/nbn-zerkalo/figurki/thumbs/queen.webp" alt="Фигура «Светлая королева»" loading="lazy"></div>
+      <div class="body"><span class="fig">Светлая королева</span><h2>Шахматы народов мира</h2><p>Загружайте своих шахматных героев и голосуйте за лучших.</p></div>
+    </a>
+    <a class="card" href="/nbn-zerkalo/figurki/">
+      <div class="pic"><span class="tag">Уроки</span><img src="/nbn-zerkalo/figurki/thumbs/reader.webp" alt="Фигура «Дама с книгой»" loading="lazy"></div>
+      <div class="body"><span class="fig">Дама с книгой</span><h2>Вселенная моды</h2><p>История моды через королей и королев. «Какой образ настоящий?» — найдите ошибку!</p></div>
+    </a>
+    <a class="card" href="/nbn-zerkalo/kniga/">
+      <div class="pic"><span class="tag">Сказки</span><img src="/nbn-zerkalo/img/shurik-lyalya.webp?v=5" alt="Шурик и Ляля" loading="lazy"></div>
+      <div class="body"><span class="fig">Шурик и Ляля</span><h2>Раскладная книга</h2><p>Бумажные сказки: страница раскрывается, предметы оживают от нажатия.</p></div>
+    </a>
+    <a class="card" href="/nbn-zerkalo/history/">
+      <div class="pic"><span class="tag">Уроки</span><img src="/nbn-zerkalo/figurki/thumbs/solomon.webp" alt="Фигура «Мудрец Соломон»" loading="lazy"></div>
+      <div class="body"><span class="fig">Мудрец Соломон</span><h2>Вселенная истории</h2><p>Масяня прожила девять жизней и помнит все эпохи. Игра «Какой предмет не мог существовать в эту эпоху?» уже здесь.</p></div>
+    </a>
+    <div class="card">
+      <div class="pic"><span class="tag">Сериал</span><span class="soon">Фрея<br>скоро в 3D</span></div>
+      <div class="body"><span class="fig">Фрея</span><h2>Нам нужен каждый</h2><p>Настоящие истории спасённых животных и доктора Владаса.</p></div>
+    </div>
+    <div class="card">
+      <div class="pic"><span class="tag">Скоро</span><img src="/nbn-zerkalo/img/shurik.webp" alt="Шурик — помощник Жоры с карандашом" loading="lazy"></div>
+      <div class="body"><span class="fig">Шурик</span><h2>Вселенная идей</h2><p>Приносите свою идею — песню, мультфильм, изобретение или доброе дело. Жора и Шурик помогут шаг за шагом превратить её в настоящий проект. Рубрика «Опережаю, отставая на ступеньку»: до чего вы дошли сами — и кто из великих думал так же.</p></div>
+    </div>
+    <div class="card">
+      <div class="pic logo"><span class="tag">Программа</span><img src="/nbn-zerkalo/img/universe/monument.webp" alt="Логотип 3D Monument Universe" loading="lazy"></div>
+      <div class="body"><span class="fig">Мраморная змейка</span><h2>3D Monument Universe</h2><p>3D-конструктор памятников для мастеров: форма, гранит, узоры и надписи — сразу в объёме.</p></div>
+    </div>
+    <div class="card">
+      <div class="pic logo"><span class="tag">Программа</span><img src="/nbn-zerkalo/img/universe/kitchen.webp" alt="Логотип 3D Kitchen Universe" loading="lazy"></div>
+      <div class="body"><span class="fig">Кухни</span><h2>3D Kitchen Universe</h2><p>3D-конструктор кухонь: шкафы, ящики, фасады и столешницы — от каркаса до готовой кухни.</p></div>
+    </div>
+    <div class="card">
+      <div class="pic logo"><span class="tag">Программа</span><img src="/nbn-zerkalo/img/universe/furniture.webp" alt="Логотип «3D Мебель — Вселенная»" loading="lazy"></div>
+      <div class="body"><span class="fig">Мебель</span><h2>3D Мебель — Вселенная</h2><p>3D-конструктор мебели: стулья, столы и всё для дома — от сетки до настоящего материала.</p></div>
+    </div>
+    <a class="card" href="/editor/">
+      <div class="pic"><span class="tag">Инструмент</span><img src="/nbn-zerkalo/figurki/thumbs/elephant.webp" alt="Фигура «Слонёнок»" loading="lazy"></div>
+      <div class="body"><span class="fig">Слонёнок</span><h2>Вселенная редактора</h2><p>Обрезать, сжать, изменить размер, JPG, PNG, WebP — шаг за шагом, прямо в браузере.</p></div>
+    </a>
+    <a class="card" href="/guess-the-hero/">
+      <div class="pic"><span class="tag">Игра для детей</span><img src="/nbn-zerkalo/figurki/thumbs/dzhinn.webp" alt="Фигура «Джинн»" loading="lazy"></div>
+      <div class="body"><span class="fig">Джинн</span><h2>Угадай героя</h2><p>Герой собирается из волшебных точек, а дети угадывают его, пока считают от 10 до 0.</p></div>
+    </a>
+    <a class="card" href="/looks-trainer/">
+      <div class="pic"><span class="tag">Тренажёр</span><img src="/nbn-zerkalo/figurki/thumbs/zhora.webp" alt="Фигура «Просто Жора»" loading="lazy"></div>
+      <div class="body"><span class="fig">Просто Жора</span><h2>Тренажёр образов</h2><p>Гениями не рождаются — ими становятся. Минута наблюдения, закрытые глаза, рассказ в микрофон и сравнение.</p></div>
+    </a>
+    <a class="card" href="/spot-the-difference/">
+      <div class="pic"><span class="tag">Лаборатория</span><img src="/nbn-zerkalo/figurki/thumbs/sherlock.webp" alt="Фигура «Шерлок»" loading="lazy"></div>
+      <div class="body"><span class="fig">Шерлок</span><h2>Лаборатория ИР</h2><p>Проверяем нейросети на настоящих проектах. А пока — найдите 5 отличий!</p></div>
+    </a>
+  </main>
+
+  <p class="note">Фигура — это значок проекта. В приложении и в личном кабинете у ваших проектов тоже будут свои фигуры: выберите любимого героя, и все ваши работы будут помечены им.</p>
+</div>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

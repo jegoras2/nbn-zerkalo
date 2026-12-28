@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Витрина — Studio Factura</title>
+<meta name="description" content="Подписка на Amice Care Medicus, мастер-классы за 5,5%, песня «Волк и луна», духовные наставники — поддержи проект или оформи подписку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#14110c;--panel:#1e1a13;--ink:#f3ecdc;--muted:#bdb29a;--line:#3a3222;--gold:#e8b44a;--ok:#4cc27f;--bad:#ff8a73;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a2214,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 var(--f-b)}
+.wrap{max-width:1040px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 80px;display:grid;gap:22px}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,5.6vw,3rem)/1.08 var(--f-d);color:var(--gold);text-wrap:balance}
+.lead{margin:0 auto;max-width:60ch;text-align:center;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.pic{height:170px;overflow:hidden;position:relative;display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,#3a2c10,#14110c)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.body{padding:18px;display:grid;gap:10px;align-content:start}
+h2{margin:0;font:800 1.3rem/1.2 var(--f-d);color:var(--gold)}
+.body p{margin:0}
+.price{font:800 1.05rem var(--f-b);color:#fff4d6}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{border:0;border-radius:999px;padding:12px 20px;font:800 1rem var(--f-b);cursor:pointer;background:var(--gold);color:#14110c;text-decoration:none;display:inline-block}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+form{display:grid;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+form[hidden]{display:none}
+label{display:grid;gap:4px;font-weight:800;font-size:.95rem}
+input{width:100%;font:700 1rem var(--f-b);padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:#0f0d09;color:var(--ink)}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+.note{margin:0;color:var(--muted);font-size:.9rem}
+.msg{font-weight:800;min-height:1.3em;margin:0}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.own{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:8px}
+.own .z{border-top:1px solid var(--line);padding-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.own .z b{color:var(--gold)}.own button{border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:4px 10px;font:800 .8rem var(--f-b);cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Витрина</h1>
+<p class="lead">Выбери, чем поддержать Studio Factura: подписка, мастер-класс или просто помощь проекту. Каждая монета идёт на то, чтобы мы доработали Лялю — защитницу детей.</p>
+<div class="grid" id="grid">
+
+<article class="card" data-item="medicus">
+<div class="pic"><img src="/nbn-zerkalo/medicus/logo.webp" alt="Amice Care Medicus" loading="lazy" style="object-fit:contain;background:#0c1418"></div>
+<div class="body">
+<h2>Amice Care Medicus</h2>
+<p>Медкарта всей семьи, доктор по фото, напоминания о лекарствах, дневник давления и сахара для врача.</p>
+<p class="price">Подписка — 2 € в месяц</p>
+<p>Оформите подписку — и помогите нам доработать Лялю.</p>
+<div class="row"><button class="btn" type="button" data-open>Купить подписку</button><a class="btn ghost" href="/nbn-zerkalo/medicus/">Подробнее</a></div>
+</div>
+</article>
+
+<article class="card" data-item="nastavnik">
+<div class="pic"><img src="/nbn-zerkalo/img/nastavnik/app-icon.webp" alt="Духовные наставники" loading="lazy"></div>
+<div class="body">
+<h2>Духовные наставники</h2>
+<p>Наставники разных конфессий, которые отвечают на вопросы о жизни простыми словами, без споров о вере.</p>
+<p>Поддержите проект — и мы добавим новых наставников и языки.</p>
+<div class="row"><button class="btn" type="button" data-open>Поддержать проект</button><a class="btn ghost" href="/nbn-zerkalo/nastavnik/">Познакомиться</a></div>
+</div>
+</article>
+
+</div>
+<p class="foot">Оплата подключается: после заявки мы напишем на почту и пришлём ссылку. Пока ничего не списывается.</p>
+<section class="own" id="own" hidden><h2 style="margin:0;font:800 1.2rem var(--f-d);color:var(--gold)">Заявки (видит только хозяин)</h2><div id="list"></div></section>
+</main>
+<script>
+(function(){
+  var NAMES={medicus:"Medicus",master:"Мастер-классы",volk:"Волк и луна",nastavnik:"Наставники"};
+  document.querySelectorAll(".card").forEach(function(c){
+    var item=c.dataset.item,body=c.querySelector(".body"),btn=c.querySelector("[data-open]");
+    var f=document.createElement("form");f.hidden=true;
+    f.innerHTML='<label>Как тебя зовут (по желанию)<input name="name" maxlength="80" autocomplete="name"></label><label>Почта — пришлём ссылку на оплату<input name="email" type="email" required maxlength="120" autocomplete="email"></label><div class="hp" aria-hidden="true"><input name="hp" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">Отправить</button><p class="msg" role="status"></p><p class="note">Мы не списываем деньги. Письмо придёт один раз, почту не передаём.</p>';
+    body.appendChild(f);
+    btn.onclick=function(){f.hidden=!f.hidden;if(!f.hidden)f.email.focus()};
+    f.onsubmit=function(e){e.preventDefault();var m=f.querySelector(".msg"),s=f.querySelector("button[type=submit]");m.className="msg";m.textContent="";s.disabled=true;
+      fetch("/api/vitrina",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({item:item,name:f.name.value,email:f.email.value,hp:f.hp.value})})
+      .then(function(r){return r.json()}).then(function(d){if(d.ok){m.className="msg ok";m.textContent="Спасибо! Мы напишем тебе на почту.";f.email.disabled=f.name.disabled=true}else{m.className="msg bad";m.textContent=d.text||"Не получилось отправить";s.disabled=false}})
+      .catch(function(){m.className="msg bad";m.textContent="Нет связи, попробуй ещё раз";s.disabled=false});};
+  });
+  fetch("/api/vitrina").then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.items)return;var o=document.getElementById("own"),l=document.getElementById("list");o.hidden=false;
+    if(!d.items.length){l.textContent="Пока заявок нет.";return}
+    d.items.forEach(function(z){var r=document.createElement("div");r.className="z";
+      var b=document.createElement("b");b.textContent=NAMES[z.item]||z.item;
+      var t=document.createElement("span");t.textContent=(z.name?z.name+" · ":"")+z.email+" · "+new Date(z.ts).toLocaleDateString("ru");
+      var x=document.createElement("button");x.textContent="Удалить";x.onclick=function(){fetch("/api/vitrina",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({act:"del",id:z.id})}).then(function(){r.remove()})};
+      r.append(b,t,x);l.appendChild(r)});
+  }).catch(function(){});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

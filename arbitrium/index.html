@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arbitrium Universum — разбор матча по видео · Studio Factura</title>
+<meta name="description" content="Загрузите видео матча: программа найдёт ошибки игрока, грубые нарушения, возможные ошибки судьи и приёмы соперника, покажет моменты на видео и соберёт протокол для апелляции.">
+<script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
+<style>
+:root{--bg:#0e1424;--panel:#161e33;--line:#2a3554;--ink:#ecebe6;--mut:#9aa3bd;--gold:#e0b45c;--ok:#6fcf8c;--bad:#ff8a80;--blue:#7db4ff;--vio:#c3a4ff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
+header{padding:16px max(16px,env(safe-area-inset-left,0px)) 6px}
+h1{margin:0;font-size:22px;letter-spacing:.4px}
+h1 b{color:var(--gold)}
+header p{margin:4px 0 0;color:var(--mut);font-size:13.5px;max-width:760px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:10px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));max-width:1500px;margin:0 auto}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+h2{margin:0 0 8px;font-size:15px;color:var(--gold);letter-spacing:.3px}
+label{display:block;color:var(--mut);font-size:12.5px;margin:9px 0 3px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input[type=text],input[type=number],select,textarea{width:100%;background:#0f1730;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical;min-height:54px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.btn{border:1px solid var(--line);background:#1d2848;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold);color:#1b1405;border-color:var(--gold)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+video{width:100%;max-height:60vh;background:#000;border-radius:10px;display:block}
+.cam{border:1px solid var(--line);border-radius:10px;padding:6px 10px 8px;margin:8px 0;background:#111a32;cursor:pointer}.cam.on{border-color:var(--gold)}.cam .ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cam .x{margin-left:auto;background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px}
+.tl{position:relative;height:30px;margin:8px 0 2px;background:#0f1730;border:1px solid var(--line);border-radius:8px;cursor:pointer;overflow:hidden}
+.tl i{position:absolute;top:3px;bottom:3px;width:5px;border-radius:3px;transform:translateX(-2px)}
+.tl .ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.8}
+.note{color:var(--mut);font-size:12.5px;margin:6px 0}
+.warn{background:#2a1e1e;border:1px solid #5a3535;color:#ffc9c4;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:8px 0}
+.prog{height:7px;background:#0f1730;border-radius:4px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--line);background:#101830;border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;user-select:none}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.ev{border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:8px 10px;margin:8px 0;background:#111a32;cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.ev:hover{border-color:var(--gold)}
+.ev img{width:96px;height:54px;object-fit:cover;border-radius:6px;background:#000}
+.ev b{font-size:14px}
+.ev .m{color:var(--mut);font-size:12px}
+.ev p{margin:3px 0 0;font-size:13px}
+.t-player_error{border-left-color:#ff9f43}.t-foul{border-left-color:#ff6b6b}.t-ref_miss{border-left-color:#e0b45c}.t-opp_skill{border-left-color:var(--blue)}.t-good{border-left-color:var(--ok)}.t-tactic{border-left-color:var(--vio)}.t-card{border-left-color:#f5e663}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.sum div{background:#101830;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.sum b{display:block;font-size:20px;color:var(--gold)}.sum span{font-size:11.5px;color:var(--mut)}
+details{margin:8px 0}summary{cursor:pointer;color:var(--gold);font-weight:700}
+.pitch{width:100%;height:auto;border-radius:10px;background:#1c5a34;display:block}.bd{display:flex;gap:8px;align-items:center;margin:8px 0}.bd input[type=range]{flex:1}.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin:4px 0}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.ct{width:100%;border-collapse:collapse;font-size:13px}.ct th,.ct td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center}.ct th:first-child,.ct td:first-child{text-align:left}.ct tr[data-p]{cursor:pointer}.ct tr[data-p]:hover{background:#1b2442}.st{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;color:#10151f}.alert{border:1px solid #7a2e2e;background:#2b1717;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13.5px}.pt{white-space:pre-wrap;background:#0f1730;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d4d;margin-right:6px;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.ev{grid-template-columns:80px minmax(0,1fr)}.ev img{width:80px;height:46px}}
+</style>
+</head>
+<body>
+<header>
+ <h1><b>ARBITRIUM</b> UNIVERSUM</h1>
+ <p>Разбор матча по видео: где ошибся игрок, где были грубые нарушения, где мог ошибиться судья и какие приёмы показал соперник. Видео остаётся у вас на устройстве: в разбор уходят только отдельные кадры.</p>
+</header>
+<div class="wrap">
+ <div>
+  <div class="box">
+   <h2>1 · Видео матча (можно несколько ракурсов)</h2>
+   <input type="file" id="vf" accept="video/*" multiple>
+   <div id="cams"></div>
+   <div class="btns"><button class="btn" id="lc">📱 Онлайн: камера</button><button class="btn" id="ls">🖥 Онлайн: экран / трансляция</button><button class="btn" id="lx" hidden>■ Закончить онлайн</button></div>
+   <p class="note" id="lt">Онлайн-режим: поставьте телефон на штатив или откройте трансляцию матча на экране. Каждые полминуты программа разбирает новые кадры, и вы сразу видите, кто играет плохо или грубо.</p>
+   <video id="vid" controls playsinline hidden></video>
+   <div class="tl" id="tl" hidden><div class="ph" id="ph"></div></div>
+   <p class="note" id="vi">Подойдёт видео с телефона, трансляции или камеры. Лучше общий план, где видны игроки и судья.</p>
+  </div>
+  <div class="box" style="margin-top:12px">
+   <h2>2 · Что разбираем</h2>
+   <div class="row2">
+    <div><label for="sp">Вид спорта</label><select id="sp">
+     <option>футбол</option><option>мини-футбол</option><option>баскетбол</option><option>волейбол</option><option>хоккей</option><option>гандбол</option><option>регби</option><option>теннис</option><option>бокс</option><option>единоборства (ММА, борьба, карате)</option><option>другой вид спорта</option></select></div>
+    <div><label for="st">Кадр каждые, секунд</label><select id="st"><option value="2">2 (подробно)</option><option value="5" selected>5</option><option value="10">10</option><option value="20">20 (быстро)</option></select></div>
+   </div>
+   <label for="who">За кем следим (цвет формы, номер, позиция)</label>
+   <input type="text" id="who" maxlength="120" placeholder="например: наши в красном, №10, левый полузащитник">
+   <label for="rl">Особые правила или о чём спросить (необязательно)</label>
+   <textarea id="rl" maxlength="300" placeholder="например: смотри офсайды и фолы в штрафной; детский турнир, правила упрощены"></textarea>
+   <div class="row2">
+    <div><label for="a0">С какой секунды</label><input type="number" id="a0" min="0" value="0"></div>
+    <div><label for="a1">По какую секунду (0 — до конца)</label><input type="number" id="a1" min="0" value="0"></div>
+   </div>
+   <p class="note" id="est"></p>
+   <div class="btns"><button class="btn gold" id="go" disabled>Разобрать матч</button><button class="btn" id="stop" disabled>Остановить</button></div>
+   <div class="prog" id="pg" hidden><i></i></div>
+   <p class="note" id="ps"></p>
+   <div class="warn">Программа смотрит отдельные кадры, а не движение. Быстрые касания, офсайд и точный момент передачи по кадрам не доказать: это подсказки, где стоит пересмотреть видео, а не судейское решение. Для апелляции всегда проверяйте момент на полном видео.</div>
+  </div>
+ </div>
+ <div>
+  <div class="box" id="coach" style="margin-bottom:12px">
+   <h2>Тренерская панель: слабое звено</h2>
+   <div class="row2"><div><label for="per">Период</label><select id="per"><option>1-й период</option><option>2-й период</option><option>3-й период</option><option>1-й тайм</option><option>2-й тайм</option><option>доп. время</option></select></div>
+   <div><label for="mn">Номер игрока (отметить вручную)</label><input type="text" id="mn" maxlength="3" inputmode="numeric" placeholder="например 7"></div></div>
+   <div class="btns"><button class="btn" data-m="yc">🟨 Жёлтая</button><button class="btn" data-m="rc">🟥 Красная</button><button class="btn" data-m="rm">Замечание судьи</button><button class="btn" data-m="fl">Нарушение</button><button class="btn" data-m="er">Ошибка</button></div>
+   <div id="coachDyn"></div>
+   <div class="btns"><button class="btn gold" id="ps1">Итоги периода</button></div>
+   <div id="pt"></div>
+  </div>
+  <div class="box">
+   <h2>3 · Результат</h2>
+   <div id="res"><p class="note">Здесь появятся найденные моменты. Нажмите на любой из них, видео перемотается к нему.</p></div>
+  </div>
+  <div class="box" style="margin-top:12px">
+   <h2>4 · Поле сверху: как вели себя игроки и как могли бы</h2>
+   <div id="brd"><p class="note">После разбора здесь появится тактическая доска: расположение игроков в важные моменты. Золотым цветом отмечен тот, за кем следим, пунктирные зелёные стрелки показывают, куда лучше было встать или двигаться.</p></div>
+  </div>
+ </div>
+</div>
+<canvas id="cv" hidden></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TYPES={player_error:['Ошибка игрока','#ff9f43'],foul:['Грубое нарушение','#ff6b6b'],ref_miss:['Возможная ошибка судьи','#e0b45c'],opp_skill:['Приём соперника','#7db4ff'],good:['Удачное действие','#6fcf8c'],tactic:['Тактика','#c3a4ff'],card:['Карточка / замечание судьи','#f5e663']};
+const ANG=['общий план','за воротами','сбоку, у кромки','с трибуны','крупный план','камера судьи','сверху','другой ракурс'];
+const vid=$('vid'),cv=$('cv'),gv=document.createElement('video');gv.muted=true;gv.playsInline=true;gv.preload='auto';
+let cams=[],cur=0,events=[],boards=[],bi=0,showIdeal=true,running=false,stopFlag=false,filter=new Set(Object.keys(TYPES));
+const fmt=t=>{t=Math.max(0,Math.round(t));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+const maxDur=()=>Math.max(0,...cams.map(c=>c.dur+c.off));
+const camT=(c,t)=>t-c.off;
+
+$('vf').onchange=async e=>{
+ const fs=[...e.target.files];e.target.value='';
+ for(const f of fs){
+  if(cams.length>=6){break}
+  const url=URL.createObjectURL(f);
+  const c={name:f.name,url,dur:0,w:0,h:0,off:0,ang:ANG[Math.min(cams.length,ANG.length-1)]};
+  const ok=await new Promise(r=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{c.dur=v.duration||0;c.w=v.videoWidth;c.h=v.videoHeight;r(!!c.dur)};v.onerror=()=>r(false);v.src=url});
+  if(!ok){URL.revokeObjectURL(url);$('vi').textContent='Не получилось открыть «'+f.name+'». Попробуйте формат MP4 (H.264).';continue}
+  cams.push(c);
+ }
+ if(cams.length){show(cams.length-1<cur?cur:Math.min(cur,cams.length-1)||0)}
+ events=[];boards=[];draw();drawBoard();camsUI();upd();
+};
+function show(i){cur=i;const c=cams[i];if(!c)return;if(vid.dataset.u!==c.url){vid.src=c.url;vid.dataset.u=c.url}vid.hidden=false;$('tl').hidden=false;$('go').disabled=!cams.length;drawTl();camsUI()}
+function camsUI(){
+ const L=$('cams');
+ if(!cams.length){L.innerHTML='';vid.hidden=true;$('tl').hidden=true;$('go').disabled=true;$('vi').textContent='Можно загрузить сразу несколько видео одного матча с разных ракурсов (до 6). Подойдёт видео с телефона, трансляции или камеры.';return}
+ L.innerHTML=cams.map((c,i)=>`<div class="cam ${i===cur?'on':''}" data-i="${i}"><div class="ch"><b>Камера ${i+1}</b> <span class="note">${esc(c.name.slice(0,34))} · ${fmt(c.dur)} · ${c.w}×${c.h}</span><button class="x" data-x="${i}" title="Убрать">✕</button></div>
+ <div class="row2"><div><label>Ракурс</label><select data-a="${i}">${ANG.map(a=>`<option ${a===c.ang?'selected':''}>${a}</option>`).join('')}</select></div>
+ <div><label>Началась позже камеры 1 на, сек</label><input type="number" step="0.5" data-o="${i}" value="${c.off}" ${i===0?'disabled':''}></div></div></div>`).join('');
+ L.querySelectorAll('.cam').forEach(d=>d.onclick=e=>{if(e.target.closest('select,input,button'))return;show(+d.dataset.i)});
+ L.querySelectorAll('[data-a]').forEach(x=>x.onchange=()=>{cams[+x.dataset.a].ang=x.value});
+ L.querySelectorAll('[data-o]').forEach(x=>x.onchange=()=>{cams[+x.dataset.o].off=+x.value||0;upd();drawTl()});
+ L.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{const i=+x.dataset.x;URL.revokeObjectURL(cams[i].url);cams.splice(i,1);vid.dataset.u='';events=[];draw();if(cams.length)show(Math.min(cur,cams.length-1));else camsUI();upd()});
+ const c=cams[cur];$('vi').textContent=cams.length+' '+(cams.length===1?'видео':'видео')+' · показана камера '+(cur+1)+' ('+c.ang+')';
+}
+function range(){const D=maxDur();const a=Math.max(0,+$('a0').value||0);let b=+$('a1').value||D;b=Math.min(b,D);return [Math.min(a,Math.max(0,b-1)),b]}
+function moments(){const [a,b]=range(),st=+$('st').value,r=[];for(let t=a+st/2;t<b;t+=st)r.push(t);return r.slice(0,360)}
+function perBatch(){return Math.max(1,Math.floor(6/Math.max(1,cams.length)))}
+function upd(){
+ if(!cams.length){$('est').textContent='';return}
+ const n=moments().length,pb=perBatch(),calls=Math.ceil(n/pb);
+ $('est').textContent=`Моментов: ${n}${cams.length>1?' (каждый с '+cams.length+' ракурсов, '+n*cams.length+' кадров)':''}. Это ${calls} запросов к Шурику. Без своего ключа бесплатно доступно 3 запроса в день, для целого матча подключите ключ или семейный код.`;
+}
+['st','a0','a1'].forEach(i=>$(i).onchange=upd);
+
+function seekV(v,t){return new Promise(res=>{let d=false;const done=()=>{if(d)return;d=true;v.removeEventListener('seeked',done);res()};v.addEventListener('seeked',done);v.currentTime=t;setTimeout(done,4000)})}
+async function frameOf(c,t,w=768,q=.62){
+ if(gv.dataset.u!==c.url){gv.src=c.url;gv.dataset.u=c.url;await new Promise(r=>{gv.onloadeddata=r;setTimeout(r,5000)})}
+ await seekV(gv,Math.min(Math.max(0,camT(c,t)),c.dur-.05));
+ const k=Math.min(1,w/gv.videoWidth);cv.width=Math.round(gv.videoWidth*k);cv.height=Math.round(gv.videoHeight*k);
+ cv.getContext('2d').drawImage(gv,0,0,cv.width,cv.height);
+ const f=cv.toDataURL('image/jpeg',q);
+ const h=document.createElement('canvas');h.width=192;h.height=Math.round(192*gv.videoHeight/gv.videoWidth);h.getContext('2d').drawImage(gv,0,0,h.width,h.height);
+ return {b64:f.split(',')[1],thumb:h.toDataURL('image/jpeg',.6)};
+}
+function say(t,bad){const e=$('ps');e.textContent=t;e.style.color=bad?'var(--bad)':'var(--mut)'}
+$('stop').onclick=()=>{stopFlag=true};
+$('go').onclick=async()=>{
+ if(running||!cams.length)return;running=true;stopFlag=false;events=[];boards=[];bi=0;draw();drawBoard();vid.pause();
+ $('go').disabled=true;$('stop').disabled=false;$('pg').hidden=false;
+ const ms=moments(),pb=perBatch(),st=+$('st').value,sport=$('sp').value,who=$('who').value.trim().slice(0,120),rl=$('rl').value.trim().slice(0,300);
+ const N=cams.length;let prev='',failed=false;
+ try{
+  for(let i=0;i<ms.length&&!stopFlag;i+=pb){
+   const part=ms.slice(i,i+pb),frames=[];
+   for(const t of part)for(let ci=0;ci<N;ci++){const c=cams[ci];if(camT(c,t)<0||camT(c,t)>c.dur)continue;const f=await frameOf(c,t);frames.push({t,ci,...f})}
+   if(!frames.length)continue;
+   say(`Разбираю моменты ${i+1}–${i+part.length} из ${ms.length} (${fmt(part[0])}–${fmt(part[part.length-1])})…`);
+   $('pg').firstElementChild.style.width=Math.round(i/ms.length*100)+'%';
+   const camTxt=N>1?` Камеры: ${cams.map((c,k)=>(k+1)+' — '+c.ang).join('; ')}. Кадры по порядку: ${frames.map((f,k)=>(k+1)+'=момент '+fmt(f.t)+', кам. '+(f.ci+1)).join('; ')}.`:` Кадров: ${frames.length}, между соседними ${st} с.`;
+   let msg=`Вид спорта: ${sport}. ${who?'Следим за: '+who+'. ':''}${rl?'Особое: '+rl+'. ':''}${camTxt}${prev?' Раньше было: '+prev.slice(0,120):''}`.slice(0,1190);
+   const r=await fetch('/api/shurik',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:'sport',page:'/nbn-zerkalo/arbitrium/',messages:[{role:'user',content:msg}],images:frames.map(f=>f.b64)})});
+   let d={};try{d=await r.json()}catch(e){}
+   if(!r.ok){say(d.text||'Не получилось связаться с Шуриком. Попробуйте позже.',1);failed=true;break}
+   const txt=(d.text||'').trim();let j=null;try{const m=txt.match(/\{[\s\S]*\}/);j=JSON.parse(m?m[0]:txt)}catch(e){}
+   if(!j){say('Ответ пришёл в непонятном виде, пропускаю эти кадры.',1);continue}
+   prev=j.note||'';
+   ingest(j,frames,sport);
+  }
+  if(!failed){say(stopFlag?'Остановлено. Найденное сохранено ниже.':`Готово: разобрано моментов ${ms.length}, найдено: ${events.length}.`)}
+ }catch(err){say('Что-то пошло не так: '+(err.message||err),1)}
+ $('pg').firstElementChild.style.width='100%';running=false;$('go').disabled=false;$('stop').disabled=true;
+};
+
+function ingest(j,frames,sport){
+ (j.events||[]).forEach(ev=>{
+  if(!TYPES[ev.type])return;
+  const f=frames[Math.min(frames.length,Math.max(1,parseInt(ev.frame)||1))-1];
+  let w=String(ev.who||'').toLowerCase();w=/(^|\s)(мы|наш|свои)/.test(w)?'мы':/соп|чуж/.test(w)?'соперник':/суд/.test(w)?'судья':'не ясно';
+  events.push({t:f.t,ci:f.ci,per:$('per').value,type:ev.type,who:w,p:String(ev.player==null?'':ev.player).replace(/[^0-9]/g,'').slice(0,3),title:String(ev.title||'').slice(0,90),detail:String(ev.detail||'').slice(0,400),rule:String(ev.rule||'').slice(0,60),sure:Math.max(0,Math.min(100,+ev.sure||0)),img:f.thumb});
+ });
+ const bd=j.board;
+ if(bd&&Array.isArray(bd.players)&&bd.players.length){
+  const f=frames[Math.min(frames.length,Math.max(1,parseInt(bd.frame)||1))-1];
+  const n01=v=>Math.max(0,Math.min(1,+v||0));
+  boards.push({t:f.t,ci:f.ci,note:String(j.note||'').slice(0,160),sport,
+   players:bd.players.slice(0,16).map(p=>({team:['us','opp','ref'].includes(p.team)?p.team:'opp',n:String(p.n==null?'':p.n).slice(0,3),x:n01(p.x),y:n01(p.y),focus:!!p.focus})),
+   ideal:(Array.isArray(bd.ideal)?bd.ideal:[]).slice(0,3).map(q=>({n:String(q.n==null?'':q.n).slice(0,3),x:n01(q.x),y:n01(q.y),why:String(q.why||'').slice(0,100)}))});
+  boards.sort((a,b)=>a.t-b.t);bi=boards.length-1;
+ }
+ events.sort((a,b)=>a.t-b.t);draw();drawTl();drawBoard();
+}
+async function askBatch(frames,camTxt,prev){
+ const sport=$('sp').value,who=$('who').value.trim().slice(0,120),rl=$('rl').value.trim().slice(0,300);
+ const msg=`Вид спорта: ${sport}. ${who?'Следим за: '+who+'. ':''}${rl?'Особое: '+rl+'. ':''}${camTxt}${prev?' Раньше было: '+prev.slice(0,120):''}`.slice(0,1190);
+ const r=await fetch('/api/shurik',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:'sport',page:'/nbn-zerkalo/arbitrium/',messages:[{role:'user',content:msg}],images:frames.map(f=>f.b64)})});
+ let d={};try{d=await r.json()}catch(e){}
+ if(!r.ok)return {err:d.text||'Не получилось связаться с Шуриком. Попробуйте позже.'};
+ let j=null;try{const t=(d.text||'').trim(),m=t.match(/\{[\s\S]*\}/);j=JSON.parse(m?m[0]:t)}catch(e){}
+ return j?{j}:{bad:1};
+}
+/* ---------- онлайн ---------- */
+let live=null,liveBusy=false;
+function liveGrab(){
+ if(!vid.videoWidth)return null;
+ const k=Math.min(1,768/vid.videoWidth);cv.width=Math.round(vid.videoWidth*k);cv.height=Math.round(vid.videoHeight*k);
+ cv.getContext('2d').drawImage(vid,0,0,cv.width,cv.height);
+ const b64=cv.toDataURL('image/jpeg',.62).split(',')[1];
+ const h=document.createElement('canvas');h.width=192;h.height=Math.round(192*vid.videoHeight/vid.videoWidth);h.getContext('2d').drawImage(vid,0,0,h.width,h.height);
+ return {b64,thumb:h.toDataURL('image/jpeg',.6)};
+}
+async function startLive(kind){
+ if(running||live)return;
+ let stream;
+ try{stream=kind==='cam'?await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false}):await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})}
+ catch(e){say('Нет доступа к '+(kind==='cam'?'камере':'экрану')+'. Разрешите доступ в браузере.',1);return}
+ events=[];boards=[];bi=0;draw();drawBoard();
+ vid.srcObject=stream;vid.dataset.u='live';vid.hidden=false;vid.controls=false;try{await vid.play()}catch(e){}
+ $('tl').hidden=true;
+ live={stream,t0:Date.now(),buf:[],prev:''};
+ $('lc').hidden=$('ls').hidden=true;$('lx').hidden=false;$('go').disabled=true;
+ const st=+$('st').value;
+ say('Онлайн-разбор идёт: первые результаты появятся примерно через '+Math.round(6*st)+' секунд.');
+ $('lt').innerHTML='<span class="live"></span>Идёт онлайн-разбор. Новые кадры уходят в разбор каждые '+Math.round(6*st)+' с.';
+ stream.getVideoTracks()[0].addEventListener('ended',stopLive);
+ live.timer=setInterval(async()=>{
+  if(!live)return;
+  const f=liveGrab();if(!f)return;
+  live.buf.push({t:(Date.now()-live.t0)/1000,ci:-1,...f});
+  if(live.buf.length>=6&&!liveBusy){
+   const frames=live.buf.splice(0,6);liveBusy=true;
+   try{
+    say('Разбираю '+fmt(frames[0].t)+'–'+fmt(frames[5].t)+'…');
+    const r=await askBatch(frames,`Онлайн-трансляция, кадров ${frames.length}, между соседними ${st} с. Период: ${$('per').value}.`,live&&live.prev);
+    if(r.err)say(r.err,1);else if(r.bad)say('Ответ пришёл в непонятном виде, пропускаю.',1);
+    else{live.prev=r.j.note||'';ingest(r.j,frames,$('sp').value);say('Обновлено в '+fmt(frames[5].t)+'. Найдено моментов: '+events.length+'.')}
+   }catch(e){say('Связь прервалась, пробую дальше.',1)}
+   liveBusy=false;
+  }else if(live.buf.length>12)live.buf.splice(0,live.buf.length-6);
+ },st*1000);
+}
+function stopLive(){
+ if(!live)return;clearInterval(live.timer);live.stream.getTracks().forEach(t=>t.stop());live=null;
+ vid.srcObject=null;vid.dataset.u='';vid.controls=true;vid.hidden=!cams.length;$('lc').hidden=$('ls').hidden=false;$('lx').hidden=true;$('go').disabled=!cams.length;
+ $('lt').textContent='Онлайн закончен. Найденное сохранено, нажмите «Итоги периода».';say('Онлайн закончен.');
+ if(cams.length)show(Math.min(cur,cams.length-1));
+}
+$('lc').onclick=()=>startLive('cam');$('ls').onclick=()=>startLive('scr');$('lx').onclick=stopLive;
+/* ---------- тренерская панель ---------- */
+function score(e){
+ if(e.who!=='мы')return 0;const k=(e.manual?100:e.sure)/100;
+ if(e.type==='foul')return 3*k;
+ if(e.type==='player_error')return 1.5*k;
+ if(e.type==='card'){const t=e.title||'';return /красн/i.test(t)?10:/жёлт|желт/i.test(t)?4:1.5}
+ if(e.type==='good')return -1*k;
+ return 0;
+}
+function stat(sc){return sc>=8?['#ff6b6b','рассмотреть замену']:sc>=4?['#f5e663','провести беседу']:['#6fcf8c','в порядке']}
+let plyFilter='';
+function players(){
+ const m={};
+ events.filter(e=>e.who==='мы'&&e.p).forEach(e=>{const o=m[e.p]||(m[e.p]={p:e.p,f:0,er:0,c:0,g:0,sc:0});
+  if(e.type==='foul')o.f++;else if(e.type==='player_error')o.er++;else if(e.type==='card')o.c++;else if(e.type==='good')o.g++;o.sc+=score(e)});
+ return Object.values(m).map(o=>({...o,sc:Math.max(0,o.sc)})).sort((a,b)=>b.sc-a.sc);
+}
+function renderCoach(){
+ const D=$('coachDyn');if(!D)return;
+ const P=players();
+ if(!P.length){D.innerHTML='<p class="note">Пока нет данных по игрокам. Номера подтянутся из разбора, а карточки и замечания можно отметить кнопками выше.</p>';return}
+ const top=P[0],s0=stat(top.sc);
+ let h=top.sc>=4?`<div class="alert"><b>№${esc(top.p)}</b>: ${esc(s0[1])}. Нарушений ${top.f}, ошибок ${top.er}, карточек и замечаний ${top.c}.</div>`:'';
+ h+='<table class="ct"><thead><tr><th>№</th><th>Нару-шения</th><th>Ошиб-ки</th><th>Карточ-ки</th><th>Удачно</th><th>Статус</th></tr></thead><tbody>'+P.map(o=>{const s=stat(o.sc);return `<tr data-p="${esc(o.p)}"${plyFilter===o.p?' style="background:#1b2442"':''}><td><b>${esc(o.p)}</b></td><td>${o.f}</td><td>${o.er}</td><td>${o.c}</td><td>${o.g}</td><td><span class="st" style="background:${s[0]}">${s[1]}</span></td></tr>`}).join('')+'</tbody></table><p class="note">Нажмите на номер, чтобы увидеть его моменты'+(plyFilter?' (<a href="#" id="pf" style="color:var(--gold)">показать всех</a>)':'')+'. Баллы: красная 10, жёлтая 4, нарушение 3, ошибка 1,5, замечание 1,5, удачное действие минус 1. Это подсказка тренеру, решение за вами.</p>';
+ D.innerHTML=h;
+ D.querySelectorAll('tr[data-p]').forEach(r=>r.onclick=()=>{plyFilter=plyFilter===r.dataset.p?'':r.dataset.p;draw()});
+ const pf=$('pf');if(pf)pf.onclick=e=>{e.preventDefault();plyFilter='';draw()};
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+ const n=$('mn').value.replace(/[^0-9]/g,'');if(!n){say('Впишите номер игрока.',1);return}
+ const K={yc:['card','Жёлтая карточка'],rc:['card','Красная карточка'],rm:['card','Замечание судьи'],fl:['foul','Нарушение (отметил тренер)'],er:['player_error','Ошибка (отметил тренер)']}[b.dataset.m];
+ let t=live?(Date.now()-live.t0)/1000:(cams.length&&vid.currentTime?vid.currentTime+cams[cur].off:0);
+ let img='';try{const f=vid.videoWidth?liveGrab():null;if(f)img=f.thumb}catch(e){}
+ events.push({t,ci:live?-1:cur,per:$('per').value,type:K[0],who:'мы',p:n,title:K[1],detail:'Отмечено вручную.',rule:'',sure:100,img,manual:true});
+ events.sort((a,b)=>a.t-b.t);draw();drawTl();say('Отмечено: №'+n+', '+K[1]+'.');
+});
+function periodText(){
+ const per=$('per').value,P=players(),E=events;
+ const L=[`Итоги: ${per} (${$('sp').value})`,`Найдено моментов: ${E.length}. Карточек и замечаний: ${E.filter(e=>e.type==='card').length}. Возможных ошибок судьи: ${E.filter(e=>e.type==='ref_miss').length}.`,''];
+ if(P.length){const w=P.filter(o=>o.sc>=4);
+  if(w.length)w.slice(0,3).forEach(o=>{const s=stat(o.sc);L.push(`№${o.p}: ${s[1]}. Нарушений ${o.f}, ошибок ${o.er}, карточек и замечаний ${o.c}.`)});
+  else L.push('Явного слабого звена не видно: серьёзных нарушений и ошибок у игроков с номерами немного.');
+ }else L.push('Номера игроков в кадрах разобрать не удалось, смотрите моменты в списке.');
+ const opp=E.filter(e=>e.type==='opp_skill').slice(0,3);if(opp.length){L.push('','Приёмы соперника:');opp.forEach(e=>L.push('• '+fmt(e.t)+' '+e.title+(e.p?' (№'+e.p+')':'')))}
+ const tc=E.filter(e=>e.type==='tactic').slice(0,3);if(tc.length){L.push('','Тактика:');tc.forEach(e=>L.push('• '+fmt(e.t)+' '+e.title))}
+ const gd=boards.flatMap(b=>b.ideal.map(q=>q.why)).filter(Boolean).slice(0,3);if(gd.length){L.push('','Как можно играть лучше:');gd.forEach(x=>L.push('• '+x))}
+ L.push('','Разбор автоматический, по отдельным кадрам. Перед решением о замене или беседе посмотрите моменты на видео.');
+ return L.join('\n');
+}
+$('ps1').onclick=()=>{
+ const t=periodText();$('pt').innerHTML=`<div class="pt">${esc(t)}</div><div class="btns"><button class="btn" id="pc">Скопировать</button></div>`;
+ $('pc').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('pc').textContent='Скопировано ✓'}).catch(()=>{})};
+};
+
+function drawTl(){
+ const tl=$('tl');tl.querySelectorAll('i').forEach(x=>x.remove());const c=cams[cur];if(!c)return;
+ events.forEach(e=>{if(e.ci<0)return;const t=camT(c,e.t);if(t<0||t>c.dur)return;const i=document.createElement('i');i.style.left=(t/c.dur*100)+'%';i.style.background=TYPES[e.type][1];i.title=fmt(e.t)+' '+e.title;tl.appendChild(i)});
+}
+$('tl').onclick=e=>{const c=cams[cur];if(!c)return;const r=$('tl').getBoundingClientRect();vid.currentTime=(e.clientX-r.left)/r.width*c.dur};
+vid.ontimeupdate=()=>{const c=cams[cur];if(c)$('ph').style.left=(vid.currentTime/c.dur*100)+'%'};
+
+function draw(){
+ const R=$('res');renderCoach();
+ if(!events.length){R.innerHTML='<p class="note">'+(running?'Идёт разбор… найденное будет появляться здесь.':'Здесь появятся найденные моменты. Нажмите на любой из них, видео перемотается к нему.')+'</p>';return}
+ const cnt=k=>events.filter(e=>e.type===k).length;
+ let h=`<div class="sum"><div><b>${cnt('player_error')}</b><span>ошибок игрока</span></div><div><b>${cnt('foul')}</b><span>грубых нарушений</span></div><div><b>${cnt('ref_miss')}</b><span>спорных решений судьи</span></div></div>`;
+ h+='<div class="chips">'+Object.entries(TYPES).map(([k,v])=>`<span class="chip ${filter.has(k)?'on':''}" data-k="${k}">${v[0]} · ${cnt(k)}</span>`).join('')+'</div>';
+ const cl=e=>cams.length>1&&cams[e.ci]?' · камера '+(e.ci+1)+' ('+cams[e.ci].ang+')':'';
+ const list=events.filter(e=>filter.has(e.type)&&(!plyFilter||e.p===plyFilter));
+ h+=list.map(e=>{const i=events.indexOf(e);return `<div class="ev t-${e.type}" data-i="${i}">${e.img?`<img src="${e.img}" alt="">`:'<span></span>'}<div><b>${fmt(e.t)} · ${esc(e.title||TYPES[e.type][0])}</b><div class="m">${TYPES[e.type][0]}${e.p?' · №'+esc(e.p):''}${e.who?' · '+esc(e.who):''}${esc(cl(e))} · уверенность ${e.sure}%${e.rule?' · '+esc(e.rule):''}</div><p>${esc(e.detail)}</p></div></div>`}).join('')||'<p class="note">По выбранным типам ничего нет.</p>';
+ const opp=events.filter(e=>e.type==='opp_skill'||e.type==='tactic');
+ h+=`<details><summary>Что показал соперник (${opp.length})</summary>${opp.length?opp.map(e=>`<p class="note"><b>${fmt(e.t)}</b> ${esc(e.title)}: ${esc(e.detail)}</p>`).join(''):'<p class="note">Пока ничего не найдено.</p>'}</details>`;
+ h+=`<div class="btns"><button class="btn gold" id="cp">Скопировать разбор</button><button class="btn" id="ap">Протокол для апелляции</button></div><p class="note">Протокол включает спорные решения судьи с кадрами, временем и ракурсом, его можно сохранить файлом и приложить к жалобе.</p>`;
+ R.innerHTML=h;
+ R.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const k=c.dataset.k;filter.has(k)?filter.delete(k):filter.add(k);draw()});
+ R.querySelectorAll('.ev').forEach(c=>c.onclick=()=>{const e=events[+c.dataset.i];if(e.ci<0||!cams[e.ci])return;show(e.ci);vid.pause();const go=()=>{vid.currentTime=Math.max(0,camT(cams[e.ci],e.t)-2)};if(vid.readyState>0)go();else vid.onloadedmetadata=go;vid.scrollIntoView({behavior:'smooth',block:'center'})});
+ $('cp').onclick=copyAll;$('ap').onclick=appeal;
+}
+function reportText(){
+ const L=[`Разбор матча (${$('sp').value}). Видео: ${cams.map((c,i)=>(i+1)+') '+c.name+' ('+c.ang+')').join('; ')}`,$('who').value?'Следили за: '+$('who').value:'',''].filter((x,i)=>x||i>1);
+ events.forEach(e=>L.push(`${fmt(e.t)} [${TYPES[e.type][0]}]${cams.length>1?' камера '+(e.ci+1):''} ${e.title}. ${e.detail}${e.rule?' Правило: '+e.rule+'.':''} (уверенность ${e.sure}%)`));
+ L.push('','Разбор сделан автоматически по отдельным кадрам и требует проверки на видео.');
+ return L.join('\n');
+}
+function copyAll(){
+ const t=reportText(),done=()=>{$('cp').textContent='Скопировано ✓';setTimeout(()=>{if($('cp'))$('cp').textContent='Скопировать разбор'},1500)};
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()});
+}
+function appeal(){
+ const refs=events.filter(e=>e.type==='ref_miss'||e.type==='foul');
+ if(!refs.length){$('ps').textContent='Спорных моментов пока нет.';return}
+ const d=new Date().toLocaleDateString('ru-RU');
+ const html=`<!doctype html><html lang="ru"><meta charset="utf-8"><title>Протокол спорных моментов</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:20px}.e{border:1px solid #ccc;border-radius:8px;padding:10px;margin:12px 0;display:flex;gap:12px;page-break-inside:avoid}.e img{width:240px;height:auto;border-radius:6px;align-self:flex-start}small{color:#555}</style><h1>Протокол спорных моментов матча</h1><p>Вид спорта: ${esc($('sp').value)}. Дата протокола: ${d}. Видео: ${esc(cams.map((c,i)=>(i+1)+') '+c.name+' ('+c.ang+')').join('; '))}.</p><p><small>Моменты найдены автоматически по отдельным кадрам видео. Это основание проверить запись, а не окончательный вывод: перед подачей жалобы укажите точное время в полной записи и сверьте с правилами соревнования.</small></p>${refs.map((e,i)=>`<div class="e"><img src="${e.img}"><div><b>${i+1}. ${fmt(e.t)} — ${esc(e.title)}</b><br><small>${TYPES[e.type][0]} · ${esc(e.who)}${cams.length>1&&cams[e.ci]?' · камера '+(e.ci+1)+' ('+esc(cams[e.ci].ang)+')':''} · уверенность ${e.sure}%${e.rule?' · правило: '+esc(e.rule):''}</small><p>${esc(e.detail)}</p></div></div>`).join('')}</html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='protokol-spornyh-momentov.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+
+const FIELD={
+ 'football':[105,68],'mini':[40,20],'basket':[28,15],'volley':[18,9],'hockey':[60,26],'hand':[40,20],'rugby':[100,70],'tennis':[24,11],'other':[60,40]};
+function fieldKind(sp){sp=sp||'';if(/мини/.test(sp))return'mini';if(/футбол/.test(sp))return'football';if(/баскет/.test(sp))return'basket';if(/волейб/.test(sp))return'volley';if(/хоккей/.test(sp))return'hockey';if(/гандб/.test(sp))return'hand';if(/регби/.test(sp))return'rugby';if(/теннис/.test(sp))return'tennis';return'other'}
+function pitchLines(k,W,H){
+ const L='stroke="#fff" stroke-width="'+(W/300)+'" fill="none" opacity=".85"';let r='';
+ const rect=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${L}/>`;
+ const line=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${L}/>`;
+ const circ=(x,y,rr)=>`<circle cx="${x}" cy="${y}" r="${rr}" ${L}/>`;
+ r+=rect(W*.01,H*.015,W*.98,H*.97);
+ if(k==='football'||k==='rugby'){r+=line(W/2,H*.015,W/2,H*.985)+circ(W/2,H/2,H*.135);const pw=W*.157,ph=H*.593;r+=rect(W*.01,(H-ph)/2,pw,ph)+rect(W*.99-pw,(H-ph)/2,pw,ph);const gw=W*.052,gh=H*.269;r+=rect(W*.01,(H-gh)/2,gw,gh)+rect(W*.99-gw,(H-gh)/2,gw,gh)}
+ else if(k==='mini'||k==='hand'){r+=line(W/2,H*.015,W/2,H*.985)+circ(W/2,H/2,H*.15);r+=`<path d="M${W*.01} ${H*.2} A${H*.3} ${H*.3} 0 0 1 ${W*.01} ${H*.8}" ${L}/><path d="M${W*.99} ${H*.2} A${H*.3} ${H*.3} 0 0 0 ${W*.99} ${H*.8}" ${L}/>`}
+ else if(k==='basket'){r+=line(W/2,H*.015,W/2,H*.985)+circ(W/2,H/2,H*.12);r+=rect(W*.01,H*.34,W*.2,H*.32)+rect(W*.79,H*.34,W*.2,H*.32);r+=circ(W*.21,H/2,H*.12)+circ(W*.79,H/2,H*.12)}
+ else if(k==='volley'){r+=line(W/2,H*.015,W/2,H*.985);r+=line(W*.333,H*.015,W*.333,H*.985)+line(W*.667,H*.015,W*.667,H*.985)}
+ else if(k==='hockey'){r+=line(W/2,H*.015,W/2,H*.985)+line(W*.36,H*.015,W*.36,H*.985)+line(W*.64,H*.015,W*.64,H*.985)+circ(W/2,H/2,H*.14);r+=circ(W*.17,H*.3,H*.14)+circ(W*.17,H*.7,H*.14)+circ(W*.83,H*.3,H*.14)+circ(W*.83,H*.7,H*.14)}
+ else if(k==='tennis'){r+=line(W/2,H*.015,W/2,H*.985)+line(W*.25,H*.2,W*.75,H*.2)+line(W*.25,H*.8,W*.75,H*.8)+line(W*.25,H*.2,W*.25,H*.8)+line(W*.75,H*.2,W*.75,H*.8)+line(W*.25,H/2,W*.75,H/2)}
+ else r+=line(W/2,H*.015,W/2,H*.985)+circ(W/2,H/2,H*.12);
+ return r;
+}
+const TC={us:'#e0b45c',opp:'#7db4ff',ref:'#ffe14d'};
+function drawBoard(){
+ const B=$('brd');
+ if(!boards.length){B.innerHTML='<p class="note">'+(running?'Идёт разбор… доска появится, как только модель сможет определить расположение игроков.':'После разбора здесь появится тактическая доска: расположение игроков в важные моменты. Золотым цветом отмечен тот, за кем следим, пунктирные зелёные стрелки показывают, куда лучше было встать или двигаться.')+'</p>';return}
+ bi=Math.max(0,Math.min(bi,boards.length-1));const b=boards[bi],k=fieldKind(b.sport),[fw,fh]=FIELD[k],W=1000,H=Math.round(1000*fh/fw),pt=(x,y)=>[x*W*.98+W*.01,y*H*.97+H*.015];
+ let svg=`<svg class="pitch" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dff9b"/></marker></defs>${pitchLines(k,W,H)}`;
+ // след наблюдаемого игрока по доскам до текущей
+ const key=p=>p.n||'*';const fo=b.players.find(p=>p.focus);
+ if(fo){const tr=[];boards.slice(0,bi+1).forEach(x=>{const q=x.players.find(p=>p.focus&&key(p)===key(fo));if(q)tr.push(pt(q.x,q.y))});
+  if(tr.length>1)svg+=`<polyline points="${tr.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#e0b45c" stroke-width="${W/220}" stroke-linejoin="round" opacity=".75"/>`+tr.slice(0,-1).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${W/160}" fill="#e0b45c" opacity=".6"/>`).join('')}
+ if(showIdeal)b.ideal.forEach(q=>{const p=b.players.find(x=>x.n&&x.n===q.n)||b.players.find(x=>x.focus);if(!p)return;const a=pt(p.x,p.y),z=pt(q.x,q.y);
+  svg+=`<line x1="${a[0]}" y1="${a[1]}" x2="${z[0]}" y2="${z[1]}" stroke="#7dff9b" stroke-width="${W/190}" stroke-dasharray="${W/60} ${W/90}" marker-end="url(#ah)"/><circle cx="${z[0]}" cy="${z[1]}" r="${W/55}" fill="none" stroke="#7dff9b" stroke-width="${W/300}" stroke-dasharray="${W/150} ${W/150}"/>`});
+ b.players.forEach(p=>{const [x,y]=pt(p.x,p.y),r=p.focus?W/42:W/58;
+  svg+=`<g><circle cx="${x}" cy="${y}" r="${r}" fill="${TC[p.team]}" stroke="${p.focus?'#fff':'#0b1020'}" stroke-width="${p.focus?W/200:W/400}"/>${p.n?`<text x="${x}" y="${y}" font-size="${r*1.05}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#0b1020" font-family="system-ui,sans-serif">${esc(p.n)}</text>`:''}</g>`});
+ svg+='</svg>';
+ const cl=cams.length>1&&cams[b.ci]?' · камера '+(b.ci+1):'';
+ let h=`<div class="bd"><button class="btn" id="bp">‹</button><input type="range" id="br" min="0" max="${boards.length-1}" value="${bi}"><button class="btn" id="bn">›</button><b>${fmt(b.t)}</b></div>`+svg+
+ `<div class="lg"><span><i style="background:#e0b45c"></i>наши / наблюдаемый</span><span><i style="background:#7db4ff"></i>соперник</span><span><i style="background:#ffe14d"></i>судья</span><span><i style="border:2px solid #7dff9b"></i>как лучше</span><label style="margin:0"><input type="checkbox" id="bi" ${showIdeal?'checked':''}> показать «как могли бы»</label></div>`+
+ `<p class="note">${esc(b.note)}${esc(cl)}</p>`+
+ (b.ideal.length?`<ul class="note" style="padding-left:18px;margin:4px 0">${b.ideal.map(q=>`<li>${q.n?'№'+esc(q.n)+': ':''}${esc(q.why)}</li>`).join('')}</ul>`:'<p class="note">В этом моменте подсказок нет.</p>')+
+ `<p class="note">Расположение оценено приблизительно по кадру и ракурсу, это тактическая зарисовка, а не точная съёмка. Жёлтая линия показывает путь наблюдаемого игрока по моментам. <a href="#" id="bs" style="color:var(--gold)">Показать момент на видео</a></p>`;
+ B.innerHTML=h;
+ $('br').oninput=e=>{bi=+e.target.value;drawBoard()};$('bp').onclick=()=>{bi=Math.max(0,bi-1);drawBoard()};$('bn').onclick=()=>{bi=Math.min(boards.length-1,bi+1);drawBoard()};
+ $('bi').onchange=e=>{showIdeal=e.target.checked;drawBoard()};
+ $('bs').onclick=e=>{e.preventDefault();if(b.ci<0||!cams[b.ci])return;show(b.ci);vid.pause();const go=()=>{vid.currentTime=Math.max(0,camT(cams[b.ci],b.t))};if(vid.readyState>0)go();else vid.onloadedmetadata=go;vid.scrollIntoView({behavior:'smooth',block:'center'})};
+}
+draw();drawBoard();camsUI();
+</script>
+<style>.sfx{max-width:1200px;margin:24px auto 0;padding:0 16px}.sfx h2{font-size:15px;color:#e0b45c;margin:0 0 8px}.sfx div{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.sfx a{display:block;background:#161e33;border:1px solid #2a3554;border-radius:10px;padding:9px 12px;color:#ecebe6;text-decoration:none;font-size:14px}.sfx a:hover{border-color:#e0b45c}.sfx small{display:block;color:#9aa3bd;font-size:12px}</style>
+<nav class="sfx" aria-label="Другие программы студии"><h2>Другие программы Studio Factura</h2><div>
+<a href="/nbn-zerkalo/vehiculorum/">🚕 Реклама на транспорте в 3D<small>Vehiculorum</small></a>
+<a href="/nbn-zerkalo/arbitrium/">⚽ Разбор матча по видео<small>Arbitrium</small></a>
+<a href="/nbn-zerkalo/collectio/">🪙 Каталог коллекции по фото<small>Collectio</small></a>
+<a href="/nbn-zerkalo/gestus/">🤟 Переводчик жестов<small>Gestus</small></a>
+<a href="/nbn-zerkalo/talentus/">🌟 Поиск и рост талантов<small>Talentus</small></a>
+<a href="/nbn-zerkalo/zhorik/">🎙 Жорик — голосовой помощник<small>приложение для Android</small></a>
+<a href="/safe/">🔐 Сейф с семью печатями<small>документы и пароли</small></a>
+<a href="/nbn-zerkalo/lyalya/">💛 Шурик и Ляля<small>друзья и помощники</small></a>
+<a href="/nbn-zerkalo/">🏠 Весь сайт студии<small>studiofactura.com</small></a>
+</div></nav>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script><script src="/nbn-zerkalo/sf-ai-note.js?v=2" defer></script></body>
+</html>

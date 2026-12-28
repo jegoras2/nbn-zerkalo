@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Пресс для гидролизного лигнина · Studio Factura</title>
+<meta name="description" content="Идея: выжимать влагу из гидролизного лигнина мощным прессом вместо дорогой сушки и сразу делать брикеты и пеллеты. Схема аппарата, расчёт влаги, давления, шнека, мощности и энергии, честные пределы и план опытов.">
+<style>
+:root{--bg:#14110d;--panel:#1d1912;--line:#3a3224;--ink:#efeae0;--mut:#b3a892;--acc:#e0a24c;--ok:#8fd18a;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 60px max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:26px;margin:8px 0 4px;text-wrap:balance}
+h2{font-size:19px;color:var(--acc);margin:28px 0 8px}
+p{margin:8px 0}.mut{color:var(--mut)}a{color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:#0f0d09;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+label{display:block;color:var(--mut);font-size:13px;margin-bottom:3px}
+input[type=range]{width:100%;accent-color:#e0a24c}
+input[type=number]{width:100%;background:#120f0a;border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:var(--ink);font:inherit}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}
+.kv div{background:#15110b;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mut)}
+.kv b{display:block;color:var(--ink);font-size:17px}
+.kv .g b{color:var(--ok)}.kv .r b{color:var(--bad)}
+.warn{border:1px solid #6a4a2a;background:#2a2014;border-radius:10px;padding:10px 12px;margin:10px 0;color:#f2d9b0}
+.good{border:1px solid #3e6a3a;background:#18261a;border-radius:10px;padding:10px 12px;margin:10px 0;color:#cdeccb}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tw{overflow-x:auto}
+.vc{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:10px 12px;background:#1a160f}
+.vh{display:flex;align-items:center;gap:8px}
+.vn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:#3a3020;font-weight:800;font-size:12px}
+.vt{flex:1;font-weight:700}
+.vb{border:0;background:#d9b25a;color:#241a05;font-weight:800;border-radius:8px;padding:6px 10px;cursor:pointer}
+.vp{background:#0f0d09;border-radius:8px;padding:8px 10px;margin:8px 0 4px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#eadfca;word-break:break-word}
+.vru{margin:4px 0;color:var(--mut);font-size:13.5px}
+.av{width:52px;height:52px;border-radius:13px;vertical-align:middle;margin-right:10px;flex:none}.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left;margin:6px 0 10px}.hrow>div{min-width:0;flex:1 1 0}.hrow h1{margin-top:0}.hrow p{margin-left:0!important;margin-right:0!important;text-align:left}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px)!important;height:auto!important;aspect-ratio:1;border-radius:22%!important;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover;display:block;margin:0!important;border:0!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="mut"><a href="/nbn-zerkalo/">← Studio Factura</a></p>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/ava/lignum.webp" alt="Lignum" width="320" height="320"><div>
+<h1>Пресс для гидролизного лигнина: выжимать воду вместо сушки</h1>
+<p class="mut">Идея Жоры: сушка делает топливо из лигнина дорогим, а мощный пресс может выдавить большую часть воды механически и сразу сделать брикеты и пеллеты. Ниже: что даёт пресс на самом деле, расчёт, схема аппарата и план опытов, чтобы проверить на живом лигнине.</p>
+</div></div>
+
+<h2>1. Главное в одной минуте</h2>
+<div class="good"><b>Хорошая новость.</b> Выжать воду механически в 20–30 раз дешевле, чем выпарить. Пресс отбирает самую «лёгкую» воду, и каждый процент влаги, убранный прессом, экономит тепло на сушке. Так что идея верная: пресс обязательно нужен.</div>
+<div class="warn"><b>Предел, о котором лучше знать сразу.</b> Лигнин пористый и держит много воды внутри частиц. Давлением выходит свободная и капиллярная вода, а связанная остаётся. По типовым данным для такой биомассы пресс опускает влажность с 60–70% примерно до 40–50%, а не до 10–15%, которые нужны для хороших пеллет. Поэтому есть два честных пути (расчёт ниже): сырое брикетное топливо для своей котельной или пресс плюс небольшая досушка теплом от самого процесса.</div>
+
+<h2>2. Калькулятор</h2>
+<div class="card">
+<div class="row">
+<div><label>Подача влажного лигнина: <b id="vQ"></b> т/ч</label><input id="Q" type="range" min="0.5" max="30" step="0.5" value="5"></div>
+<div><label>Влажность на входе (по массе): <b id="vM0"></b>%</label><input id="M0" type="range" min="50" max="75" step="1" value="65"></div>
+<div><label>Давление пресса: <b id="vP"></b> МПа</label><input id="P" type="range" min="5" max="150" step="5" value="60"></div>
+<div><label>Нагрев матрицы: <b id="vT"></b> °C</label><input id="T" type="range" min="20" max="180" step="5" value="120"></div>
+<div><label>Нужная влажность готового топлива: <b id="vMf"></b>%</label><input id="Mf" type="range" min="8" max="45" step="1" value="12"></div>
+<div><label>Влажность, до которой пресс способен довести (опыт), %, пусто = по модели</label><input id="Mover" type="number" min="20" max="70" step="0.5" placeholder="например 44"></div>
+</div>
+<div class="kv" id="out"></div>
+<p class="mut" style="font-size:13px">Модель по умолчанию: влажность после пресса = 40% + (вход − 40%)·e<sup>−P/25</sup> (40% принято как «связанная вода»). Это допущение для эскиза: замените его своим опытным числом в поле выше, когда измерите на лабораторном прессе. Теплота сгорания сухого лигнина принята 21 МДж/кг, испарение с потерями сушилки 3,2 МДж на кг воды, электроэнергия пресса 20 кВт·ч на тонну. Всё — оценки.</p>
+</div>
+
+<h2>3. Схема аппарата</h2>
+<div class="card">
+<canvas id="cv" width="940" height="380"></canvas>
+<ol style="margin:10px 0 0;padding-left:20px">
+<li><b>Бункер и дозатор.</b> Подаёт лигнин ровно, без комков.</li>
+<li><b>Шнековая ступень.</b> Шнек с уменьшающимся шагом сжимает массу в корпусе из щелевых (клиновых) сит. Вода уходит через щели вниз.</li>
+<li><b>Конус противодавления.</b> Регулирует давление в шнеке: чем сильнее прижат конус, тем суше жмых.</li>
+<li><b>Гидравлический пресс-пакет (матрица с нагревом).</b> Жмых проталкивается через нагреваемую коническую матрицу. Лигнин при 100–150 °C размягчается и сам склеивает частицы, связующее не нужно. Часть воды вспыхивает паром на выходе.</li>
+<li><b>Отвод пара и охлаждение.</b> Пар уходит вытяжкой, брикет остывает на ленте и твердеет.</li>
+<li><b>Рекуперация.</b> Тепло остывающих брикетов и пара греет матрицу и дожигает остаточную влагу, если нужна досушка.</li>
+</ol>
+</div>
+
+<h2>4. Размер шнековой ступени</h2>
+<div class="card">
+<div class="row">
+<div><label>Диаметр шнека, мм</label><input id="D" type="number" value="400" min="100" max="1000"></div>
+<div><label>Диаметр вала, мм</label><input id="d" type="number" value="220" min="50" max="800"></div>
+<div><label>Шаг витка на входе, мм</label><input id="pt" type="number" value="300" min="50" max="900"></div>
+<div><label>Частота вращения, об/мин</label><input id="n" type="number" value="8" min="1" max="60"></div>
+</div>
+<div class="kv" id="out2"></div>
+<p class="mut" style="font-size:13px">Производительность по входу: объём витка × обороты × насыпная плотность влажного лигнина 600 кг/м³ × коэффициент заполнения 0,5 × КПД подачи 0,6. Если нужная подача (из калькулятора) больше, ставят несколько шнеков или большие размеры.</p>
+</div>
+
+<h2>5. Что придётся учесть</h2>
+<div class="card"><ul>
+<li><b>Кислота и абразив.</b> В гидролизном лигнине остаётся кислота (pH часто 2–4) и песок. Узлы, которые касаются массы: нержавейка 316L или дуплекс, наплавка твердым сплавом на витки, сменные щелевые сита.</li>
+<li><b>Стоки.</b> Выжатая вода кислая и с органикой: нужна ёмкость, нейтрализация и очистка по местным нормам.</li>
+<li><b>Пыль и огонь.</b> Сухой лигнин даёт взрывоопасную пыль, а кучи могут самонагреваться. Оборудование выбирают во взрывозащищённом исполнении (ATEX), с контролем температуры и вытяжкой.</li>
+<li><b>Давление.</b> Гидравлика на 60–150 МПа опасна: нужны предохранительные клапаны, кожухи и расчёт корпуса по нормам (давление, прочность, усталость).</li>
+<li><b>Это эскиз.</b> Прежде чем заказывать металл, нужен опыт на лабораторном прессе и расчёт механиком-конструктором.</li>
+</ul></div>
+
+<h2>6. План опытов (за 2–3 дня, чтобы заменить допущения цифрами)</h2>
+<div class="card tw"><table>
+<thead><tr><th>Опыт</th><th>Что делаем</th><th>Что измеряем</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Берём пробу свежего лигнина, взвешиваем, сушим в печи 105 °C до постоянной массы</td><td>Исходная влажность</td></tr>
+<tr><td>2</td><td>Лабораторный гидравлический пресс с цилиндром и сеткой. Давление 10, 20, 40, 80, 120 МПа, выдержка 1 мин, 5 мин</td><td>Влажность жмыха после каждого давления: получим свою кривую</td></tr>
+<tr><td>3</td><td>То же при нагреве цилиндра 60, 100, 130 °C</td><td>Влажность, как держится брикет, трещины</td></tr>
+<tr><td>4</td><td>Брикет оставляем сутки</td><td>Прочность на излом, впитывание воды, самонагрев</td></tr>
+<tr><td>5</td><td>Сжигаем образец в калориметре</td><td>Теплота сгорания, зольность</td></tr>
+</tbody></table>
+<p class="mut" style="font-size:13px">Полученные числа вносят в калькулятор выше (поле «влажность после пресса») и пересчитывают весь баланс.</p></div>
+
+<h2>7. Задумки для Арены: нарисовать аппарат</h2>
+<div id="pr"></div>
+
+<p class="mut" style="font-size:13px;margin-top:28px">Другие программы: <a href="/nbn-zerkalo/dronum/">Dronum</a> · <a href="/nbn-zerkalo/vehiculorum/">Vehiculorum</a> · <a href="/nbn-zerkalo/">все проекты Studio Factura</a></p>
+<p class="mut" style="font-size:12px">⚖️ Платные версии и подписки на наши программы мы не оформляем заказчикам из России и Беларуси: этого требуют санкции Европейского союза.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f0=n=>Math.round(n).toLocaleString('ru-RU'),f1=n=>(Math.round(n*10)/10).toLocaleString('ru-RU'),f2=n=>(Math.round(n*100)/100).toLocaleString('ru-RU');
+const QDRY=21,EVAP=3.2,KWH_T=20;
+const lhv=w=>QDRY*(1-w)-2.44*w;
+function calc(){
+ const Q=+$('Q').value,M0=+$('M0').value/100,P=+$('P').value,T=+$('T').value,Mf=+$('Mf').value/100;
+ $('vQ').textContent=f1(Q);$('vM0').textContent=Math.round(M0*100);$('vP').textContent=P;$('vT').textContent=T;$('vMf').textContent=Math.round(Mf*100);
+ const ov=parseFloat($('Mover').value);
+ let Mp=isFinite(ov)&&ov>0?ov/100:.40+(M0-.40)*Math.exp(-P/25);
+ Mp=Math.min(Mp,M0);
+ const dry=Q*(1-M0);                 // т/ч сухого
+ const wIn=Q*M0;                     // т/ч воды на входе
+ const mCake=dry/(1-Mp);             // жмых
+ const wCake=mCake*Mp;
+ const wPress=wIn-wCake;             // вода, выжатая прессом
+ // испарение в матрице за счёт нагрева (вода не кипит под давлением, вспышка на выходе)
+ const cp=(1-Mp)*1.4+Mp*4.18;
+ const flashPerKg=T>100?cp*(T-100)/2257:0;     // кг воды на кг жмыха
+ const heatKWhT=cp*(T-20)/3.6;                // кВт·ч на тонну жмыха
+ const flash=Math.min(flashPerKg*mCake,wCake*.6);
+ const mOut=mCake-flash;const wOut=wCake-flash;const Mo=wOut/mOut;
+ // досушка до Mf
+ const dryFinal=dry/(1-Mf);const wFinal=dryFinal-dry;
+ const toEvap=Math.max(0,wOut-wFinal);
+ const Qdry=toEvap*1000*EVAP/3600;           // МВт тепла
+ const burnShare=toEvap*EVAP*1000/(dry*1000*QDRY)*100;  // % сухой массы, которую надо сжечь на сушку
+ // без пресса
+ const evap0=Math.max(0,wIn-wFinal);const burn0=evap0*EVAP/(dry*QDRY)*100;
+ const Epress=KWH_T*Q;                        // кВт
+ const Eheat=heatKWhT*mCake;                  // кВт (нагрев матрицы)
+ const cls=(Mo<=.20)?'g':(Mo>=.45?'r':'');
+ $('out').innerHTML=`
+ <div>Сухой лигнин в потоке<b>${f2(dry)} т/ч</b></div>
+ <div class="g">Воды выжато прессом<b>${f2(wPress)} т/ч</b></div>
+ <div>Влажность жмыха после пресса<b>${f1(Mp*100)}%</b></div>
+ <div class="${cls}">Влажность после матрицы (вспышка пара)<b>${f1(Mo*100)}%</b></div>
+ <div>Теплота сгорания брикета<b>${f1(lhv(Mo))} МДж/кг</b></div>
+ <div>Масса брикетов<b>${f2(mOut)} т/ч</b></div>
+ <div>Электрическая мощность пресса<b>≈${f0(Epress)} кВт</b></div>
+ <div>Нагрев матрицы<b>≈${f0(Eheat)} кВт</b></div>
+ <div>Воды ещё выпарить до ${Math.round(Mf*100)}%<b>${f2(toEvap)} т/ч</b></div>
+ <div>Тепло на досушку<b>${f1(Qdry)} МВт</b></div>
+ <div class="${burnShare<8?'g':''}">На досушку уйдёт сухой массы<b>${f1(burnShare)}%</b></div>
+ <div class="r">Без пресса (сушить с входа)<b>${f1(burn0)}% массы, ${f1(evap0*1000*EVAP/3600)} МВт</b></div>`;
+}
+['Q','M0','P','T','Mf'].forEach(k=>$(k).oninput=calc);$('Mover').oninput=calc;
+function screw(){
+ const D=+$('D').value/1000,d=+$('d').value/1000,p=+$('pt').value/1000,n=+$('n').value;
+ const A=Math.PI/4*(D*D-d*d);const q=A*p*n*60*600*.5*.6/1000; // т/ч
+ const need=+$('Q').value;
+ $('out2').innerHTML=`<div>Производительность одного шнека<b>${f2(q)} т/ч</b></div><div>Нужная подача<b>${f1(need)} т/ч</b></div><div class="${q>=need?'g':'r'}">Шнеков нужно<b>${Math.max(1,Math.ceil(need/Math.max(q,.01)))}</b></div><div>Окружная скорость витка<b>${f2(Math.PI*D*n/60)} м/с</b></div>`;
+}
+['D','d','pt','n','Q'].forEach(k=>$(k).addEventListener('input',screw));
+function draw(){
+ const cv=$('cv'),x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);x.font='13px system-ui';x.textBaseline='middle';
+ const box=(a,b,c,d,f,s)=>{x.fillStyle=f;x.strokeStyle=s||'#6a5a3a';x.lineWidth=2;x.fillRect(a,b,c,d);x.strokeRect(a,b,c,d)};
+ const t=(s,a,b,col)=>{x.fillStyle=col||'#d8cdb4';x.textAlign='center';x.fillText(s,a,b)};
+ // бункер
+ x.fillStyle='#4a3a22';x.strokeStyle='#8a6a3a';x.beginPath();x.moveTo(40,70);x.lineTo(150,70);x.lineTo(120,150);x.lineTo(70,150);x.closePath();x.fill();x.stroke();t('1 бункер',95,50);
+ x.fillStyle='#7a5a2a';x.fillRect(75,95,40,24);
+ // шнековый корпус
+ box(120,130,320,70,'#2a2318');t('2 шнековая ступень (сито)',280,112);
+ // шнек: наклонные линии с уменьшающимся шагом
+ let px=128;let pitch=34;x.strokeStyle='#c8a560';x.lineWidth=3;
+ while(px<430){x.beginPath();x.moveTo(px,138);x.lineTo(px+pitch*.5,192);x.stroke();px+=pitch;pitch=Math.max(10,pitch-3)}
+ // вода вниз
+ x.fillStyle='#4aa8ff';for(let i=0;i<9;i++){x.fillRect(150+i*34,205+(i%2)*6,3,18)}
+ box(120,235,320,26,'#10263a','#4aa8ff');t('сбор отжатой воды (кислая, на очистку)',280,248,'#9fd0ff');
+ // конус
+ x.fillStyle='#6a4a22';x.strokeStyle='#c8a560';x.beginPath();x.moveTo(440,140);x.lineTo(500,160);x.lineTo(500,170);x.lineTo(440,190);x.closePath();x.fill();x.stroke();t('3 конус',470,125);
+ // гидропакет
+ box(500,125,150,80,'#2d2013');t('4 нагреваемая матрица',575,108);
+ x.fillStyle='#ff9a3a';for(let i=0;i<4;i++){x.fillRect(515+i*30,205,16,6)}
+ x.fillStyle='#d9b25a';x.fillRect(500,150,130,30);
+ // поршень
+ box(655,140,36,50,'#555','#999');t('гидро',673,128);
+ // пар
+ x.strokeStyle='#cde';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(700+i*24,125);x.bezierCurveTo(690+i*24,100,720+i*24,90,710+i*24,60);x.stroke()}
+ t('5 пар на выход (вытяжка)',760,45,'#cfe');
+ // брикеты и лента
+ for(let i=0;i<5;i++){x.fillStyle='#5a3d1c';x.strokeStyle='#8a6a3a';x.fillRect(700+i*38,172,30,24);x.strokeRect(700+i*38,172,30,24)}
+ box(690,200,230,14,'#222');t('лента охлаждения брикетов',810,230);
+ // рекуперация
+ x.strokeStyle='#ff9a3a';x.setLineDash([6,5]);x.lineWidth=2;x.beginPath();x.moveTo(810,214);x.lineTo(810,300);x.lineTo(575,300);x.lineTo(575,211);x.stroke();x.setLineDash([]);
+ t('6 тепло остывающих брикетов обратно в матрицу',690,318,'#ffb870');
+ // стрелки
+ x.fillStyle='#d8cdb4';t('влажный лигнин →',120,170);
+ t('→ брикеты / пеллеты',830,160,'#e8d8b0');
+}
+const P=[
+ {t:'Пресс в разрезе',en:'cutaway technical illustration of an industrial hydrolysis lignin dewatering press: feed hopper, tapered screw inside a wedge-wire screen cage with water draining into a collection tank below, a back-pressure cone, a heated conical die with a hydraulic ram, steam vent, and a cooling conveyor carrying finished dark brown briquettes, dark workshop background, labels left empty, no brand names, no logos, no text',ru:'технический разрез промышленного пресса для отжима гидролизного лигнина: бункер, конический шнек в корпусе из щелевых сит, вода стекает в ёмкость, конус противодавления, нагреваемая матрица с гидропоршнем, отвод пара, лента охлаждения с готовыми тёмно-коричневыми брикетами, тёмный цех, без надписей и названий марок'},
+ {t:'Установка в цехе',en:'wide shot of a small industrial plant in a clean warehouse where dark wet lignin is carried by a conveyor into a large stainless steel screw press with a hydraulic unit, steam rising from the die, briquettes stacking on pallets, soft overhead light, photorealistic, no brand names, no logos, no text',ru:'общий план небольшого завода в чистом ангаре: тёмный влажный лигнин лентой подаётся в большой шнековый пресс из нержавейки с гидростанцией, над матрицей поднимается пар, брикеты складываются на поддоны, мягкий верхний свет, без названий марок и надписей'},
+ {t:'Брикеты и пеллеты',en:'close-up product photo of dark brown hydrolysis lignin fuel briquettes and pellets in a wooden crate next to a small boiler, warm light, no brand names, no logos, no text',ru:'крупный план: тёмно-коричневые брикеты и пеллеты из гидролизного лигнина в деревянном ящике рядом с небольшим котлом, тёплый свет, без названий марок и надписей'}
+];
+$('pr').innerHTML=P.map((r,i)=>`<div class="vc"><div class="vh"><span class="vn">${i+1}</span><span class="vt">${esc(r.t)}</span><button class="vb" type="button">Копировать</button></div><div class="vp">${esc(r.en)}</div><p class="vru">${esc(r.ru)}</p></div>`).join('');
+$('pr').onclick=async e=>{const b=e.target.closest('.vb');if(!b)return;const t=b.closest('.vc').querySelector('.vp').textContent;
+ try{await navigator.clipboard.writeText(t)}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(__){}ta.remove()}
+ b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Копировать',1500)};
+calc();screw();draw();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

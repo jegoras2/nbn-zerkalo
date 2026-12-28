@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talentus — программа поиска и роста талантов · Studio Factura</title>
+<meta name="description" content="Загрузите рисунок, фото скульптуры, песню, стихи или видео танца: программа честно оценит уровень, покажет сильные стороны, подскажет, что доработать, и сохранит ваш путь роста.">
+<script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
+<style>
+:root{--bg:#0e1424;--panel:#161e33;--line:#2a3554;--ink:#ecebe6;--mut:#9aa3bd;--gold:#e0b45c;--ok:#6fcf8c;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:50px}
+header{padding:16px max(16px,env(safe-area-inset-left,0px)) 6px;max-width:1200px;margin:0 auto}
+h1{margin:0;font-size:22px;letter-spacing:.4px}h1 b{color:var(--gold)}
+header p{margin:4px 0 0;color:var(--mut);font-size:13.5px;max-width:780px}
+main{max-width:1200px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input[type=text],input[type=number],select,textarea{width:100%;background:#0f1730;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical;min-height:70px}
+label{display:block;color:var(--mut);font-size:12.5px;margin:9px 0 3px}
+.btn{border:1px solid var(--line);background:#1d2848;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--gold)}.btn.gold{background:var(--gold);color:#1b1405;border-color:var(--gold)}.btn.bad{color:var(--bad)}.btn[disabled]{opacity:.5;cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}
+.tabs button.on{background:var(--gold);color:#1b1405;border-color:var(--gold)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 16px;min-width:0}
+.card h2{margin:0 0 4px;font-size:16px;color:var(--gold)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.drop{border:1px dashed var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12.5px;color:var(--mut);margin-top:6px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#0b1020}
+.note{color:var(--mut);font-size:12.5px;margin:6px 0}
+.warn{background:#2a1e1e;border:1px solid #5a3535;color:#ffc9c4;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:8px 0}
+.feat{background:#111a32;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
+.lvl{display:inline-block;background:var(--gold);color:#1b1405;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
+.bars{display:grid;gap:6px;margin:10px 0}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:9px;background:#0f1730;border-radius:6px;overflow:hidden}.bar i s{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,var(--gold))}
+.res h3{margin:12px 0 3px;font-size:14px;color:var(--gold)}.res p{margin:3px 0}.res ul{margin:3px 0;padding-left:18px}
+.st{color:var(--mut);font-size:13px;min-height:20px;margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:10px}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.it:hover{border-color:var(--gold)}
+.it img,.it .ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:#0b1020;display:grid;place-items:center;font-size:38px}
+.it .b{padding:8px 10px}.it b{font-size:14px;display:block;overflow-wrap:anywhere}.it small{color:var(--mut);display:block;font-size:12px}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+h2.sec{font-size:16px;margin:22px 0 4px;color:var(--gold)}
+@media(max-width:800px){.cols{grid-template-columns:1fr}.bar{grid-template-columns:104px minmax(0,1fr) 26px}}
+</style>
+</head>
+<body>
+<header>
+ <h1><b>TALENTUS</b> · поиск и рост талантов</h1>
+ <p>Для самих творцов, для родителей и для преподавателей. Загрузите работу: рисунок, скульптуру, песню, стихи, танец. Программа честно скажет, на каком уровне автор сейчас для своего возраста и опыта, что уже получается, что доработать и что сделать в ближайший месяц, и даст отдельный совет тому, кто смотрит: самому автору, родителю или педагогу. Работы хранятся только на этом устройстве, и со временем виден рост.</p>
+</header>
+<main>
+ <div class="tabs" id="tabs"></div>
+ <div class="cols">
+  <section class="card">
+   <h2 id="fh">Работа</h2>
+   <div id="fImg"><div class="thumbs" id="th"></div><div class="drop">Фото работы (до 3 штук: целиком, вблизи, с другой стороны). <input id="fi" type="file" accept="image/*" multiple></div></div>
+   <div id="fAud" hidden><div class="drop">Файл с песней или музыкой (mp3, m4a, wav). <input id="fa" type="file" accept="audio/*"></div><div class="feat" id="af">Файл не выбран.</div></div>
+   <div id="fVid" hidden><div class="thumbs" id="vth"></div><div class="drop">Видео (танец, номер, выступление), короткое, до пары минут. <input id="fv" type="file" accept="video/*"></div></div>
+   <div id="fTxt" hidden><label id="tl">Текст</label><textarea id="tx" maxlength="1500" placeholder="Вставьте текст"></textarea><div class="note">Без своего ключа и семейного кода программа читает первые ~700 знаков текста.</div></div>
+   <label>Для кого разбор</label><select id="wh"><option value="author">Для самого автора</option><option value="parent">Для родителя</option><option value="teacher">Для преподавателя</option></select>
+   <div class="row2"><div><label>Имя автора</label><input id="au" type="text" maxlength="40" placeholder="например, Катя"></div><div><label>Возраст</label><input id="ag" type="number" min="3" max="99" placeholder="лет"></div></div>
+   <div class="row2"><div><label>Опыт</label><select id="ex"><option>только начал(а)</option><option>до года</option><option>1–3 года</option><option>3–7 лет</option><option>больше 7 лет</option><option>учился(лась) профессионально</option></select></div><div><label>Название работы</label><input id="nm" type="text" maxlength="60"></div></div>
+   <label>О работе (что хотел(а) выразить, чем рисовал(а), как записывал(а))</label><textarea id="no" maxlength="300"></textarea>
+   <div class="btns"><button class="btn gold" id="go">Оценить работу</button></div>
+   <div class="st" id="st"></div>
+   <div class="warn">Это совет и ориентир, а не приговор. Программа не видит и не слышит всего, фото детей остаются на вашем устройстве и в сохранённом виде никуда не публикуются, а успех работы зависит ещё от продвижения, момента и удачи: «станет ли хитом» не предсказывает никто.</div>
+  </section>
+  <section class="card res" id="out"><h2>Разбор</h2><p class="note">Здесь появится оценка вашей работы.</p></section>
+ </div>
+ <h2 class="sec">Мои работы</h2>
+ <div class="note" id="pn">Сохранённых работ пока нет.</div>
+ <div class="grid" id="pf"></div>
+</main>
+<canvas id="cv" hidden></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const KINDS={draw:{ic:'🎨',n:'Рисунок',k:'рисунок',m:'img',h:'Рисунок или живопись'},sculpt:{ic:'🗿',n:'Скульптура',k:'скульптура',m:'img',h:'Скульптура или поделка'},song:{ic:'🎤',n:'Песня / музыка',k:'песня',m:'aud',h:'Песня или музыка'},poem:{ic:'📜',n:'Стихи',k:'стихи',m:'txt',h:'Стихи'},dance:{ic:'💃',n:'Танец / видео',k:'танец',m:'vid',h:'Танец или выступление'}};
+let kind='draw',photos=[],frames=[],audioTxt='',cur=null;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setKind(k){kind=k;const m=KINDS[k].m;$('fh').textContent=KINDS[k].h;$('fImg').hidden=m!=='img';$('fAud').hidden=m!=='aud';$('fVid').hidden=m!=='vid';$('fTxt').hidden=!(m==='txt'||m==='aud');
+ $('tl').textContent=m==='aud'?'Текст песни (если есть)':'Текст стихов';
+ [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+for(const k in KINDS){const b=document.createElement('button');b.dataset.k=k;b.textContent=KINDS[k].ic+' '+KINDS[k].n;b.onclick=()=>setKind(k);$('tabs').appendChild(b)}
+setKind('draw');
+
+/* ---------- изображения ---------- */
+function loadImg(src){return new Promise((r,j)=>{const x=new Image();x.onload=()=>r(x);x.onerror=j;x.src=src})}
+function scaled(im,w,q){const k=Math.min(1,w/Math.max(im.width||im.videoWidth,im.height||im.videoHeight)),W=im.width||im.videoWidth,H=im.height||im.videoHeight,c=$('cv');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+$('fi').onchange=async e=>{photos=[];$('th').innerHTML='';for(const f of [...e.target.files].slice(0,3)){try{const u=URL.createObjectURL(f),im=await loadImg(u);const d=scaled(im,1024,.8);URL.revokeObjectURL(u);photos.push(d);const t=document.createElement('img');t.src=d;$('th').appendChild(t)}catch(x){}}}
+
+/* ---------- видео: кадры ---------- */
+$('fv').onchange=async e=>{frames=[];$('vth').innerHTML='';const f=e.target.files[0];if(!f)return;$('st').textContent='Беру кадры из видео…';
+ const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(f);
+ try{await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j});const D=v.duration||1,n=6;
+  for(let i=0;i<n;i++){v.currentTime=Math.min(D-.05,D*(i+.5)/n);await new Promise(r=>{v.onseeked=r});const d=scaled(v,768,.78);frames.push(d);const t=document.createElement('img');t.src=d;$('vth').appendChild(t)}
+  $('st').textContent='Кадров взято: '+frames.length+'.'}catch(x){$('st').textContent='Не удалось прочитать видео. Попробуйте другой формат (mp4).'}
+ URL.revokeObjectURL(v.src)};
+
+/* ---------- звук: измеряем сами, звук никуда не уходит ---------- */
+const NN=['до','до♯','ре','ре♯','ми','фа','фа♯','соль','соль♯','ля','ля♯','си'];
+const noteOf=h=>{const m=Math.round(69+12*Math.log2(h/440));return NN[((m%12)+12)%12]+(Math.floor(m/12)-1)};
+function pct(a,p){const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.min(s.length-1,Math.floor(p*s.length))]:0}
+async function audioFeatures(file){
+ const ac=new (window.AudioContext||window.webkitAudioContext)();const a=await ac.decodeAudioData(await file.arrayBuffer());try{ac.close()}catch(e){}
+ const sr=a.sampleRate,src=a.getChannelData(0),dur=a.duration,N=Math.min(src.length,Math.floor(150*sr));
+ /* громкость по 0.5 с */
+ const w=Math.floor(sr*.5),db=[];for(let i=0;i+w<=N;i+=w){let s=0;for(let j=i;j<i+w;j++)s+=src[j]*src[j];db.push(20*Math.log10(Math.sqrt(s/w)+1e-9))}
+ const dyn=pct(db,.95)-pct(db,.1),loud=pct(db,.5);
+ /* темп: огибающая и автокорреляция */
+ const hop=512,env=[];for(let i=0;i+hop<=N;i+=hop){let s=0;for(let j=i;j<i+hop;j++)s+=src[j]*src[j];env.push(Math.sqrt(s/hop))}
+ const on=env.map((v,i)=>i?Math.max(0,v-env[i-1]):0),hs=hop/sr;let best=0,bl=0;
+ for(let lag=Math.round(.333/hs);lag<=Math.round(1/hs);lag++){let s=0;for(let i=lag;i<on.length;i++)s+=on[i]*on[i-lag];if(s>best){best=s;bl=lag}}
+ let bpm=bl?60/(bl*hs):0;while(bpm&&bpm<70)bpm*=2;while(bpm>160)bpm/=2;
+ /* высота голоса/мелодии: понижаем частоту до ~11 кГц */
+ const dec=Math.max(1,Math.round(sr/11025)),sr2=sr/dec,L=Math.floor(N/dec),x=new Float32Array(L);
+ for(let i=0;i<L;i++){let s=0;for(let j=0;j<dec;j++)s+=src[i*dec+j];x[i]=s/dec}
+ const F=1024,lo=Math.floor(sr2/800),hi=Math.floor(sr2/80),ps=[];let fr=0,vo=0;
+ for(let i=0;i+F+hi<L;i+=2048){fr++;let e=0;for(let j=0;j<F;j++)e+=x[i+j]*x[i+j];if(e/F<1e-5)continue;
+  let b=0,bk=0;for(let k=lo;k<=hi;k++){let s=0;for(let j=0;j<F;j++)s+=x[i+j]*x[i+j+k];if(s>b){b=s;bk=k}}
+  if(b/e>.5&&bk){vo++;ps.push(sr2/bk)}}
+ const pl=pct(ps,.1),ph=pct(ps,.9);
+ const mm=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
+ return `Измерения звука (программа слушать не умеет, это только цифры): длительность ${mm(dur)}; темп примерно ${bpm?Math.round(bpm):'не ясен'} уд/мин; средняя громкость ${Math.round(loud)} дБ, разброс громкости ${Math.round(dyn)} дБ (${dyn<6?'очень ровно':dyn<14?'умеренная динамика':'яркая динамика'}); ${ps.length>8?`основной диапазон высоты от ${noteOf(pl)} до ${noteOf(ph)} (около ${Math.round(12*Math.log2(ph/pl))} полутонов), мелодия или голос слышны в ${Math.round(100*vo/Math.max(1,fr))}% отрезков`:'ясной одноголосной мелодии не найдено'}.`}
+$('fa').onchange=async e=>{audioTxt='';const f=e.target.files[0];if(!f)return;$('af').textContent='Измеряю звук…';try{audioTxt=await audioFeatures(f);$('af').textContent=audioTxt}catch(x){$('af').textContent='Не удалось прочитать файл. Попробуйте mp3 или wav покороче.'}};
+
+/* ---------- запрос ---------- */
+const LV={начальный:1,развивающийся:2,уверенный:3,продвинутый:4,профессиональный:5};
+const SC=[['tech','Техника'],['form','Композиция, структура'],['orig','Оригинальность'],['expr','Выразительность'],['whole','Целостность']];
+$('go').onclick=async()=>{
+ const K=KINDS[kind],m=K.m;let imgs=[];
+ if(m==='img'){if(!photos.length){$('st').textContent='Добавьте хотя бы одно фото работы.';return}imgs=photos.map(d=>d.split(',')[1])}
+ if(m==='vid'){if(!frames.length){$('st').textContent='Сначала выберите видео.';return}imgs=frames.map(d=>d.split(',')[1])}
+ if(m==='aud'&&!audioTxt&&!$('tx').value.trim()){$('st').textContent='Добавьте файл песни или её текст.';return}
+ if(m==='txt'&&$('tx').value.trim().length<20){$('st').textContent='Вставьте текст стихов.';return}
+ const au=$('au').value.trim(),ag=$('ag').value,ex=$('ex').value,no=$('no').value.trim().slice(0,160);
+ const WH={author:'самого автора',parent:'родителя',teacher:'преподавателя'}[$('wh').value];const head=`Оцени работу. Разбор для: ${WH}. Вид: ${K.k}. ${ag?'Возраст автора: '+ag+'. ':''}Опыт: ${ex}. ${no?'О работе: '+no+'. ':''}`;
+ let body='';if(m==='aud')body=audioTxt+' ';
+ const t=$('tx').value.trim();let room=1190-head.length-body.length-30;
+ if(t&&room>80)body+='Текст: '+t.slice(0,room);
+ const msg=(head+body).slice(0,1190);
+ $('go').disabled=true;$('st').textContent='Рассматриваю работу… обычно 10–25 секунд.';
+ try{
+  const r=await fetch('/api/shurik',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:'talent',page:'/nbn-zerkalo/talentus/',messages:[{role:'user',content:msg}],images:imgs})});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok){$('st').textContent=d.text||'Не получилось. Попробуйте ещё раз чуть позже.';$('go').disabled=false;return}
+  let a=null;try{const s=(d.text||'').trim(),mm=s.match(/\{[\s\S]*\}/);a=JSON.parse(mm?mm[0]:s)}catch(e){}
+  if(!a){$('st').textContent=(d.text||'Ответ не разобрать, попробуйте ещё раз.').slice(0,300);$('go').disabled=false;return}
+  a.scores=a.scores||{};for(const [k] of SC)a.scores[k]=Math.max(0,Math.min(10,+a.scores[k]||0));
+  a.confidence=Math.max(0,Math.min(100,+a.confidence||0));
+  cur={kind,wh:$('wh').value,ai:a,title:$('nm').value.trim()||a.title||K.n,author:au,age:ag,exp:ex,thumb:(photos[0]||frames[0]||''),ts:Date.now()};
+  show(cur);$('st').textContent='Готово. Можно сохранить в «Мои работы».';
+ }catch(e){$('st').textContent='Что-то пошло не так. Попробуйте ещё раз.'}
+ $('go').disabled=false};
+
+const list=(t,a)=>Array.isArray(a)&&a.length?`<h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+const avg=a=>SC.reduce((s,[k])=>s+(a.scores[k]||0),0)/SC.length;
+function show(w){const a=w.ai;
+ $('out').innerHTML=`<h2>${esc(w.title)}</h2><span class="lvl">Уровень: ${esc(a.level||'не ясно')}</span> <span class="note">уверенность оценки ${a.confidence}%</span>
+ <p>${esc(a.level_note)}</p><p>${esc(a.summary)}</p>
+ <div class="bars">${SC.map(([k,n])=>`<div class="bar"><span>${n}</span><i><s style="width:${a.scores[k]*10}%"></s></i><b>${a.scores[k]}</b></div>`).join('')}</div>
+ ${a.advice?`<h3>${{parent:'Совет родителю',teacher:'Совет преподавателю',author:'Совет вам'}[w.wh||'author']}</h3><p>${esc(a.advice)}</p>`:''}${list('Что уже получается',a.strengths)}${list('Что доработать',a.improve)}${list('Шаги на ближайший месяц',a.next_steps)}
+ ${a.direction?`<h3>На что похоже</h3><p>${esc(a.direction)}</p>`:''}
+ <h3>Потенциал: ${esc(a.potential||'не ясно')}</h3><p>${esc(a.potential_note)}</p>
+ ${a.where?`<h3>Куда показать и где расти</h3><p>${esc(a.where)}</p>`:''}
+ <div class="btns"><button class="btn gold" id="sv">Сохранить в мои работы</button><button class="btn" id="cp">Скопировать разбор</button></div>`;
+ $('sv').onclick=save;$('cp').onclick=async()=>{const t=[w.title,'Уровень: '+a.level,a.level_note,a.summary,a.advice||'','Что получается: '+(a.strengths||[]).join('; '),'Доработать: '+(a.improve||[]).join('; '),'Шаги: '+(a.next_steps||[]).join('; '),a.potential_note].join('\n');try{await navigator.clipboard.writeText(t);$('cp').textContent='Скопировано ✓'}catch(e){$('cp').textContent='Не вышло, выделите текст вручную'}}}
+
+/* ---------- мои работы (IndexedDB) ---------- */
+let db=null;
+function openDb(){return new Promise(r=>{try{const q=indexedDB.open('talentus',1);q.onupgradeneeded=()=>q.result.createObjectStore('works',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>{db=q.result;r(true)};q.onerror=()=>r(false)}catch(e){r(false)}})}
+const dbx=(m,f)=>new Promise(r=>{if(!db)return r(null);const t=db.transaction('works',m),s=t.objectStore('works'),q=f(s);t.oncomplete=()=>r(q&&q.result);t.onerror=()=>r(null)});
+async function save(){if(!cur)return;if(!db){$('st').textContent='Хранилище браузера недоступно.';return}const x={...cur};delete x.id;await dbx('readwrite',s=>s.add(x));$('sv').textContent='Сохранено ✓';$('sv').disabled=true;render()}
+async function render(){const all=(await dbx('readonly',s=>s.getAll()))||[];all.sort((a,b)=>b.ts-a.ts);$('pf').innerHTML='';
+ $('pn').textContent=all.length?`Работ: ${all.length}. Если оценить несколько работ одного автора, ниже видно, растёт ли средний балл.`:'Сохранённых работ пока нет.';
+ all.forEach(w=>{const prev=all.filter(o=>o.ts<w.ts&&o.author===w.author&&o.kind===w.kind).sort((a,b)=>b.ts-a.ts)[0];const sc=avg(w.ai),dl=prev?sc-avg(prev.ai):null;
+  const e=document.createElement('div');e.className='it';
+  e.innerHTML=(w.thumb?`<img alt="" src="${w.thumb}">`:`<div class="ph">${KINDS[w.kind].ic}</div>`)+`<div class="b"><b>${esc(w.title)}</b><small>${esc(w.author||'без имени')} · ${esc(w.ai.level||'')} · ${sc.toFixed(1)}/10${dl==null?'':` <span class="${dl>=0?'up':'dn'}">${dl>=0?'▲':'▼'} ${Math.abs(dl).toFixed(1)}</span>`}</small><small>${new Date(w.ts).toLocaleDateString('ru')}</small></div>`;
+  e.onclick=()=>{cur=w;show(w);scrollTo({top:0,behavior:'smooth'})};
+  const d=document.createElement('button');d.className='btn bad';d.textContent='Удалить';d.style.margin='0 10px 10px';d.onclick=async ev=>{ev.stopPropagation();if(d.dataset.s){await dbx('readwrite',s=>s.delete(w.id));render()}else{d.dataset.s=1;d.textContent='Точно удалить?'}};e.appendChild(d);$('pf').appendChild(e)})}
+openDb().then(render);
+</script>
+<style>.sfx{max-width:1200px;margin:24px auto 0;padding:0 16px}.sfx h2{font-size:15px;color:#e0b45c;margin:0 0 8px}.sfx div{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.sfx a{display:block;background:#161e33;border:1px solid #2a3554;border-radius:10px;padding:9px 12px;color:#ecebe6;text-decoration:none;font-size:14px}.sfx a:hover{border-color:#e0b45c}.sfx small{display:block;color:#9aa3bd;font-size:12px}</style>
+<nav class="sfx" aria-label="Другие программы студии"><h2>Другие программы Studio Factura</h2><div>
+<a href="/nbn-zerkalo/vehiculorum/">🚕 Реклама на транспорте в 3D<small>Vehiculorum</small></a>
+<a href="/nbn-zerkalo/arbitrium/">⚽ Разбор матча по видео<small>Arbitrium</small></a>
+<a href="/nbn-zerkalo/collectio/">🪙 Каталог коллекции по фото<small>Collectio</small></a>
+<a href="/nbn-zerkalo/gestus/">🤟 Переводчик жестов<small>Gestus</small></a>
+<a href="/nbn-zerkalo/talentus/">🌟 Поиск и рост талантов<small>Talentus</small></a>
+<a href="/nbn-zerkalo/zhorik/">🎙 Жорик — голосовой помощник<small>приложение для Android</small></a>
+<a href="/safe/">🔐 Сейф с семью печатями<small>документы и пароли</small></a>
+<a href="/nbn-zerkalo/lyalya/">💛 Шурик и Ляля<small>друзья и помощники</small></a>
+<a href="/nbn-zerkalo/">🏠 Весь сайт студии<small>studiofactura.com</small></a>
+</div></nav>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script><script src="/nbn-zerkalo/sf-ai-note.js?v=2" defer></script></body>
+</html>

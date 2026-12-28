@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сказки народов мира — Studio Factura</title>
+<meta name="description" content="30 народных сказок со всего мира: от литовской «Эгле — королевы ужей» и украинской «Рукавички» до японского «Момотаро» и африканского паука Ананси. Читай сам или слушай вслух.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#140f0a;--panel:#1f1811;--ink:#f4ead9;--muted:#bba98e;--line:#3a2d1f;--gold:#f1c463;--f-d:"Lora",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#3b2614,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.6 var(--f-b);min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:8px;justify-items:center}
+h1{margin:0;font:700 clamp(2.2rem,7vw,3.8rem)/1.05 var(--f-d);color:var(--gold);text-wrap:balance}
+header p{margin:0;max-width:60ch;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs button{border:2px solid #f1c46366;background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font:800 15px var(--f-b);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.c{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;display:grid;gap:6px;text-align:left;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.c:hover{border-color:var(--gold)}
+.c b{font:700 1.25rem/1.25 var(--f-d)}.c small{color:var(--muted);font-weight:700}.c span.m{font-size:14px;color:#e2d4bd}
+.book{border:1px solid var(--line);border-radius:22px;background:#f7efe0;color:#2a2016;padding:clamp(18px,4vw,40px);display:grid;gap:14px}
+.book h2{margin:0;font:700 clamp(1.8rem,5vw,2.6rem)/1.15 var(--f-d);color:#5a3410;text-wrap:balance}
+.book .pp{color:#7a6045;font-weight:800;margin:0}
+.book .tx p{margin:0 0 1em;font:500 1.15rem/1.75 var(--f-d);max-width:65ch}
+.book .tx p:first-child::first-letter{font:700 3.2em/0.8 var(--f-d);float:left;margin:6px 8px 0 0;color:#a2561c}
+.moral{border-left:4px solid #c88a2c;padding:6px 0 6px 14px;font:500 italic 1.1rem var(--f-d);color:#5a3410;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;background:#5a3410;color:#f7efe0;font:800 15px var(--f-b);padding:10px 18px;cursor:pointer}
+.btn.l{background:transparent;color:#5a3410;border:2px solid #5a3410}
+details{font-size:14px}details summary{cursor:pointer;font-weight:800;color:#5a3410}
+details code{display:block;margin-top:6px;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;background:#efe3cc;border-radius:8px;padding:8px}
+footer{color:var(--muted);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/poetry/">🌙 Поэзия и колыбельные</a></nav>
+<header><h1>Сказки народов мира</h1><p>Тридцать народных сказок со всех концов света, пересказанные тепло и бережно. Выбирай сказку — читай сам, вместе с мамой и папой или нажми «Слушать».</p></header>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="list"></div>
+<article class="book" id="book" hidden></article>
+<footer>© 2026 Studio Factura · Сказки народов мира. Пересказ народных сказок — Studio Factura.</footer>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);let D=[],R="Все";const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+function tabs(){const rs=["Все",...new Set(D.map(x=>x.r))];$("tabs").innerHTML=rs.map(r=>`<button type="button" aria-pressed="${r===R}">${r==="Все"?"🌍 Все":r}</button>`).join("");$("tabs").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{R=rs[i];tabs();list()})}
+function list(){$("book").hidden=true;$("list").hidden=false;$("list").innerHTML=D.filter(x=>R==="Все"||x.r===R).map(x=>`<button type="button" class="c" data-k="${x.k}"><b>${esc(x.t)}</b><small>${esc(x.p)} · ${esc(x.age)}</small><span class="m">${esc(x.moral)}</span></button>`).join("");
+ $("list").querySelectorAll(".c").forEach(b=>b.onclick=()=>open(b.dataset.k))}
+let sp=null;function stop(){try{speechSynthesis.cancel()}catch{}sp=null}
+function open(k){const x=D.find(y=>y.k===k);if(!x)return;stop();history.replaceState(null,"","#"+k);
+ $("list").hidden=true;$("tabs").hidden=true;const b=$("book");b.hidden=false;
+ b.innerHTML=`<p class="pp">${esc(x.p)} · ${esc(x.age)}</p><h2>${esc(x.t)}</h2><div class="row"><button class="btn" id="say" type="button">🔊 Слушать</button><button class="btn l" id="back" type="button">← Все сказки</button></div><div class="tx">${x.text.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("")}</div><p class="moral">💛 ${esc(x.moral)}</p>${x.prompt?`<details><summary>🎨 Задумка для иллюстрации</summary><code>${esc(x.prompt)}</code><p>${esc(x.promptRu)}</p></details>`:""}`;
+ $("back").onclick=()=>{stop();history.replaceState(null,"",location.pathname);$("tabs").hidden=false;list();scrollTo(0,0)};
+ $("say").onclick=()=>{if(sp){stop();$("say").textContent="🔊 Слушать";return}try{const u=new SpeechSynthesisUtterance(x.t+". "+x.text.replace(/\n+/g," ")+" "+x.moral);u.lang="ru-RU";u.rate=.92;u.onend=()=>{sp=null;$("say").textContent="🔊 Слушать"};speechSynthesis.speak(u);sp=u;$("say").textContent="⏹ Остановить"}catch{$("say").textContent="Озвучка недоступна"}};
+ b.scrollIntoView({block:"start"})}
+fetch("/nbn-zerkalo/data/skazki.json?v=1").then(r=>r.json()).then(j=>{D=j.t;tabs();list();const h=location.hash.slice(1);if(h)open(h)});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

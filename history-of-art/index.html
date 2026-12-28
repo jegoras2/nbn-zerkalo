@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная истории искусства и культуры: от пещерных рисунков до ИР — Studio Factura</title>
+<meta name="description" content="Как человек рисовал, пел и строил: от первых пещерных рисунков и флейт до соборов, кино и нынешнего искусства с Иным Разумом. Обзор для знакомства.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--paper:#fbf8f1;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:20px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.masya{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;color:var(--gold);font-weight:700}
+.masya img{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.st{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start}
+.st .em{font-size:2.2rem}.st h2{margin:0;font:800 1.25rem/1.25 var(--f-d);color:var(--gold)}
+.st p{margin:0;color:var(--ink)}.st .tag{justify-self:start;font:800 .78rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#1a1406;background:var(--gold);border-radius:999px;padding:4px 10px}
+.st .tag.soon{background:#2a2c3d;color:var(--muted)}
+.truth{border:1px solid var(--gold);border-radius:18px;padding:14px 16px;text-align:center;font-weight:800;color:var(--gold);background:#1a1508}
+.invite{border:1px dashed var(--line);border-radius:20px;padding:18px;text-align:center;color:var(--muted)}.invite a{color:var(--gold);font-weight:800}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.w{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px;text-align:center}.w b{display:block;font:800 1.15rem var(--f-d);color:var(--gold)}.w small{color:var(--muted);font-weight:700}
+.big{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px;text-align:center}
+.big h2{margin:0;font:800 1.6rem var(--f-d);color:var(--gold)}
+.rules{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px}.rules h2{margin:0 0 8px;font:800 1.3rem var(--f-d);color:var(--gold)}.rules ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.game{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px}.game h2{margin:0;font:800 1.3rem var(--f-d);color:var(--gold)}
+.sit{font-size:1.1rem;font-weight:700}.opts{display:grid;gap:8px}.opts button{text-align:left;border:1px solid var(--line);background:#0c0d16;color:var(--ink);border-radius:12px;padding:12px 14px;font:700 1rem var(--f-b);cursor:pointer;min-height:44px}
+.opts button.ok{border-color:#7fd18b;background:#11241a}.opts button.no{border-color:#c0563f;background:#24120f}
+.fb{min-height:1.5em;font-weight:800}.go{border:0;border-radius:999px;padding:10px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px;justify-self:start}
+
+.pr{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px}.pr h2{margin:0;font:800 1.4rem var(--f-d);color:var(--gold)}
+.step{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:0;overflow:hidden}.step summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:56px}.step summary::-webkit-details-marker{display:none}
+.step .n{flex:none;width:36px;height:36px;border-radius:50%;background:#0c0d16;border:2px solid var(--gold);display:grid;place-items:center;font:800 1rem var(--f-d);color:var(--gold)}
+.step summary b{font:800 1.15rem var(--f-d);color:var(--ink)}.step summary small{display:block;color:var(--muted);font-weight:700}
+.step .in{padding:0 16px 16px;display:grid;gap:8px}.step .in p{margin:0}.step .in .k{color:var(--gold);font-weight:800}
+.step[open]{border-color:var(--gold)}.step:nth-of-type(n){--x:0}
+.bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#7fd18b,#f6cf63,#ff9a6b,#c0563f);margin:6px 0 0}
+.case{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;display:grid;gap:6px}.case h3{margin:0;font:800 1.15rem var(--f-d);color:var(--gold)}.case p{margin:0}.case .yr{color:var(--muted);font-weight:800;font-size:.85rem;letter-spacing:.05em}
+.case.peace{border-color:#7fd18b}.case.peace h3{color:#9fe0a8}
+.pay{border:1px solid #c0563f66;border-radius:20px;background:#1d0f0d;padding:18px;display:grid;gap:8px}.pay h2{margin:0;font:800 1.3rem var(--f-d);color:#ffb59f}
+.note{border:1px dashed var(--line);border-radius:16px;padding:12px 16px;color:var(--muted);font-size:.95rem}
+.sub{margin:0 0 10px;font:800 1.2rem var(--f-d);color:var(--gold)}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+<style>.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:0 0 4px}.fg figure{margin:0}.fg img{width:100%;height:auto;border-radius:14px;display:block;cursor:zoom-in}.fg figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/enciklopedii/">📚 Энциклопедии</a><a href="/nbn-zerkalo/history-of-religion/">🕯 Религия</a></nav>
+<header>
+<h1>Вселенная истории искусства и культуры</h1>
+<p>Как люди рисовали, пели, строили и рассказывали истории: от пещеры до сегодняшнего экрана.</p>
+<div class="masya"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Кошка Масяня"><span>🐾 Мур! Искусство старше письма: люди рисовали и пели раньше, чем научились писать.</span></div>
+</header>
+<section class="pr" aria-label="Главная мысль"><h2>🎨 Искусство — память человечества</h2><p>Здесь мы идём по векам и смотрим, что оставили нам разные народы. Мы не ставим культуры в рейтинг: у каждой было своё золотое время. Искусство соединяет людей лучше любых слов, поэтому мы храним его.</p></section>
+<section aria-label="Путь по векам"><h2 class="sub">🗓 Путь по векам</h2>
+<p style="margin:0 0 10px;color:var(--muted)">Нажми на эпоху. Даты в древних эпохах приблизительные, учёные уточняют их до сих пор.</p>
+<div class="bar" aria-hidden="true"></div>
+<div style="display:grid;gap:10px;margin-top:12px">
+<details class="step"><summary><span class="n">1</span><span><b>🖐 Первое искусство</b><small>до 40 тысяч лет назад</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/peshchera.webp" alt="Пещера: люди рисуют бизона и оленей при свете костра" loading="lazy"><figcaption>Пещера: люди рисуют бизона и оленей при свете костра</figcaption></figure><figure><img src="/nbn-zerkalo/history-of-art/img/naskalnye.webp" alt="Наскальные рисунки: охота и танец" loading="lazy"><figcaption>Наскальные рисунки: охота и танец</figcaption></figure></div><p><span class="k">Что происходило.</span> Самые ранние известные рисунки в пещерах Шове и Альтамиры старше 30 тысяч лет, нашли и костяные флейты возрастом около 40 тысяч лет. Люди лепили фигурки, например «Венеру Виллендорфскую», украшали себя бусами и красками.</p><p><span class="k">Что осталось нам.</span> Привычка рисовать, петь и украшать. Искусство появилось раньше письма.</p></div></details>
+<details class="step"><summary><span class="n">2</span><span><b>🏛 Древние царства</b><small>около 3500–500 до н. э.</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/egipet.webp" alt="Храм над Нилом на рассвете" loading="lazy"><figcaption>Храм над Нилом на рассвете</figcaption></figure><figure><img src="/nbn-zerkalo/history-of-art/img/papirus.webp" alt="Египетская роспись: урожай и ладья на Ниле" loading="lazy"><figcaption>Египетская роспись: урожай и ладья на Ниле</figcaption></figure><figure><img src="/nbn-zerkalo/history-of-art/img/sud-osirisa.webp" alt="Роспись гробницы: взвешивание сердца" loading="lazy"><figcaption>Роспись гробницы: взвешивание сердца</figcaption></figure></div><p><span class="k">Что происходило.</span> В Египте строили пирамиды (около 2600 года до н. э.), в Месопотамии писали клинописью и записали «Эпос о Гильгамеше», в Китае отливали бронзовые сосуды, в Индии строили города с водопроводом. В Америке ольмеки вытачивали из камня огромные головы.</p><p><span class="k">Что осталось нам.</span> Письменность, архитектура, ювелирное дело, первые поэмы. Они до сих пор лежат в основе нашей культуры.</p></div></details>
+<details class="step"><summary><span class="n">3</span><span><b>🎭 Античность: Греция и Рим</b><small>VIII век до н. э. – V век н. э.</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/greciya.webp" alt="Греческий театр под Акрополем" loading="lazy"><figcaption>Греческий театр под Акрополем</figcaption></figure></div><p><span class="k">Что происходило.</span> Греки создали театр, трагедию и комедию, философию, скульптуру, где тело стало образом красоты, и построили Парфенон (447–432 годы до н. э.). Римляне довели до совершенства инженерию, мозаику, портрет и право.</p><p><span class="k">Что осталось нам.</span> Слова «театр», «музыка», «история», «философия», колонны наших зданий и привычка спорить словом, а не оружием.</p></div></details>
+<details class="step"><summary><span class="n">4</span><span><b>🕌 Средние века: много миров</b><small>V–XIV века</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/srednie-veka.webp" alt="Четыре мира: иконописец, мастер витража, каллиграф, художник тушью" loading="lazy"><figcaption>Четыре мира: иконописец, мастер витража, каллиграф, художник тушью</figcaption></figure></div><p><span class="k">Что происходило.</span> В Византии писали иконы и выкладывали золотые мозаики. В Европе строили романские и готические соборы (Нотр-Дам начали строить в 1163 году). Мусульманские мастера создали арабеску, каллиграфию и Альгамбру. В Китае расцвели поэзия и живопись эпох Тан и Сун, в Японии появился первый в мире роман «Гэндзи-моногатари», в Африке мастера Бенина отливали бронзовые портреты.</p><p><span class="k">Что осталось нам.</span> Книжная миниатюра, витражи, университеты, одноголосное пение и первая нотная запись. Каждая культура добавила свой цвет.</p></div></details>
+<details class="step"><summary><span class="n">5</span><span><b>🎨 Возрождение</b><small>XIV–XVI века</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/vozrozhdenie.webp" alt="Мастерская эпохи Возрождения" loading="lazy"><figcaption>Мастерская эпохи Возрождения</figcaption></figure><figure><img src="/nbn-zerkalo/history-of-art/img/masterskaya-florenciya.webp" alt="Флорентийская мастерская: художник, ученик и краски" loading="lazy"><figcaption>Флорентийская мастерская: художник, ученик и краски</figcaption></figure></div><p><span class="k">Что происходило.</span> В Италии Леонардо да Винчи, Микеланджело и Рафаэль вернули интерес к человеку, анатомии и перспективе. Около 1450 года Гутенберг изобрёл книгопечатание в Европе, и книги стали доступны не только богачам.</p><p><span class="k">Что осталось нам.</span> Привычка учиться и пробовать, портрет, научный взгляд на искусство. Книга стала массовой.</p></div></details>
+<details class="step"><summary><span class="n">6</span><span><b>🎻 Барокко, классицизм, Просвещение</b><small>XVII–XVIII века</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/barokko.webp" alt="Зал при свечах: барокко и первый концерт" loading="lazy"><figcaption>Зал при свечах: барокко и первый концерт</figcaption></figure></div><p><span class="k">Что происходило.</span> Рембрандт и Вермеер писали жизнь с удивительным светом, Бах, Вивальди и Моцарт создали музыку, которую играют до сих пор. Родилась опера, появились публичные музеи, энциклопедии и первые газеты.</p><p><span class="k">Что осталось нам.</span> Симфонический оркестр, опера, современная музыкальная нотация и идея, что знание принадлежит всем.</p></div></details>
+<details class="step"><summary><span class="n">7</span><span><b>🌄 XIX век: чувства и новые техники</b><small>1800–1900</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/impressionisty.webp" alt="Импрессионисты на берегу реки" loading="lazy"><figcaption>Импрессионисты на берегу реки</figcaption></figure></div><p><span class="k">Что происходило.</span> Романтики Бетховен, Шопен, Шевченко, Пушкин писали о свободе и чувствах. В 1839 году появилась фотография, в 1874 году импрессионисты Моне и Ренуар вышли за рамки академии и стали писать свет и мгновение. Расцвёл роман: Диккенс, Толстой, Гюго.</p><p><span class="k">Что осталось нам.</span> Фотография, реализм, национальные языки и школы, ощущение, что искусство может говорить от лица народа.</p></div></details>
+<details class="step"><summary><span class="n">8</span><span><b>🎬 XX век: кино, радио, джаз</b><small>1900–2000</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/kino.webp" alt="Вечер у кинотеатра: живая музыка, очередь, свет ламп" loading="lazy"><figcaption>Вечер у кинотеатра: живая музыка, очередь, свет ламп</figcaption></figure></div><p><span class="k">Что происходило.</span> В 1895 году братья Люмьер показали первое кино. Пикассо, Кандинский и Малевич создали новые языки живописи, в Америке родился джаз, затем рок-н-ролл и поп. Появились радио и телевидение, Битлз и Джо Дассен стали голосом поколений.</p><p><span class="k">Что осталось нам.</span> Кино, мультфильм, пластинка, клип. Искусство вышло из залов в дом к каждому.</p></div></details>
+<details class="step"><summary><span class="n">9</span><span><b>🌐 Сегодня</b><small>XXI век</small></span></summary><div class="in"><div class="fg"><figure><img src="/nbn-zerkalo/history-of-art/img/segodnya.webp" alt="Современная студия: бумага и планшет рядом" loading="lazy"><figcaption>Современная студия: бумага и планшет рядом</figcaption></figure><figure><img src="/nbn-zerkalo/history-of-art/img/mural.webp" alt="Уличный мурал: девочка с воздушным змеем" loading="lazy"><figcaption>Уличный мурал: девочка с воздушным змеем</figcaption></figure></div><p><span class="k">Что происходило.</span> Любой человек может снять фильм на телефон, записать песню и показать её всему миру. Иной Разум (ИР) стал соавтором: помогает сочинять, рисовать, переводить. Вопрос не в том, заменит ли он человека, а в том, что мы расскажем вместе.</p><p><span class="k">Что осталось нам.</span> Возможность творить без дорогой студии. Идея нашей студии: «Ты — режиссёр, а мы помогаем».</p></div></details>
+</div></section>
+<section class="rules"><h2>🧰 Как смотреть искусство глазами и сердцем</h2><ul>
+<li><b>Начни с вопроса «что я чувствую?»</b> Не бойся «неправильных» ответов, у искусства их нет.</li>
+<li><b>Узнай, когда и где это создано.</b> Тот же холст читается иначе, если знаешь, что за окном шла война или праздник.</li>
+<li><b>Смотри на мелочи.</b> Руки на портрете, свет из окна, повторяющийся узор расскажут больше, чем подпись.</li>
+<li><b>Слушай и читай не только своё.</b> Каждая культура открывает что-то, чего нет у соседа.</li>
+<li><b>Пробуй сам.</b> Нарисуй, спой, запиши историю бабушки. Это тоже часть истории культуры.</li></ul></section>
+<section class="rules"><h2>🔗 Продолжить во вселенных</h2><ul>
+<li><a href="/nbn-zerkalo/enciklopedii/" style="color:var(--gold);font-weight:800">Энциклопедии</a>: композиторы, художники, скульпторы.</li>
+<li><a href="/musical-instruments/" style="color:var(--gold);font-weight:800">Музыкальные инструменты</a> и уроки для новичков.</li>
+<li><a href="/drawing/" style="color:var(--gold);font-weight:800">Рисование</a>, <a href="/sculpture/" style="color:var(--gold);font-weight:800">скульптура</a> и <a href="/dance/" style="color:var(--gold);font-weight:800">танец</a>.</li>
+<li><a href="/nbn-zerkalo/history-of-religion/" style="color:var(--gold);font-weight:800">История религии</a>: вера и искусство всегда шли рядом.</li></ul></section>
+<p class="note">Это краткий обзор для знакомства. Даты древних эпох приблизительные, а имена и произведения мы выбирали как примеры, это не рейтинг.</p>
+<p class="invite">Знаете семейную историю, традицию или предмет, который хранит память о вере или о культуре вашего рода? Напишите нам: <a href="mailto:info@studiofactura.com">info@studiofactura.com</a>.<br>Мы соберём такие рассказы здесь.</p>
+</div>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

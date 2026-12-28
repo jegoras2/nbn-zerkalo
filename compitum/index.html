@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Компас судьбы — выбери свой путь · Studio Factura</title>
+<meta name="description" content="Компас судьбы: расскажи, перед каким выбором стоишь, — камень назовёт цену каждой дороги, а курс ты возьмёшь сам. Виден твой путь и куда движется мир.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--bg:#0e0d0c;--panel:#1a1816;--ink:#efe9df;--mut:#9c9387;--acc:#d9b25a;--stone:#4a453e;--stone2:#2e2b26;--line:#312c25;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:900px;margin:0 auto;padding-block:20px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
+.w>*{min-width:0}
+.ey{color:var(--acc);font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:.76rem;margin:0}
+h1{margin:4px 0 0;font:900 clamp(2rem,6.6vw,3.4rem)/1.08 Georgia,"Times New Roman",serif;text-wrap:balance}
+h2{margin:0 0 8px;font:800 clamp(1.15rem,3.4vw,1.6rem)/1.2 system-ui,sans-serif}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+.lead{font-size:clamp(1rem,2.6vw,1.17rem);color:#e3dacc;max-width:60ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.note{color:var(--mut);font-size:.94rem}
+
+/* Картинки распутья */
+.hero{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+.hero img{display:block;width:100%;height:auto;cursor:zoom-in}
+.hero figcaption{padding:9px 14px;color:var(--mut);font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+.gal figcaption{padding:8px 12px;color:var(--mut);font-size:.88rem}
+#lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+
+/* Камень */
+.kam{display:grid;justify-items:center;gap:0}
+.kam svg{width:min(460px,100%);height:auto;display:block}
+.kam .pod{color:var(--mut);font-size:.9rem;margin-top:8px;text-align:center}
+
+/* Форма */
+textarea{width:100%;min-height:130px;background:#141210;color:var(--ink);border:1px solid #4a433a;border-radius:14px;padding:14px;font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#1a1406;font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 24px;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.o{background:transparent;color:var(--ink);border:2px solid #ffffff2e}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.st{color:var(--mut);font-size:.95rem;margin:10px 0 0;min-height:1.2em}
+#otvet{white-space:pre-wrap;line-height:1.7}
+#otvet:empty{display:none}
+
+/* Четыре дороги — объяснение формата */
+.dor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:10px}
+.d{background:#15130f;border:1px solid var(--line);border-radius:14px;padding:14px}
+.d b{display:block;color:var(--acc);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.d.back b{color:#8fb9d9}
+ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.roza{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;max-width:430px}.roza button{background:#15130f;color:var(--ink);border:1px solid #4a433a;border-radius:12px;padding:14px 6px;font:inherit;font-weight:700;cursor:pointer}.roza button:hover{border-color:var(--acc)}.roza button.main{background:#1d1a14;border-color:#6a5c42;font-weight:800}.roza button.back{border-color:#5a7897;color:#cfe0f5}.roza button.on{background:var(--acc);color:#1a1406;border-color:var(--acc)}.mid{display:grid;place-items:center;color:var(--mut);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase}.bar{display:grid;grid-template-columns:92px 1fr 52px;gap:10px;align-items:center;font-size:.95rem}.bar i{display:block;height:10px;border-radius:999px;background:linear-gradient(90deg,#d9b25a,#8a6a2f);min-width:3px}.bar s{color:var(--mut);text-decoration:none;text-align:right}
+</style>
+</head>
+<body>
+<div class="w">
+
+<a href="/nbn-zerkalo/">← Studio Factura</a>
+
+<header>
+  <p class="ey">Rosa Ventorum</p>
+  <h1>Компас судьбы<small style="display:block;margin-top:10px;font:600 clamp(1rem,2.8vw,1.3rem)/1.4 system-ui,sans-serif;color:var(--mut)">Выбери свой путь</small></h1>
+</header>
+
+<figure class="hero"><img src="/nbn-zerkalo/img/compitum/glavnyy-kadr.webp" alt="Три дороги расходятся от камня на рассвете" loading="eager"><figcaption>Камень стоит там, где дорога расходится натрое: в горы, через поле к городу и вниз, к морю.</figcaption></figure>
+
+<div class="kam">
+<figure style="margin:0"><img src="/nbn-zerkalo/img/compitum/kamen-podmigivaet-1.webp" alt="Камень на распутье подмигивает, рядом светлячок" loading="eager" style="width:100%;max-width:560px;border-radius:16px;display:block;margin:0 auto"></figure>
+<p style="font:600 19px/1.5 Georgia,serif;color:#e8dcc4;text-align:center;margin:14px 0 4px">Налево пойдёшь — прямо пойдёшь — направо пойдёшь —</p><p style="font:italic 16px/1.5 Georgia,serif;color:#b9ad96;text-align:center;margin:0">…а можно и вернуться</p>
+  <p class="pod">Камень не гонит ни на одну дорогу. Он называет цену каждой.</p>
+</div>
+
+<section class="card" id="pesnya"><h2>🎵 Песни камня</h2><h3 style="margin:6px 0">«Остановился посмотреть»</h3><p>Есть мысль, которая просится в песню: <i>«Я остановился посмотреть, не остановилась ли она, чтобы посмотреть, не остановился ли я»</i>. На распутье кажется, что остановилось всё вокруг: время, дорога, музыка. А потом понимаешь, что стоял ты сам. И эта остановка нужна, чтобы услышать компас и выбрать курс.</p><audio controls preload="none" src="/nbn-zerkalo/media/compitum/ostanovilsya-posmotret.mp3" style="width:100%;margin-top:8px"></audio><p style="margin:10px 0 2px;color:var(--mut,#b9ad96);font-size:14px">🎵 In English: “I Stopped Just to See”</p><audio controls preload="none" src="/nbn-zerkalo/media/compitum/i-stopped-just-to-see.mp3" style="width:100%"></audio><h3 style="margin:18px 0 6px">Дуэт у камня: «Камень на распутье»</h3><p>Он пришёл к камню с одной стороны, она — с другой, по траве босиком. У каждого свои три дороги, а выбирают они одну на двоих: «Компас, компас, покажи нам путь — если вместе, не страшно свернуть».</p><audio controls preload="none" src="/nbn-zerkalo/media/compitum/kamen-na-raspute.mp3" style="width:100%;margin-top:8px"></audio><p style="margin:10px 0 2px;color:var(--mut,#b9ad96);font-size:14px">🎵 In English: “The Stone at the Crossroads”</p><audio controls preload="none" src="/nbn-zerkalo/media/compitum/the-stone-at-the-crossroads.mp3" style="width:100%"></audio></section>
+<section class="card">
+  <p class="lead">Каждое принятое решение — это поворот судьбы. Одно продолжает путь в этом мире, другое может перевести в тот. Поэтому перед поворотом стоит остановиться у камня и прочитать, что написано.</p>
+  <p>Расскажи своими словами, перед каким выбором ты стоишь. Чем подробнее — тем точнее камень. Шурик разложит три дороги и четвёртую, назад, и у каждой назовёт, <b>чем ты за неё заплатишь</b>.</p>
+  <p><b>Решение он за тебя не принимает.</b> Он как честный брокер: показывает, чем одно отличается от другого, а выбирает человек.</p>
+</section>
+
+<section class="card" style="border:2px solid var(--acc)">
+  <h2>Камень берётся не за всё</h2>
+  <p>Распутье — это большая развилка, которая разворачивает жизнь: какую выбрать профессию, уезжать или остаться, продолжать ли отношения с теми, кто предал, закрывать ли своё дело, идти ли на операцию, брать ли на себя заботу о близком.</p>
+  <p><b>А вот мелкие решения камень не разбирает — и это нарочно.</b> Идти ли сегодня на экзамен, звонить ли ей, что надеть, куда поехать в выходные — такие шаги человек должен делать сам. Если каждый шаг сверять с камнем, разучишься ходить. Спросишь про мелочь — камень так и скажет и отправит решать самому.</p>
+</section>
+
+<section class="card">
+  <h2>На каком ты распутье?</h2>
+  <label for="q" class="note">Что происходит, между чем выбираешь, что уже пробовал, чего боишься. Можно длинно.</label>
+  <textarea id="q" placeholder="Например: держу небольшую мастерскую. Заказов стало меньше, аренда растёт. Думаю: закрыть и пойти в найм, перевезти всё домой или взять кредит и дотянуть до весны…"></textarea>
+  <div class="row">
+    <button class="btn" id="go" type="button">Подойти к камню</button>
+    <button class="btn o" id="clr" type="button" hidden>Очистить</button>
+  </div>
+  <p class="st" id="st"></p>
+  <div id="otvet" class="card" style="margin-top:14px;background:#141210"></div>
+</section>
+
+<section class="card"><h2>Если вы у камня вдвоём</h2><p>К этому камню приходят не только с работой и переездами. Самое трудное распутье — когда вас двое, а дорога расходится. До камня там долгий путь: сначала идут в обнимку, потом за руку, потом просто рядом. Что происходит на каждом перекрёстке и что можно успеть — в отдельном разделе.</p><p><a href="/nbn-zerkalo/rasstavaniya/" style="font-weight:800">Вселенная расставаний — дорога двоих →</a></p><p>А если хочешь узнать, что думает второй, — <a href="/nbn-zerkalo/perekrestok/" style="font-weight:800">позови его к перекрёстку →</a> Ответите оба на четыре вопроса, и ответы откроются вам одновременно.</p></section>
+<section class="card">
+  <h2>Что камень скажет про каждую дорогу</h2>
+  <p class="note">Одинаково по всем четырём — чтобы их можно было сравнить, а не выбирать по настроению.</p>
+  <ul>
+    <li><b>Что ты сделаешь</b> — первое конкретное действие, а не «подумать» и не «взвесить».</li>
+    <li><b>Чем заплатишь</b> — цена названа прямо: деньгами, временем, отношениями, покоем.</li>
+    <li><b>Что получишь</b> — если дорога сложится.</li>
+    <li><b>Когда станет ясно</b> — через какой срок будет понятно, верный ли путь.</li>
+    <li><b>Признак ошибки</b> — по чему ты поймёшь, что идёшь не туда.</li>
+    <li><b>Можно ли вернуться</b> — обратима эта дорога или с неё назад уже не будет.</li>
+    <li><b>Кого это заденет</b> — на кого ещё ляжет твой поворот и чем именно.</li>
+  </ul>
+  <p style="margin-top:12px">Последняя строка есть не просто так. Все советчики считают выгоду для тебя одного. А поворот судьбы — это почти всегда ещё и чужая жизнь: родных, тех, кто на тебя рассчитывает, тех, кто работает рядом.</p>
+  <div class="talk" id="talk">
+    <h3 style="margin:16px 0 6px">🪨 Расскажи камню, перед каким выбором ты стоишь</h3>
+    <p class="note" style="margin:0 0 8px">Напиши или скажи голосом. Шурик и Ляля предложат дороги, а ты можешь вписать свои. Твои слова никто не хранит: они уходят только Шурику и Ляле, чтобы ответить.</p>
+    <textarea id="tq" rows="4" maxlength="1500" placeholder="Например: мне предлагают работу в другом городе, а здесь семья и родители…"></textarea>
+    <div class="row"><button type="button" class="btn o" id="tmic">🎤 Сказать голосом</button><button type="button" class="btn" id="task">🧭 Спросить Шурика и Лялю, какие есть дороги</button></div>
+    <p class="note" id="tmsg"></p>
+  </div>
+  <div class="dor" id="dor">
+    <div class="d" data-r="nalevo"><b>Налево</b><div class="dt" contenteditable="true" data-ph="Первая дорога — впиши свою">Первая дорога</div><button type="button" class="pick">Иду этой дорогой</button></div>
+    <div class="d" data-r="pryamo"><b>Прямо</b><div class="dt" contenteditable="true" data-ph="Вторая дорога — впиши свою">Вторая дорога</div><button type="button" class="pick">Иду этой дорогой</button></div>
+    <div class="d" data-r="napravo"><b>Направо</b><div class="dt" contenteditable="true" data-ph="Третья дорога — впиши свою">Третья дорога</div><button type="button" class="pick">Иду этой дорогой</button></div>
+    <div class="d back" data-r="nazad"><b>Назад</b><div class="dt" contenteditable="true" data-ph="Шаг назад или пауза">В сказке её нет, а в жизни она часто и есть верный ход</div><button type="button" class="pick">Иду этой дорогой</button></div>
+  </div>
+  <p class="note" style="margin-top:6px">✍ Нажми на текст дороги — и впиши свой вариант.</p>
+  <div id="chat" class="chat" hidden></div>
+  <div class="row" id="crow" hidden><input id="cin" maxlength="600" placeholder="Спроси Шурика и Лялю о своём пути…" style="flex:1 1 220px"><button type="button" class="btn" id="csend">Спросить</button></div>
+<style>
+.talk textarea,#cin{width:100%;box-sizing:border-box;background:#141210;color:#f1e9da;border:1px solid #4a4136;border-radius:12px;padding:10px 12px;font:16px/1.5 inherit}
+.talk .row,#crow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dor .d{display:flex;flex-direction:column;gap:8px}
+.dor .dt{min-height:2.6em;outline:none;border-radius:8px;padding:2px 4px;cursor:text}
+.dor .dt:focus{background:#ffffff10;box-shadow:0 0 0 1px #c9a24a66}
+.dor .dt:empty:before{content:attr(data-ph);color:#8d8371}
+.dor .pick{margin-top:auto;align-self:flex-start;background:transparent;color:#e7c56a;border:1px solid #c9a24a88;border-radius:999px;padding:6px 12px;font:700 14px/1 inherit;cursor:pointer}
+.dor .d.on{box-shadow:0 0 0 2px #e7c56a}
+.dor .d.on .pick{background:#e7c56a;color:#1a1713}
+.chat{display:grid;gap:10px;margin-top:14px}
+.chat .m{display:flex;gap:10px;align-items:flex-start}
+.chat .m img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 44px;background:#222}
+.chat .m div{background:#1d1a16;border:1px solid #3a332a;border-radius:12px;padding:8px 12px;line-height:1.55}
+.chat .m b{display:block;color:#e7c56a;font-size:14px}
+.chat .me{justify-content:flex-end}.chat .me div{background:#2a2419}
+</style>
+  <h2 style="margin-top:22px">И компас: промежуточный курс</h2>
+  <p>Камень показывает четыре дороги. Но пойти разом налево и направо нельзя, а вот взять курс <b>между</b> ними можно — как северо-запад между севером и западом: от одной дороги взять одно, от другой другое. Настоящее решение часто лежит именно там, и камень такой курс назовёт.</p>
+  <p class="note">Но не всегда он лучше. Серединой можно собрать расходы обеих дорог и выгоды ни одной — сесть между двух стульев. Поэтому камень честно скажет, чем промежуточный курс опаснее чистого. А если середины тут нет — скажет и это: «выбирать придётся».</p>
+  <p style="margin-top:14px">Последнее — самое важное. Признак ошибки задаётся <b>заранее</b>, пока ты ещё у камня. Тогда возврат перестаёт быть позором и становится планом.</p>
+  <p style="border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin-top:16px;color:#e8dfd1">Зашёл в лес — и неважно, пойдёшь ты влево, вправо или прямо: заблудиться можно на любой тропе. Поэтому иногда лучшее, что есть, — вернуться назад, <b>пока не ушёл в самую чащу</b>. Чем дальше зашёл, тем дороже обратная дорога.</p>
+</section>
+
+<section class="card" style="border:2px solid #8a5a5a"><h2>«Со мной этого не случится»</h2><p class="q" style="border-color:#c98a8a">Нам всем кажется, что именно с нами ничего не произойдёт. Это критическая ошибка. Если бы это было правдой, ни с кем и никогда ничего плохого не случалось бы — а оно случается каждый день.</p><p>У этой ошибки есть имя: психологи зовут её <b>оптимистическим искажением</b>. Спросите сотню человек — и почти каждый уверен, что он в большей безопасности, чем средний. Арифметически так быть не может. Но чувствует так почти каждый, и в том числе ты.</p><p>И отсюда главное: <b>то, что с тобой ещё не случилось, — не доказательство, что не случится.</b> Это значит ровно одно: пока не случилось. Везение это или замысел — мы не знаем. Но любой поворот может оказаться последним, и думать об этом стоит <i>до</i> поворота, а не после.</p><p>Поэтому камень по каждой дороге говорит отдельно: <b>можно ли с неё вернуться</b>. Четвёртая дорога, «назад», существует только пока поворот обратим. Есть повороты, после которых её уже нет — и человек в момент выбора этого обычно не видит, как раз потому, что «со мной ничего не будет».</p></section>
+
+<section class="card" id="kurs" hidden>
+  <h2>Какой курс ты взял?</h2>
+  <p class="note">Отметь — и он ляжет в твой путь. Промежуточные румбы между дорогами: взять от одной одно, от другой другое.</p>
+  <div class="roza" id="roza">
+    <button type="button" data-r="sz">СЗ</button><button type="button" data-r="pryamo" class="main">Прямо</button><button type="button" data-r="sv">СВ</button>
+    <button type="button" data-r="nalevo" class="main">Налево</button><span class="mid">компас</span><button type="button" data-r="napravo" class="main">Направо</button>
+    <button type="button" data-r="yuz">ЮЗ</button><button type="button" data-r="nazad" class="main back">Назад</button><button type="button" data-r="yuv">ЮВ</button>
+  </div>
+  <p class="st" id="kst"></p>
+</section>
+
+<section class="card">
+  <h2>Твой путь</h2>
+  <p class="note">Как трек в навигаторе: куда ты поворачивал и когда. Лежит <b>только в этом телефоне</b> — у нас на серверах твоего пути нет и не будет.</p>
+  <ol id="put" style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px"></ol>
+  <p class="note" id="putEmpty">Пути пока нет. Он начнётся с первого взятого курса.</p>
+  <div class="row"><button class="btn o" id="putClr" type="button" hidden>Стереть путь</button></div>
+</section>
+
+<section class="card" id="istorii"><h2>Истории у камня: настоящие развилки</h2>
+<p class="note">Это правдивые истории, которые рассказали Жоре. Имён в них нет, потому что дело не в людях, а в выборе.</p>
+<div class="case"><h3>🤲 Рука, которая говорит</h3><p>Пожилая женщина, глухая, слепая и немая, хотела оставить квартиру племяннице. Они понимали друг друга только прикосновениями: племянница выстукивала слова пальцами на её ладони. Нотариус не отказал, а объяснил: частным нотариусам такие дела запрещены, их оформляют только государственные нотариусы, и с приглашением сурдопереводчика нужного языка. Развилка была такая: сказать «это невозможно» или найти правильную дверь, чтобы воля человека была услышана. Тот, у кого нет голоса, нашёл способ сказать. <b>Дорога есть, если не бросать искать.</b></p></div>
+<div class="case"><h3>🤐 Долг, о котором не сказали</h3><p>Молодой человек попал в карточный долг и побоялся признаться родителям. Он молчал, оставался с этим один, и всё закончилось слишком страшно. Задача была решаемой: у долга есть несколько выходов, у родителей есть силы и любовь. Тот, у кого был голос, промолчал. <b>Проблема — это задача, у которой несколько решений. Опасна не она, а молчание.</b> Скажи, пока есть кому.</p></div>
+<div class="case"><h3>☕ Банка кофе и не спущенные глаза</h3><p>В начале девяностых в больницу положили молодого парня: чёрные круги под глазами, весь потухший. Его бросила девушка, и он очень тяжело это переживал. Мама подошла к санитару, протянула банку кофе и попросила: «Не спускай с него глаз». Санитар и так следил за всеми, но в ту ночь не отводил взгляда от него по-настоящему. Парень поправился, уехал за границу, нашёл там любовь, вернулся уже с семьёй и стал на ноги. Спустя годы они случайно встретились, вместе с мамой, и у них всё было хорошо. Развилка была у мамы: промолчать и надеяться или попросить о внимании того, кто рядом. Она попросила. <b>Один человек, который просто смотрит и не отворачивается, иногда решает очень много. А боль из-за расставания проходит.</b></p></div>
+<p class="note">Если вам сейчас тяжело, <a href="/nbn-zerkalo/ostansya/">здесь телефоны, по которым ответят прямо сейчас</a>. Есть история, которой не хватает? <a href="/nbn-zerkalo/vyhod-est/">Расскажите свою</a>.</p>
+</section>
+<section class="card" id="zhivoy"><h2>Камень живой</h2><p class="note">Он не просто столб у дороги: у него есть лицо, и он тебе рад. Мох и лишайник на плечах, стёртая резьба на гранях, в трещинах тёплый свет. Нажми на картинку — откроется во весь экран.</p><div class="gal" style="margin-top:12px"><figure><img src="/nbn-zerkalo/img/compitum/kamen-ulybaetsya.webp" alt="Камень на распутье с добрым лицом, ночь" loading="lazy"><figcaption>Он тебя слушает</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/kamen-podmigivaet-1.webp" alt="Камень подмигивает, рядом светлячок" loading="lazy"><figcaption>Подмигивает: решай сам</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/kamen-podmigivaet-2.webp" alt="Камень подмигивает ночью, светлячок у щеки" loading="lazy"><figcaption>Светлячок у щеки</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/kamen-raspute-1.webp" alt="Камень на развилке трёх дорог в сумерках, вдали городок" loading="lazy"><figcaption>Три дороги в сумерках</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/kamen-raspute-2.webp" alt="Камень на развилке на закате: лес, холмы, городок у реки" loading="lazy"><figcaption>Закат над развилкой</figcaption></figure></div><p>Камень не гонит ни на одну дорогу и не выбирает за тебя. Он называет цену каждой — и подмигивает: дальше ты сам.</p></section>
+<section class="card"><h2>Распутье</h2><p class="note">Одно и то же место в разное время: на закате, ночью под звёздами и с высоты, где видно розу ветров, вытоптанную вокруг камня. Нажми на картинку — откроется во весь экран.</p><div class="gal" style="margin-top:12px"><figure><img src="/nbn-zerkalo/img/compitum/zakat.webp" alt="Камень на закате" loading="lazy"><figcaption>Закат над развилкой</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/kamen-1.webp" alt="Камень с резьбой" loading="lazy"><figcaption>Резьба на гранях</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/kamen-2.webp" alt="Камень-столб на перекрёстке" loading="lazy"><figcaption>Столб на перекрёстке</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/noch-1.webp" alt="Ночная развилка" loading="lazy"><figcaption>Ночь, Млечный Путь</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/noch-2.webp" alt="Ночная развилка, широкий кадр" loading="lazy"><figcaption>Огонёк в деревне</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/roza-2.webp" alt="Роза ветров вокруг камня" loading="lazy"><figcaption>Роза ветров сверху</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/roza-1.webp" alt="Роза ветров, вид сверху" loading="lazy"><figcaption>Восемь лучей</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/compas-1.webp" alt="Компас на камне" loading="lazy"><figcaption>Стрелка между сторонами</figcaption></figure><figure><img src="/nbn-zerkalo/img/compitum/compas-2.webp" alt="Открытый компас на камне" loading="lazy"><figcaption>Компас судьбы</figcaption></figure></div></section>
+<section class="card">
+  <h2>Куда движется мир</h2>
+  <p class="note">Сколько человек какой курс взяли — по всему свету, без имён и без вопросов, только румб и страна.</p>
+  <div id="mir" style="margin-top:12px;display:grid;gap:8px"></div>
+  <p style="margin-top:14px;border-left:4px solid var(--acc);padding:4px 0 4px 16px;color:#e8dfd1"><b>И сразу скажу главное: большинство — не аргумент.</b> То, что девять из десяти пошли направо, не делает правую дорогу твоей. Чаще наоборот: там, где идут все, уже тесно. Свой путь почти всегда интереснее — и почти всегда труднее.</p>
+</section>
+
+<p class="note">Rosa Ventorum (лат.) — роза ветров, лицо компаса со всеми направлениями. А камень стоит на перекрёстке (compitum): у римлян там ставили маленькое святилище — место, где путник останавливался перед выбором.</p>
+
+</div>
+<script>
+(function () {
+  var q = document.getElementById("q"), go = document.getElementById("go"), clr = document.getElementById("clr");
+  var st = document.getElementById("st"), out = document.getElementById("otvet");
+  try { var saved = localStorage.getItem("compitum-q"); if (saved && !q.value) q.value = saved; } catch (e) {}
+  q.addEventListener("input", function () { try { localStorage.setItem("compitum-q", q.value); } catch (e) {} });
+  clr.onclick = function () { out.textContent = ""; out.style.display = "none"; clr.hidden = true; st.textContent = ""; };
+  go.onclick = function () {
+    var t = q.value.trim();
+    if (t.length < 20) { st.textContent = "Расскажи чуть подробнее — камню нужно понять, между чем ты выбираешь."; return; }
+    go.disabled = true; st.textContent = "Камень читает…"; out.textContent = ""; out.style.display = "none";
+    fetch("/api/shurik", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ page: "/nbn-zerkalo/compitum/", messages: [{ role: "user", content: t }] })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      go.disabled = false;
+      if (d && d.text) { out.textContent = d.text; out.style.display = "block"; clr.hidden = false; st.textContent = "Решение — твоё."; if (window.sfCompasShow) window.sfCompasShow(); }
+      else { st.textContent = (d && d.text) || "Пока не получилось. Попробуй ещё раз чуть позже."; }
+    }).catch(function () { go.disabled = false; st.textContent = "Связь не вышла. Попробуй ещё раз."; });
+  };
+})();
+</script>
+<script>
+(function () {
+  var NAME = { pryamo:"Прямо", napravo:"Направо", nazad:"Назад", nalevo:"Налево", sv:"Северо-восток", yuv:"Юго-восток", yuz:"Юго-запад", sz:"Северо-запад" };
+  var ORDER = ["pryamo","sv","napravo","yuv","nazad","yuz","nalevo","sz"];
+  var put = []; try { put = JSON.parse(localStorage.getItem("compas-put") || "[]"); } catch (e) {}
+  var roza = document.getElementById("roza"), kst = document.getElementById("kst");
+  var list = document.getElementById("put"), empty = document.getElementById("putEmpty"), clr = document.getElementById("putClr");
+  var mir = document.getElementById("mir");
+
+  function drawPut() {
+    list.innerHTML = "";
+    put.slice().reverse().forEach(function (p) {
+      var li = document.createElement("li");
+      var b = document.createElement("b"); b.textContent = NAME[p.r] || p.r;
+      var sp = document.createElement("span"); sp.className = "note"; sp.textContent = " · " + p.d + (p.t ? " · " + p.t : "");
+      li.append(b, sp); list.append(li);
+    });
+    empty.hidden = put.length > 0;
+    clr.hidden = put.length === 0;
+  }
+  clr.onclick = function () { put = []; try { localStorage.setItem("compas-put", "[]"); } catch (e) {} drawPut(); };
+
+  function drawMir(world) {
+    var max = 1; ORDER.forEach(function (r) { if ((world[r] || 0) > max) max = world[r]; });
+    mir.innerHTML = "";
+    ORDER.forEach(function (r) {
+      var n = world[r] || 0;
+      var d = document.createElement("div"); d.className = "bar";
+      var a = document.createElement("span"); a.textContent = NAME[r];
+      var w = document.createElement("span"); var i = document.createElement("i");
+      i.style.width = Math.round(n / max * 100) + "%"; w.append(i);
+      var c = document.createElement("s"); c.textContent = n;
+      d.append(a, w, c); mir.append(d);
+    });
+  }
+  drawMir({}); // сразу рисуем все восемь румбов, чтобы блок не выглядел пустым
+  fetch("/api/compas").then(function (r) { return r.json(); }).then(function (d) { if (d && d.world) drawMir(d.world); }).catch(function () {});
+
+  roza.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-r]"); if (!b) return;
+    var r = b.dataset.r;
+    [].forEach.call(roza.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
+    var q = document.getElementById("q").value.trim().replace(/\s+/g, " ").slice(0, 60);
+    put.push({ r: r, d: new Date().toLocaleDateString("ru-RU"), t: q });
+    if (put.length > 200) put = put.slice(-200);
+    try { localStorage.setItem("compas-put", JSON.stringify(put)); } catch (e) {}
+    drawPut();
+    kst.textContent = "Курс «" + NAME[r] + "» записан в твой путь.";
+    fetch("/api/compas", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ r: r }) })
+      .then(function (x) { return x.json(); }).then(function (d) { if (d && d.world) drawMir(d.world); }).catch(function () {});
+  });
+
+  drawPut();
+  window.sfCompasShow = function () { document.getElementById("kurs").hidden = false; };
+})();
+</script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},hist=[],chosen=null;
+ var AV={"ШУРИК":["Шурик","/nbn-zerkalo/img/ir/privet-shurik-lico.webp"],"ЛЯЛЯ":["Ляля","/nbn-zerkalo/img/ir/privet-lyalya-lico.webp"]};
+ function esc(t){return String(t).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+ function link(t){return esc(t).replace(/https:\/\/notebynote\.world\/[\w\/-]*/g,function(u){return '<a href="'+u+'">'+u+'</a>'})}
+ function add(who,text){var c=$("chat");c.hidden=false;$("crow").hidden=false;var m=document.createElement("div");
+  if(who==="me"){m.className="m me";m.innerHTML="<div>"+esc(text)+"</div>"}else{var a=AV[who]||["Камень",""];m.className="m";m.innerHTML=(a[1]?'<img src="'+a[1]+'" alt="'+a[0]+'" data-nozoom>':"")+"<div><b>"+a[0]+"</b>"+link(text)+"</div>"}
+  c.appendChild(m);m.scrollIntoView({behavior:"smooth",block:"nearest"})}
+ function voices(t){var got=0;t.split(/\n+/).forEach(function(l){var mm=/^\s*\**(ШУРИК|ЛЯЛЯ)\**\s*[:—-]\s*(.+)/i.exec(l);if(mm){add(mm[1].toUpperCase(),mm[2]);got++}});if(!got&&t)add("ШУРИК",t)}
+ function ask(msg,btn,cb){var old=btn.textContent;btn.disabled=true;btn.textContent="Шурик и Ляля думают…";$("tmsg").textContent="";
+  hist.push({role:"user",content:msg});
+  fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({task:"compitum",page:"/nbn-zerkalo/compitum/",messages:hist})})
+  .then(function(r){return r.json()}).then(function(j){var t=(j&&j.text||"").trim();
+   if(j&&j.error){hist.pop();$("tmsg").textContent=t||"Шурик и Ляля сейчас не ответили. Попробуй чуть позже.";return}
+   if(!t){hist.pop();$("tmsg").textContent="Шурик и Ляля сейчас не ответили. Попробуй чуть позже.";return}
+   hist.push({role:"assistant",content:t});cb(t)})
+  .catch(function(){hist.pop();$("tmsg").textContent="Нет связи. Попробуй ещё раз."}).then(function(){btn.disabled=false;btn.textContent=old})}
+ var KEY={"НАЛЕВО":"nalevo","ПРЯМО":"pryamo","НАПРАВО":"napravo","НАЗАД":"nazad"};
+ $("task").onclick=function(){var q=$("tq").value.trim();if(q.length<10){$("tmsg").textContent="Расскажи чуть подробнее — хотя бы пару предложений.";return}
+  hist=[];ask("РЕЖИМ: ДОРОГИ\nМой выбор: "+q,this,function(t){var rest=[];t.split(/\n+/).forEach(function(l){var mm=/^\s*\**(НАЛЕВО|ПРЯМО|НАПРАВО|НАЗАД)\**\s*[:—-]\s*(.+)/i.exec(l);if(mm){var d=document.querySelector('#dor .d[data-r="'+KEY[mm[1].toUpperCase()]+'"] .dt');if(d)d.textContent=mm[2]}else rest.push(l)});
+   voices(rest.join("\n"));$("dor").scrollIntoView({behavior:"smooth"})})};
+ $("dor").addEventListener("click",function(e){var b=e.target.closest(".pick");if(!b)return;var d=b.closest(".d");
+  [].forEach.call(document.querySelectorAll("#dor .d"),function(x){x.classList.toggle("on",x===d)});
+  var name=d.querySelector("b").textContent,text=d.querySelector(".dt").textContent.trim();chosen=d.getAttribute("data-r");
+  try{var rb=document.querySelector('#roza [data-r="'+chosen+'"]');if(rb)rb.click()}catch(_){}
+  var msg="Я выбираю дорогу «"+name+"»: "+text+(hist.length?"":"\nМоя ситуация: "+($("tq").value.trim()||"не рассказал"))+"\nОбъясните мне этот путь.";
+  add("me","Я выбираю: "+name+" — "+text);ask(msg,b,voices)});
+ $("csend").onclick=function(){var v=$("cin").value.trim();if(!v)return;add("me",v);$("cin").value="";ask(v,this,voices)};
+ $("cin").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("csend").click()}});
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("tmic");
+ if(!SR){mic.onclick=function(){$("tmsg").textContent="Этот браузер не умеет слушать. Нажми на поле и скажи через микрофон на клавиатуре телефона."}}
+ else{var rec=null;mic.onclick=function(){if(rec){rec.stop();return}rec=new SR();rec.lang=(document.documentElement.lang||"ru")==="ru"?"ru-RU":navigator.language;rec.interimResults=false;rec.continuous=true;
+  var base=$("tq").value;mic.textContent="⏹ Остановить";rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";$("tq").value=(base?base+" ":"")+t.trim()};
+  rec.onend=function(){rec=null;mic.textContent="🎤 Сказать голосом"};rec.onerror=function(){$("tmsg").textContent="Микрофон не включился. Разреши его в браузере или напиши словами."};try{rec.start()}catch(_){rec=null}}}
+})();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<div id="lb"><img alt=""></div>
+<p class="sf-ost" style="max-width:760px;margin:26px auto 8px;padding:12px 16px;text-align:center;border:1px solid #ffd27a66;border-radius:16px;background:#15131f;color:#f1efe9;font:600 15px/1.5 system-ui,sans-serif">Если совсем тяжело и не хочется жить — <a href="/nbn-zerkalo/ostansya/" style="color:#ffd27a;font-weight:800">останься: здесь телефоны, по которым ответят прямо сейчас →</a></p>
+
+<script>
+(function(){var lb=document.getElementById("lb"),im=lb.querySelector("img");
+document.querySelectorAll(".gal img,.hero img").forEach(function(x){x.addEventListener("click",function(){im.src=x.src;lb.style.display="flex"})});
+function close(){lb.style.display="none";im.src=""}
+lb.addEventListener("click",close);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});})();
+</script>
+<section class="sf-learn" style="max-width:960px;margin:28px auto;padding:0 max(16px,env(safe-area-inset-left))"><a href="/nbn-zerkalo/learn/" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border:1px solid #d9b25a88;background:#ffffff0d;border-radius:16px;padding:14px 16px"><img src="/nbn-zerkalo/img/emblemy/shurik.webp" alt="Шурик" width="64" height="64" style="flex:none;width:64px;height:64px;border-radius:22%;object-fit:cover"><span style="min-width:0"><b style="display:block;font-size:1.1rem;color:#e9c46a">Не знаешь, как сделать картинку или музыку?</b><span style="opacity:.85">Научись у нас: покажем по шагам и дадим готовые слова для копирования →</span></span></a></section>
+<script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Документы по шаблону — Studio Factura</title>
+<meta name="description" content="Счёт, письмо и договор об услугах: заполни поля и скачай PDF или Word прямо в браузере.">
+<link rel="stylesheet" href="/nbn-zerkalo/lib/office/office.css">
+<link rel="icon" href="favicon.png">
+<meta property="og:image" content="https://notebynote.world/dokumenty/ico.webp">
+</head><body><div class="w">
+<p><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/pult/">Пульт Жоры</a></p>
+<img class="pgico" src="ico.webp" alt="Studio Factura">
+<h1>Документы по шаблону</h1>
+<p class="lead">Выбери образец, заполни поля, и получишь готовый файл PDF или Word. Всё собирается прямо в браузере: твои данные никуда не отправляются.</p>
+<div class="card"><div class="row" id="tp"></div><div id="fm"></div></div>
+<div class="card"><h2>Как выглядит</h2><div class="pv" id="pv"></div></div>
+<div class="row"><button class="go" id="pdf" type="button">⬇ PDF</button><button class="go" id="doc" type="button">⬇ Word</button></div>
+<p class="note" id="st"></p>
+<p class="note">Это образцы для удобства, а не юридическая консультация. Договор и счёт перед подписанием проверь сам или покажи юристу и бухгалтеру.</p>
+
+<script src="/nbn-zerkalo/lib/office/jspdf.umd.min.js"></script><script src="/nbn-zerkalo/lib/office/docx.iife.js"></script><script src="/nbn-zerkalo/lib/office/office.js"></script>
+<script>
+(function(){
+var $=SFO.$,esc=SFO.esc;
+var T={
+ invoice:{n:"Счёт",f:[["no","Номер счёта","text","1"],["date","Дата","date",""],["seller","Продавец (название, адрес, реквизиты)","area",""],["buyer","Покупатель (название, адрес)","area",""],["vat","НДС, %","number","0"],["note","Примечание (например, срок оплаты)","area","Оплатить в течение 7 дней."]],lines:true},
+ letter:{n:"Письмо",f:[["from","От кого (имя, адрес, почта)","area",""],["to","Кому (имя, организация)","area",""],["date","Дата","date",""],["subj","Тема","text",""],["text","Текст письма","big","Добрый день!\n\n\n\nС уважением,"]]},
+ contract:{n:"Договор об услугах",f:[["city","Город","text",""],["date","Дата","date",""],["a","Исполнитель (название или имя, реквизиты)","area",""],["b","Заказчик (название или имя, реквизиты)","area",""],["sub","Какие услуги","area",""],["term","Срок выполнения","text",""],["price","Стоимость и порядок оплаты","area",""],["resp","Ответственность сторон","area","Стороны отвечают за невыполнение обязательств в порядке, установленном законом."]]}
+};
+var cur="invoice",V={},LN=[{n:"",q:"1",p:"0"}];
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function val(id,t){if(!(cur+id in V))V[cur+id]=id==="date"?today():(t.f.filter(function(x){return x[0]===id})[0]||[])[3]||"";return V[cur+id]}
+function num(x){return parseFloat(String(x).replace(",","."))||0}
+function money(n){return (Math.round(n*100)/100).toFixed(2).replace(".",",")}
+function model(){var t=T[cur],g=function(i){return val(i,t)},m=[];
+ if(cur==="invoice"){var sub=0;var rows=LN.filter(function(l){return l.n||num(l.p)}).map(function(l,i){var s=num(l.q)*num(l.p);sub+=s;return[String(i+1),l.n,l.q,money(num(l.p)),money(s)]});var vat=sub*num(g("vat"))/100;
+  m.push({k:"title",t:"Счёт № "+g("no")},{k:"p",t:"Дата: "+g("date")},{k:"sp"},{k:"h",t:"Продавец"},{k:"p",t:g("seller")},{k:"sp"},{k:"h",t:"Покупатель"},{k:"p",t:g("buyer")},{k:"sp"},{k:"table",head:["№","Наименование","Кол-во","Цена","Сумма"],rows:rows},{k:"sp"},{k:"p",t:"Сумма без НДС: "+money(sub)},{k:"p",t:"НДС "+num(g("vat"))+"%: "+money(vat)},{k:"p",b:1,t:"Итого к оплате: "+money(sub+vat)},{k:"sp"},{k:"p",t:g("note")})}
+ if(cur==="letter"){m.push({k:"p",t:g("from")},{k:"sp"},{k:"p",t:g("date")},{k:"sp"},{k:"p",t:g("to")},{k:"sp"},{k:"h",t:g("subj")},{k:"sp"},{k:"p",t:g("text")})}
+ if(cur==="contract"){m.push({k:"title",t:"Договор об оказании услуг"},{k:"p",t:g("city")+(g("city")?", ":"")+g("date")},{k:"sp"},{k:"h",t:"Стороны"},{k:"p",t:"Исполнитель: "+g("a")},{k:"p",t:"Заказчик: "+g("b")},{k:"sp"},{k:"h",t:"1. Предмет договора"},{k:"p",t:"Исполнитель обязуется оказать Заказчику следующие услуги: "+g("sub")},{k:"sp"},{k:"h",t:"2. Срок"},{k:"p",t:g("term")},{k:"sp"},{k:"h",t:"3. Стоимость и оплата"},{k:"p",t:g("price")},{k:"sp"},{k:"h",t:"4. Ответственность"},{k:"p",t:g("resp")},{k:"sp"},{k:"sp"},{k:"p",t:"Подписи сторон:"},{k:"sp"},{k:"p",t:"Исполнитель ____________________        Заказчик ____________________"})}
+ return m}
+function plain(){return model().map(function(x){if(x.k==="sp")return"";if(x.k==="table")return x.head.join(" | ")+"\n"+x.rows.map(function(r){return r.join(" | ")}).join("\n");return x.t}).join("\n")}
+function show(){$("pv").textContent=plain()}
+function tabs(){$("tp").innerHTML="";Object.keys(T).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="chip"+(k===cur?" on":"");b.textContent=T[k].n;b.onclick=function(){cur=k;tabs();form();show()};$("tp").appendChild(b)})}
+function form(){var t=T[cur],h='<div class="col">';t.f.forEach(function(f){var id=f[0],v=esc(val(id,t));h+='<div style="'+(f[2]==="big"?"grid-column:1/-1":"")+'"><label>'+f[1]+'</label>'+(f[2]==="area"||f[2]==="big"?'<textarea data-f="'+id+'"'+(f[2]==="big"?' style="min-height:200px"':"")+'>'+v+'</textarea>':'<input data-f="'+id+'" type="'+(f[2]==="date"?"date":f[2]==="number"?"number":"text")+'" value="'+v+'">')+'</div>'});h+="</div>";
+ if(t.lines){h+='<h2 style="margin-top:12px">Позиции</h2><div id="ln"></div><button class="chip" id="al" type="button">＋ Позиция</button>'}
+ $("fm").innerHTML=h;[].forEach.call($("fm").querySelectorAll("[data-f]"),function(e){e.oninput=function(){V[cur+e.dataset.f]=e.value;show()}});if(t.lines){lines();$("al").onclick=function(){LN.push({n:"",q:"1",p:"0"});lines()}}}
+function lines(){var h="";LN.forEach(function(l,i){h+='<div class="row"><input type="text" data-l="'+i+'" data-k="n" value="'+esc(l.n)+'" placeholder="Наименование" style="flex:3;min-width:160px"><input type="number" data-l="'+i+'" data-k="q" value="'+esc(l.q)+'" style="flex:1;min-width:70px" title="Количество"><input type="number" data-l="'+i+'" data-k="p" value="'+esc(l.p)+'" style="flex:1;min-width:90px" title="Цена"><button class="xs" data-d="'+i+'" type="button">✕</button></div>'});$("ln").innerHTML=h;
+ [].forEach.call($("ln").querySelectorAll("[data-l]"),function(e){e.oninput=function(){LN[+e.dataset.l][e.dataset.k]=e.value;show()}});[].forEach.call($("ln").querySelectorAll("[data-d]"),function(e){e.onclick=function(){if(LN.length>1)LN.splice(+e.dataset.d,1);lines();show()}});show()}
+$("pdf").onclick=async function(){var b=this;b.disabled=true;$("st").textContent="⏳ Собираю PDF…";try{
+ var d=await SFO.pdf({unit:"mm",format:"a4"}),y=20,M=20,W=170;function need(h){if(y+h>282){d.addPage();y=20}}
+ model().forEach(function(x){if(x.k==="sp"){y+=4;return}
+  if(x.k==="title"){d.setFont("DejaVu","bold");d.setFontSize(18);need(10);d.text(x.t,M,y);y+=9;return}
+  if(x.k==="h"){d.setFont("DejaVu","bold");d.setFontSize(12);d.splitTextToSize(x.t,W).forEach(function(l){need(6);d.text(l,M,y);y+=6});return}
+  if(x.k==="p"){d.setFont("DejaVu",x.b?"bold":"normal");d.setFontSize(11);String(x.t).split("\n").forEach(function(par){var ls=par?d.splitTextToSize(par,W):[""];ls.forEach(function(l){need(5.5);d.text(l,M,y);y+=5.5})});return}
+  if(x.k==="table"){var cw=[10,90,20,25,25];d.setFontSize(10);var all=[x.head].concat(x.rows);all.forEach(function(r,ri){var x0=M,mh=1;var cells=r.map(function(c,ci){var l=d.splitTextToSize(String(c),cw[ci]-3);mh=Math.max(mh,l.length);return l});var h=mh*5+2;need(h);d.setFont("DejaVu",ri?"normal":"bold");if(!ri){d.setFillColor(240,235,228);d.rect(M,y-4,W,h,"F")}cells.forEach(function(l,ci){d.text(l,x0+1.5,y);d.rect(x0,y-4,cw[ci],h);x0+=cw[ci]});y+=h})}});
+ SFO.dl(d.output("blob"),"dokument.pdf");$("st").textContent="Готово: PDF скачан."}catch(e){$("st").textContent="PDF не собрался: "+(e.message||e)}b.disabled=false};
+$("doc").onclick=async function(){var b=this;b.disabled=true;$("st").textContent="⏳ Собираю Word…";try{
+ var D=docx,ch=[];model().forEach(function(x){
+  if(x.k==="sp"){ch.push(new D.Paragraph({}));return}
+  if(x.k==="title"){ch.push(new D.Paragraph({children:[new D.TextRun({text:x.t,bold:true,size:36})],spacing:{after:200}}));return}
+  if(x.k==="h"){ch.push(new D.Paragraph({children:[new D.TextRun({text:x.t,bold:true,size:24})]}));return}
+  if(x.k==="p"){String(x.t).split("\n").forEach(function(l){ch.push(new D.Paragraph({children:[new D.TextRun({text:l,bold:!!x.b,size:22})]}))});return}
+  if(x.k==="table"){var mk=function(r,hd){return new D.TableRow({children:r.map(function(c){return new D.TableCell({children:[new D.Paragraph({children:[new D.TextRun({text:String(c),bold:hd,size:20})]})]})})})};ch.push(new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:[mk(x.head,true)].concat(x.rows.map(function(r){return mk(r,false)}))}))}});
+ var doc=new D.Document({sections:[{children:ch}]});var bl=await D.Packer.toBlob(doc);SFO.dl(bl,"dokument.docx");$("st").textContent="Готово: Word скачан."}catch(e){$("st").textContent="Word не собрался: "+(e.message||e)}b.disabled=false};
+tabs();form();show();
+})();
+</script>
+</div>
+<script src="/nbn-zerkalo/sf-face.js"></script><script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script><script src="/nbn-zerkalo/sf-share.js" defer></script><script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body></html>

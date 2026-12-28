@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Сейф с семью печатями (браузер) · Studio Factura</title>
+<meta name="description" content="Зашифрованный сейф для паролей, заметок и копий документов, который работает в браузере iPhone и Android. Всё шифруется в телефоне, в интернет ничего не уходит.">
+<link rel="manifest" href="/nbn-zerkalo/zhorik-web/safe/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0a10">
+<style>
+:root{--bg:#0b0a10;--panel:#16141f;--line:#2e2a40;--ink:#f1ecf8;--mut:#a9a2bd;--acc:#ffc766;--bad:#ff8a80;--ok:#7fe0a0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:680px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 60px max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:25px;margin:8px 0 4px}h2{font-size:18px;color:var(--acc);margin:22px 0 8px}
+a{color:var(--acc)}.mut{color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+label{display:block;color:var(--mut);font-size:13px;margin:10px 0 3px}
+input,textarea,select{width:100%;background:#0f0d16;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:90px}
+.btn{border:0;background:var(--acc);color:#2a1d02;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer}
+.btn.g{background:#2a2540;color:var(--ink);border:1px solid var(--line)}.btn.d{background:#5a1f1f;color:#ffd8d4}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs{display:flex;gap:6px;margin:10px 0;overflow-x:auto}
+.tabs .btn{padding:9px 13px}.tabs .btn.on{background:var(--acc);color:#2a1d02}.tabs .btn:not(.on){background:#2a2540;color:var(--ink)}
+.it{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#120f1a;margin:8px 0;cursor:pointer}
+.it b{display:block}.it small{color:var(--mut)}
+.it i{font-style:normal;font-size:24px}
+.warn{border:1px solid #6a4a2a;background:#2a2014;border-radius:10px;padding:10px 12px;margin:10px 0;color:#f2d9b0}
+.err{color:var(--bad);min-height:1.4em}
+.sec{font:15px ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:#0f0d16;border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0;user-select:all}
+img.doc{max-width:100%;border-radius:12px;margin:8px 0}
+.part{max-height:84px;overflow:auto;font-size:11px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="mut"><a href="/nbn-zerkalo/zhorik-web/">← Жорик для iPhone</a> · <a href="/nbn-zerkalo/">Studio Factura</a></p>
+<h1>🔐 Сейф с семью печатями</h1>
+<p class="mut">Версия для браузера (iPhone и Android). Пароли, заметки и копии документов шифруются прямо в твоём телефоне. В интернет ничего не уходит: страница технически не может отправлять данные.</p>
+
+<!-- создание -->
+<section id="vSet" hidden>
+<div class="card">
+<b>Создать сейф</b>
+<label>Главный пароль (лучше фраза, не короче 8 знаков)</label><input id="p1" type="password" autocomplete="new-password">
+<label>Повтори пароль</label><input id="p2" type="password" autocomplete="new-password">
+<label>Пароль запасного сейфа (по желанию)</label><input id="p3" type="password" autocomplete="new-password">
+<p class="mut" style="font-size:14px">Запасной сейф открывается другим паролем и показывает неважные записи. Если тебя заставят открыть сейф, откроешь запасной: настоящий останется скрытым. Снаружи нельзя узнать, есть ли запасной.</p>
+<div class="err" id="eSet"></div>
+<div class="btns"><button class="btn" id="bSet" type="button">Создать сейф</button><button class="btn g" id="bImp0" type="button">Восстановить из резерва</button></div>
+</div>
+<p class="warn"><b>Пароль восстановить нельзя.</b> У нас нет ключа от твоего сейфа. Забыл пароль и нет резерва: данные не вернуть. Так задумано.</p>
+</section>
+
+<!-- вход -->
+<section id="vLock" hidden>
+<div class="card">
+<b>Открыть сейф</b>
+<label>Пароль</label><input id="pw" type="password" autocomplete="current-password">
+<div class="err" id="eLock"></div>
+<div class="btns"><button class="btn" id="bOpen" type="button">Открыть</button><button class="btn g" id="bImp1" type="button">Восстановить из резерва</button></div>
+</div>
+</section>
+
+<!-- сейф -->
+<section id="vMain" hidden>
+<div class="tabs"><button class="btn on" data-t="items" type="button">Записи</button><button class="btn" data-t="bk" type="button">Резерв</button><button class="btn" data-t="ab" type="button">О сейфе</button><button class="btn g" id="bLock" type="button">🔒 Закрыть</button></div>
+<div id="tItems">
+ <div class="btns"><button class="btn" id="bAdd" type="button">+ Добавить</button></div>
+ <input id="q" type="search" placeholder="Найти запись">
+ <div id="list"></div>
+</div>
+<div id="tEdit" hidden class="card"></div>
+<div id="tBk" hidden>
+ <div class="card"><b>Резерв-файл</b><p class="mut">Зашифрованный файл со всем сейфом (и запасным тоже). Сохрани его на флешку или в своё облако. Без пароля он бесполезен.</p>
+ <div class="btns"><button class="btn" id="bExp" type="button">Скачать резерв-файл</button><button class="btn g" id="bImp2" type="button">Загрузить резерв-файл</button></div><div class="mut" id="sz"></div></div>
+ <div class="card"><b>Резерв на три части</b><p class="mut">Резерв делится на три части: любые две собирают сейф, одна сама по себе бесполезна. Одну часть оставь в телефоне, вторую положи на бумаге или флешке дома, третью отдай доверенному человеку, нотариусу или в банковскую ячейку. Пароль передавай отдельно.</p>
+ <div class="btns"><button class="btn" id="bSplit" type="button">Разделить на три части</button></div><div id="parts"></div></div>
+ <div class="card"><b>Сменить пароль этого сейфа</b><label>Новый пароль</label><input id="np" type="password" autocomplete="new-password"><div class="err" id="eNp"></div><div class="btns"><button class="btn g" id="bNp" type="button">Сменить</button></div></div>
+ <div class="card"><b>Стереть всё с этого телефона</b><p class="mut">Удалятся оба сейфа. Резерв-файл останется там, где ты его сохранил.</p><div class="btns"><button class="btn d" id="bWipe" type="button">Стереть сейф</button></div></div>
+</div>
+<div id="tAb" hidden>
+ <div class="card">
+ <ul>
+ <li><b>Шифрование.</b> AES-256-GCM, ключ получается из пароля (PBKDF2, 600 000 кругов). Расшифровывается только в телефоне.</li>
+ <li><b>Ничего не уходит в интернет.</b> Это проверяет сам браузер: страница закрыта запретом на любые сетевые запросы.</li>
+ <li><b>Два сейфа.</b> Главный и запасной, у каждого свой пароль. Положи в запасной неважное (рецепты, список покупок): пустой запасной сейф выглядит подозрительно.</li>
+ <li><b>Закрывается сам</b> через 90 секунд без действий и когда уходишь со страницы. Скопированный пароль стирается из буфера через 30 секунд.</li></ul>
+ <p class="warn"><b>Честно, чего в браузерной версии нет:</b> входа по отпечатку и лицу, защиты экрана от скриншотов, тайного знака (подмигивание, улыбка) и «Кода сейфа» (резерв в сети IPFS). Всё это есть только в приложении Жорик для Android.</p>
+ <p class="warn"><b>Главное про iPhone:</b> Safari может стереть данные сайта, если им долго не пользоваться. Поэтому поставь сейф на экран «Домой» (Поделиться → На экран «Домой») и обязательно сделай резерв-файл. Резерв-файл важнее всего.</p>
+ </div>
+</div>
+<input type="file" id="fi" hidden>
+</section>
+
+<!-- восстановление -->
+<section id="vImp" hidden class="card">
+<b>Восстановить из резерва</b>
+<p class="mut">Выбери резерв-файл или вставь две части из трёх.</p>
+<div class="btns"><button class="btn" id="bPick" type="button">Выбрать файл</button></div>
+<label>Или две части (по одной в строке)</label><textarea id="pp" placeholder="SF3:1:..."></textarea>
+<div class="err" id="eImp"></div>
+<div class="btns"><button class="btn" id="bJoin" type="button">Собрать из частей</button><button class="btn g" id="bBack" type="button">Назад</button></div>
+</section>
+
+<h2>Другие приложения студии</h2>
+<p><a href="/nbn-zerkalo/zhorik-web/">Жорик</a> · <a href="/nbn-zerkalo/zhorik-web/lyalya/">Ляля-защитница</a> · <a href="/nbn-zerkalo/zhorik-web/lucy/">Люси</a> · <a href="/nbn-zerkalo/zhorik-web/oboi/">Обои</a> · <a href="/safe/">Сейф: описание и версия для Android</a></p>
+<p class="mut" style="font-size:13px">UAB «Studio Factura», Вильнюс. Вопросы: partners@studiofactura.com</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder(),KEY='sf-safe-v1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function derive(pw,salt){const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,obj,salt){obj.pad='';const n=JSON.stringify(obj).length;obj.pad=n<4096?'x'.repeat(4096-n):'';const iv=rnd(12);const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj))));return{s:b64(salt),i:b64(iv),c:b64(ct)}}
+async function tryOpen(slot,pw){try{const salt=unb64(slot.s),key=await derive(pw,salt),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(slot.i)},key,unb64(slot.c));return{key,salt,data:JSON.parse(dec.decode(pt))}}catch(e){return null}}
+const fake=()=>({s:b64(rnd(16)),i:b64(rnd(12)),c:b64(rnd(4096+16+40))});
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const store=o=>localStorage.setItem(KEY,JSON.stringify(o));
+let S=null,idle,hiddenAt=0;
+const show=v=>{['vSet','vLock','vMain','vImp'].forEach(x=>$(x).hidden=x!==v)};
+function route(){const d=load();show(d&&d.slots?'vLock':'vSet')}
+async function persist(){const d=load();d.slots[S.idx]=await seal(S.key,S.data,S.salt);store(d);size()}
+function size(){const n=(localStorage.getItem(KEY)||'').length;$('sz').textContent='Занято в телефоне: '+(n/1048576).toFixed(2)+' МБ из примерно 5 МБ'+(n>4e6?'. Скоро кончится место: делай меньше фото.':'')}
+function lock(){S=null;clearTimeout(idle);$('list').innerHTML='';$('tEdit').innerHTML='';$('parts').innerHTML='';$('pw').value='';$('q').value='';route()}
+function bump(){clearTimeout(idle);if(S)idle=setTimeout(lock,90000)}
+['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,bump,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S&&Date.now()-hiddenAt>20000)lock()});
+// создание
+$('bSet').onclick=async()=>{const p=$('p1').value,q=$('p3').value;const e=$('eSet');e.textContent='';
+ if(p.length<8)return e.textContent='Пароль короче 8 знаков.';if(p!==$('p2').value)return e.textContent='Пароли не совпадают.';if(q&&q===p)return e.textContent='Пароль запасного сейфа должен отличаться.';if(q&&q.length<4)return e.textContent='Пароль запасного сейфа слишком короткий.';
+ $('bSet').disabled=true;e.textContent='Создаю…';
+ try{const s1=rnd(16),k1=await derive(p,s1),slot1=await seal(k1,{items:[]},s1);let slot2;
+  if(q){const s2=rnd(16),k2=await derive(q,s2),ts=Date.now();slot2=await seal(k2,{items:[{id:1,t:'note',title:'Список покупок',b:'Хлеб, молоко, яйца, сыр, яблоки, кофе',ts},{id:2,t:'note',title:'Рецепт блинов',b:'Молоко 500 мл, яйца 2, мука 250 г, сахар 2 ложки, соль, масло.',ts},{id:3,t:'pass',title:'Wi-Fi дома у соседки',a:'guest',b:'12345678',ts}]},s2)}else slot2=fake();
+  store({v:1,slots:[slot1,slot2]});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
+  S={idx:0,key:k1,salt:s1,data:{items:[]}};$('p1').value=$('p2').value=$('p3').value='';openMain()}catch(x){e.textContent='Не получилось: '+x.message}$('bSet').disabled=false};
+// вход
+$('bOpen').onclick=async()=>{const pw=$('pw').value,e=$('eLock');if(!pw)return;e.textContent='Проверяю…';$('bOpen').disabled=true;
+ const d=load(),r=await Promise.all(d.slots.map(s=>tryOpen(s,pw)));$('bOpen').disabled=false;
+ const i=r.findIndex(x=>x);if(i<0){e.textContent='Пароль не подошёл.';return}
+ e.textContent='';S={idx:i,...r[i]};$('pw').value='';openMain()};
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('bOpen').click()});
+function openMain(){show('vMain');tab('items');draw();bump();size()}
+function tab(t){document.querySelectorAll('.tabs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('tItems').hidden=t!=='items';$('tBk').hidden=t!=='bk';$('tAb').hidden=t!=='ab';$('tEdit').hidden=true}
+document.querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$('bLock').onclick=lock;
+// записи
+const ICO={pass:'🔑',note:'📝',doc:'🪪'};
+function draw(){const q=$('q').value.trim().toLowerCase();const it=S.data.items.filter(x=>!q||(x.title||'').toLowerCase().includes(q));
+ $('list').innerHTML=it.length?it.map(x=>`<div class="it" data-id="${x.id}"><i>${ICO[x.t]||'📝'}</i><div><b>${esc(x.title)}</b><small>${x.t==='pass'?'пароль':x.t==='doc'?'копия документа':'заметка'}</small></div></div>`).join(''):'<p class="mut">Записей пока нет. Нажми «+ Добавить».</p>'}
+$('q').oninput=draw;
+$('list').onclick=e=>{const r=e.target.closest('.it');if(r)view(+r.dataset.id)};
+$('bAdd').onclick=()=>edit(null);
+function view(id){const x=S.data.items.find(i=>i.id===id);if(!x)return;const T=$('tEdit');$('tItems').hidden=true;T.hidden=false;
+ T.innerHTML=`<b>${ICO[x.t]} ${esc(x.title)}</b>${x.a?`<label>Логин</label><div class="sec">${esc(x.a)}</div>`:''}${x.b?`<label>${x.t==='pass'?'Пароль':'Текст'}</label><div class="sec" id="sv">${x.t==='pass'?'••••••••':esc(x.b).replace(/\n/g,'<br>')}</div>`:''}${x.c?`<label>Заметка</label><div class="sec">${esc(x.c)}</div>`:''}${x.img?`<img class="doc" src="${x.img}" alt="Копия">`:''}
+ <div class="btns">${x.t==='pass'?'<button class="btn g" id="vSh" type="button">Показать</button><button class="btn g" id="vCp" type="button">Скопировать</button>':''}<button class="btn" id="vEd" type="button">Изменить</button><button class="btn g" id="vBk" type="button">Назад</button></div>`;
+ let sh=false;if($('vSh'))$('vSh').onclick=()=>{sh=!sh;$('sv').textContent=sh?x.b:'••••••••';$('vSh').textContent=sh?'Скрыть':'Показать'};
+ if($('vCp'))$('vCp').onclick=async()=>{try{await navigator.clipboard.writeText(x.b);$('vCp').textContent='Скопировано, сотру через 30 с';setTimeout(()=>{try{navigator.clipboard.writeText('')}catch(_){}},30000)}catch(_){$('vCp').textContent='Не вышло: нажми «Показать» и выдели'}};
+ $('vEd').onclick=()=>edit(x);$('vBk').onclick=()=>{T.hidden=true;$('tItems').hidden=false}}
+function genPw(){const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!#$%*-_';const r=rnd(18);return[...r].map(v=>a[v%a.length]).join('')}
+function edit(x){const T=$('tEdit'),n=!x;x=x||{t:'pass'};$('tItems').hidden=true;T.hidden=false;let img=x.img||'';
+ T.innerHTML=`<b>${n?'Новая запись':'Изменить'}</b><label>Тип</label><select id="eT"><option value="pass">Пароль</option><option value="note">Заметка</option><option value="doc">Копия документа (фото)</option></select>
+ <label>Название</label><input id="eN" value="${esc(x.title)}"><div id="eP"><label>Логин</label><input id="eA" value="${esc(x.a)}"></div><label id="lB">Пароль</label><textarea id="eB">${esc(x.b)}</textarea>
+ <div id="eG"><button class="btn g" id="bG" type="button">Придумать пароль</button></div><label>Заметка</label><input id="eC" value="${esc(x.c)}">
+ <div id="eD"><label>Фото документа</label><input type="file" id="eF" accept="image/*"><img class="doc" id="eI" ${img?`src="${img}"`:'hidden'}></div>
+ <div class="err" id="eE"></div><div class="btns"><button class="btn" id="eS" type="button">Сохранить</button>${n?'':'<button class="btn d" id="eX" type="button">Удалить</button>'}<button class="btn g" id="eB2" type="button">Отмена</button></div>`;
+ $('eT').value=x.t;const sync=()=>{const t=$('eT').value;$('eP').hidden=t!=='pass';$('eG').hidden=t!=='pass';$('eD').hidden=t!=='doc';$('lB').textContent=t==='pass'?'Пароль':'Текст'};sync();$('eT').onchange=sync;
+ $('bG').onclick=()=>{$('eB').value=genPw()};
+ $('eF').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.78);$('eI').src=img;$('eI').hidden=false;URL.revokeObjectURL(u)};im.src=u};
+ const back=()=>{T.hidden=true;$('tItems').hidden=false};$('eB2').onclick=back;
+ if($('eX'))$('eX').onclick=async()=>{if($('eX').dataset.s!=='1'){$('eX').dataset.s='1';$('eX').textContent='Точно удалить?';return}S.data.items=S.data.items.filter(i=>i.id!==x.id);await persist();draw();back()};
+ $('eS').onclick=async()=>{const t=$('eT').value,title=$('eN').value.trim();if(!title)return $('eE').textContent='Нужно название.';
+  const o={id:x.id||Date.now(),t,title,a:t==='pass'?$('eA').value:'',b:$('eB').value,c:$('eC').value,img:t==='doc'?img:'',ts:Date.now()};
+  if(n)S.data.items.unshift(o);else S.data.items=S.data.items.map(i=>i.id===o.id?o:i);
+  try{await persist();draw();back()}catch(e){$('eE').textContent='Не хватило места в телефоне. Удали фото или сделай его меньше.'}}}
+// резерв
+const bytes=()=>enc.encode(localStorage.getItem(KEY));
+$('bExp').onclick=()=>{const b=new Blob([bytes()],{type:'application/octet-stream'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='seif-rezerv-'+new Date().toISOString().slice(0,10)+'.sfsafe';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+const gm=(a,b)=>{let p=0;for(let i=0;i<8;i++){if(b&1)p^=a;const h=a&128;a=(a<<1)&255;if(h)a^=27;b>>=1}return p};
+const gi=a=>{for(let b=1;b<256;b++)if(gm(a,b)===1)return b;return 0};
+function split3(u){const a1=rnd(u.length),o=[1,2,3].map(()=>new Uint8Array(u.length));for(let i=0;i<u.length;i++)for(let k=0;k<3;k++)o[k][i]=u[i]^gm(a1[i],k+1);return o.map((y,k)=>'SF3:'+(k+1)+':'+b64(y))}
+function join2(t1,t2){const p=t=>{const m=/^SF3:([123]):([A-Za-z0-9+\/=]+)$/.exec(t.trim());if(!m)throw 0;return[+m[1],unb64(m[2])]},[x1,y1]=p(t1),[x2,y2]=p(t2);if(x1===x2||y1.length!==y2.length)throw 0;const inv=gi(x1^x2),o=new Uint8Array(y1.length);for(let i=0;i<o.length;i++){const a1=gm(y1[i]^y2[i],inv);o[i]=y1[i]^gm(a1,x1)}return o}
+$('bSplit').onclick=()=>{const ps=split3(bytes());$('parts').innerHTML=ps.map((p,i)=>`<label>Часть ${i+1} из 3</label><div class="sec part">${p}</div><div class="btns"><button class="btn g" data-cp="${i}" type="button">Скопировать часть ${i+1}</button></div>`).join('')+'<p class="mut" style="font-size:14px">Эти части показаны только сейчас. Сохрани каждую отдельно (бумага, флешка, у доверенного человека) и закрой страницу.</p>';
+ $('parts').onclick=async e=>{const b=e.target.closest('[data-cp]');if(!b)return;try{await navigator.clipboard.writeText(ps[+b.dataset.cp]);b.textContent='Скопировано ✓'}catch(_){b.textContent='Выдели текст выше и скопируй'}}};
+$('bNp').onclick=async()=>{const p=$('np').value,e=$('eNp');if(p.length<8)return e.textContent='Пароль короче 8 знаков.';e.textContent='Меняю…';const s=rnd(16);S.salt=s;S.key=await derive(p,s);await persist();$('np').value='';e.textContent='Пароль изменён.'};
+$('bWipe').onclick=()=>{if($('bWipe').dataset.s!=='1'){$('bWipe').dataset.s='1';$('bWipe').textContent='Точно стереть? Нажми ещё раз';return}localStorage.removeItem(KEY);lock()};
+// восстановление
+let back=route;const toImp=b=>{back=b;show('vImp');$('eImp').textContent=''};
+$('bImp0').onclick=()=>toImp(()=>show('vSet'));$('bImp1').onclick=()=>toImp(()=>show('vLock'));$('bImp2').onclick=()=>$('fi').click();$('bBack').onclick=()=>back();
+$('bPick').onclick=()=>$('fi').click();
+$('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d.slots||d.slots.length!==2)throw 0;
+ if(load()&&!confirm('Заменить сейф на этом телефоне содержимым файла?'))return;store(d);if(S)lock();else route()}catch(_){show('vImp');$('eImp').textContent='Это не резерв-файл сейфа.'}};
+$('bJoin').onclick=()=>{try{const L=$('pp').value.split(/\s+/).filter(Boolean);if(L.length<2)throw 0;const d=JSON.parse(dec.decode(join2(L[0],L[1])));if(!d.slots||d.slots.length!==2)throw 0;store(d);$('pp').value='';route()}catch(_){$('eImp').textContent='Не подошло: нужны две разные части из одного комплекта.'}};
+window.__safe={split3,join2,gm,gi};
+route();
+</script>
+</body>
+</html>

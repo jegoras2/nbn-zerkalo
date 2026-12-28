@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная караоке — Studio Factura</title>
+<meta name="description" content="Загрузите минус, пойте по подсвеченным словам, запишите свой голос и сочините новые стихи на любимую мелодию.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#110d1c;--panel:#1c1530;--ink:#f4efff;--muted:#b9addb;--line:#352a52;--gold:#f6cf63;--pink:#ff7aa8;--blue:#6fd3ff;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#36205a,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding-block:12px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 "Rubik",sans-serif;color:var(--gold)}
+.lead{margin:0;text-align:center;color:var(--muted);max-width:62ch;justify-self:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:12px;min-width:0}
+.panel h2{margin:0;font:800 1.3rem "Rubik",sans-serif}
+.note{margin:0;color:var(--muted);font-size:14px}
+.note a{color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 16px "Nunito",sans-serif;padding:11px 20px;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f6cf6388}
+.btn.rec{background:var(--pink);color:#2a0716}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.tri:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input[type=file],input[type=text],textarea{font:600 16px "Nunito",sans-serif;color:var(--ink);background:#0d0a16;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+textarea{min-height:170px;line-height:1.5}
+/* сцена караоке */
+.stage{background:#0b0814;border:1px solid var(--line);border-radius:22px;padding:22px 16px;min-height:260px;display:grid;gap:10px;align-content:center;text-align:center;overflow:hidden}
+.ln{font:800 clamp(1.15rem,4.2vw,1.9rem)/1.3 "Rubik",sans-serif;color:#6d6390;transition:color .2s,transform .2s}
+.ln.now{color:var(--ink);transform:scale(1.04);background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--ink) var(--p,0%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ln.next{color:#9b90c4}
+.time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:800}
+/* регуляторы-треугольники: точка снизу, расширяются вверх */
+.knobs{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.knob{display:grid;justify-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--muted)}
+.tri{position:relative;width:58px;height:150px;cursor:ns-resize;touch-action:none;clip-path:polygon(50% 100%,0 0,100% 0);background:linear-gradient(to top,var(--c,var(--gold)) var(--v,50%),#3a2f5c var(--v,50%))}
+.knob b{color:var(--ink);font-variant-numeric:tabular-nums}
+.syl{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800;word-break:break-word}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a></nav>
+<h1>🎤 Вселенная караоке</h1>
+<p class="lead">Загрузите минус любимой песни, вставьте слова, и они будут подсвечиваться, пока вы поёте. Запишите свой голос или сочините с Шуриком новые стихи на ту же мелодию.</p>
+
+<section class="panel"><h2>1. Минус</h2>
+<p class="note">Минус — музыка без голоса. Загрузите файл со своего телефона или компьютера: он играет только у вас и никуда не отправляется.</p>
+<input type="file" id="kf" accept="audio/*">
+<audio id="ka" preload="auto" hidden></audio>
+<div class="row"><button type="button" class="btn l" id="kvoc" disabled aria-pressed="false">🔇 Убрать голос из песни</button><span class="note">Если загрузили песню целиком, кнопка попробует убрать голос. Лучше всего работает со старыми стереозаписями, где голос звучит по центру.</span></div>
+<div class="row"><button type="button" class="btn" id="kplay" disabled>▶ Играть</button><button type="button" class="btn l" id="kback" disabled>⏮ С начала</button><span class="time" id="kt">0:00 / 0:00</span></div>
+<div class="knobs">
+ <div class="knob">Громкость минуса<div class="tri" id="tv" role="slider" tabindex="0" aria-label="Громкость минуса" data-min="0" data-max="1" data-val="0.8"></div><b id="tvv"></b></div>
+ <div class="knob">Темп<div class="tri" id="tr" role="slider" tabindex="0" aria-label="Темп" data-min="0.75" data-max="1.25" data-val="1" style="--c:#6fd3ff"></div><b id="trv"></b></div>
+ <div class="knob">Громкость голоса<div class="tri" id="tm" role="slider" tabindex="0" aria-label="Громкость голоса в записи" data-min="0" data-max="2" data-val="1" style="--c:#ff7aa8"></div><b id="tmv"></b></div>
+</div>
+<p class="note">Двигайте треугольник пальцем вверх или вниз. Чем выше — тем больше.</p>
+<p class="note">Нужно чище? Голос и музыку точно разделяют отдельные сервисы, например Moises, LALAL.AI или vocalremover.org. Учтите: туда песня загружается на их серверы.</p>
+<p class="note">⚖️ Минусы известных песен защищены авторским правом: пойте для себя и близких дома. Для публикации в соцсетях используйте свою музыку — например, сделанную в <a href="https://suno.com/create" target="_blank" rel="noopener">Suno ↗</a>.</p>
+</section>
+
+<section class="panel"><h2>2. Слова</h2>
+<p class="note">Вставьте слова: одна строка песни — одна строка здесь. Потом нажмите «Разметить» и во время музыки нажимайте «Следующая строка» в начале каждой строки. Разметка сохранится в этом браузере.</p>
+<textarea id="kl" placeholder="Вставьте сюда слова песни, по строкам"></textarea>
+<div class="row"><button type="button" class="btn l" id="kmark" disabled>🖐 Разметить строки</button><button type="button" class="btn" id="knext" hidden>⏭ Следующая строка</button><span class="note" id="kmarknote"></span></div>
+</section>
+
+<section class="stage" id="stage" aria-live="polite"><div class="ln" id="l0"></div><div class="ln now" id="l1">Загрузите минус и вставьте слова</div><div class="ln next" id="l2"></div><p id="lmean" hidden style="margin:8px auto 0;max-width:46ch;color:var(--blue);font-weight:700;font-size:16px;line-height:1.45"></p></section>
+
+<section class="panel"><h2>3. Записать свой голос</h2>
+<p class="note">Наденьте наушники, чтобы минус не попадал в микрофон. Нажмите «Петь и записывать» — минус начнётся с начала, а ваш голос запишется вместе с ним.</p>
+<div class="row"><button type="button" class="btn rec" id="krec" disabled>🎙 Петь и записывать</button><button type="button" class="btn l" id="kstop" hidden>⏹ Закончить</button></div>
+<div id="kout" style="display:grid;gap:8px"></div>
+</section>
+
+<section class="panel"><h2>4. О чём поётся</h2>
+<p class="note">Поёт на итальянском или английском и непонятно, о чём? Вставьте слова в раздел 2 (куплеты разделите пустой строкой) и нажмите кнопку. Шурик простыми словами расскажет по-русски, о чём каждый куплет и припев, а во время песни смысл текущего куплета появится голубым прямо под строками.</p>
+<div style="display:grid;gap:8px;border:1px solid var(--line);border-radius:16px;padding:12px">
+<b>🌍 Построчный перевод и свой плейлист</b>
+<p class="note">Полный перевод слов, синхронно с музыкой, есть в Musixmatch: у него лицензия на тексты и переводы. Там же песню можно добавить в избранное, а в Spotify или YouTube Music — в свой плейлист.</p>
+<input type="text" id="kq" maxlength="120" placeholder="Название песни и исполнитель, например: Felicità Al Bano Romina Power">
+<div class="row"><a class="btn" id="kmx" href="https://www.musixmatch.com/" target="_blank" rel="noopener" style="text-decoration:none">🌍 Перевод в Musixmatch</a><a class="btn l" id="ksp" href="https://open.spotify.com/" target="_blank" rel="noopener" style="text-decoration:none">🎧 В плейлист Spotify</a><a class="btn l" id="kyt" href="https://music.youtube.com/" target="_blank" rel="noopener" style="text-decoration:none">▶ YouTube Music</a></div>
+<p class="note">Откроется сайт Musixmatch с поиском песни. Выберите песню, нажмите «Перевод» (Translation) и выберите русский язык.</p></div>
+<div class="row"><button type="button" class="btn" id="kmean">💬 О чём эта песня?</button><span class="note" id="kmn"></span></div>
+<div class="note" id="kmeant" style="white-space:pre-wrap;color:var(--ink);font-size:16px"></div>
+</section>
+<section class="panel"><h2>5. Новые стихи на эту мелодию</h2>
+<p class="note">Шурик посчитает слоги в каждой строке ваших слов и сочинит новые, свои стихи ровно под этот размер — чтобы они легли на ту же мелодию. Чужие строки он не повторяет.</p>
+<p class="note">Размер по строкам (слогов): <span class="syl" id="ksyl">—</span></p>
+<input type="text" id="kth" maxlength="300" placeholder="О чём новая песня? Например: о внучке Кае и нашем первом марафоне">
+<div class="row"><button type="button" class="btn" id="kgen">✨ Сочинить стихи</button><span class="note" id="kgn"></span></div>
+<textarea id="knew" placeholder="Здесь появятся новые стихи"></textarea>
+<div class="row"><button type="button" class="btn l" id="kuse">⬆ Петь эти стихи в караоке</button></div>
+</section>
+</main>
+<script>
+(()=>{const $=i=>document.getElementById(i),A=$("ka");let T=[],marking=false,mi=0,ctx=null,srcN=null,mGain=null,vGain=null,rec=null,micS=null;
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const fmt=s=>{s=Math.max(0,s|0);return (s/60|0)+":"+String(s%60).padStart(2,"0")};
+const lines=()=>$("kl").value.split("\n").map(x=>x.trim()).filter(Boolean);
+const parts=()=>$("kl").value.split(/\n\s*\n/).map(b=>b.split("\n").map(x=>x.trim()).filter(Boolean)).filter(b=>b.length);
+const partOf=i=>{let n=0,k=0;for(const b of parts()){if(i<n+b.length)return k;n+=b.length;k++}return -1};
+let M=(()=>{try{return JSON.parse(localStorage.getItem("sf-karaoke-m")||"[]")}catch{return[]}})();
+// треугольники
+function tri(id,on){const el=$(id),mn=+el.dataset.min,mx=+el.dataset.max;let v=+el.dataset.val;
+ const set=x=>{v=Math.min(mx,Math.max(mn,x));el.dataset.val=v;el.style.setProperty("--v",((v-mn)/(mx-mn)*100)+"%");el.setAttribute("aria-valuenow",v.toFixed(2));on(v)};
+ const at=e=>{const r=el.getBoundingClientRect();set(mn+(1-(e.clientY-r.top)/r.height)*(mx-mn))};
+ el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);at(e)});el.addEventListener("pointermove",e=>{if(e.buttons)at(e)});
+ el.addEventListener("keydown",e=>{const st=(mx-mn)/20;if(e.key==="ArrowUp"||e.key==="ArrowRight"){set(v+st);e.preventDefault()}if(e.key==="ArrowDown"||e.key==="ArrowLeft"){set(v-st);e.preventDefault()}});set(v)}
+tri("tv",v=>{$("tvv").textContent=Math.round(v*100)+"%";if(mGain)mGain.gain.value=v;else A.volume=Math.min(1,v)});
+tri("tr",v=>{$("trv").textContent="×"+v.toFixed(2);A.playbackRate=v;try{A.preservesPitch=true}catch{}});
+tri("tm",v=>{$("tmv").textContent=Math.round(v*100)+"%";if(vGain)vGain.gain.value=v});
+// минус
+$("kf").onchange=()=>{const f=$("kf").files[0];if(!f)return;A.src=URL.createObjectURL(f);A.dataset.name=f.name;["kplay","kback","kmark","krec","kvoc"].forEach(i=>$(i).disabled=false);const s=ls("sf-karaoke")||{};if(s.name===f.name&&s.lines){$("kl").value=s.lines;T=s.t||[]}show()};
+$("kplay").onclick=()=>{if(A.paused){A.play().catch(()=>{})}else A.pause()};
+A.onplay=()=>$("kplay").textContent="⏸ Пауза";A.onpause=()=>$("kplay").textContent="▶ Играть";
+$("kback").onclick=()=>{A.currentTime=0};
+A.onloadedmetadata=()=>show();
+// разметка
+$("kmark").onclick=()=>{if(!lines().length){$("kmarknote").textContent="Сначала вставьте слова.";return}marking=true;mi=0;T=[];A.currentTime=0;A.play().catch(()=>{});$("knext").hidden=false;$("kmark").hidden=true;$("kmarknote").textContent="Нажимайте в начале каждой строки."};
+function next(){if(!marking)return;const L=lines();T[mi]=A.currentTime;mi++;if(mi>=L.length){marking=false;$("knext").hidden=true;$("kmark").hidden=false;$("kmark").textContent="🖐 Разметить заново";$("kmarknote").textContent="Готово! Разметка сохранена.";save()}}
+$("knext").onclick=next;document.addEventListener("keydown",e=>{if(marking&&(e.key===" "||e.key==="Enter")&&e.target.tagName!=="TEXTAREA"){e.preventDefault();next()}});
+const save=()=>ls("sf-karaoke",{name:A.dataset.name||"",lines:$("kl").value,t:T});
+$("kl").addEventListener("input",()=>{syl();save();show()});
+// сцена
+function show(){const L=lines(),t=A.currentTime||0;$("kt").textContent=fmt(t)+" / "+fmt(A.duration||0);
+ if(!L.length){$("l0").textContent="";$("l1").textContent=A.src?"Вставьте слова песни":"Загрузите минус и вставьте слова";$("l2").textContent="";return}
+ let i=-1;if(marking)i=mi-1;else for(let k=0;k<T.length;k++)if(T[k]!=null&&t>=T[k])i=k;
+ const cur=Math.max(0,i);$("l0").textContent=i>0?L[i-1]:"";$("l1").textContent=L[cur]||"";$("l2").textContent=L[cur+1]||"";
+ let p=0;if(i>=0&&T[i]!=null){const end=T[i+1]!=null?T[i+1]:(A.duration||T[i]+4);p=Math.min(100,(t-T[i])/Math.max(.5,end-T[i])*100)}$("l1").style.setProperty("--p",p+"%");const pm=M[partOf(cur)];$("lmean").hidden=!pm;if(pm)$("lmean").textContent="💬 "+pm}
+(function loop(){show();requestAnimationFrame(loop)})();
+// запись
+async function audioGraph(){if(ctx)return;ctx=new(window.AudioContext||window.webkitAudioContext)();srcN=ctx.createMediaElementSource(A);mGain=ctx.createGain();mGain.gain.value=+$("tv").dataset.val;srcN.connect(mGain);mGain.connect(ctx.destination)}
+$("krec").onclick=async()=>{try{await audioGraph();await ctx.resume();micS=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch{$("kout").innerHTML='<p class="note">Нет доступа к микрофону. Разрешите микрофон в настройках браузера и попробуйте снова.</p>';return}
+ const dest=ctx.createMediaStreamDestination(),mic=ctx.createMediaStreamSource(micS);vGain=ctx.createGain();vGain.gain.value=+$("tm").dataset.val;mic.connect(vGain);vGain.connect(dest);mGain.connect(dest);
+ const ch=[];rec=new MediaRecorder(dest.stream);rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ rec.onstop=()=>{const b=new Blob(ch,{type:rec.mimeType||"audio/webm"}),u=URL.createObjectURL(b),ext=/mp4/.test(b.type)?"m4a":"webm";micS.getTracks().forEach(t=>t.stop());mGain.disconnect(dest);
+  const d=document.createElement("div");d.style.cssText="display:grid;gap:6px;border:1px solid var(--line);border-radius:14px;padding:10px";d.innerHTML=`<b>Запись ${new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</b><audio controls src="${u}" style="width:100%"></audio><a class="btn l" style="justify-self:start;text-decoration:none" href="${u}" download="karaoke.${ext}">⬇ Скачать запись</a>`;$("kout").prepend(d);$("krec").hidden=false;$("kstop").hidden=true;A.pause()};
+ A.currentTime=0;A.play().catch(()=>{});rec.start();$("krec").hidden=true;$("kstop").hidden=false};
+$("kstop").onclick=()=>rec&&rec.state!=="inactive"&&rec.stop();A.addEventListener("ended",()=>rec&&rec.state==="recording"&&rec.stop());
+// слоги и новые стихи
+const cnt=s=>(s.toLowerCase().match(/[аеёиоуыэюя]/g)||[]).length;
+function syl(){const L=lines();$("ksyl").textContent=L.length?L.map(cnt).join(" · "):"—"}syl();
+$("kgen").onclick=async()=>{const L=lines(),th=$("kth").value.trim();if(!th){$("kgn").textContent="Напишите, о чём песня.";return}
+ const pat=L.length?L.map(cnt):[8,9,8,9,8,9,8,9];$("kgn").textContent="Шурик сочиняет…";$("kgen").disabled=true;
+ const q=`Тема новой песни: ${th}.\nСтрок: ${pat.length}. Слогов в каждой строке по порядку: ${pat.join(", ")}.\nПустые строки между частями поставь так же, как в исходном размере: после каждых 4 строк.`;
+ try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:q}],page:"/nbn-zerkalo/karaoke/",task:"lyrics"})});const d=await r.json().catch(()=>({}));$("knew").value=d.text||"";$("kgn").textContent=r.ok?"Готово! Проверьте, как ложится на мелодию.":(d.text||"Не получилось, попробуйте позже.")}catch{$("kgn").textContent="Нет связи с Шуриком. Проверьте интернет."}
+ $("kgen").disabled=false};
+$("kuse").onclick=()=>{const n=$("knew").value.trim();if(!n)return;$("kl").value=n;syl();save();$("stage").scrollIntoView({behavior:"smooth",block:"center"})};
+// простое удаление голоса: левый минус правый (голос по центру гасится)
+let vocOff=false,spl=null,mrg=null,inv=null;
+$("kvoc").onclick=async()=>{await audioGraph();await ctx.resume();vocOff=!vocOff;srcN.disconnect();
+ if(vocOff){spl=ctx.createChannelSplitter(2);mrg=ctx.createChannelMerger(2);inv=ctx.createGain();inv.gain.value=-1;srcN.connect(spl);spl.connect(mrg,0,0);spl.connect(mrg,0,1);spl.connect(inv,1);inv.connect(mrg,0,0);inv.connect(mrg,0,1);mrg.connect(mGain)}
+ else srcN.connect(mGain);$("kvoc").setAttribute("aria-pressed",vocOff);$("kvoc").textContent=vocOff?"🔊 Вернуть голос":"🔇 Убрать голос из песни"};
+function links(){const q=($("kq").value||"").trim(),e=encodeURIComponent(q);$("kmx").href=q?"https://www.musixmatch.com/search/"+e:"https://www.musixmatch.com/";$("ksp").href=q?"https://open.spotify.com/search/"+e:"https://open.spotify.com/";$("kyt").href=q?"https://music.youtube.com/search?q="+e:"https://music.youtube.com/"}
+$("kq").addEventListener("input",links);
+$("kf").addEventListener("change",()=>{const f=$("kf").files[0];if(f&&!$("kq").value)$("kq").value=f.name.replace(/\.[a-z0-9]+$/i,"").replace(/[_-]+/g," ").replace(/\s*\((минус|minus|instrumental|karaoke)\)/ig,"").trim();links()});
+$("kmean").onclick=async()=>{const t=$("kl").value.trim();if(!t){$("kmn").textContent="Сначала вставьте слова в раздел 2.";return}$("kmn").textContent="Шурик читает песню…";$("kmean").disabled=true;
+ try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:`Вот слова песни. Они разделены пустыми строками на ${parts().length} частей. Для каждой части по порядку дай 1–2 предложения смысла по-русски, строго в формате:\n1. …\n2. …\nи так далее, по одной строке на часть, без цитат из текста.\n\n`+t.slice(0,1100)}],page:"/nbn-zerkalo/karaoke/",task:"meaning"})});const d=await r.json().catch(()=>({}));$("kmeant").textContent=d.text||"";M=[];(d.text||"").split("\n").forEach(x=>{const m=x.match(/^\s*(\d+)[.)]\s*(.+)/);if(m)M[+m[1]-1]=m[2].trim()});ls("sf-karaoke-m",M);$("kmn").textContent=r.ok?"":(d.text||"Не получилось, попробуйте позже.")}catch{$("kmn").textContent="Нет связи с Шуриком."}
+ $("kmean").disabled=false};
+{const s=ls("sf-karaoke");if(s&&s.lines){$("kl").value=s.lines;T=s.t||[];syl()}}
+})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная ИР — Studio Factura</title>
+<meta name="description" content="Крупнейшие компании Иного Разума мира: кто они, чем занимаются, что выпустили в 2026 году. Простыми словами — для детей и взрослых.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#f4f1ea;--panel:#fff;--ink:#1f1d1a;--muted:#6c675f;--line:#e2dccf;--gold:#e8a33a;--red:#d9412b;--ok:#2f8f4e;--stage:#141a33;--stage2:#2a2f5c;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101117;--panel:#1b1d27;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2f3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101117;--panel:#1b1d27;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2f3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b)}
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:20px}
+.top{display:flex;gap:14px;flex-wrap:wrap}.top a{color:var(--red);font-weight:800;text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 170px;gap:16px;align-items:center;background:radial-gradient(120% 90% at 50% 15%,var(--stage2),var(--stage));color:#fff;border-radius:24px;padding:22px;overflow:hidden;position:relative}
+.hero h1{margin:0;font:800 clamp(1.9rem,5vw,2.9rem)/1.05 var(--f-d)}.hero p{margin:8px 0 0;color:#dcdaf2}.hero small{display:inline-block;margin-top:10px;background:#ffffff1a;border-radius:999px;padding:4px 12px;color:#f6cf63;font-weight:800}
+.hero img{width:100%;filter:drop-shadow(0 10px 16px #0009)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+h2{margin:0 0 6px;font:800 1.45rem/1.2 var(--f-d)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;font:800 .95rem var(--f-b);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1406}
+.bar input{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;font:700 .95rem var(--f-b)}
+#cnt{color:var(--muted);font-weight:700;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+.c{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--panel);display:grid;gap:10px;align-content:start}
+.c.ours{border-color:color-mix(in srgb,var(--gold) 60%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)}
+.c header{display:flex;gap:12px;align-items:center}
+.lg{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden;font:800 1.2rem var(--f-d);color:#1a1406}
+.lg img{width:30px;height:30px}
+.c h3{margin:0;font:800 1.2rem/1.15 var(--f-d)}.c h3 a{color:inherit;text-decoration:none}.c h3 a:hover{text-decoration:underline}
+.co{font-size:.88rem;color:var(--muted)}
+.about{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.82rem;font-weight:700}
+.news{background:color-mix(in srgb,var(--gold) 12%,var(--panel));border-radius:12px;padding:9px 11px;font-size:.93rem}
+.news b{display:block;font:800 .8rem var(--f-d);letter-spacing:.04em;text-transform:uppercase;color:#a3741c;margin-bottom:2px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.9rem}dt{color:var(--muted)}dd{margin:0}
+.src{font-size:.8rem;color:var(--muted)}.src a{color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800;background:var(--gold);color:#1a1406}
+.llm{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.llm div{background:var(--bg);border-radius:14px;padding:12px;display:grid;gap:4px}
+.llm b{font:800 1.05rem/1.2 var(--f-d)}.llm .by{font-size:.88rem;color:var(--muted)}.llm .by a{color:inherit}
+.op{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:800;margin-left:4px;vertical-align:2px}
+.op1{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.op0{background:var(--line);color:var(--muted)}
+.fine{font-size:.85rem;color:var(--muted)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.legend div{background:var(--bg);border-radius:14px;padding:12px}.legend b{display:block;font:800 1.02rem/1.25 var(--f-d);margin-bottom:3px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero img{width:130px;justify-self:center}}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/ai-review/">🤖 Обзор ИР от Жоры</a><a href="/projects/">♟️ Проекты</a></nav>
+  <header class="hero">
+    <div><h1>Вселенная ИР</h1><p>Кто создаёт Иной Разум, которым пользуется весь мир: лаборатории, фабрики чипов, платформы и творческие студии. Простыми словами — что каждая компания делает, что выпустила в 2026 году и насколько она большая.</p><small>33 компании · 18 главных LLM · данные на 17 октября 2026</small></div>
+    <img src="/nbn-zerkalo/img/shurik/front.webp" alt="Шурик — помощник Studio Factura">
+  </header>
+
+  <section class="card">
+    <h2>Как устроена Вселенная ИР</h2>
+    <div class="legend">
+      <div><b>🧠 Лаборатории ИР</b>Создают «мозги» — большие модели, которые думают, пишут и разговаривают: ChatGPT, Claude, Gemini, Grok.</div>
+      <div><b>⚙️ Чипы</b>Делают «моторы» — мощные процессоры, на которых учатся и работают все нейросети.</div>
+      <div><b>🌐 Платформы и сервисы</b>Приносят ИР в телефоны, поиск, облака и магазины — туда, где мы бываем каждый день.</div>
+      <div><b>🎨 Творчество</b>Картинки, видео, песни, голоса и 3D-фигуры — инструменты художников, музыкантов и мультипликаторов.</div>
+    </div>
+  </section>
+
+  <section class="card" id="llm">
+    <h2>🧠 Главные LLM мира — октябрь 2026</h2>
+    <p style="margin:0 0 12px;color:var(--muted)">LLM (большая языковая модель) — это «мозг» умного помощника: программа, которая прочитала огромное количество текстов и научилась понимать вопросы, отвечать, писать, переводить и рассуждать. Одна компания может делать несколько моделей. <b>Открытая</b> модель — та, которую любой может скачать и запустить у себя бесплатно.</p>
+    <div class="llm" id="llmg"></div>
+  </section>
+
+  <div class="bar" role="toolbar" aria-label="Фильтр">
+    <span id="tabs" style="display:contents"></span>
+    <input id="q" type="search" placeholder="🔎 Найти: Claude, видео, Китай…" aria-label="Поиск по компаниям">
+    <span id="cnt" aria-live="polite"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <p class="fine">Сведения собраны из открытых источников (сайты компаний, новостные агентства, отчёты) 17 октября 2026 года; у каждой карточки есть ссылки на источники. Оценки стоимости и число пользователей — по данным, опубликованным на указанную дату, они быстро меняются. Значки — иконки сайтов компаний; названия и логотипы принадлежат их владельцам. Обзор независимый: Studio Factura не получает денег за упоминания. «🤝 Работаем вместе» — сервисы, которыми студия пользуется в своей работе.</p>
+</div>
+<script src="/ai-review/kompanii/llm.js"></script>
+<script>(()=>{const e=(t)=>String(t).replace(/[<&"]/g,(c)=>({"<":"&lt;","&":"&amp;",'"':"&quot;"})[c]);const g=document.getElementById("llmg");if(!g||!window.SF_LLM)return;
+g.innerHTML=window.SF_LLM.map(([m,by,f,o,tx,site])=>`<div><b>${e(m)}${o<2?`<span class="op op${o}">${o?"открытая":"закрытая"}</span>`:""}</b><span class="by">${f} ${e(by)} · <a href="https://${e(site)}/" target="_blank" rel="noopener">${e(site)}</a></span><span>${e(tx)}</span></div>`).join("")})();</script>
+<script src="/ai-review/kompanii/data.js"></script>
+<script>
+(() => {
+  const G = { lab: "🧠 Лаборатории ИР", chip: "⚙️ Чипы", platform: "🌐 Платформы и сервисы", create: "🎨 Творчество", ours: "🤝 Работаем вместе" };
+  const D = window.SF_AI || [];
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+  let g = ls("sf-aiu-g") || "all";
+  const tabs = document.getElementById("tabs"), grid = document.getElementById("grid"), q = document.getElementById("q"), cnt = document.getElementById("cnt");
+  const esc = (s) => String(s).replace(/[<&"]/g, (c) => ({ "<": "&lt;", "&": "&amp;", '"': "&quot;" })[c]);
+  const nz = (s) => String(s).toLowerCase().replace(/ё/g, "е");
+  function drawTabs() {
+    tabs.innerHTML = [["all", "Все"], ...Object.entries(G)].map(([k, t]) => `<button type="button" data-g="${k}" aria-pressed="${k === g}">${t}</button>`).join("");
+    tabs.querySelectorAll("button").forEach((b) => (b.onclick = () => { g = b.dataset.g; ls("sf-aiu-g", g); drawTabs(); draw(); }));
+  }
+  function draw() {
+    const w = nz(q.value).split(/\s+/).filter(Boolean);
+    const L = D.filter((x) => (g === "all" || (g === "ours" ? x[14] : x[0] === g)) && w.every((k) => nz(x.slice(1, 13).join(" ")).includes(k)));
+    cnt.textContent = L.length + " из " + D.length;
+    grid.innerHTML = L.map((x) => {
+      const [grp, name, flag, country, hq, founded, founders, ceo, about, products, news, scale, site, src, ours] = x;
+      const dom = site.split(" ")[0];
+      return `<article class="c${ours ? " ours" : ""}">
+        <header><span class="lg"><img src="https://www.google.com/s2/favicons?domain=${dom}&sz=64" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(name[0])}'))"></span>
+        <div><h3><a href="https://${dom}/" target="_blank" rel="noopener">${esc(name)}</a></h3><div class="co">${flag} ${esc(country)} · ${esc(G[grp])}</div></div></header>
+        ${ours ? '<div><span class="tag">🤝 Работаем вместе</span></div>' : ""}
+        <p class="about">${esc(about)}</p>
+        <div class="chips">${products.split(" · ").map((p) => `<span>${esc(p)}</span>`).join("")}</div>
+        <div class="news"><b>2026 год</b>${esc(news)}</div>
+        <dl><dt>Масштаб</dt><dd>${esc(scale)}</dd><dt>Основана</dt><dd>${founded}, ${esc(hq)}</dd><dt>Основатели</dt><dd>${esc(founders)}</dd><dt>Руководит</dt><dd>${esc(ceo)}</dd></dl>
+        <div class="src">Источники: ${src.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" · ")}</div>
+      </article>`;
+    }).join("") || '<p class="fine">Ничего не нашлось — попробуйте другое слово.</p>';
+  }
+  q.addEventListener("input", draw);
+  drawTabs(); draw();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

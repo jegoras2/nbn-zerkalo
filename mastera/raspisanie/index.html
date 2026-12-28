@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мастера и расписание — Studio Factura</title>
+<meta name="description" content="Расписание мастер-классов Studio Factura: выбери занятие и запишись. Живой перевод на язык ученика, запись и архив.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#14110c;--panel:#1e1a13;--ink:#f3ecdc;--muted:#bdb29a;--line:#3a3222;--gold:#e8b44a;--ok:#4cc27f;--bad:#ff8a73;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a2214,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b)}
+.wrap{max-width:900px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 80px;display:grid;gap:18px}
+a{color:var(--gold);font-weight:800}
+h1{margin:0;text-align:center;font:800 clamp(1.8rem,5.4vw,2.9rem)/1.08 var(--f-d);color:var(--gold);text-wrap:balance}
+h2{margin:0;font:800 1.35rem/1.2 var(--f-d);color:var(--gold)}
+.lead{margin:0 auto;max-width:60ch;text-align:center;color:var(--muted);font-weight:700}
+.note{margin:0;color:var(--muted);font-size:.95rem}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav a{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;text-decoration:none;color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:8px}
+.ev b.t{font:800 1.25rem/1.2 var(--f-d)}
+.when{font-weight:800;color:#fff4d6}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{border-radius:999px;padding:2px 11px;font-weight:800;font-size:.88rem;background:#e8b44a26;color:var(--gold)}
+.tag.p{background:#ff8a7326;color:var(--bad)}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:800 1rem var(--f-b);cursor:pointer;background:var(--gold);color:#14110c;justify-self:start}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.g{background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;font-size:.9rem}
+form{display:grid;gap:10px}
+label{display:grid;gap:5px;font-weight:800}
+input,textarea,select{width:100%;font:700 1rem var(--f-b);padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:#0f0d09;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.msg{font-weight:800;min-height:1.3em}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+details.card>summary{cursor:pointer;font:800 1.2rem var(--f-d);color:var(--gold)}
+.bk{border-top:1px solid var(--line);padding-top:8px;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div><a href="/nbn-zerkalo/mastera/">← Вселенная мастеров</a></div>
+  <h1>Мастера и расписание</h1>
+  <p class="lead">Выбери занятие и запишись. Мастер говорит на своём языке, а ты смотришь и читаешь на своём: перевод делает Иной Разум. Каждое занятие записывается, и запись остаётся в архиве.</p>
+  <div class="nav"><a href="/nbn-zerkalo/mastera/">Все мастера</a><a href="/nbn-zerkalo/masterclass/arhiv/">🎬 Архив записей</a><a href="/nbn-zerkalo/mastera/svoy/">🎓 Хочу вести мастер-класс</a></div>
+
+  <section id="list" style="display:grid;gap:12px"><p class="note">Загружаю расписание…</p></section>
+
+  <section class="card">
+    <h2>Как проходят платные занятия</h2>
+    <p style="margin:0">Мастер сам назначает цену. Студии достаётся 5,5% прибыли, мастеру 94,5%. Автоматическая оплата картой подключается: пока что после записи на платное занятие мы присылаем ссылку на оплату на твою почту. Бесплатные занятия подтверждаются сразу.</p>
+  </section>
+
+  <details class="card" id="mDet">
+    <summary>Я мастер: добавить своё занятие</summary>
+    <form id="addF" novalidate style="margin-top:10px">
+      <label>Личный код кабинета мастера <input id="code" autocomplete="off" placeholder="его даёт Жора"></label>
+      <label>Название занятия<input name="title" maxlength="100" required></label>
+      <label>О чём занятие<textarea name="descr" maxlength="800" rows="3"></textarea></label>
+      <div class="g2">
+        <label>Дата и время (по твоему времени)<input name="start" type="datetime-local" required></label>
+        <label>Длительность, минут<input name="dur" type="number" min="15" max="240" value="60"></label>
+      </div>
+      <div class="g2">
+        <label>Язык занятия<input name="lang" maxlength="20" placeholder="например: русский"></label>
+        <label>Мест<input name="seats" type="number" min="1" max="500" value="20"></label>
+      </div>
+      <label>Цена в евро (0 — бесплатно)<input name="price" type="number" min="0" max="1000" step="0.5" value="0"></label>
+      <button class="btn" type="submit" id="addGo">Отправить на одобрение</button>
+      <div class="msg" id="addMsg" role="status"></div>
+    </form>
+  </details>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let CODE = ""; try { CODE = localStorage.getItem("km-code") || ""; } catch {}
+  $("code").value = CODE;
+  const H = () => { const h = { "content-type": "application/json" }; if (CODE) h["x-km-code"] = CODE; return h; };
+  const post = (b) => fetch("/api/mk-events", { method: "POST", headers: H(), body: JSON.stringify(b) }).then((r) => r.json()).catch(() => ({ error: "net", text: "Нет связи" }));
+  function when(ms, dur) { const d = new Date(ms); return d.toLocaleString("ru", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " · " + dur + " мин"; }
+  function load() {
+    fetch("/api/mk-events", { headers: CODE ? { "x-km-code": CODE } : {} }).then((r) => r.json()).then((j) => {
+      const box = $("list"); box.innerHTML = "";
+      if (!j.items || !j.items.length) { box.innerHTML = '<div class="card"><p style="margin:0">Расписание скоро появится: мастера добавляют первые занятия. Хочешь вести своё? Раскрой блок «Я мастер» ниже.</p></div>'; return; }
+      j.items.forEach((e) => {
+        const d = document.createElement("div"); d.className = "card ev";
+        const left = e.seats - e.booked;
+        d.innerHTML = `<b class="t">${esc(e.title)}</b><div class="when">${esc(when(e.start, e.dur))}</div><div class="note">Мастер: ${esc(e.master)}${e.lang ? " · язык: " + esc(e.lang) : ""}</div>${e.descr ? `<p style="margin:0">${esc(e.descr)}</p>` : ""}`;
+        const tags = document.createElement("div"); tags.className = "tags";
+        tags.innerHTML = `<span class="tag ${e.price ? "p" : ""}">${e.price ? (e.price / 100).toLocaleString("ru") + " €" : "бесплатно"}</span><span class="tag">мест: ${Math.max(0, left)} из ${e.seats}</span>${e.live ? "" : '<span class="tag">ждёт одобрения</span>'}`;
+        d.appendChild(tags);
+        if (e.live) {
+          if (left > 0) {
+            const b = document.createElement("button"); b.className = "btn"; b.textContent = "Записаться на мастер-класс";
+            b.onclick = () => { b.remove(); form(d, e); }; d.appendChild(b);
+          } else d.insertAdjacentHTML("beforeend", '<p class="note">Все места заняты</p>');
+        }
+        if (e.mine) {
+          const bar = document.createElement("div"); bar.className = "bar";
+          if (!e.live && j.owner) { const b = document.createElement("button"); b.className = "btn g"; b.textContent = "✅ Одобрить"; b.onclick = () => post({ act: "ok", id: e.id }).then(load); bar.appendChild(b); }
+          const bk = document.createElement("button"); bk.className = "btn g"; bk.textContent = "👥 Кто записался"; bk.onclick = () => who(d, e.id, bk); bar.appendChild(bk);
+          const x = document.createElement("button"); x.className = "btn g"; x.textContent = "🗑 Удалить"; x.onclick = () => { if (x.dataset.s) post({ act: "del", id: e.id }).then(load); else { x.dataset.s = "1"; x.textContent = "Точно удалить?"; } }; bar.appendChild(x);
+          d.appendChild(bar);
+        }
+        box.appendChild(d);
+      });
+    }).catch(() => { $("list").innerHTML = '<p class="note">Нет связи. Попробуйте ещё раз.</p>'; });
+  }
+  function who(card, id, btn) {
+    fetch("/api/mk-events?book=" + id, { headers: CODE ? { "x-km-code": CODE } : {} }).then((r) => r.json()).then((j) => {
+      btn.disabled = true; const w = document.createElement("div");
+      w.innerHTML = (j.items || []).length ? j.items.map((i) => `<div class="bk">${esc(i.name)} · ${esc(i.email)} · ${i.status === "booked" ? "записан" : "ждёт оплаты"}</div>`).join("") : '<div class="bk">Пока никто не записался.</div>';
+      card.appendChild(w);
+    });
+  }
+  function form(card, e) {
+    const f = document.createElement("form"); f.noValidate = true;
+    f.innerHTML = `<label>Как тебя зовут<input name="name" maxlength="80" autocomplete="name"></label><label>Почта для ссылки на занятие<input name="email" type="email" maxlength="120" autocomplete="email"></label><div class="hp" aria-hidden="true"><input name="hp" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">${e.price ? "Отправить заявку" : "Записаться"}</button><div class="msg" role="status"></div>`;
+    f.onsubmit = async (ev) => {
+      ev.preventDefault(); const m = f.querySelector(".msg"), b = f.querySelector("button"); b.disabled = true; m.className = "msg"; m.textContent = "Записываю…";
+      const r = await post({ act: "book", event: e.id, name: f.name.value, email: f.email.value, hp: f.hp.value });
+      if (r.ok) { m.className = "msg ok"; m.textContent = r.text || "Готово!"; f.querySelectorAll("input").forEach((i) => (i.disabled = true)); load(); }
+      else { m.className = "msg bad"; m.textContent = r.text || "Не получилось. Попробуйте ещё раз."; b.disabled = false; }
+    };
+    card.appendChild(f);
+  }
+  $("addF").addEventListener("submit", async (ev) => {
+    ev.preventDefault(); const f = $("addF"), m = $("addMsg"), b = $("addGo");
+    CODE = $("code").value.trim().toLowerCase(); try { localStorage.setItem("km-code", CODE); } catch {}
+    const st = f.start.value ? new Date(f.start.value).getTime() : 0;
+    b.disabled = true; m.className = "msg"; m.textContent = "Отправляю…";
+    const r = await post({ act: "add", title: f.title.value, descr: f.descr.value, start: st, dur: f.dur.value, lang: f.lang.value, seats: f.seats.value, price: f.price.value });
+    if (r.ok) { m.className = "msg ok"; m.textContent = r.live ? "Занятие добавлено." : "Отправлено. После одобрения оно появится в расписании."; f.title.value = f.descr.value = ""; load(); }
+    else { m.className = "msg bad"; m.textContent = r.text || "Не получилось"; try { if (r.error === "code") localStorage.removeItem("km-code"); } catch {} }
+    b.disabled = false;
+  });
+  load();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

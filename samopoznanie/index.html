@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная самопознания — Studio Factura</title>
+<meta name="description" content="Дыхание, простые медитации, вопросы к себе и мудрость древних текстов — с оригиналами и переводами.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Nunito:wght@600;700;800&family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+:root{--bg:#0d1416;--panel:#142024;--ink:#e9f2ef;--muted:#a3b8b3;--line:#24383d;--teal:#7fd1c0;--gold:#e9c98a;--f-d:"Cormorant Garamond",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1d3a3f,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 var(--f-b)}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:700 clamp(2.2rem,7vw,3.6rem)/1.05 var(--f-d);color:var(--gold)}
+h2{margin:0;font:700 1.9rem/1.15 var(--f-d);color:var(--gold)}
+h3{margin:0;font:800 1.05rem var(--f-b)}
+.lead{margin:0;text-align:center;color:var(--muted);max-width:60ch;justify-self:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:14px;min-width:0}
+.note{margin:0;color:var(--muted);font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tabs a{color:var(--ink);text-decoration:none;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
+.tabs a:hover,.tabs a:focus-visible{border-color:var(--teal);outline:none}
+/* дыхание */
+.breath{display:grid;justify-items:center;gap:14px}
+.orb{width:min(62vw,240px);aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#bff3e7,#4fb3a1 55%,#1f5f57);box-shadow:0 0 60px #7fd1c055;transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out;display:grid;place-items:center}
+.orb span{font:800 1.2rem var(--f-b);color:#08302b;transform:scale(1.4)}
+.phase{font:700 1.7rem var(--f-d);min-height:1.4em;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;justify-content:center}
+label{display:grid;gap:4px;font-weight:800;font-size:14px;color:var(--muted)}
+select{font:700 16px var(--f-b);color:var(--ink);background:#0b1214;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.btn{border:0;border-radius:999px;background:var(--teal);color:#062520;font:800 16px var(--f-b);padding:11px 22px;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #7fd1c088}
+.btn:focus-visible,.tri:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.knob{display:grid;justify-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--muted)}
+.tri{width:52px;height:120px;cursor:ns-resize;touch-action:none;clip-path:polygon(50% 100%,0 0,100% 0);background:linear-gradient(to top,var(--teal) var(--v,50%),#2a4045 var(--v,50%))}
+.time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:800}
+/* практики и тексты */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start;background:#10191c}
+.card ol,.card ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.q{border-left:3px solid var(--gold);padding:4px 0 4px 16px;display:grid;gap:6px}
+.q .src{font-weight:800;color:var(--teal);font-size:14px;letter-spacing:.02em}
+.q .orig{font:italic 500 1.25rem var(--f-d);color:var(--muted)}
+.q .orig.zh{font:600 1.2rem "Noto Serif SC",serif;font-style:normal}
+.q .ru{font:600 1.35rem/1.35 var(--f-d);color:var(--ink)}
+.q .why{color:var(--muted);font-size:15px;margin:0}
+.ask{display:grid;gap:8px;margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a></nav>
+<h1>Вселенная самопознания</h1>
+<p class="lead">Самопознание увлекает: чем лучше узнаёшь себя, тем больше открываешь в себе сил — и для жизни, и для творчества. Несколько минут тишины в день, дыхание, честные вопросы к себе и мудрость, которой тысячи лет. Начните с одной нотки — с одного спокойного вдоха.</p>
+<nav class="tabs" aria-label="Разделы"><a href="#dyhanie">🌬 Дыхание</a><a href="#praktiki">🧘 Медитации</a><a href="#voprosy">✍️ Вопросы к себе</a><a href="#teksty">📜 Древние тексты</a><a href="#tradicii">🌏 Традиции</a></nav>
+
+<section class="panel" id="dyhanie"><h2>🌬 Дыхание</h2>
+<p class="note">Следите за шаром: он растёт — вдох, уменьшается — выдох. Дышите носом, спокойно, без усилия.</p>
+<div class="breath">
+ <div class="orb" id="orb"><span id="cnt"></span></div>
+ <p class="phase" id="ph" aria-live="polite">Нажмите «Начать»</p>
+ <div class="row">
+  <label>Упражнение<select id="pat"><option value="4,0,6,0">Спокойное: вдох 4 · выдох 6</option><option value="4,4,4,4">Квадрат: 4 · 4 · 4 · 4</option><option value="4,7,8,0">Перед сном: 4 · 7 · 8</option></select></label>
+  <label>Сколько<select id="dur"><option value="60">1 минута</option><option value="180" selected>3 минуты</option><option value="300">5 минут</option><option value="600">10 минут</option></select></label>
+  <div class="knob">Колокольчик<div class="tri" id="bell" role="slider" tabindex="0" aria-label="Громкость колокольчика" data-min="0" data-max="1" data-val="0.4"></div><b id="bellv"></b></div>
+ </div>
+ <div class="row"><button type="button" class="btn" id="go">▶ Начать</button><button type="button" class="btn l" id="st" hidden>⏹ Остановить</button><span class="time" id="left"></span></div>
+ <p class="note">Если закружилась голова — просто дышите как обычно. Упражнение «перед сном» с задержкой лучше делать сидя или лёжа.</p>
+</div></section>
+
+<section class="panel" id="praktiki"><h2>🧘 Простые медитации</h2>
+<div class="cards">
+ <div class="card"><h3>Наблюдение за дыханием</h3><ol><li>Сядьте удобно, спина прямая, глаза прикройте.</li><li>Почувствуйте, как воздух входит и выходит.</li><li>Мысль увела — заметьте это без упрёка и вернитесь к дыханию.</li><li>Начните с 3 минут, потом добавляйте.</li></ol></div>
+ <div class="card"><h3>Прогулка по телу</h3><ol><li>Лягте или сядьте, закройте глаза.</li><li>Медленно ведите внимание от макушки к ступням.</li><li>Где напряжение — выдохните в это место и отпустите.</li><li>Хорошо перед сном, 5–10 минут.</li></ol></div>
+ <div class="card"><h3>Мысли — облака</h3><ol><li>Сидите спокойно и смотрите на свои мысли со стороны.</li><li>Каждую назовите одним словом: «план», «тревога», «воспоминание».</li><li>Отпустите её, как облако, и ждите следующую.</li><li>Вы — небо, а не облака.</li></ol></div>
+ <div class="card"><h3>Доброта (метта)</h3><ol><li>Мысленно повторите себе: «Пусть я буду спокоен. Пусть я буду здоров. Пусть мне будет хорошо».</li><li>Затем — близкому человеку, затем — знакомому.</li><li>И наконец — всем живым существам.</li></ol></div>
+ <div class="card"><h3>Медитация в ходьбе</h3><ol><li>Идите медленнее обычного.</li><li>Чувствуйте каждый шаг: пятка, стопа, носок.</li><li>Замечайте звуки, ветер, запахи — не оценивая.</li><li>Подходит для парка и даже для дороги в магазин.</li></ol></div>
+ <div class="card"><h3>Тишина перед творчеством</h3><ol><li>Перед тем как писать песню, рисовать или придумывать, посидите 5 минут в тишине.</li><li>Дышите спокойно и ничего не ждите.</li><li>Когда придёт образ, слово или мелодия — запишите сразу, не оценивая.</li><li>Идеи приходят, когда ум успокаивается, а не когда мы их торопим.</li></ol></div>
+ <div class="card"><h3>Благодарность</h3><ol><li>Вечером вспомните три вещи, за которые благодарны сегодня.</li><li>Самые простые: вкусный чай, звонок внучки, солнце.</li><li>Запишите их — через месяц перечитайте.</li></ol></div>
+</div>
+<p class="note">Медитация помогает снять напряжение, но не заменяет врача. Если вам очень тяжело, тревога или грусть не проходят — поговорите с близкими или специалистом. Если во время практики поднимаются тяжёлые чувства, остановитесь и подышите спокойно.</p></section>
+
+<section class="panel" id="voprosy"><h2>✍️ Вопросы к себе</h2>
+<p class="note">Возьмите тетрадь и ответьте на один вопрос в день. Честно и без спешки — для себя.</p>
+<ol class="ask">
+ <li>Что сегодня дало мне радость, хоть маленькую?</li><li>За что я могу себя похвалить на этой неделе?</li><li>Чего я боюсь — и что самое плохое может случиться на самом деле?</li><li>Кому я давно хотел сказать спасибо?</li><li>Что я делаю по привычке, а не потому, что хочу?</li><li>Когда я в последний раз чувствовал себя совершенно спокойным? Где это было?</li><li>Какой урок дали мне трудные времена?</li><li>Что я хочу передать своим детям и внукам?</li><li>Каким я был бы, если бы не боялся ошибиться?</li><li>Что для меня значит «прожить жизнь не зря»?</li>
+</ol></section>
+
+<section class="panel" id="teksty"><h2>📜 Мудрость древних текстов</h2>
+<p class="note">Оригинал и перевод на русский. Переводы сделаны близко к смыслу для этой страницы; библейские строки — в Синодальном переводе.</p>
+<div class="q"><span class="src">Надпись в храме Аполлона в Дельфах · Древняя Греция, VI–V вв. до н. э.</span><span class="orig">γνῶθι σεαυτόν</span><span class="ru">«Познай самого себя».</span><p class="why">С этих двух слов начиналась дорога паломника к оракулу — и, по сути, вся европейская философия.</p></div>
+<div class="q"><span class="src">Сократ в «Апологии» Платона, 38a · IV в. до н. э.</span><span class="orig">ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ</span><span class="ru">«Жизнь, в которой человек не задаёт себе вопросов, не стоит того, чтобы её жить».</span><p class="why">Сократ сказал это на суде, где решалась его судьба.</p></div>
+<div class="q"><span class="src">Лао-цзы, «Дао Дэ Цзин», глава 33 · Китай, около IV в. до н. э.</span><span class="orig zh">知人者智，自知者明。勝人者有力，自勝者強。</span><span class="ru">«Кто знает людей — умён. Кто знает себя — просветлён. Кто побеждает других — силён. Кто побеждает себя — по-настоящему крепок».</span></div>
+<div class="q"><span class="src">Лао-цзы, «Дао Дэ Цзин», глава 64</span><span class="orig zh">千里之行，始於足下</span><span class="ru">«Путь в тысячу ли начинается с того места, где стоят твои ноги».</span><p class="why">Отсюда знаменитое «путь в тысячу ли начинается с первого шага».</p></div>
+<div class="q"><span class="src">«Дхаммапада», стихи 1–2 · Слова Будды, Индия, записаны на языке пали</span><span class="orig">Manopubbaṅgamā dhammā, manoseṭṭhā manomayā</span><span class="ru">«Всё начинается с ума: ум ведёт, ум творит. Кто говорит и поступает с недобрым умом, за тем идёт страдание, как колесо за повозкой. Кто говорит и поступает с чистым умом, за тем идёт счастье, как тень, что никогда не отстаёт».</span></div>
+<div class="q"><span class="src">«Дхаммапада», стих 5</span><span class="orig">Na hi verena verāni sammantīdha kudācanaṃ, averena ca sammanti, esa dhammo sanantano.</span><span class="ru">«Ненависть никогда не прекращается ненавистью. Только отсутствием ненависти она прекращается. Таков вечный закон».</span></div>
+<div class="q"><span class="src">«Бхагавад-гита», 2.47 · Индия, санскрит</span><span class="orig">karmaṇy evādhikāras te mā phaleṣu kadācana</span><span class="ru">«Тебе дано право на дело, но никогда — на его плоды».</span><p class="why">Делай своё дело честно и хорошо, а результат отпусти. Так уходит тревога.</p></div>
+<div class="q"><span class="src">«Бхагавад-гита», 6.5</span><span class="orig">uddhared ātmanātmānaṃ nātmānam avasādayet, ātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ</span><span class="ru">«Пусть человек поднимает себя сам и не принижает себя. Ведь каждый сам себе и лучший друг, и злейший враг».</span></div>
+<div class="q"><span class="src">Патанджали, «Йога-сутры», 1.2 · Индия, санскрит</span><span class="orig">yogaś citta-vṛtti-nirodhaḥ</span><span class="ru">«Йога — это успокоение волнений ума».</span><p class="why">Не гибкость тела, а тишина внутри — вот что древние называли йогой.</p></div>
+<div class="q"><span class="src">«Чхандогья-упанишада», 6.8.7 · Индия, санскрит</span><span class="orig">tat tvam asi</span><span class="ru">«Ты есть то».</span><p class="why">Отец объясняет сыну: та же суть, что живёт во всём мире, живёт и в тебе.</p></div>
+<div class="q"><span class="src">Марк Аврелий, «Наедине с собой», 4.3 · Рим, II в., на греческом</span><span class="ru">«Люди ищут уединения в деревне, на берегу моря, в горах. Но в любой час можно уйти в самого себя: нигде человек не найдёт места тише и спокойнее, чем в собственной душе».</span><p class="why">Император писал эти заметки для себя, в военных походах.</p></div>
+<div class="q"><span class="src">Сенека, «Письма к Луцилию», письмо 1 · Рим, I в.</span><span class="orig">Vindica te tibi</span><span class="ru">«Верни себя себе».</span><p class="why">Сенека говорит о времени: береги его, не отдавай по мелочам — это единственное, что по-настоящему твоё.</p></div>
+<div class="q"><span class="src">Книга Екклесиаста, 3:1 · Синодальный перевод</span><span class="ru">«Всему своё время, и время всякой вещи под небом».</span></div>
+<div class="q"><span class="src">Евангелие от Луки, 17:21 · Синодальный перевод</span><span class="ru">«Царствие Божие внутрь вас есть».</span><p class="why">На этих словах во многом держится христианская молитвенная тишина — исихазм.</p></div>
+</section>
+
+<section class="panel" id="tradicii"><h2>🌏 Традиции тишины</h2>
+<div class="cards">
+ <div class="card"><h3>Йога · Индия</h3><p class="note">Путь от тела к уму: позы, дыхание (пранаяма) и сосредоточение. Основа — «Йога-сутры» Патанджали.</p></div>
+ <div class="card"><h3>Буддийская медитация</h3><p class="note">Випассана — ясное видение того, что происходит внутри. Дзэн — сидение в тишине (дзадзэн).</p></div>
+ <div class="card"><h3>Даосизм · Китай</h3><p class="note">Жить в согласии с Дао — естественным ходом вещей. Тайцзи и цигун — медитация в движении.</p></div>
+ <div class="card"><h3>Исихазм · православие</h3><p class="note">«Безмолвие» афонских монахов: спокойное дыхание и короткая Иисусова молитва, повторяемая в сердце.</p></div>
+ <div class="card"><h3>Суфизм · ислам</h3><p class="note">Зикр — поминание Бога, повторение святых слов под ритм дыхания, часто вместе, в круге.</p></div>
+ <div class="card"><h3>Осознанность сегодня</h3><p class="note">В 1979 году врач Джон Кабат-Зинн создал восьминедельную программу снижения стресса (MBSR) без религии. Исследования показывают, что регулярная практика помогает многим людям меньше тревожиться и лучше спать.</p></div>
+</div></section>
+</main>
+<script>
+(()=>{const $=i=>document.getElementById(i);let ctx=null,bv=.4,run=false,t0=0,timer=0,raf=0;
+// треугольник громкости: точка снизу, расширяется вверх
+(function(){const el=$("bell"),mn=0,mx=1;const set=x=>{bv=Math.min(mx,Math.max(mn,x));el.style.setProperty("--v",bv*100+"%");el.setAttribute("aria-valuenow",bv.toFixed(2));$("bellv").textContent=Math.round(bv*100)+"%"};
+ const at=e=>{const r=el.getBoundingClientRect();set(1-(e.clientY-r.top)/r.height)};el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);at(e)});el.addEventListener("pointermove",e=>{if(e.buttons)at(e)});
+ el.addEventListener("keydown",e=>{if(e.key==="ArrowUp"||e.key==="ArrowRight"){set(bv+.05);e.preventDefault()}if(e.key==="ArrowDown"||e.key==="ArrowLeft"){set(bv-.05);e.preventDefault()}});set(bv)})();
+function bell(){if(!ctx||bv<=0)return;const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.type="sine";o.frequency.value=528;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.25*bv,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+2.5);o.connect(g);g.connect(ctx.destination);o.start(n);o.stop(n+2.6)}
+const orb=$("orb"),ph=$("ph");const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function phase(name,sec,scale){ph.textContent=name;orb.style.transitionDuration=(reduce?0:sec)+"s";orb.style.transform=`scale(${scale})`;let c=sec;$("cnt").textContent=c;return new Promise(r=>{const iv=setInterval(()=>{if(!run){clearInterval(iv);return r()}c--;if(c>0)$("cnt").textContent=c;else{clearInterval(iv);r()}},1000)})}
+async function loop(){const [a,b,c,d]=$("pat").value.split(",").map(Number);while(run){bell();await phase("Вдох",a,1);if(!run)break;if(b)await phase("Задержите дыхание",b,1);if(!run)break;await phase("Выдох",c,.55);if(!run)break;if(d)await phase("Пауза",d,.55)}}
+function tick(){const left=+$("dur").value-(performance.now()-t0)/1000;if(left<=0){stop("Хорошо. Посидите ещё немного в тишине 🙏");return}$("left").textContent=Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0");raf=requestAnimationFrame(tick)}
+function stop(msg){run=false;cancelAnimationFrame(raf);orb.style.transitionDuration="1.2s";orb.style.transform="scale(.55)";$("cnt").textContent="";ph.textContent=msg||"Нажмите «Начать»";$("left").textContent="";$("go").hidden=false;$("st").hidden=true;if(msg)bell()}
+$("go").onclick=()=>{try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{}run=true;t0=performance.now();$("go").hidden=true;$("st").hidden=false;loop();tick()};
+$("st").onclick=()=>stop();
+})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

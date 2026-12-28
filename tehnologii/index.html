@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная технологий — Studio Factura</title>
+<meta name="description" content="Создадим 3D- или 2D-Вселенную под ваш бизнес в кратчайшие сроки. Удобное техзадание с вопросами и подсказками.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&family=Marck+Script&display=swap">
+<style>
+:root{--bg:#070b12;--panel:#111827;--panel2:#172133;--ink:#eef2f6;--muted:#9fb0c3;--line:#26344a;--gold:#f6cf63;--cyan:#5fd4ff;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;--f-s:"Marck Script","Segoe Script",cursive;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#12305a,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:22px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:18px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#5fd4ff,#a78bfa,#f6cf63);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.motto{margin:16px auto 0!important;font:400 clamp(1.8rem,5vw,2.8rem)/1.2 var(--f-s);color:#f3d79a!important;text-shadow:0 0 20px #f6cf6340}
+h2.sec{margin:6px 0 0;font:800 1.6rem/1.2 var(--f-d);color:var(--gold)}.sub{margin:-12px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.c{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start}
+.c .em{font-size:2rem}.c h3{margin:0;font:800 1.15rem/1.25 var(--f-d);color:var(--cyan)}.c p{margin:0}
+.tag{justify-self:start;font:800 .75rem var(--f-b);letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--gold);color:#1a1406}
+.tag.soon{background:#26344a;color:var(--muted)}
+.tz{border:1px solid var(--cyan);border-radius:22px;background:var(--panel);padding:18px;display:grid;gap:16px}
+.q{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.q:first-of-type{border-top:0;padding-top:0}
+.q label,.q legend{font:800 1.02rem var(--f-d)}
+.q .hint{color:var(--muted);font-size:.92rem;margin:0}
+.q input[type=text],.q textarea{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:600 1rem var(--f-b)}
+.q textarea{min-height:84px;resize:vertical}
+.q input:focus-visible,.q textarea:focus-visible,.opt:focus-within,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;min-height:40px}
+.opt input{accent-color:#f6cf63;width:18px;height:18px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cyan);color:#06121f;font:800 .9rem var(--f-d);margin-right:8px}
+.out{border:1px dashed var(--gold);border-radius:18px;padding:16px;display:grid;gap:10px}
+.out pre{margin:0;white-space:pre-wrap;font:600 .95rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:#0b1220;border-radius:12px;padding:14px;max-height:420px;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:999px;padding:12px 18px;font:800 1rem var(--f-b);cursor:pointer;background:var(--gold);color:#1a1406;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.small{color:var(--muted);font-size:.9rem;margin:0}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/3d/">🧊 3D-Вселенная</a><a href="/design/">🎨 Графика и дизайн</a></nav>
+<header>
+<h1>Вселенная технологий</h1><p style="text-align:center"><a href="/nbn-zerkalo/technology-history/" style="color:var(--gold);font-weight:800">🧭 История технологий: от колеса до будущего →</a></p>
+<p>Мы создаём для бизнеса собственные Вселенные: конструктор изделий, каталог, расчёт цены, приём заказов, CRM и производство — в одной программе. В кратчайшие сроки. В 3D, а если 3D не нужна — в 2D.</p>
+<p class="motto">Нет такой Вселенной, которую мы не могли бы создать!</p>
+</header>
+
+<h2 class="sec">🧊 Что уже создано</h2>
+<section class="grid" aria-label="Готовые Вселенные">
+<article class="c"><span class="em" aria-hidden="true">🪦</span><span class="tag">Готово</span><h3>3D Monument Universe</h3><p>Конструктор памятников: форма, гранит, узоры и надписи — сразу в объёме и сразу в заказ.</p></article>
+<article class="c"><span class="em" aria-hidden="true">🍳</span><span class="tag">Готово</span><h3>3D Kitchen Universe</h3><p>Конструктор кухонь: от каркаса и ящиков до готовой кухни. Талисман — кошка Масяня.</p></article>
+<article class="c"><span class="em" aria-hidden="true">🛋</span><span class="tag soon">В разработке</span><h3>3D Furniture Universe</h3><p>Та же основа — для мебельщиков и шоу-румов.</p></article>
+<article class="c"><span class="em" aria-hidden="true">✨</span><span class="tag">Ваша</span><h3>Вселенная вашего бизнеса</h3><p>Окна и двери, лестницы, ограды, плитка, ювелирные изделия, сувениры — расскажите, что делаете вы.</p></article>
+</section>
+
+<h2 class="sec">📝 Техническое задание — просто</h2>
+<p class="sub">Ответьте на вопросы по порядку. Под каждым — подсказка, что написать. Не знаете ответа — пропустите, мы спросим сами. В конце получится готовое техзадание: скопируйте его или отправьте нам.</p>
+
+<form class="tz" id="tz" onsubmit="return false">
+<div class="q"><label for="q1"><span class="n">1</span>Как называется ваш бизнес и чем вы занимаетесь?</label><p class="hint">Например: «Гранит-Мастер, Вильнюс — изготавливаем памятники и надгробные плиты».</p><input type="text" id="q1" data-k="Бизнес"></div>
+<div class="q"><label for="q2"><span class="n">2</span>Что должен уметь делать ваш клиент во Вселенной?</label><p class="hint">Например: «выбрать форму, камень и цвет, добавить надпись, сразу увидеть цену и оставить заказ».</p><textarea id="q2" data-k="Что делает клиент"></textarea></div>
+<fieldset class="q"><legend><span class="n">3</span>Нужна 3D или достаточно 2D?</legend><p class="hint">3D — изделие можно крутить и рассматривать со всех сторон. 2D — проще и быстрее: фото, схемы, чертежи.</p>
+<div class="opts"><label class="opt"><input type="radio" name="dim" value="3D"> 3D</label><label class="opt"><input type="radio" name="dim" value="2D"> 2D</label><label class="opt"><input type="radio" name="dim" value="Посоветуйте"> Посоветуйте</label></div></fieldset>
+<div class="q"><label for="q4"><span class="n">4</span>Какие изделия, материалы и размеры?</label><p class="hint">Перечислите, что предлагаете: модели, материалы, цвета, стандартные размеры. Можно приложить прайс позже.</p><textarea id="q4" data-k="Изделия и материалы"></textarea></div>
+<fieldset class="q"><legend><span class="n">5</span>Какие функции нужны?</legend><p class="hint">Отметьте всё, что пригодится. Лишнее потом можно убрать.</p>
+<div class="opts" id="feat">
+<label class="opt"><input type="checkbox" value="Конструктор изделия"> Конструктор изделия</label>
+<label class="opt"><input type="checkbox" value="Расчёт цены"> Расчёт цены</label>
+<label class="opt"><input type="checkbox" value="Приём заказов"> Приём заказов</label>
+<label class="opt"><input type="checkbox" value="Каталог и галерея работ"> Каталог и галерея работ</label>
+<label class="opt"><input type="checkbox" value="CRM — клиенты и заявки"> CRM — клиенты и заявки</label>
+<label class="opt"><input type="checkbox" value="ERP — производство и склад"> ERP — производство и склад</label>
+<label class="opt"><input type="checkbox" value="Чертежи для мастерской"> Чертежи для мастерской</label>
+<label class="opt"><input type="checkbox" value="Несколько языков"> Несколько языков</label>
+</div></fieldset>
+<div class="q"><label for="q6"><span class="n">6</span>На каких языках и в каких странах?</label><p class="hint">Например: «литовский и русский, Литва и Латвия».</p><input type="text" id="q6" data-k="Языки и страны"></div>
+<div class="q"><label for="q7"><span class="n">7</span>Какие сроки для вас важны?</label><p class="hint">Например: «к весеннему сезону» или «как можно скорее».</p><input type="text" id="q7" data-k="Сроки"></div>
+<div class="q"><label for="q8"><span class="n">8</span>Примеры, которые вам нравятся</label><p class="hint">Ссылки на сайты, фото, конкурентов — всё, что поможет понять ваш вкус.</p><textarea id="q8" data-k="Примеры и ссылки"></textarea></div>
+<div class="q"><label for="q9"><span class="n">9</span>Как с вами связаться?</label><p class="hint">Имя и удобный способ связи. Эти данные остаются в вашем браузере, пока вы сами не отправите письмо.</p><input type="text" id="q9" data-k="Контакт"></div>
+</form>
+
+<section class="out" aria-label="Готовое техзадание">
+<b>📄 Ваше техзадание</b>
+<pre id="res" aria-live="polite"></pre>
+<div class="btns"><button class="btn" type="button" id="copy">Скопировать</button><a class="btn ghost" id="mail" href="mailto:partners@studiofactura.com">✉️ Отправить нам</a><button class="btn ghost" type="button" id="clr">Очистить</button></div>
+<p class="small">Черновик сохраняется только в вашем браузере.</p>
+</section>
+</div>
+<script>
+(() => {
+  const KEY = "sf-tz-draft", f = document.getElementById("tz"), res = document.getElementById("res");
+  const st = { get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch{return {}}}, set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}} };
+  const d = st.get();
+  f.querySelectorAll("[data-k]").forEach(e => { if (d[e.id]) e.value = d[e.id]; });
+  if (d.dim) { const r = f.querySelector(`input[name=dim][value="${d.dim}"]`); if (r) r.checked = true; }
+  (d.feat || []).forEach(v => { const c = f.querySelector(`#feat input[value="${v}"]`); if (c) c.checked = true; });
+  function build() {
+    const o = {}; const lines = ["ТЕХНИЧЕСКОЕ ЗАДАНИЕ — Вселенная для бизнеса (Studio Factura)", ""];
+    let i = 1;
+    const add = (k, v) => { lines.push(`${i++}. ${k}: ${v && v.trim() ? v.trim() : "—"}`); };
+    const els = [...f.querySelectorAll("[data-k]")];
+    const get = id => { const e = document.getElementById(id); o[id] = e.value; return e.value; };
+    add("Бизнес", get("q1")); add("Что делает клиент", get("q2"));
+    const dim = f.querySelector("input[name=dim]:checked"); o.dim = dim ? dim.value : ""; add("Формат", o.dim);
+    add("Изделия и материалы", get("q4"));
+    o.feat = [...f.querySelectorAll("#feat input:checked")].map(c => c.value); add("Функции", o.feat.join(", "));
+    add("Языки и страны", get("q6")); add("Сроки", get("q7")); add("Примеры и ссылки", get("q8")); add("Контакт", get("q9"));
+    st.set(o); const txt = lines.join("\n"); res.textContent = txt;
+    document.getElementById("mail").href = "mailto:partners@studiofactura.com?subject=" + encodeURIComponent("Техзадание: Вселенная для бизнеса") + "&body=" + encodeURIComponent(txt);
+    return txt;
+  }
+  f.addEventListener("input", build); f.addEventListener("change", build); build();
+  document.getElementById("copy").onclick = async (e) => { const t = build(); try { await navigator.clipboard.writeText(t); e.target.textContent = "Скопировано ✓"; } catch { const r = document.createRange(); r.selectNodeContents(res); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = "Текст выделен"; } setTimeout(() => e.target.textContent = "Скопировать", 1600); };
+  document.getElementById("clr").onclick = () => { f.reset(); st.set({}); build(); };
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

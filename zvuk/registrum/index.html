@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registrum — пульт звукозаписи — Studio Factura</title>
+<meta name="description" content="Настоящий пульт звукозаписи на 8 дорожек: микрофон, REC, PLAY, MARK, CUE, LOOP, метроном, сохранение в WAV. Все кнопки рабочие, наклон пульта регулируется.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#20305a,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;font:800 clamp(1.8rem,6vw,3rem)/1.05 var(--f-d);background:linear-gradient(90deg,#6fb7ff,#9db8ff,#f6cf63);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:8px 0 0;color:var(--muted);max-width:68ch}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.pics img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);cursor:zoom-in}
+a{color:var(--gold)}
+
+/* пульт */
+.tbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-weight:700}
+.tbar .fw.sm{width:34px;height:56px}.tbar .fw.sm input{width:34px;height:56px}.tbar .fw.sm input::-webkit-slider-runnable-track{width:34px;height:56px}
+.tbar .fw.sm input::-webkit-slider-thumb{width:32px;height:14px}.tbar .fw.sm input::-moz-range-thumb{width:32px;height:14px}
+.stage{perspective:1700px;perspective-origin:50% 100%;overflow-x:auto;overflow-y:hidden;padding-bottom:6px}
+.con{min-width:860px;transform-origin:50% 100%;border-radius:18px;padding:12px 12px 14px;
+ background:linear-gradient(180deg,#e2bd62 0%,#b88f2e 45%,#c9a13f 100%);
+ border:2px solid #f3d98a;box-shadow:0 18px 40px #000b,inset 0 2px 0 #fff6,inset 0 -4px 10px #6b4f1066;color:#3a2a08}
+.plate{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font:800 13px var(--f-d);letter-spacing:.25em;color:#3a2a08}
+.plate b{background:linear-gradient(180deg,#3a2a08,#1f1604);color:#f6cf63;padding:3px 14px;border-radius:4px;letter-spacing:.3em}
+.strips{display:grid;grid-template-columns:repeat(8,1fr) 1.15fr;gap:0;border-radius:10px;overflow:hidden;border:1px solid #6b4f10}
+.ch{display:grid;justify-items:center;align-content:start;gap:7px;padding:8px 4px 10px;border-right:1px solid #8a6a1c;
+ background:linear-gradient(180deg,#d1a844,#bd9230)}
+.ch:nth-child(even){background:linear-gradient(180deg,#c99f3c,#b58a2a)}
+.ch.master{background:linear-gradient(180deg,#bf9a3b,#a8801f);border-right:0}
+.ch h3{margin:0;font:800 12px var(--f-d);letter-spacing:.12em;color:#3a2a08}
+canvas.mt{width:100%;max-width:46px;height:74px;border-radius:5px;background:#050505;border:1px solid #3a2a08;box-shadow:inset 0 0 6px #000}
+canvas.mt.mm{max-width:70px}
+.kn{display:grid;justify-items:center;gap:1px}
+.knob{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1bd,#c9962c 55%,#7a5512 100%);border:2px solid #4a3410;box-shadow:0 0 0 3px #f6e2a066,0 3px 6px #0008;position:relative;touch-action:none;cursor:ns-resize}
+.knob i{position:absolute;left:50%;top:3px;width:3px;height:13px;margin-left:-1.5px;background:#2a1c04;border-radius:2px;transform-origin:50% 16px}
+.lab{font:800 9.5px var(--f-b);color:#3a2a08;letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:1.1}
+.kv{font:700 10px var(--f-b);color:#5a420c;min-height:12px}
+.bt{width:100%;max-width:58px;height:26px;border-radius:5px;border:1px solid #2a1c04;background:linear-gradient(180deg,#4a3d20,#241b09);color:#e7cf8a;font:800 11px var(--f-b);cursor:pointer;padding:0;box-shadow:0 2px 0 #1a1204,inset 0 1px 0 #fff2}
+.bt:active{transform:translateY(1px);box-shadow:0 1px 0 #1a1204}
+.bt.arm{background:linear-gradient(180deg,#8f1d14,#5a0f0a);color:#ffd9d4;border-color:#2a0603}
+.bt.arm.on{background:linear-gradient(180deg,#ff5a46,#d6281a);color:#fff;box-shadow:0 0 12px #ff3b2c,0 2px 0 #1a1204}
+.bt.m.on{background:linear-gradient(180deg,#f08a3a,#c4561a);color:#fff}
+.bt.s.on{background:linear-gradient(180deg,#ffe17a,#e0a928);color:#2a1c04}
+.bt.f.on{background:linear-gradient(180deg,#7cc4ff,#2f86d6);color:#06182b}
+.bt.x{background:linear-gradient(180deg,#5b5340,#2c2615);height:22px;font-size:10px}
+.fm{display:flex;gap:6px;align-items:flex-end;margin-top:2px}
+.fw{position:relative;width:38px;height:170px}
+.tri{position:absolute;inset:0;background:linear-gradient(0deg,#2a1c04,#7a5512);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);opacity:.85}
+.fw input{position:absolute;inset:0;width:38px;height:170px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;writing-mode:vertical-lr;direction:rtl;cursor:ns-resize;touch-action:none}
+.fw input::-webkit-slider-runnable-track{background:transparent;width:38px;height:170px}
+.fw input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:22px;border-radius:4px;background:linear-gradient(180deg,#fff1bd,#d2a238 45%,#8a6416);border:1px solid #3a2a08;box-shadow:0 3px 6px #000a}
+.fw input::-moz-range-track{background:transparent}
+.fw input::-moz-range-thumb{width:38px;height:22px;border-radius:4px;background:linear-gradient(180deg,#fff1bd,#d2a238 45%,#8a6416);border:1px solid #3a2a08}
+canvas.wf{width:100%;max-width:74px;height:26px;border-radius:4px;background:#050505;border:1px solid #3a2a08}
+
+/* низ: транспорт */
+.xport{margin-top:12px;border-radius:10px;border:1px solid #1a1204;background:linear-gradient(180deg,#2b2312,#14100a);padding:10px 12px 12px;display:grid;gap:10px}
+.tl{position:relative;height:20px;border-radius:5px;background:#050505;border:1px solid #4a3d1c;cursor:pointer;overflow:hidden}
+.tl .pp{position:absolute;top:0;bottom:0;width:2px;background:#ffb24a;box-shadow:0 0 8px #ff9a1f;left:0}
+.tl .mk{position:absolute;top:0;bottom:0;width:2px;background:#6fb7ff}
+.tl .mk::after{content:attr(data-n);position:absolute;top:1px;left:3px;font:800 9px var(--f-b);color:#9fd0ff}
+.tl .lp{position:absolute;top:0;bottom:0;background:#6fb7ff22}
+.tl em{position:absolute;left:8px;top:1px;font:700 10px var(--f-b);color:#6b6350;font-style:normal;pointer-events:none}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tb{font:800 13px var(--f-b);min-width:54px;height:36px;padding:0 12px;border-radius:7px;border:1px solid #1a1204;background:linear-gradient(180deg,#d8b04e,#a47c22);color:#2a1c04;cursor:pointer;box-shadow:0 3px 0 #1a1204,inset 0 1px 0 #fff6}
+.tb:active{transform:translateY(2px);box-shadow:0 1px 0 #1a1204}
+.tb.rec{background:linear-gradient(180deg,#d63a2a,#8f1d14);color:#fff;min-width:74px}
+.tb.rec.on{background:linear-gradient(180deg,#ff6a55,#ff2a18);animation:bl 1s infinite;box-shadow:0 0 14px #ff3b2c,0 3px 0 #1a1204}
+.tb.play{background:linear-gradient(180deg,#38b85f,#1c7a3a);color:#fff;min-width:74px}
+.tb.play.on{background:linear-gradient(180deg,#6df08f,#2fbf5a);color:#06210f}
+.tb.dark{background:linear-gradient(180deg,#4a4230,#262013);color:#e7cf8a}
+.tb.on{background:linear-gradient(180deg,#ffe17a,#e0a928);color:#2a1c04}
+.tb.dark.on{background:linear-gradient(180deg,#7cc4ff,#2f86d6);color:#06182b}
+@keyframes bl{50%{opacity:.7}}
+.lcd{background:#0a0804;border:1px solid #5a4a22;border-radius:7px;padding:2px 14px;display:grid;line-height:1.1;min-width:150px;box-shadow:inset 0 0 12px #000}
+.lcd b{font:800 26px var(--f-d);color:#ffb24a;letter-spacing:.06em;text-shadow:0 0 10px #ff9a1f88}
+.lcd small{font:700 10px var(--f-b);color:#c9962c;letter-spacing:.1em}
+.sep{width:1px;height:30px;background:#4a3d1c;margin:0 2px}
+.tk{display:flex;align-items:center;gap:6px;color:#e7cf8a;font:700 11px var(--f-b)}
+.tk .knob{width:34px;height:34px}.tk .knob i{height:12px;transform-origin:50% 14px}
+.msg{min-height:26px;color:var(--muted);font-weight:700}
+.tips{display:grid;gap:8px}
+.tips div{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 14px}
+.tips b{color:var(--gold)}
+
+/* клавиатура */
+.kbs{border:1px solid var(--gold);border-radius:20px;background:linear-gradient(160deg,#1a1830,#12131f);padding:16px;display:grid;gap:12px}
+.kbs h2{margin:0;font:800 1.35rem/1.25 var(--f-d);color:var(--gold)}
+.kbs p{margin:0;color:var(--muted)}
+.kbd{display:grid;gap:5px;overflow-x:auto;padding:4px 2px 8px;--u:50px}
+.kr{display:flex;gap:5px;width:max-content}
+.kbd .gap{width:calc(var(--u)*.5)}
+.kbd .col{display:grid;gap:5px;align-content:start}
+.kb{position:relative;width:calc(var(--u)*var(--w,1));height:54px;flex:none;border-radius:8px;border:2px solid #34324a;background:#1b1a2b;color:#6b6985;font:700 10px var(--f-b);display:grid;place-items:center;align-content:center;line-height:1.05;padding:0;cursor:default;text-align:center}
+.kb i{position:absolute;left:5px;top:3px;font:700 9px var(--f-b);font-style:normal;opacity:.75}
+.kb b{font:800 10.5px var(--f-b);letter-spacing:.02em;display:block}
+.kb s{text-decoration:none;font:800 16px var(--f-d);display:block}
+.kb.on{cursor:pointer}
+.kb.on:hover{filter:brightness(1.12)}
+.k-rec{background:#ffc9c4;border-color:#b3261e;color:#5a0f0a}
+.k-mute{background:#ffd9b0;border-color:#c4561a;color:#4a2204}
+.k-solo{background:#fff1a8;border-color:#b8890a;color:#3d2c00}
+.k-eq{background:#cfe6ff;border-color:#2f6db0;color:#06243f}
+.k-play{background:#c9f0d3;border-color:#1c7a3a;color:#06210f}
+.k-stop{background:#e2dfd6;border-color:#555;color:#222}
+.k-nav{background:#e8e0f8;border-color:#5b46a8;color:#21124f}
+.k-mk{background:#f6d1f0;border-color:#9b2f8c;color:#46103f}
+.k-tool{background:#d3f1ec;border-color:#16766b;color:#04302b}
+.kb.lit{box-shadow:0 0 0 3px #fff,0 0 16px 4px currentColor;transform:translateY(-1px)}
+.kb.down{transform:translateY(3px);filter:brightness(.8)}
+.kleg{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+.kleg span{display:inline-flex;align-items:center;gap:6px}
+.kleg em{width:14px;height:14px;border-radius:4px;border:2px solid;display:inline-block}
+.kbs .acts{display:flex;gap:10px;flex-wrap:wrap}
+.kbs .acts a{display:inline-block;background:linear-gradient(180deg,#d8b04e,#a47c22);color:#2a1c04;font:800 14px var(--f-b);text-decoration:none;padding:10px 16px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/zvuk/">← Вселенная звука</a><a href="/nbn-zerkalo/zvuk/#professii">Профессии звука</a></nav>
+<header>
+<h1>Registrum · пульт звукозаписи</h1>
+<p>Пульт на 8 дорожек, как в студии. Включи микрофон, выбери дорожку красной кнопкой REC над ползунком, нажми большую REC и говори или пой. Все ручки и кнопки здесь рабочие. Пульт можно наклонить к себе, чтобы лучше видеть.</p>
+</header>
+<div class="pics"><img src="/nbn-zerkalo/img/zvuk/kabinet/registrum-pult-obrazec.webp" alt="Образец: профессиональный золотой пульт звукозаписи с индикаторами, ручками и ползунками"><img src="/nbn-zerkalo/img/zvuk/kabinet/registrum-gold.webp" alt="Золотой пульт звукозаписи Registrum, пёс в наушниках"><img src="/nbn-zerkalo/img/zvuk/kabinet/registrum-1.webp" alt="Кабинет звукозаписи Registrum: пёс у микрофона"></div>
+
+<section aria-label="Пульт">
+<div class="tbar"><span>Наклон пульта к себе</span><div class="fw sm"><div class="tri"></div><input type="range" id="tilt" min="0" max="45" value="10" orient="vertical" aria-label="Наклон пульта"></div><span id="tiltv">10°</span></div>
+<div class="stage" id="stage"><div class="con" id="con">
+<div class="plate"><span>MIC PREAMP</span><b>REGISTRUM</b><span>8 TRACK</span></div>
+<div class="strips" id="strips"></div>
+<div class="xport">
+ <div class="tl" id="tl"><em>шкала времени: нажми, чтобы перейти · метки MARK синие</em><div class="lp" id="lp" hidden></div><div class="pp" id="pp"></div></div>
+ <div class="row2">
+  <button class="tb rec" id="rec">● REC</button>
+  <button class="tb play" id="play">▶ PLAY</button>
+  <button class="tb dark" id="stop">■ STOP</button>
+  <div class="lcd"><b id="tc">00:00.0</b><small id="st">STOP · МЕТОК 0</small></div>
+  <span class="sep"></span>
+  <button class="tb dark" id="rtz" title="В начало">⏮ В начало</button>
+  <button class="tb dark" id="rew" title="Назад на 5 секунд">⏪ −5с</button>
+  <button class="tb dark" id="ffw" title="Вперёд на 5 секунд">⏩ +5с</button>
+  <button class="tb" id="mark" title="Поставить или убрать метку">MARK</button>
+  <button class="tb" id="cue" title="К следующей метке">CUE ▸</button>
+  <button class="tb dark" id="loop" title="Повтор; две метки задают отрезок">⟲ LOOP</button>
+ </div>
+ <div class="row2">
+  <button class="tb dark" id="mic">🎤 MIC</button>
+  <button class="tb dark" id="mon">🎧 MON</button>
+  <button class="tb dark" id="click">⏱ CLICK</button>
+  <div class="tk"><div class="knob" id="tempo"><i></i></div><span id="bpm">100 BPM</span></div>
+  <span class="sep"></span>
+  <button class="tb" id="wav">💾 Сохранить WAV</button>
+  <button class="tb dark" id="clrall">✕ Стереть всё</button>
+ </div>
+</div>
+</div></div>
+<div class="msg" id="msg">Сначала нажми MIC и разреши микрофон. Слушай в наушниках, иначе микрофон поймает колонки.</div>
+</section>
+
+<section class="kbs" aria-label="Клавиши пульта">
+<h2>Клавиатура пульта: работай двумя руками</h2>
+<p>Профессионал на пульте работает обеими руками, и мышь тут мешает. Поэтому у каждой кнопки есть своя клавиша. Раскладка одна для русской и английской клавиатуры: нажимается место клавиши, а не буква. Нажми клавишу на клавиатуре или на рисунке, цветная подсветка показывает, что включено.</p>
+<div class="kbd" id="kbd"></div>
+<div class="kleg"><span><em style="background:#ffc9c4;border-color:#b3261e"></em>REC дорожки</span><span><em style="background:#ffd9b0;border-color:#c4561a"></em>MUTE</span><span><em style="background:#fff1a8;border-color:#b8890a"></em>SOLO</span><span><em style="background:#cfe6ff;border-color:#2f6db0"></em>EQ</span><span><em style="background:#c9f0d3;border-color:#1c7a3a"></em>PLAY</span><span><em style="background:#e8e0f8;border-color:#5b46a8"></em>перемещение и громкость</span><span><em style="background:#f6d1f0;border-color:#9b2f8c"></em>метки и повтор</span><span><em style="background:#d3f1ec;border-color:#16766b"></em>микрофон, метроном, файл</span></div>
+<div class="acts"><a href="/nbn-zerkalo/zvuk/registrum/nakleyki/">🖨 Наклейки на клавиши: распечатать</a></div>
+</section>
+
+<section class="tips">
+<div><b>Как записать.</b> Нажми MIC, потом красную REC над нужной дорожкой (загорится), потом большую REC внизу. Говори или пой. STOP останавливает запись, дорожка сохраняется.</div>
+<div><b>Вторая дорожка.</b> Выбери другую дорожку и жми REC: первая будет играть, а ты споёшь вторым голосом. Можно записать до восьми.</div>
+<div><b>Ручки.</b> GAIN усиливает микрофон, TONE делает звук глуше или ярче, PAN двигает дорожку влево и вправо. Тяни ручку вверх и вниз, двойной тап возвращает на середину. EQ срезает гул, M выключает дорожку, S оставляет только её, ✕ стирает дорожку.</div>
+<div><b>Метки и повтор.</b> MARK ставит метку в нужном месте, рядом повторно убирает её. CUE прыгает к следующей метке. Если меток две и больше, LOOP повторяет отрезок между первыми двумя: удобно, чтобы переписывать трудный кусок.</div>
+<div><b>Метроном.</b> CLICK включает щелчки, ручка рядом задаёт темп от 60 до 180. Щелчки слышны только в наушниках и в запись не попадают.</div>
+<div><b>Клавиши.</b> Левая рука держит дорожки: цифры 1 до 8 готовят дорожку к записи, ряды Q, A, Z выключают звук, оставляют только эту дорожку и срезают гул. Правая рука ведёт запись и перемещение: Enter это REC, Пробел это PLAY, Esc это STOP, стрелки двигают по времени и меняют громкость. Весь рисунок клавиатуры ниже.</div>
+<div><b>Сохранить.</b> Кнопка «Сохранить WAV» собирает все дорожки с твоими ползунками в один файл и скачивает его на телефон или компьютер. Пока страница открыта, запись живёт здесь, никуда не отправляется.</div>
+</section>
+</div>
+<script src="/nbn-zerkalo/zvuk/registrum/keys.js"></script>
+<script>
+(()=>{
+const N=8,$=id=>document.getElementById(id);
+let ctx,master,mAn,micStream,micSrc,micAn,rec,chunks=[],playing=false,recording=false,t0=0,playOff=0,pos=0,loopOn=false,monOn=false,monGain,clickOn=false,bpm=100,clickTimer=0,nextClick=0,beat=0,tempoV=(100-60)/120;
+const T=[],MK=[];
+const strips=$('strips'),con=$('con'),stage=$('stage');
+function say(s){$('msg').textContent=s}
+function clamp(v,a=0,b=1){return Math.max(a,Math.min(b,v))}
+function knob(el,get,set,def){
+ let y0=null,v0=0;
+ el.addEventListener('pointerdown',e=>{y0=e.clientY;v0=get();el.setPointerCapture(e.pointerId);e.preventDefault()});
+ el.addEventListener('pointermove',e=>{if(y0==null)return;set(clamp(v0+(y0-e.clientY)/120))});
+ const up=()=>{y0=null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('dblclick',()=>set(def));
+ el.addEventListener('wheel',e=>{e.preventDefault();set(clamp(get()-e.deltaY/1000))},{passive:false});
+}
+function mk(i){
+ const d=document.createElement('div');d.className='ch';
+ d.innerHTML=`<h3>${i+1}</h3><canvas class="mt" width="46" height="74"></canvas>
+<div class="kn"><div class="knob kg"><i></i></div><span class="lab">Gain</span><span class="kv gv"></span></div>
+<div class="kn"><div class="knob kt"><i></i></div><span class="lab">Tone</span><span class="kv tv"></span></div>
+<div class="kn"><div class="knob kp"><i></i></div><span class="lab">Pan</span><span class="kv pv"></span></div>
+<button class="bt arm" title="Выбрать дорожку для записи">REC</button>
+<button class="bt f" title="Срезать гул (low cut)">EQ</button>
+<button class="bt m" title="Выключить дорожку">MUTE</button>
+<button class="bt s" title="Слушать только эту дорожку">SOLO</button>
+<div class="fm"><div class="fw"><div class="tri"></div><input type="range" min="0" max="100" value="75" orient="vertical" aria-label="Громкость дорожки ${i+1}"></div></div>
+<span class="kv fv"></span>
+<canvas class="wf" width="148" height="26"></canvas>
+<button class="bt x" title="Стереть дорожку">✕ стереть</button>`;
+ strips.appendChild(d);
+ const t={el:d,buf:null,arm:i===0,mute:false,solo:false,gain:0.4,tone:0.5,pan:0.5,fader:0.75,cut:false,src:null};
+ const q=s=>d.querySelector(s);
+ t.wf=q('.wf');t.mt=q('.mt');t.rng=q('input');
+ t.kg=q('.kg');t.kt=q('.kt');t.kp=q('.kp');
+ t.gv=q('.gv');t.tv=q('.tv');t.pv=q('.pv');t.fv=q('.fv');
+ q('.arm').onclick=()=>{T.forEach(x=>{x.arm=false;x.el.querySelector('.arm').classList.remove('on')});t.arm=true;q('.arm').classList.add('on');say('Дорожка '+(i+1)+' готова к записи.')};
+ if(t.arm)q('.arm').classList.add('on');
+ q('.m').onclick=e=>{t.mute=!t.mute;e.currentTarget.classList.toggle('on',t.mute);apply()};
+ q('.s').onclick=e=>{t.solo=!t.solo;e.currentTarget.classList.toggle('on',t.solo);apply()};
+ q('.f').onclick=e=>{t.cut=!t.cut;e.currentTarget.classList.toggle('on',t.cut);apply()};
+ q('.x').onclick=()=>{t.buf=null;blank(t);apply();say('Дорожка '+(i+1)+' стёрта.')};
+ t.rng.oninput=()=>{t.fader=t.rng.value/100;apply()};
+ knob(t.kg,()=>t.gain,v=>{t.gain=v;apply()},0.4);
+ knob(t.kt,()=>t.tone,v=>{t.tone=v;apply()},0.5);
+ knob(t.kp,()=>t.pan,v=>{t.pan=v;apply()},0.5);
+ blank(t);
+ T.push(t);
+}
+function blank(t){const c=t.wf.getContext('2d');c.fillStyle='#050505';c.fillRect(0,0,t.wf.width,t.wf.height);c.fillStyle='#3a3320';c.fillRect(0,t.wf.height/2,t.wf.width,1)}
+for(let i=0;i<N;i++)mk(i);
+const mst=document.createElement('div');mst.className='ch master';
+mst.innerHTML=`<h3>MASTER</h3><canvas class="mt mm" width="70" height="74"></canvas><div class="fm"><div class="fw"><div class="tri"></div><input type="range" min="0" max="100" value="80" orient="vertical" aria-label="Общий уровень"></div></div><span class="kv mv"></span><span class="lab">общий<br>уровень</span>`;
+strips.appendChild(mst);
+const mrng=mst.querySelector('input'),mmt=mst.querySelector('.mt');
+function db(v){return v<=0.001?-60:Math.round(40*Math.log10(v/0.75))}
+function P(t){return{g:-12+t.gain*36,tone:(t.tone-0.5)*24,pan:(t.pan-0.5)*2,fd:Math.pow(t.fader/0.75,2)}}
+function init(){
+ if(ctx)return;
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ master=ctx.createGain();mAn=ctx.createAnalyser();mAn.fftSize=512;
+ master.connect(mAn);mAn.connect(ctx.destination);
+ monGain=ctx.createGain();monGain.gain.value=monOn?1:0;monGain.connect(master);
+ T.forEach(t=>{
+  t.hp=ctx.createBiquadFilter();t.hp.type='highpass';
+  t.sh=ctx.createBiquadFilter();t.sh.type='highshelf';t.sh.frequency.value=4000;
+  t.trim=ctx.createGain();t.fd=ctx.createGain();t.an=ctx.createAnalyser();t.an.fftSize=512;
+  t.hp.connect(t.sh);t.sh.connect(t.trim);
+  let last=t.trim;
+  if(ctx.createStereoPanner){t.pn=ctx.createStereoPanner();t.trim.connect(t.pn);last=t.pn}
+  last.connect(t.fd);t.fd.connect(t.an);t.an.connect(master);
+ });
+ apply();
+}
+function apply(){
+ const any=T.some(t=>t.solo);
+ T.forEach(t=>{
+  const p=P(t);
+  t.gv.textContent=(p.g>=0?'+':'')+Math.round(p.g)+' дБ';
+  t.tv.textContent=(p.tone>=0?'+':'')+Math.round(p.tone);
+  t.pv.textContent=Math.abs(p.pan)<0.05?'центр':(p.pan<0?'Л ':'П ')+Math.round(Math.abs(p.pan)*100);
+  t.fv.textContent=db(t.fader)+' дБ';
+  t.kg.firstElementChild.style.transform=`rotate(${-135+t.gain*270}deg)`;
+  t.kt.firstElementChild.style.transform=`rotate(${-135+t.tone*270}deg)`;
+  t.kp.firstElementChild.style.transform=`rotate(${-135+t.pan*270}deg)`;
+  if(!ctx)return;
+  t.hp.frequency.value=t.cut?120:10;
+  t.sh.gain.value=p.tone;
+  t.trim.gain.value=Math.pow(10,p.g/20);
+  if(t.pn)t.pn.pan.value=p.pan;
+  const on=!t.mute&&(!any||t.solo);
+  t.fd.gain.value=on?p.fd:0;
+ });
+ mst.querySelector('.mv').textContent=Math.round(40*Math.log10(Math.max(0.001,mrng.value/80)))+' дБ';
+ if(ctx)master.gain.value=Math.pow(mrng.value/80,2);
+}
+mrng.oninput=apply;
+async function ready(){init();if(ctx.state==='suspended')await ctx.resume()}
+
+/* микрофон и монитор */
+$('mic').onclick=async()=>{
+ await ready();
+ if(micStream){say('Микрофон уже включён.');return}
+ try{
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  micSrc=ctx.createMediaStreamSource(micStream);micAn=ctx.createAnalyser();micAn.fftSize=512;
+  micSrc.connect(micAn);micSrc.connect(monGain);
+  $('mic').classList.add('on');$('mic').textContent='🎤 MIC включён';
+  say('Микрофон слушает. Выбери дорожку красной REC и жми большую REC.');
+ }catch(e){say('Не получилось включить микрофон. Разреши доступ к микрофону в браузере и нажми MIC снова.')}
+};
+$('mon').onclick=async()=>{await ready();monOn=!monOn;$('mon').classList.toggle('on',monOn);monGain.gain.value=monOn?1:0;say(monOn?'Слышишь себя. Если свистит, надень наушники.':'Монитор выключен.')};
+
+/* время и позиция */
+function dur(){return Math.max(0,...T.map(t=>t.buf?t.buf.duration:0))}
+function loopRange(){return MK.length>=2?[MK[0],MK[1]]:null}
+function curPos(){
+ if(!ctx||(!playing&&!recording))return pos;
+ let p=playOff+ctx.currentTime-t0;const d=dur();
+ if(playing&&!recording&&loopOn&&d){const L=loopRange();if(L){if(p>L[0])p=L[0]+((p-L[0])%(L[1]-L[0]))}else p=p%d}
+ return p;
+}
+function stopSrc(){T.forEach(t=>{if(t.src){try{t.src.stop()}catch(e){}t.src=null}})}
+function startPlay(from){
+ stopSrc();
+ const lp=loopOn&&!recording,L=lp?loopRange():null;
+ if(L&&from>=L[1])from=L[0];
+ playOff=from;t0=ctx.currentTime;
+ T.forEach(t=>{
+  if(!t.buf)return;
+  if(from>=t.buf.duration&&!lp)return;
+  const s=ctx.createBufferSource();s.buffer=t.buf;
+  if(lp){s.loop=true;if(L){s.loopStart=L[0];s.loopEnd=Math.min(L[1],t.buf.duration)}}
+  s.connect(t.hp);s.start(0,from<t.buf.duration?from:from%t.buf.duration);t.src=s;
+ });
+ playing=true;$('play').classList.add('on');
+}
+function seek(p){
+ p=clamp(p,0,dur()||0);
+ if(playing&&!recording){startPlay(p)}else pos=p;
+ draw();
+}
+$('play').onclick=async()=>{
+ await ready();
+ if(recording){say('Идёт запись. Сначала нажми STOP.');return}
+ if(!dur()){say('Пока нечего слушать. Сначала запиши дорожку.');return}
+ if(playing){say('Уже играет.');return}
+ startPlay(pos);say('Играет.');
+};
+$('stop').onclick=()=>{
+ if(!ctx)return;
+ if(recording){finishRec();say('Запись остановлена.');}
+ else if(playing){pos=curPos();say('Пауза. PLAY продолжит с этого места, «В начало» вернёт в ноль.')}
+ else {pos=0;say('Остановлено, пульт в начале.')}
+ stopSrc();playing=false;$('play').classList.remove('on');draw();
+};
+$('rtz').onclick=()=>{if(recording){say('Идёт запись.');return}seek(0);say('В начале.')};
+$('rew').onclick=()=>{if(recording)return;seek(curPos()-5)};
+$('ffw').onclick=()=>{if(recording)return;seek(curPos()+5)};
+$('loop').onclick=e=>{
+ loopOn=!loopOn;e.currentTarget.classList.toggle('on',loopOn);
+ say(loopOn?(loopRange()?'Повтор отрезка между первыми двумя метками.':'Повтор всей записи. Две метки MARK зададут отрезок.'):'Повтор выключен.');
+ if(playing&&!recording){const p=curPos();startPlay(p)}
+ draw();
+};
+$('mark').onclick=()=>{
+ const p=curPos(),i=MK.findIndex(m=>Math.abs(m-p)<0.4);
+ if(i>=0){MK.splice(i,1);say('Метка убрана.')}
+ else{if(MK.length>=8){say('Меток уже восемь. Поставь рядом с одной из них, чтобы убрать её.');return}MK.push(p);MK.sort((a,b)=>a-b);say('Метка '+(MK.indexOf(p)+1)+' на '+fmt(p)+'.')}
+ if(playing&&!recording&&loopOn)startPlay(curPos());
+ draw();
+};
+$('cue').onclick=()=>{
+ if(recording)return;
+ if(!MK.length){say('Меток пока нет. Нажми MARK в нужном месте.');return}
+ const p=curPos(),n=MK.find(m=>m>p+0.05)??MK[0];
+ seek(n);say('Метка '+(MK.indexOf(n)+1)+'.');
+};
+$('tl').addEventListener('click',e=>{
+ if(recording)return;const d=dur();if(!d)return;
+ const r=$('tl').getBoundingClientRect();seek((e.clientX-r.left)/r.width*d);
+});
+
+/* запись */
+$('rec').onclick=async()=>{
+ await ready();
+ if(recording){finishRec();stopSrc();playing=false;$('play').classList.remove('on');say('Запись остановлена.');return}
+ if(!micStream){say('Сначала нажми MIC и разреши микрофон.');return}
+ const t=T.find(x=>x.arm);if(!t){say('Выбери дорожку красной REC над ней.');return}
+ chunks=[];
+ const mt=MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'';
+ rec=new MediaRecorder(micStream,mt?{mimeType:mt}:undefined);
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=async()=>{
+  try{const ab=await new Blob(chunks).arrayBuffer();t.buf=await ctx.decodeAudioData(ab);drawWf(t);apply();say('Дорожка '+(T.indexOf(t)+1)+' записана. Жми PLAY.')}catch(e){say('Не удалось сохранить запись, попробуй ещё раз.')}
+ };
+ pos=0;recording=true;startPlay(0);rec.start();
+ $('rec').classList.add('on');say('Идёт запись на дорожку '+(T.indexOf(t)+1)+' с начала. Говори или пой.');
+};
+function finishRec(){recording=false;pos=0;$('rec').classList.remove('on');if(rec&&rec.state!=='inactive')rec.stop()}
+$('clrall').onclick=()=>{T.forEach(t=>{t.buf=null;blank(t)});MK.length=0;stopSrc();playing=false;pos=0;$('play').classList.remove('on');apply();draw();say('Всё стёрто.')};
+function drawWf(t){
+ const c=t.wf.getContext('2d'),w=t.wf.width,h=t.wf.height,d=t.buf.getChannelData(0);
+ c.fillStyle='#050505';c.fillRect(0,0,w,h);c.fillStyle='#f6cf63';
+ const st=Math.floor(d.length/w)||1;
+ for(let x=0;x<w;x++){let m=0;for(let k=0;k<st;k+=Math.max(1,st>>4)){const v=Math.abs(d[x*st+k]||0);if(v>m)m=v}c.fillRect(x,h/2-m*h/2,1,Math.max(1,m*h))}
+}
+
+/* метроном */
+function beep(tm,acc){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(0.0001,tm);g.gain.exponentialRampToValueAtTime(acc?0.5:0.3,tm+0.003);g.gain.exponentialRampToValueAtTime(0.0001,tm+0.05);o.connect(g);g.connect(ctx.destination);o.start(tm);o.stop(tm+0.06)}
+$('click').onclick=async()=>{
+ await ready();clickOn=!clickOn;$('click').classList.toggle('on',clickOn);
+ if(clickOn){nextClick=ctx.currentTime+0.05;beat=0;clickTimer=setInterval(()=>{while(nextClick<ctx.currentTime+0.12){beep(nextClick,beat%4===0);nextClick+=60/bpm;beat++}},25);say('Метроном включён, '+bpm+' ударов в минуту.')}
+ else{clearInterval(clickTimer);clickTimer=0;say('Метроном выключен.')}
+};
+function setTempo(v){tempoV=v;bpm=60+Math.round(v*120);$('bpm').textContent=bpm+' BPM';$('tempo').firstElementChild.style.transform=`rotate(${-135+v*270}deg)`}
+knob($('tempo'),()=>tempoV,setTempo,40/120);setTempo(tempoV);
+
+/* сохранить WAV */
+function wavBytes(b){
+ const n=b.length,ch=2,sr=b.sampleRate,dv=new DataView(new ArrayBuffer(44+n*ch*2));
+ const W=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+ W(0,'RIFF');dv.setUint32(4,36+n*ch*2,true);W(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);W(36,'data');dv.setUint32(40,n*ch*2,true);
+ const L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L;let o=44;
+ for(let i=0;i<n;i++){for(const a of [L,R]){const s=clamp(a[i],-1,1);dv.setInt16(o,s<0?s*0x8000:s*0x7fff,true);o+=2}}
+ return dv.buffer;
+}
+$('wav').onclick=async()=>{
+ const d=dur();if(!d){say('Нечего сохранять: сначала запиши дорожку.');return}
+ say('Собираю файл…');
+ try{
+  const sr=44100,oc=new OfflineAudioContext(2,Math.ceil(d*sr),sr);
+  const mg=oc.createGain();mg.gain.value=Math.pow(mrng.value/80,2);mg.connect(oc.destination);
+  const any=T.some(t=>t.solo);
+  T.forEach(t=>{
+   if(!t.buf)return;const p=P(t),on=!t.mute&&(!any||t.solo);
+   const s=oc.createBufferSource();s.buffer=t.buf;
+   const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=t.cut?120:10;
+   const sh=oc.createBiquadFilter();sh.type='highshelf';sh.frequency.value=4000;sh.gain.value=p.tone;
+   const tr=oc.createGain();tr.gain.value=Math.pow(10,p.g/20);
+   const fd=oc.createGain();fd.gain.value=on?p.fd:0;
+   s.connect(hp);hp.connect(sh);sh.connect(tr);
+   let last=tr;if(oc.createStereoPanner){const pn=oc.createStereoPanner();pn.pan.value=p.pan;tr.connect(pn);last=pn}
+   last.connect(fd);fd.connect(mg);s.start(0);
+  });
+  const r=await oc.startRendering();
+  const blob=new Blob([wavBytes(r)],{type:'audio/wav'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='registrum-mix.wav';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+  say('Файл registrum-mix.wav сохранён.');
+ }catch(e){say('Не получилось собрать файл.')}
+};
+
+/* наклон */
+function setTilt(v){
+ stage.style.height='';
+ con.style.transform=`rotateX(${v}deg)`;
+ const r=con.getBoundingClientRect(),s=stage.getBoundingClientRect(),gap=Math.max(0,Math.round(r.top-s.top));
+ con.style.transform=`translateY(${-gap}px) rotateX(${v}deg)`;
+ stage.style.height=Math.round(r.height+10)+'px';
+ $('tiltv').textContent=v+'°';
+}
+$('tilt').oninput=e=>setTilt(+e.target.value);
+addEventListener('resize',()=>setTilt(+$('tilt').value));
+
+/* экран */
+function fmt(p){return String(Math.floor(p/60)).padStart(2,'0')+':'+(p%60).toFixed(1).padStart(4,'0')}
+function lvl(an){const a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);let m=0;for(let i=0;i<a.length;i++){const v=Math.abs(a[i]-128)/128;if(v>m)m=v}return m}
+function led(cv,v){
+ const c=cv.getContext('2d'),w=cv.width,h=cv.height,n=18,sh=h/n;
+ c.clearRect(0,0,w,h);const on=Math.round(Math.min(1,v*1.6)*n);
+ for(let i=0;i<n;i++){const lit=i<on;const col=i>n*0.85?'#ff3b2c':i>n*0.65?'#ffd23a':'#2fe05a';c.fillStyle=lit?col:'#1a1a1a';c.fillRect(1,h-(i+1)*sh+1,w-2,sh-2)}
+}
+function draw(){
+ const p=curPos(),d=dur();
+ $('tc').textContent=fmt(p);
+ $('st').textContent=(recording?'● REC':playing?'▶ PLAY':'■ STOP')+' · МЕТОК '+MK.length+(loopOn?' · LOOP':'');
+ $('pp').style.left=(d?Math.min(100,p/d*100):0)+'%';
+ const tl=$('tl');tl.querySelectorAll('.mk').forEach(x=>x.remove());
+ MK.forEach((m,i)=>{const x=document.createElement('div');x.className='mk';x.dataset.n=i+1;x.style.left=(d?m/d*100:0)+'%';tl.appendChild(x)});
+ const L=loopRange();$('lp').hidden=!(loopOn&&L&&d);if(L&&d){$('lp').style.left=L[0]/d*100+'%';$('lp').style.width=(L[1]-L[0])/d*100+'%'}
+ tl.querySelector('em').style.display=d?'none':'';
+}
+function tick(){
+ if(ctx){
+  T.forEach(t=>{let v=lvl(t.an);if(t.arm&&micAn)v=Math.max(v,lvl(micAn));led(t.mt,v)});
+  led(mmt,lvl(mAn));
+  if(playing&&!recording&&!loopOn){const d=dur(),p=playOff+ctx.currentTime-t0;if(d&&p>d+0.1){stopSrc();playing=false;pos=0;$('play').classList.remove('on');say('Дослушали.')}}
+ }else{T.forEach(t=>led(t.mt,0));led(mmt,0)}
+ draw();
+ requestAnimationFrame(tick);
+}
+apply();setTilt(10);tick();
+
+/* клавиши */
+const QROW=['KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyU','KeyI'],AROW=['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK'],ZROW=['KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','Comma'];
+const sel=()=>T.find(x=>x.arm)||T[0];
+const A={};
+const clickEl=(sl)=>()=>$(sl).click();
+T.forEach((t,i)=>{
+ A['Digit'+(i+1)]={run:()=>t.el.querySelector('.arm').click(),st:()=>t.arm};
+ A[QROW[i]]={run:()=>t.el.querySelector('.m').click(),st:()=>t.mute};
+ A[AROW[i]]={run:()=>t.el.querySelector('.s').click(),st:()=>t.solo};
+ A[ZROW[i]]={run:()=>t.el.querySelector('.f').click(),st:()=>t.cut};
+});
+A.Enter={run:clickEl('rec'),st:()=>recording};
+A.Space={run:()=>(playing||recording?$('stop'):$('play')).click(),st:()=>playing};
+A.Escape={run:clickEl('stop')};
+A.Home={run:clickEl('rtz')};
+A.ArrowLeft={rep:1,run:e=>{if(e.shiftKey){const t=sel();t.pan=clamp(t.pan-0.04);apply()}else $('rew').click()}};
+A.ArrowRight={rep:1,run:e=>{if(e.shiftKey){const t=sel();t.pan=clamp(t.pan+0.04);apply()}else $('ffw').click()}};
+const vol=(dir)=>e=>{const t=sel();if(e.shiftKey){t.gain=clamp(t.gain+dir*0.03);apply()}else{t.rng.value=clamp(+t.rng.value+dir*4,0,100);t.fader=t.rng.value/100;apply()}};
+A.ArrowUp={rep:1,run:vol(1)};A.ArrowDown={rep:1,run:vol(-1)};
+A.KeyO={run:clickEl('mark'),st:()=>false};A.KeyP={run:clickEl('cue')};A.KeyL={run:clickEl('loop'),st:()=>loopOn};
+A.Semicolon={run:clickEl('click'),st:()=>clickOn};A.Period={run:clickEl('mic'),st:()=>!!micStream};A.Slash={run:clickEl('mon'),st:()=>monOn};
+A.BracketLeft={rep:1,run:()=>{mrng.value=clamp(+mrng.value-4,0,100);apply()}};A.BracketRight={rep:1,run:()=>{mrng.value=clamp(+mrng.value+4,0,100);apply()}};
+A.Minus={rep:1,run:()=>{const t=sel();t.tone=clamp(t.tone-0.04);apply()}};A.Equal={rep:1,run:()=>{const t=sel();t.tone=clamp(t.tone+0.04);apply()}};
+A.Backslash={run:clickEl('wav')};A.Delete={run:()=>sel().el.querySelector('.x').click()};
+
+/* рисунок клавиатуры */
+const KB=document.getElementById('kbd'),KE={};
+function keyEl(code,cap,w,tag){
+ const d=RKEYS.by[code],b=document.createElement('button');b.type='button';
+ b.className='kb'+(d?' on k-'+d.cls:'');b.style.setProperty('--w',w||1);
+ b.innerHTML='<i>'+cap+'</i>'+(d?'<b>'+d.w+'</b><s>'+d.n+'</s>':'');
+ if(d)b.title=d.sub;
+ if(d&&A[code]){b.onclick=()=>{A[code].run({shiftKey:false})};}
+ (KE[code]=KE[code]||[]).push(b);return b;
+}
+function row(codes,pre){const r=document.createElement('div');r.className='kr';codes.forEach(c=>{const[code,cap,w]=c;r.appendChild(keyEl(code,cap,w))});KB.appendChild(r);return r}
+const rows=[
+ [['Escape','Esc',1.3],...'1234567890'.split('').map(c=>['Digit'+c,c]),['Minus','-'],['Equal','='],['Backspace','⌫',1.7]],
+ [['Tab','Tab',1.6],...'QWERTYUIOP'.split('').map(c=>['Key'+c,c]),['BracketLeft','['],['BracketRight',']'],['Backslash','\\',1.4]],
+ [['CapsLock','Caps',1.9],...'ASDFGHJKL'.split('').map(c=>['Key'+c,c]),['Semicolon',';'],['Quote',"'"],['Enter','Enter',2.2]],
+ [['ShiftLeft','Shift',2.4],...'ZXCVBNM'.split('').map(c=>['Key'+c,c]),['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.6]]
+];
+rows.forEach(r=>row(r));
+const last=document.createElement('div');last.className='kr';
+last.appendChild(keyEl('Space','Пробел',8));
+const g=document.createElement('div');g.className='gap';last.appendChild(g);
+last.appendChild(keyEl('Home','Home',1.2));last.appendChild(keyEl('Delete','Del',1.2));last.appendChild(keyEl('ArrowLeft','←'));last.appendChild(keyEl('ArrowDown','↓'));last.appendChild(keyEl('ArrowUp','↑'));last.appendChild(keyEl('ArrowRight','→'));
+KB.appendChild(last);
+const lit={};
+function lights(){
+ Object.keys(A).forEach(c=>{const st=A[c].st;if(!st||!KE[c])return;const v=!!st();if(lit[c]!==v){lit[c]=v;KE[c].forEach(b=>b.classList.toggle('lit',v))}});
+}
+setInterval(lights,120);
+const stop_=(e)=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const a=A[e.code];if(!a)return;
+ const tag=(e.target.tagName||'');if(tag==='TEXTAREA'||(tag==='INPUT'&&e.target.type!=='range'))return;
+ e.preventDefault();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
+ if(e.repeat&&!a.rep)return;
+ (KE[e.code]||[]).forEach(b=>b.classList.add('down'));
+ a.run(e);};
+addEventListener('keydown',stop_);
+addEventListener('keyup',e=>{(KE[e.code]||[]).forEach(b=>b.classList.remove('down'))});
+
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Голос близкого — Studio Factura</title>
+<meta name="description" content="Для глухонемых и их близких: напишите текст — он прозвучит выбранным голосом. И наоборот: сказанное голосом появится крупным текстом.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&family=PT+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#0f1312;--panel:#18201e;--panel2:#202b28;--ink:#eef4f1;--muted:#aec2bb;--line:#2c3b37;--gold:#f6cf63;--leaf:#8fd6a8;--warn:#ff9a7a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#24413a,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--gold)}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--gold)}
+h3{margin:0 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+.main{border:2px solid var(--gold)}
+.say{font:italic 1.12rem/1.6 "PT Serif",serif;color:#f6ecd4;border-left:4px solid var(--gold);padding:4px 0 4px 16px;margin:10px 0}
+.say small{display:block;font:800 14px "Nunito",sans-serif;color:var(--muted);font-style:normal;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:16px;padding:14px;background:var(--panel2)}
+.two .bad{border:1px solid #ff9a7a66}.two .good{border:1px solid #8fd6a866}
+.two .bad h3{color:var(--warn)}.two .good h3{color:var(--leaf)}
+.two ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.w{display:grid;gap:12px}
+.w article{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.w .q{font:600 1.12rem/1.45 "PT Serif",serif;margin:0}
+.w .src{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:4px 0 6px}
+.w .take{color:var(--leaf);font-weight:700;margin:4px 0 0}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.words div{background:var(--panel2);border-radius:14px;padding:10px 12px;font-size:15.5px}
+.words .x{border-left:4px solid var(--warn)}.words .v{border-left:4px solid var(--leaf)}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.quiz label{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:6px 0;cursor:pointer}
+.quiz input{width:18px;height:18px;margin-top:4px;accent-color:var(--leaf)}
+#qr{margin-top:10px;font-weight:700}
+.note{color:var(--muted);font-size:14px}
+a{color:var(--gold)}
+@media(max-width:600px){.two,.words{grid-template-columns:1fr}}
+main.wrap{padding-bottom:150px}
+
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.voices button{background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px;font:800 15px Nunito,sans-serif;cursor:pointer;text-align:left}
+.voices button small{display:block;font-weight:600;color:var(--muted)}
+.voices button.on{border-color:var(--gold);background:#2b2a1c}
+.tri-row{display:flex;gap:28px;justify-content:center;align-items:flex-end;margin:12px 0}
+.tri{display:grid;justify-items:center;gap:6px;font-weight:800}
+.tri .t{width:84px;height:150px;position:relative;cursor:ns-resize;touch-action:none;clip-path:polygon(50% 100%,0 0,100% 0);background:#2c3b37}
+.tri .t i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#8fd6a8,#f6cf63)}
+.tri .t:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.big{width:100%;border-radius:16px;padding:14px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);font:600 20px/1.5 Nunito,sans-serif}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.act button,.act a{background:var(--gold);color:#1a1406;border:0;border-radius:14px;padding:12px 18px;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.act .sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+#heard{min-height:160px;font:800 clamp(26px,7vw,44px)/1.35 Nunito,sans-serif;background:#000;color:#fff;border-radius:16px;padding:16px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a> · <a href="/living-mentors/">Живые наставники</a></nav>
+<h1>🗣 Голос близкого</h1>
+<p class="lead">Для людей, которые не слышат или не говорят, и для их близких. Вы пишете — ваш сын, дочь, мама или папа слышат ваши слова живым голосом. Они говорят — вы читаете их слова крупными буквами.</p>
+
+<section class="card main">
+<h2>✍️ Напишите — и это прозвучит голосом</h2>
+<textarea id="tx" class="big" rows="4" placeholder="Например: Сынок, я тобой горжусь. Приезжай в воскресенье, я испеку твой любимый пирог."></textarea>
+<h3 style="margin:14px 0 8px">Выберите голос — тот, что приятен вам и вашему близкому</h3>
+<div class="voices" id="voices"></div>
+<div class="tri-row">
+<div class="tri"><span>Скорость</span><div class="t" id="spd" role="slider" tabindex="0" aria-label="Скорость речи" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="spdV"></span></div>
+<div class="tri"><span>Громкость</span><div class="t" id="vol" role="slider" tabindex="0" aria-label="Громкость" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="volV"></span></div>
+</div>
+<p class="note" style="color:var(--muted);text-align:center;margin:0">Потяните треугольник вверх — быстрее и громче, вниз — медленнее и тише.</p>
+<div class="act"><button type="button" id="play">▶ Озвучить</button><button type="button" class="sec" id="share" hidden>📤 Отправить близкому</button><a class="sec" id="dl" download="golos.mp3" hidden>⬇ Скачать</a></div>
+<p id="st" class="note" style="color:var(--muted)" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>👂 Близкий говорит — вы читаете</h2>
+<p>Нажмите кнопку и дайте телефон тому, кто говорит. Его слова появятся здесь крупными буквами.</p>
+<div id="heard" aria-live="polite">…</div>
+<div class="act"><button type="button" id="lis">🎙 Слушать</button><button type="button" class="sec" id="clr">Очистить</button></div>
+</section>
+
+<section class="card">
+<h2>💛 Зачем это</h2>
+<p>У меня в классе учились два мальчика, у которых родители были глухонемыми. Они говорили жестами. А ведь мама могла бы написать сыну несколько слов — и он услышал бы их голосом, тёплым и спокойным, таким, какой ей нравится. Кто-то любит, когда говорят медленно, кому-то медленная речь в тягость — поэтому скорость и голос каждый выбирает сам.</p>
+<p class="note" style="color:var(--muted)">Голоса созданы Иным Разумом. Это не голоса реальных людей. Голос конкретного человека можно сделать только с его согласия.</p>
+</section>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+const V=[["muzh-molodoy","Мужской","молодой",.95,1.15],["muzh-sredniy","Мужской","средних лет",.85,1],["muzh-starshe","Мужской","старше, спокойный",.8,.85],["muzh-nizkiy","Мужской","низкий, глубокий",.8,.7],["zhen-molodaya","Женский","молодой",1,1.35],["zhen-srednyaya","Женский","тёплый",.95,1.15],["zhen-starshe","Женский","мягкий, зрелый",.9,1]];
+let cur=V[2];try{const k=localStorage.getItem("gb-voice");cur=V.find(v=>v[0]===k)||cur}catch(e){}
+$("voices").innerHTML=V.map(v=>`<button type="button" data-k="${v[0]}" aria-pressed="false">${v[1]}<small>${v[2]}</small></button>`).join("");
+const mark=()=>document.querySelectorAll("#voices button").forEach(b=>{const on=b.dataset.k===cur[0];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});mark();
+document.querySelectorAll("#voices button").forEach(b=>b.onclick=()=>{cur=V.find(v=>v[0]===b.dataset.k);try{localStorage.setItem("gb-voice",cur[0])}catch(e){}mark();last=null});
+function tri(el,lab,val,fmt,cb){const f=el.querySelector("i");const set=v=>{val=Math.max(0,Math.min(100,v));f.style.height=val+"%";el.setAttribute("aria-valuenow",Math.round(val));lab.textContent=fmt(val);cb(val)};
+const at=e=>{const r=el.getBoundingClientRect();set((r.bottom-e.clientY)/r.height*100)};
+el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);at(e)});el.addEventListener("pointermove",e=>{if(e.buttons)at(e)});
+el.addEventListener("keydown",e=>{if(e.key==="ArrowUp"||e.key==="ArrowRight"){set(val+10);e.preventDefault()}if(e.key==="ArrowDown"||e.key==="ArrowLeft"){set(val-10);e.preventDefault()}});set(val)}
+let speed=.93,vol=.9,last=null,lastUrl=null,au=null;
+tri($("spd"),$("spdV"),46,v=>v<30?"медленно":v>70?"быстро":"обычно",v=>{speed=+(0.7+v/100*0.5).toFixed(2);last=null});
+tri($("vol"),$("volV"),90,v=>Math.round(v)+"%",v=>{vol=v/100;if(au)au.volume=vol});
+async function speak(){const t=$("tx").value.trim(),st=$("st");if(!t){st.textContent="Сначала напишите текст.";$("tx").focus();return}
+const key=cur[0]+"|"+speed+"|"+t;st.textContent="Озвучиваю…";
+try{if(last!==key){const r=await fetch("/api/tts",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,preset:cur[0],speed})});
+if(!r.ok||!/audio/.test(r.headers.get("content-type")||""))throw new Error("tts");const b=await r.blob();if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(b);last=key;window._gb=b}
+if(au)au.pause();au=new Audio(lastUrl);au.volume=vol;au.play();st.textContent="";$("dl").href=lastUrl;$("dl").hidden=false;$("share").hidden=!(navigator.canShare&&navigator.canShare({files:[new File([window._gb],"golos.mp3",{type:"audio/mpeg"})]}))}
+catch(e){// запасной путь — голос самого телефона
+try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";u.rate=.6+speed-.7+.2;u.pitch=cur[4];u.volume=vol;const vs=s.getVoices().filter(v=>/^ru/i.test(v.lang));if(vs.length)u.voice=vs[0];s.speak(u);st.textContent="Сейчас звучит голос телефона. Живые голоса скоро заработают."}catch(e2){st.textContent="Не получилось озвучить."}}}
+$("play").onclick=speak;
+$("share").onclick=async()=>{try{await navigator.share({files:[new File([window._gb],"golos.mp3",{type:"audio/mpeg"})],text:"Голосовое сообщение"})}catch(e){}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false,fin="";
+$("lis").onclick=()=>{if(!SR){$("heard").textContent="Этот браузер не умеет слушать. Откройте страницу в Chrome.";return}
+if(on){on=false;rec&&rec.stop();$("lis").textContent="🎙 Слушать";return}
+rec=new SR();rec.lang="ru-RU";rec.continuous=true;rec.interimResults=true;on=true;$("lis").textContent="⏹ Остановить";
+rec.onresult=e=>{let int="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript+" ";else int+=x[0].transcript}$("heard").textContent=(fin+int).trim()||"…";$("heard").scrollTop=1e6};
+rec.onend=()=>{if(on)try{rec.start()}catch(e){}};try{rec.start()}catch(e){}};
+$("clr").onclick=()=>{fin="";$("heard").textContent="…"};
+})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

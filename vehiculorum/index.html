@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vehiculorum Universum — реклама на транспорте в 3D · Studio Factura</title>
+<meta name="description" content="Покажите клиенту, как будет выглядеть реклама на такси, автобусе, фуре и полуприцепе: 3D-модель, ваш дизайн по месту, перфорированная плёнка на окнах и смета по площади.">
+<style>
+:root{--bg:#0e1424;--panel:#161e33;--line:#2a3554;--ink:#ecebe6;--mut:#9aa3bd;--gold:#e0b45c;--ok:#6fcf8c;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100vh;height:100dvh}
+.stage{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 35%,#27345a 0,#0e1424 70%)}
+#wrap{position:absolute;inset:0;touch-action:none}
+#cv{display:block;width:100%;height:100%;outline:none}
+.brand{position:absolute;left:14px;top:12px;pointer-events:none;font-weight:800;letter-spacing:.5px}
+.brand small{display:block;font-weight:600;color:var(--mut);letter-spacing:0;font-size:12px}
+.brand b{color:var(--gold)}
+.views{position:absolute;right:12px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.views button{border:1px solid var(--line);background:rgba(16,24,48,.85);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.views button:hover{border-color:var(--gold);color:var(--gold)}
+.hint{position:absolute;left:14px;bottom:12px;right:14px;color:var(--mut);font-size:12.5px;pointer-events:none}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-left:1px solid var(--line)}
+.tabs{display:flex;gap:6px;padding:10px 10px 0}
+.tabs button{flex:1;border:1px solid var(--line);background:#101830;color:var(--ink);border-radius:10px 10px 0 0;padding:10px 6px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--panel);border-bottom-color:var(--panel);color:var(--gold)}
+.pane{flex:1;overflow:auto;padding:12px 14px 24px;border-top:1px solid var(--line);margin-top:-1px}
+.pane[hidden]{display:none}
+h3{margin:14px 0 6px;font-size:14px;color:var(--gold);letter-spacing:.3px}
+h3:first-child{margin-top:2px}
+label{display:block;color:var(--mut);font-size:12.5px;margin:8px 0 3px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input[type=text],input[type=number],select,textarea{width:100%;background:#0f1730;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical;min-height:58px}
+input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;background:#0f1730;padding:2px}
+input[type=range]{width:100%}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.btn{border:1px solid var(--line);background:#1d2848;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold);color:#1b1405;border-color:var(--gold)}
+.btn.bad{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btns .btn{flex:1 1 auto}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#111a32;cursor:pointer}
+.card.on{border-color:var(--gold);background:#1b2442}
+.card b{font-size:14px}.card span{display:block;color:var(--mut);font-size:12.5px}
+.note{color:var(--mut);font-size:12.5px;margin:6px 0}
+.warn{color:var(--bad);font-size:12.5px;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:800;border-bottom:0}
+.tot td{color:var(--gold);font-size:15px}
+.pr{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin:4px 0}
+.pr span{font-size:13px}
+.prog{height:6px;background:#0f1730;border-radius:4px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button.on{border-color:var(--gold)}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr;grid-template-rows:52vh minmax(0,1fr);height:auto;min-height:100dvh}
+ .side{border-left:0;border-top:1px solid var(--line)}
+ .pane{overflow:visible}
+ .stage{height:52vh}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<div class="app">
+ <div class="stage">
+  <div id="wrap"><canvas id="cv"></canvas></div>
+  <div class="brand"><h1 style="all:unset"><b>VEHICULORUM</b> UNIVERSUM<small>Реклама на транспорте в 3D · Studio Factura</small></h1></div>
+  <div class="views"><button data-v="front">Спереди</button><button data-v="back">Сзади</button><button data-v="right">Правый борт</button><button data-v="left">Левый борт</button><button data-v="top">Сверху</button><button data-v="iso">3/4</button></div>
+  <div class="hint">Крутите машину пальцем или мышкой. Перетащите рекламу, чтобы передвинуть: она сама «прилипнет» к борту, крыше или стеклу.</div>
+ </div>
+ <div class="side">
+  <div class="tabs">
+   <button data-t="veh" class="on">1 · Транспорт</button>
+   <button data-t="des">2 · Дизайн</button>
+   <button data-t="est">3 · Смета</button>
+  </div>
+  <div class="pane" id="p-veh">
+   <h3>Тип транспорта</h3>
+   <select id="type"></select>
+   <h3>Размеры, метры</h3>
+   <div class="row">
+    <div><label for="dL">Длина</label><input type="number" id="dL" step="0.05" min="1"></div>
+    <div><label for="dW">Ширина</label><input type="number" id="dW" step="0.05" min="0.8"></div>
+    <div><label for="dH">Высота</label><input type="number" id="dH" step="0.05" min="0.8"></div>
+   </div>
+   <div class="btns"><button class="btn" id="applyDims">Применить размеры</button></div>
+   <h3>Цвет кузова</h3>
+   <div class="sw" id="sw"></div>
+   <input type="color" id="bodyColor" value="#f4f4f1" aria-label="Свой цвет кузова">
+   <h3>Герой студии</h3>
+   <div class="btns"><button class="btn gold" id="loadNikola">🚗 Никола с глазками (3D)</button></div>
+   <p class="note">Электромобиль Никола — наш герой. Крутите, ставьте рекламу на борта, капот, багажник и крышу. Загрузка 20 МБ, на телефоне подождите.</p>
+   <h3>Свой транспорт по фото</h3>
+   <p class="note">Загрузите фото сбоку (лучше под углом три четверти, на простом фоне). Объёмную модель строит генератор Tripo, она подгоняется под ваши размеры. Это занимает 1–3 минуты.</p>
+   <p class="note" style="margin:8px 0;font-size:13px;opacity:.85">🔒 Фото передаётся стороннему сервису 3D-генерации Tripo (он может находиться за пределами ЕС) только для построения модели. Не загружайте снимки, которые не хотите передавать: чужих людей без их согласия и детей. Мы не используем ваше фото для других целей.</p>
+   <input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
+   <div class="prog" id="pg" hidden><i></i></div>
+   <p class="note" id="pst"></p>
+   <div id="mdl" hidden>
+    <div class="btns"><button class="btn" id="mRot">⟳ Повернуть модель</button><button class="btn" id="mFlip">⇆ Развернуть</button><button class="btn" id="mTpl">Вернуться к шаблону</button></div>
+   </div>
+  </div>
+  <div class="pane" id="p-des" hidden>
+   <h3>Добавить</h3>
+   <div class="btns">
+    <button class="btn gold" id="addT">＋ Текст</button>
+    <button class="btn gold" id="addI">＋ Картинка</button>
+    <button class="btn gold" id="addS">＋ Заливка</button>
+   </div>
+   <input type="file" id="imgIn" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+   <h3>Ваш дизайн</h3>
+   <div id="list"></div>
+   <div id="ed"></div>
+  </div>
+  <div class="pane" id="p-est" hidden>
+   <div id="est"></div>
+  </div>
+ </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DecalGeometry} from 'three/addons/geometries/DecalGeometry.js';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const f2=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---------- материалы и цены ---------- */
+const MAT={
+ oracal:{n:'ORACAL — цветная плёнка (резка, аппликация)',p:22},
+ print:{n:'Цветная печать на непрозрачной плёнке',p:35},
+ wproof:{n:'Печать, стойкая к погоде (с ламинатом)',p:48},
+ perf:{n:'Перфорированная плёнка на стекло (видно изнутри)',p:38},
+ tent:{n:'Печать на ПВХ-тенте (для тентованного полуприцепа)',p:28}
+};
+const OPT0={waste:10,install:12,markup:0,vat:21,design:0,cur:'€'};
+let prices={},opts={};
+try{prices=JSON.parse(localStorage.getItem('veh-prices')||'{}')}catch(e){}
+try{opts=JSON.parse(localStorage.getItem('veh-opts')||'{}')}catch(e){}
+Object.keys(MAT).forEach(k=>{if(!(prices[k]>=0))prices[k]=MAT[k].p});
+opts={...OPT0,...opts};
+const savePrices=()=>{try{localStorage.setItem('veh-prices',JSON.stringify(prices));localStorage.setItem('veh-opts',JSON.stringify(opts))}catch(e){}};
+
+/* ---------- сцена ---------- */
+const cv=$('cv'),wrap=$('wrap');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,0.1,400);
+const controls=new OrbitControls(camera,cv);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=Math.PI*.495;
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x3a3328,1.15));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;
+scene.add(sun,sun.target);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(60,64).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x232b42,roughness:.95}));
+ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(60,60,0x3a4770,0x2a3455);grid.position.y=.002;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+const root=new THREE.Group();scene.add(root);          // транспорт
+const itemsG=new THREE.Group();scene.add(itemsG);      // реклама
+
+function resize(){const r=wrap.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/Math.max(r.height,1);camera.updateProjectionMatrix()}
+addEventListener('resize',resize);
+
+/* ---------- построение транспорта ---------- */
+const PANELS=[];     // {id,name,type,center,u,v,n,w,h,hit}
+let bodyMat=new THREE.MeshStandardMaterial({color:0xf4f4f1,roughness:.38,metalness:.15});
+let tentMat=new THREE.MeshStandardMaterial({color:0xcfd6e2,roughness:.8,metalness:0});
+const darkMat=new THREE.MeshStandardMaterial({color:0x14181f,roughness:.8});
+const rimMat=new THREE.MeshStandardMaterial({color:0xc9ccd2,roughness:.4,metalness:.7});
+const glassMat=new THREE.MeshStandardMaterial({color:0x0c1b2b,roughness:.08,metalness:.4,transparent:true,opacity:.88});
+const chassisMat=new THREE.MeshStandardMaterial({color:0x2a2e36,roughness:.7,metalness:.3});
+
+const TYPES={
+ taxi:{n:'Такси / легковой автомобиль',L:4.65,W:1.85,H:1.5,color:0xf2c200},
+ van:{n:'Микроавтобус / фургон',L:5.9,W:2.0,H:2.6,color:0xf4f4f1},
+ bus:{n:'Городской автобус / троллейбус',L:12,W:2.55,H:3.1,color:0x2b7bd0},
+ truck:{n:'Грузовик с фургоном-будкой',L:8,W:2.5,H:3.7,color:0xf4f4f1},
+ semitent:{n:'Тягач + тентованный полуприцеп (фура)',L:16.5,W:2.55,H:4,color:0xe9edf3},
+ semibox:{n:'Тягач + полуприцеп-фургон / рефрижератор',L:16.5,W:2.55,H:4,color:0xf4f4f1}
+};
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+function addPanel(id,name,type,center,v,n,w,h){
+ v=v.clone().normalize();n=n.clone().normalize();
+ const u=new THREE.Vector3().crossVectors(v,n).normalize();
+ const off=type==='glass'?0.006:0;
+ const hit=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ const m=new THREE.Matrix4().makeBasis(u,v,n);hit.quaternion.setFromRotationMatrix(m);
+ hit.position.copy(center).addScaledVector(n,off+0.001);hit.updateMatrixWorld();
+ root.add(hit);
+ PANELS.push({id,name,type,center:center.clone(),u,v,n,w,h,off,hit});
+}
+function segPanel(id,name,type,a,b,W,wf,tAt=.5,lenF=1){
+ const d=b.clone().sub(a);const len=d.length()*lenF;d.normalize();
+ const n=V3(-d.y,d.x,0);let v=d.clone();if(v.y<0)v.negate();
+ const c=a.clone().lerp(b,tAt).addScaledVector(n,.04);
+ addPanel(id,name,type,c,v,n,W*wf,len);
+}
+function extrude(pts,L,W,H,y0,mat){ // pts в долях: x 0..1 (нос=0), y 0..1 → мировые, центр по длине и ширине
+ const world=pts.map(p=>V3((p[0]-.5)*L,y0+p[1]*(H-y0),0));
+ const sh=new THREE.Shape(world.map(p=>new THREE.Vector2(p.x,p.y)));
+ const bt=.04;
+ const g=new THREE.ExtrudeGeometry(sh,{depth:Math.max(W-2*bt,.1),bevelEnabled:true,bevelSize:bt,bevelThickness:bt,bevelSegments:3,steps:1,curveSegments:8});
+ g.translate(0,0,-(W-2*bt)/2);
+ const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;root.add(m);
+ return world;
+}
+function wheel(x,z,r,wd){
+ const g=new THREE.Group();
+ const t=new THREE.Mesh(new THREE.CylinderGeometry(r,r,wd,28).rotateX(Math.PI/2),darkMat);t.castShadow=true;g.add(t);
+ const rim=new THREE.Mesh(new THREE.CylinderGeometry(r*.55,r*.55,wd+.02,24).rotateX(Math.PI/2),rimMat);g.add(rim);
+ g.position.set(x,r,z);root.add(g);
+}
+function wheelsAt(xs,W,r,wd){xs.forEach(x=>{wheel(x,W/2-wd/2+.03,r,wd);wheel(x,-(W/2-wd/2+.03),r,wd)})}
+function glassPoly(poly,W,side){ // poly: [[x,y]...] в мировых x,y
+ const sh=new THREE.Shape(poly.map(p=>new THREE.Vector2(p[0],p[1])));
+ const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),glassMat);m.position.z=side*(W/2+.006);if(side<0)m.rotation.y=Math.PI;root.add(m);
+}
+function glassSeg(a,b,W,wf){ // стекло по наклонной линии (лобовое/заднее)
+ const d=b.clone().sub(a);const len=d.length();d.normalize();
+ const n=V3(-d.y,d.x,0);let v=d.clone();if(v.y<0)v.negate();
+ const u=new THREE.Vector3().crossVectors(v,n).normalize();
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(W*wf,len*.96),glassMat);
+ m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u,v,n));
+ m.position.copy(a.clone().lerp(b,.5)).addScaledVector(n,.006);root.add(m);
+}
+function sidePanels(prefix,name,type,x0,x1,y0,y1,W,off=0){ // прямоугольник на бортах по мировым x,y
+ const w=Math.abs(x1-x0),h=Math.abs(y1-y0),cx=(x0+x1)/2,cy=(y0+y1)/2;
+ addPanel(prefix+'R',name+' (правый борт)',type,V3(cx,cy,W/2+off),V3(0,1,0),V3(0,0,1),w,h);
+ addPanel(prefix+'L',name+' (левый борт)',type,V3(cx,cy,-W/2-off),V3(0,1,0),V3(0,0,-1),w,h);
+}
+function box(x0,x1,y0,y1,W,mat,shadow=true){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,W),mat);m.position.set((x0+x1)/2,(y0+y1)/2,0);m.castShadow=shadow;m.receiveShadow=true;root.add(m);return m;
+}
+
+function buildPassenger(kind,L,W,H){
+ const P={
+  taxi:{pts:[[0,.0],[0,.30],[.10,.36],[.30,.40],[.43,1],[.70,1],[.85,.43],[1,.40],[1,.0]],y0:.28,wr:.33,wx:[.2,.8],
+   win:[[.335,.45],[.44,.95],[.69,.95],[.795,.45]],rect:[.36,.78,.50,.92],body:[.1,.93,.04,.38]},
+  van:{pts:[[0,.0],[0,.34],[.07,.44],[.15,.52],[.25,1],[1,1],[1,.0]],y0:.3,wr:.37,wx:[.17,.82],
+   win:[[.27,.62],[.34,.97],[.43,.97],[.43,.62]],rect:[.46,.95,.64,.92],body:[.08,.96,.03,.55]},
+  bus:{pts:[[0,.0],[0,.40],[.015,.46],[.035,.9],[.06,1],[.985,1],[1,.95],[1,.0]],y0:.3,wr:.5,wx:[.14,.78,.88],
+   win:null,rect:[.1,.96,.50,.86],body:[.05,.97,.04,.47]}
+ }[kind];
+ const y0=P.y0;
+ const world=extrude(P.pts,L,W,H,y0,bodyMat);
+ wheelsAt(P.wx.map(x=>(x-.5)*L),W,P.wr,Math.min(.3,W*.13));
+ const yy=f=>y0+f*(H-y0), xx=f=>(f-.5)*L;
+ // боковые стёкла
+ if(P.win){const poly=P.win.map(p=>[xx(p[0]),yy(p[1])]);glassPoly(poly,W,1);glassPoly(poly,W,-1)}
+ else{const [a,b,c,d]=P.rect;const poly=[[xx(a),yy(c)],[xx(b),yy(c)],[xx(b),yy(d)],[xx(a),yy(d)]];glassPoly(poly,W,1);glassPoly(poly,W,-1)}
+ // панели
+ const [bx0,bx1,by0,by1]=P.body;
+ sidePanels('body','Борт','body',xx(bx0),xx(bx1),y0+by0*(H-y0),y0+by1*(H-y0),W,.002);
+ const [rx0,rx1,ry0,ry1]=P.rect;
+ sidePanels('win','Окна','glass',xx(rx0),xx(rx1),yy(ry0),yy(ry1),W,.006);
+ const n=world.length;
+ segPanel('front','Передняя часть (бампер)','body',world[0],world[1],W,.8,.5,.8);
+ if(kind==='taxi'){
+  segPanel('hood','Капот','body',world[2],world[3],W,.78,.5,.9);
+  glassSeg(world[3],world[4],W,.9);
+  segPanel('wind','Лобовое стекло','glass',world[3],world[4],W,.8,.5,.9);
+  segPanel('roof','Крыша','body',world[4],world[5],W,.8,.5,.85);
+  glassSeg(world[5],world[6],W,.88);
+  segPanel('rwin','Заднее стекло','glass',world[5],world[6],W,.78,.5,.85);
+  segPanel('rear','Задняя часть (багажник)','body',world[7],world[8],W,.8,.5,.8);
+ }else if(kind==='van'){
+  segPanel('hood','Капот','body',world[2],world[3],W,.78,.5,.9);
+  glassSeg(world[3],world[4],W,.9);
+  segPanel('wind','Лобовое стекло','glass',world[3],world[4],W,.8,.5,.9);
+  segPanel('roof','Крыша','body',world[4],world[5],W,.85,.5,.9);
+  segPanel('rear','Задняя дверь','body',world[5],world[6],W,.85,.5,.8);
+ }else{
+  segPanel('wind','Лобовое стекло','glass',world[2],world[3],W,.85,.5,.9);
+  glassSeg(world[2],world[3],W,.9);
+  segPanel('roof','Крыша','body',world[4],world[5],W,.9,.5,.9);
+  segPanel('rear','Задняя стенка','body',world[6],world[7],W,.9,.5,.8);
+ }
+}
+
+function buildRig(kind,L,W,H){
+ const x0=-L/2,x1=L/2;
+ const semi=kind!=='truck';
+ const cabL=semi?2.3:2.1, cabTop=semi?Math.min(3.6,H*.9):Math.min(2.9,H*.8);
+ const cabBase=semi?1.0:.95;
+ // шасси
+ const tractEnd=semi?x0+6.1:x0+L*.9;
+ box(x0,tractEnd,.55,cabBase,W*.72,chassisMat);
+ // кабина
+ const cabPts=[[0,0],[0,.52],[.05,.6],[.13,.7],[.3,1],[1,1],[1,0]];
+ const world=extrude(cabPts,cabL,W*.98,cabTop,cabBase,bodyMat);
+ // сдвинуть кабину к носу
+ root.children.slice(-1)[0].position.x=x0+cabL/2;
+ const cw=world.map(p=>p.clone().add(V3(x0+cabL/2,0,0)));
+ const cyF=f=>cabBase+f*(cabTop-cabBase);
+ // окно кабины на бортах
+ const wx0=x0+cabL*.28,wx1=x0+cabL*.9,wy0=cyF(.52),wy1=cyF(.93);
+ const poly=[[wx0,wy0],[wx1,wy0],[wx1,wy1],[wx0+.2,wy1]];
+ glassPoly(poly,W*.98,1);glassPoly(poly,W*.98,-1);
+ glassSeg(cw[3],cw[4],W*.98,.9);
+ sidePanels('door','Дверь кабины','body',x0+cabL*.2,x0+cabL*.92,cyF(.06),cyF(.48),W*.98,.002);
+ sidePanels('cwin','Окно кабины','glass',wx0+.1,wx1-.05,wy0+.04,wy1-.04,W*.98,.006);
+ segPanel('wind','Лобовое стекло','glass',cw[3],cw[4],W*.98,.8,.5,.9);
+ // кузов / полуприцеп
+ const bx0=semi?x0+6.45:x0+cabL+.15, by0=semi?1.2:1.0;
+ const bodyHeight=H-by0;
+ const isTent=kind==='semitent';
+ const bm=box(bx0,x1,by0,H,W,isTent?tentMat:bodyMat);
+ if(semi){ // рама прицепа и колёса
+  box(bx0,x1,by0-.22,by0,W*.8,chassisMat);
+  const ax=[x1-1.1,x1-2.5,x1-3.9];wheelsAt(ax,W,.5,.3);
+  wheelsAt([x0+1.0],W,.5,.3);wheelsAt([x0+4.1,x0+5.4],W,.5,.3);
+  // опорный круг-сцепка
+  box(x0+5.4,bx0+.5,by0-.25,by0,W*.55,chassisMat);
+ }else{wheelsAt([x0+1.0,x1-1.3,x1-2.7],W,.5,.3)}
+ if(isTent){ // рёбра тента
+  const rib=new THREE.MeshStandardMaterial({color:0xaab3c4,roughness:.9});
+  for(let x=bx0+.5;x<x1-.3;x+=.6){const r=new THREE.Mesh(new THREE.BoxGeometry(.04,bodyHeight-.1,W+.02),rib);r.position.set(x,by0+bodyHeight/2,0);root.add(r)}
+ }
+ const sideType=isTent?'tent':'body';
+ const sx0=bx0+.2,sx1=x1-.2,sy0=by0+.15,sy1=H-.15;
+ sidePanels('trl',isTent?'Тент полуприцепа':(semi?'Борт фургона':'Борт будки'),sideType,sx0,sx1,sy0,sy1,W,.003);
+ addPanel('trr','Задняя стенка (двери)',sideType,V3(x1+.003,(by0+H)/2,0),V3(0,1,0),V3(1,0,0),W*.92,bodyHeight-.3);
+ addPanel('trf','Передняя стенка (над кабиной)',sideType,V3(bx0-.003,(by0+H)/2,0),V3(0,1,0),V3(-1,0,0),W*.92,bodyHeight-.3);
+ // крыша кабины-обтекатель
+ addPanel('roofc','Крыша кабины','body',V3(x0+cabL*.65,cabTop+.002,0),V3(1,0,0),V3(0,1,0),cabL*.6,W*.8);
+}
+
+function buildTemplate(type,L,W,H){
+ clearVehicle();
+ const t=TYPES[type];
+ if(type==='taxi'||type==='van'||type==='bus')buildPassenger(type,L,W,H);
+ else buildRig(type,L,W,H);
+ framed(L,W,H);
+}
+function clearVehicle(){
+ while(root.children.length){const o=root.children.pop();o.traverse(c=>{if(c.geometry)c.geometry.dispose()})}
+ PANELS.length=0;
+}
+function framed(L,W,H){
+ const R=Math.max(L,H*1.5);
+ camera.position.set(R*.85,H*.8+R*.2,R*1.45);controls.target.set(0,H*.35,0);
+ controls.minDistance=R*.35;controls.maxDistance=R*3.2;controls.update();
+ sun.position.set(R*.8,R*1.2,R*.6);sun.target.position.set(0,0,0);
+ const c=sun.shadow.camera;const s=R*.9;c.left=-s;c.right=s;c.top=s;c.bottom=-s;c.near=1;c.far=R*5;c.updateProjectionMatrix();
+}
+
+function setView(v){
+ const L=S.L,W=S.W,H=S.H,R=Math.max(L,H*1.5);controls.target.set(0,H*.45,0);
+ const fovK=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+ const fitH=(h,w)=>Math.max(h/2/fovK,w/2/(fovK*camera.aspect))*1.25;
+ let pos;
+ if(v==='front')pos=V3(-(fitH(H,W)+L/2),H*.5,.001);
+ else if(v==='back')pos=V3(fitH(H,W)+L/2,H*.5,.001);
+ else if(v==='right')pos=V3(0,H*.5,fitH(H,L)+W/2);
+ else if(v==='left')pos=V3(0,H*.5,-(fitH(H,L)+W/2));
+ else if(v==='top'){controls.target.set(0,0,0);pos=V3(.001,fitH(W,L)+H,0)}
+ else{framed(L,W,H);return}
+ camera.position.copy(pos);controls.update();
+}
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+/* ---------- состояние проекта ---------- */
+const S={type:'taxi',L:4.65,W:1.85,H:1.5,mode:'tpl',model:null,items:[],sel:null,seq:1,bodyColor:'#f2c200',trot:0,tflip:false};
+const SWATCH=['#f4f4f1','#f2c200','#1b1d22','#9ea4ad','#2b7bd0','#d6322e','#2f9e5b','#f07f1a'];
+let itemSeq=1;
+
+function setBodyColor(hex){S.bodyColor=hex;bodyMat.color.set(hex);$('bodyColor').value=hex;
+ [...$('sw').children].forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===hex.toLowerCase()))}
+
+/* ---------- элементы рекламы ---------- */
+const FONTS=[['Arial Black, Impact, sans-serif','Жирный (Arial Black)'],['Impact, Haettenschweiler, sans-serif','Узкий (Impact)'],['Georgia, serif','С засечками (Georgia)'],['Verdana, Geneva, sans-serif','Широкий (Verdana)'],['Trebuchet MS, sans-serif','Лёгкий (Trebuchet)'],['Courier New, monospace','Пишущая машинка']];
+const loader=new THREE.TextureLoader();
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function textCanvas(it){
+ const lines=String(it.text||' ').split('\n');const fs=200;
+ const c=mkCanvas(8,8);let x=c.getContext('2d');
+ const font=`${it.bold?'800 ':'500 '}${fs}px ${it.font}`;x.font=font;
+ const w=Math.max(10,...lines.map(l=>x.measureText(l).width));const pad=fs*.2,lh=fs*1.12;
+ const cw=Math.min(4096,Math.ceil(w+pad*2)),ch=Math.min(4096,Math.ceil(lh*lines.length+pad*2));
+ const k=Math.min(1,4096/(w+pad*2));
+ c.width=cw;c.height=ch;x=c.getContext('2d');x.font=font;x.textAlign='center';x.textBaseline='middle';
+ if(it.bg&&it.bg!=='none'){x.fillStyle=it.bg;const r=fs*.18;x.beginPath();x.roundRect?x.roundRect(0,0,cw,ch,r):x.rect(0,0,cw,ch);x.fill()}
+ x.fillStyle=it.color;lines.forEach((l,i)=>x.fillText(l,cw/2,pad+lh*(i+.5)));
+ return c;
+}
+function perforate(src,wm){
+ const c=mkCanvas(src.width,src.height),x=c.getContext('2d');x.drawImage(src,0,0);
+ const pitch=clamp(src.width/(Math.max(wm,.2)*260),3,9),r=pitch*.34;
+ x.globalCompositeOperation='destination-out';x.fillStyle='#000';
+ let row=0;for(let y=pitch/2;y<c.height;y+=pitch*.87,row++)for(let xx=(row%2?pitch:pitch/2);xx<c.width;xx+=pitch){x.beginPath();x.arc(xx,y,r,0,7);x.fill()}
+ return c;
+}
+function baseCanvasOf(it){
+ if(it.kind==='text')return textCanvas(it);
+ if(it.kind==='solid'){const c=mkCanvas(16,16),x=c.getContext('2d');x.fillStyle=it.color;x.fillRect(0,0,16,16);return c}
+ return it.base;
+}
+function makeTexture(it){
+ let c=baseCanvasOf(it);
+ if(it.mat==='perf')c=perforate(c,it.w);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;return t;
+}
+function itemMaterial(it){
+ const m=new THREE.MeshStandardMaterial({map:makeTexture(it),transparent:true,roughness:it.mat==='wproof'?.18:.4,metalness:0,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:THREE.DoubleSide,depthWrite:false,alphaTest:.02});
+ if(it.mat==='perf'){m.opacity=.96}
+ return m;
+}
+function panelById(id){return PANELS.find(p=>p.id===id)}
+function disposeItemMesh(it){
+ if(it.mesh){itemsG.remove(it.mesh);it.mesh.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});it.mesh=null}
+}
+function applyBodyAspect(it){const b=baseCanvasOf(it);it.aspect=b.width/b.height}
+function buildItemMesh(it){
+ disposeItemMesh(it);
+ const mat=itemMaterial(it);let mesh;
+ if(S.mode==='tpl'){
+  const p=panelById(it.panel);if(!p)return;
+  mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);
+  mesh.scale.set(it.w,it.h,1);
+  mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(p.u,p.v,p.n));
+  mesh.rotateZ(THREE.MathUtils.degToRad(it.rot));
+  mesh.position.copy(p.center).addScaledVector(p.u,it.x).addScaledVector(p.v,it.y).addScaledVector(p.n,p.off+.004);
+ }else{
+  if(!S.model||!it.pt)return;
+  const o=new THREE.Object3D();o.position.copy(it.pt);o.lookAt(it.pt.clone().add(it.nrm));o.rotateZ(THREE.MathUtils.degToRad(it.rot));
+  const geos=[];
+  S.model.traverse(m=>{if(m.isMesh){try{geos.push(new DecalGeometry(m,it.pt,o.rotation,new THREE.Vector3(it.w,it.h,Math.max(it.w,it.h)*.6)))}catch(e){}}});
+  mesh=new THREE.Group();geos.forEach(g=>mesh.add(new THREE.Mesh(g,mat)));
+ }
+ mesh.traverse(o=>{o.userData.item=it});
+ itemsG.add(mesh);it.mesh=mesh;
+ setOutline(it);
+}
+function setOutline(it){
+ if(!it.mesh)return;
+ [...it.mesh.children].filter(c=>c.userData.outline).forEach(c=>{it.mesh.remove(c);c.geometry.dispose()});
+ if(S.sel!==it.id||S.mode!=='tpl')return;
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1,1)),new THREE.LineBasicMaterial({color:0xffd24a}));
+ e.userData.outline=true;e.userData.item=it;e.raycast=()=>{};e.position.z=.002;it.mesh.add(e);
+}
+function refreshItem(it,tex=false){
+ if(S.mode==='tpl'&&it.mesh&&!tex){
+  const p=panelById(it.panel);if(!p)return;
+  it.mesh.scale.set(it.w,it.h,1);
+  it.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(p.u,p.v,p.n));it.mesh.rotateZ(THREE.MathUtils.degToRad(it.rot));
+  it.mesh.position.copy(p.center).addScaledVector(p.u,it.x).addScaledVector(p.v,it.y).addScaledVector(p.n,p.off+.004);
+  setOutline(it);
+ }else buildItemMesh(it);
+}
+function rebuildAll(){S.items.forEach(it=>buildItemMesh(it))}
+function itemObjs(){return S.items.map(i=>i.mesh).filter(Boolean)}
+function newItem(kind,extra={}){
+ const it={id:itemSeq++,kind,text:'ВАША РЕКЛАМА',font:FONTS[0][0],color:'#111111',bg:'none',bold:true,rot:0,w:1,h:.5,lock:true,mat:'print',panel:null,x:0,y:0,pt:null,nrm:null,base:null,aspect:1,...extra};
+ return it;
+}
+function defaultPanel(){
+ if(S.mode!=='tpl')return null;
+ return panelById('bodyR')||panelById('trlR')||PANELS[0];
+}
+function placeNew(it,preferred){
+ if(S.mode==='tpl'){
+  const p=preferred||defaultPanel();if(!p)return;
+  it.panel=p.id;it.x=0;it.y=0;
+  const w=clamp(p.w*.5,.15,Math.min(p.w*.9,6));
+  it.w=w;it.h=it.lock?w/it.aspect:Math.min(p.h*.5,w);
+  if(it.h>p.h*.9){it.h=p.h*.9;if(it.lock)it.w=it.h*it.aspect}
+  autoMat(it,p);
+ }else{
+  if(!S.model)return;
+  const box=new THREE.Box3().setFromObject(S.model);const c=box.getCenter(new THREE.Vector3());const sz=box.getSize(new THREE.Vector3());
+  const ray=new THREE.Raycaster(V3(c.x,c.y,c.z+sz.z*2),V3(0,0,-1));const hits=ray.intersectObject(S.model,true);
+  if(hits.length){it.pt=hits[0].point.clone();it.nrm=hits[0].face.normal.clone().transformDirection(hits[0].object.matrixWorld)}
+  else{it.pt=V3(c.x,c.y,box.max.z);it.nrm=V3(0,0,1)}
+  const w=clamp(sz.x*.25,.15,3);it.w=w;it.h=it.lock?w/it.aspect:w*.5;
+  it.mat=it.kind==='solid'?'oracal':'print';
+ }
+}
+function autoMat(it,p){
+ if(p.type==='glass')it.mat='perf';
+ else if(p.type==='tent')it.mat=(it.mat==='perf'||it.mat==='print'||it.mat==='oracal')?'tent':it.mat;
+ else if(it.mat==='perf'||it.mat==='tent')it.mat=it.kind==='solid'?'oracal':'print';
+}
+function addItem(it,preferred){
+ applyBodyAspect(it);
+ placeNew(it,preferred);
+ S.items.push(it);S.sel=it.id;
+ buildItemMesh(it);
+ uiAll();
+}
+function selItem(){return S.items.find(i=>i.id===S.sel)}
+function removeItem(id){
+ const i=S.items.findIndex(x=>x.id===id);if(i<0)return;disposeItemMesh(S.items[i]);S.items.splice(i,1);
+ if(S.sel===id)S.sel=S.items.length?S.items[S.items.length-1].id:null;
+ rebuildOutlines();uiAll();
+}
+function rebuildOutlines(){S.items.forEach(setOutline)}
+
+/* ---------- интерфейс ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ ['veh','des','est'].forEach(t=>$('p-'+t).hidden=t!==b.dataset.t);
+ if(b.dataset.t==='est')uiEst();
+});
+const typeSel=$('type');
+Object.entries(TYPES).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.n;typeSel.appendChild(o)});
+SWATCH.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.dataset.c=c;b.title=c;b.onclick=()=>setBodyColor(c);$('sw').appendChild(b)});
+$('bodyColor').oninput=e=>setBodyColor(e.target.value);
+function dimsToUI(){$('dL').value=S.L;$('dW').value=S.W;$('dH').value=S.H}
+function readDims(){
+ const L=clamp(parseFloat($('dL').value)||S.L,1,30),W=clamp(parseFloat($('dW').value)||S.W,.8,4),H=clamp(parseFloat($('dH').value)||S.H,.8,6);
+ S.L=L;S.W=W;S.H=H;
+}
+typeSel.onchange=()=>{
+ const t=TYPES[typeSel.value];S.type=typeSel.value;S.L=t.L;S.W=t.W;S.H=t.H;dimsToUI();
+ useTemplate(true);setBodyColor('#'+t.color.toString(16).padStart(6,'0'));
+};
+$('applyDims').onclick=()=>{readDims();if(S.mode==='tpl')useTemplate(false);else fitModel();uiEst()};
+function useTemplate(resetItems){
+ S.mode='tpl';if(S.model){scene.remove(S.model);S.model=null}$('mdl').hidden=true;root.visible=true;
+ buildTemplate(S.type,S.L,S.W,S.H);
+ if(resetItems){S.items.forEach(disposeItemMesh);S.items=[];S.sel=null}
+ else S.items.forEach(it=>{if(!panelById(it.panel)){const p=defaultPanel();it.panel=p?p.id:null;it.x=it.y=0}});
+ itemsG.clear?.();rebuildAll();uiAll();
+}
+$('mTpl').onclick=()=>{S.items.forEach(disposeItemMesh);S.items=[];S.sel=null;useTemplate(false)};
+
+function uiAll(){uiList();uiEd();if(!$('p-est').hidden)uiEst()}
+function zoneName(it){if(S.mode!=='tpl')return 'на модели';const p=panelById(it.panel);return p?p.name:'—'}
+function uiList(){
+ const L=$('list');
+ if(!S.items.length){L.innerHTML='<p class="note">Пока пусто. Нажмите «＋ Текст», «＋ Картинка» или «＋ Заливка».</p>';return}
+ L.innerHTML=S.items.map(it=>`<div class="card ${it.id===S.sel?'on':''}" data-id="${it.id}"><b>${it.kind==='text'?'Т · '+esc((it.text||'').split('\n')[0].slice(0,24)):it.kind==='image'?'🖼 '+esc(it.name||'Картинка'):'■ Заливка'}</b><span>${esc(zoneName(it))} · ${f2(it.w)}×${f2(it.h)} м · ${esc(MAT[it.mat].n.split(' — ')[0].split(' (')[0])}</span></div>`).join('');
+ L.querySelectorAll('.card').forEach(c=>c.onclick=()=>{S.sel=+c.dataset.id;rebuildOutlines();uiAll()});
+}
+function uiEd(){
+ const E=$('ed'),it=selItem();
+ if(!it){E.innerHTML='';return}
+ const zones=PANELS.map(p=>`<option value="${p.id}" ${p.id===it.panel?'selected':''}>${esc(p.name)}</option>`).join('');
+ const mats=Object.entries(MAT).map(([k,v])=>`<option value="${k}" ${k===it.mat?'selected':''}>${esc(v.n)}</option>`).join('');
+ let h='<h3>Выбранный элемент</h3>';
+ if(it.kind==='text'){
+  h+=`<label for="eT">Текст (можно в несколько строк)</label><textarea id="eT">${esc(it.text)}</textarea>
+  <div class="row2"><div><label for="eF">Шрифт</label><select id="eF">${FONTS.map(f=>`<option value="${esc(f[0])}" ${f[0]===it.font?'selected':''}>${esc(f[1])}</option>`).join('')}</select></div>
+  <div><label for="eB">Начертание</label><select id="eB"><option value="1" ${it.bold?'selected':''}>Жирный</option><option value="0" ${!it.bold?'selected':''}>Обычный</option></select></div></div>
+  <div class="row2"><div><label for="eC">Цвет текста</label><input type="color" id="eC" value="${it.color}"></div>
+  <div><label for="eG">Подложка</label><div class="row2" style="gap:4px"><input type="color" id="eG" value="${it.bg==='none'?'#ffffff':it.bg}"><button class="btn" id="eN">Нет</button></div></div></div>`;
+ }else if(it.kind==='solid'){
+  h+=`<label for="eC">Цвет заливки</label><input type="color" id="eC" value="${it.color}">`;
+ }else{
+  h+=`<p class="note">Картинка: ${esc(it.name||'')}. Прозрачный фон (PNG) сохраняется.</p>`;
+ }
+ h+=`<div class="row2"><div><label for="eW">Ширина, м</label><input type="number" id="eW" step="0.05" min="0.05" value="${f2(it.w).replace(',','.')}"></div>
+ <div><label for="eH">Высота, м</label><input type="number" id="eH" step="0.05" min="0.05" value="${f2(it.h).replace(',','.')}"></div></div>
+ <label><input type="checkbox" id="eL" ${it.lock?'checked':''}> сохранять пропорции</label>
+ <label for="eR">Поворот: <span id="eRv">${Math.round(it.rot)}</span>°</label><input type="range" id="eR" min="-180" max="180" step="1" value="${it.rot}">`;
+ if(S.mode==='tpl')h+=`<label for="eZ">Где расположено</label><select id="eZ">${zones}</select>`;
+ else h+='<p class="note">Перетащите элемент по модели. Площадь считается как плоский прямоугольник, на изгибах реальная площадь чуть больше.</p>';
+ h+=`<label for="eM">Материал</label><select id="eM">${mats}</select><div id="eW2"></div>
+ <div class="btns"><button class="btn" id="eFill">На всю зону</button><button class="btn" id="eDup">Дубль</button><button class="btn bad" id="eDel">Удалить</button></div>`;
+ E.innerHTML=h;
+ const upd=(tex=true)=>{refreshItem(it,tex);uiList();if(!$('p-est').hidden)uiEst();warnMat(it)};
+ const g=id=>$(id);
+ if(it.kind==='text'){
+  g('eT').oninput=e=>{it.text=e.target.value;applyBodyAspect(it);if(it.lock)it.h=it.w/it.aspect;syncSize(it);upd()};
+  g('eF').onchange=e=>{it.font=e.target.value;applyBodyAspect(it);if(it.lock)it.h=it.w/it.aspect;syncSize(it);upd()};
+  g('eB').onchange=e=>{it.bold=e.target.value==='1';applyBodyAspect(it);if(it.lock)it.h=it.w/it.aspect;syncSize(it);upd()};
+  g('eC').oninput=e=>{it.color=e.target.value;upd()};
+  g('eG').oninput=e=>{it.bg=e.target.value;upd()};
+  g('eN').onclick=()=>{it.bg='none';upd()};
+ }else if(it.kind==='solid'){g('eC').oninput=e=>{it.color=e.target.value;upd()}}
+ g('eW').onchange=e=>{it.w=clamp(parseFloat(e.target.value)||it.w,.05,40);if(it.lock)it.h=it.w/it.aspect;syncSize(it);upd(it.mat==='perf')};
+ g('eH').onchange=e=>{it.h=clamp(parseFloat(e.target.value)||it.h,.05,40);if(it.lock)it.w=it.h*it.aspect;syncSize(it);upd(it.mat==='perf')};
+ g('eL').onchange=e=>{it.lock=e.target.checked;if(it.lock){it.aspect=it.w/it.h}};
+ g('eR').oninput=e=>{it.rot=+e.target.value;g('eRv').textContent=Math.round(it.rot);refreshItem(it)};
+ if(g('eZ'))g('eZ').onchange=e=>{const p=panelById(e.target.value);if(!p)return;it.panel=p.id;it.x=it.y=0;autoMat(it,p);uiEd();refreshItem(it,true);uiList()};
+ g('eM').onchange=e=>{it.mat=e.target.value;upd(true)};
+ g('eFill').onclick=()=>{
+  if(S.mode==='tpl'){const p=panelById(it.panel);if(!p)return;it.lock=false;it.w=p.w;it.h=p.h;it.x=it.y=0;it.rot=0}
+  else{const box=new THREE.Box3().setFromObject(S.model),sz=box.getSize(new THREE.Vector3());it.w=sz.x*.6;it.h=sz.y*.35}
+  uiEd();refreshItem(it,true);uiList();if(!$('p-est').hidden)uiEst()};
+ g('eDup').onclick=()=>{const c=newItem(it.kind,{text:it.text,font:it.font,color:it.color,bg:it.bg,bold:it.bold,rot:it.rot,w:it.w,h:it.h,lock:it.lock,mat:it.mat,panel:it.panel,x:it.x+.3,y:it.y-.2,base:it.base,name:it.name,aspect:it.aspect,pt:it.pt&&it.pt.clone(),nrm:it.nrm&&it.nrm.clone()});S.items.push(c);S.sel=c.id;buildItemMesh(c);uiAll()};
+ g('eDel').onclick=()=>removeItem(it.id);
+ warnMat(it);
+}
+function syncSize(it){const w=$('eW'),h=$('eH');if(w)w.value=f2(it.w).replace(',','.');if(h)h.value=f2(it.h).replace(',','.')}
+function warnMat(it){
+ const d=$('eW2');if(!d)return;let t='';
+ if(S.mode==='tpl'){const p=panelById(it.panel);
+  if(p&&p.type==='glass'&&it.mat!=='perf')t='На стекле нужна перфорированная плёнка, иначе из салона ничего не видно.';
+  else if(p&&p.type!=='glass'&&it.mat==='perf')t='Перфорированную плёнку клеят только на стёкла.';
+  else if(p&&p.type!=='tent'&&it.mat==='tent')t='Печать на тенте только для тентованного полуприцепа.';
+  else if(p&&p.type==='tent'&&it.mat!=='tent'&&it.mat!=='wproof')t='На тент обычно печатают прямо на ПВХ-тенте.';
+ }
+ d.innerHTML=t?`<p class="warn">${esc(t)}</p>`:'';
+}
+$('addT').onclick=()=>addItem(newItem('text'));
+$('addS').onclick=()=>addItem(newItem('solid',{color:'#e0b45c',lock:false,mat:'oracal'}));
+$('addI').onclick=()=>$('imgIn').click();
+$('imgIn').onchange=e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ const url=URL.createObjectURL(f);const im=new Image();
+ im.onload=()=>{const k=Math.min(1,2048/Math.max(im.width,im.height));const c=mkCanvas(Math.max(1,Math.round(im.width*k)),Math.max(1,Math.round(im.height*k)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);addItem(newItem('image',{base:c,name:f.name.slice(0,30)}))};
+ im.onerror=()=>{URL.revokeObjectURL(url);alert('Не получилось открыть картинку.')};
+ im.src=url;
+};
+
+/* ---------- смета ---------- */
+function calc(){
+ const lines=S.items.map(it=>{const a=it.w*it.h,pr=prices[it.mat]||0;const mat=a*pr*(1+opts.waste/100);const ins=a*opts.install;return {it,a,pr,mat,ins,sum:mat+ins}});
+ const sub=lines.reduce((s,l)=>s+l.sum,0)+(+opts.design||0);
+ const mk=sub*(opts.markup/100),net=sub+mk,vat=net*(opts.vat/100);
+ return {lines,sub,mk,net,vat,total:net+vat,area:lines.reduce((s,l)=>s+l.a,0)};
+}
+function uiEst(){
+ const c=calc(),cur=opts.cur;
+ let h='<h3>Смета по площади</h3>';
+ if(!c.lines.length)h+='<p class="note">Добавьте рекламу на вкладке «Дизайн» — здесь появится расчёт.</p>';
+ else{
+  h+='<table><thead><tr><th>Элемент</th><th>м²</th><th>'+esc(cur)+'</th></tr></thead><tbody>'+c.lines.map(l=>`<tr><td>${esc(l.it.kind==='text'?(l.it.text||'').split('\n')[0].slice(0,18):l.it.kind==='image'?(l.it.name||'Картинка'):'Заливка')}<br><span class="note">${esc(zoneName(l.it))} · ${esc(MAT[l.it.mat].n.split(' — ')[0].split(' (')[0])}</span></td><td>${f2(l.a)}</td><td>${f2(l.sum)}</td></tr>`).join('')+'</tbody><tfoot>'+
+  `<tr><td>Площадь, всего</td><td>${f2(c.area)}</td><td></td></tr>`+
+  (opts.design?`<tr><td>Разработка макета</td><td></td><td>${f2(+opts.design)}</td></tr>`:'')+
+  (opts.markup?`<tr><td>Наценка ${opts.markup}%</td><td></td><td>${f2(c.mk)}</td></tr>`:'')+
+  `<tr><td>Без НДС</td><td></td><td>${f2(c.net)}</td></tr><tr><td>НДС ${opts.vat}%</td><td></td><td>${f2(c.vat)}</td></tr>`+
+  `<tr class="tot"><td>Итого</td><td></td><td>${f2(c.total)} ${esc(cur)}</td></tr></tfoot></table>`;
+ }
+ h+=`<div class="btns"><button class="btn gold" id="cpy">Скопировать смету</button><button class="btn" id="png">Скачать картинку</button></div>
+ <div class="btns"><button class="btn" id="sav">Сохранить проект</button><button class="btn" id="lod">Открыть проект</button></div><input type="file" id="lodIn" accept=".json,application/json" hidden>
+ <h3>Цены за м² (поставьте свои)</h3><p class="note">Цифры по умолчанию примерные. Впишите цены вашего поставщика, они запомнятся на этом устройстве.</p>`;
+ h+=Object.entries(MAT).map(([k,v])=>`<div class="pr"><span>${esc(v.n)}</span><input type="number" step="0.5" min="0" data-p="${k}" value="${prices[k]}"></div>`).join('');
+ h+=`<h3>Работа и налоги</h3>
+ <div class="pr"><span>Монтаж (наклейка), за м²</span><input type="number" step="0.5" min="0" data-o="install" value="${opts.install}"></div>
+ <div class="pr"><span>Запас на обрезки и отходы, %</span><input type="number" step="1" min="0" data-o="waste" value="${opts.waste}"></div>
+ <div class="pr"><span>Макет и дизайн, фиксированно</span><input type="number" step="1" min="0" data-o="design" value="${opts.design}"></div>
+ <div class="pr"><span>Наценка, %</span><input type="number" step="1" min="0" data-o="markup" value="${opts.markup}"></div>
+ <div class="pr"><span>НДС, %</span><input type="number" step="1" min="0" data-o="vat" value="${opts.vat}"></div>
+ <div class="pr"><span>Валюта</span><input type="text" data-o="cur" value="${esc(opts.cur)}" maxlength="4"></div>
+ <p class="note">Размеры транспорта: ${f2(S.L)} × ${f2(S.W)} × ${f2(S.H)} м. Площадь считается по размерам каждого элемента (ширина × высота). На изгибах и стыках проверяйте на месте.</p>`;
+ $('est').innerHTML=h;
+ $('est').querySelectorAll('input[data-p]').forEach(i=>i.onchange=()=>{prices[i.dataset.p]=Math.max(0,parseFloat(i.value)||0);savePrices();uiEst();uiList()});
+ $('est').querySelectorAll('input[data-o]').forEach(i=>i.onchange=()=>{const k=i.dataset.o;opts[k]=k==='cur'?(i.value||'€'):Math.max(0,parseFloat(i.value)||0);savePrices();uiEst()});
+ if($('cpy'))$('cpy').onclick=copyEst;
+ $('png').onclick=savePng;$('sav').onclick=saveProject;$('lod').onclick=()=>$('lodIn').click();$('lodIn').onchange=loadProject;
+}
+function copyEst(){
+ const c=calc(),cur=opts.cur;
+ const t=['Реклама на транспорте: '+TYPES[S.type].n+' ('+f2(S.L)+' × '+f2(S.W)+' × '+f2(S.H)+' м)',''].concat(
+  c.lines.map(l=>'• '+(l.it.kind==='text'?(l.it.text||'').split('\n')[0]:l.it.kind==='image'?l.it.name:'Заливка')+' — '+zoneName(l.it)+', '+f2(l.it.w)+'×'+f2(l.it.h)+' м = '+f2(l.a)+' м², '+MAT[l.it.mat].n.split(' — ')[0]+': '+f2(l.sum)+' '+cur),
+  ['','Площадь: '+f2(c.area)+' м²','Без НДС: '+f2(c.net)+' '+cur,'НДС '+opts.vat+'%: '+f2(c.vat)+' '+cur,'Итого: '+f2(c.total)+' '+cur]).join('\n');
+ const done=()=>{const b=$('cpy');if(b){b.textContent='Скопировано ✓';setTimeout(()=>{if($('cpy'))$('cpy').textContent='Скопировать смету'},1500)}};
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()});
+}
+function savePng(){
+ controls.update();renderer.render(scene,camera);
+ cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='reklama-na-transporte.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png');
+}
+function saveProject(){
+ const data={v:1,type:S.type,L:S.L,W:S.W,H:S.H,color:S.bodyColor,mode:S.mode,items:S.items.map(it=>({kind:it.kind,text:it.text,font:it.font,color:it.color,bg:it.bg,bold:it.bold,rot:it.rot,w:it.w,h:it.h,lock:it.lock,mat:it.mat,panel:it.panel,x:it.x,y:it.y,name:it.name,img:it.kind==='image'&&it.base?it.base.toDataURL('image/png'):null})),prices,opts};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='proekt-reklamy.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+async function loadProject(e){
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());if(!d||!TYPES[d.type])throw 0;
+  S.type=d.type;S.L=d.L;S.W=d.W;S.H=d.H;typeSel.value=S.type;dimsToUI();
+  if(d.prices)Object.assign(prices,d.prices);if(d.opts)Object.assign(opts,d.opts);savePrices();
+  S.items.forEach(disposeItemMesh);S.items=[];S.sel=null;useTemplate(false);setBodyColor(d.color||'#f4f4f1');
+  for(const o of d.items||[]){
+   const it=newItem(o.kind,{...o});
+   if(o.img){it.base=await new Promise(r=>{const im=new Image();im.onload=()=>{const c=mkCanvas(im.width,im.height);c.getContext('2d').drawImage(im,0,0);r(c)};im.src=o.img})}
+   applyBodyAspect(it);if(!panelById(it.panel)){const p=defaultPanel();it.panel=p?p.id:null}
+   S.items.push(it);S.sel=it.id;buildItemMesh(it);
+  }
+  uiAll();
+ }catch(err){alert('Не получилось открыть проект. Нужен файл, сохранённый в этой программе.')}
+}
+
+/* ---------- перетаскивание рекламы по машине ---------- */
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let drag=null;
+function setPtr(e){const r=cv.getBoundingClientRect();ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ptr,camera)}
+wrap.addEventListener('pointerdown',e=>{
+ setPtr(e);
+ const hits=ray.intersectObjects(itemObjs(),true).filter(h=>h.object.userData.item);
+ if(!hits.length)return;
+ const it=hits[0].object.userData.item;
+ S.sel=it.id;rebuildOutlines();uiAll();
+ // перейти на вкладку «Дизайн», чтобы сразу править
+ if(!document.querySelector('.tabs button[data-t="des"]').classList.contains('on'))document.querySelector('.tabs button[data-t="des"]').click();
+ drag=it;controls.enabled=false;try{wrap.setPointerCapture(e.pointerId)}catch(_){}
+ e.stopPropagation();e.preventDefault();
+},true);
+wrap.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ setPtr(e);const it=drag;
+ if(S.mode==='tpl'){
+  const hits=ray.intersectObjects(PANELS.map(p=>p.hit),false);
+  if(!hits.length)return;
+  const h=hits[0],p=PANELS.find(q=>q.hit===h.object);
+  const d=h.point.clone().sub(p.center);
+  const x=d.dot(p.u),y=d.dot(p.v);
+  const mx=Math.max(0,(p.w-Math.min(it.w,p.w))/2),my=Math.max(0,(p.h-Math.min(it.h,p.h))/2);
+  const changed=it.panel!==p.id;
+  it.panel=p.id;it.x=clamp(x,-mx,mx);it.y=clamp(y,-my,my);
+  if(changed){const old=it.mat;autoMat(it,p);buildItemMesh(it);if(old!==it.mat){uiEd()}else{const z=$('eZ');if(z)z.value=p.id}uiList()}
+  else refreshItem(it);
+ }else{
+  const hits=ray.intersectObject(S.model,true);if(!hits.length)return;
+  const h=hits[0];it.pt=h.point.clone();it.nrm=h.face.normal.clone().transformDirection(h.object.matrixWorld);
+  buildItemMesh(it);
+ }
+});
+function endDrag(e){if(!drag)return;drag=null;controls.enabled=true;try{wrap.releasePointerCapture(e.pointerId)}catch(_){}uiAll()}
+wrap.addEventListener('pointerup',endDrag);wrap.addEventListener('pointercancel',endDrag);
+addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&S.sel&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){removeItem(S.sel)}});
+
+/* ---------- фото → 3D (Tripo через /api/tripo) ---------- */
+let pollT=null;
+function say(t,err){const e=$('pst');e.textContent=t;e.style.color=err?'var(--bad)':'var(--mut)'}
+$('photo').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(!/^image\/(png|jpeg|webp)$/.test(f.type)){say('Нужна картинка JPG, PNG или WEBP.',1);return}
+ if(f.size>10*1024*1024){say('Фото больше 10 МБ, уменьшите его.',1);return}
+ $('pg').hidden=false;$('pg').firstElementChild.style.width='4%';say('Отправляю фото…');
+ try{
+  const fd=new FormData();fd.append('image',f);let tk='';try{tk=localStorage.getItem('sf-tripo-key')||''}catch(_){}
+  const r=await fetch('/api/tripo',{method:'POST',body:fd,headers:tk?{'x-user-tripo':tk}:{}});const d=await r.json();
+  if(!r.ok||!d.task){throw new Error(d.error==='limit'?'Сегодня бесплатные модели закончились. Попробуйте завтра.':d.error==='off'?'Генератор 3D ещё подключается. Загляните чуть позже.':(d.why?'Tripo: '+d.why:'Не получилось. Попробуйте ещё раз.'))}
+  say('Строю объём… обычно 1–3 минуты.');poll(d.task,Date.now());
+ }catch(err){say(err.message||'Не получилось. Попробуйте ещё раз.',1);$('pg').hidden=true}
+};
+async function poll(id,t0){
+ clearTimeout(pollT);
+ try{
+  const r=await fetch('/api/tripo?task='+encodeURIComponent(id));const d=await r.json();
+  if(!r.ok)throw new Error('Связь с генератором прервалась.');
+  const p=Math.max(6,Math.min(99,d.progress||0));$('pg').firstElementChild.style.width=p+'%';
+  if(d.status==='success'&&d.glb){loadGlb(d.glb);return}
+  if(/failed|cancelled|banned|expired|unknown/.test(d.status||''))throw new Error('Это фото не получилось превратить в 3D. Попробуйте другое: один транспорт на простом фоне.');
+  if(Date.now()-t0>8*60e3)throw new Error('Слишком долго. Попробуйте позже.');
+  say('Строю объём… '+p+'%');pollT=setTimeout(()=>poll(id,t0),3500);
+ }catch(err){say(err.message,1);$('pg').hidden=true}
+}
+function loadGlb(url){
+ say('Загружаю модель…');
+ new GLTFLoader().load(url.startsWith('http')?'/api/tripo?glb='+encodeURIComponent(url):url,g=>{
+  S.items.forEach(disposeItemMesh);S.items=[];S.sel=null;
+  clearVehicle();root.visible=false;
+  if(S.model)scene.remove(S.model);
+  S.model=g.scene;S.model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
+  scene.add(S.model);S.mode='photo';S.trot=0;S.tflip=false;
+  S.L=+$('dL').value||S.L;S.W=+$('dW').value||S.W;S.H=+$('dH').value||S.H;
+  fitModel(true);$('pg').hidden=true;$('mdl').hidden=false;say('Готово. Задайте реальные размеры и нажмите «Применить размеры».');uiAll();
+ },undefined,()=>{say('Не получилось открыть модель.',1);$('pg').hidden=true});
+}
+function fitModel(reset){
+ const m=S.model;if(!m)return;
+ m.rotation.set(0,THREE.MathUtils.degToRad(S.trot),0);m.scale.set(1,1,1);m.position.set(0,0,0);m.updateMatrixWorld(true);
+ let b=new THREE.Box3().setFromObject(m),sz=b.getSize(new THREE.Vector3());
+ // длинная сторона вдоль X
+ if(sz.z>sz.x*1.05&&reset){S.trot+=90;m.rotation.y=THREE.MathUtils.degToRad(S.trot);m.updateMatrixWorld(true);b=new THREE.Box3().setFromObject(m);sz=b.getSize(new THREE.Vector3())}
+ m.scale.set(S.L/sz.x,S.H/sz.y,S.W/sz.z);m.updateMatrixWorld(true);
+ b=new THREE.Box3().setFromObject(m);const c=b.getCenter(new THREE.Vector3());
+ m.position.set(-c.x,-b.min.y,-c.z);m.updateMatrixWorld(true);
+ framed(S.L,S.W,S.H);
+ S.items.forEach(it=>{if(it.pt)buildItemMesh(it)});
+}
+$('loadNikola').onclick=()=>{S.L=3.63;S.W=2.16;S.H=1.6;dimsToUI();$('pg').hidden=false;$('pg').firstElementChild.style.width='30%';loadGlb('/nbn-zerkalo/img/avtoshkola/nikola.glb?v=2')};
+$('mRot').onclick=()=>{S.trot+=90;fitModel()};
+$('mFlip').onclick=()=>{S.trot+=180;fitModel()};
+
+/* ---------- старт ---------- */
+resize();
+S.type='taxi';typeSel.value='taxi';dimsToUI();setBodyColor('#f2c200');
+buildTemplate('taxi',S.L,S.W,S.H);
+{ // пример: надпись на двери и на крыше
+ const a=newItem('text',{text:'ВАША РЕКЛАМА\nЗДЕСЬ',color:'#111111',bg:'none'});addItem(a,panelById('bodyR'));
+ const b=newItem('text',{text:'TAXI',color:'#111111',bg:'#ffffff',font:FONTS[1][0]});addItem(b,panelById('roof'));
+ const c=newItem('text',{text:'РЕКЛАМА ИЗ САЛОНА\nВИДНА СНАРУЖИ',color:'#ffffff',bg:'none',font:FONTS[0][0]});addItem(c,panelById('rwin'));
+ const d=newItem('text',{text:'TAXI 24/7\nВАШ ТЕЛЕФОН',color:'#111111',bg:'none'});addItem(d,panelById('rear'));
+ S.sel=a.id;rebuildOutlines();uiAll();
+}
+window.__veh={setView,S,PANELS,scene,camera,controls,addItem,newItem,panelById,calc,useTemplate,renderer};
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();
+</script>
+<style>.sfx{max-width:1200px;margin:24px auto 0;padding:0 16px}.sfx h2{font-size:15px;color:#e0b45c;margin:0 0 8px}.sfx div{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.sfx a{display:block;background:#161e33;border:1px solid #2a3554;border-radius:10px;padding:9px 12px;color:#ecebe6;text-decoration:none;font-size:14px}.sfx a:hover{border-color:#e0b45c}.sfx small{display:block;color:#9aa3bd;font-size:12px}</style>
+<nav class="sfx" aria-label="Другие программы студии"><h2>Другие программы Studio Factura</h2><div>
+<a href="/nbn-zerkalo/vehiculorum/">🚕 Реклама на транспорте в 3D<small>Vehiculorum</small></a>
+<a href="/nbn-zerkalo/arbitrium/">⚽ Разбор матча по видео<small>Arbitrium</small></a>
+<a href="/nbn-zerkalo/collectio/">🪙 Каталог коллекции по фото<small>Collectio</small></a>
+<a href="/nbn-zerkalo/gestus/">🤟 Переводчик жестов<small>Gestus</small></a>
+<a href="/nbn-zerkalo/talentus/">🌟 Поиск и рост талантов<small>Talentus</small></a>
+<a href="/nbn-zerkalo/zhorik/">🎙 Жорик — голосовой помощник<small>приложение для Android</small></a>
+<a href="/safe/">🔐 Сейф с семью печатями<small>документы и пароли</small></a>
+<a href="/nbn-zerkalo/lyalya/">💛 Шурик и Ляля<small>друзья и помощники</small></a>
+<a href="/nbn-zerkalo/">🏠 Весь сайт студии<small>studiofactura.com</small></a>
+</div></nav>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<p style="max-width:900px;margin:14px auto;padding:0 16px;font-size:13px;opacity:.75;text-align:center">⚖️ Платные версии и подписки на наши программы мы не оформляем заказчикам из России и Беларуси: этого требуют санкции Европейского союза.</p>
+<script src="/nbn-zerkalo/sf-ai-note.js?v=2" defer></script><script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script></body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Таблицы — Studio Factura</title>
+<meta name="description" content="Таблица с суммами: заполни или загрузи Excel/CSV, скачай как Excel и сделай график прямо в браузере.">
+<link rel="stylesheet" href="/nbn-zerkalo/lib/office/office.css">
+<link rel="icon" href="favicon.png">
+<meta property="og:image" content="https://notebynote.world/tablicy/ico.webp">
+</head><body><div class="w">
+<p><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/pult/">Пульт Жоры</a></p>
+<img class="pgico" src="ico.webp" alt="Studio Factura">
+<h1>Таблицы</h1>
+<p class="lead">Заполни таблицу или загрузи свою (Excel, CSV), посчитай суммы и скачай как Excel. Можно вставить данные из Excel прямо в таблицу. Всё считается в браузере и никуда не отправляется.</p>
+<div class="card"><div class="row"><input type="file" id="fl" accept=".xlsx,.xls,.csv,.tsv,.txt" style="max-width:280px"><button class="chip" id="ar" type="button">＋ Строка</button><button class="chip" id="ac" type="button">＋ Столбец</button><button class="chip" id="dr" type="button">− Строка</button><button class="chip" id="dc" type="button">− Столбец</button><button class="chip" id="cl" type="button">Очистить</button></div>
+<div class="tw"><table class="g" id="g"></table></div>
+<p class="note">Первая строка — заголовки. Внизу автоматически считается сумма по столбцам, где есть числа. Чтобы вставить из Excel: нажми в левую верхнюю клетку и вставь (Ctrl+V).</p></div>
+<div class="row"><button class="go" id="xl" type="button">⬇ Excel</button><button class="go" id="cv" type="button">⬇ CSV</button><button class="go" id="gr" type="button">📊 Сделать график</button></div>
+<p class="note" id="st"></p>
+
+<script src="/nbn-zerkalo/lib/office/xlsx.full.min.js"></script><script src="/nbn-zerkalo/lib/office/office.js"></script>
+<script>
+(function(){
+var $=SFO.$,esc=SFO.esc,D=[["Название","Количество","Цена"],["Пример 1","2","10"],["Пример 2","5","7,5"],["","",""]];
+try{var sv=JSON.parse(localStorage.getItem("sf_tbl")||"null");if(sv&&sv.length)D=sv}catch(e){}
+function save(){try{localStorage.setItem("sf_tbl",JSON.stringify(D))}catch(e){}}
+function num(x){var s=String(x).trim().replace(/\s/g,"").replace(",",".");return s!==""&&!isNaN(s)?parseFloat(s):null}
+function L(i){var s="";i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function draw(){var nc=D[0].length,h="<tr><th></th>";for(var c=0;c<nc;c++)h+="<th>"+L(c)+"</th>";h+="</tr>";
+ D.forEach(function(r,i){h+="<tr><th>"+(i+1)+"</th>";r.forEach(function(v,c){h+='<td><input data-r="'+i+'" data-c="'+c+'" value="'+esc(v)+'"'+(i===0?' style="font-weight:800"':"")+'></td>'});h+="</tr>"});
+ h+='<tr class="sum"><td>Σ</td>';for(var c=0;c<nc;c++)h+="<td id=\"s"+c+"\"></td>";h+="</tr>";$("g").innerHTML=h;
+ [].forEach.call($("g").querySelectorAll("input"),function(e){e.oninput=function(){D[+e.dataset.r][+e.dataset.c]=e.value;save();sums()};e.onpaste=function(ev){var t=(ev.clipboardData||window.clipboardData).getData("text");if(t.indexOf("\t")<0&&t.indexOf("\n")<0)return;ev.preventDefault();var r0=+e.dataset.r,c0=+e.dataset.c;t.replace(/\r/g,"").replace(/\n$/,"").split("\n").forEach(function(line,i){line.split("\t").forEach(function(v,j){while(D.length<=r0+i)D.push(new Array(D[0].length).fill(""));while(D[0].length<=c0+j)D.forEach(function(r){r.push("")});D[r0+i][c0+j]=v})});save();draw()}});sums()}
+function sums(){for(var c=0;c<D[0].length;c++){var t=0,k=0;for(var r=1;r<D.length;r++){var n=num(D[r][c]);if(n!==null){t+=n;k++}}var e=$("s"+c);if(e)e.textContent=k?String(Math.round(t*100)/100).replace(".",","):""}}
+$("ar").onclick=function(){D.push(new Array(D[0].length).fill(""));save();draw()};
+$("ac").onclick=function(){D.forEach(function(r,i){r.push(i?"":"Столбец")});save();draw()};
+$("dr").onclick=function(){if(D.length>2)D.pop();save();draw()};
+$("dc").onclick=function(){if(D[0].length>1)D.forEach(function(r){r.pop()});save();draw()};
+$("cl").onclick=function(){D=[["Название","Количество","Цена"],["","",""],["","",""]];save();draw()};
+$("fl").onchange=function(){var f=this.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){try{var wb=XLSX.read(fr.result,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],a=XLSX.utils.sheet_to_json(ws,{header:1,defval:"",raw:false});a=a.filter(function(r){return r.some(function(x){return String(x).trim()!==""})});if(!a.length)throw new Error("пусто");var w=Math.max.apply(null,a.map(function(r){return r.length}));D=a.map(function(r){var o=r.map(String);while(o.length<w)o.push("");return o});save();draw();$("st").textContent="Загружено: "+f.name+", строк "+D.length}catch(e){$("st").textContent="Не удалось открыть файл: "+e.message}};fr.readAsArrayBuffer(f)};
+function ws(){var a=D.map(function(r){return r.map(function(v){var n=num(v);return n!==null?n:v})});var w=XLSX.utils.aoa_to_sheet(a);return w}
+$("xl").onclick=function(){var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws(),"Лист1");var out=XLSX.write(wb,{bookType:"xlsx",type:"array"});SFO.dl(new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"tablica.xlsx");$("st").textContent="Готово: Excel скачан."};
+$("cv").onclick=function(){var s=XLSX.utils.sheet_to_csv(ws(),{FS:";"});SFO.dl(new Blob(["\ufeff"+s],{type:"text/csv;charset=utf-8"}),"tablica.csv");$("st").textContent="Готово: CSV скачан."};
+$("gr").onclick=function(){try{sessionStorage.setItem("sf_tbl_to_chart",JSON.stringify(D))}catch(e){}location.href="/nbn-zerkalo/grafiki/"};
+draw();
+})();
+</script>
+</div>
+<script src="/nbn-zerkalo/sf-face.js"></script><script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script><script src="/nbn-zerkalo/sf-share.js" defer></script><script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body></html>

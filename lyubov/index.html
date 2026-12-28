@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Любовь и нежность — Studio Factura</title>
+<meta name="description" content="Вселенная любви и нежности: Стена признаний, свадьба и традиции народов, серенады и колыбельные. Люди рассказывают о своей любви, а первая история — наша, Жоры и Люси.">
+<meta property="og:title" content="Любовь и нежность">
+<meta property="og:description" content="Расскажи о своей любви: как встретились, как делали предложение, как живёте. Здесь же Стена признаний и свадебные традиции мира.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#150e13;--panel:#201620;--panel2:#2b1d2b;--ink:#f6eef0;--muted:#c3b0b8;--line:#443043;--accent:#f4b8c6;--green:#f2c14e;--warm:#ff9a6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#4a2a40,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:22px}
+a{color:var(--accent)}
+.top a{font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--green);text-transform:uppercase}
+h1{margin:.2em 0 .25em;font:800 clamp(2.2rem,7vw,3.6rem)/1.05 "Rubik",sans-serif}
+h1 em{font-style:normal;color:var(--accent)}
+header p{margin:0 auto;max-width:660px;color:var(--muted)}
+h2{margin:0 0 10px;font:800 1.35rem "Rubik",sans-serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.sos{border-left:5px solid var(--warm)}
+.steps,.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step,.way{background:var(--panel2);border-radius:14px;padding:14px}
+.step b,.way b{display:block;font-size:26px}
+.way a{display:inline-block;margin-top:6px;font-weight:800}
+.story{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:16px;padding:16px 18px}
+.story h3{margin:0 0 6px;font:800 1.15rem "Rubik",sans-serif}
+.story .who{color:var(--muted);font-size:14px;margin-bottom:8px}
+.story p{margin:0 0 8px;white-space:pre-line}
+.note{background:#3a1f2e;border-radius:12px;padding:10px 12px;font-size:15px;color:#fbdfe8}
+.note::before{content:"💗 Нежное в этой истории: ";font-weight:800;color:var(--green)}
+form{display:grid;gap:10px}
+label{font-weight:800;font-size:15px}
+input,select,textarea{width:100%;background:#10151d;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:200px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mic{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:14px 22px;font:800 1.05rem "Nunito",sans-serif;cursor:pointer}
+.go{background:var(--accent);color:#2b1f03}
+.voice{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.voice.on{background:#5a2a14;border-color:var(--warm)}
+.msg{font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 15px "Nunito";cursor:pointer}
+.chip.on{background:var(--green);color:#06221a;border-color:var(--green)}
+.list{display:grid;gap:12px}
+.adm{border:2px dashed var(--accent)}
+.adm .bad{color:#ff9b8a;font-weight:800}
+.adm button{margin:6px 8px 0 0}
+ul.rules{margin:6px 0 0;padding-left:1.2em}ul.rules li{margin:4px 0}
+footer{text-align:center;color:#8791a3;font-size:14px}
+@media(max-width:640px){.steps,.ways,.row{grid-template-columns:1fr}}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.tile{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}.tile b{display:block;font-size:26px}.tile span{color:var(--muted);font-size:15px}.tile em{display:block;margin-top:6px;color:var(--accent);font-style:normal;font-weight:800}
+.trad{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.trad div{background:var(--panel2);border-radius:14px;padding:12px 14px}.trad b{color:var(--accent)}
+.first{border-left:5px solid var(--accent);font-size:18px}.first .sign{color:var(--muted);font-size:15px;margin-top:8px}
+ul.tender{margin:6px 0 0;padding-left:1.2em}ul.tender li{margin:6px 0}
+</style>
+</head>
+<body>
+<main class="w">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+
+<header>
+  <p class="kick">Studio Factura · Amor Universum</p>
+  <h1>Любовь и <em>нежность</em></h1>
+  <p>Здесь живёт всё, что мы делаем из любви: Стена признаний, свадьбы и традиции разных народов, серенады и колыбельные. А главное, здесь люди рассказывают о своей любви. Расскажи и ты.</p>
+</header>
+
+<section class="card first" id="nasha">
+  <h2>💞 Первая история: наша</h2>
+  <p>Я встретил Люсю и влюбился с первого взгляда. Но примерно на год наши пути разошлись. Потом мы случайно познакомились и встречались две недели, а потом я уехал в другой город. Через месяц я вернулся и сделал ей предложение, и она согласилась.</p>
+  <p>Сейчас мы вместе 34 года. У нас трое детей и внучка.</p>
+  <div class="sign">Жора, основатель Studio Factura</div>
+</section>
+
+<section class="card">
+  <h2>Что у нас есть про любовь</h2>
+  <div class="tiles">
+    <a class="tile" href="/nbn-zerkalo/stena/"><b>🧱</b>Стена признаний<span>Напиши «Я тебя люблю» на любом языке, любым цветом, и добавь цветы.</span><em>Написать →</em></a>
+    <a class="tile" href="/nbn-zerkalo/semejnye-svyazi/"><b>🌳</b>Семейные связи<span>Кто кому кем приходится на разных языках и в разных культурах.</span><em>Открыть →</em></a>
+    <a class="tile" href="/nbn-zerkalo/prazdniki-mira/"><b>🎊</b>Праздники мира<span>Как народы отмечают самое важное, и свадьба среди них.</span><em>Открыть →</em></a>
+    <a class="tile" href="/nbn-zerkalo/serenada/"><b>🎸</b>Серенада для Люси<span>Песня, которую можно спеть и своему человеку.</span><em>Послушать →</em></a>
+    <a class="tile" href="/nbn-zerkalo/kolybelnye/"><b>🌙</b>Колыбельные<span>Самая первая нежность: песня над кроваткой на разных языках.</span><em>Послушать →</em></a>
+  </div>
+</section>
+
+<section class="card" id="svadba">
+  <h2>💍 Свадебные традиции: как это делают в мире</h2>
+  <div class="trad">
+    <div><b>Украина.</b> Молодые встают на вышитый рушник, а родители встречают их хлебом-солью и караваем.</div>
+    <div><b>Литва.</b> У невесты венок из руты, а подруги поют ей песни, когда она прощается с девичеством.</div>
+    <div><b>Еврейская свадьба.</b> Пара стоит под хупой, балдахином на четырёх опорах, а в конце жених разбивает бокал.</div>
+    <div><b>Япония.</b> Обряд сан-сан-кудо: жених и невеста по очереди пьют из трёх чаш саке, каждую по три глотка.</div>
+    <div><b>Индия.</b> Невесте рисуют узоры хной на руках, а пара обходит священный огонь семь раз.</div>
+    <div><b>Китай.</b> Красный цвет приносит счастье, а молодые подают чай родителям в знак благодарности и уважения.</div>
+    <div><b>Кельтская традиция.</b> Руки пары связывают лентой: отсюда и выражение «связать себя узами».</div>
+  </div>
+  <p style="margin:12px 0 0;color:var(--muted)">А как было у вас или у ваших родителей? Расскажи ниже: самые тёплые рассказы о свадьбе и традициях мы поставим на эту страницу.</p>
+</section>
+
+<section class="card">
+  <h2>🤍 Нежность живёт в мелочах</h2>
+  <ul class="tender">
+    <li>Заварить чай и поставить его рядом, не спрашивая.</li>
+    <li>Написать записку и положить туда, где её найдут.</li>
+    <li>Сказать «я рядом» в тот день, когда человеку тяжело.</li>
+    <li>Вспомнить, как всё начиналось, и рассказать об этом вслух.</li>
+  </ul>
+</section>
+
+<section class="card" id="napisat">
+  <h2>✍️ Расскажи о своей любви</h2>
+  <ul class="rules">
+    <li>Пиши как есть: как встретились, как делал(а) предложение, как прошла свадьба, как живёте много лет.</li>
+    <li>Имена можно скрыть: подпишись «Аноним» или придуманным именем.</li>
+    <li>Телефоны, адреса и фамилии других людей не пиши. Интимных подробностей тоже не нужно.</li>
+  </ul>
+  <form id="f">
+    <div>
+      <label for="cat">О чём твой рассказ</label>
+      <select id="cat">
+        <option value="meet">Как мы встретились</option>
+        <option value="proposal">Как делали предложение</option>
+        <option value="wedding">Свадьба и традиции</option>
+        <option value="years">Годы вместе</option>
+        <option value="tender">Нежность в мелочах</option>
+        <option value="other">Другое</option>
+      </select>
+    </div>
+    <div><label for="title">Заголовок</label><input id="title" maxlength="140" placeholder="Например: С первого взгляда" required></div>
+    <div>
+      <label for="story">Твоя история</label>
+      <textarea id="story" maxlength="6000" placeholder="Как всё началось, что запомнилось больше всего и что для вас значит любовь." required></textarea>
+    </div>
+    <div class="mic">
+      <select id="vlang" style="width:auto" aria-label="Язык голоса">
+        <option value="ru-RU">Русский</option><option value="uk-UA">Українська</option><option value="lt-LT">Lietuvių</option><option value="en-US">English</option><option value="pl-PL">Polski</option><option value="de-DE">Deutsch</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="it-IT">Italiano</option><option value="pt-PT">Português</option>
+      </select>
+      <button type="button" class="btn voice" id="mic">🎤 Рассказать голосом</button><span id="micst" class="msg"></span>
+    </div>
+    <div class="row">
+      <div><label for="name">Как подписать (необязательно)</label><input id="name" maxlength="60" placeholder="Имя или «Аноним»"></div>
+      <div><label for="country">Страна (необязательно)</label><input id="country" maxlength="60"></div>
+    </div>
+    <label style="font-weight:600"><input type="checkbox" id="agree" style="width:auto"> Я согласен(на), чтобы мой рассказ появился на сайте. Телефоны, адреса и фамилии других людей не пишу.</label>
+    <div><button class="btn go" type="submit">Отправить рассказ</button></div>
+    <div id="sent" class="msg"></div>
+  </form>
+</section>
+
+<section aria-labelledby="h-list">
+  <h2 id="h-list">📚 Рассказы людей о любви</h2>
+  <div class="filters" id="filters"></div>
+  <div class="list" id="list" style="margin-top:12px"><p style="color:var(--muted)">Загружаю…</p></div>
+</section>
+
+<section class="card adm" id="adm" hidden>
+  <h2>🔑 Новые рассказы на проверку</h2>
+  <div class="list" id="pend"></div>
+</section>
+
+<footer>© Studio Factura · Amor Universum · Любовь и нежность</footer>
+</main>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script>
+const CATS={"all":"Все","meet":"Встреча","proposal":"Предложение","wedding":"Свадьба и традиции","years":"Годы вместе","tender":"Нежность","other":"Другое"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let all=[],cur="all";
+function card(s,admin){
+  const who=[s.name||"Аноним",s.country,CATS[s.cat]||""].filter(Boolean).map(esc).join(" · ");
+  let h=`<article class="story"><h3>${esc(s.title)}</h3><div class="who">${who}</div><p>${esc(s.story)}</p>`;
+  if(s.ai_note) h+=`<div class="note">${esc(s.ai_note)}</div>`;
+  if(admin){
+    h+=`<p class="${s.ai_ok===0?"bad":""}">Шурик: ${s.ai_ok===1?"👍 можно":s.ai_ok===0?"⚠️ сомнительно":"не проверено"} — ${esc(s.ai_reason||"")}</p>
+    <button class="btn go" data-ok="${s.id}">Опубликовать</button><button class="btn voice" data-no="${s.id}">Отклонить</button>`;
+  }
+  return h+"</article>";
+}
+function render(){
+  $("filters").innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="chip${k===cur?" on":""}" data-c="${k}">${v}</button>`).join("");
+  const l=all.filter(s=>cur==="all"||s.cat===cur);
+  $("list").innerHTML=l.length?l.map(s=>card(s)).join(""):`<p style="color:var(--muted)">Пока здесь только наша история выше. Твой рассказ может стать следующим.</p>`;
+}
+$("filters").onclick=e=>{const c=e.target.dataset.c;if(c){cur=c;render();}};
+fetch("/api/lyubov").then(r=>r.json()).then(d=>{all=d.stories||[];render();}).catch(()=>{all=[];render();});
+
+let rec=null,via="text";
+$("mic").onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("micst").textContent="Этот браузер не умеет слушать. Напиши текстом.";return;}
+  if(rec){rec.stop();return;}
+  rec=new SR();rec.lang=$("vlang").value;rec.continuous=true;rec.interimResults=true;
+  const base=$("story").value?$("story").value.trim()+" ":"";let fin="";
+  rec.onresult=e=>{let t="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+" ";else t+=e.results[i][0].transcript;}$("story").value=base+fin+t;via="voice";};
+  rec.onend=()=>{rec=null;$("mic").classList.remove("on");$("mic").textContent="🎤 Рассказать голосом";$("micst").textContent="";};
+  rec.start();$("mic").classList.add("on");$("mic").textContent="⏹ Остановить";$("micst").textContent="Слушаю…";
+};
+
+$("f").onsubmit=async e=>{
+  e.preventDefault();
+  if(!$("agree").checked){$("sent").textContent="Поставь галочку, что согласен(на) на публикацию.";return;}
+  $("sent").textContent="Отправляю…";
+  try{
+    const r=await fetch("/api/lyubov",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({cat:$("cat").value,title:$("title").value,story:$("story").value,name:$("name").value,country:$("country").value,lang:$("vlang").value.slice(0,2),via})});
+    const d=await r.json();
+    if(d.ok){$("f").reset();$("sent").innerHTML="Спасибо, что поделился(лась). Рассказ ушёл на проверку и скоро появится здесь."+(d.danger?`<div class="note" style="margin-top:8px">Если тебе тяжело или небезопасно прямо сейчас, позвони на 112 или найди линию помощи на findahelpline.com. Ты не один и не одна.</div>`:"");}
+    else $("sent").textContent=d.message||"Не получилось отправить, попробуй ещё раз.";
+  }catch{$("sent").textContent="Нет связи. Попробуй ещё раз.";}
+};
+
+const key=new URLSearchParams(location.search).get("admin");
+async function loadPend(){
+  const r=await fetch("/api/lyubov?admin="+encodeURIComponent(key));if(!r.ok)return;
+  const d=await r.json();$("adm").hidden=false;
+  $("pend").innerHTML=(d.pending||[]).length?d.pending.map(s=>card(s,true)).join(""):"<p>Новых рассказов нет.</p>";
+}
+if(key){
+  loadPend();
+  $("pend").onclick=async e=>{
+    const id=e.target.dataset.ok||e.target.dataset.no;if(!id)return;
+    await fetch("/api/lyubov",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({admin:key,id:+id,action:e.target.dataset.ok?"approve":"reject"})});
+    loadPend();fetch("/api/lyubov").then(r=>r.json()).then(d=>{all=d.stories||[];render();});
+  };
+}
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

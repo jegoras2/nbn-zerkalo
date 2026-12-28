@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Храм отца Серафима — прогулка по храму — Studio Factura</title>
+<meta name="description" content="Пройдите по храму отца Серафима как в жизни: посмотрите снаружи, обойдите вокруг, зайдите внутрь, поставьте свечу, помолитесь и поговорите с батюшкой.">
+<meta property="og:title" content="Храм отца Серафима — Note by Note">
+<meta property="og:description" content="Деревянная церковь у озера: обойти вокруг, поставить свечу, помолиться и поговорить с батюшкой.">
+<meta property="og:image" content="https://notebynote.world/img/nastavnik/mir-orthodox.webp">
+<link rel="canonical" href="https://notebynote.world/hram/serafim/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#15100b;--panel:#1f1811;--panel2:#2a2118;--ink:#f5efe4;--muted:#c2b39c;--line:#3c3022;--gold:#e8a33a;--flame:#ffcf6b;--green:#8fcf8a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2b1f12,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:22px}
+.w>*{min-width:0}
+a{color:var(--gold)}
+.top a{text-decoration:none;font-weight:800}
+header{padding-top:8px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--gold);text-transform:uppercase}
+h1{margin:.2em 0 .3em;font:800 clamp(1.9rem,6vw,3.1rem)/1.08 "Rubik",sans-serif;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+h2{margin:0 0 10px;font:800 1.45rem/1.2 "Rubik",sans-serif;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left}.hrow>div{min-width:0}.hrow p{margin-left:0!important;margin-right:0!important}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card>p{margin:0 0 10px}
+/* the walk */
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}.bar .acts{margin:0}.bar .acts:empty{display:none}
+.path{display:flex;flex-wrap:wrap;gap:10px}
+.path .btn.on{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.scene>img.come{animation:come 3.2s ease-in-out forwards;transform-origin:45.6% 55.5%}@keyframes come{from{transform:scale(1)}to{transform:scale(2.7)}}
+.scene{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1a140e}
+.scene>svg,.scene>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.scene .soon{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:800;color:#f5efe4cc;background:#0008;border-radius:999px;padding:3px 10px;pointer-events:none}
+.scene .mycandle{position:absolute;right:10px;top:10px;font-size:13px;font-weight:800;background:#000a;border:1px solid #ffcf6b66;color:var(--flame);border-radius:999px;padding:4px 12px;pointer-events:none}
+.fade{animation:fd .5s ease}@keyframes fd{from{opacity:0}to{opacity:1}}
+.say{margin:14px 0 4px;font-size:18px}
+.say small{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:0;border-radius:999px;padding:11px 18px;font:800 15.5px "Nunito",sans-serif;background:var(--gold);color:#22160a;cursor:pointer;min-height:44px}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+/* candles (svg) */
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
+.fl:nth-of-type(2n){animation-duration:2.1s}.fl:nth-of-type(3n){animation-duration:1.3s}
+@keyframes fl{0%{transform:scale(1,1)}50%{transform:scale(.88,1.08) skewX(2deg)}100%{transform:scale(1.05,.94) skewX(-2deg)}}
+.glow{animation:gl 2.4s ease-in-out infinite alternate}@keyframes gl{from{opacity:.55}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.scene>img.come{animation-duration:.01s}.fl,.glow{animation:none}}
+/* prayer */
+.pray{display:grid;gap:12px;justify-items:center;text-align:center}
+.pray select{font:700 16px "Nunito",sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;max-width:100%}
+.ptext{max-width:640px;font-size:18px;line-height:1.7;white-space:pre-line;margin:0}
+.ring{width:84px;height:84px}
+.ring .t{font:800 20px "Nunito",sans-serif;fill:var(--ink)}
+/* talk */
+.talk{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:640px){.talk{grid-template-columns:1fr}}
+.talk .por{width:100%;height:auto;background:#000;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;display:block}
+@media(max-width:640px){.talk .por{max-width:200px;margin:0 auto}}
+.log{display:grid;gap:8px;max-height:420px;overflow:auto;padding:2px}
+.msg{padding:10px 14px;border-radius:14px;max-width:92%;white-space:pre-line;min-width:0;overflow-wrap:anywhere}
+.msg.a{background:var(--panel2);border:1px solid var(--line);justify-self:start}
+.msg.u{background:#3a2a14;justify-self:end}
+.msg.w{color:var(--muted);font-style:italic}
+.msg .vo{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;color:var(--gold);background:none;border:0;padding:0;cursor:pointer}
+.ask{display:flex;gap:8px;margin-top:10px}
+.ask textarea{flex:1;min-width:0;font:16px/1.4 "Nunito",sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font:700 14px "Nunito",sans-serif;background:none;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+/* donation */
+.sums{display:flex;gap:8px;flex-wrap:wrap}
+.sums button{font:800 18px "Nunito",sans-serif;min-width:72px;padding:10px 16px;border-radius:14px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.sums button.on{background:var(--gold);color:#22160a;border-color:var(--gold)}
+.field{display:grid;gap:4px;margin-top:12px;max-width:420px}
+.field input{font:16px "Nunito",sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stone{margin-top:14px;display:inline-grid;place-items:center;min-width:220px;max-width:100%;padding:16px 22px;border-radius:8px;background:linear-gradient(135deg,#8c8374,#6e665a 55%,#7d7466);box-shadow:inset 0 2px 0 #ffffff22,inset 0 -3px 0 #0005,0 6px 14px #0006;color:#2a241c;font:800 20px/1.2 "Rubik",sans-serif;letter-spacing:1px;text-shadow:0 1px 0 #ffffff40;text-align:center;overflow-wrap:anywhere}
+.stone small{display:block;font:700 12px "Nunito",sans-serif;letter-spacing:0;color:#2a241ccc;margin-top:4px}
+.note{border-left:4px solid var(--gold);background:var(--panel2);border-radius:10px;padding:10px 14px;margin-top:12px}
+.goes{margin:8px 0 0;padding-left:20px}
+.small{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="/nbn-zerkalo/nastavnik/">← Духовные наставники</a></div>
+<header>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/spiritual-guides.webp" alt="Духовные наставники — Studio Factura" width="320" height="320"><div>
+<p class="kick">Храм наставника · православный</p>
+<h1>Храм отца <em>Серафима</em></h1>
+<p>Деревянная церковь на берегу тихого озера среди берёз. Подойдите, обойдите её вокруг, зайдите внутрь, поставьте свечу, помолитесь и поговорите с батюшкой — как в жизни, не торопясь.</p>
+</div></div>
+</header>
+
+<section class="card" aria-live="polite">
+<div class="scene" id="scene"></div>
+<p class="say" id="say"></p>
+<div class="bar"><div class="acts" id="acts"></div><nav class="path" id="path" aria-label="Куда пойти"></nav></div>
+<div id="extra"></div>
+</section>
+
+<section class="card">
+<h2>В храме отца Серафима</h2>
+<p>Батюшка зажигает лампаду, у входа кружка для пожертвований и камни с именами тех, кто помог храму.</p>
+<div style="display:flex;gap:10px;margin-top:10px"><a href="/nbn-zerkalo/img/hram/serafim/batyushka-svecha.webp" style="flex:1.770 1 0;min-width:0"><img src="/nbn-zerkalo/img/hram/serafim/batyushka-svecha.webp" alt="Отец Серафим зажигает свечу у подсвечника" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px"></a><a href="/nbn-zerkalo/img/hram/serafim/batyushka-lampada.webp" style="flex:1.792 1 0;min-width:0"><img src="/nbn-zerkalo/img/hram/serafim/batyushka-lampada.webp" alt="Отец Серафим зажигает лампаду у иконы" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px"></a><a href="/nbn-zerkalo/img/hram/serafim/batyushka-lampada-2.webp" style="flex:0.750 1 0;min-width:0"><img src="/nbn-zerkalo/img/hram/serafim/batyushka-lampada-2.webp" alt="Батюшка у старой иконы с лампадой" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px"></a></div><div style="display:flex;gap:10px;margin-top:10px"><a href="/nbn-zerkalo/img/hram/serafim/podsvechnik.webp" style="flex:1.792 1 0;min-width:0"><img src="/nbn-zerkalo/img/hram/serafim/podsvechnik.webp" alt="Подсвечник у иконы Богородицы" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px"></a><a href="/nbn-zerkalo/img/hram/serafim/kruzhka-2.webp" style="flex:1.792 1 0;min-width:0"><img src="/nbn-zerkalo/img/hram/serafim/kruzhka-2.webp" alt="Кружка для пожертвований и таблички с именами" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px"></a><a href="/nbn-zerkalo/img/hram/serafim/kruzhka-3.webp" style="flex:1.778 1 0;min-width:0"><img src="/nbn-zerkalo/img/hram/serafim/kruzhka-3.webp" alt="Кружка у входа и камни с именами" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px"></a></div>
+</section>
+
+<section class="card">
+<h2>Как устроен храм</h2>
+<p>Это первый храм в нашей Вселенной духовных наставников. Скоро у каждого наставника будет свой: католический костёл, синагога, мечеть, буддийский монастырь и другие.</p>
+<p>Пожертвования идут через <b>Studio Factura</b> на содержание храма, на бесплатные беседы для тех, кому сейчас не на что, и на строительство новых храмов. Каждый, кто помог, получает камень со своим именем в стене нового храма.</p>
+<p class="small">Беседу ведёт Иной Разум в духе православной традиции. Он не заменяет живого священника, исповедь и таинства — за ними в настоящий храм.</p>
+<div class="acts"><a class="btn o" href="/nbn-zerkalo/nastavnik/">Все наставники</a><a class="btn o" href="/nbn-zerkalo/">Главная</a></div>
+</section>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = t => String(t || "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const LS = { get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : v; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
+
+/* Pictures made from the ideas (/pult/zadumki/, set nastavnik-hram). When a file is ready, put its path here:
+   the soft silhouette of that place is replaced by the picture. */
+const PIC = {
+  front: "/nbn-zerkalo/img/hram/serafim/speredi.webp", left: "/nbn-zerkalo/img/hram/serafim/bok-1.webp", back: "/nbn-zerkalo/img/hram/serafim/szadi.webp", right: "/nbn-zerkalo/img/hram/serafim/bok-ozero.webp", door: "/nbn-zerkalo/img/hram/serafim/speredi.webp", inside: "/nbn-zerkalo/img/hram/serafim/vnutri.webp", candle: "/nbn-zerkalo/img/hram/serafim/podsvechnik.webp", pray: "/nbn-zerkalo/img/hram/serafim/svecha.webp", work: "/nbn-zerkalo/img/hram/serafim/batyushka-svecha.webp", talk: "/nbn-zerkalo/img/hram/serafim/batyushka-chitaet.webp", box: "/nbn-zerkalo/img/hram/serafim/kruzhka.webp", farewell: "/nbn-zerkalo/img/hram/serafim/speredi.webp"
+};
+
+/* ---------- soft silhouettes (until the pictures are made) ---------- */
+const SKY = `<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1c"/><stop offset=".55" stop-color="#a86a3a"/><stop offset="1" stop-color="#e6b37a"/></linearGradient>
+ <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99060"/><stop offset="1" stop-color="#3b2a1d"/></linearGradient>
+ <radialGradient id="sun" cx=".22" cy=".42" r=".35"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d12"/><stop offset="1" stop-color="#4a3420"/></linearGradient>
+ <radialGradient id="warm" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+</defs>`;
+const C = "#1c140d", C2 = "#2a1e13";
+const birch = (x, h, s) => `<g opacity=".85"><rect x="${x}" y="${470-h}" width="${5*s}" height="${h}" fill="#d9cdb8"/><ellipse cx="${x+2*s}" cy="${470-h}" rx="${38*s}" ry="${60*s}" fill="#5a4022" opacity=".55"/><ellipse cx="${x+14*s}" cy="${470-h+40*s}" rx="${30*s}" ry="${44*s}" fill="#7a5628" opacity=".45"/></g>`;
+const ground = (lake) => `<rect width="960" height="540" fill="url(#sky)"/><rect width="960" height="540" fill="url(#sun)"/>
+ ${lake ? `<rect y="400" width="960" height="140" fill="url(#lake)" opacity=".9"/>` : `<rect y="430" width="960" height="110" fill="#3a2b1a"/>`}
+ <rect y="${lake ? 392 : 426}" width="960" height="10" fill="#e8d9bd" opacity=".18"/>`;
+const dome = (cx, top, s) => `<path d="M${cx} ${top} l0 -26 M${cx-9} ${top-16} h18 M${cx-6} ${top-8} l12 -4" stroke="${C}" stroke-width="${3.5*s}" fill="none"/>
+ <path d="M${cx-22*s} ${top+46*s} q0 -30 ${22*s} -44 q${22*s} 14 ${22*s} 44 z" fill="${C}"/><rect x="${cx-12*s}" y="${top+46*s}" width="${24*s}" height="${22*s}" fill="${C}"/>`;
+function church(view){
+  // a small log church: porch, nave with a roof, octagon drum with an onion dome, apse
+  const s = 1;
+  const win = (x, y) => `<rect x="${x}" y="${y}" width="16" height="24" rx="8" fill="#ffcf6b" opacity=".75"/>`;
+  if(view === "front") return `${dome(480, 118, 1.4)}
+   <path d="M390 250 L480 196 L570 250 Z" fill="${C}"/><rect x="400" y="248" width="160" height="40" fill="${C}"/>
+   <path d="M430 300 L480 262 L530 300 Z" fill="${C2}"/><rect x="410" y="288" width="140" height="140" fill="${C}"/>
+   <rect x="463" y="350" width="34" height="78" rx="4" fill="#3d2a16"/>${win(432,330)}${win(512,330)}
+   <rect x="440" y="428" width="80" height="10" fill="${C2}"/>`;
+  if(view === "back") return `${dome(470, 120, 1.4)}
+   <path d="M360 252 L470 196 L580 252 Z" fill="${C}"/><rect x="372" y="250" width="196" height="180" fill="${C}"/>
+   <path d="M410 300 q60 -40 120 0 v130 h-120 z" fill="${C2}"/>${win(462,330)}`;
+  // side views: long nave, porch on one end, apse on the other
+  const flip = view === "right" ? -1 : 1, ox = view === "right" ? 960 : 0;
+  return `<g transform="translate(${ox} 0) scale(${flip} 1)">${dome(470, 118, 1.4)}
+   <path d="M330 262 L470 196 L610 262 Z" fill="${C}"/><rect x="340" y="260" width="260" height="170" fill="${C}"/>
+   <path d="M600 300 q50 0 60 30 v100 h-60 z" fill="${C2}"/><rect x="270" y="320" width="74" height="110" fill="${C2}"/><path d="M262 322 L307 288 L352 322 Z" fill="${C}"/>
+   ${win(380,320)}${win(440,320)}${win(500,320)}${win(560,320)}</g>`;
+}
+function outside(view){
+  const lake = view === "back" || view === "right";
+  return `<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Храм снаружи">${SKY}${ground(lake)}
+   ${birch(110, 300, 1)}${birch(180, 250, .8)}${birch(790, 320, 1.1)}${birch(860, 240, .8)}${church(view)}
+   ${view === "back" ? `<path d="M620 470 h240 v8 h-240z M650 470 v30 M700 470 v30 M760 470 v30 M820 470 v30" stroke="${C2}" stroke-width="6"/>` : ""}
+   ${view === "right" ? `<rect x="640" y="410" width="70" height="8" fill="${C2}"/><rect x="646" y="418" width="6" height="16" fill="${C2}"/><rect x="698" y="418" width="6" height="16" fill="${C2}"/>` : ""}
+   ${view === "front" ? `<path d="M468 440 Q430 500 380 540 H580 Q530 500 492 440 Z" fill="#6b5236" opacity=".55"/>` : ""}</svg>`;
+}
+function door(){
+  return `<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Вход в храм">${SKY}<rect y="430" width="960" height="110" fill="#3a2b1a"/>
+   <path d="M260 130 L480 40 L700 130 Z" fill="${C}"/><rect x="270" y="128" width="420" height="320" fill="${C}"/>
+   <rect x="400" y="200" width="160" height="248" rx="10" fill="#120c07"/><rect x="400" y="200" width="160" height="248" rx="10" fill="url(#warm)"/>
+   ${[0,1,2,3,4].map(i=>`<rect x="${440+i*20}" y="${330-(i%2)*8}" width="4" height="40" fill="#f1e3c8"/><ellipse class="fl" cx="${442+i*20}" cy="${322-(i%2)*8}" rx="4" ry="9" fill="#ffcf6b"/>`).join("")}
+   <rect x="452" y="150" width="56" height="40" rx="4" fill="#7a5a2a"/><rect x="458" y="156" width="44" height="28" fill="#c79a4a" opacity=".7"/>
+   <rect x="380" y="448" width="200" height="14" fill="${C2}"/><rect x="360" y="462" width="240" height="14" fill="${C2}"/><rect x="340" y="476" width="280" height="14" fill="${C2}"/></svg>`;
+}
+function iconostasis(){
+  let s = `<rect x="160" y="110" width="640" height="300" fill="#3b2914"/>`;
+  for(let r = 0; r < 2; r++) for(let i = 0; i < 6; i++) s += `<rect x="${178+i*104}" y="${126+r*132}" width="84" height="112" rx="${r ? 4 : 42}" fill="#a77a30" opacity=".75"/><ellipse cx="${220+i*104}" cy="${168+r*132}" rx="16" ry="18" fill="#e7c98a" opacity=".55"/>`;
+  return s + `<rect x="430" y="280" width="100" height="130" rx="50" fill="#1a1109"/>`;
+}
+function inside(){
+  return `<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Внутри храма"><rect width="960" height="540" fill="url(#in)"/>${SKY}
+   ${[0,1,2,3,4,5,6,7].map(i=>`<rect x="0" y="${i*60}" width="960" height="2" fill="#000" opacity=".25"/>`).join("")}
+   ${iconostasis()}<rect width="960" height="540" fill="url(#warm)"/>
+   <path d="M380 540 L450 410 H510 L580 540 Z" fill="#6e1f1a" opacity=".75"/>
+   ${[230,730].map(x=>`<path d="M${x} 60 v40" stroke="#c79a4a" stroke-width="2"/><ellipse cx="${x}" cy="108" rx="12" ry="9" fill="#b0382a"/><ellipse class="fl" cx="${x}" cy="100" rx="3" ry="6" fill="#ffcf6b"/>`).join("")}
+   <rect x="80" y="160" width="40" height="70" rx="20" fill="#e8c98f" opacity=".35"/><rect x="840" y="160" width="40" height="70" rx="20" fill="#e8c98f" opacity=".35"/></svg>`;
+}
+/* candle stand: old candles + the visitor's candle, which stays lit */
+function candle(mine, justLit){
+  const old = [[400,300],[440,290],[480,300],[520,292],[560,300],[420,318],[540,318]];
+  let s = `<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Подсвечник со свечами"><rect width="960" height="540" fill="url(#in)"/>${SKY}
+   <rect x="610" y="70" width="210" height="270" rx="6" fill="#a77a30" opacity=".6"/><rect x="630" y="90" width="170" height="230" fill="#6b4a1f" opacity=".7"/>
+   <ellipse cx="715" cy="170" rx="34" ry="40" fill="#e7c98a" opacity=".45"/><ellipse cx="700" cy="250" rx="50" ry="56" fill="#3a5a8a" opacity=".35"/>
+   <ellipse cx="480" cy="340" rx="230" ry="160" fill="url(#cg)" class="glow" opacity=".55"/>
+   <ellipse cx="480" cy="340" rx="170" ry="26" fill="#b8892f"/><ellipse cx="480" cy="334" rx="160" ry="20" fill="#d6a94a"/>
+   <rect x="468" y="360" width="24" height="150" fill="#a67a28"/><ellipse cx="480" cy="512" rx="80" ry="16" fill="#8a6420"/>`;
+  old.forEach(([x, y], i) => { s += `<rect x="${x-3}" y="${y}" width="6" height="${44-(i%3)*8}" fill="#efe0c2"/><ellipse class="fl" cx="${x}" cy="${y-8}" rx="5" ry="11" fill="#ffcf6b"/>`; });
+  if(mine) s += `<g><rect x="477" y="262" width="7" height="68" fill="#f7ecd5"/><ellipse cx="480" cy="250" rx="30" ry="34" fill="url(#cg)" class="glow"/><ellipse class="fl" cx="480" cy="250" rx="6.5" ry="14" fill="#ffe08a"/>${justLit ? `<circle cx="480" cy="250" r="6" fill="#fff8" ><animate attributeName="r" from="4" to="40" dur="1.2s" fill="freeze"/><animate attributeName="opacity" from=".8" to="0" dur="1.2s" fill="freeze"/></circle>` : ""}</g>`;
+  else s += `<rect x="900" y="420" width="40" height="70" rx="4" fill="#4a3420"/>${[0,1,2,3].map(i=>`<rect x="${906+i*8}" y="${400-i*2}" width="4" height="40" fill="#efe0c2"/>`).join("")}`;
+  return s + `</svg>`;
+}
+function work(){
+  // the batyushka at the icon, lighting a lampada (silhouette)
+  return `<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Батюшка зажигает лампаду"><rect width="960" height="540" fill="url(#in)"/>${SKY}
+   ${iconostasis()}<rect width="960" height="540" fill="#000" opacity=".25"/>
+   <path d="M600 210 v40" stroke="#c79a4a" stroke-width="2"/><ellipse cx="600" cy="258" rx="14" ry="10" fill="#b0382a"/><ellipse class="fl" cx="600" cy="249" rx="4" ry="8" fill="#ffcf6b"/>
+   <ellipse cx="600" cy="252" rx="60" ry="60" fill="url(#cg)" class="glow" opacity=".7"/>
+   <g fill="#0d0906"><circle cx="520" cy="250" r="26"/><path d="M500 262 q20 46 40 0 z"/><path d="M470 285 q50 -20 100 0 l22 255 h-144 z"/><path d="M560 300 q30 -20 40 -40 l8 6 q-10 26 -40 48 z"/></g></svg>`;
+}
+function donbox(){
+  return `<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ящик для пожертвований у входа"><rect width="960" height="540" fill="url(#in)"/>${SKY}
+   ${[0,1,2,3,4,5].map(r=>[0,1,2,3,4,5,6,7].map(c=>`<rect x="${560+c*48+(r%2)*24}" y="${70+r*30}" width="44" height="26" rx="3" fill="#7a7265" opacity="${r<2?.75:.35}"/>`).join("")).join("")}
+   <rect width="960" height="540" fill="url(#warm)"/>
+   <rect x="330" y="250" width="220" height="190" rx="10" fill="#5a3a1c"/><rect x="342" y="262" width="196" height="166" rx="6" fill="#6e4824"/>
+   <rect x="400" y="275" width="80" height="10" rx="5" fill="#120c07"/><path d="M440 320 v40 M425 335 h30" stroke="#c79a4a" stroke-width="5"/>
+   <rect x="310" y="440" width="260" height="16" fill="#3a2614"/><rect x="0" y="456" width="960" height="84" fill="#2a1d12"/></svg>`;
+}
+const SV = { front: () => outside("front"), left: () => outside("left"), back: () => outside("back"), right: () => outside("right"),
+  door, inside, candle: () => candle(LS.get("hram-serafim-candle", "") !== "", false), work, box: donbox, farewell: () => outside("front") };
+
+/* ---------- the walk ---------- */
+const STEPS = [["out", "Перед храмом"], ["in", "Внутри"], ["candle", "Свеча"], ["pray", "Молитва"], ["talk", "Беседа"], ["give", "Пожертвование"]];
+const STEP_OF = { front:"out", left:"out", back:"out", right:"out", door:"out", inside:"in", candle:"candle", pray:"pray", work:"talk", talk:"talk", box:"give", farewell:"give" };
+const ICO = { out:"🌲", in:"⛪", candle:"🕯", pray:"🙏", talk:"💬", give:"🪙" };
+const GO = { out:"front", in:"inside", candle:"candle", pray:"pray", talk:"talk", give:"box" };
+/* все места храма: каждая кнопка ведёт туда сразу, где стоим — обведено */
+function path(id){
+  const cur = STEP_OF[id], p = $("path"); p.innerHTML = "";
+  STEPS.forEach(([k, t]) => { const b = btn(ICO[k] + " " + t, () => k === "talk" ? talk() : go(GO[k]), true); if(k === cur){ b.classList.add("on"); b.setAttribute("aria-current", "step"); } p.appendChild(b); });
+}
+function show(id, svg){
+  const sc = $("scene");
+  const pic = PIC[id];
+  const lit = LS.get("hram-serafim-candle", "");
+  sc.innerHTML = (pic ? `<img src="${pic}" alt="" class="${id === "door" ? "come" : "fade"}">` : (svg || (SV[id] ? SV[id]() : outside("front"))).replace("<svg ", '<svg class="fade" ')) +
+    (pic ? "" : `<span class="soon">эскиз</span>`) +
+    (lit && id !== "candle" && id !== "front" && id !== "left" && id !== "back" && id !== "right" ? `<span class="mycandle">🕯 ваша свеча горит</span>` : "");
+}
+function btn(t, fn, o){ const b = document.createElement("button"); b.type = "button"; b.className = "btn" + (o ? " o" : ""); b.innerHTML = t; b.addEventListener("click", fn); return b; }
+function acts(list){ const a = $("acts"); a.innerHTML = ""; list.forEach(x => a.appendChild(btn(x[0], x[1], x[2]))); }
+function say(t, sm){ $("say").innerHTML = esc(t) + (sm ? `<small>${esc(sm)}</small>` : ""); }
+function extra(html){ $("extra").innerHTML = html || ""; }
+function top(){ try{ const r = $("scene").getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight*0.6) $("scene").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} }
+
+const SIDES = { front: "Вы стоите перед храмом. Тропинка ведёт к крыльцу, в окнах тёплый свет.",
+  left: "Левая сторона: длинная бревенчатая стена, маленькие окна, за храмом шумят берёзы.",
+  back: "Сзади, со стороны озера: глухая бревенчатая стена с маленьким окошком, над водой стелется туман.",
+  right: "Правая сторона: крыльцо, берёзы, в окнах тёплый свет, и храм отражается в озере." };
+const ORDER = ["front", "left", "back", "right"];
+function go(id){
+  clearInterval(prayT);
+  extra(""); path(id); show(id);
+  if(ORDER.includes(id)){
+    const i = ORDER.indexOf(id), next = ORDER[(i+1) % 4];
+    say(SIDES[id], id === "front" ? "Можно обойти храм вокруг или сразу войти." : "");
+    acts([[id === "right" ? "↻ К входу" : "↻ Обойти дальше", () => go(next), true], ["🚪 Подойти ко входу", () => go("door")]]);
+  } else if(id === "door"){
+    say("Крыльцо. За стеклом двери горят свечи, вас уже ждут.", "В православный храм входят тихо; кто хочет — перекрестится и поклонится.");
+    acts([["🚪 Войти", () => go("inside")]]);
+  } else if(id === "inside"){
+    say("Вы внутри. Пахнет воском и деревом. Впереди иконостас, горят лампады. Справа — подсвечник перед иконой Богородицы.", "Осмотритесь, сколько хотите. Батюшка где-то здесь — он чем-то занят.");
+    acts([]);
+  } else if(id === "candle"){
+    const lit = LS.get("hram-serafim-candle", "");
+    say(lit ? "Ваша свеча горит перед иконой. Она останется гореть, когда вы вернётесь." : "Перед иконой Богородицы стоит подсвечник, на нём уже горят свечи. Рядом лежат новые.",
+        lit ? "Можно постоять и помолиться — о себе, о близких, о тех, кого уже нет." : "Свечу ставят с молитвой: о здравии живых или об упокоении ушедших.");
+    const a = [];
+    if(!lit) a.push(["🕯 Поставить свечу", () => {
+      LS.set("hram-serafim-candle", String(Date.now()));
+      show("pray");
+      go2candleLit();
+    }]);
+    acts(a);
+  } else if(id === "pray"){
+    prayer();
+  } else if(id === "work"){
+    say("Батюшка стоит у иконы со свечой. Заметив вас, он улыбается и кивает.", "Он не торопит: можно подойти и заговорить.");
+    acts([]);
+  } else if(id === "box"){
+    donate();
+  } else if(id === "farewell"){
+    say("Вы вышли на крыльцо. Над озером тихо, свеча внутри горит.", "Приходите ещё — батюшка будет рад.");
+    acts([]);
+    extra(`<div class="acts"><a class="btn o" href="/nbn-zerkalo/nastavnik/">Другие наставники</a></div>`);
+  }
+  top();
+}
+function go2candleLit(){
+  say("Свеча загорелась. Она останется гореть — вернётесь, и она будет здесь.", "Постойте минуту в тишине.");
+  acts([]);
+}
+
+/* prayer: a quiet minute with the words of a prayer */
+const PRAYERS = {
+  otche: ["Отче наш", "Отче наш, Иже еси на небесех!\nДа святится имя Твое, да приидет Царствие Твое,\nда будет воля Твоя, яко на небеси и на земли.\nХлеб наш насущный даждь нам днесь;\nи остави нам долги наша, якоже и мы оставляем должником нашим;\nи не введи нас во искушение, но избави нас от лукаваго.\nАминь."],
+  bogoroditse: ["Богородице Дево, радуйся", "Богородице Дево, радуйся,\nОбрадованная Марие, Господь с Тобою;\nблагословенна Ты в женах\nи благословен плод чрева Твоего,\nяко Спаса родила еси душ наших."],
+  iisusova: ["Иисусова молитва", "Господи Иисусе Христе, Сыне Божий,\nпомилуй мя грешнаго."],
+  blizkie: ["О близких — своими словами", "Господи, сохрани и помилуй моих близких.\nДай им здоровья, мира в сердце и терпения.\nУпокой души тех, кто ушёл, и прости им всё.\nА меня научи любить их сильнее."]
+};
+let prayT = null;
+function prayer(){
+  clearInterval(prayT);
+  const k = LS.get("hram-serafim-prayer", "otche"), pr = PRAYERS[k] || PRAYERS.otche;
+  say("Тихая минута. Можно читать вслух или про себя, можно просто помолчать.", "Время идёт само, ничего нажимать не нужно.");
+  extra(`<div class="pray">
+    <select id="psel" aria-label="Молитва">${Object.entries(PRAYERS).map(([id, p]) => `<option value="${id}"${id === k ? " selected" : ""}>${esc(p[0])}</option>`).join("")}</select>
+    <p class="ptext" id="ptext">${esc(pr[1])}</p>
+    <svg class="ring" viewBox="0 0 84 84" aria-label="Осталось секунд"><circle cx="42" cy="42" r="36" fill="none" stroke="#3c3022" stroke-width="6"/><circle id="arc" cx="42" cy="42" r="36" fill="none" stroke="#e8a33a" stroke-width="6" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><text class="t" id="sec" x="42" y="49" text-anchor="middle">60</text></svg>
+  </div>`);
+  $("psel").addEventListener("change", e => { LS.set("hram-serafim-prayer", e.target.value); $("ptext").textContent = PRAYERS[e.target.value][1]; });
+  let left = 60;
+  const done = () => { clearInterval(prayT); $("sec").textContent = "✓"; say("Аминь. Минута прошла — можно идти дальше или остаться ещё.");
+    acts([["↻ Ещё минуту", () => prayer()]]); };
+  prayT = setInterval(() => { left--; if(!$("sec")){ clearInterval(prayT); return; } $("sec").textContent = left; $("arc").setAttribute("stroke-dashoffset", String(226.2*(60-left)/60)); if(left <= 0) done(); }, 1000);
+  acts([["Закончить", () => done(), true]]);
+}
+
+/* talk: our spiritual mentor, father Seraphim (the same conversation as on /nbn-zerkalo/nastavnik/) */
+let hist = [];
+try{ hist = JSON.parse(sessionStorage.getItem("hram-serafim-hist") || "[]"); if(!Array.isArray(hist)) hist = []; }catch(e){ hist = []; }
+const NAME = () => LS.get("sf-nast-name", "");
+const HI = "Радость моя, мир вам! Я отец Серафим. Рад, что вы зашли. О чём хотите поговорить?";
+let AUD = null;
+async function voice(text, b){
+  try{ if(AUD){ AUD.pause(); AUD = null; } b.textContent = "⏳ готовлю голос…";
+    const r = await fetch("/api/tts", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({text, id:"orthodox", lang:"ru"})});
+    if(!r.ok){ let why = ""; try{ const e = await r.json(); why = e.text || ""; }catch(err){} b.textContent = why ? "голос сейчас недоступен" : "голос сейчас недоступен"; b.title = why; return; }
+    const u = URL.createObjectURL(await r.blob()); const pv = $("por"); if(pv) pv.pause(); AUD = new Audio(u); AUD.onended = () => { b.textContent = "🔊 Послушать"; URL.revokeObjectURL(u); };
+    b.textContent = "🔊 говорит…"; await AUD.play();
+  }catch(e){ b.textContent = "голос сейчас недоступен"; }
+}
+function addMsg(role, text, cls){
+  const log = $("log"); if(!log) return null;
+  const d = document.createElement("div"); d.className = "msg " + (role === "user" ? "u" : "a") + (cls ? " " + cls : ""); d.textContent = text;
+  if(role === "assistant" && !cls){ const v = document.createElement("button"); v.type = "button"; v.className = "vo"; v.textContent = "🔊 Послушать"; v.addEventListener("click", () => voice(text, v)); d.appendChild(document.createElement("br")); d.appendChild(v); }
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+async function send(q){
+  q = String(q || "").trim(); if(!q) return;
+  const ta = $("q"), sb = $("qs"); if(ta) ta.value = "";
+  hist.push({role:"user", content:q}); addMsg("user", q);
+  const w = addMsg("assistant", "Батюшка задумался…", "w"); if(sb) sb.disabled = true;
+  let t = "";
+  try{
+    const r = await fetch("/api/nastavnik", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({who:"orthodox", lang:"ru", name:NAME(), messages: hist.slice(-16)})});
+    const d = await r.json().catch(() => ({}));
+    t = d.text || "Не получилось ответить. Попробуйте ещё раз.";
+    if(d.name) LS.set("sf-nast-name", d.name);
+    if(!d.error) hist.push({role:"assistant", content:t}); else hist.pop();
+  }catch(e){ t = "Связь прервалась. Попробуйте ещё раз чуть позже."; hist.pop(); }
+  if(w) w.remove(); addMsg("assistant", t);
+  try{ sessionStorage.setItem("hram-serafim-hist", JSON.stringify(hist.slice(-30))); }catch(e){}
+  if(sb) sb.disabled = false;
+}
+function talk(){
+  clearInterval(prayT); path("talk"); show("talk");
+  say("Вы подошли к батюшке. Он закрывает книгу и поворачивается к вам.", "Спрашивайте о чём угодно: о вере, о жизни, о том, что на душе.");
+  extra(`<div class="talk" style="margin-top:12px"><video class="por" id="por" src="/nbn-zerkalo/media/nastavnik/orthodox-privet.mp4" poster="/nbn-zerkalo/img/nastavnik/orthodox-privet.webp" width="600" height="800" playsinline controls preload="metadata" aria-label="Отец Серафим здоровается с вами"></video>
+   <div style="min-width:0"><div class="log" id="log"></div>
+    <div class="ask"><textarea id="q" rows="2" placeholder="Напишите батюшке…" aria-label="Ваш вопрос"></textarea><button class="btn" id="qs" type="button">Спросить</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="small" style="margin:8px 0 0">Беседа та же, что на странице <a href="/nbn-zerkalo/nastavnik/">Духовные наставники</a>: бесплатно несколько ответов в день.</p></div></div>`);
+  addMsg("assistant", HI);
+  if(!hist.length) $("por").play().catch(() => {});
+  hist.forEach(m => addMsg(m.role, m.content));
+  ["Как правильно ставить свечу?", "Как молиться, если не знаешь молитв?", "Мне тяжело на душе", "Зачем ходить в храм?"].forEach(c => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.addEventListener("click", () => send(c)); $("chips").appendChild(b); });
+  $("qs").addEventListener("click", () => send($("q").value));
+  $("q").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send($("q").value); } });
+  acts([]);
+  top();
+}
+
+/* donation: amounts, a name on a stone, payment soon (Studio Factura) */
+function donate(){
+  path("box"); show("box");
+  say("У выхода стоит деревянный ящик для пожертвований. Над ним в стене — камни с именами тех, кто помог.", "Оставить что-то необязательно. Можно просто поблагодарить и уйти.");
+  const nm = LS.get("hram-serafim-stone", "") || NAME();
+  extra(`<div style="margin-top:6px">
+    <div class="sums" id="sums">${[1,5,10].map(v => `<button type="button" data-v="${v}">€${v}</button>`).join("")}</div>
+    <label class="field"><span class="small">Имя на камне (как хотите, чтобы его прочли)</span><input id="sname" maxlength="40" value="${esc(nm)}" placeholder="например, Мария из Вильнюса"></label>
+    <div class="stone" id="stone"><span id="stxt">${esc(nm || "Ваше имя")}</span><small>так будет выглядеть ваш камень в стене нового храма</small></div>
+    <div class="acts"><a class="btn" id="give" href="https://buy.stripe.com/6oUbJ08pz2PD4tN6MfeUU0f" target="_blank" rel="noopener">Пожертвовать</a></div>
+    <div class="note" id="gnote" hidden>Оплата проходит через Studio Factura (Stripe), сумму вы выбираете на странице оплаты, НДС включён. Чтобы ваше имя появилось на камне, напишите его в письме на partners@studiofactura.com или укажите ту же почту, что при оплате.</div>
+    <p class="small" style="margin:12px 0 0">Куда пойдут деньги — через Studio Factura:</p>
+    <ul class="goes small"><li>бесплатные беседы с наставником для тех, кому сейчас не на что;</li><li>строительство новых храмов — у каждого наставника свой;</li><li>содержание этого храма и новые возможности в нём.</li></ul></div>`);
+  let sum = 0;
+  $("sums").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; sum = +b.dataset.v; [...$("sums").children].forEach(x => x.classList.toggle("on", x === b)); $("give").textContent = "Пожертвовать €" + sum; });
+  $("sname").addEventListener("input", e => { const v = e.target.value.trim(); $("stxt").textContent = v || "Ваше имя"; LS.set("hram-serafim-stone", v); });
+  $("give").addEventListener("click", () => { $("gnote").hidden = false; });
+  acts([["🙏 Поблагодарить и уйти", () => go("farewell")]]);
+  top();
+}
+
+if(/[?&](thankyou|spasibo)\b/.test(location.search)){go("box");setTimeout(()=>say("💛 Спасибо! Ваше пожертвование получено — Господь да хранит вас.","Батюшка зажигает свечу за вас. Напишите имя для камня на partners@studiofactura.com."),300);}else go("front");
+})();
+</script>
+
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

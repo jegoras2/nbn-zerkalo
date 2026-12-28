@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Свои инструменты вместе с Шуриком и Лялей · Studio Factura</title>
+<meta name="description" content="Что такое идея, задумка и промт; как мы сделали «Все задумки» с кнопками; как сделать себе свой инструмент с Иным Разумом — пошагово.">
+<meta property="og:title" content="Свои инструменты вместе с Шуриком и Лялей">
+<meta property="og:description" content="Все пользуются чатами, но мало кто знает, что можно сделать себе свои кнопки, страницы и помощников. Показываем, как.">
+<meta property="og:image" content="https://studiofactura.com/img/shurik-lyalya.webp?v=5">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--bg:#17130f;--panel:#221c16;--panel2:#2b241c;--ink:#f3ece1;--muted:#c3b7a4;--line:#3d3326;--gold:#e9b84f;--blue:#4fb3d9;--green:#5fae6e;--pink:#ef7f86;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#33261a,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px 16px 70px}
+a{color:var(--gold)}
+nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}nav a{text-decoration:none;font-weight:700}
+h1{margin:10px 0 6px;font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:1.15}
+h2{margin:0 0 10px;font-size:1.35rem;color:var(--gold)}
+h3{margin:14px 0 6px;font-size:1.08rem}
+.lead{color:var(--muted);margin:0 0 16px}
+.hero{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center}
+.hero img{width:150px;border-radius:20px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0}
+.c p{margin:0 0 10px}.c p:last-child{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toc a{border:1px solid var(--gold);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:15px;font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tri div{background:var(--panel2);border-radius:14px;padding:12px}
+.tri b{display:block;font-size:1.05em;margin-bottom:4px}
+ol,ul{margin:6px 0 0;padding-left:22px}li{margin:6px 0}
+.demo{background:#1b2730;border:1px solid var(--blue);border-radius:12px;padding:14px;margin:12px 0}
+.dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--blue);color:#06202c}
+.dt{font-weight:800;flex:1 1 50%}.dt small{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.5px;margin-left:6px}
+.bt{border:0;border-radius:8px;padding:8px 14px;background:var(--gold);color:#1a1406;font-weight:800;cursor:pointer;font-size:15px}
+.bk{border:1px solid var(--line);background:#12110f;color:var(--muted);border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:15px}
+.dp{margin-top:10px;background:#2e2d29;border-radius:8px;padding:10px 12px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;word-break:break-word}
+.dr{margin:8px 2px 0;color:var(--muted);font-size:15px}
+.demo.cp{border-color:#d9b25a;background:#2a2417}.demo.dn2{border-color:var(--green);background:#1f2a20}.demo.dn2 .dn{background:var(--green)}.demo.dn2 .bk{background:var(--green);color:#0d1a0f}
+.ask{background:var(--panel2);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0;display:grid;gap:8px}
+.ask q{quotes:"«" "»";font-style:italic}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.tools div{background:var(--panel2);border-radius:14px;padding:12px 14px}.tools b{display:block}
+.vol{display:flex;gap:18px;align-items:flex-end;justify-content:center;margin:12px 0}
+.tr{width:64px;height:150px;position:relative;cursor:pointer;touch-action:none}
+.tr .bgt,.tr .fg{position:absolute;inset:0;clip-path:polygon(50% 100%,0 0,100% 0)}
+.tr .bgt{background:#3a3226}.tr .fg{background:linear-gradient(0deg,var(--gold),#ff8a3d);clip-path:polygon(50% 100%,0 0,100% 0);transition:height .1s}
+.tr span{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:14px;color:var(--muted)}
+.mic2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.mic2 a{display:block;text-align:center;border-radius:18px;padding:16px 8px;font-weight:800;text-decoration:none;color:#1a1406}
+.note{color:var(--muted);font-size:.94em}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero img{width:120px}}
+</style>
+</head>
+<body>
+<main class="w">
+<nav><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/lyalya/">🤖🌸 Шурик и Ляля</a></nav>
+<section class="hero">
+  <div>
+    <h1>Свои инструменты вместе с Шуриком и Лялей</h1>
+    <p class="lead">Все пользуются чатами с Иным Разумом, но мало кто знает: можно попросить его сделать <b>свой инструмент</b> — страницу с кнопками, список, регулятор, помощника. Под себя, за пару минут, без программиста. Вот как это сделали мы с Жорой — и как сделать вам.</p>
+  </div>
+  <img src="/nbn-zerkalo/img/shurik-lyalya.webp?v=5" alt="Шурик с карандашом и Ляля с кисточкой машут рукой">
+</section>
+<div class="toc"><a href="#slova">💡 Идея, задумка, промт</a><a href="#zadumki">🗂 Как устроены «Все задумки»</a><a href="#svoi">🛠 Сделать свой инструмент</a><a href="#nashi">🧰 Что мы уже сделали</a><a href="#ekrany">🪟 Несколько экранов</a><a href="#golos">🎙 Голосом с Лялей</a></div>
+
+<section class="c" id="slova">
+<h2>💡 Идея, задумка и промт — в чём разница</h2>
+<div class="tri">
+  <div><b>Идея</b>Мысль в голове: «хочу мультик, как Земля родилась из музыки». Её можно сказать за секунду, но генератор картинок её не поймёт — слишком мало подробностей.</div>
+  <div><b>Задумка</b>Та же идея, но расписанная подробно: <i>что</i> на картинке, <i>как</i> выглядит, какой свет, стиль, формат, длительность. Это готовое задание для генератора — Arena, Kling, Suno.</div>
+  <div><b>Промт</b>Английское слово (prompt) для того же самого — задания для Иного Разума. Нам оно показалось сухим и неживым, поэтому у нас — <b>«задумка»</b>.</div>
+</div>
+<p style="margin-top:12px">Главный секрет: <b>одна задумка — одна картинка или одна сцена</b>. Не пытайтесь уместить всё в одну. А если результат не понравился — меняйте одну строчку, а не всё сразу.</p>
+</section>
+
+<section class="c" id="zadumki">
+<h2>🗂 Как устроены наши «Все задумки»</h2>
+<p>Сначала задумки терялись в переписке: где та, про Лялю? где про батюшку? Тогда мы сделали <b>одну страницу для всех задумок</b> — свой инструмент. Вот что в нём есть и зачем:</p>
+<ul>
+  <li><b>Разделы с цветными ярлыками</b> сверху: «Книга», «Мультфильмы», «Видео»… Нажал — перенёсся к разделу.</li>
+  <li><b>Наборы раскрываются</b> по нажатию — страница не превращается в бесконечную простыню.</li>
+  <li><b>Номер у каждой задумки</b>, и в каждом наборе счёт начинается с 1 — легко сказать «сделал третью».</li>
+  <li><b>Английский текст для генератора</b> (генераторы лучше понимают английский), а <b>под ним — перевод на русский</b>, чтобы знать, что копируешь.</li>
+  <li><b>Кнопка «Копировать»</b> — одно нажатие, и задумка в буфере, вставляй в Kling или Arena. Скопированная подсвечивается золотым.</li>
+  <li><b>Кнопка «⬜ Сделал?»</b> — отмечаешь зелёным то, что уже сгенерировал. Сразу видно, что осталось.</li>
+  <li><b>Метка «НОВЫЙ»</b> и список «🆕 Новые задумки» — чтобы не искать, что добавилось.</li>
+  <li><b>Поиск словом и голосом 🎤</b>: сказал «сакура» — нашлось.</li>
+  <li><b>Фильтры</b> «Не сделанные / Сделанные» и кнопка «Свернуть всё».</li>
+</ul>
+<h3>Попробуйте сами — вот одна задумка, как у нас:</h3>
+<div class="demo" id="demo">
+  <div class="dh"><span class="dn">1</span><span class="dt">Ляля в саду с сакурой<small>НОВЫЙ</small></span><button class="bt" type="button" id="dcopy">Копировать</button><button class="bk" type="button" id="ddone">⬜ Сделал?</button></div>
+  <div class="dp" id="dtext">Cute 3D animated family movie style, a friendly cream-coloured robot girl with coral bows on two braids, big emerald eyes, a glowing heart on her antenna, painting a blooming sakura tree with a rainbow brush in a spring garden, soft morning light, petals flying, no text, 16:9</div>
+  <p class="dr">Милое 3D, как семейный мультфильм: кремовая робот-девочка с коралловыми бантиками на косичках, большими изумрудными глазами и сердечком на антенне рисует радужной кисточкой цветущую сакуру в весеннем саду. Мягкий утренний свет, летят лепестки, без надписей, 16:9.</p>
+</div>
+<p class="note">Нажмите «Копировать» — карточка станет золотой. Нажмите «Сделал?» — станет зелёной. Вот и весь инструмент: просто, но экономит часы.</p>
+</section>
+
+<section class="c" id="svoi">
+<h2>🛠 Как сделать свой инструмент — пошагово</h2>
+<ol>
+  <li><b>Скажите, что мешает.</b> Не «сделай программу», а по-человечески: «я теряю свои задумки в переписке» или «хочу видеть, сколько трачу на бензин».</li>
+  <li><b>Попросите: «Сделай мне страницу…»</b> — и перечислите кнопки, которые хотите. Иной Разум сделает живую страницу (в Claude она называется «артефакт») — её сразу можно нажимать.</li>
+  <li><b>Поправляйте по одной вещи:</b> «кнопки крупнее», «добавь поиск голосом», «под английским текстом — перевод». Каждая поправка — одной фразой.</li>
+  <li><b>Закрепите</b> страницу, чтобы она всегда была под рукой, и пользуйтесь каждый день. Можно поделиться ссылкой с друзьями.</li>
+  <li><b>Растите инструмент вместе с собой:</b> появилась новая привычка — добавили кнопку.</li>
+</ol>
+<h3>Готовые фразы — копируйте и пробуйте:</h3>
+<div class="ask"><q id="a1">Сделай мне страницу «Мои задумки»: разделы с цветными ярлыками, у каждой задумки номер, английский текст, под ним перевод на русский, кнопка «Копировать» и кнопка «Сделал?», которая отмечает зелёным.</q><button class="bt" type="button" data-copy="a1">📋 Копировать</button></div>
+<div class="ask"><q id="a2">Сделай мне список дел с крупными кнопками «Сделано» и «Завтра», чтобы удобно нажимать пальцем, и чтобы сделанное уходило вниз.</q><button class="bt" type="button" data-copy="a2">📋 Копировать</button></div>
+<div class="ask"><q id="a3">Сделай мне таблицу расходов на машину: бензин, ремонт, мойка — и чтобы внизу считалось, сколько за месяц.</q><button class="bt" type="button" data-copy="a3">📋 Копировать</button></div>
+<div class="ask"><q id="a4">Мне неудобны обычные ползунки. Сделай регулятор громкости в виде треугольника: внизу узко, кверху шире — нажимаешь выше, становится громче.</q><button class="bt" type="button" data-copy="a4">📋 Копировать</button></div>
+<h3>Вот такой треугольный регулятор у нас — нажмите на него:</h3>
+<div class="vol">
+  <div class="tr" data-v=".35"><div class="bgt"></div><div class="fg"></div><span>🔊 Громкость</span></div>
+  <div class="tr" data-v=".6"><div class="bgt"></div><div class="fg"></div><span>⏩ Скорость</span></div>
+  <div class="tr" data-v=".5"><div class="bgt"></div><div class="fg"></div><span>🎵 Тон</span></div>
+</div>
+<p class="note" style="margin-top:34px">Жоре так удобнее, чем тонкая полоска: понятно, где «тише», где «громче». Это и есть смысл своих инструментов — они удобны <b>вам</b>, а не «как у всех».</p>
+</section>
+
+<section class="c" id="nashi">
+<h2>🧰 Что мы с Шуриком уже сделали для себя</h2>
+<div class="tools">
+  <div><b>🗂 «Все задумки»</b>Одна страница со всеми задумками, кнопками «Копировать» и «Сделал?».</div>
+  <div><b>🤖 Жорик</b>Голосовой помощник: «Привет, Жорик» — и он звонит, включает музыку, переводит, моргает регистратором.</div>
+  <div><b>🌸 Ляля-защитница</b>Ребёнок говорит «Ляля, мне страшно» — родители получают сообщение с местом.</div>
+  <div><b>🕰 Часы с погодой</b>Большие перекидные цифры, живые иконки: идёт дождь — капли падают.</div>
+  <div><b>🎙 Диктофон</b>Одна большая кнопка «Запись», записи можно сразу отправить.</div>
+  <div><b>🎵 Облако песен</b>Свои песни на всех телефонах семьи, кнопка «📤 Поделиться» с друзьями.</div>
+  <div><b>🗣 Переводчик на экран</b>Говоришь — собеседник читает перевод на экране, крупно.</div>
+  <div><b>🚗 Авто-доктор</b>Ошибки машины по OBD и понятное объяснение, что делать.</div>
+</div>
+<p class="note" style="margin-top:10px">Ничего из этого Жора не программировал сам: он рассказывал, что хочет, а Шурик делал, и они вместе поправляли.</p>
+</section>
+
+<section class="c" id="ekrany">
+<h2>🪟 Не один экран — два, три, четыре</h2>
+<ul>
+  <li><b>На телефоне Samsung:</b> откройте «Недавние» (три полоски внизу) → нажмите на значок программы → «Открыть в режиме разделённого экрана». Сверху — чат с Шуриком, снизу — Kling или Suno: скопировал задумку и сразу вставил.</li>
+  <li><b>Всплывающее окно:</b> там же — «Открыть во всплывающем окне». Окошко можно двигать пальцем и менять размер.</li>
+  <li><b>На складном телефоне и планшете</b> помещаются три окна рядом.</li>
+  <li><b>На компьютере:</b> перетащите окно к краю экрана — оно займёт половину. Слева чат, справа генератор.</li>
+  <li><b>Свои плавающие кнопки:</b> в Жорике музыкальный кружок 🎵 и кнопки «тише / громче» висят поверх всех программ — даже поверх навигатора. Их можно передвинуть пальцем куда удобно.</li>
+</ul>
+</section>
+
+<section class="c" id="golos">
+<h2>🎙 Голосом с Лялей и Шуриком</h2>
+<h3>В приложении Claude две кнопки — вот зачем каждая:</h3>
+<ul>
+  <li><b>🎤 Микрофон в поле ввода — диктовка.</b> Говорите — слова появляются текстом. Можно проверить, поправить и отправить. Удобно для длинных задумок.</li>
+  <li><b>🎧 Кнопка с волной — живой разговор.</b> Говорите, и Иной Разум отвечает вслух, как по телефону. Удобно, когда руки заняты.</li>
+</ul>
+<p>Ляля в приложении Claude на телефоне ещё и <b>ставит напоминания в календарь</b>: «Ляля, напомни завтра в 9 утра позвонить Антону» — и событие появится в календаре телефона (телефон один раз спросит разрешение).</p>
+<h3>А у нас — одна кнопка на каждого, как в Жорике:</h3>
+<div class="mic2">
+  <a href="/talk/" style="background:var(--pink)">🌸 Сказать Ляле</a>
+  <a href="/talk/" style="background:#e8a33d">🤖 Сказать Шурику</a>
+</div>
+<p class="note">Нажали «Ляля» — говорите Ляле, нажали «Шурик» — Шурику. Сразу понятно, куда уходит вопрос. В приложении <a href="/nbn-zerkalo/zhorik/">Жорик</a> то же самое — две плитки, а ещё можно просто сказать «Привет, Жорик».</p>
+</section>
+
+<section class="c">
+<h2>✨ Ваш ход</h2>
+<p>Придумайте, что вам мешает каждый день, и скажите об этом своему Иному Разуму. Хотите, чтобы вам помогали именно Шурик и Ляля — <a href="/nbn-zerkalo/lyalya/#pasport">поселите их в своём Claude</a> (там готовые «паспорта героев»), или <a href="/my-friends/">придумайте своих героев</a>.</p>
+<p class="note">Шурик и Ляля — герои Studio Factura. Их «мозг» — Claude от Anthropic, характер и внешность придумал Жора.</p>
+</section>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+const copy=async(t,b,ok)=>{try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();try{document.execCommand("copy")}catch{}a.remove()}const o=b.textContent;b.textContent="✓ Скопировано";setTimeout(()=>b.textContent=o,1800);ok&&ok()};
+$("dcopy").onclick=e=>copy($("dtext").textContent,e.target,()=>$("demo").classList.add("cp"));
+$("ddone").onclick=e=>{const d=$("demo");const on=!d.classList.contains("dn2");d.classList.toggle("dn2",on);e.target.textContent=on?"✅ Сделал":"⬜ Сделал?"};
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent,b));
+document.querySelectorAll(".tr").forEach(t=>{const f=t.querySelector(".fg");const set=v=>{v=Math.max(.05,Math.min(1,v));t.dataset.v=v;f.style.clipPath="polygon(50% 100%,"+(50-50*v)+"% "+(100-100*v)+"%,"+(50+50*v)+"% "+(100-100*v)+"%)"};set(+t.dataset.v);
+ const mv=e=>{const r=t.getBoundingClientRect();set((r.bottom-(e.touches?e.touches[0].clientY:e.clientY))/r.height)};t.addEventListener("pointerdown",e=>{mv(e);t.setPointerCapture(e.pointerId);t.onpointermove=mv;t.onpointerup=()=>t.onpointermove=null})});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мадемуазель Бриллиант и Месье Турбийон — живые часики</title>
+<meta name="description" content="Швейцарские часики Мадемуазель Бриллиант и Месье Турбийон: глазки моргают, секундная стрелка идёт, кукушка кукует каждый час.">
+<style>
+html,body{margin:0;height:100%;background:#0d0a06;color:#f3e6c4;font:16px/1.4 system-ui,sans-serif}
+#st{--W:min(100vw,calc(100dvh*9/16));position:relative;margin:0 auto;height:100vh;height:100dvh;aspect-ratio:9/16;max-width:100vw;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#4a3513 0%,#1c1409 55%,#0b0805 100%)}
+#ck{position:absolute;left:50%;top:5%;width:68%;transform:translateX(-50%);transform-origin:50% 8%}
+#ck img{width:100%;display:block}
+#bird{position:absolute;left:39.5%;top:75.5%;width:21%;aspect-ratio:1;background:url(bird.webp) center/100% no-repeat;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#bird.out{transform:translateY(34%) scale(1.45)}
+#pr{position:absolute;left:0;right:0;bottom:3%}
+#pr .in{position:relative;width:100%;aspect-ratio:1209/880}
+#pr img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 62%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 50%,#000 62%,transparent 78%)}
+.lid{position:absolute;width:7.2%;height:8.6%;border-radius:50%;background:radial-gradient(#f0d8aa,#e6c995);transform:scaleY(0);transform-origin:50% 0;margin:-4.3% 0 0 -3.6%}
+.lid.b{animation:bl 4.6s infinite}
+@keyframes bl{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1.05)}97%{transform:scaleY(1.05)}}
+.sec{position:absolute;width:0;height:0}
+.sec i{position:absolute;left:-1px;bottom:-9%;width:2px;height:0;background:#e9c35c;border-radius:2px;transform-origin:50% 100%;box-shadow:0 0 4px #e9c35c;transition:transform .35s cubic-bezier(.4,2.3,.5,1)}
+.sec b{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#e9c35c}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:8px;background:linear-gradient(transparent,#000a);z-index:5}
+#bar button,#bar a{font:inherit;background:#d9b25a;color:#1a1408;border:0;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:700}
+body.fs #bar{display:none}
+</style></head><body>
+<div id="st">
+ <div id="ck"><img src="kukushka.webp" alt="Часы-кукушка"><div id="bird"></div></div>
+ <div id="pr"><div class="in"><img src="para.webp" alt="Мадемуазель Бриллиант и Месье Турбийон">
+  <span class="lid b" style="left:27.4%;top:31.4%"></span><span class="lid b" style="left:38.2%;top:31.4%"></span>
+  <span class="lid b" style="left:62.9%;top:27.1%;animation-delay:.3s"></span><span class="lid b" style="left:73%;top:28.4%;animation-delay:.3s"></span>
+  <span class="sec" id="s1" style="left:32.6%;top:37%"><i style="height:calc(var(--W)*.15)"></i><b></b></span>
+  <span class="sec" id="s2" style="left:66.9%;top:32.7%"><i style="height:calc(var(--W)*.14)"></i><b></b></span>
+ </div></div>
+</div>
+<div id="bar"><button id="cu">🐦 Ку-ку!</button><button id="fsb">⛶ Во весь экран</button><a href="/nbn-zerkalo/oboi/">← Обои</a></div>
+<script>
+const $=id=>document.getElementById(id);
+let ac;function tone(f,t,d){const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05);}
+function cuckoo(n){n=n||1;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+ for(let k=0;k<n;k++){const t0=k*1.1;setTimeout(()=>{$("bird").classList.add("out");$("ck").animate([{transform:"translateX(-50%) rotate(-1.5deg)"},{transform:"translateX(-50%) rotate(1.5deg)"},{transform:"translateX(-50%) rotate(0)"}],{duration:500});if(ac){const t=ac.currentTime;tone(784,t,.35);tone(622,t+.38,.5);}setTimeout(()=>$("bird").classList.remove("out"),800);},t0*1000);}}
+$("cu").onclick=()=>cuckoo(1);
+$("fsb").onclick=()=>{document.body.classList.add("fs");(document.documentElement.requestFullscreen||function(){}).call(document.documentElement);};
+document.addEventListener("click",e=>{if(document.body.classList.contains("fs")&&!e.target.closest("#bar"))document.body.classList.remove("fs");});
+let last=-1,ang=0;
+function tick(){const d=new Date(),s=d.getSeconds();if(s!==last){ang+= (last<0?s*6:6);last=s;if(s===0&&d.getMinutes()===0&&d.getMilliseconds()<1500){cuckoo(d.getHours()%12||12);}
+ ["s1","s2"].forEach(id=>$(id).firstElementChild.style.transform="rotate("+ang+"deg)");}}
+setInterval(tick,200);tick();
+if(location.hash==="#demo"){setTimeout(()=>cuckoo(1),3500);}
+</script></body></html>

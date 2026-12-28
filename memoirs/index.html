@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная мемуаров — Studio Factura</title>
+<meta name="description" content="Расскажите свою жизнь голосом — Жорик или Шурик запишут каждое слово. Текст и голос останутся внукам, в семейном Дереве жизни. Закрыто: только по семейной ссылке.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Вселенная мемуаров — расскажите, пока есть кому рассказать">
+<meta property="og:description" content="Бабушки и дедушки надиктовывают воспоминания голосом. Внуки слышат их голос и истории.">
+<meta property="og:image" content="https://studiofactura.com/img/memoirs/memoirs-card.webp">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{--bg:#14100b;--panel:#1f1912;--panel2:#2a2117;--ink:#fffaf0;--muted:#eadfcb;--line:#4a3c28;--gold:#f4cf6a;--gold2:#ffe39a;--red:#ff6b5e;--leaf:#9fdc7a;--f-d:"Lora",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(110% 55% at 50% 0%,#3f2f17,var(--bg) 62%) fixed;background-color:var(--bg);color:var(--ink);font:20px/1.6 var(--f-b);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding-block:14px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:26px}
+.top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+header{text-align:center;display:grid;gap:12px;justify-items:center;padding-top:10px}
+.eye{margin:0;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;color:var(--gold)}
+h1{margin:0;font:700 clamp(2.3rem,8vw,3.9rem)/1.08 var(--f-d);text-wrap:balance}
+.big{margin:0;font:italic 500 clamp(1.35rem,4vw,1.8rem)/1.4 var(--f-d);color:var(--gold2);max-width:36ch;text-wrap:balance}
+.lead{margin:0;max-width:58ch;color:var(--muted)}
+.hero{width:100%;max-width:760px;border-radius:22px;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.why div{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:4px}
+.why b{font:700 1.25rem/1.3 var(--f-d);color:var(--gold2)}
+.why span{color:var(--muted)}
+.panel{border:2px solid var(--line);border-radius:24px;background:var(--panel);padding:20px;display:grid;gap:16px;min-width:0}
+.panel h2{margin:0;font:700 clamp(1.5rem,4.6vw,1.9rem)/1.25 var(--f-d);display:flex;gap:12px;align-items:center}
+.num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#1a1406;font:900 1.4rem var(--f-b);display:grid;place-items:center}
+.note{color:var(--muted);margin:0}
+.small{font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:60px;border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:900 1.1rem/1.2 var(--f-b);padding:14px 26px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.o{background:transparent;color:var(--ink);border:3px solid var(--gold)}
+.btn.r{background:transparent;color:#ffb3aa;border:3px solid #ff8a7d88}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.row>.btn{flex:1 1 200px}
+/* кто слушает */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.who button{border:3px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:22px;padding:14px 10px;display:grid;justify-items:center;gap:8px;cursor:pointer;font:900 1.25rem var(--f-b);min-width:0}
+.who button img{width:min(130px,32vw);height:min(130px,32vw);border-radius:50%;object-fit:cover;display:block}
+.who button small{font:700 .95rem/1.35 var(--f-b);color:var(--muted)}
+.who button[aria-pressed=true]{border-color:var(--gold);background:#3a2c15;box-shadow:0 0 0 3px #f4cf6a44}
+.say{display:flex;gap:14px;align-items:flex-start}
+.say img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover}
+.bubble{position:relative;flex:1;min-width:0;background:#fff8e8;color:#2a2114;border-radius:20px;padding:14px 18px;font:600 1.15rem/1.5 var(--f-d)}
+.bubble::before{content:"";position:absolute;left:-10px;top:22px;border:10px solid transparent;border-left:0;border-right-color:#fff8e8}
+/* вопросы */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.qs button{border:3px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:18px;padding:14px 16px;text-align:left;font:800 1.12rem/1.35 var(--f-b);cursor:pointer;min-height:64px}
+.qs button[aria-pressed=true]{border-color:var(--gold);background:#3a2c15}
+label.f{display:grid;gap:6px;font-weight:900}
+input[type=text],input[type=date],select,textarea{width:100%;font:700 1.1rem/1.5 var(--f-b);color:var(--ink);background:#0d0a07;border:3px solid var(--line);border-radius:16px;padding:14px 16px;min-height:60px}
+textarea{min-height:220px;font:500 1.2rem/1.65 var(--f-d);resize:vertical}
+/* большая кнопка записи */
+.recwrap{display:grid;justify-items:center;gap:14px;text-align:center}
+.mic{width:min(300px,78vw);aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 50% 38%,#ffe39a,#f4cf6a 55%,#c98d22);color:#1a1406;font:900 clamp(1.4rem,6vw,1.8rem)/1.2 var(--f-b);cursor:pointer;box-shadow:0 14px 40px #0008,0 0 0 10px #f4cf6a22;display:grid;place-items:center;align-content:center;gap:6px;padding:20px}
+.mic span{font-size:3.6rem;line-height:1}
+.mic.on{background:radial-gradient(circle at 50% 38%,#ffb3a8,#ff6b5e 55%,#b8352a);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+.mic.pause{background:radial-gradient(circle at 50% 38%,#e8e2d6,#bdb3a2 60%,#7d7363);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 14px 40px #0008,0 0 0 10px #ff6b5e33}50%{box-shadow:0 14px 40px #0008,0 0 0 26px #ff6b5e18}}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.state{font:900 1.2rem var(--f-b);color:var(--gold2);margin:0;min-height:1.6em}
+.clock{font:900 2rem var(--f-b);letter-spacing:.06em;margin:0}
+.live{width:100%;min-height:160px;max-height:50vh;overflow:auto;text-align:left;background:#fff8e8;color:#241b10;border-radius:18px;padding:16px 18px;font:500 1.25rem/1.65 var(--f-d);white-space:pre-wrap;overflow-wrap:anywhere}
+.live i{color:#8a6d3a}
+.live:empty::before{content:attr(data-empty);color:#8a7a60;font-style:italic}
+.warn{background:#3a1d17;border:2px solid #ff8a7d88;border-radius:16px;padding:12px 16px;margin:0;color:#ffe1dc}
+.ok{background:#1d2c17;border:2px solid #9fdc7a88;border-radius:16px;padding:12px 16px;margin:0;color:#e5f8da}
+/* треугольники-регуляторы: внизу точка, кверху шире */
+.tris{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;align-items:flex-end}
+.tri{display:grid;justify-items:center;gap:6px;user-select:none;-webkit-user-select:none}
+.tri-l{font:900 1rem var(--f-b);color:var(--muted);text-align:center}
+.tri-v{font:900 1.15rem var(--f-b);color:var(--gold2)}
+.tri-s{width:96px;height:170px;position:relative;cursor:ns-resize;touch-action:none}
+.tri-shape{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:#4a3f30}
+.tri-f{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,#c98d22,var(--gold2))}
+.tri-k{position:absolute;left:-8px;right:-8px;height:6px;background:#fff;border-radius:3px;box-shadow:0 0 0 2px #000a;pointer-events:none}
+.tri-pm{display:flex;gap:8px}
+.tri-pm button{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold);background:transparent;color:var(--ink);font:900 1.5rem var(--f-b);cursor:pointer}
+audio{width:100%;height:54px}
+/* книга */
+.book{display:grid;gap:14px}
+.ch{border:2px solid var(--line);border-radius:20px;background:var(--panel2);padding:16px;display:grid;gap:10px;min-width:0}
+.ch h3{margin:0;font:700 1.4rem/1.3 var(--f-d);color:var(--gold2);overflow-wrap:anywhere}
+.ch .meta{color:var(--muted);font-size:1rem;margin:0}
+.ch .txt{margin:0;font:500 1.2rem/1.7 var(--f-d);white-space:pre-wrap;overflow-wrap:anywhere}
+.ch .txt.cut{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+.ch.lock{text-align:center;border-style:dashed}
+.ch .row .btn{min-height:52px;font-size:1rem;padding:10px 18px;flex:0 1 auto}
+.linkbox{display:grid;gap:10px;background:#0d0a07;border:2px dashed var(--gold);border-radius:18px;padding:14px}
+.linkbox code{font:700 1rem/1.4 ui-monospace,monospace;overflow-wrap:anywhere;color:var(--gold2)}
+details{border:2px solid var(--line);border-radius:18px;padding:12px 16px;background:var(--panel2)}
+details summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
+.check{display:flex;gap:12px;align-items:center;font-weight:800;cursor:pointer}
+.check input{width:32px;height:32px;flex:none;accent-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--gold);color:#1a1406;font-weight:900;padding:14px 22px;border-radius:999px;z-index:60;box-shadow:0 8px 30px #0008;max-width:calc(100% - 32px);text-align:center}
+.reader-h{text-align:center;display:grid;gap:8px;justify-items:center}
+.reader-h h2{margin:0;font:700 clamp(1.8rem,6vw,2.6rem)/1.15 var(--f-d);color:var(--gold2)}
+footer{color:var(--muted);text-align:center;font-size:1rem}
+footer a{color:var(--gold)}
+@media (max-width:420px){.panel{padding:16px}.who{gap:10px}.tri-s{width:84px;height:150px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/tree-of-life/#rod">🌳 Дерево жизни</a><a href="/memory/">🕯 Память о близких</a></nav>
+
+<!-- ============ ЧТЕНИЕ: семья открыла книгу по ссылке ============ -->
+<section id="reader" hidden>
+  <div class="panel">
+    <div class="reader-h"><p class="eye">📖 Книга воспоминаний</p><h2 id="rTitle" translate="no">…</h2><p class="note" id="rNote">Эту книгу вам доверили родные. Она закрыта — её видят только те, у кого есть эта ссылка.</p></div>
+    <div class="tris" id="rTris"></div>
+    <div class="book" id="rBook"></div>
+    <p class="note small">Ссылку не публикуйте в соцсетях: по ней книгу может открыть любой, кто её получит.</p>
+    <div class="row"><button type="button" class="btn o" id="rMine">🎙 Записать свои воспоминания</button><a class="btn o" href="/tree-of-life/#rod">🌳 Наше Дерево жизни</a></div>
+  </div>
+</section>
+
+<div id="author">
+<header>
+  <p class="eye">Вселенная мемуаров</p>
+  <h1>Расскажите свою жизнь</h1>
+  <p class="big">«Расскажите, пока есть кому рассказать».</p>
+  <img class="hero" src="/nbn-zerkalo/img/memoirs/kniga-svet.webp" alt="Из раскрытой книги поднимается свет: фотографии, катушка плёнки, кольцо, ключ и бумажный кораблик" width="1920" height="1080">
+  <p class="lead">Внуки однажды захотят услышать ваш голос — как вы смеётесь, как рассказываете про своё детство, про маму и папу, про первую любовь. Не нужно ничего писать: просто говорите. Жорик или Шурик запишут каждое слово, а ваш голос сохранится вместе с текстом — для детей, внуков и правнуков.</p>
+</header>
+
+<section class="why" aria-label="Зачем это нужно">
+  <div><b>👂 Голос остаётся</b><span>Фотографии хранят лица. А голос, интонацию и любимые словечки сохранит только запись.</span></div>
+  <div><b>🌳 Корни для внуков</b><span>Каждую главу можно прикрепить к человеку на семейном Дереве жизни.</span></div>
+  <div><b>🔒 Только для своих</b><span>Ваши рассказы никто не увидит, пока вы сами не отправите родным семейную ссылку.</span></div>
+</section>
+
+<!-- Шаг 1 -->
+<section class="panel" aria-labelledby="h1s">
+  <h2 id="h1s"><span class="num">1</span>Кто вас будет слушать?</h2>
+  <div class="who" id="who">
+    <button type="button" data-l="zhorik" aria-pressed="true"><img src="/nbn-zerkalo/img/zhora-ramka.png?v=3" alt="" width="130" height="130">Жорик<small>голосовой помощник, никуда не спешит</small></button>
+    <button type="button" data-l="shurik" aria-pressed="false"><img src="/nbn-zerkalo/img/shurik-ava.webp" alt="" width="130" height="130">Шурик<small>Иной Разум, переживает вместе с вами</small></button>
+  </div>
+  <div class="say"><img id="sayImg" src="/nbn-zerkalo/img/zhora-ramka.png?v=3" alt=""><p class="bubble" id="bubble"></p></div>
+  <div class="row"><button type="button" class="btn o" id="sayBtn">🔊 Послушать, что он говорит</button></div>
+  <div class="tris" id="tris"></div>
+  <p class="note small" style="text-align:center">Треугольники — скорость и громкость голоса. Ведите пальцем вверх — больше, вниз — меньше. Или нажимайте «+» и «−».</p>
+</section>
+
+<!-- Шаг 2 -->
+<section class="panel" aria-labelledby="h2s">
+  <h2 id="h2s"><span class="num">2</span>О чём расскажете?</h2>
+  <p class="note">Нажмите на тему — слушатель задаст вопрос. Можно говорить о чём угодно, вопросы только помогают начать.</p>
+  <div class="qs" id="qs"></div>
+  <label class="f">Название главы<input type="text" id="title" maxlength="120" placeholder="Например: Моё детство в деревне"></label>
+</section>
+
+<!-- Шаг 3 -->
+<section class="panel" aria-labelledby="h3s" id="recPanel">
+  <h2 id="h3s"><span class="num">3</span>Говорите — мы записываем</h2>
+  <div class="recwrap">
+    <button type="button" class="mic" id="mic"><span aria-hidden="true">🎙</span><b id="micT">Начать рассказ</b></button>
+    <p class="clock" id="clock" aria-live="off">0:00</p>
+    <p class="state" id="state" aria-live="polite">Нажмите большую кнопку и говорите спокойно, как другу.</p>
+    <div class="row" style="justify-content:center;width:100%"><button type="button" class="btn o" id="pauseBtn" hidden>⏸ Пауза</button><button type="button" class="btn" id="stopBtn" hidden>✅ Закончить</button></div>
+    <div class="live" id="live" data-empty="Здесь появятся ваши слова…" translate="no" aria-live="polite"></div>
+    <label class="check"><input type="checkbox" id="keepVoice" checked> Записывать и мой голос (не только текст)</label>
+    <label class="f" style="width:100%;text-align:left">Язык рассказа<select id="lang">
+      <option value="ru-RU">Русский</option><option value="uk-UA">Українська</option><option value="lt-LT">Lietuvių</option><option value="en-US">English</option><option value="pl-PL">Polski</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option>
+    </select></label>
+    <p class="warn" id="noSR" hidden>Этот браузер не умеет превращать речь в текст. Голос всё равно запишется, а текст можно напечатать ниже. Лучше всего работает Google Chrome на Android или на компьютере.</p>
+    <p class="warn" id="noMic" hidden>Нет доступа к микрофону. Нажмите на значок замка рядом с адресом сайта и разрешите микрофон, затем нажмите кнопку ещё раз.</p>
+  </div>
+</section>
+
+<!-- Шаг 4 -->
+<section class="panel" aria-labelledby="h4s" id="checkPanel">
+  <h2 id="h4s"><span class="num">4</span>Послушайте и поправьте</h2>
+  <div id="playBox" hidden style="display:grid;gap:10px">
+    <div class="row"><button type="button" class="btn" id="playBtn">▶ Прослушать запись</button></div>
+    <audio id="player" controls preload="metadata"></audio>
+  </div>
+  <label class="f">Текст рассказа — здесь можно исправить любое слово<textarea id="text" translate="no" placeholder="Текст появится здесь, когда вы закончите рассказ. Можно и просто напечатать."></textarea></label>
+  <div class="row"><button type="button" class="btn o" id="readBtn">🔊 Прочитать текст вслух</button><button type="button" class="btn r" id="clearBtn">🗑 Начать заново</button></div>
+</section>
+
+<!-- Шаг 5 -->
+<section class="panel" aria-labelledby="h5s">
+  <h2 id="h5s"><span class="num">5</span>Сохраните главу</h2>
+  <label class="f">О ком эта глава? (человек на Дереве жизни)<select id="person"></select></label>
+  <label class="f" id="personOtherL" hidden>Имя<input type="text" id="personOther" maxlength="80" placeholder="Например: моя мама"></label>
+  <p class="note small" id="treeHint"></p>
+  <label class="check"><input type="checkbox" id="later"> 🔒 Открыть родным позже</label>
+  <label class="f" id="laterL" hidden>С какого дня родные смогут прочитать и послушать<input type="date" id="laterDate"></label>
+  <div class="row"><button type="button" class="btn" id="saveBtn">💾 Сохранить главу</button></div>
+  <p class="state" id="saveState" aria-live="polite"></p>
+</section>
+
+<!-- Моя книга -->
+<section class="panel" aria-labelledby="hb" id="myBook">
+  <h2 id="hb">📖 Моя книга воспоминаний</h2>
+  <label class="f">Название книги<input type="text" id="bookTitle" maxlength="120" placeholder="Например: Воспоминания бабушки"></label>
+  <div class="book" id="chapters"><p class="note">Пока здесь пусто. Первая глава появится, когда вы её сохраните.</p></div>
+  <div class="linkbox" id="famBox" hidden>
+    <b>🔗 Семейная ссылка — отправьте её детям и внукам</b>
+    <p class="note small">По ней родные смогут читать и слушать, но не смогут ничего изменить. В интернете эта книга нигде не показывается.</p>
+    <code id="famLink" translate="no"></code>
+    <div class="row"><button type="button" class="btn" id="famShare">📤 Отправить родным</button><button type="button" class="btn o" id="famCopy">📋 Скопировать</button></div>
+  </div>
+  <details id="authorBox" hidden><summary>🔑 Ключ автора — чтобы продолжить на другом телефоне</summary>
+    <p class="note small">Откройте эту ссылку на другом устройстве — и сможете дописывать ту же книгу. <b>Никому её не отдавайте</b>: по ней можно менять и удалять главы.</p>
+    <p><code id="authLink" translate="no"></code></p>
+    <div class="row"><button type="button" class="btn o" id="authCopy">📋 Скопировать ключ автора</button><button type="button" class="btn r" id="newKey">♻️ Сменить семейную ссылку</button></div>
+    <p class="note small">«Сменить» — если ссылка попала к чужим: старая перестанет работать, и нужно будет отправить родным новую.</p>
+  </details>
+  <p class="note small" id="storeNote"></p>
+</section>
+
+<section class="panel" aria-labelledby="hsend" id="sendPanel">
+<h2 id="hsend">📤 Отправить мемуары на почту</h2>
+<p class="note">Выберите, что отправить — все воспоминания или одну тему, впишите адрес, и нажмите «Отправить». Письмо уйдёт с текстом глав и файлом-книгой во вложении.</p>
+<div class="row" id="sendTopics" role="group" aria-label="Что отправить"></div>
+<label style="display:grid;gap:4px;font-weight:800">Адрес электронной почты<input type="email" id="sendTo" placeholder="vnuk@gmail.com" autocomplete="email" style="min-height:48px;font-size:18px;border-radius:12px;padding:0 12px"></label>
+<div class="row"><button type="button" class="btn" id="sendBtn">📤 Отправить</button><button type="button" class="btn o" id="sendFile">💾 Сохранить файлом</button></div>
+<p class="note" id="sendState"></p>
+<p class="note">📲 Есть отдельное приложение «Мемуары» для Android: <a href="/nbn-zerkalo/zhorik/Memuary.apk" style="color:#f6cb5c;font-weight:800">скачать Memuary.apk</a> — в нём письмо открывается сразу с адресом и файлом-книгой во вложении.</p>
+</section>
+<section class="panel" aria-labelledby="hh">
+  <h2 id="hh">💡 Как это работает</h2>
+  <ul style="margin:0;padding-left:24px;display:grid;gap:8px">
+    <li>Слова записывает браузер — Иной Разум превращает речь в текст прямо на ходу. Иногда он ошибается — поправьте текст в шаге 4.</li>
+    <li>Можно делать паузы: нажмите «Пауза», выпейте чаю и продолжайте, когда захотите.</li>
+    <li>Одна глава — один рассказ. Лучше много коротких глав, чем одна очень длинная.</li>
+    <li>Главы, закрытые «на потом», родные увидят только в выбранный день — до этого у них будет лишь замочек и дата.</li>
+    <li>Попросите внука или внучку помочь в первый раз — дальше всё просто: кнопка, рассказ, «Закончить», «Сохранить».</li>
+  </ul>
+</section>
+</div>
+
+<footer><p>💛 Сделано с любовью · Studio Factura · <a href="/tree-of-life/">Дерево жизни</a> · <a href="/memory/">Память о близких</a></p></footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const API = "/api/memoirs";
+const toast = (t) => { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3200); };
+const fmtDate = (ms) => new Date(ms).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+const fmtClock = (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+
+// ---------- слушатели ----------
+const L = {
+  zhorik: { n: "Жорик", img: "/nbn-zerkalo/img/zhora-ramka.png?v=3", male: true, hi: "Здравствуйте! Я Жорик. Я никуда не спешу. Выберите тему, нажмите большую кнопку и рассказывайте — я запишу каждое слово." },
+  shurik: { n: "Шурик", img: "/nbn-zerkalo/img/shurik-ava.webp", male: true, hi: "Здравствуйте! Я Шурик, Иной Разум. Я слушаю и переживаю вместе с вами. Рассказывайте так, как вспоминается, — я всё сохраню для ваших внуков." },
+};
+const Q = [
+  ["🧸 Детство", "Каким было ваше детство? Где вы жили, во что играли, чем пахло у вас дома?", "Моё детство"],
+  ["👪 Мама и папа", "Расскажите о ваших маме и папе. Какими они были? Какие их слова вы помните до сих пор?", "Мои родители"],
+  ["💞 Как я встретил свою любовь", "Как вы познакомились со своей любовью? Где это было и что вы почувствовали в тот день?", "Как мы встретились"],
+  ["🛠 Работа", "Кем вы работали? Чем вы гордитесь? Какой случай на работе вспоминается чаще всего?", "Моя работа"],
+  ["⛈ Самый трудный день", "Какой день был самым трудным в вашей жизни? Что или кто помог вам выстоять?", "Самый трудный день"],
+  ["☀️ Самый счастливый день", "Какой день был самым счастливым? Расскажите о нём подробно — кто был рядом, какая была погода.", "Самый счастливый день"],
+  ["💌 Совет внукам", "Что бы вы хотели сказать внукам и правнукам? Какой совет вы им оставите?", "Совет внукам"],
+  ["🍲 Семейные рецепты", "Какое блюдо готовили у вас в семье? Чей это рецепт? Расскажите, что нужно взять, сколько и как готовить — по шагам, со всеми секретами.", "Наш семейный рецепт"],
+  ["🍂 Зрелые годы и старость", "Какие они — ваши зрелые годы? Что радует сегодня, что вы поняли с возрастом?", "Мои зрелые годы"],
+  ["💭 Мысли и размышления", "О чём вы думаете чаще всего? Какие мысли о жизни хочется оставить родным?", "Мои мысли"],
+  ["✍️ Своя тема", "Расскажите о том, что хочется рассказать. Любая история важна.", ""],
+];
+let listener = ls("sf-mem-listener") === "shurik" ? "shurik" : "zhorik";
+let rate = +(ls("sf-mem-rate") || 0.9), vol = ls("sf-mem-vol"); vol = vol == null ? 1 : +vol;
+
+// ---------- голос слушателя (синтез речи) ----------
+const syn = window.speechSynthesis;
+function voiceFor(lang) {
+  if (!syn) return null; const vs = syn.getVoices(), l2 = lang.slice(0, 2);
+  const c = vs.filter((v) => (v.lang || "").toLowerCase().startsWith(l2));
+  return c.find((v) => /male|муж|dmitr|pavel|maxim|yuri/i.test(v.name) && !/female/i.test(v.name)) || c.find((v) => v.localService) || c[0] || null;
+}
+function speak(t, onend) {
+  if (!syn || !t) { onend && onend(); return; }
+  try { syn.cancel(); } catch {}
+  const u = new SpeechSynthesisUtterance(t), lang = $("lang").value; u.lang = lang; const v = voiceFor(lang); if (v) u.voice = v;
+  u.rate = rate; u.volume = vol; u.pitch = listener === "shurik" ? 1.15 : 0.9;
+  u.onend = u.onerror = () => onend && onend();
+  syn.speak(u);
+}
+if (syn) syn.onvoiceschanged = () => {};
+
+// ---------- треугольник-регулятор: внизу точка, кверху шире ----------
+function tri(host, o) {
+  const el = document.createElement("div"); el.className = "tri";
+  el.innerHTML = `<div class="tri-l"></div><div class="tri-s" tabindex="0" role="slider" aria-orientation="vertical" aria-valuemin="${o.min}" aria-valuemax="${o.max}"><div class="tri-shape"><div class="tri-f"></div></div><div class="tri-k"></div></div><div class="tri-v"></div><div class="tri-pm"><button type="button" aria-label="${o.label}: меньше">−</button><button type="button" aria-label="${o.label}: больше">+</button></div>`;
+  host.append(el);
+  const s = el.querySelector(".tri-s"), f = el.querySelector(".tri-f"), kn = el.querySelector(".tri-k"), v = el.querySelector(".tri-v");
+  el.querySelector(".tri-l").textContent = o.label; s.setAttribute("aria-label", o.label);
+  let val = o.val;
+  function set(x, fire) {
+    x = Math.min(o.max, Math.max(o.min, Math.round(x / o.step) * o.step)); x = +x.toFixed(2); val = x;
+    const p = (x - o.min) / (o.max - o.min); f.style.height = p * 100 + "%"; kn.style.bottom = `calc(${p * 100}% - 3px)`;
+    v.textContent = o.fmt(x); s.setAttribute("aria-valuenow", x); s.setAttribute("aria-valuetext", o.fmt(x));
+    if (fire) o.onChange(x);
+  }
+  const fromY = (y) => { const r = s.getBoundingClientRect(); return o.min + (1 - (y - r.top) / r.height) * (o.max - o.min); };
+  s.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); try { s.setPointerCapture(e.pointerId); } catch {} s.focus(); set(fromY(e.clientY), true);
+    const mv = (ev) => set(fromY(ev.clientY), true);
+    const up = () => { s.removeEventListener("pointermove", mv); s.removeEventListener("pointerup", up); s.removeEventListener("pointercancel", up); };
+    s.addEventListener("pointermove", mv); s.addEventListener("pointerup", up); s.addEventListener("pointercancel", up);
+  });
+  s.addEventListener("keydown", (e) => { if (e.key === "ArrowUp" || e.key === "ArrowRight") { set(val + o.step, true); e.preventDefault(); } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { set(val - o.step, true); e.preventDefault(); } });
+  const [mi, pl] = el.querySelectorAll(".tri-pm button"); mi.onclick = () => set(val - o.step, true); pl.onclick = () => set(val + o.step, true);
+  set(val, false); return { set: (x) => set(x, false) };
+}
+const triSets = [];
+function mkTris(host) {
+  const a = tri(host, { label: "🐢 Скорость 🐇", min: 0.5, max: 1.5, step: 0.1, val: rate, fmt: (x) => Math.round(x * 100) + "%", onChange: (x) => { rate = x; ls("sf-mem-rate", x); applyAudio(); triSets.forEach((t) => t !== pair && t.r.set(x)); } });
+  const b = tri(host, { label: "🔈 Громкость 🔊", min: 0, max: 1, step: 0.1, val: vol, fmt: (x) => Math.round(x * 100) + "%", onChange: (x) => { vol = x; ls("sf-mem-vol", x); applyAudio(); triSets.forEach((t) => t !== pair && t.v.set(x)); } });
+  const pair = { r: a, v: b }; triSets.push(pair);
+}
+function applyAudio() { document.querySelectorAll("audio").forEach((au) => { au.volume = vol; au.playbackRate = rate; au.defaultPlaybackRate = rate; }); }
+
+// ---------- семейное Дерево жизни (из /tree-of-life/, хранится в этом же браузере) ----------
+function treePeople() { const F = ls("sf-rod"); return F && Array.isArray(F.p) ? F.p.filter((p) => p && p.n && p.n.trim() && p.n !== "Я") : []; }
+
+// ---------- хранилище на устройстве (IndexedDB: главы и записи голоса) ----------
+const IDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((ok, no) => { try { const r = indexedDB.open("sf-memoirs", 1); r.onupgradeneeded = () => r.result.createObjectStore("ch", { keyPath: "lid" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((ok, no) => { const t = db.transaction("ch", mode), st = t.objectStore("ch"); const r = fn(st); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
+  return { all: () => tx("readonly", (s) => s.getAll()).catch(() => []), put: (o) => tx("readwrite", (s) => s.put(o)).catch(() => null), del: (k) => tx("readwrite", (s) => s.delete(k)).catch(() => null) };
+})();
+
+// ---------- сервер ----------
+let info = { db: false, audio: false };
+let book = ls("sf-mem-book"); // { id, w, r, title }
+const hdr = (b, key) => ({ "x-mem-book": b.id, "x-mem-key": key });
+async function api(a, { method = "GET", body, key, b = book, type, qs = "" } = {}) {
+  const h = b ? hdr(b, key || b.w) : {}; if (body !== undefined && !type) h["content-type"] = "application/json";
+  if (type) h["content-type"] = type;
+  const r = await fetch(`${API}?a=${a}${qs}`, { method, headers: h, body: type ? body : body !== undefined ? JSON.stringify(body) : undefined });
+  const j = r.headers.get("content-type")?.includes("json") ? await r.json().catch(() => ({})) : {};
+  if (!r.ok) { const e = new Error(j.error || "http" + r.status); e.status = r.status; throw e; }
+  return j;
+}
+async function ensureBook() {
+  if (book && book.id && book.w) return book;
+  const title = $("bookTitle").value.trim() || "Книга воспоминаний";
+  const j = await api("new", { method: "POST", body: { title }, b: null });
+  book = { id: j.id, w: j.w, r: j.r, title: j.title }; ls("sf-mem-book", book); return book;
+}
+const origin = location.origin.includes("localhost") || location.origin.includes("127.0.0.1") ? location.origin : "https://studiofactura.com";
+const famLink = () => `${origin}/memoirs/#b=${book.id}&k=${book.r}`;
+const authLink = () => `${origin}/memoirs/#b=${book.id}&w=${book.w}`;
+
+// ================= РЕЖИМ ЧТЕНИЯ (семья) =================
+const H = new URLSearchParams(location.hash.slice(1));
+async function reader(id, k) {
+  $("reader").hidden = false; $("author").hidden = true; mkTris($("rTris"));
+  const rb = { id, w: k };
+  try {
+    const j = await api("book", { b: rb, key: k });
+    $("rTitle").textContent = j.book.title; document.title = j.book.title + " — Вселенная мемуаров";
+    const box = $("rBook");
+    if (!j.chapters.length) { box.innerHTML = '<p class="note" style="text-align:center">Глав пока нет. Загляните сюда позже — их обязательно допишут.</p>'; return; }
+    box.innerHTML = j.chapters.map((c) => c.locked
+      ? `<article class="ch lock"><h3>🔒 Глава ждёт своего дня</h3><p class="meta">Откроется ${esc(fmtDate(c.open_at))}${c.person ? " · о человеке: " + esc(c.person) : ""}</p></article>`
+      : `<article class="ch" data-id="${c.id}"><h3 translate="no">${esc(c.title)}</h3><p class="meta">${c.person ? "🌳 " + esc(c.person) + " · " : ""}${esc(fmtDate(c.created))}${c.dur ? " · 🎙 " + fmtClock(c.dur) : ""}</p>
+        ${c.audio ? `<div class="row"><button type="button" class="btn" data-play>▶ Послушать голос</button></div><audio controls preload="none" hidden></audio>` : ""}
+        <p class="txt cut" translate="no">${esc(c.text)}</p><div class="row"><button type="button" class="btn o" data-more>📖 Читать полностью</button><button type="button" class="btn o" data-say>🔊 Прочитать вслух</button></div></article>`).join("");
+    box.querySelectorAll(".ch[data-id]").forEach((el) => {
+      const c = j.chapters.find((x) => x.id === el.dataset.id), t = el.querySelector(".txt");
+      el.querySelector("[data-more]").onclick = (e) => { t.classList.toggle("cut"); e.target.textContent = t.classList.contains("cut") ? "📖 Читать полностью" : "📕 Свернуть"; };
+      el.querySelector("[data-say]").onclick = () => speak(c.text);
+      const pb = el.querySelector("[data-play]");
+      if (pb) pb.onclick = async () => {
+        const au = el.querySelector("audio");
+        if (!au.src) { pb.textContent = "⏳ Загружаю…"; try { const r = await fetch(`${API}?a=audio&ch=${c.id}`, { headers: hdr(rb, k) }); if (!r.ok) throw 0; au.src = URL.createObjectURL(await r.blob()); } catch { pb.textContent = "Не удалось загрузить запись"; return; } }
+        au.hidden = false; applyAudio(); au.play().catch(() => {}); pb.textContent = "▶ Послушать ещё раз";
+      };
+    });
+  } catch (e) {
+    $("rTitle").textContent = "Книга не открылась";
+    $("rNote").textContent = e.status === 401 ? "Ссылка неверная или её сменили. Попросите родных прислать новую семейную ссылку." : "Сейчас сервер не отвечает. Попробуйте открыть ссылку чуть позже.";
+  }
+}
+$("rMine").onclick = () => { history.replaceState(null, "", "/nbn-zerkalo/memoirs/"); $("reader").hidden = true; $("author").hidden = false; authorInit(); scrollTo({ top: 0 }); };
+
+// ================= РЕЖИМ АВТОРА =================
+let authorReady = false;
+function authorInit() {
+  if (authorReady) return; authorReady = true;
+  mkTris($("tris"));
+  // слушатель
+  const setL = (l, talk) => {
+    listener = l; ls("sf-mem-listener", l);
+    $("who").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
+    $("sayImg").src = L[l].img; $("bubble").textContent = curQ ? Q[curQ - 1][1] : L[l].hi; $("sayBtn").textContent = `🔊 Послушать, что говорит ${L[l].n}`;
+    if (talk) speak($("bubble").textContent);
+  };
+  $("who").querySelectorAll("button").forEach((b) => b.onclick = () => setL(b.dataset.l, true));
+  $("sayBtn").onclick = () => speak($("bubble").textContent);
+  // вопросы
+  $("qs").innerHTML = Q.map((q, i) => `<button type="button" data-i="${i + 1}" aria-pressed="false">${esc(q[0])}</button>`).join("");
+  $("qs").querySelectorAll("button").forEach((b) => b.onclick = () => {
+    curQ = +b.dataset.i; const q = Q[curQ - 1];
+    $("qs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("bubble").textContent = q[1]; if (q[2] && !$("title").dataset.own) $("title").value = q[2];
+    speak(q[1]); $("recPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("title").oninput = () => { $("title").dataset.own = $("title").value ? "1" : ""; draft(); };
+  setL(listener, false);
+  // язык рассказа
+  const savedLang = ls("sf-mem-lang"), nav = (navigator.language || "ru").toLowerCase().slice(0, 2);
+  const opt = [...$("lang").options].find((o) => o.value === savedLang) || [...$("lang").options].find((o) => o.value.startsWith(nav));
+  if (opt) $("lang").value = opt.value;
+  $("lang").onchange = () => ls("sf-mem-lang", $("lang").value);
+  // человек на дереве
+  fillPeople();
+  $("person").onchange = () => { $("personOtherL").hidden = $("person").value !== "~other"; };
+  $("later").onchange = () => { $("laterL").hidden = !$("later").checked; if ($("later").checked && !$("laterDate").value) { const d = new Date(); d.setFullYear(d.getFullYear() + 1); $("laterDate").value = d.toISOString().slice(0, 10); } };
+  $("laterDate").min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  // черновик
+  const d = ls("sf-mem-draft"); if (d) { $("text").value = d.text || ""; if (d.title) { $("title").value = d.title; $("title").dataset.own = "1"; } }
+  $("text").oninput = draft;
+  if (book) $("bookTitle").value = book.title || "";
+  $("bookTitle").onchange = async () => { const t = $("bookTitle").value.trim(); if (!book || !t) return; book.title = t; ls("sf-mem-book", book); try { await api("title", { method: "POST", body: { title: t } }); toast("Название книги сохранено ✓"); } catch {} };
+  // кнопки
+  $("mic").onclick = () => rec.state === "idle" ? rec.start() : rec.state === "paused" ? rec.resume() : rec.pause();
+  $("pauseBtn").onclick = () => rec.state === "paused" ? rec.resume() : rec.pause();
+  $("stopBtn").onclick = () => rec.stop();
+  $("playBtn").onclick = () => { const p = $("player"); applyAudio(); p.paused ? p.play().catch(() => {}) : p.pause(); };
+  $("player").onplay = () => { $("playBtn").textContent = "⏸ Остановить"; }; $("player").onpause = $("player").onended = () => { $("playBtn").textContent = "▶ Прослушать запись"; };
+  $("readBtn").onclick = () => speak($("text").value.trim() || "Текста пока нет.");
+  $("clearBtn").onclick = () => { if ($("clearBtn").dataset.s !== "1") { $("clearBtn").dataset.s = "1"; $("clearBtn").textContent = "Точно стереть? Нажмите ещё раз"; setTimeout(() => { $("clearBtn").dataset.s = ""; $("clearBtn").textContent = "🗑 Начать заново"; }, 4000); return; } resetRecording(); };
+  $("saveBtn").onclick = save;
+  $("famCopy").onclick = () => copy(famLink(), "Семейная ссылка скопирована ✓");
+  $("famShare").onclick = async () => { const u = famLink(); if (navigator.share) { try { await navigator.share({ title: book.title || "Книга воспоминаний", text: "Я записал(а) для вас свои воспоминания. Откройте, послушайте:", url: u }); return; } catch (e) { if (e && e.name === "AbortError") return; } } copy(u, "Ссылка скопирована — отправьте её родным ✓"); };
+  $("authCopy").onclick = () => copy(authLink(), "Ключ автора скопирован ✓ Храните его в надёжном месте");
+  $("newKey").onclick = async () => { if ($("newKey").dataset.s !== "1") { $("newKey").dataset.s = "1"; $("newKey").textContent = "Точно сменить? Нажмите ещё раз"; return; } $("newKey").dataset.s = ""; $("newKey").textContent = "♻️ Сменить семейную ссылку"; try { const j = await api("newkey", { method: "POST", body: {} }); book.r = j.r; ls("sf-mem-book", book); showLinks(); toast("Новая семейная ссылка готова ✓"); } catch { toast("Не получилось — попробуйте позже"); } };
+  boot();
+}
+let curQ = 0;
+function draft() { ls("sf-mem-draft", { text: $("text").value, title: $("title").value }); }
+function copy(t, msg) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(msg), () => { prompt("Скопируйте:", t); }); }
+function fillPeople(sel) {
+  const ps = treePeople();
+  $("person").innerHTML = `<option value="">— Обо мне самом(ой) —</option>` + ps.map((p) => `<option value="${esc(p.id)}">🌳 ${esc(p.n)}${p.b ? " (" + esc(p.b) + ")" : ""}</option>`).join("") + `<option value="~other">✍️ Другой человек — написать имя</option>`;
+  if (sel) $("person").value = sel;
+  $("treeHint").innerHTML = ps.length ? `Люди взяты из вашего <a href="/tree-of-life/#rod" style="color:var(--gold)">родового древа</a> на этом устройстве.` : `Нарисуйте <a href="/tree-of-life/#rod" style="color:var(--gold)">родовое древо</a> — и сможете выбрать здесь любого человека из семьи.`;
+}
+function personVal() {
+  const v = $("person").value; if (!v) return { person: "", pid: "" };
+  if (v === "~other") return { person: $("personOther").value.trim(), pid: "" };
+  const p = treePeople().find((x) => x.id === v); return { person: p ? p.n : "", pid: v };
+}
+
+// ---------- запись: речь → текст (Web Speech API) + голос (MediaRecorder) ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const MOBILE = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const rec = {
+  state: "idle", committed: "", sess: "", interim: "", sr: null, mr: null, stream: null, chunks: [], blob: null, mime: "", secs: 0, tick: 0, t0: 0, srBroken: false,
+  async start() {
+    try { syn && syn.cancel(); } catch {}
+    $("noMic").hidden = true;
+    this.committed = ($("text").value.trim() ? $("text").value.trim() + "\n\n" : ""); this.sess = ""; this.interim = ""; this.chunks = []; this.secs = 0;
+    if ($("keepVoice").checked && navigator.mediaDevices && window.MediaRecorder) {
+      try {
+        this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+        const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+        const mt = types.find((t) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+        this.mr = new MediaRecorder(this.stream, mt ? { mimeType: mt, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
+        this.mime = (this.mr.mimeType || mt || "audio/webm").split(";")[0];
+        this.mr.ondataavailable = (e) => { if (e.data && e.data.size) this.chunks.push(e.data); };
+        this.mr.onstop = () => this.finishAudio();
+        this.mr.start(1000);
+      } catch (e) { this.mr = null; this.stream = null; if (!SR) { $("noMic").hidden = false; return; } }
+    }
+    if (!SR && !this.mr) { $("noSR").hidden = false; $("noMic").hidden = false; return; }
+    this.state = "on"; this.srOn(); this.clock(true); ui();
+    $("state").textContent = SR ? "Слушаю… Говорите спокойно. Слова появляются ниже." : "Записываю голос… (текст в этом браузере не распознаётся)";
+  },
+  pause() { if (this.state !== "on") return; this.state = "paused"; this.srOff(); try { this.mr && this.mr.state === "recording" && this.mr.pause(); } catch {} this.clock(false); ui(); $("state").textContent = "Пауза. Отдохните — нажмите «Продолжить», когда будете готовы."; },
+  resume() { if (this.state !== "paused") return; this.state = "on"; try { this.mr && this.mr.state === "paused" && this.mr.resume(); } catch {} this.srOn(); this.clock(true); ui(); $("state").textContent = "Слушаю дальше…"; },
+  stop() {
+    if (this.state === "idle") return; this.srOff(); this.clock(false); this.state = "idle";
+    const t = this.text(true).trim(); $("text").value = t; draft();
+    if (this.mr && this.mr.state !== "inactive") { try { this.mr.stop(); } catch { this.finishAudio(); } } else this.finishAudio();
+    ui(); $("state").textContent = "Готово! Проверьте текст и сохраните главу.";
+    $("checkPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  },
+  finishAudio() {
+    if (this.stream) { this.stream.getTracks().forEach((t) => t.stop()); this.stream = null; }
+    if (this.chunks.length) {
+      const nb = new Blob(this.chunks, { type: this.mime || "audio/webm" }); this.chunks = [];
+      // продолжение рассказа дописывается к прошлой записи, если она ещё не сохранена
+      this.blob = this.blob && this.blob.type === nb.type ? new Blob([this.blob, nb], { type: nb.type }) : nb;
+      this.dur = (this.dur || 0) + this.secs;
+      const p = $("player"); if (p.src) URL.revokeObjectURL(p.src); p.src = URL.createObjectURL(this.blob); $("playBox").hidden = false; applyAudio();
+    } else this.dur = (this.dur || 0) + this.secs;
+    this.mr = null;
+  },
+  // распознавание: телефоны (Android) присылают фразу по нескольку раз, каждый раз длиннее — склеиваем аккуратно
+  srOn() {
+    if (!SR || this.srBroken) return;
+    const r = new SR(); this.sr = r; r.lang = $("lang").value; r.continuous = !MOBILE; r.interimResults = true; r.maxAlternatives = 1;
+    r.onresult = (e) => {
+      let fin = "", interim = "";
+      for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fin = joinFinal(fin, x[0].transcript); else interim += x[0].transcript; }
+      this.sess = fin; this.interim = interim; show();
+    };
+    r.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") { this.srBroken = true; $("noSR").hidden = false; $("noSR").textContent = "Браузер не разрешил распознавать речь. Голос записывается, а текст можно напечатать в шаге 4."; }
+      if (e.error === "audio-capture") { this.srBroken = true; $("noSR").hidden = false; $("noSR").textContent = "На этом телефоне нельзя одновременно записывать голос и распознавать слова. Голос записывается. Чтобы получить текст — снимите галочку «Записывать и мой голос» и расскажите ещё раз, или напечатайте текст."; }
+    };
+    r.onend = () => { this.commit(); if (this.sr === r && this.state === "on") setTimeout(() => this.state === "on" && this.srOn(), 150); };
+    try { r.start(); } catch {}
+  },
+  srOff() { const r = this.sr; this.sr = null; if (r) { try { r.stop(); } catch {} } this.commit(); },
+  commit() { const s = this.sess.trim(); if (s) this.committed += (this.committed && !/\s$/.test(this.committed) ? " " : "") + cap(s, this.committed); this.sess = ""; this.interim = ""; show(); },
+  text(all) { return this.committed + (this.sess ? " " + this.sess : "") + (all && this.interim ? " " + this.interim : ""); },
+  clock(on) { clearInterval(this.tick); if (on) { this.t0 = Date.now() - this.secs * 1000; this.tick = setInterval(() => { this.secs = (Date.now() - this.t0) / 1000; $("clock").textContent = fmtClock(this.secs); }, 500); } },
+};
+const nrm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
+function joinFinal(buf, t) { t = t.trim(); if (!t) return buf; const a = nrm(buf), b = nrm(t); if (!a || b.startsWith(a)) return t; if (a.startsWith(b) || a.endsWith(b)) return buf; return buf + " " + t; }
+function cap(s, before) { const startSent = !before.trim() || /[.!?…]\s*$/.test(before); s = s.trim(); if (startSent) s = s.charAt(0).toUpperCase() + s.slice(1); if (!/[.!?…,;:]$/.test(s)) s += "."; return s; }
+function show() { const L = $("live"); L.innerHTML = esc(rec.committed + (rec.sess ? " " + rec.sess : "")) + (rec.interim ? ` <i>${esc(rec.interim)}</i>` : ""); L.scrollTop = L.scrollHeight; }
+function ui() {
+  const s = rec.state, m = $("mic");
+  m.classList.toggle("on", s === "on"); m.classList.toggle("pause", s === "paused");
+  $("micT").textContent = s === "on" ? "Пауза" : s === "paused" ? "Продолжить" : (rec.blob || $("text").value.trim() ? "Рассказать ещё" : "Начать рассказ");
+  m.querySelector("span").textContent = s === "on" ? "⏸" : s === "paused" ? "▶" : "🎙";
+  $("pauseBtn").hidden = $("stopBtn").hidden = s === "idle"; $("pauseBtn").textContent = s === "paused" ? "▶ Продолжить" : "⏸ Пауза";
+  $("keepVoice").disabled = $("lang").disabled = s !== "idle";
+}
+function resetRecording() {
+  rec.blob = null; rec.dur = 0; rec.committed = ""; $("text").value = ""; $("live").innerHTML = ""; $("clock").textContent = "0:00"; const p = $("player"); if (p.src) { URL.revokeObjectURL(p.src); p.removeAttribute("src"); p.load(); } $("playBox").hidden = true; editing = null; ls("sf-mem-draft", null); ui();
+  $("saveBtn").textContent = "💾 Сохранить главу"; $("state").textContent = "Нажмите большую кнопку и говорите спокойно, как другу.";
+}
+
+// ---------- сохранить главу ----------
+let editing = null; // lid главы, которую правим
+async function save() {
+  if (rec.state !== "idle") rec.stop();
+  const text = $("text").value.trim(); if (!text && !rec.blob) { $("saveState").textContent = "Сначала расскажите что-нибудь или напечатайте текст."; return; }
+  const pv = personVal(), openAt = $("later").checked && $("laterDate").value ? new Date($("laterDate").value + "T00:00:00").getTime() : 0;
+  const old = editing ? (await IDB.all()).find((c) => c.lid === editing) : null;
+  const ch = Object.assign(old || { lid: "l" + Date.now().toString(36), created: Date.now() }, { title: $("title").value.trim() || (curQ && Q[curQ - 1][2]) || "Глава без названия", topic: curQ ? Q[curQ - 1][0] : (old && old.topic) || topicOf($("title").value.trim()), text: text || "(только голос)", person: pv.person, pid: pv.pid, open_at: openAt, listener, updated: Date.now() });
+  if (rec.blob) { ch.audio = rec.blob; ch.dur = Math.round(rec.dur || 0); ch.audioSynced = false; }
+  ch.synced = false;
+  $("saveBtn").disabled = true; $("saveState").textContent = "Сохраняю…";
+  await IDB.put(ch);
+  const res = await sync(ch);
+  $("saveBtn").disabled = false;
+  $("saveState").textContent = res === "ok" ? "✅ Глава сохранена в вашей книге." : res === "text" ? "✅ Текст сохранён в книге. Голос сохранён только на этом устройстве." : "✅ Сохранено на этом устройстве. Как только будет интернет — отправим в книгу.";
+  toast("Глава сохранена ✓");
+  resetRecording(); $("title").value = ""; $("title").dataset.own = ""; $("later").checked = false; $("laterL").hidden = true; curQ = 0; fillPeople(); $("personOther").value = ""; $("personOtherL").hidden = true;
+  if (book && !$("bookTitle").value) $("bookTitle").value = book.title || "";
+  $("qs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false")); $("bubble").textContent = L[listener].hi;
+  await renderBook(); $("myBook").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function sync(ch) {
+  if (!info.db) return "local";
+  try {
+    await ensureBook();
+    const j = await api("save", { method: "POST", body: { id: ch.sid || "", title: ch.title, text: ch.text, person: ch.person, pid: ch.pid, open_at: ch.open_at, listener: ch.listener, dur: ch.dur || 0 } });
+    ch.sid = j.id; ch.synced = true; await IDB.put(ch);
+    if (ch.audio && !ch.audioSynced) {
+      if (!info.audio) return "text";
+      try { await api("audio", { method: "PUT", qs: "&ch=" + ch.sid, body: ch.audio, type: ch.audio.type || "audio/webm" }); ch.audioSynced = true; await IDB.put(ch); }
+      catch (e) { $("storeNote").textContent = e.message === "too_big" ? "Запись слишком длинная для облака (больше 40 МБ) — она осталась на этом устройстве. Разбейте рассказ на главы покороче." : e.message === "book_full" ? "Место для голоса в этой книге закончилось — новые записи остаются на устройстве." : ""; return "text"; }
+    }
+    return "ok";
+  } catch (e) {
+    if (e.status === 401) { ls("sf-mem-book", null); book = null; }
+    return "local";
+  }
+}
+
+// ---------- моя книга ----------
+let serverCh = [];
+async function renderBook() { setTimeout(() => { try { renderSend(); } catch {} }, 300);
+  const loc = (await IDB.all()).sort((a, b) => a.created - b.created);
+  const seen = new Set(loc.map((c) => c.sid).filter(Boolean));
+  const list = [...loc.map((c) => ({ ...c, here: true })), ...serverCh.filter((c) => !seen.has(c.id)).map((c) => ({ ...c, sid: c.id, lid: "s" + c.id, synced: true, audioSynced: c.audio, remoteAudio: c.audio }))].sort((a, b) => a.created - b.created);
+  const box = $("chapters");
+  if (!list.length) { box.innerHTML = '<p class="note">Пока здесь пусто. Первая глава появится, когда вы её сохраните.</p>'; showLinks(); return; }
+  box.innerHTML = list.map((c, i) => `<article class="ch" data-lid="${esc(c.lid)}"><h3 translate="no">${i + 1}. ${esc(c.title)}</h3>
+    <p class="meta">${c.person ? "🌳 " + esc(c.person) + " · " : ""}${esc(fmtDate(c.created))}${c.dur ? " · 🎙 " + fmtClock(c.dur) : ""}${c.open_at > Date.now() ? " · 🔒 откроется родным " + esc(fmtDate(c.open_at)) : ""}</p>
+    <p class="meta">${!c.synced ? "📱 Пока только на этом устройстве" : (c.audio || c.remoteAudio) && !c.audioSynced ? "☁️ Текст в книге · 📱 голос только на этом устройстве" : "☁️ В семейной книге"}</p>
+    <p class="txt cut" translate="no">${esc(c.text)}</p>
+    <div class="row">${c.audio || c.remoteAudio ? '<button type="button" class="btn" data-play>▶ Послушать</button>' : ""}<button type="button" class="btn o" data-more>📖 Полностью</button>${c.here ? '<button type="button" class="btn o" data-edit>✏️ Поправить</button>' : ""}<button type="button" class="btn r" data-del>🗑 Удалить</button></div>
+    <audio controls preload="none" hidden></audio></article>`).join("");
+  box.querySelectorAll(".ch").forEach((el) => {
+    const c = list.find((x) => x.lid === el.dataset.lid), t = el.querySelector(".txt"), au = el.querySelector("audio");
+    el.querySelector("[data-more]").onclick = (e) => { t.classList.toggle("cut"); e.target.textContent = t.classList.contains("cut") ? "📖 Полностью" : "📕 Свернуть"; };
+    const pb = el.querySelector("[data-play]");
+    if (pb) pb.onclick = async () => {
+      if (!au.src) {
+        if (c.audio instanceof Blob) au.src = URL.createObjectURL(c.audio);
+        else { pb.textContent = "⏳ Загружаю…"; try { const r = await fetch(`${API}?a=audio&ch=${c.sid}`, { headers: hdr(book, book.w) }); if (!r.ok) throw 0; au.src = URL.createObjectURL(await r.blob()); } catch { pb.textContent = "Запись недоступна"; return; } }
+      }
+      au.hidden = false; applyAudio(); au.play().catch(() => {}); pb.textContent = "▶ Ещё раз";
+    };
+    const ed = el.querySelector("[data-edit]");
+    if (ed) ed.onclick = () => {
+      editing = c.lid; $("text").value = c.text === "(только голос)" ? "" : c.text; $("title").value = c.title; $("title").dataset.own = "1";
+      fillPeople(c.pid || (c.person ? "~other" : "")); $("personOther").value = c.pid ? "" : c.person; $("personOtherL").hidden = $("person").value !== "~other";
+      $("later").checked = c.open_at > Date.now(); $("laterL").hidden = !$("later").checked; if ($("later").checked) $("laterDate").value = new Date(c.open_at).toISOString().slice(0, 10);
+      $("saveBtn").textContent = "💾 Сохранить исправления"; $("checkPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    el.querySelector("[data-del]").onclick = async (e) => {
+      const b = e.target; if (b.dataset.s !== "1") { b.dataset.s = "1"; b.textContent = "Точно удалить? Ещё раз"; setTimeout(() => { b.dataset.s = ""; b.textContent = "🗑 Удалить"; }, 4000); return; }
+      if (c.sid && book) { try { await api("del", { method: "POST", qs: "&ch=" + c.sid, body: {} }); } catch { toast("Нет связи — попробуйте удалить позже"); return; } serverCh = serverCh.filter((x) => x.id !== c.sid); }
+      if (c.here) await IDB.del(c.lid);
+      toast("Глава удалена"); renderBook();
+    };
+  });
+  showLinks();
+}
+function showLinks() {
+  const has = !!(book && book.id && book.r), mine = !!(book && book.id && book.w);
+  $("famBox").hidden = !has; $("authorBox").hidden = !mine;
+  if (has) $("famLink").textContent = famLink();
+  if (mine) $("authLink").textContent = authLink();
+  if (mine && !has) $("storeNote").textContent = "Книга подключена ключом автора. Чтобы получить семейную ссылку на этом устройстве, откройте «Ключ автора» и нажмите «Сменить семейную ссылку».";
+}
+async function boot() {
+  try { info = await fetch(API + "?a=info").then((r) => r.ok ? r.json() : { db: false, audio: false }); } catch { info = { db: false, audio: false }; }
+  $("storeNote").textContent = !info.db ? "Сейчас книга хранится только на этом устройстве (сервер недоступен). Семейная ссылка появится, когда сервер заработает."
+    : !info.audio ? "Текст глав хранится в закрытой семейной книге на сервере. Запись голоса пока остаётся только на этом устройстве."
+    : "Текст и голос хранятся в закрытой семейной книге. Видят только те, кому вы дали ссылку.";
+  if (!SR) $("noSR").hidden = false;
+  if (info.db && book) {
+    try { const j = await api("book"); serverCh = j.chapters || []; if (j.book.title) { book.title = j.book.title; ls("sf-mem-book", book); $("bookTitle").value = j.book.title; } }
+    catch (e) { if (e.status === 401) { book = null; ls("sf-mem-book", null); } }
+    // догоняем то, что было сохранено без интернета
+    for (const c of await IDB.all()) if (!c.synced || (c.audio && !c.audioSynced && info.audio)) await sync(c);
+  }
+  renderBook(); ui();
+}
+
+// ---------- старт ----------
+if (H.get("b") && H.get("k")) reader(H.get("b"), H.get("k"));
+else {
+  if (H.get("b") && H.get("w")) { // ключ автора с другого устройства
+    book = { id: H.get("b"), w: H.get("w"), r: "", title: "" };
+    fetch(`${API}?a=book`, { headers: hdr(book, book.w) }).then((r) => r.json()).then((j) => { if (j.book && j.book.role === "w") { book.title = j.book.title; ls("sf-mem-book", book); toast("Книга подключена ✓ Можно дописывать главы"); $("bookTitle").value = book.title; showLinks(); } });
+    history.replaceState(null, "", "/nbn-zerkalo/memoirs/");
+  }
+  authorInit();
+}
+// ---------- 📤 отправить мемуары на почту ----------
+function topicOf(title) { const q = Q.find((x) => x[2] && title && title.toLowerCase().startsWith(x[2].toLowerCase())); return q ? q[0] : "✍️ Своя тема"; }
+let sendSel = "all";
+async function allChapters() {
+  const loc = (await IDB.all()); const seen = new Set(loc.map((c) => c.sid).filter(Boolean));
+  return [...loc, ...serverCh.filter((c) => !seen.has(c.id))].map((c) => ({ ...c, topic: c.topic || topicOf(c.title) })).sort((a, b) => a.created - b.created);
+}
+async function renderSend() {
+  const L2 = await allChapters(), tops = [...new Set(L2.map((c) => c.topic))];
+  const box = $("sendTopics"); if (!box) return;
+  box.innerHTML = [["all", `📚 Все мемуары (${L2.length})`], ...tops.map((t) => [t, `${t} (${L2.filter((c) => c.topic === t).length})`])].map(([v, t]) => `<button type="button" class="btn ${sendSel === v ? "" : "o"}" data-t="${esc(v)}">${esc(t)}</button>`).join("");
+  box.querySelectorAll("button").forEach((b) => b.onclick = () => { sendSel = b.dataset.t; renderSend(); });
+}
+async function packSend() {
+  const L2 = (await allChapters()).filter((c) => sendSel === "all" || c.topic === sendSel);
+  const bt = (book && book.title) || $("bookTitle")?.value || "Книга воспоминаний";
+  const part = sendSel === "all" ? "все воспоминания" : sendSel.replace(/^\S+\s/, "");
+  const subject = `${bt} — ${part}`;
+  const txt = L2.map((c, i) => `${i + 1}. ${c.title}\n${fmtDate(c.created)}${c.person ? " · " + c.person : ""}\n\n${c.text}`).join("\n\n— — —\n\n");
+  const body = `${subject}\n\n${txt}\n\n—\nЗаписано во «Вселенной мемуаров» Studio Factura`;
+  const html = `<!doctype html><meta charset="utf-8"><title>${esc(subject)}</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:40px auto;padding:0 16px;color:#2a2418;background:#fbf7ee}h1{font-size:28px}h2{margin-top:40px}.m{color:#8a7a5a;font-size:14px}p{white-space:pre-wrap}</style><h1>${esc(bt)}</h1><p class="m">${esc(part)} · ${L2.length} глав</p>` + L2.map((c, i) => `<h2>${i + 1}. ${esc(c.title)}</h2><p class="m">${esc(c.topic)} · ${esc(fmtDate(c.created))}${c.person ? " · " + esc(c.person) : ""}</p><p>${esc(c.text)}</p>`).join("") + `<p class="m" style="margin-top:40px">Записано во «Вселенной мемуаров» Studio Factura</p>`;
+  return { L2, subject, body, html, file: (bt.replace(/[^\wа-яё ]+/gi, "").trim().replace(/\s+/g, "-") || "memuary") + ".html" };
+}
+function b64u(s) { return btoa(unescape(encodeURIComponent(s))); }
+async function sendNow() {
+  const to = $("sendTo").value.trim(); ls("sf-mem-sendto", to);
+  const p = await packSend();
+  if (!p.L2.length) { $("sendState").textContent = "В этой теме пока нет глав."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) { $("sendState").textContent = "Впишите адрес почты, например vnuk@gmail.com"; $("sendTo").focus(); return; }
+  if (window.AndroidBridge && AndroidBridge.mail) { AndroidBridge.mail(to, p.subject, p.body, p.file, b64u(p.html)); $("sendState").textContent = "Открываю почту — проверьте письмо и нажмите «Отправить» ✉️"; return; }
+  let body = p.body; if (body.length > 6000) body = body.slice(0, 6000) + "\n\n… (полностью — в файле, нажмите «Сохранить файлом» и приложите к письму)";
+  location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(p.subject)}&body=${encodeURIComponent(body)}`;
+  $("sendState").textContent = "Открылась почта — проверьте письмо и нажмите «Отправить» ✉️";
+}
+async function sendFileNow() {
+  const p = await packSend(); if (!p.L2.length) { $("sendState").textContent = "В этой теме пока нет глав."; return; }
+  if (window.AndroidBridge && AndroidBridge.save) { AndroidBridge.save(p.file, b64u(p.html), "text/html"); return; }
+  const f = new File([p.html], p.file, { type: "text/html" });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: p.subject }); return; } catch {} }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = p.file; a.click();
+}
+document.addEventListener("DOMContentLoaded", () => {});
+setTimeout(() => { if (!$("sendBtn")) return; $("sendTo").value = ls("sf-mem-sendto") || ""; $("sendBtn").onclick = sendNow; $("sendFile").onclick = sendFileNow; renderSend(); }, 0);
+})();
+
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js?v=9" defer></script>
+<script src="/nbn-zerkalo/sf-apps.js" data-app="memuary" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

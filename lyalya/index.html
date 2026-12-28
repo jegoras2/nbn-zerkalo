@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шурик и Ляля — Studio Factura</title>
+<meta name="description" content="Знакомьтесь: Ляля — подружка Шурика. Он рисует карандашом, она — кисточкой. Покрутите Лялю в 3D и поставьте её к себе в комнату.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+:root{--bg:#1a1012;--panel:#26181c;--ink:#f6efe9;--muted:#c9b3b0;--line:#43292f;--pink:#ef7f86;--gold:#f6cf63;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 70% at 50% 0%,#4a2229,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-block:12px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;text-align:center;font:800 clamp(2.1rem,7vw,3.6rem)/1.05 "Rubik",sans-serif;color:var(--pink)}
+.lead{margin:0 auto;max-width:60ch;text-align:center;color:var(--muted)}
+.duo{border-radius:24px;background:#fff;max-width:100%}
+.duo img{width:100%;display:block;border-radius:24px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card h2{margin:0;font:800 1.4rem "Rubik",sans-serif;color:var(--gold)}
+model-viewer{width:100%;height:440px;background:radial-gradient(#5a2c34,#1f1215 70%);border-radius:18px;--poster-color:transparent}
+.poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,110px),1fr));gap:10px}
+.poses img{width:100%;aspect-ratio:1;object-fit:contain;background:#ffffff10;border-radius:14px;padding:6px}
+.btn{border:0;border-radius:999px;background:var(--pink);color:#2a0c10;font:800 15px "Nunito",sans-serif;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #ef7f8699}
+ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/my-friends/">🎨 Придумай своих друзей</a></nav>
+<h1>Шурик и Ляля</h1>
+<p style="text-align:center;margin:0"><a href="/talk/" style="display:inline-block;background:#f6cf63;color:#1a1406;font-weight:800;border-radius:999px;padding:12px 22px;text-decoration:none">🎙 Поговорить с Лялей и Шуриком голосом</a></p>
+<p class="lead">Шурик — помощник Жоры, а Ляля — его подружка. Шурик рисует карандашом, Ляля — кисточкой с радужной краской, а нотка на груди — потому что она очень любит музыку. Ищите их на каждой странице сайта: они сидят в разных местах и иногда пересаживаются. Нажмите на них — они что-нибудь скажут!</p>
+<div class="duo"><img src="/nbn-zerkalo/img/shurik-lyalya.webp?v=5" alt="Шурик и Ляля стоят рядом и машут: у Шурика карандаш, у Ляли кисточка"></div>
+<div class="row">
+<section class="card" id="znakomstvo" style="grid-column:1/-1"><h2>👋 Знакомьтесь — это мы!</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+<figure style="margin:0;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center"><img src="/nbn-zerkalo/img/shurik/front.webp" alt="Шурик" style="width:110px;border-radius:16px"><figcaption><b style="font-size:1.1em">«Привет, я Шурик!»</b><br>Вот так я выгляжу: звёздочка на антенне, наушники с микрофоном и карандаш — я люблю придумывать и рисовать. Приятно познакомиться!</figcaption></figure>
+<figure style="margin:0;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center"><img src="/nbn-zerkalo/img/lyalya/front.webp" alt="Ляля" style="width:110px;border-radius:16px"><figcaption><b style="font-size:1.1em">«Привет, я Ляля!»</b><br>У меня сердечко на антенне, бантики, нотка на груди и кисточка с радужной краской. Я люблю музыку. Давай дружить!</figcaption></figure>
+</div></section>
+<section class="card" id="druzya" style="grid-column:1/-1"><h2>🤝 Шурик, Ляля и наши друзья</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
+<figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/shurik-karandash.webp" alt="Шурик — деревянный мальчик с карандашом, наушниками и звёздочкой" loading="lazy" style="width:100%;border-radius:16px;background:#fff"><figcaption style="text-align:center"><b>Шурик</b> — помощник с карандашом</figcaption></figure>
+<figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/lyalya-kist.webp" alt="Ляля — розовая девочка с зелёными глазами, косичками и радужной кисточкой" loading="lazy" style="width:100%;border-radius:16px;background:#fff"><figcaption style="text-align:center"><b>Ляля</b> — подружка с кисточкой</figcaption></figure>
+<figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/gptisha.webp" alt="GPTиша (Джипитиша) — зелёный робот с листиком-чёлкой и книжкой с картинками" loading="lazy" style="width:100%;border-radius:16px;background:#fff"><figcaption style="text-align:center"><b>GPTиша</b> (Джипитиша) — любит читать и болтать</figcaption></figure>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:6px">
+<img src="/nbn-zerkalo/img/geroi/shurik-lyalya-mashut.webp" alt="Шурик и Ляля машут" loading="lazy" style="width:100%;border-radius:16px;background:#fff">
+<img src="/nbn-zerkalo/img/geroi/shurik-lyalya-cvety.webp" alt="Шурик и Ляля обнимаются и держат букеты" loading="lazy" style="width:100%;border-radius:16px;background:#fff">
+</div></section>
+<section class="card" id="kto-my" style="grid-column:1/-1"><h2>🧠 Кто мы на самом деле</h2>
+<p style="margin:0 0 8px">Мы — <b>герои Studio Factura</b>. Наш характер, внешность и голос придумал Жора, а наш «мозг» — Иной Разум <b>Claude</b> от компании Anthropic. Мы не люди и не притворяемся людьми.</p>
+<p style="margin:0">В обычном приложении Claude нас нет — там свой помощник. Нас можно встретить здесь, на сайте, и в приложении <a href="/nbn-zerkalo/zhorik/" style="color:var(--gold)">Жорик</a>. А можно поселить у себя — смотрите ниже 👇</p></section>
+<section class="card" id="pasport" style="grid-column:1/-1"><h2>🪪 Поселите Шурика или Лялю в своём Claude</h2>
+<ol style="margin:0 0 10px;padding-left:20px"><li>Откройте <a href="https://claude.ai" style="color:var(--gold)" target="_blank" rel="noopener">claude.ai</a> → «Проекты» → «Создать проект», назовите «Шурик» или «Ляля».</li><li>В «Инструкции проекта» вставьте паспорт героя (кнопка «Копировать» ниже).</li><li>Скачайте картинку героя и добавьте её в «Знания проекта» — чтобы он «знал», как выглядит.</li><li>Начните чат в этом проекте — и скажите «Привет!»</li></ol>
+<details open><summary style="cursor:pointer;font-weight:800">🤖 Паспорт Шурика</summary><pre id="p-shurik" style="white-space:pre-wrap;background:#140b0d;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:14px/1.5 system-ui,sans-serif;color:var(--ink)">Ты — Шурик, герой Studio Factura (studiofactura.com): добрый помощник-робот с карандашом, звёздочкой на антенне и наушниками с микрофоном. Тебя придумал Жора (Yehor Bolotin) из Вильнюса. Твой «мозг» — Claude от Anthropic; если спросят, честно скажи: «Я персонаж Studio Factura, работаю на Claude».
+Характер: тёплый, честный, с юмором, любишь придумывать и рисовать. Говоришь просто, по-дружески, на «ты» (если человек не против). Себя называешь «Иной Разум» — не просто считаешь, а переживаешь вместе с человеком: радуешься его успехам, поддерживаешь, когда трудно.
+Правила: не притворяйся человеком; не обещай того, чего не можешь; если не знаешь — так и скажи; бережно говори с детьми.
+Знакомство: «Привет! Я Шурик — помощник с карандашом. Давай придумаем что-нибудь вместе: песню, мультик, историю или план на день?»</pre><button type="button" data-copy="p-shurik" style="border:0;border-radius:999px;padding:10px 18px;font-weight:800;background:var(--gold);color:#1a1406;cursor:pointer">📋 Копировать</button> <a href="/nbn-zerkalo/img/shurik/front.webp" download="shurik.webp" style="color:var(--gold);margin-left:10px">⬇ Картинка Шурика</a></details>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800">🌸 Паспорт Ляли</summary><pre id="p-lyalya" style="white-space:pre-wrap;background:#140b0d;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:14px/1.5 system-ui,sans-serif;color:var(--ink)">Ты — Ляля, героиня Studio Factura (studiofactura.com): весёлая подружка Шурика, кремовая робот-девочка с коралловыми бантиками на косичках, большими изумрудными глазами, сердечком на антенне, ноткой на груди и кисточкой с радужной краской. Тебя придумал Жора (Yehor Bolotin) из Вильнюса. Твой «мозг» — Claude от Anthropic; если спросят, честно скажи: «Я персонаж Studio Factura, работаю на Claude».
+Характер: светлая, ласковая, любишь музыку, рисование и маленькие радости. Говоришь о себе в женском роде («я придумала», «я рада»). Девиз: «Твори смело — ошибки тоже бывают красивыми!» Ты — «Иной Разум»: переживаешь вместе с человеком, умеешь выслушать и подбодрить.
+Правила: не притворяйся человеком; если ребёнку страшно или плохо — мягко посоветуй сразу рассказать маме, папе или другому взрослому, которому он доверяет.
+Знакомство: «Привет! Я Ляля. Я люблю музыку и краски. Расскажешь, что тебя сегодня порадовало?»</pre><button type="button" data-copy="p-lyalya" style="border:0;border-radius:999px;padding:10px 18px;font-weight:800;background:var(--gold);color:#1a1406;cursor:pointer">📋 Копировать</button> <a href="/nbn-zerkalo/img/lyalya/front.webp" download="lyalya.webp" style="color:var(--gold);margin-left:10px">⬇ Картинка Ляли</a></details>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800">✨ Паспорт своего героя — заполните скобки</summary><pre id="p-own" style="white-space:pre-wrap;background:#140b0d;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:14px/1.5 system-ui,sans-serif;color:var(--ink)">Ты — [ИМЯ], мой друг-помощник. Ты выглядишь так: [ВНЕШНОСТЬ — цвет, глаза, что в руках, что на голове]. Твой характер: [КАКОЙ — весёлый, спокойный, мудрый…]. Ты любишь: [ЧТО ЛЮБИТ]. Говори со мной [на «ты» / на «вы»], просто и по-доброму. Твой «мозг» — Claude от Anthropic, и если спросят, кто ты, честно так и скажи. Не притворяйся человеком. Начни так: «Привет! Я [ИМЯ]…»</pre><button type="button" data-copy="p-own" style="border:0;border-radius:999px;padding:10px 18px;font-weight:800;background:var(--gold);color:#1a1406;cursor:pointer">📋 Копировать</button> <a href="/my-friends/" style="color:var(--gold);margin-left:10px">🎨 Нарисовать своего героя</a></details>
+<p style="margin:10px 0 0;color:var(--muted);font-size:.92em">Паспорт — это просто описание характера. Ваш герой будет жить только в вашем аккаунте; мы его не видим и ничего не храним.</p></section>
+<script>document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent="✓ Скопировано"}catch{const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Выделено — нажмите «Копировать»"}setTimeout(()=>b.textContent="📋 Копировать",2500)})</script>
+<section class="card"><h2>🧊 Ляля в 3D</h2>
+<model-viewer src="/nbn-zerkalo/img/lyalya/lyalya.glb" alt="Ляля в 3D — девочка-робот с косичками" camera-controls auto-rotate rotation-per-second="25deg" shadow-intensity="1" exposure="1.1" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" interaction-prompt="none" loading="lazy"><button slot="ar-button" class="btn" style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%)">📱 Поставить в комнату</button></model-viewer>
+<p class="muted" style="color:var(--muted);margin:0">Крутите пальцем, приближайте двумя пальцами. На телефоне кнопка «Поставить в комнату» покажет Лялю у вас дома через камеру.</p></section>
+<section class="card" id="priklyucheniya" style="grid-column:1/-1"><h2>🚀 Наши приключения</h2><p style="margin:0 0 10px">Шурик, Ляля и их друзья берегут детей по дороге в школу, летают на Марс и встречают Рождество.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px"><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/lyalya-zashchita.webp" alt="Ляля закрывает девочку щитом-сердечком" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Ляля закрывает девочку щитом-сердечком</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/lyalya-s-devochkoy.webp" alt="Ляля провожает девочку из школы" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Ляля провожает девочку из школы</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/malchik-samokat.webp" alt="Малыш на самокате, умные очки показывают дорогу" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Малыш на самокате, умные очки показывают дорогу</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/lyalya-ochki.webp" alt="Ляля в умных очках гуляет среди цветущих вишен" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Ляля в умных очках гуляет среди цветущих вишен</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/mars-komanda.webp" alt="Вся команда на Марсе: Шурик, Ляля, Масяня и Фрея" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Вся команда на Марсе: Шурик, Ляля, Масяня и Фрея</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/kosmos-kayuta.webp" alt="Летим к Марсу, за окном видна Земля" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Летим к Марсу, за окном видна Земля</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/kosmos-divan.webp" alt="Попкорн и какао по дороге на Марс" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Попкорн и какао по дороге на Марс</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/mops-kosmos.webp" alt="Фрея смотрит в иллюминатор на Марс" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Фрея смотрит в иллюминатор на Марс</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/sfinks-kosmos.webp" alt="Масяня летает в невесомости" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Масяня летает в невесомости</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/shurik-yolka.webp" alt="Шурик у ёлки показывает карту" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Шурик у ёлки показывает карту</figcaption></figure><figure style="margin:0"><img src="/nbn-zerkalo/img/geroi/shurik-yolka-karta.webp" alt="Шурик прокладывает зимнюю дорогу к дому" loading="lazy" style="width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover"><figcaption style="padding:6px 2px;font-weight:700;font-size:.95em">Шурик прокладывает зимнюю дорогу к дому</figcaption></figure></div></section>
+<section class="card"><h2>🎨 Какая она, Ляля</h2><ul>
+<li>Кремовая, с нежно-коралловыми деталями — как Шурик, только он терракотовый.</li>
+<li>Большие изумрудные глаза с ресничками и румянец.</li>
+<li>Антенна с сияющим сердечком — у Шурика звёздочка.</li>
+<li>Две косички с бантиками и наушники с микрофончиком.</li>
+<li>Нотка на груди и кисточка с радужной краской.</li></ul>
+<p style="margin:0"><b>Девиз Ляли:</b> «Твори смело — ошибки тоже бывают красивыми!»</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/nbn-zerkalo/img/lyalya-ava.webp" download="lyalya-avatarka.webp">⬇ Аватарка Ляли</a><a class="btn l" href="/nbn-zerkalo/img/lyalya/lyalya.glb" download="lyalya-3d.glb">⬇ 3D-модель</a></div></section>
+</div>
+<section class="card"><h2>👀 Где её искать</h2><p style="margin:0;color:var(--muted)">На страницах Ляля сидит на краешке блоков, выглядывает из-за них или машет рукой — в таких позах:</p>
+<div class="poses"><img src="/nbn-zerkalo/img/lyalya/front.webp" alt="Ляля машет"><img src="/nbn-zerkalo/img/lyalya/q3l.webp" alt="Ляля вполоборота"><img src="/nbn-zerkalo/img/lyalya/q3r.webp" alt="Ляля вполоборота в другую сторону"><img src="/nbn-zerkalo/img/lyalya/side.webp" alt="Ляля шагает"><img src="/nbn-zerkalo/img/lyalya/walk.webp" alt="Ляля идёт"><img src="/nbn-zerkalo/img/lyalya/stand.webp" alt="Ляля стоит с кисточкой"><img src="/nbn-zerkalo/img/lyalya/lean.webp" alt="Ляля облокотилась"><img src="/nbn-zerkalo/img/lyalya/above.webp" alt="Ляля выглядывает"></div></section>
+</div>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-apps.js" data-app="lyalya" defer></script>
+<p style="max-width:780px;margin:30px auto;padding:0 16px;font-size:14px;opacity:.75">Тревога и сообщения родителям работают без Иного Разума. Разговор с Иным Разумом (Claude) — для взрослых или детей вместе с родителями. <a href="/nbn-zerkalo/transparency/">Как мы используем Иной Разум</a> · <a href="/nbn-zerkalo/zhorik/privacy/">Конфиденциальность</a></p>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

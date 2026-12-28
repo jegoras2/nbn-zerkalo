@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гномик с мороженым — 3D · Studio Factura</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#160f2a;--ink:#f6f1e6;--muted:#cbbfe6;--gold:#f6cf63;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(90% 70% at 50% 35%,#3a2a66,var(--bg) 70%);color:var(--ink);font:17px/1.5 "Nunito",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header{text-align:center;padding:16px 16px 0}
+h1{margin:0;font:800 clamp(1.8rem,6vw,3rem)/1.1 "Rubik",system-ui,sans-serif;color:var(--gold)}
+header p{margin:6px auto 0;max-width:56ch;color:var(--muted)}
+#v{flex:1;min-height:60vh;position:relative;cursor:grab;touch-action:none}
+#v:active{cursor:grabbing}
+#v canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#0008;border-radius:999px;padding:6px 14px;font-weight:800;color:var(--gold);pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:800}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<header><h1>Гномик с мороженым</h1><p>Покрути его пальцем или мышкой, приблизь двумя пальцами или колёсиком.</p></header>
+<div id="v"><div class="load" id="ld">Гномик идёт к тебе…</div><span class="hint">✨ Крути и приближай</span></div>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+const box = document.getElementById("v");
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.SRGBColorSpace; box.append(r.domElement);
+const sc = new THREE.Scene();
+sc.add(new THREE.HemisphereLight(0xffffff, 0x5a4a6a, 1.6));
+const k = new THREE.DirectionalLight(0xffffff, 1.8); k.position.set(1.5, 2.5, 3); sc.add(k);
+const rim = new THREE.DirectionalLight(0xffe0b0, 1.2); rim.position.set(-2, 1.5, -2.5); sc.add(rim);
+const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 50);
+const ctl = new OrbitControls(cam, r.domElement);
+ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 2.2; ctl.enablePan = false;
+const size = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+addEventListener("resize", size); size();
+let idle; r.domElement.addEventListener("pointerdown", () => { ctl.autoRotate = false; clearTimeout(idle); });
+r.domElement.addEventListener("pointerup", () => { idle = setTimeout(() => ctl.autoRotate = true, 4000); });
+new GLTFLoader().load("/nbn-zerkalo/img/gnomik/gnomik.glb", (g) => {
+  const m = g.scene, b = new THREE.Box3().setFromObject(m), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+  m.position.sub(c); sc.add(m);
+  cam.position.set(0, s.y * 0.1, s.y * 2.6); ctl.target.set(0, 0, 0); ctl.minDistance = s.y * 0.8; ctl.maxDistance = s.y * 5; ctl.update();
+  document.getElementById("ld").remove();
+}, undefined, () => { document.getElementById("ld").textContent = "Не получилось загрузить гномика — обновите страницу."; });
+(function loop() { requestAnimationFrame(loop); ctl.update(); r.render(sc, cam); })();
+</script>
+
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

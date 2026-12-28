@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Конфликты в цифрах: разводы и насилие в мире — Studio Factura</title>
+<meta name="description" content="Разводы и насилие в мире в цифрах и графиках: по годам, странам, континентам и эпохам. Данные ВОЗ, ООН, Евростата, ЮНИСЕФ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--paper:#fbf8f1;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:20px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.masya{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;color:var(--gold);font-weight:700}
+.masya img{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.st{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start}
+.st .em{font-size:2.2rem}.st h2{margin:0;font:800 1.25rem/1.25 var(--f-d);color:var(--gold)}
+.st p{margin:0;color:var(--ink)}.st .tag{justify-self:start;font:800 .78rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#1a1406;background:var(--gold);border-radius:999px;padding:4px 10px}
+.st .tag.soon{background:#2a2c3d;color:var(--muted)}
+.truth{border:1px solid var(--gold);border-radius:18px;padding:14px 16px;text-align:center;font-weight:800;color:var(--gold);background:#1a1508}
+.invite{border:1px dashed var(--line);border-radius:20px;padding:18px;text-align:center;color:var(--muted)}.invite a{color:var(--gold);font-weight:800}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.w{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px;text-align:center}.w b{display:block;font:800 1.15rem var(--f-d);color:var(--gold)}.w small{color:var(--muted);font-weight:700}
+.big{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px;text-align:center}
+.big h2{margin:0;font:800 1.6rem var(--f-d);color:var(--gold)}
+.rules{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px}.rules h2{margin:0 0 8px;font:800 1.3rem var(--f-d);color:var(--gold)}.rules ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.game{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px}.game h2{margin:0;font:800 1.3rem var(--f-d);color:var(--gold)}
+.sit{font-size:1.1rem;font-weight:700}.opts{display:grid;gap:8px}.opts button{text-align:left;border:1px solid var(--line);background:#0c0d16;color:var(--ink);border-radius:12px;padding:12px 14px;font:700 1rem var(--f-b);cursor:pointer;min-height:44px}
+.opts button.ok{border-color:#7fd18b;background:#11241a}.opts button.no{border-color:#c0563f;background:#24120f}
+.fb{min-height:1.5em;font-weight:800}.go{border:0;border-radius:999px;padding:10px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px;justify-self:start}
+
+.pr{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px}.pr h2{margin:0;font:800 1.4rem var(--f-d);color:var(--gold)}
+.step{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:0;overflow:hidden}.step summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:56px}.step summary::-webkit-details-marker{display:none}
+.step .n{flex:none;width:36px;height:36px;border-radius:50%;background:#0c0d16;border:2px solid var(--gold);display:grid;place-items:center;font:800 1rem var(--f-d);color:var(--gold)}
+.step summary b{font:800 1.15rem var(--f-d);color:var(--ink)}.step summary small{display:block;color:var(--muted);font-weight:700}
+.step .in{padding:0 16px 16px;display:grid;gap:8px}.step .in p{margin:0}.step .in .k{color:var(--gold);font-weight:800}
+.step[open]{border-color:var(--gold)}.step:nth-of-type(n){--x:0}
+.bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#7fd18b,#f6cf63,#ff9a6b,#c0563f);margin:6px 0 0}
+.case{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;display:grid;gap:6px}.case h3{margin:0;font:800 1.15rem var(--f-d);color:var(--gold)}.case p{margin:0}.case .yr{color:var(--muted);font-weight:800;font-size:.85rem;letter-spacing:.05em}
+.case.peace{border-color:#7fd18b}.case.peace h3{color:#9fe0a8}
+.pay{border:1px solid #c0563f66;border-radius:20px;background:#1d0f0d;padding:18px;display:grid;gap:8px}.pay h2{margin:0;font:800 1.3rem var(--f-d);color:#ffb59f}
+.note{border:1px dashed var(--line);border-radius:16px;padding:12px 16px;color:var(--muted);font-size:.95rem}
+.sub{margin:0 0 10px;font:800 1.2rem var(--f-d);color:var(--gold)}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left;margin:6px 0 10px}.hrow>div{min-width:0;flex:1 1 0}.hrow h1{margin-top:0}.hrow p{margin-left:0!important;margin-right:0!important;text-align:left}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px)!important;height:auto!important;aspect-ratio:1;border-radius:22%!important;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover;display:block;margin:0!important;border:0!important;max-width:none}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+<style>
+.gr{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;display:grid;gap:10px}
+.gr h3{margin:0;font:800 1.12rem var(--f-d);color:var(--gold)}
+.gr .src{color:var(--muted);font-size:.84rem;margin:0}
+.hb{display:grid;gap:7px}
+.hb .r{display:grid;grid-template-columns:minmax(92px,34%) 1fr;gap:8px;align-items:center;font-size:.95rem}
+.hb .r>span{min-width:0;overflow-wrap:anywhere}
+.hb .t{position:relative;height:22px;background:#0c0d16;border-radius:8px}
+.hb .t i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:linear-gradient(90deg,#f6cf63,#ff9a6b)}
+.hb .t b{position:absolute;right:8px;top:0;line-height:22px;font:800 .86rem var(--f-d);color:var(--ink);text-shadow:0 0 4px #000}
+.hb.red .t i{background:linear-gradient(90deg,#ff9a6b,#c0563f)}
+.hb.blue .t i{background:linear-gradient(90deg,#7fb8ff,#5a7bd6)}
+.hb .r.all .t i{background:#8a8799}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.big div{border:1px solid var(--line);border-radius:16px;background:#0c0d16;padding:12px;text-align:center}
+.big b{display:block;font:800 1.7rem var(--f-d);color:var(--gold)}
+.big span{color:var(--muted);font-size:.9rem}
+svg.ln{width:100%;max-width:720px;height:auto;display:block}
+.sec{display:grid;gap:12px}
+.tabs2{display:flex;flex-wrap:wrap;gap:8px}.tabs2 a{border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--gold);text-decoration:none;font-weight:800;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/conflicts/">🕊 Вселенная конфликтов</a></nav>
+<header>
+
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/numeri-discordiae-3.webp" alt="Значок STUDIO FACTURA · NUMERI DISCORDIAE" width="320" height="320"><div>
+<h1>Конфликты в цифрах</h1>
+<p style="letter-spacing:.08em;color:var(--gold);font-weight:800;margin:0">NUMERI DISCORDIAE · ЧИСЛА РАЗДОРА</p>
+<p>Разводы и насилие в мире — по годам, странам, континентам и эпохам. Не чтобы напугать, а чтобы было видно: это не «у кого-то где-то», это рядом, и это можно менять.</p>
+</div></div>
+<div class="tabs2"><a href="#razvody">Разводы</a><a href="#nasilie">Насилие в паре</a><a href="#ubiystva">Убийства</a><a href="#epohi">По эпохам</a><a href="#alkogol">Алкоголь</a><a href="#deti">Дети</a><a href="#itog">Никто не выигрывает</a></div>
+</header>
+
+<section class="pr" aria-label="Как читать">
+<h2>🔎 Как читать эти цифры</h2>
+<p><b>Это оценки, а не перепись.</b> О насилии дома молчат: стыдно, страшно, некуда идти. Настоящие числа выше тех, что удалось посчитать, — это говорят сами авторы докладов.</p>
+<p><b>Мало разводов — не значит счастливые семьи.</b> Там, где развод запрещён обычаем, дорог или позорен, люди просто живут в несчастье дальше. А там, где всё меньше женятся, меньше и разводов — расходятся без бумаг.</p>
+<p><b>Мы никого не обвиняем</b> — ни страны, ни народы, ни мужчин, ни женщин. За каждой цифрой люди, и проигравшие там по обе стороны.</p>
+</section>
+
+<section class="sec" id="razvody"><h2 class="sub">💔 Разводы</h2>
+<div class="gr"><h3>Европейский союз за шестьдесят лет</h3>
+<p style="margin:0">На тысячу жителей в год. Браков стало вдвое меньше, разводов — вдвое больше.</p>
+<div class="hb blue"><div class="r"><span>Браки, 1964</span><div class="t"><i style="width:100.0%"></i><b>8,0</b></div></div><div class="r"><span>Браки, 2024</span><div class="t"><i style="width:48.8%"></i><b>3,9</b></div></div></div><div class="hb "><div class="r"><span>Разводы, 1964</span><div class="t"><i style="width:10.0%"></i><b>0,8</b></div></div><div class="r"><span>Разводы, 2024</span><div class="t"><i style="width:20.0%"></i><b>1,6</b></div></div></div>
+<p style="margin:0">В 2024 году в ЕС заключили около 1,7 миллиона браков и оформили около 0,7 миллиона разводов. Вне брака родился 41 ребёнок из ста; в 1993 году — 18 из ста.</p>
+<p class="src">Источник: Евростат, данные за 2024 год (опубликованы в марте 2026).</p></div>
+
+<div class="gr"><h3>США: разводы с 2000 по 2024 год</h3>
+<p style="margin:0">На тысячу жителей в год. Провал 2020 года — закрытые суды в пандемию, а не мир в семьях.</p>
+<svg class="ln" viewBox="0 0 440 230" role="img"><line x1="34" x2="432" y1="202.0" y2="202.0" stroke="#2a2c3d"/><text x="29" y="206.0" fill="#a7a3b4" font-size="15" text-anchor="end">0</text><line x1="34" x2="432" y1="180.7" y2="180.7" stroke="#2a2c3d"/><text x="29" y="184.7" fill="#a7a3b4" font-size="15" text-anchor="end">0,5</text><line x1="34" x2="432" y1="159.3" y2="159.3" stroke="#2a2c3d"/><text x="29" y="163.3" fill="#a7a3b4" font-size="15" text-anchor="end">1</text><line x1="34" x2="432" y1="138.0" y2="138.0" stroke="#2a2c3d"/><text x="29" y="142.0" fill="#a7a3b4" font-size="15" text-anchor="end">1,5</text><line x1="34" x2="432" y1="116.7" y2="116.7" stroke="#2a2c3d"/><text x="29" y="120.7" fill="#a7a3b4" font-size="15" text-anchor="end">2</text><line x1="34" x2="432" y1="95.3" y2="95.3" stroke="#2a2c3d"/><text x="29" y="99.3" fill="#a7a3b4" font-size="15" text-anchor="end">2,5</text><line x1="34" x2="432" y1="74.0" y2="74.0" stroke="#2a2c3d"/><text x="29" y="78.0" fill="#a7a3b4" font-size="15" text-anchor="end">3</text><line x1="34" x2="432" y1="52.7" y2="52.7" stroke="#2a2c3d"/><text x="29" y="56.7" fill="#a7a3b4" font-size="15" text-anchor="end">3,5</text><line x1="34" x2="432" y1="31.3" y2="31.3" stroke="#2a2c3d"/><text x="29" y="35.3" fill="#a7a3b4" font-size="15" text-anchor="end">4</text><line x1="34" x2="432" y1="10.0" y2="10.0" stroke="#2a2c3d"/><text x="29" y="14.0" fill="#a7a3b4" font-size="15" text-anchor="end">4,5</text><polyline fill="none" stroke="#f6cf63" stroke-width="3" stroke-linejoin="round" points="34.0,31.3 50.6,31.3 67.2,35.6 83.8,39.9 100.3,44.1 116.9,48.4 133.5,44.1 150.1,48.4 166.7,52.7 183.2,52.7 199.8,48.4 216.4,48.4 233.0,56.9 249.6,61.2 266.2,65.5 282.8,69.7 299.3,74.0 315.9,78.3 332.5,78.3 349.1,86.8 365.7,103.9 382.2,95.3 398.8,99.6 415.4,99.6 432.0,103.9"/><circle cx="34.0" cy="31.3" r="3.2" fill="#f6cf63"/><circle cx="50.6" cy="31.3" r="3.2" fill="#f6cf63"/><circle cx="67.2" cy="35.6" r="3.2" fill="#f6cf63"/><circle cx="83.8" cy="39.9" r="3.2" fill="#f6cf63"/><circle cx="100.3" cy="44.1" r="3.2" fill="#f6cf63"/><circle cx="116.9" cy="48.4" r="3.2" fill="#f6cf63"/><circle cx="133.5" cy="44.1" r="3.2" fill="#f6cf63"/><circle cx="150.1" cy="48.4" r="3.2" fill="#f6cf63"/><circle cx="166.7" cy="52.7" r="3.2" fill="#f6cf63"/><circle cx="183.2" cy="52.7" r="3.2" fill="#f6cf63"/><circle cx="199.8" cy="48.4" r="3.2" fill="#f6cf63"/><circle cx="216.4" cy="48.4" r="3.2" fill="#f6cf63"/><circle cx="233.0" cy="56.9" r="3.2" fill="#f6cf63"/><circle cx="249.6" cy="61.2" r="3.2" fill="#f6cf63"/><circle cx="266.2" cy="65.5" r="3.2" fill="#f6cf63"/><circle cx="282.8" cy="69.7" r="3.2" fill="#f6cf63"/><circle cx="299.3" cy="74.0" r="3.2" fill="#f6cf63"/><circle cx="315.9" cy="78.3" r="3.2" fill="#f6cf63"/><circle cx="332.5" cy="78.3" r="3.2" fill="#f6cf63"/><circle cx="349.1" cy="86.8" r="3.2" fill="#f6cf63"/><circle cx="365.7" cy="103.9" r="3.2" fill="#f6cf63"/><circle cx="382.2" cy="95.3" r="3.2" fill="#f6cf63"/><circle cx="398.8" cy="99.6" r="3.2" fill="#f6cf63"/><circle cx="415.4" cy="99.6" r="3.2" fill="#f6cf63"/><circle cx="432.0" cy="103.9" r="3.2" fill="#f6cf63"/><text x="34.0" y="222" fill="#a7a3b4" font-size="15" text-anchor="start">2000</text><text x="133.5" y="222" fill="#a7a3b4" font-size="15" text-anchor="middle">2006</text><text x="233.0" y="222" fill="#a7a3b4" font-size="15" text-anchor="middle">2012</text><text x="332.5" y="222" fill="#a7a3b4" font-size="15" text-anchor="middle">2018</text><text x="432.0" y="222" fill="#a7a3b4" font-size="15" text-anchor="end">2024</text></svg>
+<p style="margin:0"><b>За сто с лишним лет.</b> На тысячу замужних женщин: в 1900 году разводились 4, в 1980-м — почти 23 (это вершина), в 2022-м — около 15. Разводов стало меньше, чем сорок лет назад, но и женятся реже и позже.</p>
+<p class="src">Источники: Национальный центр статистики здоровья США (CDC/NCHS), 2000–2024, часть штатов не входит в подсчёт; Национальный центр исследований семьи и брака (NCFMR), 1900–2022.</p></div>
+
+<div class="gr"><h3>Разводы по странам</h3>
+<p style="margin:0">На тысячу жителей в год, последние доступные данные (у большинства стран 2021–2024, год в скобках — если старше).</p>
+<div class="hb "><div class="r"><span>Мальдивы</span><div class="t"><i style="width:100.0%"></i><b>5,5</b></div></div><div class="r"><span>Россия (2020)</span><div class="t"><i style="width:70.9%"></i><b>3,9</b></div></div><div class="r"><span>Молдова</span><div class="t"><i style="width:70.9%"></i><b>3,9</b></div></div><div class="r"><span>Беларусь</span><div class="t"><i style="width:67.3%"></i><b>3,7</b></div></div><div class="r"><span>Грузия</span><div class="t"><i style="width:67.3%"></i><b>3,7</b></div></div><div class="r"><span>Украина (2020)</span><div class="t"><i style="width:56.4%"></i><b>3,1</b></div></div><div class="r"><span>Латвия</span><div class="t"><i style="width:50.9%"></i><b>2,8</b></div></div><div class="r"><span>Литва</span><div class="t"><i style="width:45.5%"></i><b>2,5</b></div></div><div class="r"><span>Китай</span><div class="t"><i style="width:45.5%"></i><b>2,5</b></div></div><div class="r"><span>США</span><div class="t"><i style="width:41.8%"></i><b>2,3</b></div></div><div class="r"><span>Швеция</span><div class="t"><i style="width:38.2%"></i><b>2,1</b></div></div><div class="r"><span>Финляндия</span><div class="t"><i style="width:38.2%"></i><b>2,1</b></div></div><div class="r"><span>Турция</span><div class="t"><i style="width:36.4%"></i><b>2,0</b></div></div><div class="r"><span>Германия</span><div class="t"><i style="width:30.9%"></i><b>1,7</b></div></div><div class="r"><span>Южная Корея</span><div class="t"><i style="width:30.9%"></i><b>1,7</b></div></div><div class="r"><span>Испания</span><div class="t"><i style="width:29.1%"></i><b>1,6</b></div></div><div class="r"><span>Польша</span><div class="t"><i style="width:29.1%"></i><b>1,6</b></div></div><div class="r"><span>Япония</span><div class="t"><i style="width:27.3%"></i><b>1,5</b></div></div><div class="r"><span>Италия</span><div class="t"><i style="width:25.5%"></i><b>1,4</b></div></div><div class="r"><span>Мексика</span><div class="t"><i style="width:23.6%"></i><b>1,3</b></div></div><div class="r"><span>Мальта</span><div class="t"><i style="width:16.4%"></i><b>0,9</b></div></div><div class="r"><span>Ирландия (2017)</span><div class="t"><i style="width:12.7%"></i><b>0,7</b></div></div><div class="r"><span>Перу</span><div class="t"><i style="width:7.3%"></i><b>0,4</b></div></div><div class="r"><span>Вьетнам</span><div class="t"><i style="width:3.6%"></i><b>0,2</b></div></div><div class="r"><span>Индия</span><div class="t"><i style="width:2.0%"></i><b>0,1</b></div></div></div>
+<p style="margin:0"><b>Китай.</b> В 2024 году развелись 3,51 миллиона пар, годом раньше — 3,61 миллиона. Браков при этом стало на пятую часть меньше: 6,11 миллиона.</p>
+<p style="margin:0;color:var(--muted)">Внизу списка — Индия, Вьетнам, Перу. Это не самые счастливые браки на земле: там развод часто означает потерять дом, детей и уважение родни, особенно для женщины.</p>
+<p class="src">Источники: Демографический ежегодник ООН, Евростат, национальные статистические службы; Министерство гражданских дел Китая (2024).</p></div>
+</section>
+
+<section class="sec" id="nasilie"><h2 class="sub">🚨 Насилие в паре</h2>
+<div class="big"><div><b>840 млн</b><span>женщин пережили насилие от партнёра или сексуальное насилие — почти каждая третья</span></div><div><b>316 млн</b><span>пережили насилие от партнёра за один последний год</span></div><div><b>16 из 100</b><span>девушек 15–19 лет, у которых были отношения, — за один год</span></div><div><b>0,2%</b><span>в год — так медленно это снижается последние двадцать лет</span></div></div>
+<div class="gr"><h3>Насилие от партнёра за последний год — по частям света</h3>
+<p style="margin:0">Из ста женщин старше 15 лет, у которых был муж или партнёр.</p>
+<div class="hb red"><div class="r"><span>Океания без Австралии и Новой Зеландии</span><div class="t"><i style="width:100.0%"></i><b>38%</b></div></div><div class="r"><span>Южная Азия</span><div class="t"><i style="width:50.0%"></i><b>19%</b></div></div><div class="r"><span>Африка южнее Сахары</span><div class="t"><i style="width:44.7%"></i><b>17%</b></div></div><div class="r"><span>Северная Африка</span><div class="t"><i style="width:42.1%"></i><b>16%</b></div></div><div class="r"><span>Северная Африка и Западная Азия</span><div class="t"><i style="width:36.8%"></i><b>14%</b></div></div><div class="r all"><span>Весь мир</span><div class="t"><i style="width:28.9%"></i><b>11%</b></div></div><div class="r"><span>Восточная и Юго-Восточная Азия</span><div class="t"><i style="width:21.1%"></i><b>8%</b></div></div><div class="r"><span>Латинская Америка и Карибы</span><div class="t"><i style="width:18.4%"></i><b>7%</b></div></div><div class="r"><span>Европа и Северная Америка</span><div class="t"><i style="width:13.2%"></i><b>5%</b></div></div></div>
+<p style="margin:0;color:var(--muted)">Европа внизу списка, но пять из ста — это каждая двадцатая женщина за один только год. И это те, кто решился ответить.</p>
+<p class="src">Источник: Всемирная организация здравоохранения, оценки на 2023 год по 168 странам (опубликованы в ноябре 2025).</p></div>
+<p class="note"><b>Мужчины тоже страдают от насилия в паре</b> — и говорят об этом ещё реже, потому что над ними смеются. Мировых оценок по мужчинам такого же качества пока нет, поэтому их нет и на графике. Это пробел в данных, а не в жизни.</p>
+</section>
+
+<section class="sec" id="ubiystva"><h2 class="sub">🕯 Когда ссора кончается убийством</h2>
+<div class="big"><div><b>78 000</b><span>женщин и девочек убито в мире за 2025 год</span></div><div><b>47 000</b><span>из них — мужем, партнёром или роднёй. Это шесть из десяти</span></div><div><b>129</b><span>в день. Пять каждый час</span></div></div>
+<div class="gr"><h3>Женщины, убитые партнёром или роднёй, — по континентам</h3>
+<p style="margin:0">На сто тысяч женщин, 2025 год.</p>
+<div class="hb red"><div class="r"><span>Африка</span><div class="t"><i style="width:100.0%"></i><b>2,9</b></div></div><div class="r"><span>Америка</span><div class="t"><i style="width:48.3%"></i><b>1,4</b></div></div><div class="r"><span>Океания</span><div class="t"><i style="width:37.9%"></i><b>1,1</b></div></div><div class="r"><span>Азия</span><div class="t"><i style="width:20.7%"></i><b>0,6</b></div></div><div class="r"><span>Европа</span><div class="t"><i style="width:17.2%"></i><b>0,5</b></div></div></div>
+<p style="margin:0">С 2010 года убийств в целом стало заметно меньше, а убийств женщин дома — меньше лишь немного: в Европе убийства упали на 43%, а убийства женщин близкими — на 28%; в Америке — на 23% и на 12%.</p>
+<p class="src">Источник: Управление ООН по наркотикам и преступности и «ООН-женщины», доклад о фемициде за 2025 год (ноябрь 2026).</p></div>
+<div class="gr"><h3>Все убийства — по континентам</h3>
+<p style="margin:0">На сто тысяч жителей, 2021 год. Всего за год — 458 тысяч человек, 52 каждый час.</p>
+<div class="hb red"><div class="r"><span>Америка</span><div class="t"><i style="width:100.0%"></i><b>15</b></div></div><div class="r"><span>Африка</span><div class="t"><i style="width:84.7%"></i><b>12,7</b></div></div><div class="r all"><span>Весь мир</span><div class="t"><i style="width:38.7%"></i><b>5,8</b></div></div><div class="r"><span>Океания</span><div class="t"><i style="width:19.3%"></i><b>2,9</b></div></div><div class="r"><span>Азия</span><div class="t"><i style="width:15.3%"></i><b>2,3</b></div></div><div class="r"><span>Европа</span><div class="t"><i style="width:14.7%"></i><b>2,2</b></div></div></div>
+<p style="margin:0"><b>Кто убивает и кого.</b> Восемь из десяти убитых — мужчины, и девять из десяти подозреваемых — тоже мужчины: на улице мужчины гибнут от рук мужчин. А дома всё наоборот: среди убитых собственным партнёром две трети — женщины. Для мужчины опаснее улица, для женщины — дом.</p>
+<p style="margin:0">Каждый седьмой убитый — ребёнок: 71 600 детей за год. И ещё одно сравнение: от убийств в мирной жизни гибнет примерно вдвое больше людей, чем во всех войнах.</p>
+<p class="src">Источник: Управление ООН по наркотикам и преступности, «Глобальное исследование убийств — 2023».</p></div>
+</section>
+
+<section class="sec" id="epohi"><h2 class="sub">🏰 По эпохам: становится ли мир злее</h2>
+<div class="gr"><h3>Убийства в Англии за семьсот лет</h3>
+<p style="margin:0">На сто тысяч жителей в год, приблизительно. Века: XIV — 1300-е, XX — первая половина 1900-х, XXI — сегодня.</p>
+<svg class="ln" viewBox="0 0 440 230" role="img"><line x1="34" x2="432" y1="202.0" y2="202.0" stroke="#2a2c3d"/><text x="29" y="206.0" fill="#a7a3b4" font-size="15" text-anchor="end">0</text><line x1="34" x2="432" y1="163.6" y2="163.6" stroke="#2a2c3d"/><text x="29" y="167.6" fill="#a7a3b4" font-size="15" text-anchor="end">5</text><line x1="34" x2="432" y1="125.2" y2="125.2" stroke="#2a2c3d"/><text x="29" y="129.2" fill="#a7a3b4" font-size="15" text-anchor="end">10</text><line x1="34" x2="432" y1="86.8" y2="86.8" stroke="#2a2c3d"/><text x="29" y="90.8" fill="#a7a3b4" font-size="15" text-anchor="end">15</text><line x1="34" x2="432" y1="48.4" y2="48.4" stroke="#2a2c3d"/><text x="29" y="52.4" fill="#a7a3b4" font-size="15" text-anchor="end">20</text><line x1="34" x2="432" y1="10.0" y2="10.0" stroke="#2a2c3d"/><text x="29" y="14.0" fill="#a7a3b4" font-size="15" text-anchor="end">25</text><polyline fill="none" stroke="#ff9a6b" stroke-width="3" stroke-linejoin="round" points="34.0,25.4 100.3,148.2 166.7,163.6 233.0,190.5 299.3,188.9 365.7,195.9 432.0,194.3"/><circle cx="34.0" cy="25.4" r="3.2" fill="#ff9a6b"/><circle cx="100.3" cy="148.2" r="3.2" fill="#ff9a6b"/><circle cx="166.7" cy="163.6" r="3.2" fill="#ff9a6b"/><circle cx="233.0" cy="190.5" r="3.2" fill="#ff9a6b"/><circle cx="299.3" cy="188.9" r="3.2" fill="#ff9a6b"/><circle cx="365.7" cy="195.9" r="3.2" fill="#ff9a6b"/><circle cx="432.0" cy="194.3" r="3.2" fill="#ff9a6b"/><text x="34.0" y="222" fill="#a7a3b4" font-size="15" text-anchor="start">XIV</text><text x="100.3" y="222" fill="#a7a3b4" font-size="15" text-anchor="middle">XVI</text><text x="166.7" y="222" fill="#a7a3b4" font-size="15" text-anchor="middle">XVII</text><text x="233.0" y="222" fill="#a7a3b4" font-size="15" text-anchor="middle">XVIII</text><text x="299.3" y="222" fill="#a7a3b4" font-size="15" text-anchor="middle">XIX</text><text x="365.7" y="222" fill="#a7a3b4" font-size="15" text-anchor="middle">XX</text><text x="432.0" y="222" fill="#a7a3b4" font-size="15" text-anchor="end">XXI</text></svg>
+<p style="margin:0">В средневековой Англии убивали примерно в двадцать раз чаще, чем сегодня. Ссора в трактире, нож на поясе у каждого, суд далеко, обиду смывали кровью — и это считалось делом чести. Та же картина по всей Западной Европе.</p>
+<p style="margin:0"><b>Что изменилось.</b> Не люди стали другими — изменились правила: появился суд, которому верят, честь перестали мерить ножом, а умение сдержаться стало признаком силы, а не слабости. Значит, насилие — не судьба и не «природа человека». Это привычка, и от неё отучаются.</p>
+<p class="src">Источник: оценки криминолога Мануэля Айснера (Кембридж) по судебным записям, усреднённые по векам; сегодняшний уровень — статистика ООН. Старые цифры приблизительны.</p></div>
+</section>
+
+<section class="sec" id="alkogol"><h2 class="sub">🍺 Алкоголь</h2>
+<div class="big"><div><b>40%</b><span>и больше — доля смертей от насилия между людьми, где был алкоголь</span></div><div><b>1 из 3</b><span>смертей от травм и насилия связана с алкоголем</span></div><div><b>50%</b><span>и выше — во многих странах Восточной Европы; меньше 20% — на западе и юге</span></div></div>
+<p>Это данные по Европейскому региону ВОЗ: из 26 500 человек, погибших за год от рук других людей, больше четырёх из десяти погибли там, где пили. Алкоголь не создаёт обиду — он снимает тормоз, который не давал ей стать ударом. Трезвый поссорился бы и ушёл спать.</p>
+<p>И обратная сторона: женщины, которых бьют дома, вдвое чаще сами начинают пить. Так беда замыкается в круг.</p>
+<p class="note" style="margin:0">Источник: Европейское бюро ВОЗ, декабрь 2025 (данные за 2019 год).</p>
+</section>
+
+<section class="sec" id="deti"><h2 class="sub">🧸 Дети</h2>
+<div class="big"><div><b>610 млн</b><span>детей живут с матерью, которую за последний год бил или унижал партнёр</span></div><div><b>1 из 4</b><span>детей на земле</span></div></div>
+<div class="gr"><h3>Дети, живущие рядом с таким насилием, — по частям света</h3>
+<p style="margin:0">Из ста детей.</p>
+<div class="hb red"><div class="r"><span>Океания</span><div class="t"><i style="width:100.0%"></i><b>50%</b></div></div><div class="r"><span>Африка южнее Сахары</span><div class="t"><i style="width:64.0%"></i><b>32%</b></div></div><div class="r"><span>Центральная и Южная Азия</span><div class="t"><i style="width:58.0%"></i><b>29%</b></div></div><div class="r"><span>Северная Африка и Западная Азия</span><div class="t"><i style="width:52.0%"></i><b>26%</b></div></div><div class="r all"><span>Весь мир</span><div class="t"><i style="width:50.0%"></i><b>25%</b></div></div><div class="r"><span>Восточная и Юго-Восточная Азия</span><div class="t"><i style="width:42.0%"></i><b>21%</b></div></div><div class="r"><span>Латинская Америка и Карибы</span><div class="t"><i style="width:38.0%"></i><b>19%</b></div></div><div class="r"><span>Европа и Северная Америка</span><div class="t"><i style="width:26.0%"></i><b>13%</b></div></div><div class="r"><span>Австралия и Новая Зеландия</span><div class="t"><i style="width:10.0%"></i><b>5%</b></div></div></div>
+<p style="margin:0">Ребёнку не нужно, чтобы ударили его самого. Он слышит через стену, видит утром лицо матери и делает вывод, который унесёт во взрослую жизнь: «так живут все». В таких домах и самих детей наказывают жёстче и чаще.</p>
+<p class="src">Источник: ЮНИСЕФ, анализ от 25 ноября 2025 года.</p></div>
+</section>
+
+<section class="pay" id="itog"><h2>🏳 Никто не выигрывает</h2>
+<p>За всеми этими графиками одна простая вещь. В ссоре между близкими <b>не бывает победителя</b>. Тот, кто «победил» — перекричал, додавил, ударил, отсудил, — остаётся с тем же, что и проигравший: без семьи, без сна, с детьми, которые его боятся или не хотят видеть.</p>
+<p>Развод — два человека, каждый из которых стал беднее и более одиноким. Драка — один в больнице, другой под судом. Убийство — один в земле, другой в тюрьме, дети в приюте. Счёт всегда один и тот же: ноль — ноль, и платят третьи.</p>
+<p><b>Остановиться можно почти всегда</b> — на любой ступеньке, кроме последней. Как именно, шаг за шагом, написано во <a href="/nbn-zerkalo/conflicts/">Вселенной конфликтов</a>. А если дороги всё же расходятся — во <a href="/nbn-zerkalo/rasstavaniya/">Вселенной расставаний</a> о том, как разойтись, не сломав друг друга и детей.</p>
+<p style="color:var(--muted)">Если дома тебя бьют или запугивают — это не «конфликт» и не «у всех так». Это опасность. От неё не мирятся, от неё уходят и зовут на помощь: к родным, к соседям, в полицию, на телефон доверия в своей стране.</p>
+</section>
+
+<section class="note"><b>Источники.</b>
+<a href="https://www.who.int/news/item/19-11-2025-lifetime-toll--840-million-women-faced-partner-or-sexual-violence" target="_blank" rel="noopener">ВОЗ: 840 миллионов женщин (ноябрь 2025)</a> ·
+<a href="https://unodc.org/unodc/en/press/releases/2026/November/five-women-killed-every-hour-by-a-partner-or-close-relative-in-2025.html" target="_blank" rel="noopener">ООН: фемицид в 2025 году</a> ·
+<a href="https://unodc.org/unodc/press/releases/2023/December/fifty-two-people-lost-their-lives-to-homicide-globally-every-hour-in-2021--says-new-report-from-unodc.html" target="_blank" rel="noopener">ООН: Глобальное исследование убийств — 2023</a> ·
+<a href="https://www.unicef.org/press-releases/childrens-exposure-intimate-partner-violence-against-their-mothers-pervasive" target="_blank" rel="noopener">ЮНИСЕФ: дети рядом с насилием</a> ·
+<a href="https://www.who.int/europe/news/item/24-12-2025-1-in-3-injury-deaths-caused-by-alcohol--who-europe-reiterates-the-harms" target="_blank" rel="noopener">ВОЗ-Европа: алкоголь и травмы</a> ·
+<a href="https://sofiaglobe.com/2026/03/22/eurostat-since-1964-marriage-rate-in-eu-has-more-than-halved-divorce-rate-has-doubled/" target="_blank" rel="noopener">Евростат: браки и разводы в ЕС</a> ·
+<a href="https://www.cdc.gov/nchs/data/dvs/marriage-divorce/national-marriage-divorce-rates-00-24.pdf" target="_blank" rel="noopener">CDC/NCHS: США 2000–2024</a> ·
+<a href="https://www.bgsu.edu/ncfmr/resources/data/family-profiles/FP-24-11.html" target="_blank" rel="noopener">NCFMR: разводы в США 1900–2022</a> ·
+<a href="https://en.wikipedia.org/wiki/List_of_countries_by_marriage_and_divorce_rates" target="_blank" rel="noopener">Разводы по странам (свод по данным ООН и национальных служб)</a> ·
+<a href="https://www.vrc.crim.cam.ac.uk/system/files/documents/manuel-eisner-historical-trends-in-violence.pdf" target="_blank" rel="noopener">М. Айснер: долгие тренды насилия в Европе</a> ·
+<a href="https://ourworldindata.org/grapher/homicide-rates-across-western-europe" target="_blank" rel="noopener">Our World in Data: убийства в Западной Европе за века</a>
+</section>
+</div>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})();</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js?v=3" defer></script></body>
+</html>

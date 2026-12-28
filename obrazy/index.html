@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тренажёр образов Жоры — Studio Factura</title>
+<meta name="description" content="Советы Жоры, как стать творческим человеком: минута наблюдения, закрытые глаза, рассказ в микрофон и сравнение. Гениями не рождаются — ими становятся.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#f4f1ea;--panel:#fff;--ink:#1f1d1a;--muted:#6c675f;--line:#e2dccf;--gold:#e8a33a;--red:#d9412b;--ok:#2f8f4e;--stage:#1a1a2e;--stage2:#2a2747;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101117;--panel:#1b1d27;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2f3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101117;--panel:#1b1d27;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2f3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b)}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 56px;display:grid;gap:20px}
+.top{display:flex;gap:14px;flex-wrap:wrap}.top a{color:var(--red);font-weight:800;text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 170px;gap:18px;align-items:center;background:radial-gradient(120% 90% at 50% 15%,var(--stage2),var(--stage));color:#fff;border-radius:24px;padding:22px}
+.hero h1{margin:0;font:800 clamp(1.8rem,5vw,2.8rem)/1.05 var(--f-d)}
+.hero .q{margin:10px 0 0;font:800 clamp(1.15rem,2.6vw,1.5rem)/1.3 var(--f-d);color:#f6cf63}
+.hero p{margin:8px 0 0;color:#ddd6ee}
+.hero img{width:100%;height:auto;filter:drop-shadow(0 10px 16px #0009)}
+h2{margin:0 0 8px;font:800 1.45rem/1.2 var(--f-d)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card p{margin:0 0 10px}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.limit{text-align:center;background:linear-gradient(135deg,var(--stage2),var(--stage));color:#fff;border-radius:20px;padding:22px}.limit b{display:block;font:800 clamp(1.3rem,3vw,1.9rem)/1.25 var(--f-d);color:#f6cf63}
+.lv{border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--panel);cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:grid;gap:4px}
+.lv b{font:800 1.1rem/1.2 var(--f-d)}.lv span{color:var(--muted);font-size:.95rem}.lv i{font-style:normal;font-size:2rem}
+.lv[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
+.stage{display:grid;gap:14px;text-align:center;justify-items:center}
+.step{font:800 .85rem/1 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.big{font:800 clamp(1.4rem,3.6vw,2.1rem)/1.2 var(--f-d);margin:0}
+.timer{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font:800 3rem/1 var(--f-d);background:conic-gradient(var(--gold) calc(var(--p,0)*1%),color-mix(in srgb,var(--gold) 18%,var(--panel)) 0);position:relative}
+.timer::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--panel)}
+.timer span{position:relative;z-index:1}
+.btn{border:0;border-radius:999px;padding:15px 24px;font:800 1.05rem/1 var(--f-b);cursor:pointer;background:var(--gold);color:#1a1406}
+.btn.ghost{background:transparent;border:2px solid var(--gold);color:var(--ink)}
+.btn.rec{background:var(--red);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:var(--bg);color:var(--ink)}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;width:100%;text-align:left}
+.checks label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.checks input{width:20px;height:20px}
+.score{font:800 1.3rem/1.3 var(--f-d)}
+.note{font-size:.88rem;color:var(--muted)}
+.hist{display:grid;gap:6px}.hist div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0;font-size:.95rem}
+audio{width:100%;max-width:420px}
+@media(max-width:860px){.levels{grid-template-columns:1fr 1fr}}@media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{width:130px;justify-self:center}}
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>.ball3d{width:100%;height:340px;background:radial-gradient(circle,#fff8 0,transparent 70%);border-radius:16px;--poster-color:transparent}.ball-note{font-size:14px;opacity:.8}</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/projects/">♟️ Проекты</a><a href="/nbn-zerkalo/myachi/">⚽ Вселенная мячей</a></nav>
+
+  <header class="hero">
+    <div>
+      <h1>Советы Жоры: как стать творческим человеком</h1>
+      <p class="q">«Гениями не рождаются — ими становятся!»</p>
+      <p>Есть правила, и есть из них исключения. Но главное правило одно: когда ты что-то делаешь, ты растёшь и развиваешься.</p>
+    </div>
+    <img src="/nbn-zerkalo/figurki/thumbs/zhora.webp" alt="Жора — шахматная фигура Studio Factura">
+  </header>
+
+  <section class="card">
+    <h2>Зачем это нужно</h2>
+    <p>Когда вы читаете, в голове появляются образы. Сначала они бывают нечёткими, без деталей. А хочется рассмотреть их, как наши 3D-шахматы: приблизить, повернуть, увидеть каждую мелочь.</p>
+    <p>Это умение тренируется. Посмотрите на одну вещь — кружку на столе, мячик или своего питомца — и целую минуту думайте о ней: какого она цвета, из чего сделана, где стоит, какое у неё «настроение». Чем больше деталей вы заметите, тем ярче будет образ, когда вы закроете глаза.</p>
+    <p>Потом откройте глаза и сравните: что вы не заметили в первый раз? Так, <b>от нотки к нотке, рождается мелодия!</b></p>
+  </section>
+
+  <section class="card">
+    <h2>Выберите уровень</h2>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="card stage" id="stage" aria-live="polite"></section>
+
+  <section class="limit"><b>Не останавливайтесь! Усложняйте себе задачи — и поймёте, что во Вселенной творчества нет границ!</b></section>
+
+  <section class="card" id="histBox" hidden>
+    <h2>Ваш рост</h2>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <p class="note">Голос распознаётся прямо в браузере (лучше всего в Chrome), а запись остаётся только на вашем устройстве и никуда не отправляется.</p>
+</div>
+
+<script>
+(() => {
+  const LV = [
+    { id: 1, i: "☕", t: "Один предмет", s: "кружка, мячик или ваш питомец", task: "Посмотрите на один предмет: кружку, мячик или своего питомца.",
+      q: ["Цвет", "Из чего сделан", "Форма и размер", "Где стоит или сидит", "Что рядом", "Узор или надписи", "Настроение", "Блики, тени, царапинки"] },
+    { id: 2, i: "🍽️", t: "Весь стол", s: "скатерть, ложка, тарелка…", task: "Посмотрите на всё, что есть на столе: скатерть, ложку, тарелку и остальное.",
+      q: ["Сколько предметов", "Цвет скатерти", "Узор скатерти", "Что где лежит", "Из чего сделаны вещи", "Что ближе, что дальше", "Что лишнее или необычное", "Крошки, пятна, блики"] },
+    { id: 3, i: "🏢", t: "Дом за окном", s: "уровень гения", task: "Посмотрите в окно на дом, например пятиэтажку.",
+      q: ["Из чего построен", "Сколько этажей", "Сколько подъездов", "Цвет и материал крыши", "Какие шторы в окнах", "Что стоит на подоконниках", "Балконы", "Деревья, машины, люди рядом"] },
+    { id: 4, i: "🌌", t: "Без границ", s: "улица, картина, лицо друга — что угодно", task: "Выберите сами: целую улицу, картину в музее, лицо друга или облака за окном. Усложняйте!",
+      q: ["Главные цвета", "Формы и линии", "Что ближе, что дальше", "Мелкие детали", "Звуки и запахи", "Движение", "Свет и тени", "Настроение и чувства"] },
+  ];
+  const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+  let lv = LV[(ls("sf-obr-lv") || 1) - 1] || LV[0];
+  const $ = (id) => document.getElementById(id), stage = $("stage");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let useBall = false;
+  const BQ = ["Сколько цветов", "Звёздочка — где и какого цвета", "Отверстие для подкачки", "Цифра на мяче", "Форма долек", "Швы между дольками", "Блики и тени", "Что под звёздочкой"];
+  const Q = () => (useBall && lv.id === 1 ? BQ : lv.q);
+  const BALL = `<model-viewer class="ball3d" src="/nbn-zerkalo/myachi/ball.glb" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" alt="Разноцветный 3D-мячик Жоры"></model-viewer><p class="ball-note">Крутите пальцем или мышкой, приближайте колёсиком или двумя пальцами.</p>`;
+  let rec = null, media = null, chunks = [], audioURL = "", text = "", tick = 0;
+
+  function levels() {
+    $("levels").innerHTML = LV.map((l) => `<button type="button" class="lv" data-id="${l.id}" aria-pressed="${l.id === lv.id}"><i aria-hidden="true">${l.i}</i><b>${l.id}. ${l.t}</b><span>${l.s}</span></button>`).join("");
+    $("levels").querySelectorAll(".lv").forEach((b) => b.onclick = () => { lv = LV[+b.dataset.id - 1]; ls("sf-obr-lv", lv.id); levels(); start(); });
+  }
+
+  function start() {
+    stopAll(); text = ""; audioURL = "";
+    stage.innerHTML = `<span class="step">Шаг 1 из 3 · смотрите</span><p class="big">${lv.task}</p><p>Целую минуту рассматривайте его и думайте: ${Q().slice(0, 4).join(", ").toLowerCase()}…</p>${lv.id === 1 ? `<div class="row"><button class="btn ghost" id="ballBtn">${useBall ? "☕ Возьму свой предмет" : "🎾 Нет предмета? Возьмите 3D-мячик Жоры"}</button></div>${useBall ? BALL : ""}` : ""}<div class="row"><button class="btn" id="go">▶ Начать минуту</button></div>`;
+    $("go").onclick = watch;
+    if ($("ballBtn")) $("ballBtn").onclick = () => { useBall = !useBall; start(); };
+  }
+
+  function watch() {
+    let t = 60;
+    stage.innerHTML = `<span class="step">Шаг 1 из 3 · смотрите и запоминайте</span><div class="timer" id="tm" style="--p:0"><span id="tn">60</span></div>${useBall && lv.id === 1 ? BALL : ""}<p>${Q().join(" · ")}</p><div class="row"><button class="btn ghost" id="skip">Я готов раньше →</button></div>`;
+    $("skip").onclick = closeEyes;
+    tick = setInterval(() => { t--; $("tn").textContent = t; $("tm").style.setProperty("--p", ((60 - t) / 60 * 100).toFixed(1)); if (t <= 0) { clearInterval(tick); beep(); closeEyes(); } }, 1000);
+  }
+
+  function closeEyes() {
+    clearInterval(tick);
+    stage.innerHTML = `<span class="step">Шаг 2 из 3 · закройте глаза</span><p class="big">Закройте глаза, нарисуйте в голове всё, что видели, — и расскажите вслух</p><p>Нажмите кнопку и диктуйте. Чем больше деталей, тем лучше!</p>
+      <div class="row"><button class="btn rec" id="mic">🎙 Начать рассказ</button></div>
+      <textarea id="say" placeholder="Здесь появится ваш рассказ. Можно и написать руками."></textarea>
+      <div class="row"><button class="btn" id="done">Открыть глаза и сравнить →</button></div>`;
+    const ta = $("say"), mic = $("mic");
+    mic.onclick = () => { if (rec || media) { stopAll(); mic.textContent = "🎙 Продолжить рассказ"; mic.classList.add("rec"); return; } startRec(ta, mic); };
+    $("done").onclick = () => { text = ta.value.trim(); stopAll(); setTimeout(compare, 250); };
+  }
+
+  async function startRec(ta, mic) {
+    mic.textContent = "⏹ Закончить рассказ";
+    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); media = new MediaRecorder(st); chunks = []; media.ondataavailable = (e) => chunks.push(e.data);
+      media.onstop = () => { st.getTracks().forEach((x) => x.stop()); if (chunks.length) audioURL = URL.createObjectURL(new Blob(chunks, { type: media.mimeType || "audio/webm" })); media = null; }; media.start(); } catch { media = null; }
+    if (SR) { rec = new SR(); rec.lang = "ru-RU"; rec.continuous = true; rec.interimResults = true; const base = ta.value ? ta.value + " " : "";
+      rec.onresult = (e) => { let s = ""; for (const r of e.results) s += r[0].transcript; ta.value = base + s; };
+      rec.onend = () => { rec = null; }; try { rec.start(); } catch { rec = null; } }
+    if (!SR && !media) { mic.textContent = "🎙 Микрофон недоступен — напишите текстом"; mic.disabled = true; }
+  }
+
+  function stopAll() { try { rec && rec.stop(); } catch {} rec = null; try { media && media.state !== "inactive" && media.stop(); } catch {} clearInterval(tick); }
+
+  function compare() {
+    stage.innerHTML = `<span class="step">Шаг 3 из 3 · откройте глаза и сравните</span><p class="big">Посмотрите снова. О каких деталях вы забыли сказать?</p>${useBall && lv.id === 1 ? BALL + `<p><b>А ты заметил звёздочку? Чёрное отверстие для подкачки? Цифру 7?</b></p>` : ""}
+      ${audioURL ? `<audio controls src="${audioURL}"></audio>` : ""}
+      ${text ? `<p style="text-align:left;width:100%;background:var(--bg);border-radius:12px;padding:12px">«${text.replace(/[<&]/g, (c) => ({ "<": "&lt;", "&": "&amp;" })[c])}»</p>` : ""}
+      <p>Отметьте, что вы назвали:</p><div class="checks">${Q().map((q, i) => `<label><input type="checkbox" data-i="${i}">${q}</label>`).join("")}</div>
+      <p class="score" id="sc">Отмечено: 0 из ${Q().length}</p>
+      <div class="row"><button class="btn" id="save">Сохранить результат</button><button class="btn ghost" id="again">↺ Ещё раз</button></div>`;
+    const boxes = [...stage.querySelectorAll(".checks input")];
+    const auto = (text || "").toLowerCase();
+    boxes.forEach((b) => b.onchange = paint);
+    function paint() { const n = boxes.filter((b) => b.checked).length; $("sc").textContent = `Отмечено: ${n} из ${Q().length}` + (n >= Q().length - 1 ? " — блестяще! Пора на следующий уровень 🏆" : n >= Q().length / 2 ? " — отлично, образ становится ярче!" : " — повторите, и деталей станет больше"); }
+    $("again").onclick = start;
+    $("save").onclick = () => { const n = boxes.filter((b) => b.checked).length; const h = ls("sf-obr-hist") || []; h.unshift({ d: new Date().toLocaleDateString("ru-RU"), lv: lv.id, n, of: Q().length, w: (text.match(/[А-Яа-яЁёA-Za-z]{3,}/g) || []).length }); ls("sf-obr-hist", h.slice(0, 30)); hist(); $("save").textContent = "Сохранено ✓"; $("save").disabled = true; };
+    void auto;
+  }
+
+  function hist() { const h = ls("sf-obr-hist") || []; $("histBox").hidden = !h.length; $("hist").innerHTML = h.map((x) => `<div><span>${x.d} · уровень ${x.lv}</span><b>${x.n} из ${x.of} деталей${x.w ? ` · ${x.w} слов` : ""}</b></div>`).join(""); }
+  function beep() { try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 660; g.gain.value = 0.15; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.35); } catch {} }
+  try { const t = localStorage.getItem("sf-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
+  levels(); start(); hist();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

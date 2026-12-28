@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Videographia — Studio Factura</title>
+<meta name="description" content="Программа раскадровки: клипы и звук на одной линейке времени, дорожки биты, бас, голос, инструменты, просмотр и запись ролика.">
+<style>
+:root{--bg:#f6f1ea;--p:#fffaf4;--ink:#140d09;--soft:#4a3c32;--line:#e0d3c5;--acc:#d97757;--tl:#efe6da;--bass:#e0613f;--mid:#d9a63a;--hi:#4aa3a0}
+@media(prefers-color-scheme:dark){:root{--bg:#17110d;--p:#241a14;--ink:#f3ebe2;--soft:#c9bba9;--line:#3a2d24;--tl:#1e1611}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left)) 60px}
+.w{max-width:1200px;margin:0 auto}a{color:var(--acc)}h1{font:600 clamp(26px,4.5vw,38px)/1.1 Georgia,serif;margin:.2em 0}h2{font:600 19px Georgia,serif;margin:1.2em 0 .4em}
+.note{color:var(--soft);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,.btn,select{font:inherit;background:var(--p);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--acc)}button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=file]{display:none}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+.prev{background:#000;border-radius:14px;overflow:hidden;display:flex;justify-content:center}
+.prev canvas{max-width:100%;max-height:520px;display:block}
+.tr{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.tr input[type=range]{flex:1;min-width:120px}
+.time{font:600 14px ui-monospace,monospace}
+.tl{background:var(--tl);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.scroll{overflow-x:auto;position:relative}
+.lane{display:flex;border-bottom:1px solid var(--line);min-height:76px}
+.lh{flex:none;width:150px;flex-wrap:wrap;padding:6px 8px;background:var(--p);border-right:1px solid var(--line);position:sticky;left:0;z-index:5;display:flex;gap:6px;align-items:center}
+.lh .nm{flex:1 1 100%;min-width:0;font-weight:600;font-size:13px;line-height:1.2}
+.lh .mb{padding:2px 6px;font-size:12px;border-radius:6px}.lh .mb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tri{width:22px;height:36px;margin-left:auto;background:var(--line);clip-path:polygon(50% 100%,0 0,100% 0);position:relative;cursor:ns-resize;touch-action:none;flex:none}
+.tri i{position:absolute;left:0;right:0;bottom:0;background:var(--acc);display:block}
+.ta{position:relative;flex:none}
+.clip{position:absolute;top:4px;bottom:4px;border-radius:8px;border:1px solid var(--line);overflow:hidden;cursor:grab;background:var(--p);font-size:11px;touch-action:none}
+.clip.sel{outline:2px solid var(--acc)}
+.clip canvas{position:absolute;inset:0;width:100%;height:100%}
+.clip .lb{position:absolute;left:4px;top:2px;right:4px;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;text-shadow:0 0 3px var(--p),0 0 3px var(--p)}
+.clip.blank{background:repeating-linear-gradient(45deg,var(--p),var(--p) 8px,var(--tl) 8px,var(--tl) 16px);border-style:dashed}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:6;pointer-events:none}
+.ruler{height:22px;position:relative;border-bottom:1px solid var(--line);margin-left:150px;font-size:10px;color:var(--soft)}
+.ruler span{position:absolute;top:3px;border-left:1px solid var(--line);padding-left:3px;height:18px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:6px 0}.leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card.vert .th{max-width:200px;margin:0 auto}.card{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:10px}
+.card img.th,.card .th{width:100%;object-fit:cover;border-radius:10px;background:#000;display:block}
+.card textarea{width:100%;font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:6px;resize:vertical}
+.card .hd{display:flex;justify-content:space-between;gap:6px;margin:6px 0 0;font-size:13px}
+.fr{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.fr img{height:70px;border-radius:8px;cursor:pointer;flex:none}
+.ib{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}.ib .nm{width:210px;flex:none}.ib .bar2{flex:1;height:14px;background:var(--line);border-radius:7px;overflow:hidden}.ib .bar2 i{display:block;height:100%;background:var(--acc)}.ib canvas{flex:1;height:14px;min-width:0}.stat{font-size:13px;color:var(--soft);min-height:1.4em}
+</style><style id="sf-fit">html,body{overflow-x:clip}img,video,canvas,iframe{max-width:100%}video,canvas{height:auto}.wrap>*,.w>*,.wrap>*>*,.w>*>*{min-width:0}*{overflow-wrap:anywhere}table{max-width:100%;display:block;overflow-x:auto;border-collapse:collapse}</style></head><body><div class="w">
+<p><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/nbn-zerkalo/colloquium/raskadrovka/">Раскадровка Colloquium</a></p>
+<h1>Videographia</h1>
+<p class="note" id="lead">Загрузи видео: программа сама найдёт смены кадров, разложит клип на сцены и разберёт звук на бас, середину и верх с темпом. Кнопка «Отчёт для Шурика» собирает кадры и цифры в картинку, которую ты прикрепляешь ко мне в чат, и я вижу клип и звук. Можно и собирать с нуля: добавь клипы и дорожки (отдельные файлы: голос, барабаны, бас, инструменты), нажми «Играть» и слушай всё вместе. Файлы остаются у тебя на устройстве, на сайт ничего не загружается.</p>
+<div class="bar">
+<label class="btn">🎬 Добавить видео и картинки<input type="file" id="fv" accept="video/*,image/*" multiple></label>
+<label class="btn">🎵 Добавить звук<input type="file" id="fa" accept="audio/*,video/*" multiple></label>
+<select id="tgt" title="Куда класть звук"><option value="auto">Дорожка по имени файла</option></select>
+<button id="demo">📋 Раскадровка Colloquium</button>
+<button id="split">✂ Разрезать на метке</button>
+<button id="del">🗑 Удалить выбранное</button>
+<button class="main" id="rp">📸 Отчёт для Шурика</button>
+<button id="sv">💾 Сохранить проект</button>
+<label class="btn">📂 Открыть проект<input type="file" id="op" accept=".json"></label>
+</div>
+<p class="stat" id="st"></p>
+<div class="top">
+<div><div class="prev"><canvas id="cv" width="540" height="960"></canvas></div>
+<div class="tr"><button class="main" id="pl">▶ Играть</button><button id="stp">⏹</button><span class="time" id="tm">0:00.0</span></div>
+<div class="tr"><label class="note">Формат (сам определяется по клипу) <select id="asp"><option value="9:16">Вертикальный 9:16</option><option value="16:9">Горизонтальный 16:9</option><option value="1:1">Квадрат 1:1</option></select></label><button id="rec">⏺ Записать ролик</button></div></div>
+<div><div class="tr"><label class="note">Масштаб <input type="range" id="zm" min="20" max="200" value="60"></label></div>
+<div class="tl"><div class="scroll" id="sc"><div class="ruler" id="rl"></div><div id="lanes"></div></div></div>
+<div class="leg"><span><b style="background:var(--bass)"></b>бас (низ)</span><span><b style="background:var(--mid)"></b>середина (голос, инструменты)</span><span><b style="background:var(--hi)"></b>верх (тарелки, воздух)</span><span class="note">Треугольник у дорожки: тяни вверх, звук громче. «М» — выключить, «С» — слушать только эту.</span></div></div>
+</div>
+<h2>Какие инструменты слышны</h2>
+<p class="note">Программа слушает звук и оценивает, какие голоса в нём есть: бас, бочка, малый барабан, тарелки, голос, гитара или пианино, смычковые и духовые, высокие звонкие. Это оценка по характеру звука, а не точное знание. Лучше всего работает на отдельных дорожках (голос, барабаны, бас, гитара), на готовой песне она приблизительная.</p>
+<div class="bar"><select id="isel"></select><button class="main" id="ibtn">🎸 Определить инструменты</button></div>
+<div id="ires"></div>
+<h2>Слова песни или речи</h2>
+<p class="note">Программа слушает голос и записывает слова со временем: получается готовый текст и субтитры. Всё считается прямо у тебя в браузере, звук никуда не уходит. В первый раз загрузится словарь (около 100 МБ) — это одна минута на быстром интернете, дальше он остаётся в браузере. Трёхминутная песня разбирается примерно за две–четыре минуты. На пении слова иногда слышатся неточно — проверь глазами.</p>
+<div class="bar"><select id="wsel"></select><select id="wlang"><option value="">Язык определить сам</option><option value="ru">русский</option><option value="lt">литовский</option><option value="en">английский</option><option value="uk">украинский</option><option value="zh">китайский</option><option value="pl">польский</option><option value="it">итальянский</option><option value="fr">французский</option><option value="de">немецкий</option><option value="es">испанский</option><option value="ja">японский</option></select><button class="main" id="wbtn">🗣 Распознать слова</button><button id="wsrt" hidden>⬇ Скачать субтитры (.srt)</button></div>
+<div id="wres"></div>
+<h2>Раскадровка</h2><p class="note">Карточки сцен идут по видеодорожке. Заметки о видео и о звуке пиши прямо в карточке, они сохраняются в проекте.</p>
+<div class="sc" id="scenes"></div>
+<h2>Кадры из видео</h2><p class="note">Выбери клип на линейке и нажми «Нарезать кадры»: программа вытащит кадры через равные промежутки. Нажми на кадр, и метка встанет в это место.</p>
+<div class="bar"><button id="fx">🎞 Нарезать кадры выбранного клипа</button><select id="fe"><option value="1">каждую секунду</option><option value="2" selected>каждые 2 секунды</option><option value="5">каждые 5 секунд</option></select></div>
+<div class="fr" id="fr"></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var LANES=[{id:'video',name:'Видео',video:1},{id:'vsound',name:'Звук из видео'},{id:'music',name:'Музыка'},{id:'vocal',name:'Голос'},{id:'beat',name:'Биты и ударные'},{id:'bass',name:'Бас'},{id:'inst',name:'Инструменты'},{id:'fx',name:'Эффекты и шумы'}];
+var S={lanes:{},clips:[],pps:60,aspect:'9:16',seq:1};
+LANES.forEach(function(l){S.lanes[l.id]={vol:1,mute:0,solo:0}});
+var F={};/* name -> {url,kind,el,buf,an,poster,dur} */
+var sel=null,ph=0,playing=false,t0=0,ctx=null,master=null,dest=null,gains={},srcs=[],raf=0,recorder=null;
+function st(t){$('st').textContent=t}
+function fmt(t){var m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
+function total(){var e=10;S.clips.forEach(function(c){e=Math.max(e,c.start+c.dur)});return e+2}
+function guess(n){n=n.toLowerCase();if(/bass|бас/.test(n))return'bass';if(/drum|beat|perc|бит|ударн|барабан/.test(n))return'beat';if(/vocal|voice|vox|голос|вокал|речь/.test(n))return'vocal';if(/sfx|fx|шум|эффект|foley/.test(n))return'fx';if(/guitar|piano|synth|string|keys|inst|гитар|пиан|скрипк|инструм/.test(n))return'inst';return'music'}
+/* аудио */
+function audio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination);dest=ctx.createMediaStreamDestination();master.connect(dest);LANES.forEach(function(l){var g=ctx.createGain();g.connect(master);gains[l.id]=g})}applyGains();return ctx}
+function applyGains(){if(!ctx)return;var any=0;for(var k in S.lanes)if(S.lanes[k].solo)any=1;LANES.forEach(function(l){var s=S.lanes[l.id],on=any?s.solo:!s.mute;gains[l.id].gain.value=on?s.vol:0})}
+/* анализ: волна и три полосы */
+function analyse(buf){var n=Math.min(2000,Math.max(200,Math.floor(buf.duration*20))),d=buf.getChannelData(0),step=Math.floor(d.length/n)||1,pk=new Float32Array(n);
+for(var i=0;i<n;i++){var m=0;for(var j=i*step;j<(i+1)*step&&j<d.length;j+=4){var v=Math.abs(d[j]);if(v>m)m=v}pk[i]=m}
+return bands(buf,n).then(function(b){var bpm=tempo(b.bass,buf.duration);return{pk:pk,bass:b.bass,mid:b.mid,hi:b.hi,bpm:bpm,n:n}})}
+function bands(buf,n){var out={},jobs=[['bass','lowpass',150],['mid','bandpass',900],['hi','highpass',3000]];
+return Promise.all(jobs.map(function(j){var oc=new OfflineAudioContext(1,Math.ceil(buf.duration*11025),11025),s=oc.createBufferSource();s.buffer=buf;var f=oc.createBiquadFilter();f.type=j[1];f.frequency.value=j[2];if(j[1]==='bandpass')f.Q.value=.5;s.connect(f);f.connect(oc.destination);s.start();return oc.startRendering().then(function(r){var d=r.getChannelData(0),step=Math.floor(d.length/n)||1,a=new Float32Array(n);for(var i=0;i<n;i++){var e=0,c=0;for(var k=i*step;k<(i+1)*step&&k<d.length;k+=2){e+=d[k]*d[k];c++}a[i]=Math.sqrt(e/(c||1))}out[j[0]]=a})})).then(function(){var mx=0,k,i;for(k in out)for(i=0;i<n;i++)if(out[k][i]>mx)mx=out[k][i];if(mx>0)for(k in out)for(i=0;i<n;i++)out[k][i]/=mx;return out})}
+function tempo(env,dur){var fps=env.length/dur,x=[],i;for(i=1;i<env.length;i++)x.push(Math.max(0,env[i]-env[i-1]));var best=0,bl=0;for(var bpm=60;bpm<=180;bpm++){var lag=60/bpm*fps,s=0,c=0;for(i=0;i+lag<x.length;i++){var j=Math.round(i+lag);s+=x[i]*x[j];c++}s/=(c||1);if(s>best){best=s;bl=bpm}}return best>0.0005?bl:0}
+function drawAudio(cv,an,w,h){cv.width=w;cv.height=h;var g=cv.getContext('2d');g.clearRect(0,0,w,h);if(!an)return;var rows=[['bass','#e0613f'],['mid','#d9a63a'],['hi','#4aa3a0']],rh=(h-14)/3;
+rows.forEach(function(r,k){g.fillStyle=r[1];var a=an[r[0]],y0=14+k*rh;for(var x=0;x<w;x++){var v=a[Math.min(an.n-1,Math.floor(x/w*an.n))];var bh=Math.max(1,v*rh*.95);g.globalAlpha=.85;g.fillRect(x,y0+rh-bh,1,bh)}});g.globalAlpha=1}
+/* файлы */
+function addFile(f,lane){var url=URL.createObjectURL(f),name=f.name;
+if(/^image\//.test(f.type)){var im=new Image();im.onload=function(){F[name]={url:url,kind:'image',el:im,poster:url,dur:5,w:im.naturalWidth,h:im.naturalHeight};autoAsp(im.naturalWidth,im.naturalHeight);attach(name,lane)};im.src=url;return}
+var isV=/^video\//.test(f.type);
+if(isV&&!lane){var v=document.createElement('video');v.preload='auto';v.playsInline=true;v.src=url;v.onloadedmetadata=function(){v.currentTime=Math.min(.1,v.duration/2)};v.onseeked=function(){if(F[name])return;var vw=v.videoWidth||16,vh=v.videoHeight||9,kk=320/Math.max(vw,vh),c=document.createElement('canvas');c.width=Math.round(vw*kk);c.height=Math.round(vh*kk);c.getContext('2d').drawImage(v,0,0,c.width,c.height);F[name]={url:url,kind:'video',el:v,dur:v.duration,w:vw,h:vh,poster:c.toDataURL('image/jpeg',.7)};autoAsp(vw,vh);attach(name,'video');vAudio(f,name)};return}
+f.arrayBuffer().then(function(ab){return audio().decodeAudioData(ab)}).then(function(buf){F[name]={url:url,kind:'audio',buf:buf,dur:buf.duration};st('Анализирую звук «'+name+'»…');return analyse(buf).then(function(an){F[name].an=an;attach(name,lane||guess(name));runInst(name);st('Готово: «'+name+'»'+(an.bpm?', около '+an.bpm+' ударов в минуту':''))})}).catch(function(){st('Не получилось открыть «'+name+'». Нужен звук или видео в обычном формате.')})}
+function attach(name,lane){var f=F[name],blank=S.clips.filter(function(c){return c.lane==='video'&&c.name===''&&c.blank&&lane==='video'&&!c.file})[0];
+if(blank&&f.kind!=='audio'){blank.file=name;blank.name=name;blank.kind=f.kind;blank.dur=Math.min(blank.dur,f.dur)||blank.dur;blank.blank=0;render();return}
+var missing=S.clips.filter(function(c){return c.file===name&&!F[name].used&&c.missing})[0];
+if(missing){missing.missing=0;F[name].used=1;render();return}
+var end=0;S.clips.forEach(function(c){if(c.lane===lane)end=Math.max(end,c.start+c.dur)});
+var nc={id:S.seq++,lane:lane,file:name,name:name,kind:f.kind,start:end,dur:f.dur,in:0,note:'',sound:''};S.clips.push(nc);render();if(f.kind==='video'&&lane==='video'&&f.dur>3)autoScenes(name,nc)}
+function vAudio(f,name){f.arrayBuffer().then(function(ab){return audio().decodeAudioData(ab)}).then(function(buf){F[name].buf0=buf;st('Анализирую звук клипа «'+name+'»…');return analyse(buf)}).then(function(an){F[name].an=an;runInst(name);S.clips=S.clips.filter(function(c){return!(c.viz&&c.file===name)});var d=F[name].dur;S.clips.push({id:S.seq++,lane:'vsound',file:name,name:name+' (звук клипа)',kind:'viz',start:0,dur:d,in:0,viz:1,note:'',sound:''});st('Готово: клип и звук разобраны'+(an.bpm?', темп около '+an.bpm+' уд/мин':'')+'. Нажми «Отчёт для Шурика».');render()}).catch(function(){st('У клипа нет звука, который можно разобрать, или формат не читается.')})}
+/* сцены по сменам кадров */
+function autoScenes(name,clip){var f=F[name],v=f.el,dur=f.dur,step=Math.max(.5,dur/500),ts=[],t;for(t=0;t<dur;t+=step)ts.push(t);var prev=null,diffs=[],i=0,cv=document.createElement('canvas');cv.width=32;cv.height=18;var g=cv.getContext('2d');st('Ищу смены кадров…');
+(function nx(){if(i>=ts.length)return fin();var tt=ts[i++];v.onseeked=function(){v.onseeked=null;g.drawImage(v,0,0,32,18);var d=g.getImageData(0,0,32,18).data,cur=new Float32Array(1728);for(var k=0;k<576;k++){cur[k*3]=d[k*4];cur[k*3+1]=d[k*4+1];cur[k*3+2]=d[k*4+2]}if(prev){var s=0;for(k=0;k<1728;k++)s+=Math.abs(cur[k]-prev[k]);diffs.push([tt,s/1728])}prev=cur;if(i%10==0)st('Ищу смены кадров… '+Math.round(i/ts.length*100)+'%');nx()};try{v.currentTime=Math.min(tt,dur-.05)}catch(e){fin()}})();
+function fin(){var vals=diffs.map(function(x){return x[1]}).sort(function(a,b){return a-b}),med=vals[Math.floor(vals.length/2)]||0,dv=vals.map(function(x){return Math.abs(x-med)}).sort(function(a,b){return a-b}),mad=dv[Math.floor(dv.length/2)]||0,thr=Math.max(14,med+8*Math.max(mad,1)),cuts=[0],last=0;diffs.forEach(function(x){var ct=Math.max(0,x[0]-step/2);if(x[1]>thr&&ct-last>=1){cuts.push(ct);last=ct}});cuts.push(dur);var found=cuts.length-1;
+var MINS=24;while(cuts.length-1<MINS){var bi=0,bl=0;for(var q=0;q<cuts.length-1;q++){var L=cuts[q+1]-cuts[q];if(L>bl){bl=L;bi=q}}if(bl<.6)break;cuts.splice(bi+1,0,cuts[bi]+bl/2)}
+var extra=cuts.length-1-found;
+S.clips=S.clips.filter(function(c){return c!==clip});var made=[];for(var j=0;j<cuts.length-1;j++){var c={id:S.seq++,lane:'video',file:name,name:name,kind:'video',start:clip.start+cuts[j],dur:cuts[j+1]-cuts[j],in:cuts[j],note:'',sound:''};S.clips.push(c);made.push(c)}
+st('Смен кадров найдено: '+found+(extra>0?'. Чтобы раскадровка была не меньше 24 кадров, самые длинные сцены поделил пополам по времени (+'+extra+'). Всего кадров: ':'. Всего кадров: ')+made.length+'. Достаю кадры…');thumbs(made)}
+function thumbs(list){var k=0;(function nx(){if(k>=list.length){render();return}var c=list[k++];v=F[c.file].el;var v2=F[c.file].el;v2.onseeked=function(){v2.onseeked=null;var cv=document.createElement('canvas');cv.width=320;cv.height=180;var w=v2.videoWidth,h=v2.videoHeight,kk=Math.max(320/w,180/h);cv.getContext('2d').drawImage(v2,(320-w*kk)/2,(180-h*kk)/2,w*kk,h*kk);c.thumb=cv.toDataURL('image/jpeg',.75);nx()};v2.currentTime=Math.min(c.in+c.dur/2,F[c.file].dur-.05)})();var v}}
+/* отчёт для Шурика */
+function stats(c){var f=F[c.file];if(!f||!f.an)return null;var an=f.an,a=Math.floor(c.in/f.dur*an.n),b=Math.max(a+1,Math.floor((c.in+c.dur)/f.dur*an.n)),r={};['bass','mid','hi'].forEach(function(k){var s=0;for(var i=a;i<b&&i<an.n;i++)s+=an[k][i];r[k]=+(s/(b-a)).toFixed(2)});var pk=0;for(var i=a;i<b&&i<an.n;i++)pk=Math.max(pk,an.pk[i]);r.peak=+pk.toFixed(2);return r}
+function report(){var vs=S.clips.filter(function(c){return c.lane==='video'}).sort(function(a,b){return a.start-b.start});if(!vs.length)return st('Сначала добавь видео.');
+var cols=4,cw=380,ch=214,pad=14,hd=110,rows=Math.ceil(vs.length/cols),gh=150,H=hd+rows*(ch+70)+gh+40,W=cols*(cw+pad)+pad,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');g.fillStyle='#17110d';g.fillRect(0,0,W,H);g.fillStyle='#f3ebe2';g.font='600 26px Georgia,serif';g.fillText('Videographia: отчёт для Шурика',pad,38);g.font='16px system-ui';var tot=0,files={};vs.forEach(function(c){tot=Math.max(tot,c.start+c.dur);files[c.file||'без файла']=1});var bpm=0;for(var n in F)if(F[n].an&&F[n].an.bpm)bpm=F[n].an.bpm;g.fillText('Файлы: '+Object.keys(files).join(', ')+' · сцен: '+vs.length+' · длина '+fmt(tot)+(bpm?' · темп около '+bpm+' уд/мин':''),pad,66);g.fillStyle='#a8998a';g.fillText('Под каждым кадром: время сцены и громкость по полосам: бас / середина / верх (0–1), пик.',pad,92);
+var data=[],loads=0,need=vs.length;vs.forEach(function(c,i){var x=pad+(i%cols)*(cw+pad),y=hd+Math.floor(i/cols)*(ch+70),sc=stats(c);data.push({scene:i+1,start:+c.start.toFixed(2),end:+(c.start+c.dur).toFixed(2),file:c.file,sound:sc,note:c.note,soundNote:c.sound});
+function paint(im){g.fillStyle='#000';g.fillRect(x,y,cw,ch);if(im){var k=Math.max(cw/im.width,ch/im.height);g.save();g.beginPath();g.rect(x,y,cw,ch);g.clip();g.drawImage(im,x+(cw-im.width*k)/2,y+(ch-im.height*k)/2,im.width*k,im.height*k);g.restore()}g.fillStyle='#f3ebe2';g.font='600 16px system-ui';g.fillText((i+1)+'  '+fmt(c.start)+' – '+fmt(c.start+c.dur),x,y+ch+22);g.font='14px system-ui';g.fillStyle='#a8998a';g.fillText(sc?'бас '+sc.bass+' · середина '+sc.mid+' · верх '+sc.hi+' · пик '+sc.peak:'звук не разобран',x,y+ch+44);if(c.note){g.fillText(c.note.slice(0,56),x,y+ch+62)}if(++loads===need)finish()}
+if(c.thumb){var im=new Image();im.onload=function(){paint(im)};im.src=c.thumb}else paint(null)});
+function finish(){var gy=hd+rows*(ch+70)+10;g.fillStyle='#f3ebe2';g.font='600 16px system-ui';g.fillText('Звук по времени: бас (красный), середина (жёлтый), верх (бирюзовый)',pad,gy+14);var an=null;for(var n in F)if(F[n].an)an=F[n].an;if(an){var gw=W-pad*2,cols2=[['bass','#e0613f'],['mid','#d9a63a'],['hi','#4aa3a0']];cols2.forEach(function(r,k){g.fillStyle=r[1];var y0=gy+24+k*40;for(var x=0;x<gw;x++){var v=an[r[0]][Math.min(an.n-1,Math.floor(x/gw*an.n))];g.fillRect(pad+x,y0+38-v*36,1,Math.max(1,v*36))}});vs.forEach(function(c){var x=pad+c.start/tot*(W-pad*2);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(x,gy+24,1,120)})}
+cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='videographia-otchet.png';a.click();var j=new Blob([JSON.stringify({scenes:data,bpm:bpm,duration:tot,words:Object.keys(F).filter(function(n){return F[n].words&&F[n].words.length}).map(function(n){return{file:n,lines:F[n].words}}),sounds:Object.keys(F).filter(function(n){return F[n].inst}).map(function(n){var r=F[n].inst;return{file:n,instruments:r.cats.map(function(c){return c.name.split(' (')[0]+': '+Math.round(Math.min(1,c.score*1.6)*100)+'%'}),style:r.style}})},null,1)],{type:'application/json'}),a2=document.createElement('a');a2.href=URL.createObjectURL(j);a2.download='videographia-otchet.json';setTimeout(function(){a2.click()},400);st('Отчёт скачан: картинка и файл с цифрами. Прикрепи их ко мне в чат, и я увижу кадры и разбор звука.')},'image/png')}}
+$('rp').onclick=report;
+/* рендер */
+function render(){var zm=S.pps,W=Math.ceil(total()*zm),L=$('lanes');L.innerHTML='';
+var ru=$('rl');ru.innerHTML='';ru.style.width=(W+150)+'px';for(var t=0;t<total();t+=(zm<40?10:zm<100?5:2)){var s=document.createElement('span');s.style.left=(t*zm)+'px';s.textContent=fmt(t).replace('.0','');ru.appendChild(s)}
+LANES.forEach(function(l){var row=document.createElement('div');row.className='lane';var cs=S.lanes[l.id];
+var h=document.createElement('div');h.className='lh';h.innerHTML='<span class="nm">'+l.name+'</span><button class="mb'+(cs.mute?' on':'')+'" data-m="'+l.id+'" title="Выключить">М</button><button class="mb'+(cs.solo?' on':'')+'" data-s="'+l.id+'" title="Только эта">С</button><div class="tri" data-v="'+l.id+'"><i style="height:'+Math.round(cs.vol*100)+'%"></i></div>';row.appendChild(h);
+var ta=document.createElement('div');ta.className='ta';ta.style.width=W+'px';ta.dataset.l=l.id;
+S.clips.filter(function(c){return c.lane===l.id}).forEach(function(c){var d=document.createElement('div');d.className='clip'+(sel===c.id?' sel':'')+(c.blank?' blank':'');d.style.left=(c.start*zm)+'px';d.style.width=Math.max(8,c.dur*zm)+'px';d.dataset.c=c.id;
+var f=F[c.file],lb=document.createElement('div');lb.className='lb';lb.textContent=(c.lane==='video'?(S.clips.filter(function(x){return x.lane==='video'}).indexOf(c)+1)+'. ':'')+(c.name||'Сцена без файла')+(f&&f.an&&f.an.bpm?' · ≈'+f.an.bpm+' уд/мин':'')+(c.missing?' · файл не загружен':'');d.appendChild(lb);
+if(f&&f.an&&(f.kind==='audio'||c.viz)){var cv=document.createElement('canvas');d.appendChild(cv);var w=Math.max(8,Math.round(c.dur*zm));drawAudio(cv,f.an,w,52)}
+else if(c.thumb||(f&&f.poster)){d.style.background='url('+(c.thumb||f.poster)+') center/cover'}
+ta.appendChild(d)});
+row.appendChild(ta);L.appendChild(row)});
+var p=document.createElement('div');p.className='ph';p.id='phl';L.appendChild(p);movePh();scenes();$('tgt').innerHTML='<option value="auto">Дорожка по имени файла</option>'+LANES.filter(function(l){return!l.video}).map(function(l){return'<option value="'+l.id+'">'+l.name+'</option>'}).join('');save();draw();fillIsel();fillWsel()}
+function movePh(){var p=$('phl');if(p)p.style.left=(150+ph*S.pps)+'px';$('tm').textContent=fmt(ph)}
+function scenes(){var box=$('scenes');box.innerHTML='';var vs=S.clips.filter(function(c){return c.lane==='video'}).sort(function(a,b){return a.start-b.start});
+if(!vs.length){box.innerHTML='<p class="note">Пока нет сцен. Добавь видео или картинки, или нажми «Раскадровка Colloquium».</p>';return}
+vs.forEach(function(c,i){var f=F[c.file],d=document.createElement('div');d.className='card';var ar=f&&f.w?f.w/f.h:(S.aspect==='16:9'?16/9:S.aspect==='1:1'?1:9/16),vert=ar<.9;if(vert)d.classList.add('vert');
+d.innerHTML='<div class="th" style="aspect-ratio:'+(f&&f.w?f.w+'/'+f.h:(S.aspect==='16:9'?'16/9':S.aspect==='1:1'?'1/1':'9/16'))+';background:#111 '+((c.thumb||(f&&f.poster))?'url('+(c.thumb||f.poster)+') center/cover':'')+';display:flex;align-items:center;justify-content:center;color:#888;font-size:13px">'+((c.thumb||(f&&f.poster))?'':'Файл пока не назначен')+'</div><div class="hd"><b>Сцена '+(i+1)+'</b><span class="note">'+fmt(c.start)+' – '+fmt(c.start+c.dur)+'</span></div><label class="btn" style="display:inline-block;margin-top:6px;font-size:12px;padding:4px 8px">Назначить файл<input type="file" accept="video/*,image/*" data-a="'+c.id+'"></label><textarea rows="2" data-n="'+c.id+'" placeholder="Что в кадре, как движется камера">'+(c.note||'')+'</textarea><textarea rows="2" data-s="'+c.id+'" placeholder="Звук: голос, бит, бас, инструменты">'+(c.sound||'')+'</textarea>';
+box.appendChild(d)})}
+/* автоформат: 16:9 или 9:16 по первому загруженному клипу */
+function autoAsp(w,h){if(!w||!h||S.manual)return;var r=w/h,a=r>1.2?'16:9':r<.84?'9:16':'1:1';if(a!==S.aspect){S.aspect=a;setAspect()}scenes()}
+/* события на линейке */
+$('lanes').addEventListener('pointerdown',function(e){var t=e.target,cl=t.closest('.clip'),tri=t.closest('.tri');
+if(tri){var id=tri.dataset.v,r=tri.getBoundingClientRect();var mv=function(ev){var v=1-(ev.clientY-r.top)/r.height;v=Math.max(0,Math.min(1,v));S.lanes[id].vol=v;tri.firstChild.style.height=Math.round(v*100)+'%';applyGains()};mv(e);tri.setPointerCapture(e.pointerId);tri.onpointermove=mv;tri.onpointerup=function(){tri.onpointermove=null;save()};e.preventDefault();return}
+if(cl){var c=S.clips.filter(function(x){return x.id==cl.dataset.c})[0];sel=c.id;var sx=e.clientX,os=c.start;cl.setPointerCapture(e.pointerId);cl.style.cursor='grabbing';cl.onpointermove=function(ev){c.start=Math.max(0,os+(ev.clientX-sx)/S.pps);cl.style.left=(c.start*S.pps)+'px'};cl.onpointerup=function(){cl.onpointermove=null;cl.style.cursor='';render()};document.querySelectorAll('.clip.sel').forEach(function(x){x.classList.remove('sel')});cl.classList.add('sel');return}
+var ta=t.closest('.ta');if(ta){var r2=ta.getBoundingClientRect();setPh(Math.max(0,(e.clientX-r2.left)/S.pps))}});
+$('lanes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.m){var s=S.lanes[b.dataset.m];s.mute=s.mute?0:1;applyGains();render()}if(b.dataset.s){var s2=S.lanes[b.dataset.s];s2.solo=s2.solo?0:1;applyGains();render()}});
+$('scenes').addEventListener('input',function(e){var t=e.target,id=t.dataset.n||t.dataset.s;if(!id)return;var c=S.clips.filter(function(x){return x.id==id})[0];if(t.dataset.n)c.note=t.value;else c.sound=t.value;save()});
+$('scenes').addEventListener('change',function(e){var t=e.target;if(t.dataset.a&&t.files[0]){var c=S.clips.filter(function(x){return x.id==t.dataset.a})[0],f=t.files[0];c.blank=0;c.file=null;var url=URL.createObjectURL(f),name=f.name;
+if(/^image\//.test(f.type)){var im=new Image();im.onload=function(){F[name]={url:url,kind:'image',el:im,poster:url,dur:5};c.file=name;c.name=name;c.kind='image';render()};im.src=url}else{var v=document.createElement('video');v.src=url;v.preload='auto';v.playsInline=true;v.onloadedmetadata=function(){v.currentTime=Math.min(.1,v.duration/2)};v.onseeked=function(){if(F[name]&&F[name].el===v)return;var cv=document.createElement('canvas');cv.width=160;cv.height=90;cv.getContext('2d').drawImage(v,0,0,160,90);F[name]={url:url,kind:'video',el:v,dur:v.duration,poster:cv.toDataURL('image/jpeg',.7)};c.file=name;c.name=name;c.kind='video';c.dur=Math.min(c.dur,v.duration);render()}}}});
+/* кнопки */
+$('fv').onchange=function(e){[].forEach.call(e.target.files,function(f){addFile(f)});e.target.value=''};
+$('fa').onchange=function(e){var l=$('tgt').value;[].forEach.call(e.target.files,function(f){addFile(f,l==='auto'?null:l)});e.target.value=''};
+$('zm').oninput=function(){S.pps=+this.value;render()};
+$('asp').onchange=function(){S.aspect=this.value;S.manual=1;setAspect();scenes();save()};
+function setAspect(){var a=S.aspect==='16:9'?[960,540]:S.aspect==='1:1'?[720,720]:[540,960],c=$('cv');c.width=a[0];c.height=a[1];$('asp').value=S.aspect;draw()}
+$('del').onclick=function(){if(sel==null)return st('Сначала нажми на клип на линейке.');S.clips=S.clips.filter(function(c){return c.id!==sel});sel=null;render()};
+$('split').onclick=function(){var c=S.clips.filter(function(x){return x.id===sel})[0];if(!c)return st('Выбери клип на линейке и поставь метку.');var t=ph-c.start;if(t<=.2||t>=c.dur-.2)return st('Поставь метку внутри клипа.');var n=JSON.parse(JSON.stringify(c));n.id=S.seq++;n.start=ph;n.dur=c.dur-t;n.in=c.in+t;c.dur=t;S.clips.push(n);render()};
+$('demo').onclick=function(){var D=[["Крупно: искра над тёмным столом.", "Тихая нота.", 1.5], ["Камера плывёт вниз сквозь лёгкий туман к круглому столу.", "Один удар колокольчика.", 1.5], ["Над столом по кругу загораются пять огоньков. Проявляется подпись COLLOQUIUM.", "Хук, голос Шурика: «Что, если на твой проект посмотрят пятеро друзей сразу?»", 1.5], ["Общий план: лампа над столом, пять друзей и один пустой стул для автора.", "Начинается мягкая тёплая гитара.", 1.5], ["Молодой автор входит с блокнотом и папкой, слегка волнуется.", "Шаги, шорох одежды.", 1.5], ["Автор садится и кладёт на стол бумаги проекта. Крупно листы с эскизами.", "Шорох бумаги.", 1.5], ["Крупно: лист с названием проекта и рисунком маленького дрона.", "Тихий стук чашки.", 1.5], ["Команда: Шурик наклоняется к автору и улыбается.", "Шурик: «Кто это делает?»", 1.5], ["Автор показывает на себя и на фото двух помощников.", "Автор: «Нас трое.»", 1.5], ["Проблема: Дина придвигается и смотрит внимательно.", "Дина: «Насколько это болит у первого человека?»", 1.5], ["Крупно блокнот: автор пишет «боль номер один».", "Скрип карандаша.", 1.5], ["Дина довольно кивает, над ней мерцает мишень.", "Тёплый короткий звук.", 1.5], ["Рынок: Джемма разводит руками, над ладонью растёт светящийся график.", "Джемма: «Кто заплатит первым?»", 1.5], ["Крупно: график растёт, по нему бегут маленькие огоньки-монеты.", "Звон монет.", 1.5], ["Автор задумывается и листает бумаги.", "Шорох листов.", 1.5], ["Автор уверенно называет первого клиента.", "Автор: «Вот он.»", 1.5], ["Риски: Цянь задумчиво подпирает подбородок.", "Цянь: «Что может замедлить?»", 1.5], ["На столе мигает щит, дрон чуть вздрагивает.", "Тихий сигнал.", 1.5], ["Автор честно пожимает плечами и улыбается.", "Короткий смешок.", 1.5], ["Цянь кивает, щит гаснет и становится спокойным.", "Мягкий аккорд.", 1.5], ["Следующий шаг: Чатик поднимает палец.", "Чатик: «Вот твой ход на этот месяц.»", 1.5], ["На бумагах загорается одна зелёная галочка.", "Колокольчик.", 1.5], ["Автор записывает ход в блокнот и улыбается, друзья улыбаются в ответ.", "Музыка светлеет, тёплый смешок.", 1.5], ["Общий план: камера отъезжает, друзья машут рукой, лампа мягко гаснет.", "Музыка затихает.", 2.0], ["Титры: COLLOQUIUM, мнение Other Minds, решение о деньгах всегда за человеком.", "Финальный аккорд. Диктор: «А что для вас важно в проекте? Напишите, лучший ответ мы опубликуем главным.»", 3.5]];
+var OLD=['Крупно искра над столом, камера плывёт вниз к круглому столу','Общий план: лампа над столом, пять друзей и молодой автор','Команда: Шурик наклоняется','Проблема: Дина придвигается','Рынок: Джемма','Риски: Цянь','Следующий шаг: Чатик','Общий план, камера отъезжает, лампа гаснет'],carry=null;
+S.clips=S.clips.filter(function(c){if(c.lane!=='video')return true;var isDemo=c.demo||(c.note&&(D.some(function(d){return d[0]===c.note})||OLD.some(function(o){return c.note.indexOf(o)===0})));if(isDemo){if(c.file&&!carry)carry=c;return false}return true});
+var t=0;D.forEach(function(d,i){var c={id:S.seq++,lane:'video',file:null,name:'',kind:'blank',blank:1,demo:1,start:t,dur:d[2],in:0,note:d[0],sound:d[1]};if(i===0&&carry){c.file=carry.file;c.name=carry.name;c.kind=carry.kind;c.blank=carry.blank;c.thumb=carry.thumb;c.in=carry.in||0;c.missing=carry.missing}S.clips.push(c);t+=d[2]});S.aspect='9:16';setAspect();render();st('25 кадров на 40 секунд. Назначь каждому кадру видео, а звук добавь на дорожки.')};
+/* проект */
+function save(){try{localStorage.setItem('vgr',JSON.stringify({lanes:S.lanes,clips:S.clips,aspect:S.aspect,pps:S.pps,seq:S.seq}))}catch(e){}}
+$('sv').onclick=function(){var b=new Blob([JSON.stringify({lanes:S.lanes,clips:S.clips,aspect:S.aspect,pps:S.pps,seq:S.seq},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='videographia-project.json';a.click();st('Проект сохранён. Сами файлы клипов и звука остаются у тебя, при открытии проекта добавь их снова, и они встанут на свои места по именам.')};
+$('op').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){try{var d=JSON.parse(t);S.lanes=d.lanes||S.lanes;S.clips=(d.clips||[]).map(function(c){if(c.file)c.missing=1;return c});S.aspect=d.aspect||'9:16';S.pps=d.pps||60;S.seq=d.seq||100;$('zm').value=S.pps;setAspect();render();st('Проект открыт. Добавь файлы с теми же именами, и клипы оживут.')}catch(x){st('Это не файл проекта.')}});e.target.value=''};
+(function(){try{var d=JSON.parse(localStorage.getItem('vgr')||'null');if(d&&d.clips){S.lanes=d.lanes;S.clips=d.clips.map(function(c){if(c.file)c.missing=1;return c});S.aspect=d.aspect||'9:16';S.pps=d.pps||60;S.seq=d.seq||1;$('zm').value=S.pps}}catch(e){}})();
+/* кадры */
+$('fx').onclick=function(){var c=S.clips.filter(function(x){return x.id===sel})[0],f=c&&F[c.file];if(!f||f.kind!=='video')return st('Выбери на линейке видеоклип с файлом.');var step=+$('fe').value,box=$('fr');box.innerHTML='';var v=f.el,ts=[];for(var t=c.in;t<c.in+c.dur;t+=step)ts.push(t);st('Достаю кадры…');
+var i=0;(function nx(){if(i>=ts.length){st('Готово, кадров: '+ts.length);return}var tt=ts[i++];v.onseeked=function(){v.onseeked=null;var cv=document.createElement('canvas');cv.width=240;cv.height=135;cv.getContext('2d').drawImage(v,0,0,240,135);var im=new Image();im.src=cv.toDataURL('image/jpeg',.75);im.title=fmt(tt-c.in);im.onclick=function(){setPh(c.start+(tt-c.in))};box.appendChild(im);nx()};v.currentTime=Math.min(tt,v.duration-.05)})()};
+/* превью и воспроизведение */
+function active(){var r=null;S.clips.forEach(function(c){if(c.lane==='video'&&ph>=c.start&&ph<c.start+c.dur)r=c});return r}
+function draw(){var cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;g.fillStyle='#000';g.fillRect(0,0,W,H);var c=active();if(!c){g.fillStyle='#777';g.font='20px system-ui';g.textAlign='center';g.fillText('Метка вне сцен',W/2,H/2);return}
+var f=F[c.file];if(f&&f.el&&(f.kind==='video'||f.kind==='image')){var el=f.el,w=el.videoWidth||el.naturalWidth,h=el.videoHeight||el.naturalHeight;if(w){var k=Math.max(W/w,H/h);g.drawImage(el,(W-w*k)/2,(H-h*k)/2,w*k,h*k)}}
+else{g.fillStyle='#e9e0d4';g.textAlign='center';g.font='600 22px Georgia,serif';g.fillText('Сцена '+(S.clips.filter(function(x){return x.lane==='video'}).indexOf(c)+1),W/2,70);g.font='16px system-ui';wrap(g,c.note||'',W/2,110,W-60,22)}}
+function wrap(g,t,x,y,mw,lh){var ws=t.split(' '),l='';ws.forEach(function(w){var n=l+w+' ';if(g.measureText(n).width>mw&&l){g.fillText(l,x,y);y+=lh;l=w+' '}else l=n});g.fillText(l,x,y)}
+function setPh(t){ph=t;if(playing){stopSrc();startSrc()}syncVideo(true);movePh();draw()}
+function syncVideo(force){var c=active();S.clips.forEach(function(x){var f=F[x.file];if(f&&f.kind==='video'&&x!==c&&!f.el.paused)f.el.pause()});if(!c)return;var f=F[c.file];if(!f||f.kind!=='video')return;var el=f.el,want=c.in+(ph-c.start);if(force||Math.abs(el.currentTime-want)>.35){try{el.currentTime=want}catch(e){}}
+if(!f.routed&&ctx){try{var s=ctx.createMediaElementSource(el);s.connect(gains.vsound);f.routed=1}catch(e){}}
+if(playing&&el.paused)el.play().catch(function(){});if(!playing&&!el.paused)el.pause()}
+function startSrc(){audio();ctx.resume();var now=ctx.currentTime;S.clips.forEach(function(c){var f=F[c.file];if(!f||f.kind!=='audio'||c.lane==='video')return;var end=c.start+c.dur;if(end<=ph)return;var s=ctx.createBufferSource();s.buffer=f.buf;s.connect(gains[c.lane]);var when,off,dur;if(c.start>=ph){when=now+(c.start-ph);off=c.in;dur=c.dur}else{when=now;off=c.in+(ph-c.start);dur=end-ph}s.start(when,off,dur);srcs.push(s)});t0=now-ph}
+function stopSrc(){srcs.forEach(function(s){try{s.stop()}catch(e){}});srcs=[]}
+function tick(){if(!playing)return;ph=ctx.currentTime-t0;if(ph>=total()-2){pause();ph=0;setPh(0);return}syncVideo();movePh();draw();var sc=$('sc'),x=150+ph*S.pps;if(x>sc.scrollLeft+sc.clientWidth-60)sc.scrollLeft=x-150;raf=requestAnimationFrame(tick)}
+function play(){if(playing)return;audio();playing=true;$('pl').textContent='⏸ Пауза';startSrc();syncVideo(true);raf=requestAnimationFrame(tick)}
+function pause(){playing=false;$('pl').textContent='▶ Играть';stopSrc();cancelAnimationFrame(raf);S.clips.forEach(function(x){var f=F[x.file];if(f&&f.kind==='video')f.el.pause()})}
+$('pl').onclick=function(){playing?pause():play()};
+$('stp').onclick=function(){pause();setPh(0)};
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();playing?pause():play()}if(e.key==='Delete')$('del').click();if(e.key==='s'||e.key==='S')$('split').click()});
+/* запись ролика */
+$('rec').onclick=function(){if(recorder){recorder.stop();return}if(!window.MediaRecorder)return st('В этом браузере запись недоступна.');audio();var vs=$('cv').captureStream(30);dest.stream.getAudioTracks().forEach(function(t){vs.addTrack(t)});var ch=[];try{recorder=new MediaRecorder(vs,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm'})}catch(e){recorder=null;return st('Запись не получилась.')}
+recorder.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};recorder.onstop=function(){var b=new Blob(ch,{type:'video/webm'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='videographia-roliк.webm'.replace('к','k');a.click();recorder=null;$('rec').textContent='⏺ Записать ролик';pause();st('Ролик записан и скачан (формат webm). Для YouTube его надо довести до конца и перекодировать, пока не выкладываем.')};
+$('rec').textContent='⏹ Остановить запись';st('Идёт запись: ролик играет с начала и пишется вместе со звуком.');setPh(0);recorder.start();play()};
+
+/* определение инструментов */
+var CATS=[['bass','Бас (бас-гитара, низкий синтезатор)','#e0613f'],['kick','Бочка (низкий барабан)','#c0392b'],['snare','Малый барабан, хлопки','#d9a63a'],['hat','Тарелки и хай-хэт','#4aa3a0'],['voice','Голос (пение, речь)','#8e6bd1'],['pluck','Гитара или пианино (щипок, клавиши)','#3b8ed0'],['sus','Смычковые, духовые, пэды (протяжные)','#5aa05a'],['spark','Высокие звонкие (колокольчики, флейта, скрипка вверху)','#d96aa0']];
+function fft(re,im){var n=re.length,i,j=0,k,m,t;for(i=0;i<n-1;i++){if(i<j){t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}k=n>>1;while(k<=j){j-=k;k>>=1}j+=k}
+for(m=1;m<n;m<<=1){var w=-Math.PI/m;for(k=0;k<m;k++){var c=Math.cos(w*k),sn=Math.sin(w*k);for(i=k;i<n;i+=m<<1){var a=i+m,tr=c*re[a]-sn*im[a],ti=c*im[a]+sn*re[a];re[a]=re[i]-tr;im[a]=im[i]-ti;re[i]+=tr;im[i]+=ti}}}}
+function clamp(x){return Math.max(0,Math.min(1,x))}
+function detect(buf){var sr=22050,len=Math.min(buf.duration,120),oc=new OfflineAudioContext(1,Math.ceil(len*sr),sr),src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();
+return oc.startRendering().then(function(r){var d=r.getChannelData(0),N=1024,H=512,nf=Math.floor((d.length-N)/H);if(nf<8)return null;var win=new Float32Array(N),k,i;for(k=0;k<N;k++)win[k]=.5-.5*Math.cos(2*Math.PI*k/(N-1));
+var chroma=new Float32Array(12),onset=new Float32Array(nf);var B={low:[2,5],bass:[2,12],mid:[12,94],vm:[14,140],sp:[140,380],hi:[280,511],sn:[7,24]};var E={},FL={},nm;for(nm in B){E[nm]=new Float32Array(nf);FL[nm]=new Float32Array(nf)}
+var pk=new Float32Array(nf),fl2=new Float32Array(nf),prev=new Float32Array(N/2),re=new Float32Array(N),im=new Float32Array(N),tot=new Float32Array(nf);
+for(var f=0;f<nf;f++){for(k=0;k<N;k++){re[k]=d[f*H+k]*win[k];im[k]=0}fft(re,im);var mg=new Float32Array(N/2);for(k=0;k<N/2;k++)mg[k]=Math.sqrt(re[k]*re[k]+im[k]*im[k]);
+for(nm in B){var e=0,fx=0;for(k=B[nm][0];k<=B[nm][1];k++){e+=mg[k]*mg[k];var df=mg[k]-prev[k];if(df>0)fx+=df}E[nm][f]=e;FL[nm][f]=fx}
+var te=0;for(k=2;k<N/2;k++)te+=mg[k]*mg[k];tot[f]=te;
+/* пиковость 100–2000 Гц */var sum=0,top=[0,0,0,0,0];for(k=5;k<94;k++){var v=mg[k];sum+=v;if(v>top[0]){top[0]=v;top.sort(function(a,b){return a-b})}}var ts=0;for(i=0;i<5;i++)ts+=top[i];pk[f]=sum>0?ts/sum:0;
+/* плоскость 2–8 кГц */var lg=0,ar=0,c=0;for(k=93;k<372;k++){var v2=mg[k]+1e-6;lg+=Math.log(v2);ar+=v2;c++}fl2[f]=Math.exp(lg/c)/(ar/c);for(k=2;k<94;k++){var fq=k*sr/N,pc=((Math.round(12*Math.log(fq/440)/Math.LN2)+69)%12+12)%12;chroma[pc]+=mg[k]*mg[k]}prev=mg}
+var fps=sr/H,dur=nf/fps;for(var oi=0;oi<nf;oi++)onset[oi]=FL.low[oi]+FL.mid[oi]+FL.hi[oi];
+function peaks(a,amp){var m=0,q=0,i;for(i=0;i<a.length;i++)m+=a[i];m/=a.length;for(i=0;i<a.length;i++)q+=(a[i]-m)*(a[i]-m);var sd=Math.sqrt(q/a.length),th=m+1.2*sd,gap=Math.round(.08*fps),out=[],last=-gap;for(i=1;i<a.length-1;i++)if(a[i]>th&&a[i]>.35*amp[i]&&a[i]>a[i-1]&&a[i]>=a[i+1]&&i-last>=gap){out.push(i);last=i}return out}
+var AM={};['low','sn','hi','mid'].forEach(function(n){AM[n]=E[n].map(Math.sqrt)});var pLow=peaks(FL.low,AM.low),pSn=peaks(FL.sn,AM.sn),pHi=peaks(FL.hi,AM.hi),pMid=peaks(FL.mid,AM.mid);
+function cnt(a,f0,f1){var c=0;for(var i=0;i<a.length;i++)if(a[i]>=f0&&a[i]<f1)c++;return c}
+/* оконные оценки по 1 секунде */var W=Math.max(1,Math.round(fps)),nw=Math.max(1,Math.floor(nf/W)),series={};CATS.forEach(function(c){series[c[0]]=new Float32Array(nw)});
+function sumr(a,f0,f1){var s=0;for(var i=f0;i<f1;i++)s+=a[i];return s}
+for(var w=0;w<nw;w++){var f0=w*W,f1=Math.min(nf,f0+W),T=sumr(tot,f0,f1)+1e-9,sh=function(n){return sumr(E[n],f0,f1)/T},rt=function(p){return cnt(p,f0,f1)/((f1-f0)/fps)};
+var bassSh=sumr(E.bass,f0,f1)/T,lowFl=sumr(FL.low,f0,f1),lowE=Math.sqrt(sumr(E.low,f0,f1)/(f1-f0))+1e-6,sust=1-clamp(lowFl/(f1-f0)/lowE*.35);
+var pkm=sumr(pk,f0,f1)/(f1-f0),flat=sumr(fl2,f0,f1)/(f1-f0),active=T>1e-3?1:0;
+var lowAmp=0;for(var q0=f0;q0<f1;q0++)lowAmp+=Math.sqrt(E.low[q0]);var lowTr=sumr(FL.low,f0,f1)/(lowAmp+1e-6);
+var midE=[];for(var q=f0;q<f1;q++)midE.push(Math.sqrt(E.vm[q]));var mm=0;midE.forEach(function(x){mm+=x});mm/=midE.length||1;var mv=0;midE.forEach(function(x){mv+=(x-mm)*(x-mm)});var modr=Math.sqrt(mv/(midE.length||1))/(mm+1e-9);
+series.bass[w]=active*clamp(bassSh*1.4)*sust*clamp(pkm*3);
+series.kick[w]=active*clamp(rt(pLow)/2.5)*clamp(sh('low')*10)*clamp(lowTr*1.5);
+series.snare[w]=active*clamp(rt(pSn)/2.5)*clamp((flat-.2)*6)*clamp(sh('sn')*6+sh('mid')*2);
+series.hat[w]=active*clamp(rt(pHi)/6)*clamp(sh('hi')*40);
+series.voice[w]=active*clamp(modr*1.6)*clamp(pkm*3.2)*clamp(sh('vm')*2.2)*(1-series.kick[w])*(1-.7*clamp(rt(pMid)/3));
+series.pluck[w]=active*clamp(rt(pMid)/3)*clamp(pkm*3)*clamp(sh('mid')*2);
+var midFl=sumr(FL.mid,f0,f1)/(f1-f0),midEn=Math.sqrt(sumr(E.mid,f0,f1)/(f1-f0))+1e-6;series.sus[w]=active*(1-clamp(midFl/midEn*.25))*clamp(pkm*3)*clamp(sh('mid')*2);
+series.spark[w]=active*clamp(sh('sp')*14)*clamp(pkm*3)}
+var res=[];CATS.forEach(function(c){var a=series[c[0]],m=0;for(var i=0;i<nw;i++)m+=a[i];m/=nw;res.push({id:c[0],name:c[1],color:c[2],score:m,series:a})});
+res.sort(function(a,b){return b.score-a.score});var sc={};res.forEach(function(c){sc[c.id]=c.score});return{cats:res,dur:dur,nw:nw,style:styleOf(sc,onset,fps,chroma,tot)}})}
+var KN=['до','до#','ре','ре#','ми','фа','фа#','соль','соль#','ля','ля#','си'],MAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],MIN=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+function corr(a,b){var n=a.length,ma=0,mb=0,i;for(i=0;i<n;i++){ma+=a[i];mb+=b[i]}ma/=n;mb/=n;var s=0,x=0,y=0;for(i=0;i<n;i++){s+=(a[i]-ma)*(b[i]-mb);x+=Math.pow(a[i]-ma,2);y+=Math.pow(b[i]-mb,2)}return s/Math.sqrt(x*y+1e-9)}
+function styleOf(sc,onset,fps,chroma,tot){var bpm=0,best=0,i,m=0;for(i=0;i<onset.length;i++)m+=onset[i];m/=onset.length;var x=onset.map(function(v){return v-m});for(var b=70;b<=180;b++){var lag=60/b*fps,s=0,c=0;for(i=0;i+lag<x.length;i++){s+=x[i]*x[Math.round(i+lag)];c++}s/=(c||1);var wgt=1-Math.abs(Math.log(b/115))*.25;s*=wgt;if(s>best){best=s;bpm=b}}
+var ky=0,km='мажор',kb=-2;for(var t=0;t<12;t++){var rot=[];for(i=0;i<12;i++)rot.push(chroma[(i+t)%12]);var a=corr(rot,MAJ),bb=corr(rot,MIN);if(a>kb){kb=a;ky=t;km='мажор'}if(bb>kb){kb=bb;ky=t;km='минор'}}
+var te=0;for(i=0;i<tot.length;i++)te+=tot[i];te=Math.sqrt(te/tot.length);var drums=Math.max(sc.kick,sc.snare,sc.hat),hasDr=drums>.2;
+var cand=[['Электронная, танцевальная',(sc.kick>.3&&sc.hat>.2&&bpm>=110&&bpm<=145)?1:0],['Рок или поп-рок',(sc.kick>.2&&sc.snare>.15&&(sc.pluck>.15||sc.sus>.15))?.9:0],['Джаз или свинг',(sc.pluck>.15&&sc.hat>.1&&sc.kick<.35&&bpm>=95)?.7:0],['Классика, камерная музыка',(sc.sus>.25&&!hasDr)?.95:0],['Акустика, фолк, романс',(sc.pluck>.2&&!hasDr)?.8:0],['Страстная, цыганская или южная',(km==='минор'&&bpm>=125&&(sc.pluck>.1||sc.sus>.1))?.75:0],['Лирическая, баллада',(bpm<95&&(sc.voice>.15||sc.sus>.15)&&sc.kick<.3)?.8:0],['Фоновая, эмбиент',(sc.sus>.2&&sc.kick<.1&&sc.snare<.1)?.7:0]].filter(function(c){return c[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,2).map(function(c){return c[0]});
+var mood=km==='минор'?(bpm>=115?'напряжённое, страстное':'грустное, задумчивое'):(bpm>=115?'бодрое, светлое':'спокойное, светлое');
+return{bpm:bpm,key:KN[ky]+' '+km,mood:mood,drums:hasDr,rhythm:hasDr?'есть ударные':'без ударных',styles:cand.length?cand:['определить трудно']}}
+/* ===== нейросеть для инструментов (EfficientAT mn10, обучена на AudioSet, 527 классов) ===== */
+var NG=[["sing", "Пение, хор", "#8e6bd1", [27, 32, 33, 34, 28]], ["speech", "Речь", "#a58be0", [0, 5]], ["acg", "Гитара акустическая, струнные щипковые", "#3b8ed0", [143, 140, 146, 144, 149, 147]], ["elg", "Гитара электрическая", "#2f6fb0", [141]], ["bass", "Бас-гитара", "#e0613f", [142]], ["piano", "Пианино, рояль, электропиано", "#4aa3a0", [153, 154]], ["organ", "Орган", "#7a6a4f", [155, 156, 157]], ["synth", "Синтезатор, клавишные", "#b05ad0", [158, 159, 152]], ["violin", "Скрипка", "#5aa05a", [191]], ["cello", "Виолончель, контрабас", "#3f7d3f", [193, 194]], ["strsec", "Струнная группа", "#79b979", [190, 189]], ["wood", "Флейта и деревянные духовые", "#d96aa0", [196, 198, 195]], ["sax", "Саксофон", "#c98a2b", [197]], ["brass", "Труба и медные духовые", "#d9a63a", [187, 185, 188, 186]], ["accor", "Аккордеон, губная гармошка", "#cf5a5a", [209, 208]], ["kit", "Ударная установка, драм-машина", "#c0392b", [162, 163, 164]], ["snare", "Малый барабан", "#e0803a", [165]], ["kick", "Бочка", "#a02c20", [168]], ["hat", "Тарелки, хай-хэт", "#2f9a8f", [172, 171]], ["perc", "Перкуссия, бубен", "#8a7a2a", [161, 174, 176]], ["bells", "Арфа, колокольчики, металлофон", "#e08ab8", [199, 200, 181, 182, 205]], ["clap", "Хлопки", "#777", [63]]];
+var ortP=null;
+function loadNet(){if(ortP)return ortP;ortP=new Promise(function(res,rej){var s=document.createElement('script');s.src='/nbn-zerkalo/videographia/ort/ort.wasm.min.js';s.onload=function(){try{ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths='/nbn-zerkalo/videographia/ort/';fetch('/nbn-zerkalo/videographia/model/mn10.onnx').then(function(r){if(!r.ok)throw new Error('model');return r.arrayBuffer()}).then(function(b){return ort.InferenceSession.create(new Uint8Array(b),{executionProviders:['wasm']})}).then(res,rej)}catch(e){rej(e)}};s.onerror=function(){rej(new Error('ort'))};document.head.appendChild(s)});ortP.catch(function(){ortP=null});return ortP}
+var MEL=null;
+function melInit(){if(MEL)return MEL;var sr=32000,nb=128,hi=15000,fw=sr/1024,mel=function(f){return 1127*Math.log(1+f/700)},ml=mel(0),mh=mel(hi),d=(mh-ml)/(nb+1),bank=[],i;
+for(i=0;i<nb;i++){var l=ml+i*d,c=ml+(i+1)*d,r=ml+(i+2)*d,lo=-1,hiI=-1,w=[];for(var k=0;k<512;k++){var m=mel(fw*k),v=Math.max(0,Math.min((m-l)/(c-l),(r-m)/(r-c)));if(v>0){if(lo<0)lo=k;hiI=k}w[k]=v}bank.push({lo:lo,w:w.slice(lo,hiI+1)})}
+var win=new Float64Array(1024);for(i=0;i<800;i++)win[112+i]=.5-.5*Math.cos(2*Math.PI*i/799);
+var rev=new Uint16Array(1024);for(i=0;i<1024;i++){var x=i,y=0;for(var b=0;b<10;b++){y=(y<<1)|(x&1);x>>=1}rev[i]=y}
+var cs=new Float64Array(512),sn=new Float64Array(512);for(i=0;i<512;i++){cs[i]=Math.cos(2*Math.PI*i/1024);sn[i]=-Math.sin(2*Math.PI*i/1024)}
+MEL={bank:bank,win:win,rev:rev,cs:cs,sn:sn,re:new Float64Array(1024),im:new Float64Array(1024)};return MEL}
+function melSpec(x){var M=melInit(),N=x.length-1;if(N<1024)return null;var len=N+1024,p=new Float32Array(len),i;
+for(i=0;i<N;i++)p[512+i]=x[i+1]-0.97*x[i];
+for(i=1;i<=512;i++){p[512-i]=p[512+i];p[512+N-1+i]=p[512+N-1-i]}
+var T=1+Math.floor((len-1024)/320),out=new Float32Array(128*T),re=M.re,im=M.im,rev=M.rev,pw=new Float64Array(513);
+for(var t=0;t<T;t++){var o=t*320;for(i=0;i<1024;i++){re[rev[i]]=p[o+i]*M.win[i];im[rev[i]]=0}
+for(var sz=2;sz<=1024;sz<<=1){var h=sz>>1,st2=1024/sz;for(var s=0;s<1024;s+=sz){for(var k=0;k<h;k++){var wr=M.cs[k*st2],wi=M.sn[k*st2],a=s+k,b=a+h,tr=re[b]*wr-im[b]*wi,ti=re[b]*wi+im[b]*wr;re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti}}}
+for(i=0;i<=512;i++)pw[i]=re[i]*re[i]+im[i]*im[i];
+for(var f=0;f<128;f++){var bk=M.bank[f],sum=0;for(i=0;i<bk.w.length;i++)sum+=bk.w[i]*pw[bk.lo+i];out[f*T+t]=(Math.log(sum+1e-5)+4.5)/5}}
+return{m:out,T:T}}
+function resample32(buf){var len=Math.min(buf.duration,120),oc=new OfflineAudioContext(1,Math.ceil(len*32000),32000),src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();return oc.startRendering().then(function(r){return r.getChannelData(0)})}
+var tick=function(){return new Promise(function(r){setTimeout(r,0)})};
+function neural(buf,prog){return Promise.all([loadNet(),resample32(buf)]).then(function(a){var sess=a[0],x=a[1];if(x.length<32000)return null;var ms=melSpec(x);if(!ms)return null;var T=ms.T,W=1000,starts=[],i;
+if(T<W){starts=[0]}else{for(i=0;i+W<=T;i+=200)starts.push(i);if(starts[starts.length-1]!==T-W)starts.push(T-W)}
+var secs=Math.max(1,Math.round(x.length/32000)),probs=[],idx=0;
+function one(){if(idx>=starts.length)return Promise.resolve();var st0=starts[idx],data=new Float32Array(128*W);for(var f=0;f<128;f++)for(var t=0;t<W;t++)data[f*W+t]=ms.m[f*T+((st0+t)%T)];
+return sess.run({mel:new ort.Tensor('float32',data,[1,1,128,W])}).then(function(o){var lg=o.logits.data,pr=new Float32Array(527);for(var k=0;k<527;k++)pr[k]=1/(1+Math.exp(-lg[k]));probs.push(pr);idx++;if(prog)prog(idx,starts.length);return tick()}).then(one)}
+return one().then(function(){var cats=[];NG.forEach(function(gr){var pw=probs.map(function(pr){var m=0;gr[3].forEach(function(k){if(pr[k]>m)m=pr[k]});return m}),ser=new Float32Array(secs);for(var s=0;s<secs;s++){var fr=s*100,best=0,bd=1e9;for(var w=0;w<starts.length;w++){var c=starts[w]+W/2,dd=Math.abs(c-fr);if(dd<bd){bd=dd;best=w}}ser[s]=pw[best]}
+var srt=pw.slice().sort(function(p,q){return q-p}),n=Math.min(3,srt.length),sc=0;for(i=0;i<n;i++)sc+=srt[i];sc/=n;cats.push({id:gr[0],name:gr[1],color:gr[2],score:sc,series:ser})});
+cats.sort(function(p,q){return q.score-p.score});return{cats:cats,nw:secs}})})}
+function styleNet(sy,cats){if(!sy)return sy;var sc={};cats.forEach(function(c){sc[c.id]=c.score});var g=function(){var m=0;for(var i=0;i<arguments.length;i++)m=Math.max(m,sc[arguments[i]]||0);return m};
+var dr=g('kit','snare','kick','hat')>=.35,bpm=sy.bpm,minor=/минор/.test(sy.key),cand=[];
+if(g('synth')>=.3&&dr&&bpm>=105&&bpm<=150)cand.push(['Электронная, танцевальная',.9]);
+if(g('elg')>=.3&&dr)cand.push(['Рок или поп-рок',.9]);
+if((g('sax')>=.3||g('brass')>=.3)&&bpm>=80)cand.push(['Джаз или свинг',.85]);
+if(!dr&&g('strsec','violin','cello','wood','piano')>=.3&&g('sing','elg','synth')<.3)cand.push(['Классика, камерная музыка',.9]);
+if(g('acg')>=.3&&!dr)cand.push(['Акустика, фолк, романс',.8]);
+if(g('accor','violin')>=.3&&(minor||bpm>=120)&&bpm>=100)cand.push(['Страстная, цыганская или южная',.85]);
+if(bpm<95&&g('sing','piano','strsec','cello')>=.3&&!dr)cand.push(['Лирическая, баллада',.75]);
+if(!dr&&g('synth','organ','strsec')>=.3&&g('sing')<.2)cand.push(['Фоновая, эмбиент',.6]);
+cand.sort(function(a,b){return b[1]-a[1]});
+return{bpm:bpm,key:sy.key,mood:sy.mood,drums:dr,rhythm:dr?'есть ударные':'без ударных',styles:cand.length?cand.slice(0,2).map(function(c){return c[0]}):['определить трудно']}}
+function showInst(name){var f=F[name],box=$('ires');if(!f||!f.inst){box.innerHTML='<p class="note">Нет данных.</p>';return}var r=f.inst,cs=r.cats.filter(function(c){return c.score>=.03});
+function nm(c){return c.name.split(' (')[0].toLowerCase()}
+var sure=cs.filter(function(c){return c.score>=.5}).map(nm),prob=cs.filter(function(c){return c.score>=.25&&c.score<.5}).map(nm),poss=cs.filter(function(c){return c.score>=.1&&c.score<.25}).map(nm);
+var h='<p><b>'+(sure.length?'Слышно уверенно: '+sure.join(', ')+'.':'Уверенно ничего не определилось.')+'</b>'+(prob.length?'<br>Скорее всего есть: '+prob.join(', ')+'.':'')+(poss.length?'<br>Возможно: '+poss.join(', ')+'.':'')+'</p>';
+cs.forEach(function(c){h+='<div class="ib"><span class="nm">'+c.name+'</span><span class="bar2"><i style="width:'+Math.round(Math.min(1,c.score)*100)+'%;background:'+c.color+'"></i></span><b style="font-size:12px;min-width:36px;text-align:right">'+Math.round(c.score*100)+'%</b><canvas data-c="'+c.id+'" width="400" height="14"></canvas></div>'});
+var sy=r.style;if(sy)h+='<div class="card" style="margin:10px 0"><b>Стиль и характер (догадка)</b><br>Темп: около '+sy.bpm+' ударов в минуту · тональность: '+sy.key+' · настроение: '+sy.mood+' · ритм: '+sy.rhythm+'<br>Похоже на: '+sy.styles.join(' или ')+'</div>';
+h+='<p class="note">'+(r.net?'Звук разбирает нейросеть (EfficientAT, обучена на AudioSet, около 2 миллионов записей). Проценты показывают уверенность сети, а не долю громкости: 80% значит «почти наверняка», 20% значит «возможно». Если инструменты играют вместе, сеть может пропустить тихий. Длинная полоса справа показывает, когда звук есть по времени (темнее значит сильнее).':'Нейросеть не загрузилась, показаны грубые оценки по формулам, им верить меньше.')+' Имя файла тоже подсказка: если файл назван «bass» или «drums», это сильнее любых догадок.</p>';box.innerHTML=h;
+cs.forEach(function(c){var cv=box.querySelector('canvas[data-c="'+c.id+'"]'),g=cv.getContext('2d');var w=cv.width;for(var x=0;x<w;x++){var v=c.series[Math.min(r.nw-1,Math.floor(x/w*r.nw))];g.fillStyle=c.color;g.globalAlpha=.08+.92*Math.min(1,v*1.3);g.fillRect(x,0,1,14)}})}
+function fillIsel(){var sel=$('isel'),v=sel.value,seen={},h='';S.clips.forEach(function(c){var f=F[c.file];if(f&&f.buf&&!seen[c.file]){seen[c.file]=1;h+='<option value="'+c.file.replace(/"/g,'&quot;')+'">'+c.file+'</option>'}else if(f&&f.buf0&&!seen[c.file]){seen[c.file]=1;h+='<option value="'+c.file.replace(/"/g,'&quot;')+'">'+c.file+' (звук клипа)</option>'}});sel.innerHTML=h||'<option value="">Сначала добавь звук или видео</option>';if(v)sel.value=v}
+function runInst(name){var f=F[name];if(!f)return;var buf=f.buf||f.buf0;if(!buf)return st('У этого файла нет звука.');st('Загружаю нейросеть (первый раз около 30 МБ), подожди…');
+var old=null;try{detect(buf).then(function(r){old=r}).catch(function(){})}catch(e){}
+neural(buf,function(i,n){st('Слушаю «'+name+'»: '+i+' из '+n)}).then(function(r){if(!r)return st('Слишком короткий звук (нужно хотя бы секунда).');return Promise.resolve(old||detect(buf)).then(function(o){r.net=true;r.style=styleNet(o&&o.style,r.cats);f.inst=r;showInst(name);st('Готово: инструменты определены нейросетью.')})}).catch(function(){detect(buf).then(function(r){if(!r)return st('Слишком короткий звук.');f.inst=r;showInst(name);st('Нейросеть не загрузилась, показаны грубые оценки.')}).catch(function(){st('Не получилось разобрать инструменты.')})})}
+$('ibtn').onclick=function(){var n=$('isel').value;if(!n)return st('Сначала добавь звук или видео.');runInst(n)};
+/* ---- слова песни или речи ---- */
+function fillWsel(){var sel=$('wsel'),v=sel.value,seen={},h='';S.clips.forEach(function(c){var f=F[c.file];if(f&&(f.buf||f.buf0)&&!seen[c.file]){seen[c.file]=1;h+='<option value="'+c.file.replace(/"/g,'&quot;')+'">'+c.file+'</option>'}});sel.innerHTML=h||'<option value="">Сначала добавь звук или видео</option>';if(v)sel.value=v}
+function srtTime(x){var h=Math.floor(x/3600),m=Math.floor(x/60)%60,s=x%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s.toFixed(3).replace('.',',')}
+function showWords(name){var r=F[name]&&F[name].words;var box=$('wres');if(!r||!r.length){box.innerHTML='';return}
+ var h='<p class="note">Нажми на строчку — метка встанет в это место.</p><div class="wlist">';
+ r.forEach(function(x,i){h+='<p class="wline" data-t="'+x.start+'" style="margin:3px 0;cursor:pointer"><b style="color:#d9a63a">'+fmt(x.start)+'</b> '+x.text.replace(/</g,'&lt;')+'</p>'});
+ box.innerHTML=h+'</div>';
+ box.querySelectorAll('.wline').forEach(function(p){p.onclick=function(){S.play=+p.dataset.t;render()}});
+ $('wsrt').hidden=false;}
+$('wsrt').onclick=function(){var n=$('wsel').value,r=F[n]&&F[n].words;if(!r||!r.length)return st('Сначала распознай слова.');
+ var t=r.map(function(x,i){return (i+1)+'\n'+srtTime(x.start)+' --> '+srtTime(x.end||x.start+2)+'\n'+x.text+'\n'}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n.replace(/\.[^.]+$/,'')+'.srt';a.click();st('Субтитры скачаны.')};
+$('wbtn').onclick=function(){var n=$('wsel').value;if(!n)return st('Сначала добавь звук или видео.');
+ var f=F[n],buf=f&&(f.buf||f.buf0);if(!buf)return st('У этого файла нет звука.');
+ if(!window.sfWords)return st('Распознавание слов не загрузилось. Обнови страницу.');
+ var b=this,t0=b.textContent;b.disabled=true;b.textContent='⏳ Слушаю…';
+ // сводим в один канал 16 кГц — так ждёт словарь
+ var len=Math.floor(buf.duration*16000),oc=new OfflineAudioContext(1,len,16000),src=oc.createBufferSource();
+ src.buffer=buf;src.connect(oc.destination);src.start();
+ oc.startRendering().then(function(rb){
+  return window.sfWords(rb.getChannelData(0),16000,$('wlang').value,function(m){st(m)});
+ }).then(function(r){F[n].words=r;showWords(n);st('Готово: распознано строк — '+r.length+'. Проверь глазами, на пении слова иногда слышатся неточно.')})
+ .catch(function(e){st('Не получилось распознать слова: '+(e&&e.message?e.message:'попробуй ещё раз'))})
+ .then(function(){b.disabled=false;b.textContent=t0});};
+$('wsel').onchange=function(){$('wsrt').hidden=!(F[this.value]&&F[this.value].words);showWords(this.value)};
+$('isel').onchange=function(){if(F[this.value]&&F[this.value].inst)showInst(this.value)};
+setAspect();render();if(location.hash==='#colloquium'){setTimeout(function(){$('demo').click()},200)}
+})();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script type="module">
+// Слова песни: распознавание прямо в браузере, звук никуда не отправляется.
+let pipe = null;
+window.sfWords = async function (channel, rate, lang, onStatus) {
+  const { pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2");
+  if (!pipe) {
+    onStatus("Загружаю словарь (это один раз)…");
+    pipe = await pipeline("automatic-speech-recognition", "onnx-community/whisper-base", {
+      dtype: "q8",
+      progress_callback: (p) => { if (p && p.status === "progress" && p.total) onStatus("Загружаю словарь: " + Math.round(p.loaded / p.total * 100) + "%"); },
+    });
+  }
+  onStatus("Слушаю и записываю слова…");
+  const opts = { return_timestamps: true, chunk_length_s: 30, stride_length_s: 5 };
+  if (lang) { opts.language = lang; opts.task = "transcribe"; }
+  const out = await pipe({ audio: channel, sampling_rate: rate }, opts);
+  return (out.chunks || []).map((c) => ({
+    start: (c.timestamp && c.timestamp[0]) || 0,
+    end: (c.timestamp && c.timestamp[1]) || 0,
+    text: (c.text || "").trim(),
+  })).filter((x) => x.text);
+};
+</script>
+</body></html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="lt">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salote Namoss — meniu</title>
+<meta name="description" content="Salote Namoss: meniu, užsakymai išsinešti, staliukų rezervacija ir šventės. Paplūdimio g. 4, Salotė, Vilnius.">
+<meta name="theme-color" content="#173d2f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--panel:#fffdf8;--ink:#1c2a24;--muted:#5d6b64;--green:#173d2f;--green2:#24583f;--gold:#c99a3c;--red:#a8432f;--line:#e4dccb;--chip:#efe7d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a16;--panel:#16231e;--ink:#eef2ec;--muted:#a3b2aa;--green:#0c2219;--green2:#2f6e50;--gold:#e0b55a;--red:#d9715c;--line:#2a3a33;--chip:#1f2f28}}
+:root[data-theme=dark]{--bg:#101a16;--panel:#16231e;--ink:#eef2ec;--muted:#a3b2aa;--green:#0c2219;--green2:#2f6e50;--gold:#e0b55a;--red:#d9715c;--line:#2a3a33;--chip:#1f2f28}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito Sans",system-ui,sans-serif}
+header{background:linear-gradient(160deg,#173d2f,#24583f 60%,#3a6b3f);color:#fdf8ec;padding:22px 16px 18px;text-align:center}
+header h1{font:800 clamp(30px,8vw,46px)/1.05 "Playfair Display",Georgia,serif;margin:0;letter-spacing:.5px}
+header .sub{opacity:.85;margin:6px 0 0;font-size:.95rem}
+.langs{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.langs button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fdf8ec;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.85rem;font-family:inherit;line-height:1.2;cursor:pointer}
+.langs button.on{background:var(--gold);border-color:var(--gold);color:#1c2a24}
+nav.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs button{border:0;background:none;padding:11px 4px 9px;font-weight:700;font-size:.82rem;font-family:inherit;line-height:1.2;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+nav.tabs button span{display:block;font-size:1.3rem}
+nav.tabs button.on{color:var(--green2);border-bottom-color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:14px 16px 120px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;background:var(--chip);color:var(--ink);text-decoration:none;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.9rem;white-space:nowrap}
+h2{font:800 1.45rem/1.2 "Playfair Display",Georgia,serif;margin:20px 0 10px;color:var(--green2)}
+.dish{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:8px}
+.dish b{font-weight:700}.dish .pr{font-weight:800;color:var(--green2);white-space:nowrap}
+.dish.star{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.dish.off{opacity:.45}.dish.off .add{display:none}
+.dish .r{display:flex;align-items:center;gap:10px}
+.add,.q button{width:36px;height:36px;border-radius:50%;border:0;background:var(--green2);color:#fff;font-weight:800;font-size:1.2rem;font-family:inherit;line-height:1.2;cursor:pointer}
+.q{display:flex;align-items:center;gap:6px}.q span{min-width:18px;text-align:center;font-weight:800}
+.q button{background:var(--chip);color:var(--ink)}
+.offl{font-size:.8rem;color:var(--red);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:80px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:90px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font-weight:700;font-size:.9rem;font-family:inherit;line-height:1.2;cursor:pointer}
+.seg button.on{background:var(--green2);color:#fff;border-color:var(--green2)}
+.btn{display:block;width:100%;border:0;background:var(--gold);color:#1c2a24;font-weight:800;font-size:1.05rem;font-family:inherit;line-height:1.2;border-radius:14px;padding:14px;cursor:pointer;margin-top:14px}
+.btn:disabled{opacity:.5}
+.note{color:var(--muted);font-size:.88rem}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--green);color:#fff;display:none}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}.bar b{flex:1}
+.bar button{border:0;background:var(--gold);color:#1c2a24;font-weight:800;font-size:1rem;font-family:inherit;line-height:1.2;border-radius:12px;padding:11px 18px;cursor:pointer}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin-top:10px}
+.ok{background:#e4f2e8;color:#173d2f;border-radius:16px;padding:16px;margin:12px 0;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{background:#1d3a2c;color:#d8f0df}}
+.info{display:grid;gap:4px;font-size:.92rem}
+.demo{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:.85rem;color:var(--muted);margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px 16px 110px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>Salote Namoss</h1>
+  <p class="sub" id="tag"></p>
+  <div class="langs" id="langs"></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<div class="bar" id="bar"><div class="in"><b id="barT"></b><button id="barB"></button></div></div>
+<footer><span id="foot"></span><br><a href="https://www.salotesrestoranas.lt/">salotesrestoranas.lt</a> · Paplūdimio g. 4, Salotė, Vilnius · <a href="tel:+37067288269">+370 672 88269</a><br>© Studio Factura</footer>
+<script src="/nbn-zerkalo/salote/menu.js?v=1"></script>
+<script>
+(()=>{
+const M=window.SALOTE_MENU, $=s=>document.querySelector(s);
+const T={
+ lt:{tag:"Jaukus šeimos restoranas prie Salotės ežero",menu:"Meniu",take:"Išsinešti",res:"Rezervacija",ev:"Šventės",add:"Į krepšelį",off:"Šiandien baigėsi",cart:"Krepšelis",items:"pat.",go:"Užsakyti",empty:"Krepšelis tuščias. Pasirinkite patiekalus meniu.",total:"Iš viso",name:"Vardas",phone:"Telefonas",email:"El. paštas",when:"Kada atsiimsite?",asap:"Kuo greičiau",note:"Pastaba",send:"Siųsti užsakymą",paynote:"Apmokėsite atsiimdami – grynaisiais arba kortele.",orderOk:"Ačiū! Užsakymas Nr. {c} priimtas. Pranešime, kai bus paruošta.",st:{new:"Laukia patvirtinimo",accepted:"Gaminama",ready:"Paruošta – galite atsiimti!",done:"Atsiimta",cancelled:"Atšaukta"},date:"Data",time:"Laikas",people:"Svečių skaičius",zone:"Kur norite sėdėti?",z:{hall:"Salėje",terrace:"Terasoje",any:"Nesvarbu"},resSend:"Rezervuoti",resOk:"Ačiū! Rezervacija Nr. {c} gauta. Patvirtinsime telefonu.",occ:"Proga",o:{wedding:"Vestuvės",christening:"Krikštynos",birthday:"Gimtadienis",corporate:"Įmonės šventė",funeral:"Gedulingi pietūs",other:"Kita"},guests:"Svečių skaičius",evSend:"Siųsti užklausą",evOk:"Ačiū! Užklausa Nr. {c} gauta. Susisieksime ir kartu sudarysime meniu.",evIntro:"Vestuvės, krikštynos, gimtadieniai, įmonių šventės ir gedulingi pietūs. Patiekalus, kurių nėra meniu, galime pagaminti pagal užsakymą.",err:"Nepavyko išsiųsti. Paskambinkite +370 672 88269.",errC:"Patikrinkite vardą ir telefoną.",hours:"Darbo laikas",h:["Pr 11:30–21:00","An–Kt 11:30–22:00","Pn 11:30–24:00","Še 11:00–24:00","Sk 11:30–21:00"],roma:"Romų muzikos vakarai su Ištvanu Kviku",demo:"Demonstracinė versija: dalis meniu. Sukūrė Studio Factura.",foot:"Užsakymai ir rezervacijos – Studio Factura"},
+ ru:{tag:"Уютный семейный ресторан у озера Салоте",menu:"Меню",take:"С собой",res:"Бронь",ev:"Праздники",add:"В корзину",off:"Сегодня закончилось",cart:"Корзина",items:"шт.",go:"Заказать",empty:"Корзина пуста. Выберите блюда в меню.",total:"Итого",name:"Имя",phone:"Телефон",email:"Почта",when:"Когда заберёте?",asap:"Как можно скорее",note:"Комментарий",send:"Отправить заказ",paynote:"Оплата при получении — наличными или картой.",orderOk:"Спасибо! Заказ № {c} принят. Сообщим, когда будет готов.",st:{new:"Ждёт подтверждения",accepted:"Готовится",ready:"Готово — можно забирать!",done:"Получен",cancelled:"Отменён"},date:"Дата",time:"Время",people:"Сколько гостей",zone:"Где хотите сидеть?",z:{hall:"В зале",terrace:"На террасе",any:"Неважно"},resSend:"Забронировать",resOk:"Спасибо! Бронь № {c} получена. Подтвердим по телефону.",occ:"Повод",o:{wedding:"Свадьба",christening:"Крестины",birthday:"День рождения",corporate:"Корпоратив",funeral:"Поминальный обед",other:"Другое"},guests:"Сколько гостей",evSend:"Отправить заявку",evOk:"Спасибо! Заявка № {c} получена. Свяжемся и вместе составим меню.",evIntro:"Свадьбы, крестины, дни рождения, корпоративы и поминальные обеды. Блюда, которых нет в меню, приготовим на заказ.",err:"Не удалось отправить. Позвоните +370 672 88269.",errC:"Проверьте имя и телефон.",hours:"Часы работы",h:["Пн 11:30–21:00","Вт–Чт 11:30–22:00","Пт 11:30–24:00","Сб 11:00–24:00","Вс 11:30–21:00"],roma:"Вечера цыганской музыки с Иштваном Квиком",demo:"Демо-версия: часть меню. Сделано Studio Factura.",foot:"Заказы и брони — Studio Factura"},
+ en:{tag:"A cosy family restaurant by Lake Salotė",menu:"Menu",take:"Takeaway",res:"Book",ev:"Events",add:"Add",off:"Sold out today",cart:"Cart",items:"items",go:"Order",empty:"Your cart is empty. Pick dishes from the menu.",total:"Total",name:"Name",phone:"Phone",email:"Email",when:"Pickup time",asap:"As soon as possible",note:"Note",send:"Send order",paynote:"Pay on pickup — cash or card.",orderOk:"Thank you! Order No. {c} received. We'll let you know when it's ready.",st:{new:"Waiting for confirmation",accepted:"Being prepared",ready:"Ready — come and pick it up!",done:"Picked up",cancelled:"Cancelled"},date:"Date",time:"Time",people:"Guests",zone:"Where would you like to sit?",z:{hall:"Indoors",terrace:"Terrace",any:"Any"},resSend:"Book a table",resOk:"Thank you! Booking No. {c} received. We'll confirm by phone.",occ:"Occasion",o:{wedding:"Wedding",christening:"Christening",birthday:"Birthday",corporate:"Corporate party",funeral:"Funeral lunch",other:"Other"},guests:"Guests",evSend:"Send request",evOk:"Thank you! Request No. {c} received. We'll call you to plan the menu together.",evIntro:"Weddings, christenings, birthdays, corporate parties and funeral lunches. Dishes not on the menu can be made to order.",err:"Couldn't send. Please call +370 672 88269.",errC:"Please check your name and phone.",hours:"Opening hours",h:["Mon 11:30–21:00","Tue–Thu 11:30–22:00","Fri 11:30–24:00","Sat 11:00–24:00","Sun 11:30–21:00"],roma:"Romani music evenings with Ištvanas Kvikas",demo:"Demo version: part of the menu. Made by Studio Factura.",foot:"Orders and bookings — Studio Factura"},
+ pl:{tag:"Przytulna rodzinna restauracja nad jeziorem Salotė",menu:"Menu",take:"Na wynos",res:"Rezerwacja",ev:"Przyjęcia",add:"Dodaj",off:"Dziś zabrakło",cart:"Koszyk",items:"szt.",go:"Zamów",empty:"Koszyk jest pusty. Wybierz dania z menu.",total:"Razem",name:"Imię",phone:"Telefon",email:"E-mail",when:"Kiedy odbierzesz?",asap:"Jak najszybciej",note:"Uwagi",send:"Wyślij zamówienie",paynote:"Płatność przy odbiorze — gotówką lub kartą.",orderOk:"Dziękujemy! Zamówienie nr {c} przyjęte. Damy znać, gdy będzie gotowe.",st:{new:"Czeka na potwierdzenie",accepted:"W przygotowaniu",ready:"Gotowe — zapraszamy po odbiór!",done:"Odebrane",cancelled:"Anulowane"},date:"Data",time:"Godzina",people:"Liczba gości",zone:"Gdzie chcesz usiąść?",z:{hall:"Na sali",terrace:"Na tarasie",any:"Obojętnie"},resSend:"Zarezerwuj",resOk:"Dziękujemy! Rezerwacja nr {c} przyjęta. Potwierdzimy telefonicznie.",occ:"Okazja",o:{wedding:"Wesele",christening:"Chrzciny",birthday:"Urodziny",corporate:"Impreza firmowa",funeral:"Stypa",other:"Inne"},guests:"Liczba gości",evSend:"Wyślij zapytanie",evOk:"Dziękujemy! Zapytanie nr {c} przyjęte. Zadzwonimy i razem ułożymy menu.",evIntro:"Wesela, chrzciny, urodziny, imprezy firmowe i stypy. Dania spoza menu przygotujemy na zamówienie.",err:"Nie udało się wysłać. Zadzwoń +370 672 88269.",errC:"Sprawdź imię i telefon.",hours:"Godziny otwarcia",h:["Pn 11:30–21:00","Wt–Cz 11:30–22:00","Pt 11:30–24:00","Sb 11:00–24:00","Nd 11:30–21:00"],roma:"Wieczory muzyki romskiej z Ištvanasem Kvikasem",demo:"Wersja demonstracyjna: część menu. Wykonało Studio Factura.",foot:"Zamówienia i rezerwacje — Studio Factura"}
+};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+let lang=(new URLSearchParams(location.search).get("lang"))||LS("sal-lang")||((navigator.language||"lt").slice(0,2));if(!T[lang])lang="lt";
+let tab=location.hash.slice(1)||"menu", cart={}, off=[];
+try{cart=JSON.parse(LS("sal-cart")||"{}")||{}}catch{cart={}}
+const t=k=>T[lang][k], money=v=>v.toFixed(2).replace(".",",")+" €", esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const D=Object.fromEntries(M.dishes.map(d=>[d.id,d]));
+const saveCart=()=>LS("sal-cart",JSON.stringify(cart));
+function langs(){$("#langs").innerHTML=Object.keys(T).map(l=>`<button data-l="${l}" class="${l===lang?"on":""}">${l.toUpperCase()}</button>`).join("");$("#langs").onclick=e=>{const l=e.target.dataset.l;if(l){lang=l;LS("sal-lang",l);document.documentElement.lang=l;render()}}}
+function tabs(){const L=[["menu","📖"],["take","🛍"],["res","📅"],["ev","🎉"]];$("#tabs").innerHTML=L.map(([k,e])=>`<button data-t="${k}" class="${k===tab?"on":""}"><span>${e}</span>${esc(t(k))}</button>`).join("");$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;history.replaceState(null,"","#"+tab);render();scrollTo(0,0)}}}
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0), sum=()=>Object.entries(cart).reduce((s,[id,q])=>s+(D[id]?D[id].p*q:0),0);
+function bar(){const n=count();$("#bar").style.display=n&&tab==="menu"?"block":"none";$("#barT").textContent=`${t("cart")}: ${n} ${t("items")} · ${money(sum())}`;$("#barB").textContent=t("go");$("#barB").onclick=()=>{tab="take";history.replaceState(null,"","#take");render();scrollTo(0,0)}}
+function qty(id){const q=cart[id]||0;return q?`<div class="q"><button data-m="${id}">−</button><span>${q}</span><button data-p="${id}">+</button></div>`:`<button class="add" data-p="${id}" aria-label="${esc(t("add"))}">+</button>`}
+function viewMenu(m){
+ let h=`<div class="cats">${M.cats.map(c=>`<a href="#c-${c.id}" data-c="${c.id}">${c.e} ${esc(c.n[lang])}</a>`).join("")}</div>`;
+ for(const c of M.cats){h+=`<h2 id="c-${c.id}">${c.e} ${esc(c.n[lang])}</h2>`;if(c.id==="roma")h+=`<p class="note">🎻 ${esc(t("roma"))}</p>`;
+  for(const d of M.dishes.filter(d=>d.c===c.id)){const o=off.includes(d.id);h+=`<div class="dish${d.star?" star":""}${o?" off":""}" id="d-${d.id}"><div><b>${esc(d.n[lang])}</b>${o?`<div class="offl">${esc(t("off"))}</div>`:""}</div><div class="r"><span class="pr">${money(d.p)}</span>${o?"":qty(d.id)}</div></div>`}}
+ h+=`<div class="card info"><b>🕒 ${esc(t("hours"))}</b>${t("h").map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="demo">${esc(t("demo"))}</div>`;
+ m.innerHTML=h;
+ m.querySelector(".cats").onclick=e=>{const a=e.target.closest("a");if(a){e.preventDefault();document.getElementById("c-"+a.dataset.c).scrollIntoView({behavior:"smooth"})}};
+}
+function onQty(e){const p=e.target.dataset.p,mi=e.target.dataset.m;if(!p&&!mi)return;const id=p||mi;cart[id]=(cart[id]||0)+(p?1:-1);if(cart[id]<=0)delete cart[id];saveCart();
+ if(tab==="menu"){const r=document.querySelector(`#d-${id} .r`);r.innerHTML=`<span class="pr">${money(D[id].p)}</span>${qty(id)}`;bar()}else render()}
+function contact(){return `<div class="grid2"><div><label>${esc(t("name"))} *</label><input id="f_name" autocomplete="name" value="${esc(LS("sal-name")||"")}"></div><div><label>${esc(t("phone"))} *</label><input id="f_phone" type="tel" autocomplete="tel" value="${esc(LS("sal-phone")||"")}"></div></div>`}
+function times(){const o=[];for(let h=11;h<=21;h++)for(const m of["00","30"])o.push(`${String(h).padStart(2,"0")}:${m}`);return o}
+const today=()=>{const d=new Date();return d.toISOString().slice(0,10)};
+function viewTake(m){
+ const ids=Object.keys(cart).filter(id=>D[id]);
+ if(!ids.length){m.innerHTML=`<div class="card">${esc(t("empty"))}</div>${okBox()}`;return}
+ m.innerHTML=`<h2>🛍 ${esc(t("cart"))}</h2><div class="card">${ids.map(id=>`<div class="line"><span>${esc(D[id].n[lang])}</span><span class="q"><button data-m="${id}">−</button><span>${cart[id]}</span><button data-p="${id}">+</button> <b style="min-width:70px;text-align:right">${money(D[id].p*cart[id])}</b></span></div>`).join("")}<div class="tot"><span>${esc(t("total"))}</span><span>${money(sum())}</span></div></div>
+ <div class="card">${contact()}<label>${esc(t("when"))}</label><select id="f_at"><option value="">${esc(t("asap"))}</option>${times().map(x=>`<option>${x}</option>`).join("")}</select><label>${esc(t("note"))}</label><textarea id="f_note"></textarea><p class="note">💳 ${esc(t("paynote"))}</p><button class="btn" id="send">${esc(t("send"))}</button></div>`;
+ $("#send").onclick=()=>submit("orders",{at:$("#f_at").value||"asap",note:$("#f_note").value,lines:ids.map(id=>({id,name:D[id].n.lt,qty:cart[id],price:D[id].p}))},"orderOk",true);
+}
+function viewRes(m){
+ m.innerHTML=`<h2>📅 ${esc(t("res"))}</h2><div class="card"><div class="grid2"><div><label>${esc(t("date"))}</label><input id="f_date" type="date" min="${today()}" value="${today()}"></div><div><label>${esc(t("time"))}</label><select id="f_time">${times().map(x=>`<option${x==="18:00"?" selected":""}>${x}</option>`).join("")}</select></div></div>
+ <label>${esc(t("people"))}</label><input id="f_people" type="number" min="1" max="60" value="2">
+ <label>${esc(t("zone"))}</label><div class="seg" id="zone">${Object.entries(t("z")).map(([k,v],i)=>`<button data-z="${k}" class="${i===2?"on":""}">${esc(v)}</button>`).join("")}</div>
+ ${contact()}<label>${esc(t("note"))}</label><textarea id="f_note"></textarea><button class="btn" id="send">${esc(t("resSend"))}</button></div>${okBox()}`;
+ let zone="any";$("#zone").onclick=e=>{const b=e.target.closest("button");if(b){zone=b.dataset.z;[...$("#zone").children].forEach(x=>x.classList.toggle("on",x===b))}};
+ $("#send").onclick=()=>submit("reservations",{at:$("#f_date").value+" "+$("#f_time").value,people:+$("#f_people").value,zone,note:$("#f_note").value},"resOk");
+}
+function viewEv(m){
+ m.innerHTML=`<h2>🎉 ${esc(t("ev"))}</h2><p>${esc(t("evIntro"))}</p><div class="card"><label>${esc(t("occ"))}</label><select id="f_occ">${Object.entries(t("o")).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("")}</select>
+ <div class="grid2"><div><label>${esc(t("date"))}</label><input id="f_date" type="date" min="${today()}"></div><div><label>${esc(t("guests"))}</label><input id="f_people" type="number" min="1" max="500" value="30"></div></div>
+ ${contact()}<label>${esc(t("email"))}</label><input id="f_email" type="email" autocomplete="email"><label>${esc(t("note"))}</label><textarea id="f_note"></textarea><button class="btn" id="send">${esc(t("evSend"))}</button></div>${okBox()}`;
+ $("#send").onclick=()=>submit("events",{occasion:$("#f_occ").value,at:$("#f_date").value,people:+$("#f_people").value,email:$("#f_email").value,note:$("#f_note").value},"evOk");
+}
+let last=null;try{last=JSON.parse(LS("sal-last")||"null")}catch{}
+function okBox(){if(!last||last.tab!==tab)return"";let s=esc(t(last.msg).replace("{c}",last.code));if(last.st)s+=`<br>⏱ <span id="stl">${esc(t("st")[last.st]||"")}</span>`;return `<div class="ok">${s}</div>`}
+async function submit(path,body,msg,clear){
+ const name=$("#f_name").value.trim(),phone=$("#f_phone").value.trim();if(name.length<2||!/^[+0-9 ()-]{6,30}$/.test(phone)){alertBox(t("errC"));return}
+ LS("sal-name",name);LS("sal-phone",phone);const b=$("#send");b.disabled=true;
+ try{const r=await fetch("/api/salote/"+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...body,name,phone,lang})});const j=await r.json();if(!r.ok)throw 0;
+  last={tab,msg,code:j.code,id:j.id,st:path==="orders"?"new":null};LS("sal-last",JSON.stringify(last));if(clear){cart={};saveCart()}render();scrollTo(0,0);if(path==="orders")poll()}
+ catch{b.disabled=false;alertBox(t("err"))}}
+function alertBox(s){let e=$("#alrt");if(!e){e=document.createElement("div");e.id="alrt";e.className="demo";e.style.cssText="color:var(--red);font-weight:700";$("#send").after(e)}e.textContent=s}
+let pt=null;async function poll(){clearTimeout(pt);if(!last||!last.st||["done","cancelled"].includes(last.st))return;
+ try{const r=await fetch(`/api/salote/status/${last.id}?c=${last.code}`);if(r.ok){const j=await r.json();if(j.status!==last.st){last.st=j.status;LS("sal-last",JSON.stringify(last));const e=$("#stl");if(e)e.textContent=t("st")[j.status]||"";if(j.status==="ready"&&navigator.vibrate)navigator.vibrate([200,100,200])}}}catch{}
+ pt=setTimeout(poll,15000)}
+async function loadOff(){try{const r=await fetch("/api/salote/off");if(r.ok){off=(await r.json()).off||[];if(tab==="menu")render()}}catch{}}
+function render(){$("#tag").textContent=t("tag");$("#foot").textContent=t("foot");document.title="Salote Namoss — "+t(tab);langs();tabs();const m=$("#main");({menu:viewMenu,take:viewTake,res:viewRes,ev:viewEv}[tab]||viewMenu)(m);bar()}
+$("#main").addEventListener("click",onQty);
+document.documentElement.lang=lang;render();loadOff();poll();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

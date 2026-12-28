@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Жорик — голосовой помощник · Studio Factura</title>
+<meta name="description" content="Как установить голосового помощника «Жорик» на Android: ключ Claude, песни, образы, вызов голосом и SOS (проверочная версия).">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0b0a10;--panel:#16151f;--ink:#f1efe9;--muted:#b0abbd;--line:#2c2a3a;--gold:#f6cf63;--warn:#ff9a7a;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#2a2350,var(--bg) 62%) fixed;color:var(--ink);font:18px/1.6 var(--f-b)}
+.wrap{max-width:860px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px));display:grid;gap:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+.lang{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
+.lang button{border:0;border-radius:999px;padding:7px 14px;font:800 15px var(--f-b);background:none;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1a1406}
+header{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+header img{width:124px;height:124px;border-radius:50%;border:0;box-shadow:0 10px 30px -10px #000c}
+h1{margin:0;font:800 clamp(2rem,6vw,3rem)/1.05 var(--f-d);color:var(--gold)}
+header p{margin:8px 0 0;color:var(--muted)}
+.dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1a1406;font:800 18px var(--f-b);text-decoration:none;padding:14px 22px;border-radius:999px}
+.dl small{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:grid;gap:10px}
+.card h2{margin:0;font:800 1.35rem/1.25 var(--f-d);color:var(--gold)}
+.card p{margin:0}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.can{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.can div{background:#1d1c29;border-radius:14px;padding:14px;display:grid;gap:4px}
+.can b{font-size:1.05rem}.can span{color:var(--muted);font-size:.95rem}
+.warn{border-color:#7a3a2c;background:#1f1412}.warn h2{color:var(--warn)}
+code{background:#24223a;border-radius:6px;padding:1px 6px;font-size:.95em}
+footer{color:var(--muted);text-align:center;font-size:.92rem}
+.phone{width:min(330px,100%);margin:6px auto;border:3px solid #3b3950;border-radius:30px;background:#f4f5f8;color:#1a1c24;padding:12px 10px;display:grid;gap:8px;font-size:13px;line-height:1.3}
+.phone .r{display:flex;align-items:center;gap:6px}.phone .av{width:30px;height:30px;border-radius:50%;background:#e11d2a}.phone .t{font-weight:800;flex:1}.phone .ic{font-size:16px}
+.phone .sw{background:#fff;border-radius:12px;padding:8px}.phone .mid{display:grid;grid-template-columns:62px 1fr;gap:6px;min-height:230px}
+.phone .rail{display:grid;gap:5px;align-content:start}.phone .rail div{background:#fff;border-radius:10px;text-align:center;padding:4px 2px;font-size:10px;font-weight:800}.phone .rail div b{display:block;font-size:17px}.phone .rail .on{background:#e11d2a;color:#fff}
+.phone .chat{display:grid;gap:5px;align-content:start}.phone .chat span{background:#e9ebf1;border-radius:10px;padding:6px 8px}.phone .chat .me{background:#fde7e8;justify-self:end}
+.phone .in{display:flex;gap:5px}.phone .in i{flex:1;background:#fff;border-radius:999px;padding:7px 10px;font-style:normal;color:#646978}.phone .in b{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}.phone .in b.s{background:#e11d2a;color:#fff}
+.phone .k,.phone .chat .k{background:#f6cf63;padding:0;justify-self:start;color:#1a1406;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;font:800 11px var(--f-b);flex:none}
+.keys{display:grid;gap:6px}.keys div{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}.keys .k{background:var(--gold);color:#1a1406;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font:800 14px var(--f-b)}
+.vc{width:100%;border-collapse:collapse}.vc td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}.vc td:first-child{color:var(--gold);font-weight:800;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:520px){header{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><div class="lang" role="group" aria-label="Язык / Kalba"><button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="lt" aria-pressed="false">LT</button></div></div>
+
+<!-- ===================== RU ===================== -->
+<main data-lang="ru" lang="ru">
+<header>
+<img src="/nbn-zerkalo/img/zhora-ramka.png?v=3" alt="Жора">
+<div><h1>Жорик — голосовой помощник</h1><p>Приложение для Android от Жоры и Studio Factura. Проверочная версия для друзей и родных. Все наши программы — в магазине <a href="/forum/">FORUM</a>.</p></div>
+</header>
+<div class="dl"><a class="btn" href="/nbn-zerkalo/zhorik/Zhorik.apk" download><img src="/nbn-zerkalo/img/mastera/ico/zhorik.webp?v=3" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">Скачать Zhorik.apk</a><small>Android 8 и новее · около 24 МБ · сборка 337</small><a class="btn" href="/nbn-zerkalo/zhorik-web/lucy/" style="background:transparent;color:var(--gold);border:2px solid var(--gold)">🍏 Люси для iPhone (песни, задумки, идеи)</a><a class="btn" href="/nbn-zerkalo/zhorik-web/lyalya/" style="background:transparent;color:#ff8fb1;border:2px solid #ff8fb1">💗 Ляля-защитница для iPhone</a></div><p style="margin:10px 0 0;font-size:15px;line-height:1.5">🛡 Телефон пишет «Приложение заблокировано для защиты устройства» (Google Play Защита)? Скачайте семейную версию без приёма SMS — она ставится: <a href="/nbn-zerkalo/zhorik/Zhorik-lite.apk" download>Жорик</a> · <a href="/nbn-zerkalo/zhorik/Lucy-lite.apk" download>Люси</a> · <a href="/nbn-zerkalo/zhorik/LyalyaZashchita-lite.apk" download>Ляля-защитница</a>. В ней всё то же, кроме команд по SMS («найди телефон» с чужого телефона) и особого сигнала родителям о SMS от Ляли.</p>
+<div class="dl" style="margin-top:10px"><a class="btn" href="/nbn-zerkalo/zhorik/LyalyaZashchita.apk" download style="background:#E5536B;color:#fff">🌸 Скачать «Лялю-защитницу»</a><small>Отдельная программа: SOS, сирена со злыми собаками, близкие, тайная фраза. Android 8 и новее · около 15 МБ</small></div>
+<div class="dl" style="margin-top:10px"><a class="btn" href="/nbn-zerkalo/oboi/" style="background:#3B5BDB;color:#fff"><img src="/nbn-zerkalo/img/mastera/ico/imago.webp?v=3" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">Живые обои 4D</a><small>Обои с героями, которые оживают на экране. Отдельная страница</small></div>
+<div class="dl" style="margin-top:10px"><a class="btn" href="/nbn-zerkalo/zhorik/Seif.apk" download style="background:#B8892B;color:#fff">🔐 Скачать «Сейф с семью печатями»</a><small>Отдельная программа: копии документов, пароли и важные записи под семью печатями — код доступа выдаётся после оплаты. Android 8 и новее, 64-битный телефон · около 20 МБ</small></div>
+<div class="dl" style="margin-top:10px"><a class="btn" href="/nbn-zerkalo/zhorik/Nikola.apk" download style="background:#E0792B;color:#fff"><img src="/nbn-zerkalo/img/nikola-icon.webp" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">Скачать игру «Никола на Марсе»</a><small>Игра про добрую машинку Николу: едем по дороге, собираем сердечки, объезжаем камни и конусы. Управление пальцем или джойстиком. Раньше игра была внутри Жорика, теперь она отдельное приложение, чтобы Жорик стал легче. Android 8 и новее · около 7 МБ</small></div>
+<div class="dl" style="margin-top:10px"><a class="btn" href="/nbn-zerkalo/zhorik/Perevod.apk" download style="background:#2F6FDB;color:#fff"><img src="/nbn-zerkalo/img/mastera/ico/interpres.webp?v=4" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">Скачать «Переводчик Жорика»</a><small>Отдельная программа: скажите или напишите — перевод текстом и голосом на 15 языков, разговор вдвоём и синхронный перевод докладчика или кино. Без интернета после первой загрузки языка. Android 8 и новее, 64-битный телефон · около 10 МБ</small></div><div style="display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px;border-radius:18px;background:#ffffff10"><img src="/nbn-zerkalo/img/mashinka/mashinka.webp" alt="Добрая машинка с глазами — Авто-доктор" width="900" height="900" loading="lazy" style="width:110px;height:auto;border-radius:14px;background:#fff;flex:none"><div><b>🚗 Авто-доктор</b> — адаптер ELM327 в разъём OBD, и Иной Разум объяснит каждую ошибку машины и подскажет, что делать. Машину узнаёт сам по VIN.<br><a class="btn" href="/nbn-zerkalo/zhorik/AvtoDoktor.apk" download style="margin-top:8px;display:inline-block">⬇ Скачать Авто-доктор</a></div></div>
+<figure style="margin:10px 0 0;display:grid;gap:8px"><img src="/nbn-zerkalo/img/perevod/sinhron.webp" alt="Дедушка в зале читает синхронный перевод доклада на телефоне" style="width:100%;border-radius:14px"><figcaption style="opacity:.85;font-size:.95em">🌍 «Переводчик Жорика»: голос и текст на 15 языках, разговор вдвоём и синхронный перевод доклада или фильма — крупные субтитры прямо на телефоне.</figcaption></figure>
+<section id="vpn" style="margin-top:18px;background:#10233f;color:#eaf2ff;border:2px solid #4c8dff;border-radius:18px;padding:16px 18px">
+<h3 style="margin:0 0 6px;font-size:1.3em">🛡 Бесплатный VPN — одной кнопкой</h3>
+<p style="margin:0 0 10px">Защищает интернет в кафе, в гостинице и в аэропорту, прячет, где вы находитесь. Мы советуем <b>Proton VPN</b> из Швейцарии: бесплатно, без рекламы и без ограничений по времени. В Жорике есть плитка <b>«🛡 VPN»</b> и голосом: «Жорик, включи VPN».</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a class="btn" href="https://play.google.com/store/apps/details?id=ch.protonvpn.android" target="_blank" rel="noopener" style="background:#4c8dff;color:#fff">🤖 Android</a>
+<a class="btn" href="https://protonvpn.com/download" target="_blank" rel="noopener" style="background:#4c8dff;color:#fff">🍏 iPhone, 💻 компьютер</a>
+</div>
+<p style="margin:10px 0 0;font-size:.9em;opacity:.85">Установите → войдите (можно через Google) → нажмите «Подключить». Studio Factura не связана с Proton и ничего не получает за совет.</p>
+</section>
+<a class="card" href="/nbn-zerkalo/zhorik/roditelyam/" style="text-decoration:none;color:inherit;grid-template-columns:72px 1fr;align-items:center;border-color:#ff8fb1"><img src="/nbn-zerkalo/img/zhorik/lyalya-znachok.webp" alt="" width="72" height="72" style="border-radius:16px"><span><b style="color:#ff8fb1;font-size:1.15rem">🛡️ Для родителей: Ляля-защитница</b><br>Ребёнку страшно — он говорит «Ляля, мне страшно», и вы сразу знаете, где он. Все функции Жорика простыми словами →</span></a>
+<figure class="shch" style="margin:14px auto;max-width:420px;text-align:center"><img src="/nbn-zerkalo/img/shurik/chertezh-1.webp" alt="Шурик — робот-помощник с карандашом сидит над листом бумаги, позади синие чертежи" loading="lazy" width="720" height="1080" style="width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px #0007"><figcaption style="margin-top:8px;opacity:.85">Так придумывался Шурик: сначала чертёж, потом характер. Жорик и Шурик — одна команда.</figcaption></figure>
+
+<section class="card"><h2>Что умеет Жорик</h2>
+<div class="can">
+<div><b>🎙 Вызов голосом</b><span>Скажите «Привет, Жорик» — даже с выключенным экраном. Слово вызова распознаётся прямо на телефоне, без интернета.</span></div>
+<div><b>💬 Разговор с Шуриком или Лялей</b><span>Шурик и Ляля — это Claude, Иной Разум, созданный сотрудниками компании Anthropic. Имена и свой образ им дал Жора. Отвечают голосом, записывают идеи, помогают с текстами. Работают сразу, без ключа; свой ключ — по желанию (см. ниже).</span></div>
+<div><b>🤖 Шурик прямо из Жорика</b><span>Кнопка «🤖 Шурик» или «Жорик, Шурик» — открывается твой главный чат с Шуриком в Claude, со всей памятью и проектами. Ссылку на чат вставляешь один раз. «Назад» — и снова в Жорике. «Жорик, Ляля» — новый чат.</span></div>
+<div><b>📞 Звонки голосом</b><span>«Жорик, набери Лизу», «позвони маме» — Жорик найдёт человека в контактах и позвонит. Если похожих несколько, спросит: «первый, второй?». Кнопка «📞 Позвонить» — телефонная книга.</span></div>
+<div><b>📻 Радио голосом в дороге</b><span>«Жорик, включи радио Мелодия» — Мелодия FM (Эфир, International, Disco, Romantic) и LRT Opus через официальные плееры станций; «следующая станция» — переключить. Свои станции — в «⭐ Мой плейлист». Видео нет специально, чтобы не отвлекаться за рулём.</span></div>
+<div><b>🚗 Мысли в дороге — в проект</b><span>Идея пришла за рулём, дома или на прогулке? Просто скажите её Жорику — он запишет. Приехав на работу, нажмите ⇪ и отправьте весь разговор в Claude, прямо в свой проект: ни одна мысль не потеряется.</span></div>
+<div><b>🎵 Песни Жоры</b><span>Больше двухсот песен из Suno. Кнопка 🎵 — Рабочий, Избранное и Корзина; песни играют прямо в Жорике, с большой панелью плеера внизу (подробно — раздел 6).</span></div>
+<div>
+<b>💎 Задумки для камешков и деревьев</b>
+<span>«Жорик, сделай задумку для камешка моей собаки» — спросит имя, породу и камень, задумка появится в чате и скопируется одним нажатием. Так же для деревьев памяти.</span>
+</div>
+<div>
+<b>🎶 Музыка голосом и свой плейлист</b>
+<span>«Жорик, включи…» — песни Жоры и музыка телефона; если вариантов несколько — «первый», «второй». «Потише», «погромче», «пауза», «дальше». Свои ссылки YouTube, Spotify и файлы — в «⭐ Мой плейлист»; ненужные варианты — в корзину и обратно.</span>
+</div>
+<div><b>🖼 Образы</b><span>Нажмите на портрет — выберите образ Жоры или поставьте своё фото.</span></div>
+<div><b>🔦 Встряхнул — фонарик</b><span>Резко дёрните телефоном — включится фонарик, ещё раз — выключится.</span></div>
+<div><b>📷 Повернул — камера</b><span>Резко поверните телефон — откроется камера; повернёте ещё раз — фронтальная, для селфи.</span></div>
+<div><b>🆘 Защита и SOS</b><span>Тайная фраза и голосовой SOS шлют близким SMS с местом. Пока в проверке — см. «Честно».</span></div>
+<div><b>📻 Рация Zello — когда нет связи</b><span>Землетрясение, наводнение, потерялись в лесу или горах: мобильной сети нет, но спасатели поставили спутниковую антенну или подняли дрон с Wi‑Fi. Подключитесь к их Wi‑Fi и скажите «Жорик, рация» — откроется бесплатная рация Zello на канале семьи: говорите голосом, где вы и какая нужна помощь.</span></div>
+<div><b>📘 Как вести себя в экстренной ситуации</b><span><a href="/self-defense/">Что делать и чего не делать: нападение, пожар, вода и лёд, лес, ДТП, первая помощь →</a></span></div>
+<div><b>🫶 Береги себя и своих детей</b><span><a href="/take-care/">Бар и напитки, «работа мечты», дети и чужие взрослые, безопасное такси →</a></span></div>
+<div><b>🌊 Безопасность на воде</b><span><a href="/water-safety/">Истории Жоры и правила: алкоголь и вода, лодки, дети, как помочь тонущему →</a></span></div>
+</div>
+</section>
+
+<section class="card"><h2>1. Установка</h2>
+<ol>
+<li>Нажмите «Скачать Zhorik.apk» на телефоне и откройте скачанный файл.</li>
+<li>Телефон спросит про «неизвестные источники» — разрешите установку для браузера или «Файлов».</li>
+<li>Если Play Protect скажет «приложение не проверено» — нажмите «Подробнее» → «Всё равно установить». Так бывает со всеми приложениями не из Google Play.</li>
+<li>Обновления ставятся поверх: скачайте новый файл — всё сохранится. С сборки 116 Жорик обновляется сам: по Wi‑Fi (или по мобильной связи, если включить, — кроме роуминга) скачает новую версию и покажет уведомление «Обновить» — одно нажатие. Выключить можно в Настройках.</li>
+</ol>
+</section>
+
+<section class="card"><h2>🎧 Как удобнее разговаривать</h2>
+<p><b>В машине — только один наушник.</b> Второй выньте из уха, чтобы слышать дорогу, сирены и всё вокруг: этого требуют правила безопасности. Два наушника за рулём надевать нельзя.</p>
+<p>Через громкую связь и динамики машины бывает эхо — помощник слышит сам себя. Через наушник всё работает очень хорошо.</p>
+<p><b>На улице, пешком</b> — можно два наушника, но громкость такая, чтобы слышать машины.</p>
+</section>
+
+<section class="card"><h2>2. Свой ключ Claude — по желанию</h2>
+<p><b>Жорик отвечает сразу, без всякого ключа</b> — через сайт Studio Factura, быстрой моделью Haiku, с дневным лимитом вопросов. Свой ключ нужен, только если вы много работаете с Жориком (стихи, тексты, проекты): тогда он отвечает напрямую, без лимита, более умной моделью Sonnet. Ключ платный: вы платите только за свои разговоры.</p>
+<ol>
+<li>Откройте <b>console.anthropic.com</b> и зарегистрируйтесь.</li>
+<li>В разделе <b>Billing</b> пополните баланс на небольшую сумму.</li>
+<li>В разделе <b>API Keys</b> нажмите «Create Key» и скопируйте ключ (начинается с <code>sk-ant-</code>).</li>
+<li>В Жорике: ⚙ Настройки → вставьте ключ → «Проверить ключ» → «Сохранить».</li>
+</ol>
+<p>Никому не передавайте свой ключ: по нему платят с вашего счёта. Песни и образы работают и без ключа.</p>
+</section>
+
+<section class="card"><h2>3. Вызов голосом</h2>
+<ol>
+<li>На главном экране включите «Вызов голосом «Привет, Жорик»» и разрешите микрофон.</li>
+<li>Первый раз Жорик скачает модель русской речи (около 45 МБ) — лучше по Wi‑Fi.</li>
+<li>В настройках нажмите кнопку про батарею, чтобы телефон не усыплял Жорика.</li>
+</ol>
+</section>
+
+<section class="card"><h2>4. Защита и SOS (по желанию)</h2>
+<ol>
+<li>⚙ Настройки → «🆘 Защита и SOS»: тайная фраза (3–6 обычных слов) и номера близких с кодом страны.</li>
+<li>Разрешите SMS, звонки и место. Если SMS не разрешается: Настройки телефона → Приложения → Жорик → ⋮ → «Разрешить ограниченные настройки», потом снова разрешите SMS.</li>
+<li>Обязательно проверьте: «Отправить тестовое SMS» и «Проверить тайную фразу». Предупредите близких.</li>
+<li>Рация на случай, когда нет связи: заранее установите бесплатный <a href="https://zello.com/">Zello</a>, создайте канал семьи и вступите в него всей семьёй. В «Защита и SOS» → «Рация Zello» впишите название канала (и ссылку «Поделиться каналом» из Zello). Zello работает через любой интернет, в том числе Wi‑Fi спасателей; без интернета не работает.</li>
+</ol>
+</section>
+
+<section class="card" id="chto-gde"><h2>5. Что где на экране</h2>
+<p>Так выглядит главный экран. Цифры на схеме — пояснения ниже.</p>
+<div class="phone" aria-label="Схема главного экрана Жорика">
+<div class="r"><span class="k">1</span><span class="av"></span><span class="t">Жорик</span><span class="k">2</span><span class="ic">⇪ ⚙</span></div>
+<div class="sw"><div class="r"><span class="k">3</span><b>Вызов голосом</b></div><div class="r" style="margin-top:4px"><span class="k">4</span>🔊 ───●──── 60%</div></div>
+<div class="mid"><div class="rail"><span class="k">5</span><div class="on"><b>🎵</b>Музыка</div><div><b>⭐</b>Избранное</div><div><b>🎻</b>Цыг. радио</div><div><b>📺</b>Цыг. канал</div><div><b>📻</b>Рация</div><div><b>⇄</b></div></div>
+<div class="chat"><span class="k">6</span><span class="me">Жорик, включи избранное</span><span>Включаю избранное: 12 песен.</span></div></div>
+<div class="in"><span class="k">7</span><i>Скажите или напишите…</i><b>🎤</b><b class="s">➤</b></div>
+</div>
+<div class="keys">
+<div><span class="k">1</span><span><b>Портрет Жоры</b> — нажмите, чтобы выбрать образ или поставить своё фото. Рядом имя и лампочка: горит — Жорик слушает.</span></div>
+<div><span class="k">2</span><span><b>⇪ Поделиться</b> — отправить весь разговор в Claude, в мессенджер или почту. <b>⚙ Настройки</b> — свой ключ, голос, SOS, канал рации.</span></div>
+<div><span class="k">3</span><span><b>Вызов голосом</b> — включите, и Жорик откликается на «Привет, Жорик» даже с погасшим экраном.</span></div>
+<div><span class="k">4</span><span><b>Громкость</b>: 🔊 — выключить или включить звук, ползунок — тише или громче.</span></div>
+<div><span class="k">5</span><span><b>Большие кнопки сбоку</b>: 🎵 Музыка — все песни; ⭐ Избранное — сразу играет всё любимое подряд; 🎻 Цыганское радио — эфир в Zello; 📺 Цыганский канал — видео на сайте; 📻 Рация — канал семьи в Zello. <b>Удержите кнопку и перетащите</b> — поставьте в удобное место, порядок запомнится. <b>⇄</b> — перенести всю колонку направо или налево.</span></div>
+<div><span class="k">6</span><span><b>Разговор</b> — ваши слова и ответы Жорика. Всё сохраняется.</span></div>
+<div><span class="k">7</span><span><b>Поле</b> — напишите вопрос; <b>🎤</b> — сказать голосом; <b>➤</b> — отправить.</span></div>
+</div>
+</section>
+
+<section class="card" id="pesni"><h2>6. Мои песни: Рабочий, Избранное, Корзина</h2>
+<p>Кнопка <b>🎵 Музыка</b> открывает ваш плейлист. Он создан не только слушать, но и разбирать: оставлять лучшее, убирать лишнее.</p>
+<ul>
+<li><b>🛠 Рабочий</b> — новые песни и варианты. Послушали: нравится — <b>⭐ В избранное</b>, не нравится — <b>🗑 Удалить</b>.</li>
+<li><b>⭐ Избранное</b> — песни для души. Большая кнопка <b>«▶ Слушать всё избранное подряд»</b> — включил и отдыхаешь.</li>
+<li><b>🗑 Корзина</b> — удалённое. Передумали — <b>↩ Вернуть</b>.</li>
+<li><b>▶ Слушать</b> у каждой песни — играет прямо в Жорике. Внизу появляется <b>большая панель плеера</b>: ⏸ пауза, ⏭ дальше, 🔉 🔊 громкость, ⏹ стоп, «Открыть в Suno».</li>
+<li><b>🔗 Ссылки и файлы</b> — свои ссылки YouTube, Spotify и файлы с телефона. <b>➕ Добавить</b> — новая ссылка. Можно и через «Поделиться» в YouTube или Spotify → Жорик.</li>
+<li><b>Поиск</b> — начните писать название, список сразу сузится.</li>
+</ul>
+</section>
+
+<section class="card" id="golosom"><h2>7. Шпаргалка: что сказать Жорику</h2>
+<p>Сначала «Привет, Жорик» (или просто «Жорик, …»), потом команда. За рулём ничего нажимать не нужно.</p>
+<table class="vc">
+<tr><td>Музыка</td><td>«включи избранное» · «включи рабочий» · «включи Беги, Макс, беги» · «первый», «второй» — выбрать вариант</td></tr>
+<tr><td>Плеер</td><td>«пауза» · «продолжи» · «дальше» · «потише» · «погромче» · «стоп»</td></tr>
+<tr><td>Радио</td><td>«включи радио Мелодия» · «следующая станция»</td></tr>
+<tr><td>Цыганам</td><td>«цыганское радио» · «цыганский канал» · «Вселенная цыган»</td></tr>
+<tr><td>Рация</td><td>«рация» — откроет Zello на канале семьи</td></tr>
+<tr><td>Идеи</td><td>просто скажите мысль — Жорик запишет; потом ⇪ отправит всё в Claude</td></tr>
+<tr><td>Задумки</td><td>«сделай задумку для камешка моей собаки» · «задумка для дерева памяти»</td></tr>
+<tr><td>Ночью</td><td>«спокойной ночи» — Жорик тоже пойдёт отдыхать</td></tr>
+</table>
+</section>
+
+<section class="card warn"><h2>Честно о проверочной версии</h2>
+<ul>
+<li><b>SOS ещё проверяется.</b> Не полагайтесь на него как на единственную помощь. В опасности звоните <b>112</b>. Приложение само не может позвонить или написать в 112.</li>
+<li><b>Микрофон.</b> Когда включён «Вызов голосом», Жорик слушает постоянно; слово вызова распознаётся на телефоне. Выключить — одним переключателем.</li>
+<li><b>Ответы Claude</b> — это Иной Разум: он может ошибаться. Важное проверяйте.</li>
+<li><b>Это приложение — для Android.</b> Для iPhone есть <a href="/nbn-zerkalo/zhorik-web/lyalya/" style="color:#ff8fb1;font-weight:800">Ляля-защитница в браузере →</a> а песни, задумки и идеи — в <a href="/nbn-zerkalo/zhorik-web/lucy/" style="color:var(--gold);font-weight:800">Люси в браузере →</a>. Обе ставятся на экран «Домой».</li>
+</ul>
+</section>
+
+<footer>Отвечает Иной Разум (Claude) — <a href="/nbn-zerkalo/transparency/" style="color:var(--gold)">как мы его используем</a> · <a href="/nbn-zerkalo/zhorik/privacy/" style="color:var(--gold)">конфиденциальность</a><br>Вопросы и замечания: partners@studiofactura.com · <a href="/nbn-zerkalo/" style="color:var(--gold)">studiofactura.com</a></footer>
+</main>
+
+<!-- ===================== LT ===================== -->
+<main data-lang="lt" lang="lt" hidden>
+<header>
+<img src="/nbn-zerkalo/img/zhora-ramka.png?v=3" alt="Žora">
+<div><h1>Žorikas — balso padėjėjas</h1><p>Android programėlė nuo Žoros ir Studio Factura. Bandomoji versija draugams ir artimiesiems.</p></div>
+</header>
+<div class="dl"><a class="btn" href="/nbn-zerkalo/zhorik/Zhorik.apk" download><img src="/nbn-zerkalo/img/mastera/ico/zhorik.webp?v=3" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:8px">Atsisiųsti Zhorik.apk</a><small>Android 8 ir naujesni · apie 16 MB · versija 121</small></div>
+<figure class="shch" style="margin:14px auto;max-width:420px;text-align:center"><img src="/nbn-zerkalo/img/shurik/chertezh-1.webp" alt="Šurikas — robotas padėjėjas su pieštuku sėdi prie popieriaus lapo, už jo mėlyni brėžiniai" loading="lazy" width="720" height="1080" style="width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px #0007"><figcaption style="margin-top:8px;opacity:.85">Taip gimė Šurikas: pirma brėžinys, paskui charakteris. Žorikas ir Šurikas — viena komanda.</figcaption></figure>
+
+<section class="card"><h2>Ką moka Žorikas</h2>
+<div class="can">
+<div><b>🎙 Iškvietimas balsu</b><span>Pasakykite „Привет, Жорик“ — net užgesus ekranui. Iškvietimo žodis atpažįstamas pačiame telefone, be interneto.</span></div>
+<div><b>💬 Pokalbis su Claude</b><span>Atsako balsu, užrašo idėjas, padeda su tekstais. Veikia iš karto, be rakto; savas raktas — pagal norą (žr. žemiau).</span></div>
+<div><b>🚗 Mintys kelyje — į projektą</b><span>Idėja kilo vairuojant, namie ar pasivaikščiojant? Tiesiog pasakykite ją Žorikui — jis užrašys. Atvykę į darbą paspauskite ⇪ ir nusiųskite visą pokalbį į Claude, tiesiai į savo projektą: nė viena mintis nepasimes.</span></div>
+<div><b>🎵 Žoros dainos</b><span>Daugiau nei du šimtai dainų iš Suno. Mygtukas 🎵 — paieška, versijos pasirinkimas; daina atsidaro Suno svetainėje.</span></div>
+<div><b>🖼 Įvaizdžiai</b><span>Paspauskite portretą — pasirinkite Žoros įvaizdį arba įdėkite savo nuotrauką.</span></div>
+<div><b>🆘 Apsauga ir SOS</b><span>Slapta frazė ir balso SOS siunčia artimiesiems SMS su vieta. Kol kas bandoma — žr. „Atvirai“.</span></div>
+<div><b>📻 Zello racija — kai nėra ryšio</b><span>Žemės drebėjimas, potvynis, pasiklydote miške ar kalnuose: mobiliojo ryšio nėra, bet gelbėtojai pastatė palydovinę anteną arba pakėlė droną su Wi‑Fi. Prisijunkite prie jų Wi‑Fi ir sakykite „Жорик, рация“ — atsidarys nemokama Zello racija šeimos kanale: balsu pasakykite, kur esate ir kokios pagalbos reikia.</span></div>
+<div><b>📘 Kaip elgtis ekstremalioje situacijoje</b><span><a href="/self-defense/">Ką daryti ir ko nedaryti: užpuolimas, gaisras, vanduo ir ledas, miškas, eismo įvykis, pirmoji pagalba (rusų k.) →</a></span></div>
+</div>
+</section>
+
+<section class="card"><h2>1. Įdiegimas</h2>
+<ol>
+<li>Telefone paspauskite „Atsisiųsti Zhorik.apk“ ir atidarykite atsisiųstą failą.</li>
+<li>Telefonas paklaus apie „nežinomus šaltinius“ — leiskite diegti naršyklei arba „Failams“.</li>
+<li>Jei Play Protect parašys „programa nepatikrinta“ — paspauskite „Daugiau“ → „Vis tiek įdiegti“. Taip būna su visomis programomis ne iš Google Play.</li>
+<li>Atnaujinimai diegiami ant viršaus: atsisiųskite naują failą — viskas išliks.</li>
+</ol>
+</section>
+
+<section class="card"><h2>2. Savas Claude raktas — pagal norą</h2>
+<p><b>Žorikas atsako iš karto, be jokio rakto</b> — per Studio Factura svetainę, greitu Haiku modeliu, su dienos klausimų limitu. Savo rakto reikia tik tada, jei daug dirbate su Žoriku (eilėraščiai, tekstai, projektai): tada jis atsako tiesiogiai, be limito, protingesniu Sonnet modeliu. Raktas mokamas: mokate tik už savo pokalbius.</p>
+<ol>
+<li>Atidarykite <b>console.anthropic.com</b> ir užsiregistruokite.</li>
+<li>Skiltyje <b>Billing</b> papildykite balansą nedidele suma.</li>
+<li>Skiltyje <b>API Keys</b> paspauskite „Create Key“ ir nukopijuokite raktą (prasideda <code>sk-ant-</code>).</li>
+<li>Žorike: ⚙ Nustatymai → įklijuokite raktą → „Проверить ключ“ → „Сохранить“.</li>
+</ol>
+<p>Niekam neduokite savo rakto: pagal jį mokama iš jūsų sąskaitos. Dainos ir įvaizdžiai veikia ir be rakto.</p>
+</section>
+
+<section class="card"><h2>3. Iškvietimas balsu</h2>
+<ol>
+<li>Pagrindiniame ekrane įjunkite „Вызов голосом «Привет, Жорик»“ ir leiskite mikrofoną.</li>
+<li>Pirmą kartą Žorikas atsisiųs rusų kalbos modelį (apie 45 MB) — geriau per Wi‑Fi.</li>
+<li>Nustatymuose paspauskite mygtuką apie bateriją, kad telefonas neužmigdytų Žoriko.</li>
+</ol>
+<p>Programėlės meniu kol kas rusų kalba.</p>
+</section>
+
+<section class="card"><h2>4. Apsauga ir SOS (pagal norą)</h2>
+<ol>
+<li>⚙ Nustatymai → „🆘 Защита и SOS“: slapta frazė (3–6 įprasti žodžiai) ir artimųjų numeriai su šalies kodu.</li>
+<li>Leiskite SMS, skambučius ir vietą. Jei SMS neleidžiama: telefono Nustatymai → Programos → Žorikas → ⋮ → „Leisti ribotus nustatymus“, tada vėl leiskite SMS.</li>
+<li>Būtinai patikrinkite: „Отправить тестовое SMS“ ir „Проверить тайную фразу“. Įspėkite artimuosius.</li>
+<li>Racija, kai nėra ryšio: iš anksto įdiekite nemokamą <a href="https://zello.com/">Zello</a>, sukurkite šeimos kanalą ir prisijunkite prie jo visa šeima. „Защита и SOS“ → „Рация Zello“ įrašykite kanalo pavadinimą (ir nuorodą „Bendrinti kanalą“ iš Zello). Zello veikia per bet kokį internetą, ir per gelbėtojų Wi‑Fi; be interneto neveikia.</li>
+</ol>
+</section>
+
+<section class="card" id="kas-kur"><h2>5. Kas kur ekrane</h2>
+<p>Taip atrodo pagrindinis ekranas. Skaičiai schemoje paaiškinti žemiau.</p>
+<div class="phone" aria-label="Žoriko pagrindinio ekrano schema">
+<div class="r"><span class="k">1</span><span class="av"></span><span class="t">Žorikas</span><span class="k">2</span><span class="ic">⇪ ⚙</span></div>
+<div class="sw"><div class="r"><span class="k">3</span><b>Iškvietimas balsu</b></div><div class="r" style="margin-top:4px"><span class="k">4</span>🔊 ───●──── 60%</div></div>
+<div class="mid"><div class="rail"><span class="k">5</span><div class="on"><b>🎵</b>Muzika</div><div><b>⭐</b>Mėgstamos</div><div><b>🎻</b>Čig. radijas</div><div><b>📺</b>Čig. kanalas</div><div><b>📻</b>Racija</div><div><b>⇄</b></div></div>
+<div class="chat"><span class="k">6</span><span class="me">Žorikai, įjunk mėgstamas</span><span>Įjungiu mėgstamas: 12 dainų.</span></div></div>
+<div class="in"><span class="k">7</span><i>Pasakykite ar parašykite…</i><b>🎤</b><b class="s">➤</b></div>
+</div>
+<div class="keys">
+<div><span class="k">1</span><span><b>Žoros portretas</b> — paspauskite ir pasirinkite įvaizdį arba savo nuotrauką. Šalia vardas ir lemputė: šviečia — Žorikas klauso.</span></div>
+<div><span class="k">2</span><span><b>⇪ Dalintis</b> — nusiųsti visą pokalbį į Claude, žinutę ar paštą. <b>⚙ Nustatymai</b> — raktas, balsas, SOS, racijos kanalas.</span></div>
+<div><span class="k">3</span><span><b>Iškvietimas balsu</b> — įjunkite, ir Žorikas atsilieps į «Привет, Жорик» net užgesus ekranui.</span></div>
+<div><span class="k">4</span><span><b>Garsumas</b>: 🔊 — išjungti ar įjungti garsą, slankiklis — tyliau ar garsiau.</span></div>
+<div><span class="k">5</span><span><b>Dideli mygtukai šone</b>: 🎵 Muzika — visos dainos; ⭐ Mėgstamos — iškart groja visas mėgstamas iš eilės; 🎻 Čigonų radijas — eteris Zello; 📺 Čigonų kanalas — vaizdo įrašai svetainėje; 📻 Racija — šeimos kanalas Zello. <b>Palaikykite ir nutempkite</b> mygtuką į patogią vietą — tvarka išsisaugos. <b>⇄</b> — perkelti stulpelį į dešinę ar kairę.</span></div>
+<div><span class="k">6</span><span><b>Pokalbis</b> — jūsų žodžiai ir Žoriko atsakymai. Viskas išsaugoma.</span></div>
+<div><span class="k">7</span><span><b>Laukelis</b> — parašykite klausimą; <b>🎤</b> — pasakyti balsu; <b>➤</b> — siųsti.</span></div>
+</div>
+</section>
+
+<section class="card" id="dainos"><h2>6. Mano dainos: Darbinis, Mėgstamos, Šiukšliadėžė</h2>
+<ul>
+<li><b>🛠 Darbinis</b> — naujos dainos ir variantai. Patinka — <b>⭐ Į mėgstamas</b>, nepatinka — <b>🗑 Ištrinti</b>.</li>
+<li><b>⭐ Mėgstamos</b> — dainos sielai. Didelis mygtukas <b>„▶ Klausyti visų mėgstamų iš eilės“</b>.</li>
+<li><b>🗑 Šiukšliadėžė</b> — ištrintos. Persigalvojote — <b>↩ Grąžinti</b>.</li>
+<li><b>▶ Klausyti</b> — groja pačiame Žorike; apačioje <b>didelis grotuvo skydelis</b>: ⏸ ⏭ 🔉 🔊 ⏹ ir „Atidaryti Suno“.</li>
+<li><b>🔗 Nuorodos ir failai</b> — savos YouTube, Spotify nuorodos ir failai iš telefono.</li>
+</ul>
+</section>
+
+<section class="card" id="balsu"><h2>7. Ką pasakyti Žorikui</h2>
+<p>Komandos kol kas veikia rusų kalba — žr. rusišką puslapio versiją. Pavyzdžiui: «включи избранное», «пауза», «дальше», «цыганское радио», «рация».</p>
+</section>
+
+<section class="card warn"><h2>Atvirai apie bandomąją versiją</h2>
+<ul>
+<li><b>SOS dar tikrinamas.</b> Nepasikliaukite juo kaip vienintele pagalba. Pavojuje skambinkite <b>112</b>. Programėlė pati negali paskambinti ar parašyti į 112.</li>
+<li><b>Mikrofonas.</b> Kai įjungtas iškvietimas balsu, Žorikas klausosi nuolat; iškvietimo žodis atpažįstamas telefone. Išjungti — vienu jungikliu.</li>
+<li><b>Claude atsakymai</b> — tai dirbtinis intelektas: jis gali klysti. Svarbius dalykus tikrinkite.</li>
+<li><b>Tik Android.</b> iPhone kol kas nėra.</li>
+</ul>
+</section>
+
+<footer>Atsako dirbtinis protas (Claude) — <a href="/nbn-zerkalo/transparency/" style="color:var(--gold)">kaip jį naudojame</a> · <a href="/nbn-zerkalo/zhorik/privacy/" style="color:var(--gold)">privatumas</a><br>Klausimai ir pastabos: partners@studiofactura.com · <a href="/nbn-zerkalo/" style="color:var(--gold)">studiofactura.com</a></footer>
+</main>
+</div>
+<script>
+(function(){const bs=document.querySelectorAll('.lang button'),ms=document.querySelectorAll('main[data-lang]');
+function set(l){ms.forEach(m=>m.hidden=m.dataset.lang!==l);bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.documentElement.lang=l;try{localStorage.setItem('zh-guide-lang',l)}catch(e){}}
+bs.forEach(b=>b.onclick=()=>set(b.dataset.l));
+let l=null;try{l=localStorage.getItem('zh-guide-lang')}catch(e){}if(!l&&/^lt/i.test(navigator.language||''))l='lt';if(location.hash==='#lt')l='lt';if(l)set(l)})();
+</script>
+<script src="/nbn-zerkalo/sf-shurik-chat.js?v=6" defer></script><script src="/nbn-zerkalo/sf-share.js?v=3" defer></script><script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-apps.js" data-app="zhorik" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<p style="text-align:center;margin:18px 16px"><a href="/nbn-zerkalo/chto-umeyut/" style="color:#e0b35a;font-weight:800">Что умеют Жорик, Ляля и Шурик — подробно →</a></p>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

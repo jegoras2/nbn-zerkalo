@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пазлы — Studio Factura</title>
+<meta name="description" content="Преврати любую картинку в пазл: загрузи фото, выбери картинку с сайта или сделай камешек любимого питомца — и собери его из настоящих фигурных кусочков.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0e0b14;--panel:#191422;--ink:#f2eefa;--muted:#b3a9c4;--line:#2e2640;--gold:#f6cb5c;--pink:#ff7aa8;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#2c1d46,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:8px;justify-items:center}
+h1{margin:0;font:800 clamp(2.2rem,7vw,3.8rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cb5c,#ff7aa8,#8fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;max-width:60ch;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px;display:grid;gap:12px;min-width:0}
+.panel h2{margin:0;font:800 1.25rem var(--f-d)}
+.tabs,.row{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{justify-content:center}
+button,.btn{border:2px solid #f6cb5c77;background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font:800 15px var(--f-b);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.go{background:var(--gold);color:#1a1206;border-color:var(--gold);font-size:17px;padding:12px 24px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.gal button{padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1;border-width:3px;border-color:transparent;background:#000}
+.gal button[aria-pressed=true]{border-color:var(--gold)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+label{font-weight:800;font-size:15px;display:grid;gap:4px}
+input[type=text]{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0b0910;color:var(--ink);padding:0 12px;font:700 16px var(--f-b);width:100%}
+.sw{display:flex;gap:6px;flex-wrap:wrap}.sw button{width:36px;height:36px;padding:0;border-radius:50%;border:3px solid transparent}.sw button[aria-pressed=true]{border-color:#fff}
+.prev{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prev canvas,.prev img{max-width:200px;max-height:150px;border-radius:12px;border:1px solid var(--line);background:#000}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.stat{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-weight:800}
+#area{position:relative;width:100%;border-radius:20px;background:repeating-linear-gradient(45deg,#15111d 0 14px,#17121f 14px 28px);border:1px solid var(--line);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#frame{position:absolute;border:2px dashed #f6cb5c88;border-radius:4px;background:#0006}
+#ghost{position:absolute;opacity:0;transition:opacity .3s;pointer-events:none}
+#area canvas.pc{position:absolute;cursor:grab;filter:drop-shadow(0 3px 4px #0009)}
+#area canvas.pc.drag{cursor:grabbing;filter:drop-shadow(0 10px 12px #000b)}
+#area canvas.pc.ok{filter:none;cursor:default}
+.win{text-align:center;border:2px solid var(--gold);border-radius:20px;padding:18px;background:#f6cb5c14;display:grid;gap:6px}
+.win b{font:800 1.6rem var(--f-d)}
+footer{color:var(--muted);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/memory-stones/">🪨 Камешки питомцев</a></nav>
+<header>
+<h1><img src="/nbn-zerkalo/img/pazly-kusochek.webp" alt="" width="64" height="49" style="vertical-align:middle;margin-right:10px">Пазлы</h1>
+<p>Преврати любую картинку в пазл из настоящих фигурных кусочков — и собери его! Можно взять своё фото, картинку с нашего сайта или сделать камешек любимого питомца.</p>
+</header>
+
+<section class="panel" id="setup">
+<h2>1. Выбери картинку</h2>
+<div class="tabs" id="src">
+<button type="button" data-s="gal" aria-pressed="true">🖼 С сайта</button>
+<button type="button" data-s="up" aria-pressed="false">📷 Своё фото</button>
+<button type="button" data-s="st" aria-pressed="false">🪨 Камешек питомца</button>
+</div>
+<div id="s-gal" class="gal"></div>
+<div id="s-up" hidden><label>Выбери фото на своём устройстве<input type="file" id="file" accept="image/*"></label><p class="hint">Фото никуда не отправляется — пазл собирается прямо в твоём браузере.</p></div>
+<div id="s-st" hidden style="display:grid;gap:10px">
+<label>Имя питомца<input type="text" id="sn" maxlength="18" placeholder="Например, Банджи"></label>
+<div><b style="font-size:15px">Цвет камешка</b><div class="sw" id="sc"></div></div>
+<label>Фото питомца (можно без него)<input type="file" id="sf" accept="image/*"></label>
+<p class="hint">Камешек памяти — тёплый знак для друга, который всегда с тобой. Собери его пазлом.</p>
+</div>
+<div class="prev" id="prev"></div>
+<h2>2. Сколько кусочков?</h2>
+<div class="row" id="lvl"></div>
+<div class="row"><button type="button" class="go" id="go">🧩 Собрать пазл</button><button type="button" id="pr">🖨 Распечатать и вырезать</button></div>
+</section>
+
+<section class="panel" id="play" hidden>
+<div class="stat"><span id="tm">⏱ 0:00</span><span id="cn">🧩 0 / 0</span><button type="button" id="gh">👀 Подсказка</button><button type="button" id="mix">🔀 Перемешать</button><button type="button" id="new">↩ Другая картинка</button></div>
+<p class="hint" style="text-align:center">Перетаскивай кусочки в рамку. Когда кусочек близко к своему месту — он защёлкнется сам.</p>
+<div id="area"><div id="frame"></div><img id="ghost" alt=""></div>
+<div class="win" id="win" hidden><b>🎉 Ура! Пазл собран!</b><span id="wt"></span><div class="row" style="justify-content:center"><button type="button" class="go" id="again">Ещё раз, посложнее</button></div></div>
+</section>
+<footer>© 2026 Studio Factura · Пазлы</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const GAL=[["/nbn-zerkalo/img/masya-domik.webp","Масяня в домике"],["/nbn-zerkalo/img/knights/ring.webp","Шахматный ринг"],["/nbn-zerkalo/img/3d/earth-fairy.webp","Земля"],["/nbn-zerkalo/img/universe/svoi.webp","Вселенная"],["/nbn-zerkalo/img/istorii/lezhanka-1.webp","Лежанка"],["/nbn-zerkalo/img/istorii/zhora-chikita.webp","Жора и Чикита"],["/nbn-zerkalo/img/mastera/puppets.webp","Куклы"],["/nbn-zerkalo/img/mastera/toy-faces.webp","Игрушки"],["/nbn-zerkalo/img/mastera/olga-goats.webp","Дамы на козочках"],["/nbn-zerkalo/img/mastera/olga-sheep.webp","Барашек"],["/nbn-zerkalo/img/mastera/vladas-house.webp","Домик"],["/nbn-zerkalo/img/shurik.webp","Шурик"],["/nbn-zerkalo/img/univ/kameshki-512.webp","Камешки"],["/nbn-zerkalo/img/univ/sport-512.webp","Спорт"],["/nbn-zerkalo/img/univ/finansy-512.webp","Финансы"],["/nbn-zerkalo/img/univ/vezhlivost-512.webp","Вежливость"]];
+const LV=[[3,"9 — малышам"],[4,"16"],[5,"25"],[6,"36"],[8,"64 — для мастеров"]];
+const SC=["#c9b8a6","#b9a99a","#d3c2ae","#a99c90","#c4b4c9","#9fb3a3","#c7a98f","#a7b6c9","#d9b98b","#c99a9a"];
+let img=null,lvl=4,src="gal",stCol=SC[0],stPhoto=null;
+const ld=(u)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+function setImg(i){img=i;const p=$("prev");p.replaceChildren();if(!i)return;const c=document.createElement("canvas");const s=Math.min(200/i.width,150/i.height);c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);p.append(c,Object.assign(document.createElement("span"),{className:"hint",textContent:"Картинка готова! Выбери, сколько кусочков, и жми «Собрать пазл»."}))}
+// источники
+$("src").querySelectorAll("button").forEach(b=>b.onclick=()=>{src=b.dataset.s;$("src").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));["gal","up","st"].forEach(k=>$("s-"+k).hidden=k!==src);if(src==="st")makeStone();else setImg(null)});
+GAL.forEach(([u,n],i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=`<img src="${u}" alt="${n}" loading="lazy">`;b.onclick=async()=>{$("s-gal").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));setImg(await ld(u))};$("s-gal").append(b)});
+const readFile=(f)=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ld(r.result).then(ok);r.readAsDataURL(f)});
+$("file").onchange=async e=>{const f=e.target.files[0];if(f)setImg(await readFile(f))};
+SC.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.style.background=c;b.setAttribute("aria-label","Цвет "+(i+1));b.setAttribute("aria-pressed",i===0);b.onclick=()=>{stCol=c;$("sc").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));makeStone()};$("sc").append(b)});
+$("sn").oninput=()=>makeStone();
+$("sf").onchange=async e=>{const f=e.target.files[0];stPhoto=f?await readFile(f):null;makeStone()};
+function shade(h,k){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.max(0,Math.min(255,r*k));g=Math.max(0,Math.min(255,g*k));b=Math.max(0,Math.min(255,b*k));return`rgb(${r|0},${g|0},${b|0})`}
+async function makeStone(){const W=1000,H=750,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#bfe0a8");g.addColorStop(.55,"#8cc070");g.addColorStop(1,"#5f9a4c");x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let i=0;i<260;i++){x.strokeStyle=`rgba(40,${90+Math.random()*60|0},30,${.25+Math.random()*.3})`;x.lineWidth=2;const px=Math.random()*W,py=H*.35+Math.random()*H*.65;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+3,py-12,px+(Math.random()*10-5),py-18-Math.random()*16);x.stroke()}
+ const fl=["🌼","🌸","🍀","🌷"];x.font="44px serif";for(let i=0;i<9;i++)x.fillText(fl[i%4],Math.random()*W,H*.45+Math.random()*H*.5);
+ const cx=W/2,cy=H*.55,rx=340,ry=250;x.save();x.fillStyle="#0004";x.beginPath();x.ellipse(cx+20,cy+ry*.9,rx*.95,60,0,0,7);x.fill();x.restore();
+ x.beginPath();x.moveTo(cx-rx,cy);x.bezierCurveTo(cx-rx,cy-ry*1.1,cx-rx*.2,cy-ry*1.05,cx+rx*.3,cy-ry*.95);x.bezierCurveTo(cx+rx*1.05,cy-ry*.8,cx+rx*1.05,cy+ry*.3,cx+rx*.85,cy+ry*.7);x.bezierCurveTo(cx+rx*.5,cy+ry*1.05,cx-rx*.6,cy+ry*1.05,cx-rx*.9,cy+ry*.6);x.bezierCurveTo(cx-rx*1.02,cy+ry*.4,cx-rx,cy+ry*.2,cx-rx,cy);x.closePath();
+ g=x.createRadialGradient(cx-rx*.35,cy-ry*.45,20,cx,cy,rx*1.2);g.addColorStop(0,shade(stCol,1.25));g.addColorStop(.55,stCol);g.addColorStop(1,shade(stCol,.62));x.fillStyle=g;x.fill();x.save();x.clip();
+ for(let i=0;i<500;i++){x.fillStyle=`rgba(${Math.random()<.5?0:255},${Math.random()<.5?0:255},${Math.random()<.5?0:255},.05)`;x.fillRect(cx-rx+Math.random()*rx*2,cy-ry+Math.random()*ry*2,3,3)}
+ const nm=$("sn").value.trim()||"Мой друг";
+ if(stPhoto){const R=120,py=cy-70;x.save();x.beginPath();x.arc(cx,py,R,0,7);x.clip();const s=Math.max(2*R/stPhoto.width,2*R/stPhoto.height);x.drawImage(stPhoto,cx-stPhoto.width*s/2,py-stPhoto.height*s/2,stPhoto.width*s,stPhoto.height*s);x.restore();x.lineWidth=8;x.strokeStyle=shade(stCol,.7);x.beginPath();x.arc(cx,py,R,0,7);x.stroke()}
+ x.textAlign="center";x.textBaseline="middle";const fs=Math.min(110,560/Math.max(4,nm.length)*1.7);x.font=`800 ${fs}px Rubik, sans-serif`;const ty=stPhoto?cy+120:cy-10;
+ x.fillStyle="#fff5";x.fillText(nm,cx+2,ty+3);x.fillStyle=shade(stCol,.42);x.fillText(nm,cx,ty);x.font="60px serif";x.fillText("🐾",cx,ty+(stPhoto?85:110));
+ x.restore();g=x.createRadialGradient(cx-rx*.45,cy-ry*.55,5,cx-rx*.45,cy-ry*.55,160);g.addColorStop(0,"#ffffff55");g.addColorStop(1,"#fff0");x.fillStyle=g;x.fillRect(0,0,W,H);
+ setImg(await ld(c.toDataURL("image/jpeg",.9)))}
+LV.forEach(([n,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",n===lvl);b.onclick=()=>{lvl=n;$("lvl").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};$("lvl").append(b)});
+// форма кусочков
+function edge(ctx,ax,ay,bx,by,s){const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=uy,ny=-ux;const P=(u,v)=>[ax+ux*u*L+nx*v*L*s,ay+uy*u*L+ny*v*L*s];
+ if(!s){ctx.lineTo(bx,by);return}
+ const C=(a,b,c)=>ctx.bezierCurveTo(...P(...a),...P(...b),...P(...c));
+ ctx.lineTo(...P(.37,0));C([.40,0],[.43,.05],[.40,.10]);C([.35,.18],[.40,.26],[.50,.26]);C([.60,.26],[.65,.18],[.60,.10]);C([.57,.05],[.60,0],[.63,0]);ctx.lineTo(bx,by)}
+function path(ctx,w,h,t,r,b,l){ctx.beginPath();ctx.moveTo(0,0);edge(ctx,0,0,w,0,t);edge(ctx,w,0,w,h,r);edge(ctx,w,h,0,h,b);edge(ctx,0,h,0,0,l);ctx.closePath()}
+let P=[],st=0,tick=0,done=0,geo=null,ghost=false;
+function build(){const N=lvl,cols=img.width>=img.height*1.25?Math.round(N*1.25):N,rows=img.height>=img.width*1.25?Math.round(N*1.25):N;
+ const area=$("area"),AW=area.clientWidth;const W=Math.min(AW-24,760),H=W*img.height/img.width;const pw=W/cols,ph=H/rows,pad=Math.ceil(Math.max(pw,ph)*.3);
+ const fx=(AW-W)/2,fy=14;const AH=fy+H+24+Math.max(H*1.1,ph*2.6);area.style.height=AH+"px";
+ Object.assign($("frame").style,{left:fx-2+"px",top:fy-2+"px",width:W+4+"px",height:H+4+"px"});Object.assign($("ghost").style,{left:fx+"px",top:fy+"px",width:W+"px",height:H+"px"});$("ghost").src=img.src;
+ const sc=document.createElement("canvas");sc.width=W*devicePixelRatio;sc.height=H*devicePixelRatio;sc.getContext("2d").drawImage(img,0,0,sc.width,sc.height);
+ const Hs=[],Vs=[];for(let r=0;r<rows;r++){Hs[r]=[];Vs[r]=[];for(let c=0;c<cols;c++){Hs[r][c]=Math.random()<.5?1:-1;Vs[r][c]=Math.random()<.5?1:-1}}
+ P.forEach(p=>p.el.remove());P=[];const dpr=devicePixelRatio;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const t=r?-Hs[r-1][c]:0,b=r<rows-1?Hs[r][c]:0,l=c?-Vs[r][c-1]:0,rt=c<cols-1?Vs[r][c]:0;
+  const el=document.createElement("canvas");el.className="pc";el.width=(pw+2*pad)*dpr;el.height=(ph+2*pad)*dpr;el.style.width=pw+2*pad+"px";el.style.height=ph+2*pad+"px";
+  const x=el.getContext("2d");x.scale(dpr,dpr);x.translate(pad,pad);path(x,pw,ph,t,rt,b,l);x.save();x.clip();x.drawImage(sc,-c*pw,-r*ph,W,H);x.restore();x.lineWidth=1.2;x.strokeStyle="#ffffff66";x.stroke();x.lineWidth=.6;x.strokeStyle="#0008";x.stroke();
+  const p={el,tx:fx+c*pw-pad,ty:fy+r*ph-pad,ok:false,path:[pw,ph,t,rt,b,l]};el.dataset.tx=p.tx;el.dataset.ty=p.ty;P.push(p);area.append(el);drag(p)}
+ geo={W,H,fx,fy,AW,AH,pw,ph,pad,rows,cols};mix();done=0;upd();$("win").hidden=true;st=Date.now();clearInterval(tick);tick=setInterval(()=>{if(done<P.length)$("tm").textContent="⏱ "+fmt(Date.now()-st)},500)}
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function mix(){const g=geo;P.forEach(p=>{if(p.ok)return;const w=g.pw+2*g.pad,h=g.ph+2*g.pad;place(p,Math.random()*(g.AW-w),g.fy+g.H+16+Math.random()*Math.max(4,g.AH-(g.fy+g.H+16)-h))})}
+function place(p,x,y){p.x=x;p.y=y;p.el.style.left=x+"px";p.el.style.top=y+"px"}
+let z=10;
+function drag(p){let ox=0,oy=0,on=false;const el=p.el;
+ el.addEventListener("pointerdown",e=>{if(p.ok)return;const r=el.getBoundingClientRect();const lx=(e.clientX-r.left),ly=(e.clientY-r.top);
+  const x=document.createElement("canvas").getContext("2d");x.translate(geo.pad,geo.pad);path(x,...p.path);if(!x.isPointInPath(lx,ly)){el.style.pointerEvents="none";const u=document.elementFromPoint(e.clientX,e.clientY);el.style.pointerEvents="";if(u&&u.classList.contains("pc")&&u!==el)u.dispatchEvent(new PointerEvent("pointerdown",e));return}
+  on=true;ox=e.clientX-p.x;oy=e.clientY-p.y;el.setPointerCapture(e.pointerId);el.classList.add("drag");el.style.zIndex=++z;e.preventDefault()});
+ el.addEventListener("pointermove",e=>{if(!on)return;place(p,Math.max(-geo.pad,Math.min(geo.AW-geo.pw-geo.pad,e.clientX-ox)),Math.max(-geo.pad,Math.min(geo.AH-geo.ph-geo.pad,e.clientY-oy)))});
+ const up=()=>{if(!on)return;on=false;el.classList.remove("drag");if(Math.hypot(p.x-p.tx,p.y-p.ty)<Math.min(geo.pw,geo.ph)*.3){place(p,p.tx,p.ty);p.ok=true;el.classList.add("ok");el.style.zIndex=1;done++;upd();if(done===P.length)win()}};
+ el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
+function upd(){$("cn").textContent=`🧩 ${done} / ${P.length}`}
+function win(){clearInterval(tick);const t=fmt(Date.now()-st);$("tm").textContent="⏱ "+t;$("wt").textContent=`${P.length} кусочков за ${t}. Ты настоящий мастер пазлов!`;$("win").hidden=false;$("win").scrollIntoView({behavior:"smooth",block:"center"})}
+$("go").onclick=()=>{if(!img){alertBox();return}$("setup").hidden=true;$("play").hidden=false;ghost=false;$("ghost").style.opacity=0;requestAnimationFrame(build);$("play").scrollIntoView({block:"start"})};
+function alertBox(){const p=$("prev");p.replaceChildren(Object.assign(document.createElement("b"),{textContent:"👆 Сначала выбери картинку",style:"color:var(--pink)"}))}
+$("gh").onclick=()=>{ghost=!ghost;$("ghost").style.opacity=ghost?.28:0;$("gh").setAttribute("aria-pressed",ghost)};
+$("mix").onclick=()=>mix();
+$("new").onclick=()=>{clearInterval(tick);P.forEach(p=>p.el.remove());P=[];$("play").hidden=true;$("setup").hidden=false};
+$("again").onclick=()=>{const i=LV.findIndex(x=>x[0]===lvl);lvl=LV[Math.min(LV.length-1,i+1)][0];$("lvl").querySelectorAll("button").forEach((x,k)=>x.setAttribute("aria-pressed",LV[k][0]===lvl));build()};
+$("pr").onclick=()=>{if(!img){alertBox();return}const N=lvl,cols=img.width>=img.height*1.25?Math.round(N*1.25):N,rows=img.height>=img.width*1.25?Math.round(N*1.25):N;
+ const W=1800,H=W*img.height/img.width,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(img,0,0,W,H);const pw=W/cols,ph=H/rows;
+ const Hs=[],Vs=[];for(let r=0;r<rows;r++){Hs[r]=[];Vs[r]=[];for(let k=0;k<cols;k++){Hs[r][k]=Math.random()<.5?1:-1;Vs[r][k]=Math.random()<.5?1:-1}}
+ x.lineWidth=3;x.strokeStyle="#fff";x.shadowColor="#000";x.shadowBlur=2;
+ for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){x.save();x.translate(k*pw,r*ph);path(x,pw,ph,r?-Hs[r-1][k]:0,k<cols-1?Vs[r][k]:0,r<rows-1?Hs[r][k]:0,k?-Vs[r][k-1]:0);x.stroke();x.restore()}
+ const w=window.open("","_blank");if(!w)return;w.document.write(`<title>Пазл для печати</title><style>body{margin:0;text-align:center;font-family:sans-serif}img{max-width:100%}p{margin:8px}</style><p>Распечатай, наклей на картон и вырежи по белым линиям ✂️ — Studio Factura</p><img src="${c.toDataURL("image/jpeg",.92)}" onload="setTimeout(()=>print(),300)">`);w.document.close()};
+// камешек из ссылки: /puzzles/?kameshek=Имя&c=%23c9b8a6
+const Q=new URLSearchParams(location.search);{const u=Q.get("img");if(u&&/^\/img\/[a-z0-9\/_-]+\.(webp|jpg|png)$/i.test(u))ld(u).then(i=>setImg(i))}if(Q.get("kameshek")){$("sn").value=Q.get("kameshek").slice(0,18);const c=Q.get("c");if(/^#[0-9a-f]{6}$/i.test(c||"")){stCol=c}$("src").querySelector('[data-s="st"]').click()}
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

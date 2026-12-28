@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная графики и дизайна — Studio Factura</title>
+<meta name="description" content="Профессиональная панель инструментов для графики и дизайна: фото, вектор, вёрстка, 3D, онлайн и ИР. Выберите, что нужно именно вам.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&family=Marck+Script&display=swap">
+<style>
+:root{--bg:#0b0b12;--panel:#151624;--panel2:#1c1e30;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2e42;--gold:#f6cf63;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;--f-s:"Marck Script","Segoe Script",cursive;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#2a2350,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:22px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:18px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff7eb6,#7fd7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:64ch;color:var(--muted)}
+.zh{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;border:1px solid #5a4520;border-radius:22px;padding:18px;background:linear-gradient(135deg,#2a1f0e,#15110a)}
+.zh img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.zh p{margin:0}.zh q{display:block;margin-top:8px;quotes:"«" "»";font:400 clamp(1.3rem,3.4vw,1.7rem)/1.3 var(--f-s);color:#f3d79a}
+@media(max-width:560px){.zh{grid-template-columns:1fr;text-align:center}.zh img{margin:0 auto}}
+h2.sec{margin:6px 0 0;font:800 1.6rem/1.2 var(--f-d);color:var(--gold)}.sub{margin:-12px 0 0;color:var(--muted)}
+.ask{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:16px;display:grid;gap:12px}
+.ask b{font:800 1.1rem var(--f-d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 14px;font:800 .95rem var(--f-b);cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.chip:focus-visible,.want:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.count{color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.t{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px;display:grid;gap:8px;align-content:start}
+.t .hd{display:flex;gap:12px;align-items:center}
+.t .ic.img{background:none;overflow:hidden}.t .ic img{width:100%;height:100%;object-fit:cover;border-radius:12px}.t .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 1.05rem var(--f-d);color:#fff}
+.t h3{margin:0;font:800 1.15rem/1.2 var(--f-d)}.t small{color:var(--muted);font-weight:700}
+.t p{margin:0}.t .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:800 .72rem var(--f-b);letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:#2a2c40;color:#cfcbe0}
+.tag.free{background:#1f3a2a;color:#9fe0b4}.tag.paid{background:#3a2a1f;color:#f0c49a}.tag.ours{background:var(--gold);color:#1a1406}
+.alt{color:var(--muted);font-size:.95rem}
+.want{justify-self:start;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:8px 14px;font:800 .9rem var(--f-b);cursor:pointer;min-height:40px}
+.want[aria-pressed="true"]{background:var(--gold);color:#1a1406}
+.t a.go{justify-self:start;color:#1a1406;background:var(--gold);border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none}
+.my{border:1px dashed var(--gold);border-radius:20px;padding:16px;display:grid;gap:8px}
+.my ul{margin:0;padding-left:20px}.my .empty{color:var(--muted)}
+.note{color:var(--muted);font-size:.9rem;text-align:center}
+.invite{border:1px dashed var(--line);border-radius:20px;padding:18px;text-align:center;color:var(--muted)}.invite a{color:var(--gold);font-weight:800}
+.site{display:inline-block;margin-top:8px;color:var(--gold);font-weight:800;text-decoration:none;font-size:.95rem}.site:hover{text-decoration:underline}
+.zam{margin:18px 0}.zam .zn{color:var(--mut,#9aa);margin:0 0 10px;font-size:.95rem}.zwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}#zam{width:100%;border-collapse:collapse;font-size:.97rem}#zam th,#zam td{text-align:left;padding:10px 12px;border-bottom:1px solid #2a2a38;vertical-align:top}#zam th{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9b93ff;font-weight:800}#zam td:first-child{font-weight:800;white-space:nowrap}#zam a{color:#7fd1ff;font-weight:700}.want.on{outline:2px solid #9b93ff}.vn{display:block;margin-top:4px;font-size:.84rem;color:#9a94b5;font-weight:600}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/editor/">🛠 Панель редактора</a><a href="/signatures/">✍️ Подписи</a><a href="/nbn-zerkalo/3d/">🧊 3D</a></nav>
+<header>
+<h1>Вселенная графики и дизайна</h1>
+<p>Профессиональная панель: выберите, что вы хотите делать, — и мы покажем подходящие инструменты. Отметьте звёздочкой те, что вам нужны, — это настоящий голос, он считается. Когда по инструменту наберётся много людей, мы идём к производителю договариваться об условиях для нашей Вселенной. Скидок и кодов пока не обещаем: обещаем только честно показать, чем заменить платное бесплатным.</p>
+</header>
+
+<section class="zh" aria-label="От Жоры">
+<img src="/nbn-zerkalo/img/knights/zhora-home.webp" alt="Король Жора">
+<div><p><b>Я сам прошёл этот путь.</b> Много лет я работал директором по рекламе и освоил CorelDRAW, Photoshop, Adobe Illustrator и PageMaker — когда о дизайне на компьютере ещё мало кто слышал. Теперь хочу, чтобы и вы нашли свой инструмент — без лишних поисков.</p>
+<q>Не знание — сила, а умение применить свои знания — сила.</q></div>
+</section>
+
+<section class="zam" aria-label="Чем заменить платное бесплатным"><h2 style="margin:0 0 4px;font-size:clamp(1.15rem,3.4vw,1.5rem)">Чем заменить платное бесплатным</h2><p class="zn">Самое полезное на этой странице. Слева — дорогая программа, справа — бесплатная, которая делает то же самое. Ссылка ведёт на официальный сайт, откуда её скачивают.</p><div class="zwrap"><table id="zam"><thead><tr><th>Платная</th><th>Бесплатная замена</th></tr></thead><tbody></tbody></table></div></section><section class="ask" aria-label="Что вы хотите сделать">
+<b>Что вы хотите сделать?</b>
+<div class="chips" id="goals" role="group" aria-label="Задачи">
+<button class="chip" type="button" data-f="all" aria-pressed="true">Всё</button>
+<button class="chip" type="button" data-f="photo" aria-pressed="false">📷 Обработать фото</button>
+<button class="chip" type="button" data-f="vector" aria-pressed="false">✒️ Логотип и вектор</button>
+<button class="chip" type="button" data-f="layout" aria-pressed="false">📰 Вёрстка, журнал, листовка</button>
+<button class="chip" type="button" data-f="web" aria-pressed="false">🖥 Сайт и интерфейс</button>
+<button class="chip" type="button" data-f="3d" aria-pressed="false">🧊 3D</button>
+<button class="chip" type="button" data-f="ai" aria-pressed="false">✨ Картинки с ИР</button>
+<button class="chip" type="button" data-f="video" aria-pressed="false">🎬 Видео</button>
+</div>
+<div class="row"><div class="chips"><button class="chip" type="button" id="freeOnly" aria-pressed="false">💚 Только бесплатные</button><button class="chip" type="button" id="oursOnly" aria-pressed="false">⭐ Уже есть у нас</button></div><span class="count" id="count" aria-live="polite"></span></div>
+</section>
+
+<section class="grid" id="tools" aria-label="Инструменты"></section>
+
+<section class="my" aria-label="Мой выбор">
+<b>⭐ Мой выбор — что я хочу во Вселенной</b>
+<ul id="mine"></ul>
+<p class="empty" id="mineEmpty">Пока ничего не отмечено. Нажмите «Хочу во Вселенной» у нужных инструментов.</p>
+<a id="sendMine" href="mailto:partners@studiofactura.com" style="color:var(--gold);font-weight:800">✉️ Отправить мой выбор Жоре →</a>
+</section>
+
+<p class="note">Названия программ принадлежат их правообладателям. Цены и условия меняются — проверяйте на сайтах разработчиков.</p>
+<p class="invite">Пользуетесь инструментом, которого здесь нет? <a href="mailto:partners@studiofactura.com?subject=Инструмент для Вселенной графики и дизайна">Подскажите нам →</a></p>
+</div>
+
+<script>
+(() => {
+  const T = [
+    ["redaktor","Панель редактора","Studio Factura","#c9962a",["photo"],"ours free","Повернуть, обрезать, изменить размер, водяной знак и сжатие — сразу для сотни фото, прямо в браузере.","","/editor/"],
+    ["podpisi","Вселенная подписей","Studio Factura","#a8742a",["vector","layout"],"ours free","Красивая подпись прописью за минуту — для писем, визиток и открыток.","","/signatures/"],
+    ["3du","3D-Вселенная","Studio Factura","#6a4fc0",["3d"],"ours free","Крутите и рассматривайте 3D-героев и фигурки Studio Factura.","","/nbn-zerkalo/3d/"],
+    ["gif","GIF из картинки","Studio Factura","#e0589a",["photo","video"],"ours free","Загрузите картинку, выберите движение (приближение, снег, сердечки, блеск) — и получите живую GIF-открытку прямо на телефоне. Бесплатно, картинка никуда не отправляется.","","/nbn-zerkalo/dizain/gif/"],
+    ["ps","Adobe Photoshop","Растровая графика","#1d6fd8",["photo","ai"],"paid","Главный профессиональный редактор фотографий: ретушь, коллажи, слои, маски.","Бесплатно похоже: GIMP, Krita, Photopea (онлайн)."],
+    ["gimp","GIMP","Растровая графика","#5c5543",["photo"],"free","Бесплатный редактор фото с открытым кодом: слои, маски, фильтры.",""],
+    ["photopea","Photopea","Онлайн-редактор","#18a497",["photo","web"],"free","Похож на Photoshop, но работает прямо в браузере и открывает файлы PSD.","Есть реклама; без неё — по подписке."],
+    ["krita","Krita","Цифровая живопись","#3b6fb6",["photo"],"free","Бесплатная программа для рисования: кисти, иллюстрации, комиксы.",""],
+    ["ai","Adobe Illustrator","Векторная графика","#d17a00",["vector"],"paid","Логотипы, иконки, иллюстрации — векторы, которые не теряют качества при увеличении.","Бесплатно похоже: Inkscape."],
+    ["corel","CorelDRAW","Векторная графика","#2f9a3c",["vector","layout"],"paid","Классика рекламщиков: логотипы, вывески, макеты для печати.","Бесплатно похоже: Inkscape."],
+    ["inkscape","Inkscape","Векторная графика","#2b2b2b",["vector"],"free","Бесплатный векторный редактор: логотипы, схемы, SVG для сайтов.",""],
+    ["affinity","Affinity (Designer, Photo, Publisher)","Набор для дизайна","#7a3fbf",["vector","photo","layout"],"","Профессиональный набор: вектор, фото и вёрстка в одной семье программ.","Условия менялись — проверьте актуальные на сайте."],
+    ["indesign","Adobe InDesign","Вёрстка","#d5246b",["layout"],"paid","Журналы, книги, каталоги, листовки. Преемник PageMaker.","Бесплатно похоже: Scribus."],
+    ["scribus","Scribus","Вёрстка","#5a7d2a",["layout"],"free","Бесплатная программа для вёрстки брошюр, газет и листовок.",""],
+    ["figma","Figma","Сайты и интерфейсы","#a259ff",["web","vector"],"freemium","Макеты сайтов и приложений, работа командой в браузере.","Есть бесплатный тариф."],
+    ["canva","Canva","Онлайн-дизайн","#00a3c4",["layout","web","video","ai"],"freemium","Открытки, посты, презентации по готовым шаблонам — быстро и просто.","Есть бесплатный тариф."],
+    ["blender","Blender","3D","#e87d0d",["3d","video"],"free","Бесплатный профессиональный 3D: модели, анимация, мультфильмы.",""],
+    ["tripo","Генераторы 3D по картинке","3D с ИР","#4b3fd8",["3d","ai"],"freemium","Из одной картинки — 3D-модель. Так сделаны многие наши фигурки.","Обычно есть бесплатные кредиты."],
+    ["imgai","Генераторы картинок с ИР","ИР","#c23f8e",["ai"],"freemium","Картинка по описанию словами: сцены, герои, обложки.","Наши готовые задумки — в разделе «Задумки» на главной."],
+    ["capcut","CapCut","Видео","#222222",["video"],"freemium","Монтаж клипов и роликов на телефоне и компьютере.","Есть бесплатная версия."],
+    ["davinci","DaVinci Resolve","Видео","#2a5bd7",["video"],"freemium","Профессиональный монтаж и цветокоррекция видео.","Есть бесплатная версия."]
+  ];
+  const ls = { get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}} };
+  let want = new Set(ls.get("sf-dz-want") || []);
+  // Голоса: отметка уходит к нам и считается. Когда по инструменту наберётся заметное число
+  // людей, с этим можно идти к производителю за партнёрскими условиями.
+  let votes = {};
+  function vote(id, on) {
+    fetch("/api/dizain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: id, on: on }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && typeof d.n === "number") { votes[id] = d.n; const el = document.querySelector('.vn[data-v="' + id + '"]'); if (el) el.textContent = d.n ? "Уже проголосовали: " + d.n : "Голосов пока нет — будь первым"; } })
+      .catch(function () {});
+  }
+  fetch("/api/dizain").then(function (r) { return r.json(); }).then(function (d) { if (d && d.counts) { votes = d.counts; render(); } }).catch(function () {});
+  let goal = "all", freeOnly = false, oursOnly = false;
+  const box = document.getElementById("tools"), count = document.getElementById("count");
+  const tagHtml = (p) => p.split(" ").filter(Boolean).map(x => x==="ours" ? '<span class="tag ours">У нас</span>' : x==="free" ? '<span class="tag free">Бесплатно</span>' : x==="paid" ? '<span class="tag paid">Платно</span>' : x==="freemium" ? '<span class="tag free">Есть бесплатно</span>' : "").join("");
+  const SITE = {ps:"https://www.adobe.com/products/photoshop.html",gimp:"https://www.gimp.org",photopea:"https://www.photopea.com",krita:"https://krita.org",ai:"https://www.adobe.com/products/illustrator.html",corel:"https://www.coreldraw.com",inkscape:"https://inkscape.org",affinity:"https://affinity.serif.com",indesign:"https://www.adobe.com/products/indesign.html",scribus:"https://www.scribus.net",figma:"https://www.figma.com",canva:"https://www.canva.com",blender:"https://www.blender.org",tripo:"https://www.tripo3d.ai",capcut:"https://www.capcut.com",davinci:"https://www.blackmagicdesign.com/products/davinciresolve"};
+  const IMG = {redaktor:"/nbn-zerkalo/img/redaktor-icon.webp", podpisi:"/nbn-zerkalo/img/univ/podpisi-512.webp", "3du":"/nbn-zerkalo/img/3d/ico/figurki.webp"};
+  const G = {
+    ps:'<path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
+    gimp:'<path d="M5 19c1-4 3-5 5-5l7-9 2 2-9 7c0 2-2 4-5 5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
+    photopea:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="#fff" stroke-width="1.5"/>'
+  };
+  const avatar = (id,col,name) => IMG[id] ? `<span class="ic img" aria-hidden="true"><img src="${IMG[id]}" alt="" loading="lazy"></span>` : G[id] ? `<span class="ic" style="background:${col}" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26">${G[id]}</svg></span>` : `<span class="ic" style="background:${col}" aria-hidden="true">${initials(name)}</span>`;
+  const initials = (n) => n.replace(/^Adobe /,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+  function render() {
+    box.innerHTML = ""; let n = 0;
+    T.forEach(([id,name,kind,col,goals,price,desc,alt,link]) => {
+      if (goal !== "all" && !goals.includes(goal)) return;
+      if (freeOnly && !/free/.test(price)) return;
+      if (oursOnly && !/ours/.test(price)) return;
+      n++;
+      const a = document.createElement("article"); a.className = "t";
+      a.innerHTML = `<div class="hd">${avatar(id,col,name)}<div><h3></h3><small></small></div></div><div class="tags">${tagHtml(price)}</div><p class="d"></p>${alt?'<p class="alt"></p>':''}`;
+      a.querySelector("h3").textContent = name; a.querySelector("small").textContent = kind; a.querySelector(".d").textContent = desc; if (alt) a.querySelector(".alt").textContent = alt;
+      if (link) { const g = document.createElement("a"); g.className = "go"; g.href = link; g.textContent = "Открыть →"; a.append(g); }
+      else { const b = document.createElement("button"); b.type = "button"; b.className = "want" + (want.has(id) ? " on" : ""); const on = want.has(id); b.setAttribute("aria-pressed", on); b.textContent = on ? "⭐ Мой голос отдан ✓" : "☆ Голосую за этот инструмент";
+        const vn = document.createElement("span"); vn.className = "vn"; vn.dataset.v = id; vn.textContent = votes[id] ? "Уже проголосовали: " + votes[id] : "Голосов пока нет — будь первым";
+        b.onclick = () => { const add = !want.has(id); add ? want.add(id) : want.delete(id); ls.set("sf-dz-want",[...want]); vote(id, add); render(); mine(); };
+        a.append(b); a.append(vn); }
+      if (SITE[id]) { const w = document.createElement("a"); w.className = "site"; w.href = SITE[id]; w.target = "_blank"; w.rel = "noopener"; w.textContent = "Открыть сайт программы ↗"; a.append(w); }
+      box.append(a);
+    });
+    count.textContent = "Инструментов: " + n;
+  }
+  function zamena() {
+    const tb = document.querySelector("#zam tbody"); if (!tb) return;
+    const freeUrl = {};
+    T.forEach(function (t) { if (/free/.test(t[5]) && SITE[t[0]]) freeUrl[t[1]] = SITE[t[0]]; });
+    const link = function (txt) {
+      let out = txt.replace(/^Бесплатно похоже:\s*/, "").replace(/\.$/, "");
+      Object.keys(freeUrl).forEach(function (nm) {
+        out = out.replace(new RegExp("\\b" + nm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g"),
+          '<a href="' + freeUrl[nm] + '" target="_blank" rel="noopener">' + nm + "</a>");
+      });
+      return out;
+    };
+    tb.innerHTML = "";
+    T.forEach(function (t) {
+      const name = t[1], price = t[5], alt = t[7];
+      if (!/paid/.test(price) || !alt) return;
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.textContent = name;
+      const td2 = document.createElement("td"); td2.innerHTML = link(alt);
+      tr.append(td1, td2); tb.append(tr);
+    });
+    const fm = T.filter(function (t) { return /freemium/.test(t[5]) && t[7]; });
+    fm.forEach(function (t) {
+      const tr = document.createElement("tr");
+      const td1 = document.createElement("td"); td1.textContent = t[1];
+      const td2 = document.createElement("td");
+      td2.innerHTML = (SITE[t[0]] ? '<a href="' + SITE[t[0]] + '" target="_blank" rel="noopener">' + t[7] + "</a>" : t[7]);
+      tr.append(td1, td2); tb.append(tr);
+    });
+  }
+  function mine() {
+    const ul = document.getElementById("mine"); ul.innerHTML = "";
+    const names = T.filter(t => want.has(t[0])).map(t => t[1]);
+    names.forEach(nm => { const li = document.createElement("li"); li.textContent = nm; ul.append(li); });
+    document.getElementById("mineEmpty").hidden = names.length > 0;
+    const s = document.getElementById("sendMine"); s.hidden = !names.length;
+    s.href = "mailto:partners@studiofactura.com?subject=" + encodeURIComponent("Мой выбор во Вселенной графики и дизайна") + "&body=" + encodeURIComponent("Хочу во Вселенной Studio Factura:\n- " + names.join("\n- "));
+  }
+  document.querySelectorAll("#goals .chip").forEach(c => c.onclick = () => { goal = c.dataset.f; document.querySelectorAll("#goals .chip").forEach(x => x.setAttribute("aria-pressed", x === c)); render(); });
+  const fo = document.getElementById("freeOnly"), oo = document.getElementById("oursOnly");
+  fo.onclick = () => { freeOnly = !freeOnly; fo.setAttribute("aria-pressed", freeOnly); render(); };
+  oo.onclick = () => { oursOnly = !oursOnly; oo.setAttribute("aria-pressed", oursOnly); render(); };
+  render(); mine();
+  zamena();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

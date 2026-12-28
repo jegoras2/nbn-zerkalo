@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru" data-sf-src="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Песни Стены — слушать, скачать, плейлист</title><meta name="description" content="Песни Стены признаний: слушай подряд, скачивай, собирай свой плейлист и делись ссылкой. Песни о любви на разных языках от Studio Factura.">
+<style>
+:root{--bg:#14110c;--card:#201b13;--fg:#f3e9d2;--mut:#b5a888;--gold:#d9b25a}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px 16px 110px}
+a{color:var(--gold)}h1{font-size:1.6rem;margin:.3em 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btn{font:inherit;background:var(--gold);color:#1a1408;border:0;border-radius:10px;padding:9px 13px;font-weight:700;text-decoration:none;cursor:pointer}
+button.g,.btn.g{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.t{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px;margin:8px 0;border:2px solid transparent}
+.t.on{border-color:var(--gold)}
+.t img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:#000}
+.t .i{flex:1;min-width:0}.t b{display:block}.t small{color:var(--mut)}
+.t .a{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.t .a button,.t .a a{padding:5px 9px;font-size:14px}
+#pl{position:fixed;left:0;right:0;bottom:0;background:#0b0905f2;padding:8px 12px;border-top:1px solid #3a3322;z-index:9}
+#pl .n{font-size:14px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+audio{width:100%;max-width:760px;display:block;margin:0 auto}
+.ab{margin-top:6px;font-size:14px;color:var(--fg)}.ab summary{cursor:pointer;color:var(--gold);font-weight:700}.ab p{margin:6px 0 0;color:var(--mut)}
+.tabs button{background:transparent;color:var(--fg);border:1px solid #3a3322}.tabs button.on{background:var(--gold);color:#1a1408}
+</style></head><body><div class="w">
+<a href="/nbn-zerkalo/stena/">← Стена любви</a> · <a href="https://t.me/notetonoteworld" target="_blank" rel="noopener">✈ Наш Telegram</a>
+<h1>🎵 Песни Стены</h1><img src="/nbn-zerkalo/stena/pesni/horovod-16x9.webp" alt="Хоровод народов над Землёй: на планете горит TE AMO, внизу Стена с записками" style="display:block;width:100%;border-radius:16px;margin:10px 0 4px">
+<p style="color:var(--mut);margin:0 0 8px;font-size:15px">Заставка наших песен: над Землёй, на которой горит TE AMO, поют и танцуют люди разных народов, а внизу — наша Стена с записками на всех языках.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px">
+<img src="/nbn-zerkalo/stena/pesni/horovod-kvadrat.webp" alt="Хоровод над Землёй, квадратная обложка" style="flex:1 1 220px;min-width:0;max-width:320px;border-radius:12px">
+<img src="/nbn-zerkalo/stena/pesni/horovod-blizko.webp" alt="Четверо из хоровода вблизи" style="flex:1 1 220px;min-width:0;max-width:320px;border-radius:12px">
+<img src="/nbn-zerkalo/stena/pesni/horovod.webp" alt="Хоровод над Землёй" style="flex:1 1 220px;min-width:0;max-width:320px;border-radius:12px">
+</div>
+<p style="color:var(--mut)">Слушай всё подряд, скачивай, собери свой плейлист (♡) и поделись ссылкой с близкими.</p>
+<details class="chk" style="margin:12px 0;background:var(--card);border-radius:12px;padding:10px 12px"><summary style="cursor:pointer;color:var(--gold);font-weight:700">🛡 Как проверяются песни людей</summary><p style="margin:8px 0 0;color:var(--mut);font-size:15px">Скоро люди смогут добавлять свои песни на Стену. Каждая такая песня сначала не показывается на Стене, а идёт на проверку. Мы автоматически слушаем её и распознаём слова: нет ли в ней мата, оскорблений, угроз, рекламы, ссылок и чужих контактов, и что это действительно голос или музыка, а не шум. Чистые песни появляются сами. Всё сомнительное смотрит человек, и только после его «ок» песня попадает на Стену. Чёткие нарушения удаляются сразу. Автор подтверждает, что песня его собственная, и мы удаляем любую песню по жалобе. Загружая песню, автор разрешает нам хранить её, показывать на Стене и делать из неё голос и минус.</p></details>
+<p style="margin:10px 0"><a class="btn" href="/nbn-zerkalo/stena/pesni-lyudi/">🎤 Песни людей: послушай или добавь свою</a></p>
+<div class="bar tabs"><button id="tAll" class="on">Всё</button><button id="tSong">🎵 Песни</button><button id="tMus">💃 Музыка</button><button id="tMy">♡ Мой плейлист <span id="cnt"></span></button></div>
+<div class="bar"><button id="playAll">▶ Играть подряд</button><button id="shuf" class="g">🔀 Вперемешку</button><button id="share" class="g" style="display:none">🔗 Поделиться плейлистом</button></div>
+<div id="list"></div>
+</div>
+<div id="pl"><div class="n" id="now">Выбери песню</div><audio id="au" controls preload="none"></audio></div>
+<script>
+const $=id=>document.getElementById(id);const OPEN=new Set();let S=[],my=[],view="all",cur=-1,order=[];
+const LS="stena_playlist";
+try{my=JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){}
+const hp=location.hash.match(/p=([a-z0-9_,]+)/);
+function save(){try{localStorage.setItem(LS,JSON.stringify(my))}catch(e){}}
+const isMus=s=>/^zod_/.test(s.k);
+function vis(){if(view==="song")return S.filter(s=>!isMus(s));if(view==="mus")return S.filter(isMus);
+ return view==="all"?S:my.map(k=>S.find(s=>s.k===k)).filter(Boolean)}
+function draw(){const L=vis();$("cnt").textContent=my.length?"("+my.length+")":"";$("share").style.display=view==="my"&&my.length?"":"none";
+ const box=$("list");box.textContent="";
+ if(!L.length){box.textContent=view==="my"?"Плейлист пуст — нажми ♡ у песен.":"";return}
+ L.forEach((s,i)=>{const d=document.createElement("div");d.className="t"+(cur>=0&&order[cur]===s.k?" on":"");d.dataset.k=s.k;
+  const im=document.createElement("img");im.loading="lazy";im.alt="";im.src=s.c?"/nbn-zerkalo/stena/pics/t/"+s.c+".webp":"/nbn-zerkalo/stena/pics/t/love-00.webp";d.appendChild(im);
+  const x=document.createElement("div");x.className="i";const b=document.createElement("b");b.textContent=s.t;const sm=document.createElement("small");sm.textContent=s.d;x.append(b,sm);
+  const a=document.createElement("div");a.className="a";
+  const p=document.createElement("button");p.textContent="▶";p.onclick=()=>play(L.map(q=>q.k),i);
+  const h=document.createElement("button");h.className="g";h.textContent=my.includes(s.k)?"♥":"♡";h.onclick=()=>{my=my.includes(s.k)?my.filter(k=>k!==s.k):[...my,s.k];save();draw()};
+  const dl=document.createElement("a");dl.className="btn g";dl.textContent="⬇";dl.href=s.a;dl.download=s.t.replace(/[^\p{L}\p{N} ]/gu,"").trim()+".mp3";
+  a.append(p,h,dl);x.appendChild(a);
+  if(s.o){const ab=document.createElement("details");ab.className="ab";if(OPEN.has(s.k))ab.open=true;ab.ontoggle=()=>{ab.open?OPEN.add(s.k):OPEN.delete(s.k)};const sy=document.createElement("summary");sy.textContent="💬 О чём песня";const op=document.createElement("p");op.textContent=s.o;const ar=document.createElement("div");ar.className="a";
+   const cp=document.createElement("button");cp.className="g";cp.textContent="📋 Копировать";cp.onclick=async()=>{const txt=s.t+"\n"+s.o;try{await navigator.clipboard.writeText(txt);cp.textContent="Скопировано ✓"}catch(e){cp.textContent="Выдели текст вручную"}setTimeout(()=>cp.textContent="📋 Копировать",1500)};
+   const tr=document.createElement("a");tr.className="btn g";tr.target="_blank";tr.rel="noopener";tr.textContent="🌐 Перевести";tr.href="https://translate.google.com/?sl=ru&op=translate&text="+encodeURIComponent(s.o);
+   ar.append(cp,tr);
+   if(s.m){const mn=document.createElement("a");mn.className="btn g";mn.textContent="🎼 Скачать минус";mn.href=s.m;mn.download=s.t.replace(/[^\p{L}\p{N} ]/gu,"").trim()+" — минус.mp3";ar.appendChild(mn)}
+   ab.append(sy,op,ar);x.appendChild(ab)}
+  d.appendChild(x);box.appendChild(d)});}
+function play(keys,i){order=keys;cur=i;go()}
+function go(){const s=S.find(q=>q.k===order[cur]);if(!s)return;$("au").src=s.a;$("au").play().catch(()=>{});$("now").textContent="▶ "+s.t;draw();}
+$("au").onended=()=>{if(cur+1<order.length){cur++;go()}};
+$("playAll").onclick=()=>{const L=vis();if(L.length)play(L.map(s=>s.k),0)};
+$("shuf").onclick=()=>{const k=vis().map(s=>s.k).sort(()=>Math.random()-.5);if(k.length)play(k,0)};
+const TABS={all:"tAll",song:"tSong",mus:"tMus",my:"tMy"};
+function tab(v){view=v;Object.keys(TABS).forEach(k=>{const e=$(TABS[k]);if(e)e.className=(k===v?"on":"")});draw()}
+$("tAll").onclick=()=>tab("all");
+$("tSong").onclick=()=>tab("song");
+$("tMus").onclick=()=>tab("mus");
+$("tMy").onclick=()=>tab("my");
+$("share").onclick=async()=>{const u=location.origin+"/nbn-zerkalo/stena/pesni/#p="+my.join(",");try{if(navigator.share){await navigator.share({title:"Мой плейлист · Песни Стены",url:u});return}}catch(e){}try{await navigator.clipboard.writeText(u);$("share").textContent="✓ Ссылка скопирована"}catch(e){prompt&&0;$("share").textContent=u}};
+fetch("/nbn-zerkalo/stena/songs.json").then(r=>r.json()).then(j=>{S=j;if(hp){const ks=hp[1].split(",").filter(k=>S.some(s=>s.k===k));if(ks.length){my=[...new Set([...my,...ks])];save();view="my";$("tMy").click();return}}draw()});
+</script>
+<script src="/nbn-zerkalo/sf-lang.js?v=en1" defer></script><script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body></html>

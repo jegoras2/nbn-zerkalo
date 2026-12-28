@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная скульптуры — Studio Factura</title>
+<meta name="description" content="Скульптура для всей семьи: гончарный круг в 3D — слепи свою вазу, материалы и техники скульпторов, великие мастера от Микеланджело до Родена, лепим из пластилина по шагам.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#100d0b;--panel:#1c1714;--ink:#f6efe9;--muted:#bdafa3;--line:#3a2f28;--gold:#f6cb5c;--acc:#d9875a;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#46291a,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:8px;justify-items:center}
+h1{margin:0;font:800 clamp(2.1rem,7vw,3.6rem)/1.05 var(--f-d);background:linear-gradient(90deg,#d9875a,#f6cb5c,#e8e0d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;max-width:66ch;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px;display:grid;gap:12px;min-width:0}
+.panel>h2{margin:0;font:800 1.35rem var(--f-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+button{border:2px solid #d9875a77;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:800 15px var(--f-b);cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--acc);color:#1a0d06;border-color:var(--acc)}
+.go{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.hint{color:var(--muted);font-size:14px;margin:0;text-align:center}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;background:#ffffff08}
+.wheel{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:stretch}
+@media (max-width:700px){.wheel{grid-template-columns:100px minmax(0,1fr);gap:10px}}
+.prof{position:relative;background:#2a211b;border-radius:14px;touch-action:none;height:min(85vw,520px);min-width:0}
+.prof canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2a20,#120d0a);height:min(85vw,520px);min-width:0}
+.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;background:#ffffff06;padding:14px;display:grid;gap:6px;align-content:start}
+.card h3{margin:0;font:800 1.08rem var(--f-d)}
+.card p,.card li{margin:0;color:#e9dfd6;font-size:15.5px}
+.card ol{margin:0;padding-left:20px;display:grid;gap:3px}
+.card .e{font-size:30px}
+.card .tip{color:var(--gold);font-weight:800;font-size:14px}
+.card small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/drawing/">Рисование</a><a href="/nbn-zerkalo/figurki/">3D-фигурки</a></nav>
+<header>
+<img src="/nbn-zerkalo/img/univ/skulptura.webp" alt="" width="140" height="140" style="width:140px;height:140px;border-radius:24px;box-shadow:0 8px 30px #0008">
+<h1>Вселенная скульптуры</h1>
+<p>Скульптор видит фигуру внутри камня и просто убирает лишнее. Здесь можно сесть за гончарный круг и слепить свою вазу, узнать, из чего и как делают скульптуры, познакомиться с великими мастерами — и слепить что-нибудь из пластилина вместе с детьми.</p>
+</header>
+<nav class="toc"><a href="#krug">🏺 Гончарный круг</a><a href="#materialy">🪨 Материалы</a><a href="#glina">🏺 Глина</a><a href="#tehniki">🔨 Техники</a><a href="#mastera">🗿 Великие скульпторы</a><a href="#lepim">🧒 Лепим вместе</a></nav>
+
+<section class="panel" id="krug">
+<h2>🏺 Гончарный круг — слепи свою вазу</h2>
+<p class="hint" style="text-align:left">Слева — «руки гончара»: тяни золотые точки вправо и влево, и глина на круге станет шире или уже. Справа ваза крутится в 3D — её можно вращать пальцем.</p>
+<div class="row" id="pre"><button type="button" data-p="vase">Ваза</button><button type="button" data-p="jug">Кувшин</button><button type="button" data-p="bowl">Чаша</button><button type="button" data-p="amph">Амфора</button><button type="button" data-p="cup">Кружка</button></div>
+<div class="wheel">
+<div class="prof" id="prof"><canvas id="pc"></canvas></div>
+<div class="view" id="view"></div>
+</div>
+<div class="row" id="mat"><button type="button" data-m="clay">Сырая глина</button><button type="button" data-m="terra">Обожжённая терракота</button><button type="button" data-m="white">Белый фарфор</button><button type="button" data-m="blue">Синяя глазурь</button><button type="button" data-m="gold">Золото</button></div>
+<div class="row"><button type="button" id="bSpin" aria-pressed="true">🔄 Круг крутится</button><button type="button" class="go" id="bSave">📸 Сохранить фото вазы</button></div>
+<p class="hint" id="glNo" hidden>Твой браузер не показывает 3D — попробуй открыть страницу в Chrome.</p>
+</section>
+
+<section class="panel" id="materialy">
+<h2>🪨 Из чего лепят и вырезают</h2>
+<div class="cards">
+<div class="card"><span class="e">🏺</span><h3>Глина</h3><p>Самый древний материал. Мягкая, пока сырая, а после обжига в печи становится твёрдой как камень — так получаются керамика и терракота.</p></div>
+<div class="card"><span class="e">🟠</span><h3>Пластилин</h3><p>Не высыхает, можно переделывать сколько угодно. Скульпторы лепят из скульптурного пластилина эскизы будущих бронзовых статуй.</p></div>
+<div class="card"><span class="e">🤍</span><h3>Мрамор</h3><p>Благородный камень, светится изнутри. Из каррарского мрамора Микеланджело высекал свои шедевры. Ошибку не исправить — отколотое не приклеишь.</p></div>
+<div class="card"><span class="e">🪨</span><h3>Гранит</h3><p>Очень твёрдый и вечный — поэтому из него делают памятники и набережные. Обрабатывают алмазным инструментом.</p></div>
+<div class="card"><span class="e">🥉</span><h3>Бронза</h3><p>Сплав меди и олова. Скульптуру отливают в форме, и она стоит тысячелетиями, покрываясь зелёной патиной.</p></div>
+<div class="card"><span class="e">🪵</span><h3>Дерево</h3><p>Тёплый живой материал: липа для мелкой резьбы, дуб для крупных фигур. В Литве славятся деревянные придорожные часовни и резные фигуры.</p></div>
+<div class="card"><span class="e">🧊</span><h3>Лёд и снег</h3><p>Скульптура на одну зиму. Ледяные фестивали проходят в Харбине, Финляндии, Канаде. А снеговик — самая народная скульптура в мире!</p></div>
+<div class="card"><span class="e">🏖</span><h3>Песок</h3><p>Влажный утрамбованный песок держит форму. На фестивалях из него строят замки высотой с дом.</p></div>
+<div class="card"><span class="e">🧪</span><h3>Гипс и полимерная глина</h3><p>Гипс — для слепков и форм. Полимерная глина запекается в духовке за 15–30 минут — из неё делают украшения и фигурки.</p></div>
+<div class="card"><span class="e">🖨</span><h3>Цифровая глина</h3><p>Сегодня скульптуру можно вылепить на компьютере и напечатать на 3D-принтере. Посмотри наши <a href="/nbn-zerkalo/figurki/" style="color:var(--gold)">3D-фигурки</a>.</p></div>
+</div>
+</section>
+
+<section class="panel" id="glina">
+<h2>🏺 Глина: какую взять и как с ней работать</h2>
+<div class="cards">
+<div class="card"><span class="e">🧱</span><h3>Какая бывает глина</h3><ul style="margin:0;padding-left:18px;display:grid;gap:3px"><li><b>Красная (терракота)</b>: самая простая в работе, после обжига оранжево-коричневая, остаётся пористой.</li><li><b>Светлая и шамотная</b>: в неё добавлена обожжённая крошка, поэтому меньше трескается. Хороша для крупных вещей.</li><li><b>Каменная масса (грес) и фарфор</b>: плотные и прочные, нужен жаркий обжиг, фарфор капризный.</li><li><b>Самоотвердевающая</b>: сохнет на воздухе, печь не нужна. Для детей и декора, не для посуды.</li><li><b>Полимерная</b>: запекается в духовке, для украшений и фигурок.</li></ul><p class="tip">На упаковке всегда написана температура обжига: смотри её, а не память.</p></div>
+<div class="card"><span class="e">👶</span><h3>С чего начать новичку и детям</h3><p>Самое простое: самоотвердевающая глина, обжиг не нужен. Если хочется настоящую керамику: пластичная гончарная глина с шамотом, а обжечь можно в студии керамики.</p><p>Для гончарного круга берут среднюю по мягкости глину, не слишком жирную и не слишком «песчаную».</p></div>
+<div class="card"><span class="e">🛒</span><h3>Где брать</h3><p>В магазинах для художников и товаров для творчества, в магазинах гончарных материалов и в студиях керамики. Глину продают брусками в плёнке, обычно от одного до двенадцати килограммов.</p><p>Многие студии за небольшую плату обжигают чужие изделия, так что своя печь не нужна.</p><p class="tip">Дикая глина с берега или из карьера бывает, но её надо чистить от корешков и камешков, не брать в грязных местах и проверять. Новичку лучше купить готовую.</p></div>
+<div class="card"><span class="e">🥣</span><h3>Как подготовить</h3><ol><li>Достань глину из плёнки. Если она сухая, замочи кусочки в воде, пока не размякнут.</li><li>Хорошо вомни, чтобы убрать воздух. Пузырёк внутри при обжиге может разорвать изделие.</li><li>Проверка: скатай жгутик с карандаш и согни в кольцо. Не трескается значит глина готова.</li><li>Липнет к рукам: подсуши на доске. Крошится: сбрызни водой и заверни во влажную ткань.</li></ol></div>
+<div class="card"><span class="e">🧴</span><h3>Шликер: клей из глины</h3><p>Шликер это жидкая глина, как сметана. Когда лепишь из частей (ручку к чашке, нос к фигурке), поцарапай оба места иголкой и смажь шликером. Так детали не отвалятся при сушке.</p><p>Просто прилепить «на мокрое» нельзя: после высыхания шов откроется.</p></div>
+<div class="card"><span class="e">⏳</span><h3>Как ждать: сушка</h3><ol><li><b>Сырая</b>: мягкая, можно лепить.</li><li><b>Кожетвёрдая</b> (через сутки-другие): можно подправлять, срезать лишнее, приклеивать ручки.</li><li><b>Сухая</b>: светлеет и не холодит, если приложить к щеке. Холодит значит ещё влажная.</li></ol><p>Суши медленно, вдали от сквозняка, батареи и солнца. Первые сутки накрой плёнкой неплотно. Стенки делай равной толщины, иначе потрескается.</p><p class="tip">Маленькая вещь сохнет 2–3 дня, толстая неделю и больше. Это зависит от влажности воздуха.</p></div>
+<div class="card"><span class="e">🔥</span><h3>Обжиг</h3><p>Первый обжиг («утильный») примерно при 900–1000 градусах превращает глину в керамику. Потом изделие остывает вместе с печью, обычно сутки. Печь горячей не открывают: треснет.</p><p>Если хочешь блеск и цвет, наносят глазурь и обжигают второй раз по инструкции на глазури.</p><p class="tip">Только полностью сухое изделие: в сыром остаётся вода, она превращается в пар и разрывает вещь.</p></div>
+<div class="card"><span class="e">🧹</span><h3>Хранить и убирать</h3><p>Остатки храни в плотном пакете или ведре с крышкой, сверху положи влажную ткань. Засохшие обрезки собирай в ведро с водой: размокнут, и глину можно использовать снова.</p><p>Сухую пыль не вдыхай: протирай стол влажной тряпкой, не мети. Воду с глиной не лей в раковину, она засорит трубы. Руки мой после работы.</p></div>
+<div class="card"><span class="e">🍽</span><h3>Можно ли есть из своей посуды</h3><p>Только из обожжённой посуды, покрытой глазурью с пометкой «для пищевых продуктов». Самоотвердевающая и полимерная глина для еды не годятся, как и необожжённая.</p></div>
+</div>
+<p class="hint">Сначала потренируйся на нашем 3D-круге выше, потом лепи настоящую вазу. Что у тебя получилось? Лучший рассказ мы опубликуем на <a href="https://notebynote.world" style="color:var(--gold)">notebynote.world</a>.</p>
+</section>
+
+<section class="panel" id="tehniki">
+<h2>🔨 Как создают скульптуру</h2>
+<div class="cards">
+<div class="card"><h3>Лепка — добавляем</h3><p>Форму наращивают кусочками: сначала каркас из проволоки, потом общая масса, потом детали. Можно и убавить, и добавить.</p><p class="tip">От крупного к мелкому — детали в самом конце.</p></div>
+<div class="card"><h3>Резьба — убираем лишнее</h3><p>Из цельного камня или дерева отсекают всё ненужное резцами и стамесками. Здесь нужно сначала всё продумать — назад не вернёшь.</p></div>
+<div class="card"><h3>Литьё</h3><p>По модели делают форму и заливают в неё расплавленный металл, гипс или бетон. Древний способ «утраченного воска»: модель из воска вытекает при нагреве, а на её место льётся бронза.</p></div>
+<div class="card"><h3>Рельеф</h3><p>Скульптура, которая выступает из плоскости: <b>барельеф</b> — чуть-чуть (как на монете), <b>горельеф</b> — больше чем наполовину. Так украшают стены, двери, памятники.</p></div>
+<div class="card"><h3>Круглая скульптура</h3><p>Её можно обойти со всех сторон — как статую в парке. Скульптор должен продумать каждый ракурс.</p></div>
+<div class="card"><h3>Ассамбляж</h3><p>Скульптура из готовых предметов: старых деталей, веток, проволоки, посуды. Отличный способ дать вещам вторую жизнь.</p></div>
+<div class="card"><h3>Гончарное дело</h3><p>Глину центруют на вращающемся круге, мокрыми руками вытягивают стенки — и рождается сосуд. Попробуй <a href="#krug" style="color:var(--gold)">наш 3D-круг</a>!</p></div>
+<div class="card"><h3>Пропорции и каркас</h3><p>Чтобы фигура не развалилась, внутри делают каркас. А чтобы была живой — соблюдают пропорции: человек — около 7–8 «голов» в высоту.</p></div>
+</div>
+</section>
+
+<section class="panel" id="mastera">
+<h2>🗿 Великие скульпторы и знаменитые работы</h2>
+<div class="cards">
+<div class="card"><h3>Венера Милосская</h3><small>Древняя Греция, около II века до н. э. · мрамор · Лувр</small><p>Найдена в 1820 году на острове Милос. Руки так и не нашли — и, может быть, именно поэтому она стала самой загадочной статуей мира.</p></div>
+<div class="card"><h3>Терракотовая армия</h3><small>Китай, III век до н. э. · обожжённая глина</small><p>Тысячи глиняных воинов охраняли гробницу первого императора Китая — и у каждого своё лицо. Нашли их крестьяне, когда копали колодец, в 1974 году.</p></div>
+<div class="card"><h3>Микеланджело — «Давид»</h3><small>Италия, 1501–1504 · мрамор · Флоренция</small><p>Пятиметровый юноша перед битвой с Голиафом. Микеланджело вырезал его из глыбы, которую другие мастера считали испорченной.</p></div>
+<div class="card"><h3>Антонио Канова — «Амур и Психея»</h3><small>Италия, 1787–1793 · мрамор · Лувр</small><p>Камень, который кажется мягким, как кожа. Канова умел сделать мрамор тёплым и нежным.</p></div>
+<div class="card"><h3>Огюст Роден — «Мыслитель»</h3><small>Франция, конец XIX века · бронза</small><p>Сначала фигура задумывалась как поэт Данте над «Вратами ада», а стала символом человеческой мысли.</p></div>
+<div class="card"><h3>Фредерик Бартольди — Статуя Свободы</h3><small>Франция — США, 1886 · медь на стальном каркасе</small><p>Подарок французов американцам. Каркас внутри придумал Гюстав Эйфель — тот самый, что построил Эйфелеву башню.</p></div>
+<div class="card"><h3>Вера Мухина — «Рабочий и колхозница»</h3><small>1937 · нержавеющая сталь</small><p>Огромная фигура для Всемирной выставки в Париже — одна из первых больших скульптур из нержавеющей стали.</p></div>
+<div class="card"><h3>Константин Бранкузи — «Птица в пространстве»</h3><small>Румыния — Франция, с 1923 · бронза, мрамор</small><p>Не птица, а сам полёт: гладкая блестящая форма без перьев и крыльев. Так скульптура шагнула в новое время.</p></div>
+<div class="card"><h3>Генри Мур</h3><small>Англия, XX век · бронза, камень</small><p>Знаменит большими «лежащими фигурами» с отверстиями — они похожи на холмы и скалы. Его работы стоят в парках по всему миру.</p></div>
+<div class="card"><h3>Ангел Ужуписа</h3><small>Вильнюс, 2002 · скульптор Ромас Вильчяускас</small><p>Трубящий ангел — символ «республики художников» Ужупис. Загляни к нему, когда будешь гулять по старому Вильнюсу.</p></div>
+<div class="card"><h3>Памятник Адаму Мицкевичу</h3><small>Вильнюс, 1984 · скульптор Гедиминас Йокубонис</small><p>Великий поэт, учившийся в Вильнюсском университете, стоит у костёла Святой Анны — одно из самых любимых мест горожан.</p></div>
+</div>
+</section>
+
+<section class="panel" id="lepim">
+<h2>🧒 Лепим вместе из пластилина</h2>
+<div class="cards">
+<div class="card"><span class="e">🦔</span><h3>Ёжик</h3><ol><li>Скатай коричневую каплю — это тело.</li><li>Острый кончик — носик: прилепи чёрный шарик.</li><li>Глазки — две маленькие точки.</li><li>Иголки: семечки, макароны или спички без головок воткни в спинку.</li></ol><p class="tip">Иголки из семечек — самые настоящие!</p></div>
+<div class="card"><span class="e">🐌</span><h3>Улитка</h3><ol><li>Раскатай длинную колбаску и сверни в спираль — домик.</li><li>Вторую колбаску потолще — тело, согни у головы.</li><li>Посади домик на тело.</li><li>Рожки из тонких колбасок с шариками на концах.</li></ol></div>
+<div class="card"><span class="e">⛄</span><h3>Снеговик</h3><ol><li>Три белых шара: большой, средний, маленький.</li><li>Поставь друг на друга, слегка прижми.</li><li>Морковка-нос из оранжевого конуса.</li><li>Ведро на голову, пуговицы, ручки-веточки.</li></ol></div>
+<div class="card"><span class="e">🐞</span><h3>Божья коровка</h3><ol><li>Красный шарик разрежь стекой пополам по спинке.</li><li>Чёрная головка спереди.</li><li>Чёрные точки на спинку.</li><li>Лапки — шесть тонких колбасок снизу.</li></ol></div>
+<div class="card"><span class="e">🍎</span><h3>Фрукты для кукол</h3><ol><li>Яблоко — шар с ямкой сверху и веточкой.</li><li>Груша — капля, расширенная снизу.</li><li>Банан — жёлтая колбаска, слегка изогнутая.</li><li>Виноград — горка маленьких шариков.</li></ol></div>
+<div class="card"><span class="e">🏺</span><h3>Своя вазочка из глины</h3><ol><li>Скатай шар, вдави большой палец в центр.</li><li>Поворачивай и прищипывай стенки — как будто на круге.</li><li>Выровняй край мокрым пальцем.</li><li>Дай высохнуть 2–3 дня и раскрась гуашью.</li></ol><p class="tip">Сначала потренируйся на нашем 3D-круге выше.</p></div>
+</div>
+<p class="hint">Совет родителям: пластилин тренирует мелкую моторику — а значит, и речь, и будущий почерк. 15 минут лепки — лучше, чем час с телефоном.</p>
+</section>
+</div>
+
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const $=id=>document.getElementById(id);
+const N=9,PRE={vase:[.55,.6,.75,.85,.7,.45,.32,.38,.5],jug:[.6,.75,.85,.8,.6,.4,.35,.42,.55],bowl:[.35,.55,.72,.85,.93,.98,1,1,1],amph:[.18,.4,.7,.85,.8,.55,.3,.28,.45],cup:[.6,.62,.63,.64,.65,.66,.67,.68,.7]};
+let R=PRE.vase.slice(),spin=true;
+const MAT={clay:{c:0x9c6b4e,r:.9,m:0},terra:{c:0xc0623a,r:.75,m:0},white:{c:0xf4f1ea,r:.25,m:0},blue:{c:0x1f5fa8,r:.18,m:.1},gold:{c:0xd4a63a,r:.25,m:1}};
+// 2D профиль
+const pc=$("pc"),px=pc.getContext("2d");let drag=-1;
+let fw=0,fh=0;function fit(){const r=$("prof").getBoundingClientRect();if(!r.width||(r.width===fw&&r.height===fh))return;fw=r.width;fh=r.height;pc.width=r.width*devicePixelRatio;pc.height=r.height*devicePixelRatio;draw2()}
+const yOf=i=>pc.height*(.92-.84*i/(N-1)),xOf=v=>pc.width*(.1+.8*v);
+function draw2(){const w=pc.width,h=pc.height;px.clearRect(0,0,w,h);px.strokeStyle="#ffffff22";px.lineWidth=2;px.beginPath();px.moveTo(xOf(0),0);px.lineTo(xOf(0),h);px.stroke();
+ px.fillStyle="#9c6b4e";px.beginPath();px.moveTo(xOf(0),yOf(0));for(let i=0;i<N;i++)px.lineTo(xOf(R[i]),yOf(i));px.lineTo(xOf(0),yOf(N-1));px.fill();
+ px.strokeStyle="#f6cb5c";px.lineWidth=3*devicePixelRatio;px.beginPath();for(let i=0;i<N;i++){i?px.lineTo(xOf(R[i]),yOf(i)):px.moveTo(xOf(R[i]),yOf(i))}px.stroke();
+ for(let i=0;i<N;i++){px.fillStyle=i===drag?"#fff":"#f6cb5c";px.beginPath();px.arc(xOf(R[i]),yOf(i),11*devicePixelRatio,0,7);px.fill()}}
+const ppos=e=>{const r=pc.getBoundingClientRect();return[(e.clientX-r.left)*devicePixelRatio,(e.clientY-r.top)*devicePixelRatio]};
+$("prof").addEventListener("pointerdown",e=>{const [x,y]=ppos(e);let b=-1,bd=1e9;for(let i=0;i<N;i++){const d=Math.hypot(x-xOf(R[i]),y-yOf(i));if(d<bd){bd=d;b=i}}if(bd<60*devicePixelRatio){drag=b;$("prof").setPointerCapture(e.pointerId);move(x)}});
+$("prof").addEventListener("pointermove",e=>{if(drag<0)return;move(ppos(e)[0])});
+addEventListener("pointerup",()=>{if(drag>=0){drag=-1;draw2()}});
+function move(x){R[drag]=Math.min(1,Math.max(.12,(x/pc.width-.1)/.8));draw2();build()}
+// 3D
+const view=$("view");let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"})}catch(e){$("glNo").hidden=false}
+if(renderer){
+renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));view.append(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,2.2,6.5);
+const ctr=new OrbitControls(cam,renderer.domElement);ctr.target.set(0,1.1,0);ctr.enablePan=false;ctr.minDistance=3.5;ctr.maxDistance=10;
+scene.add(new THREE.HemisphereLight(0xfff1e0,0x3a2418,1.1));const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(3,5,4);scene.add(dl);const dl2=new THREE.DirectionalLight(0xffd0a0,.8);dl2.position.set(-4,2,-3);scene.add(dl2);
+// круг
+const disk=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.9,.18,64),new THREE.MeshStandardMaterial({color:0x5a4636,roughness:.8}));disk.position.y=-.09;scene.add(disk);
+const mat=new THREE.MeshStandardMaterial({color:0x9c6b4e,roughness:.9,metalness:0,side:THREE.DoubleSide});let mesh=null,grp=new THREE.Group();scene.add(grp);
+window.__build=()=>{const H=2.4,SC=1.4,T=.08;const curve=new THREE.CatmullRomCurve3(R.map((r,i)=>new THREE.Vector3(r*SC,i/(N-1)*H,0)));const pts=curve.getPoints(80).map(v=>new THREE.Vector2(Math.max(.05,v.x),v.y));
+ const out=[new THREE.Vector2(0,0),...pts];const top=pts[pts.length-1];const inner=pts.slice().reverse().map(p=>new THREE.Vector2(Math.max(.02,p.x-T),Math.max(T,p.y)));
+ const prof=[...out,new THREE.Vector2(top.x-T/2,top.y+.02),...inner,new THREE.Vector2(0,T)];
+ if(mesh){grp.remove(mesh);mesh.geometry.dispose()}mesh=new THREE.Mesh(new THREE.LatheGeometry(prof,96),mat);grp.add(mesh)};
+const build0=()=>window.__build();build0();
+let lw=0,lh=0;function size(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h||(w===lw&&h===lh))return;lw=w;lh=h;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.setLength(w/h<.8?9.5:6.8);cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(view);size();
+renderer.domElement.addEventListener("webglcontextlost",e=>e.preventDefault());renderer.domElement.addEventListener("webglcontextrestored",()=>{build0()});
+(function loop(){requestAnimationFrame(loop);if(spin){grp.rotation.y+=.02;disk.rotation.y+=.02}ctr.update();renderer.render(scene,cam)})();
+window.__mat=k=>{const m=MAT[k];mat.color.setHex(m.c);mat.roughness=m.r;mat.metalness=m.m};
+$("bSave").onclick=()=>{const a=document.createElement("a");a.download="moya-vaza-studio-factura.png";renderer.render(scene,cam);a.href=renderer.domElement.toDataURL("image/png");a.click()};
+}
+function build(){window.__build&&window.__build()}
+$("pre").onclick=e=>{const b=e.target.closest("button");if(!b)return;R=PRE[b.dataset.p].slice();mark();draw2();build()};
+$("mat").onclick=e=>{const b=e.target.closest("button");if(!b)return;window.__mat&&window.__mat(b.dataset.m);$("mat").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+$("bSpin").onclick=()=>{spin=!spin;$("bSpin").setAttribute("aria-pressed",spin)};
+function mark(){}
+new ResizeObserver(fit).observe($("prof"));fit();
+$("mat").querySelector("button").setAttribute("aria-pressed","true");$("pre").querySelector("button").setAttribute("aria-pressed","true");
+$("pre").addEventListener("click",e=>{const b=e.target.closest("button");if(b)$("pre").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-reakcii.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

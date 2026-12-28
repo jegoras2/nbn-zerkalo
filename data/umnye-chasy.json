@@ -1,0 +1,179 @@
+{
+ "w": [
+  {
+   "g": "Уроки умных часов",
+   "t": "Урок 1. Что такое умные часы",
+   "s": "Умные часы — это маленький компьютер на запястье: экран, батарея, датчики и связь с телефоном. Они показывают время, но умеют и многое другое.",
+   "h": "Внутри умных часов есть процессор, память, цветной сенсорный экран и аккумулятор. Датчики измеряют движение и пульс, а по Bluetooth или Wi-Fi часы дружат с телефоном: показывают сообщения, звонки и погоду. В некоторых моделях есть своя SIM-карта (eSIM), и тогда часы могут звонить сами. Работают они на своей системе: у каждого производителя она своя. Поэтому программа, которая живёт в одних часах, не всегда подходит для других — её приходится адаптировать.",
+   "prompt": "a modern round smartwatch with a bright colourful digital watch face, soft silicone strap, a side crown button, shown from the front at a slight angle, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "современные круглые умные часы с яркими цифровым циферблатом, мягкий силиконовый ремешок, боковая кнопка-колёсико, вид спереди под небольшим углом, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1"
+  },
+  {
+   "g": "Уроки умных часов",
+   "t": "Урок 2. Как часы считают шаги и пульс",
+   "s": "Шаги считает крошечный датчик движения, а пульс — зелёный огонёк на обратной стороне часов, который «смотрит» сквозь кожу.",
+   "h": "Датчик движения (акселерометр) чувствует, как рука качается при ходьбе, и по ритму считает шаги. Для пульса на обратной стороне часов стоят светодиоды и светочувствительный датчик. Свет проходит сквозь кожу, а кровь в сосудах поглощает его по-разному, пока сердце сжимается и расслабляется. Часы замечают эти изменения и считают удары в минуту. Это не медицинский прибор: для врача нужны другие измерения, но для прогулки и спорта подходит.",
+   "prompt": "the back of a smartwatch showing a round glass sensor with small green LED lights and a charging contact ring, black ceramic back, seen straight from behind, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "обратная сторона умных часов: круглое стекло датчика с маленькими зелёными светодиодами и контактное кольцо для зарядки, чёрная керамическая задняя крышка, вид строго сзади, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/n-back1.webp",
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/n-back2.webp"
+   ],
+   "dkPat": "n-"
+  },
+  {
+   "g": "Уроки умных часов",
+   "t": "Урок 3. Как часы знают, где ты",
+   "s": "Часы находят место по сигналам спутников, по Wi-Fi и по вышкам мобильной связи. Поэтому на улице они точнее, чем в здании.",
+   "h": "Спутники навигации (GPS и похожие системы) посылают сигналы, а часы по задержке этих сигналов вычисляют, где они находятся. В здании спутники плохо слышны, и часы подключаются к известным сетям Wi-Fi или считают расстояние до вышек мобильной связи. Так работают и детские часы: родители открывают карту и видят, где сейчас ребёнок. Чем лучше виден спутникам, тем точнее точка на карте.",
+   "prompt": "a smartwatch showing a map with a glowing location pin and a route line on its round screen, small satellite icons orbiting around the watch in a stylised way, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "умные часы с картой на круглом экране, светящимся маркером места и линией маршрута, вокруг часов в стилизованном виде летают маленькие спутники, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/n-gps1.webp",
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/n-gps2.webp"
+   ],
+   "dkPat": "n-"
+  },
+  {
+   "g": "Уроки умных часов",
+   "t": "Урок 4. Умные часы, фитнес-браслет и детские часы",
+   "s": "Это три разных устройства. Браслет считает движение, умные часы запускают программы, а детские часы дают связь и показывают место.",
+   "h": "Фитнес-браслет — узкая полоска с небольшим экраном: считает шаги, сон и пульс, а программ почти не ставит. Умные часы — настоящий мини-компьютер: можно поставить приложения, ответить на звонок, оплатить покупку. Детские часы — простые и прочные: на них можно позвонить заранее выбранным номерам, нажать кнопку SOS, а родители видят место ребёнка на карте. Для защиты ребёнка нужна именно возможность позвонить и сообщить место, и в этом может помочь отдельная программа вроде Ляли-защитницы.",
+   "prompt": "three different wrist devices side by side: a slim fitness band, a round smartwatch and a chunky colourful kids watch with a large SOS-style button, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "три разных устройства на запястье рядом: тонкий фитнес-браслет, круглые умные часы и крупные яркие детские часы с большой кнопкой вызова, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/n-types1.webp",
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/n-types2.webp"
+   ],
+   "dkPat": "n-"
+  },
+  {
+   "g": "История умных часов",
+   "t": "Pulsar, 1972, США",
+   "s": "Первые электронные часы без стрелок показывали время светящимися красными цифрами. Они были очень дорогими и считались чудом техники.",
+   "h": "В 1972 году появились первые серийные электронные цифровые часы Pulsar. Время показывали светодиоды: чтобы увидеть цифры, нужно было нажать кнопку, иначе они гасли и экономили батарею. Такие часы стоили как маленький автомобиль и были игрушкой для богатых. Но именно с них началась эра электронных часов, которая через сорок лет привела к умным часам.",
+   "prompt": "a retro 1970s digital wristwatch with a bright red LED display showing the time, stainless steel case and metal bracelet, glowing red digits, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "ретро-часы 1970-х с яркими красными светодиодными цифрами, корпус из нержавеющей стали и металлический браслет, светящиеся красные цифры, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/pulsar-1.webp",
+   "dk": 1,
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/pulsar-2.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-pulsar1.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-pulsar2.webp"
+   ],
+   "dkPat": "pulsar-"
+  },
+  {
+   "g": "История умных часов",
+   "t": "Часы-калькулятор, 1980-е",
+   "s": "В начале 1980-х японские фирмы, в том числе Casio и Seiko, выпустили часы с калькулятором и записной книжкой — первые «умные» часы своего времени.",
+   "h": "В 1980-е в моде были часы, на запястье которых умещались калькулятор, будильник, секундомер и записная книжка с телефонами. Такие часы выпускали Casio, Seiko и другие японские фирмы. Они были простыми, но в них уже была идея, на которой стоят современные часы: маленький помощник всегда рядом, на руке.",
+   "prompt": "a retro 1980s calculator wristwatch with tiny rubber number keys on the dial face and a grey digital display, resin case and bracelet, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "ретро-часы 1980-х с калькулятором: на лицевой стороне крошечные резиновые кнопки с цифрами и серый цифровой экран, корпус и браслет из смолы, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/n-calc1.webp",
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/n-calc2.webp"
+   ],
+   "dkPat": "n-"
+  },
+  {
+   "g": "История умных часов",
+   "t": "Garmin Forerunner, 2003",
+   "s": "Одни из первых беговых часов со спутниковой навигацией: они показывали, как далеко и как быстро бежит спортсмен.",
+   "h": "В 2003 году компания Garmin выпустила Forerunner 101 — одни из первых наручных GPS-часов для бега. Часы получали сигнал со спутников и считали расстояние и скорость. Они были большими и толстыми, зато впервые простой бегун мог без карты и линейки узнать, сколько километров он пробежал. Так навигация переехала с телефонов и автомобилей на запястье.",
+   "prompt": "a chunky early 2000s sport GPS running watch with a big monochrome screen, thick black case, rubber strap and a small antenna bump on top, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "большие спортивные GPS-часы начала 2000-х для бега: крупный монохромный экран, толстый чёрный корпус, резиновый ремешок и небольшой выступ антенны сверху, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/garmin-1.webp",
+   "dk": 1,
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/garmin-2.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-garmin1.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-garmin2.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-garmin3.webp"
+   ],
+   "dkPat": "garmin-"
+  },
+  {
+   "g": "История умных часов",
+   "t": "Pebble, 2012–2013",
+   "s": "Часы Pebble собрали на сайте народного сбора средств больше десяти миллионов долларов и показали, что люди хотят умные часы.",
+   "h": "В 2012 году команда Pebble попросила деньги на создание умных часов на сайте Kickstarter — и люди дали больше десяти миллионов долларов. Часы показывали сообщения с телефона на недорогом экране, который был виден на солнце и держал заряд несколько дней. Pebble не стали самой большой компанией, но доказали, что маленькая команда с хорошей идеей может сдвинуть целую отрасль.",
+   "prompt": "a square e-paper smartwatch with a black and white high contrast display showing a message, a thick colourful rubber strap and four small side buttons, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "квадратные умные часы с чёрно-белым контрастным экраном электронной бумаги, на нём сообщение, толстый цветной резиновый ремешок и четыре маленькие боковые кнопки, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/pebble-1.webp",
+   "dk": 1,
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/pebble-2.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-pebble1.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-pebble2.webp"
+   ],
+   "dkPat": "pebble-"
+  },
+  {
+   "g": "История умных часов",
+   "t": "Galaxy Gear и Android Wear, 2013–2014",
+   "s": "Samsung показал свои умные часы в 2013 году, а в 2014-м Google предложил общую систему для часов разных производителей.",
+   "h": "В 2013 году Samsung выпустил Galaxy Gear, а в 2014 году Google представил систему для часов, которая стала называться Android Wear, а потом Wear OS. Теперь разные производители могли делать часы на одной основе. С тех пор в магазинах часов появились и другие системы: у Apple, у самого Samsung и у других фирм.",
+   "prompt": "a square early-style smartwatch with a rectangular colour touch screen and a built-in tiny camera on the strap, fabric-textured band, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "квадратные умные часы раннего типа с прямоугольным цветным сенсорным экраном и крошечной камерой на ремешке, тканевая текстура ремешка, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/samsung-galaxy-watch.webp",
+   "dk": 1,
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/n-gear1.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-gear2.webp"
+   ],
+   "dkPat": "samsung"
+  },
+  {
+   "g": "История умных часов",
+   "t": "Apple Watch, 2015",
+   "s": "Apple Watch вышли в 2015 году и сделали умные часы массовыми: теперь их носят миллионы людей по всему миру.",
+   "h": "Apple показала свои часы в 2014 году, а в продажу они поступили в 2015-м. Прямоугольный экран, колёсико-корона и датчик пульса, интерфейс, который понятен с первого раза. Позже появились звонки без телефона, датчики для здоровья и функции безопасности. Умные часы стали привычной вещью на запястье и для взрослых, и для подростков.",
+   "prompt": "a rounded-rectangle smartwatch with a bright colourful watch face, a side digital crown and a button, aluminium case with a fabric sport band, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "умные часы в закруглённом прямоугольном корпусе с яркими циферблатом, боковой колёсико-короной и кнопкой, алюминиевый корпус и тканевый спортивный ремешок, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/apple-watch.webp",
+   "dk": 1,
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/n-apple1.webp",
+    "/nbn-zerkalo/img/umnye-chasy/n-apple2.webp"
+   ],
+   "dkPat": "apple-watch"
+  },
+  {
+   "g": "Ребёнок и часы",
+   "t": "Ляля-защитница на запястье (идея)",
+   "s": "Ляля — добрый персонаж-защитник. Ребёнок говорит «Ляля, мне страшно» или нажимает одну большую кнопку, и родители получают сигнал с картой.",
+   "h": "Ляля-защитница уже есть как приложение для Android. Для часов мы предлагаем отдельную программу. Ляля не шпионит и ничего не записывает, пока ребёнок не позовёт её. Когда ребёнок говорит «Ляля, мне страшно» или нажимает кнопку: Ляля отвечает «Я рядом, звоню маме»; у ребёнка есть 5 секунд, чтобы отменить вызов, если он нажал по ошибке; мама и папа получают сообщение «Нужна помощь» со ссылкой на карту, а через две минуты место присылается снова; Ляля успокаивает ребёнка и подсказывает, что делать: идти к взрослым, громко крикнуть «Не трогайте меня!», уйти. Запись звука остаётся только на часах ребёнка и только для родителей. Сейчас это идея и иллюстрация, а не готовый продукт.",
+   "prompt": "a round smartwatch on a child wrist showing a kind pink protector character with a heart-shaped shield on its screen, two big buttons on screen, friendly cartoon style, soft pastel colours, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "круглые умные часы на детской руке, на экране добрый розовый персонаж-защитник с сердцем-щитом и две большие кнопки, дружелюбный мультяшный стиль, мягкие пастельные цвета, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/n-lyalya2.webp",
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/n-lyalya1.webp"
+   ],
+   "dkPat": "n-"
+  },
+  {
+   "g": "Ребёнок и часы",
+   "t": "Как научить ребёнка пользоваться кнопкой SOS",
+   "s": "Кнопка помощи работает, только если ребёнок её не боится и знает, когда нажимать. Лучше потренироваться вместе, как на пожарных учениях.",
+   "h": "Расскажите ребёнку простыми словами: «Если тебе страшно, плохо или тебя кто-то обижает, нажми на эту кнопку, и мама с папой узнают, где ты». Нажмите её вместе в спокойный день, пусть ребёнок увидит, как приходит сообщение. Раз в месяц устраивайте учебную тревогу: родители получают пометку «Учебная, всё хорошо», и ничего не записывается. Объясните, что нажимать из шалости нельзя, но и бояться ошибиться не нужно: ошибку можно отменить.",
+   "prompt": "a child and a parent hands together pressing a big round help button on a kids smartwatch, friendly cartoon style, bright cheerful colours, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "руки ребёнка и родителя вместе нажимают большую круглую кнопку помощи на детских умных часах, дружелюбный мультяшный стиль, яркие весёлые цвета, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/n-sos1.webp",
+   "dkPat": "n-"
+  },
+  {
+   "g": "Ребёнок и часы",
+   "t": "Заряд, ремешок и вода: уход за часами ребёнка",
+   "s": "Детские часы живут рядом с играми и дождём. Заряжайте их на ночь, проверяйте ремешок и защиту от воды.",
+   "h": "Хорошие детские часы должны пережить падение и мокрую ладонь. Заряжайте их каждый вечер, как телефон, — тогда утром они не подведут. Проверяйте ремешок: он не должен натирать кожу, и его нужно менять, когда ребёнок вырос. Посмотрите в описании, насколько часы защищены от воды, и не носите их в душе или бассейне, если это не разрешено. Раз в месяц протирайте датчик с обратной стороны мягкой тряпочкой.",
+   "prompt": "a kids smartwatch on a charging dock with a small battery icon on the screen, a spare colourful silicone strap and a soft cloth next to it, photorealistic macro product photo, every detail visible, isolated on pure white background, soft even studio lighting, no shadow, no logo, no brand name, no text on the screen, ready for image-to-3D conversion, 1:1",
+   "promptRu": "детские умные часы на зарядной подставке с маленьким значком батареи на экране, рядом запасной цветной силиконовый ремешок и мягкая тряпочка, фотореалистичное макро-фото изделия, видны все детали, изолировано на чисто белом фоне, мягкий ровный студийный свет, без тени, без логотипа, без названия марки, без надписей на экране, готово для конвертации изображения в 3D, 1:1",
+   "img": "/nbn-zerkalo/img/umnye-chasy/n-charge1.webp",
+   "more": [
+    "/nbn-zerkalo/img/umnye-chasy/n-charge2.webp"
+   ],
+   "dkPat": "n-"
+  }
+ ]
+}

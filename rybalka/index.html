@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Рыбалка — увлекательно и захватывающе — Studio Factura</title>
+<meta name="description" content="Рыбалка простыми словами: история Жоры в Гвинейском заливе, виды рыбалки, снасти и узлы, этика «поймал — отпусти», безопасность на воде и льду и рыбалка в Литве по правилам.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#06122a;--panel:#0c1d3d;--panel2:#13294f;--ink:#eaf2ff;--muted:#a9bddc;--line:#24406e;--acc:#7cc4ff;--gold:#ffd166;--green:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1d4a8a,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.myth{border-left:4px solid var(--gold);padding-left:12px}
+.note{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+a{color:var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--panel2);color:var(--acc)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;background:var(--panel2);border-radius:14px;padding:10px 12px 10px 48px;position:relative}.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#06122a;font-weight:800;display:grid;place-items:center;font-size:14px}
+.ladder{display:grid;gap:10px;list-style:none;padding:0}
+.ladder li{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;align-items:start}
+.ladder .k{font:800 1.25rem "Rubik",sans-serif;color:var(--gold)}
+.ladder .k small{display:block;font:700 12px "Nunito",sans-serif;color:var(--muted);letter-spacing:.02em}
+.ladder p{margin:0}
+@media (max-width:520px){.ladder li{grid-template-columns:minmax(0,1fr)}}
+.planes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.plane{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.plane b{font:800 1.05rem "Rubik",sans-serif}
+.plane .tag{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.plane .num{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hero-sky{font-size:clamp(2.2rem,9vw,3.4rem);text-align:center;margin:0;letter-spacing:.2em}
+
+.ph{display:inline-block;background:#3a2a00;color:var(--gold);border:1px dashed var(--gold);border-radius:8px;padding:0 6px;font-size:14px;font-weight:800}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line)}.zimg{float:right;width:min(42%,260px);margin:0 0 12px 16px;border-radius:14px;border:1px solid var(--line)}.photo{background:var(--panel2);border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.time{list-style:none;padding:0;display:grid;gap:8px}
+.time li{background:var(--panel2);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}
+.time b.y{font:800 1.1rem "Rubik",sans-serif;color:var(--gold)}
+
+.stance{background:linear-gradient(135deg,#123d2a,#0c1d3d);border:2px solid var(--green);border-radius:22px;padding:20px}.stance h2{color:var(--green)}
+.warn{border-left:4px solid #ff8a7a;padding-left:12px}
+.frow{display:flex;gap:12px;margin:14px 0 6px;justify-content:center}.frow>a{min-width:0;display:block}.frow img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.frow.solo>a{max-width:min(100%,440px)}.fcap{color:var(--muted);font-size:.92em;text-align:center;margin:0 0 10px}.hero-emb{display:flex;gap:12px;justify-content:center;margin:6px auto 0;max-width:420px}.hero-emb img{width:100%;border-radius:18px;display:block}.hero-emb a{flex:1 1 0;min-width:0}</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a> · <a href="/hunting/">📷 Охота и фотоохота</a> · <a href="/animals/">🐾 Вселенная животных</a></nav>
+<div class="hero-emb" style="max-width:240px"><a href="/nbn-zerkalo/img/rybalka/znachok.webp" target="_blank"><img src="/nbn-zerkalo/img/rybalka/znachok.webp" alt="Studio Factura · Piscatio — значок рыбалки"></a></div>
+<h1>Рыбалка — увлекательно и захватывающе</h1>
+<p class="lead">Тишина у воды, дрожь поплавка, рывок — и сердце в пятки. Истории Жоры, виды рыбалки, снасти, честная рыбалка «поймал — отпусти», безопасность и правила в Литве.</p>
+<div class="tabs"><a href="#zhora">История Жоры</a><a href="#ryby">Что за рыбы?</a><a href="#vidy">Виды рыбалки</a><a href="#snasti">Снасти и узлы</a><a href="#nazhivka">Наживка и погода</a><a href="#etika">Этика</a><a href="#bezopasnost">Безопасность</a><a href="#eda">Рыба на столе</a><a href="#litva">Рыбалка в Литве</a></div>
+
+<section class="card" id="zhora">
+<h2>🌊 История Жоры: Гвинейский залив</h2>
+<p>Когда я был мальчишкой, мы жили в Гвинее. Там во время отлива море уходит далеко — я сейчас точно не скажу, но, наверное, не меньше чем на пятьдесят метров. И открываются невысокие скалы, очень острые. Местные ребята бегают по ним босиком, а обычному человеку, такому как я, пройтись очень больно. Поэтому мы всегда ходили в сандалиях.</p>
+<p>Однажды меня взял с собой папин друг. Я стою, держу удочку в руках. А он говорит: «Нет, здесь так нельзя ловить. Забрось, воткни удочку в отверстие в камне — и спрячься. Только тогда рыба клюнет». Я такого ещё не слышал. Но как только я так сделал — тут же вытащил красного-красного морского окуня, или карася, как я его тогда называл. И наловили мы их немало.</p>
+<p>Потом он научил меня забрасывать донку: раскручиваешь её — и бросаешь. А на палец лучше намотать изоленту, чтобы леска скользила и не резала. И вот — раз, клёв! Я дёрнул, давай тянуть — и зацеп. А он говорит: «Подожди, отпусти. Эта рыба умная. Она специально зашла в коралловые камни и ждёт, чтобы ты дёрнул и оборвал». Я только отпустил — она сразу пошла наверх. И я вытащил капитана, сантиметров пятьдесят, не меньше. Удовольствие, конечно, было сумасшедшее.</p>
+<p>А мой папа поймал мурену — небольшую, где-то с метр длиной. Он так перепугался! Когда он её вытащил, она начала виться и ползти, как змея. Но, как потом выяснилось, очень вкусная.</p>
+<p><span class="ph">[Жора дополнит: фото, другие рыбацкие истории]</span></p>
+<p class="myth"><b>Что взять себе из этой истории:</b> слушай тех, кто знает место. Местный рыбак знает, где прячется рыба, когда она клюёт и как она хитрит. Терпение и спокойствие ловят больше, чем сила.</p>
+<div class="frow"><a style="flex:1.771 1 0" href="/nbn-zerkalo/img/rybalka/rassvet.webp" target="_blank"><img src="/nbn-zerkalo/img/rybalka/rassvet.webp" alt="Дедушка с внучкой рыбачат на рассвете" loading="lazy"></a><a style="flex:1.0 1 0" href="/nbn-zerkalo/img/rybalka/otpuskaem.webp" target="_blank"><img src="/nbn-zerkalo/img/rybalka/otpuskaem.webp" alt="Рыбку отпускаем обратно в воду" loading="lazy"></a></div><p class="fcap">Рыбалка на рассвете — и рыбку отпускаем.</p></section>
+
+<section class="card" id="ryby">
+<h2>🐟 Что это были за рыбы?</h2>
+<ul>
+<li><b>«Капитан».</b> Классический «рыба-капитан» — это <b>отолит, или сенегальский (белый) капитан</b> из семейства горбылёвых (<i>Pseudotolithus</i>, Sciaenidae): крупная хищная рыба западноафриканского побережья, в том числе Гвинейского залива. В советской и постсоветской торговле под именем «капитан» нередко продавали и другую белую морскую рыбу, например бротолу. По-французски в Западной Африке «capitaine» называют ещё и рыб-нитепёров (<i>Polydactylus</i>). Какой именно «капитан» попался Жоре, точно уже не узнать — но тот, что ушёл в кораллы и ждал, пока дёрнешь, был настоящим хитрецом. <span class="note">(Подсказку нашёл Жора.)</span></li>
+<li><b>Красная рыба.</b> По описанию это, <b>возможно</b>, луциан (снэппер, род <i>Lutjanus</i>) или морской карась (спаровые) — у берегов Западной Африки они встречаются. Точно по воспоминанию определить нельзя.</li>
+<li><b>Мурена</b> (семейство муреновых). У неё мощные челюсти и острые зубы, она сильно кусается — брать её руками нельзя, только инструментом.</li>
+</ul>
+<p class="warn"><b>Важно о тропической рыбе.</b> В тёплых морях у рифов бывает сигуатера — отравление токсином, который накапливается в крупных хищных рифовых рыбах. Его <b>не убивают ни варка, ни заморозка</b>, больше всего токсина в голове и внутренностях. Поэтому в тропиках так важно знание местных: они знают, какую рыбу и из каких мест можно есть.</p>
+</section>
+
+<section class="card" id="vidy">
+<h2>🎣 Виды рыбалки</h2>
+<ul>
+<li><b>Поплавочная удочка</b> — классика и лучший старт: поплавок показывает поклёвку. Карась, плотва, окунь.</li>
+<li><b>Донная снасть и фидер</b> — грузило держит наживку на дне, поклёвку видно по кончику удилища или колокольчику. Лещ, карп, налим. Донка Жоры в Гвинее — та самая донная снасть.</li>
+<li><b>Спиннинг</b> — ловля хищника на искусственные приманки: блёсны, воблеры, силиконовые рыбки. Щука, судак, окунь.</li>
+<li><b>Нахлыст</b> — заброс лёгкой искусственной мушки тяжёлым шнуром. Форель, хариус. Красиво и непросто.</li>
+<li><b>Троллинг</b> — приманку тянут за движущейся лодкой.</li>
+<li><b>Морская рыбалка</b> — с берега, пирса или лодки. В Литве — Балтийское море.</li>
+<li><b>Зимняя, подлёдная</b> — мормышка, балансир, жерлицы через лунку. Только по крепкому льду!</li>
+</ul>
+</section>
+
+<section class="card" id="snasti">
+<h2>🧵 Снасти и узлы простыми словами</h2>
+<ul>
+<li><b>Удилище</b> — длина и тест (с каким весом приманок работает).</li>
+<li><b>Катушка</b> — безынерционная для спиннинга и фидера; для поплавочной удочки можно и без неё.</li>
+<li><b>Леска или плетёный шнур</b> — тоньше леска — больше поклёвок, но легче оборвать. Шнур прочнее, но почти не тянется.</li>
+<li><b>Крючок, грузило, поплавок, вертлюжок, поводок</b>; для щуки — металлический поводок, иначе она перекусит леску.</li>
+</ul>
+<h3>Узлы, которые стоит выучить</h3>
+<ul>
+<li><b>Клинч (улучшенный клинч)</b> — для крючка и вертлюжка: продеть леску в ушко, обмотать её вокруг себя 5–7 раз, конец продеть в петельку у ушка, смочить и затянуть.</li>
+<li><b>Паломар</b> — очень надёжный: сложить леску вдвое, продеть петлю в ушко, завязать простой узел, надеть петлю на крючок, смочить и затянуть.</li>
+<li><b>Петля в петлю</b> — чтобы быстро менять поводки.</li>
+</ul>
+<p class="note">Совет: любой узел перед затягиванием смачивают водой — так леска не перегревается и не теряет прочность.</p>
+</section>
+
+<section class="card" id="nazhivka">
+<h2>🪱 Наживка, прикормка и погода</h2>
+<ul>
+<li><b>Животная наживка:</b> червь, опарыш, мотыль — почти универсальны.</li>
+<li><b>Растительная:</b> хлеб, кукуруза, перловка, тесто — карась, карп, плотва.</li>
+<li><b>Искусственные приманки</b> — для хищника.</li>
+<li><b>Прикормка</b> собирает рыбу на месте ловли — в меру: лишняя портит воду.</li>
+<li><b>Погода:</b> рыбаки замечают, что рыба лучше клюёт при стабильной погоде, а резкие перемены давления и сильный ветер часто «выключают» клёв. Лучшие часы — раннее утро и вечер.</li>
+</ul>
+</section>
+
+<section class="stance" id="etika">
+<h2>💚 Этика: поймал — полюбуйся — отпусти</h2>
+<p>Как и в разделе <a href="/hunting/">про охоту</a>, мы за бережное отношение к живому. Рыбалка — это прежде всего тишина, природа и азарт. Многие рыбаки ловят по принципу <b>«поймал — отпусти» (catch &amp; release)</b>: сфотографировал трофей — и вернул его в воду.</p>
+<ul>
+<li>Отпуская, держите рыбу мокрыми руками, недолго держите на воздухе, используйте крючки без бородки или аккуратно извлекайте крючок экстрактором.</li>
+<li>Соблюдайте размеры и нормы улова — маленькой рыбе нужно вырасти.</li>
+<li>Не оставляйте мусор. <b>Брошенная леска и крючки калечат и убивают птиц и животных</b> — забирайте их с собой.</li>
+<li>Фотография с рыбой — тоже трофей. Как фотоохота, только у воды.</li>
+</ul>
+</section>
+
+<section class="card" id="bezopasnost">
+<h2>🦺 Безопасность</h2>
+<div class="myth"><b>🪷 История Жоры: лилии на речке.</b> Жоре было 16 лет. На речке в Пироговке (Шостка) парень лет 24 уступал дорогу катеру, свернул не к берегу, а в лилии — и запутался. Жора, хотя у него второй взрослый разряд по плаванию, прыгать не стал: в лилиях можно запутаться и самому. Он подошёл лодкой задним ходом — так быстрее, чем разворачиваться, — и вытащил парня, который был уже под водой, за волосы. С берега кричали «что ты медлишь!», но спешка без головы погубила бы обоих.
+<ul>
+<li><b>Не плывите к лилиям и водорослям</b> — запутаться в стеблях очень легко.</li>
+<li><b>Не прыгайте спасать в лилии или на тонкий лёд.</b> Сначала — дотянуться (весло, палка, верёвка), бросить что‑то плавучее, подойти на лодке, звать на помощь и звонить 112. Самому в воду — только если нет другого выхода и вы умеете спасать.</li>
+<li><b>Все истории и правила</b> — на странице <a href="/water-safety/">«Безопасность на воде — советы Жоры»</a>.</li>
+<li><b>Объясните детям заранее.</b> Жора помнит случай, когда мальчик провалился под лёд, девочка бросилась его спасать — и погибли оба.</li>
+</ul></div>
+
+<ul>
+<li><b>На лодке — спасательный жилет</b>, всегда. Скажите близким, куда и когда идёте.</li>
+<li><b>Гроза:</b> при первых раскатах — сматывайте удочки и уходите от воды. Удилище — отличный громоотвод.</li>
+<li><b>Солнце:</b> кепка, очки, крем, вода.</li>
+<li><b>Крючок в пальце:</b> неглубокий — аккуратно извлечь, промыть, обработать. Глубокий, в лице, у глаза — к врачу. Проверьте прививку от столбняка.</li>
+</ul>
+<h3>❄️ На льду</h3>
+<ul>
+<li>Рыбаки часто называют ориентир: <b>около 7 см прозрачного льда для одного человека и около 12 см для группы</b>. Это не официальная норма — лёд бывает очень разным. Белый, тёмный, рыхлый лёд, места у камыша, коряг, родников и впадающих ручьёв — опасны.</li>
+<li>Проверяйте лёд пешнёй у берега. С собой — <b>спасалки (два шипа на шнуре)</b>, верёвка, жилет. Не сверлите много лунок рядом.</li>
+<li><b>Если провалились:</b> не паникуйте, раскиньте руки, не опирайтесь на край грудью — выползайте, лягте на лёд, перекатывайтесь и отползайте тем же путём, каким пришли.</li>
+<li><b>Если провалился другой:</b> не подходите к краю, подавайте верёвку, шарф, ветку, лёжа; можно цепочкой. <b>Сразу звоните 112.</b></li>
+</ul>
+</section>
+
+<section class="card" id="eda">
+<h2>🍳 Рыба на столе — безопасно</h2>
+<ul>
+<li>В рыбе бывают паразиты. <b>Хорошо прожаренная или проваренная рыба безопасна.</b></li>
+<li>Если рыбу хотят есть сырой, слабосолёной или маринованной, по правилам ЕС её предварительно <b>замораживают не менее чем при −20 °C не меньше 24 часов</b> (или при −35 °C не меньше 15 часов). Домашняя морозилка не всегда держит такую температуру.</li>
+<li>Улов держите в холоде и чистите в тот же день.</li>
+<li>В тропиках помните о сигуатере (см. выше) — её не убивает ни огонь, ни мороз.</li>
+</ul>
+</section>
+
+<section class="card" id="litva">
+<h2>🇱🇹 Рыбалка в Литве по правилам</h2>
+<ul>
+<li><b>Билет рыболова-любителя</b> (žvejo mėgėjo bilietas) — основной документ для государственных водоёмов, которые не сданы в аренду. Бывает на 2 дня, месяц или год. Покупают в официальной системе <a href="https://www.alisas.lt/">ALIS (alisas.lt)</a>, а также в терминалах «Perlas» и на кассах «Maxima». Иностранцы тоже могут купить.</li>
+<li><b>Карточка рыболова</b> (žvejo mėgėjo kortelė) — нужна для ограниченной рыбалки на отдельных водоёмах и для некоторых видов (например, сиг, речная минога).</li>
+<li><b>Бесплатно, без билета</b> — дети до 18 лет, пенсионеры и люди с инвалидностью, если есть подтверждающий документ.</li>
+<li>На месте достаточно номера разрешения и документа, удостоверяющего личность.</li>
+<li><b>Арендованные водоёмы</b> — отдельное разрешение арендатора (тоже в ALIS). На частных водоёмах правила устанавливает владелец.</li>
+<li><b>Нельзя ловить</b> лосося и кумжу (šlakis). Угря — нельзя в Куршском заливе, в других местах — не больше трёх. Мраморную форель отпускают (кроме участка реки Мяркис по карточке).</li>
+<li>Весной и осенью действуют <b>нерестовые запреты</b>, есть минимальные размеры рыб и нормы улова, запрещённые способы (сети, острога, электричество и т. п.) — проверяйте актуальные Правила любительского рыболовства перед поездкой.</li>
+<li>Надзор — <b>Департамент охраны окружающей среды</b> (<a href="https://aad.lrv.lt/">aad.lrv.lt</a>). Видите браконьеров — звоните 112.</li>
+</ul>
+<h3>Где ловить</h3>
+<p>Тысячи озёр и рек, Куршский залив, Балтийское море, водохранилища — например, Каунасское море. Перед поездкой проверьте в ALIS, не сдан ли водоём в аренду и нет ли там ограниченной рыбалки.</p>
+<p><span class="ph">[Жора дополнит: любимые места и советы]</span></p>
+</section>
+
+<section class="card">
+<h2>📚 Источники</h2>
+<ul class="note">
+<li><a href="https://fishbase.se/summary/Pseudotolithus-senegalensis.html">FishBase: Pseudotolithus senegalensis — сенегальский горбыль (капитан)</a></li>
+<li><a href="https://fishbase.se/summary/5002">FishBase: Polydactylus quadrifilis, гигантский африканский нитепёр</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Giant_African_threadfin">Wikipedia: Giant African threadfin</a></li>
+<li><a href="https://www.health.qld.gov.au/cdcg/index/ciguatera-fish-poisoning">Queensland Health (правительство Квинсленда): сигуатера</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2004/853/oj">EUR-Lex: Регламент (ЕС) № 853/2004 — заморозка рыбы против паразитов</a></li>
+<li><a href="https://www.lrt.lt/naujienos/laisvalaikis/13/2637142/issiruose-i-zvejyba-nepamirskite-isigyti-leidimo-svarbi-informacija-zvejams">LRT: разрешения на рыбалку, ALIS, кто ловит бесплатно</a></li>
+<li><a href="https://www.lrt.lt/naujienos/laisvalaikis/13/1560687/zvejai-jau-skuba-grezti-eketes-ka-zinoti-pries-lipant-ant-ledo-ir-kaip-saugiai-pasiruosti-zvejybai">LRT: что знать перед выходом на лёд</a></li>
+<li><a href="https://e-seimas.lrs.lt/rs/actualedition/TAIS.440832/hXOqPQnDXj/">e-seimas: Правила любительского рыболовства (актуальная редакция)</a></li>
+<li><a href="https://www.alisas.lt/">ALIS — официальная система разрешений</a> · <a href="https://aad.lrv.lt/">Aplinkos apsaugos departamentas</a></li>
+</ul>
+<p class="note">Страница познавательная. Правила меняются — перед рыбалкой проверяйте актуальную редакцию. Отметки <span class="ph">[Жора дополнит]</span> — места, где ждём его рассказ.</p>
+</section>
+<section class="card" id="kity"><h2>🐋 Рыбалка бывает разной: от удочки до китов</h2>
+<p>Одно дело — посидеть с удочкой на рассвете и отпустить рыбку. Совсем другое — промысел, где гибнут целые стаи. Киты и дельфины — не рыбы, а млекопитающие: они дышат воздухом, выкармливают детёнышей молоком, живут семьями и «разговаривают» друг с другом.</p>
+<ul>
+<li><b>Запрет.</b> С 1986 года Международная китобойная комиссия ввела мораторий на коммерческий промысел больших китов.</li>
+<li><b>Кто всё равно охотится.</b> Норвегия не признала запрет и каждый год добывает сотни малых полосатиков. Япония в 2019 году вышла из комиссии и снова ведёт коммерческий промысел в своих водах. Исландия то останавливает, то возобновляет охоту на финвалов.</li>
+<li><b>Фарерские острова — «гринд».</b> Стаи гринд и белобоких дельфинов загоняют на лодках в мелкие бухты и убивают на берегу. В отдельные годы гибнет около тысячи животных за сезон.</li>
+<li><b>Тайдзи (Япония).</b> Дельфинов загоняют в бухту: часть убивают на мясо, часть продают в дельфинарии. Об этом в 2009 году сняли фильм «Бухта».</li>
+<li><b>Коренные народы.</b> Инуиты Аляски и Гренландии, чукчи, жители острова Бекия добывают немного китов ради пропитания — так делали их предки, и комиссия это разрешает.</li>
+</ul>
+<div class="note"><b>Наша позиция.</b> Мы понимаем тех, кто ловит рыбу, чтобы прокормиться, и уважаем традиции народов, которые живут морем. Но мы против массового убийства китов и дельфинов ради торговли, развлечения и шоу. Рыбалка для нас — это тишина, терпение и радость, а не кровь в бухте.</div>
+<p>Как разные веры и народы относятся к охоте и добыче — во <a href="/nbn-zerkalo/ohota/#very">Вселенной охоты</a>.</p><div class="frow"><a style="flex:1.778 1 0" href="/nbn-zerkalo/img/rybalka/kity.webp" target="_blank"><img src="/nbn-zerkalo/img/rybalka/kity.webp" alt="Киты и дельфины свободны, дети машут с берега" loading="lazy"></a><a style="flex:1.778 1 0" href="/nbn-zerkalo/img/rybalka/kity-2.webp" target="_blank"><img src="/nbn-zerkalo/img/rybalka/kity-2.webp" alt="Кит с китёнком и дельфины на закате" loading="lazy"></a></div><p class="fcap">Киты и дельфины свободны.</p></section>
+<section class="card" style="text-align:center"><p style="margin:0">🌿 Соседняя вселенная — <a href="/nbn-zerkalo/ohota/">Охота и фотоохота</a>: мы за фотоохоту и против «охоты» папарацци.</p></section>
+</main>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

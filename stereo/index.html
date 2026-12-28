@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Стереокартинки — Studio Factura</title>
+<meta name="description" content="Автостереограммы: внутри повторяющегося узора из точек спрятан объёмный 3D-силуэт. Сделай свою из формы, слова или фотографии.">
+<style>
+:root{--bg:#f6f1ea;--p:#fffaf4;--ink:#140d09;--soft:#2f241d;--line:#e4d8cc;--acc:#d97757;--gold:#e8a33a}
+@media(prefers-color-scheme:dark){:root{--bg:#17110d;--p:#241a14;--ink:#f3ebe2;--soft:#d3c6b8;--line:#3a2d24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;padding:26px max(16px,env(safe-area-inset-left)) 60px}
+.w{max-width:960px;margin:0 auto}a{color:var(--acc)}
+h1{font:600 clamp(28px,5vw,42px)/1.1 Georgia,serif;margin:.2em 0}h2{font:600 22px Georgia,serif;margin:1.4em 0 .3em}
+.lead,.note{color:var(--soft)}.note{font-size:14px}
+.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 14px system-ui;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{background:var(--gold);color:#140d09;border:0;border-radius:12px;padding:11px 18px;font:800 15px system-ui;cursor:pointer}
+input[type=text]{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;font:16px system-ui;min-width:0;flex:1}
+label{font-size:14px;color:var(--soft)}input[type=range]{vertical-align:middle;max-width:200px;width:100%}
+canvas{width:100%;height:auto;border-radius:12px;display:block;background:#222}
+.eyes{display:flex;justify-content:center;gap:var(--g,150px);margin:6px 0}.eyes i{width:14px;height:14px;border-radius:50%;background:var(--ink);display:block}
+#dm{max-width:260px;margin:0 auto 6px}
+.steps li{margin:4px 0}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left;margin:6px 0 10px}.hrow>div{min-width:0;flex:1 1 0}.hrow h1{margin-top:0}.hrow p{margin-left:0!important;margin-right:0!important;text-align:left}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px)!important;height:auto!important;aspect-ratio:1;border-radius:22%!important;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover;display:block;margin:0!important;border:0!important;max-width:none}
+</style></head><body><div class="w">
+<p><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/pult/">Пульт Жоры</a></p>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/stereo/icon-stereo.webp" alt="STUDIO FACTURA · STEREO" width="320" height="320"><div>
+<h1>Стереокартинки</h1>
+<p class="lead">Автостереограммы: на первый взгляд это просто узор из точек. Но если расслабить глаза, внутри проступает объёмный силуэт. Выбери форму, напиши слово или загрузи свою картинку, и страница спрячет её в узоре. Всё делается у тебя на устройстве, ничего никуда не отправляется.</p>
+</div></div>
+
+<div class="card">
+<b>1. Что спрятать</b>
+<div class="row" id="shapes"></div>
+<div class="row"><input type="text" id="txt" placeholder="Своё слово (до 8 букв), например: ЖОРА" maxlength="8"><button class="chip" id="useTxt" type="button">Спрятать слово</button></div>
+<div class="row"><label>Или своя картинка: <input type="file" id="file" accept="image/*"></label><button class="chip" id="inv" type="button">Светлое ближе</button></div>
+<div class="row"><span class="note">Готовые силуэты (картинки из Арены, идея Шурика):</span><button class="chip" type="button" data-pre="/nbn-zerkalo/stereo/preset-wolf.webp">🐺 Волк и луна</button><button class="chip" type="button" data-pre="/nbn-zerkalo/stereo/preset-wolf2.webp">🐺 Волк и луна 2</button></div>
+<p class="note">Для своей картинки лучше всего подходят силуэты: тёмный предмет на светлом фоне или наоборот. Кнопка «Светлое ближе» меняет, что будет выпуклым.</p>
+<div class="row"><span class="note">Так прячется форма (светлое ближе к тебе):</span></div>
+<canvas id="dm" width="260" height="173"></canvas>
+</div>
+
+<div class="card">
+<b>2. Узор и объём</b>
+<div class="row" id="pats"></div>
+<div class="row"><label>Объём: <input type="range" id="depth" min="20" max="100" value="60"></label><label>Размер точек: <input type="range" id="dot" min="1" max="4" value="2"></label></div>
+<button class="go" id="make" type="button">Сделать стереокартинку</button>
+</div>
+
+<div class="card">
+<b>3. Смотри</b>
+<div class="eyes" id="eyes"><i></i><i></i></div>
+<canvas id="out" width="960" height="600"></canvas>
+<div class="row"><button class="chip" id="save" type="button">Скачать PNG</button><span class="note" id="info"></span></div>
+</div>
+
+<div class="card"><b>Первые опыты Жоры</b>
+<p class="note">Анаглиф: красно-синие очки, снимок сделан с двух точек. Первая попытка автора, объём виден через цветные очки.</p>
+<figure style="margin:8px 0 0"><img src="/nbn-zerkalo/img/stereo-pervye-opyty.webp" alt="Первый стереоснимок Жоры (анаглиф, красно-голубые очки)" loading="lazy" style="width:100%;max-width:320px;border-radius:14px;display:block"></figure></div>
+
+<h2>Как смотреть</h2>
+<ol class="steps">
+<li>Открой картинку на весь экран: нажми на неё, она увеличится. Чем больше экран, тем легче.</li>
+<li>Посмотри «сквозь» экран, как будто фокусируешься на стене позади него. Сверху две чёрные точки: добейся, чтобы их стало <b>три</b>, а потом чтобы средняя замерла.</li>
+<li>Не двигай глаза и подожди несколько секунд. Узор «сойдётся», и спрятанный силуэт всплывёт объёмом.</li>
+<li>Не получается? Отодвинь экран подальше, а потом медленно приближай, не теряя средней точки. У некоторых людей получается быстрее, у некоторых с десятой попытки. Это нормально.</li>
+</ol>
+<p class="note">Если ты ношишь очки, смотри в них. Если один глаз видит заметно хуже другого, объём может не получиться: это особенность зрения, а не твоя ошибка.</p>
+<p class="note">Честно о том, что здесь: стереограммы придумал не Шурик, это давний жанр оптических иллюзий, известный как «Волшебный глаз». Страница только строит такие картинки по классическому алгоритму.</p>
+</div>
+<script>
+(function(){
+var W=960,H=600,cur={type:"shape",id:"heart"},invert=false,pat="bw",ud=null;
+var out=document.getElementById("out"),oc=out.getContext("2d"),dm=document.getElementById("dm"),dc=dm.getContext("2d");
+var SH=[["heart","❤️ Сердце"],["star","⭐ Звезда"],["circle","⚫ Шар"],["diamond","◆ Ромб"],["arrow","⬆ Стрелка"],["wolf","🐺 Луна и волк"]];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var sh=document.getElementById("shapes");SH.forEach(function(s){var b=el("button","chip"+(s[0]==="heart"?" on":""),s[1]);b.type="button";b.onclick=function(){cur={type:"shape",id:s[0]};mark(sh,b);prev()};sh.appendChild(b)});
+var pt=document.getElementById("pats");[["bw","Чёрно-белые точки"],["col","Цветные точки"],["warm","Тёплые тона"]].forEach(function(p,i){var b=el("button","chip"+(i?"":" on"),p[1]);b.type="button";b.onclick=function(){pat=p[0];mark(pt,b)};pt.appendChild(b)});
+function mark(box,b){[].forEach.call(box.children,function(c){c.classList.remove("on")});b.classList.add("on")}
+/* карта глубины: белое = ближе */
+function drawDepth(c,w,h){
+ var x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,w,h);x.fillStyle="#fff";x.strokeStyle="#fff";
+ var cx=w/2,cy=h/2,r=Math.min(w,h)*.36;
+ if(cur.type==="text"){x.font="900 "+Math.min(h*.5,w/Math.max(cur.t.length,1)*1.35)+"px Arial Black,Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(cur.t,cx,cy);return}
+ if(cur.type==="img"){x.drawImage(cur.img,0,0,w,h);var d=x.getImageData(0,0,w,h),p=d.data;for(var i=0;i<p.length;i+=4){var l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11);l=invert?l:255-l;p[i]=p[i+1]=p[i+2]=l}x.putImageData(d,0,0);return}
+ x.beginPath();
+ if(cur.id==="heart"){var s=r*1.05;x.moveTo(cx,cy+s*.9);x.bezierCurveTo(cx-s*1.6,cy-s*.1,cx-s*.9,cy-s*1.25,cx,cy-s*.4);x.bezierCurveTo(cx+s*.9,cy-s*1.25,cx+s*1.6,cy-s*.1,cx,cy+s*.9)}
+ else if(cur.id==="star"){for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r*1.1;x[k?"lineTo":"moveTo"](cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath()}
+ else if(cur.id==="circle"){x.arc(cx,cy,r,0,7)}
+ else if(cur.id==="diamond"){x.moveTo(cx,cy-r*1.1);x.lineTo(cx+r*.8,cy);x.lineTo(cx,cy+r*1.1);x.lineTo(cx-r*.8,cy);x.closePath()}
+ else if(cur.id==="arrow"){x.moveTo(cx,cy-r*1.1);x.lineTo(cx+r*.9,cy);x.lineTo(cx+r*.35,cy);x.lineTo(cx+r*.35,cy+r*1.05);x.lineTo(cx-r*.35,cy+r*1.05);x.lineTo(cx-r*.35,cy);x.lineTo(cx-r*.9,cy);x.closePath()}
+ else if(cur.id==="wolf"){x.arc(cx-r*.15,cy,r,0.6,Math.PI*2-0.6);x.arc(cx+r*.35,cy,r*.82,Math.PI*2-0.95,0.95,true);x.closePath();x.fill();x.beginPath();x.moveTo(cx+r*.55,cy+r*.55);x.lineTo(cx+r*.7,cy-r*.05);x.lineTo(cx+r*.95,cy+r*.1);x.lineTo(cx+r*1.2,cy-r*.3);x.lineTo(cx+r*1.25,cy+r*.55);x.closePath()}
+ x.fill();
+}
+function prev(){drawDepth(dm,dm.width,dm.height)}
+function getDepth(){
+ var t=document.createElement("canvas");t.width=W;t.height=H;drawDepth(t,W,H);
+ var b=document.createElement("canvas");b.width=W;b.height=H;var bx=b.getContext("2d");bx.filter="blur(10px)";bx.drawImage(t,0,0);bx.filter="none";
+ var p=bx.getImageData(0,0,W,H).data,z=new Float32Array(W*H);for(var i=0;i<W*H;i++)z[i]=p[i*4]/255;return z}
+function rnd(){
+ if(pat==="bw")return Math.random()<.5?[20,20,20]:[240,240,240];
+ var h=Math.random()*360,s=pat==="warm"?.7:.85,l=.55;if(pat==="warm")h=Math.random()*60;
+ var a=s*Math.min(l,1-l),f=function(n){var k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return[f(0),f(8),f(4)]}
+function make(){
+ var z=getDepth(),k=+document.getElementById("depth").value/100,dsz=+document.getElementById("dot").value,mu=k*.5;
+ var E=Math.round(2.5*72*(W/1024)*1.0),img=oc.createImageData(W,H),d=img.data;
+ var same=new Int32Array(W),px=new Array(W),cols={};
+ function sep(zz){return Math.round((1-mu*zz)*E/(2-mu*zz))}
+ for(var y=0;y<H;y++){
+  for(var x=0;x<W;x++)same[x]=x;
+  for(x=0;x<W;x++){
+   var zz=z[y*W+x],s=sep(zz),left=x-((s+(s&y&1))>>1),right=left+s;
+   if(left<0||right>=W)continue;
+   var vis=true,t=1,zt;
+   do{zt=zz+2*(2-mu*zz)*t/(mu*E);vis=(x-t<0||z[y*W+x-t]<zt)&&(x+t>=W||z[y*W+x+t]<zt);t++}while(vis&&zt<1);
+   if(vis){var l=same[left];while(l!==left&&l!==right){if(l<right){left=l}else{var tmp=left;left=right;right=l}l=same[left]}same[left]=right}
+  }
+  for(x=W-1;x>=0;x--){
+   if(same[x]===x){var cx=Math.floor(x/dsz)+","+Math.floor(y/dsz);px[x]=cols[cx]||(cols[cx]=rnd())}
+   else px[x]=px[same[x]];
+   var o=(y*W+x)*4,c=px[x];d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255;
+  }
+  if(y%64===0)cols={};
+ }
+ oc.putImageData(img,0,0);
+ var g=document.getElementById("eyes");g.style.setProperty("--g",(E/2*out.clientWidth/W)+"px");
+ oc.fillStyle="#000";[W/2-E/4,W/2+E/4].forEach(function(xx){oc.beginPath();oc.arc(xx,18,7,0,7);oc.fill();oc.strokeStyle="#fff";oc.lineWidth=2;oc.stroke()});
+ document.getElementById("info").textContent="Готово. Нажми на картинку, чтобы открыть на весь экран.";
+}
+document.getElementById("make").onclick=function(){var b=this;b.disabled=true;b.textContent="⏳ Строю…";setTimeout(function(){try{make()}finally{b.disabled=false;b.textContent="Сделать стереокартинку"}},30)};
+document.getElementById("useTxt").onclick=function(){var t=document.getElementById("txt").value.trim().toUpperCase();if(!t)return;cur={type:"text",t:t};mark(sh,{});[].forEach.call(sh.children,function(c){c.classList.remove("on")});prev()};
+document.querySelectorAll("[data-pre]").forEach(function(b){b.onclick=function(){var im=new Image();im.onload=function(){cur={type:"img",img:im};[].forEach.call(sh.children,function(c){c.classList.remove("on")});prev()};im.src=b.getAttribute("data-pre")}});
+document.getElementById("file").onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){cur={type:"img",img:im};[].forEach.call(sh.children,function(c){c.classList.remove("on")});prev()};im.src=URL.createObjectURL(f)};
+document.getElementById("inv").onclick=function(){invert=!invert;this.classList.toggle("on",invert);prev()};
+document.getElementById("save").onclick=function(){var a=document.createElement("a");a.download="stereo.png";a.href=out.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()};
+prev();make();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-face.js"></script><script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script><script src="/nbn-zerkalo/sf-share.js" defer></script><script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body></html>

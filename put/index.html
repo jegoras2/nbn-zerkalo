@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Из больничной палаты — к морю (Путь) — Studio Factura</title>
+<meta name="description" content="Путь: мотивационное видео для человека в больнице. Из палаты на тёплый берег моря, с подписью от близких.">
+<style>
+:root{--bg:#f4ecdc;--p:#fffaf0;--ink:#12302f;--soft:#3d5654;--line:#d9ccb0;--teal:#1f7a7a;--teal2:#16605f;--gold:#c79a2e;--ok:#2e7d4f;--err:#a33a2a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2323;--p:#163130;--ink:#f2ead8;--soft:#bfd0cb;--line:#2d4a48;--teal:#3aa6a0;--teal2:#2f8c87;--gold:#e0b44a;--err:#ff9a86}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px max(16px,env(safe-area-inset-left)) 70px max(16px,env(safe-area-inset-left))}
+.w{max-width:760px;margin:0 auto}a{color:var(--teal2)}
+h1{font:600 clamp(32px,7vw,48px)/1.1 Georgia,serif;margin:.2em 0}h2{font:600 24px/1.2 Georgia,serif;margin:0 0 .5em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lang button{font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--p);color:var(--ink);cursor:pointer}.lang button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.card{background:var(--p);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0}
+.lead{color:var(--soft)}
+label.f{display:block;margin:14px 0 4px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+input:disabled{opacity:.55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.two{grid-template-columns:1fr}}
+.big{display:block;width:100%;font:600 22px system-ui;padding:18px;border-radius:18px;border:0;background:var(--teal);color:#fff;cursor:pointer;margin-top:18px}
+.big:hover{background:var(--teal2)}.big.gold{background:var(--gold);color:#1d1606}.big.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.btns{grid-template-columns:1fr}}
+.hint{font-size:15px;color:var(--soft);margin:4px 0 0}#err3{color:var(--teal2)!important}.err{color:var(--err);font-weight:600;min-height:1.3em;margin-top:10px}
+.bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:18px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .6s}
+.stage{text-align:center;padding:30px 10px}.stage .sun{font-size:60px}
+.vwrap{position:relative;max-width:420px;margin:0 auto;border-radius:20px;overflow:hidden;background:#000}.vwrap video{width:100%;display:block;max-height:75vh}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 20px;text-align:center;color:#fff;font:600 22px/1.3 Georgia,serif;background:linear-gradient(transparent,#000a);opacity:0;transition:opacity .8s;pointer-events:none}.cap.on{opacity:1}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.gi{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}.gi img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;cursor:pointer;background:#000}.gi div{padding:6px 8px;display:flex;justify-content:space-between;gap:6px;align-items:center}.gi button{font:inherit;border:0;background:none;color:var(--err);cursor:pointer;font-size:14px}
+.share{display:none;margin-top:12px}.share.on{display:block}.share a,.share button{display:inline-block;margin:4px 6px 4px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
+.note{font-size:15px;color:var(--soft)}details{margin-top:12px}summary{cursor:pointer;color:var(--soft)}pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--line)}
+footer{text-align:center;color:var(--soft);font-size:15px;margin-top:30px}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div class="top"><div></div><div class="lang"><button id="lru" class="on" type="button">Русский</button> <button id="len" type="button">English</button></div></div>
+<h1>Путь <span style="color:var(--gold)">·</span> Path</h1>
+<p class="lead" data-i="lead">Видео надежды для человека в больнице: он просыпается в палате, встаёт, выходит за дверь и оказывается на тёплом берегу моря. Заполни несколько строк, загрузи одно фото лица и получи видео.</p>
+
+<section class="card" id="s1"><h2 data-i="h1">Расскажи о человеке</h2>
+<form id="f" novalidate>
+<div class="two"><div><label class="f" for="g" data-i="gender">Кто это</label><select id="g"><option value="m" data-i="man">Мужчина или мальчик</option><option value="f" data-i="woman">Женщина или девочка</option></select></div>
+<div><label class="f" for="age" data-i="age">Возраст, лет</label><input id="age" type="number" min="1" max="110" inputmode="numeric" placeholder="45"></div></div>
+<div class="two"><div><label class="f" for="bld" data-i="build">Телосложение</label><select id="bld"><option value="slim" data-i="slim">Худощавое</option><option value="average" selected data-i="avg">Среднее</option><option value="full-figured" data-i="full">Полное</option></select></div>
+<div><label class="f" for="h" data-i="height">Рост, см</label><input id="h" type="number" min="50" max="230" inputmode="numeric" placeholder="175"></div></div>
+<div class="two"><div><label class="f" for="hw" data-i="head">Головной убор на пляже</label><select id="hw"><option value="none" data-i="h_none">Без головного убора</option><option value="straw" data-i="h_straw">Соломенная шляпа</option><option value="cap" data-i="h_cap">Бейсболка</option><option value="panama" data-i="h_pan">Панама</option><option value="wide" data-i="h_wide">Широкополая шляпа от солнца</option></select></div>
+<div><label class="f" for="sg" data-i="glasses">Солнцезащитные очки</label><select id="sg"><option value="no" data-i="no">Нет</option><option value="yes" data-i="yes">Да</option></select></div></div>
+<label class="f" for="bch" data-i="beach">Какой берег</label><select id="bch"></select>
+<label class="f" for="ph" data-i="photo">Фото лица (одно, чёткое, лицом к камере)</label><input id="ph" type="file" accept="image/*"><p class="hint" data-i="photohint">Фото нужно только чтобы сделать видео и нигде не хранится.</p>
+<label class="f" for="kw" data-i="words">Добрые слова от близкого (по желанию)</label><textarea id="kw" rows="2" maxlength="140" placeholder="Мы тебя любим, мы рядом."></textarea><p class="hint" data-i="wordshint">Слова появятся подписью в конце видео. До 140 знаков.</p>
+<div class="two"><div><label class="f" for="mus" data-i="music">Музыка (по желанию)</label><select id="mus"><option value="" data-i="m0">Без музыки</option><option value="/nbn-zerkalo/muzyka-studii/mp3/evening-light.mp3" data-i="m1">Вечерний свет</option><option value="/nbn-zerkalo/muzyka-studii/mp3/elegant-ticking.mp3" data-i="m2">Тихий ход часов</option><option value="/nbn-zerkalo/muzyka-studii/mp3/parisian-luxury.mp3" data-i="m3">Парижский вечер</option></select></div>
+<div><label class="f" for="code" data-i="code">Код доступа</label><input id="code" type="text" autocomplete="off" placeholder="введи код"><p class="hint" data-i="codehint">Пока видео пробное: код можно оставить пустым. Полное видео по коду, который выдаём мы.</p></div></div>
+<div class="err" id="err" role="alert"></div>
+<button class="big" type="submit" data-i="make">Сделать моё видео</button>
+</form></section>
+
+<section class="card stage" id="s2" hidden><div class="sun">🌅</div><h2 data-i="wait">Видео готовится</h2><p class="lead" id="pm" data-i="p1">Всё спокойно. Мы собираем дорогу из палаты к морю.</p><div class="bar"><i id="pb"></i></div><p class="note" data-i="waitnote">Не закрывай страницу.</p></section>
+
+<section class="card" id="s3" hidden><h2 data-i="done">Твоё видео готово</h2>
+<div class="vwrap"><video id="v" controls playsinline></video><div class="cap" id="capt"></div></div>
+<audio id="au" loop></audio>
+<div class="btns" style="margin-top:14px"><button class="big" id="bsave" type="button" data-i="save">Сохранить</button><button class="big" id="bdl" type="button" data-i="dl">Скачать</button><button class="big gold" id="bsh" type="button" data-i="share">Поделиться</button><button class="big ghost" id="bag" type="button" data-i="again">Сделать ещё</button></div>
+<div class="share" id="shp"><p class="note" data-i="sharenote">Ссылка ведёт на сам Путь, а видео остаётся у тебя на устройстве: пришли его как файл (кнопка «Скачать») или поделись ссылкой на приложение.</p><button id="cpl" type="button" data-i="copy">Скопировать ссылку</button> <a id="sw" target="_blank" rel="noopener">WhatsApp</a><a id="st" target="_blank" rel="noopener">Telegram</a><a id="sf" target="_blank" rel="noopener">Facebook</a><a id="sx" target="_blank" rel="noopener">X</a></div>
+<div class="err" id="err3" role="status"></div>
+<details><summary data-i="what">Что отправлено сервису видео</summary><pre id="pr"></pre></details>
+<p class="note" id="mocknote" hidden data-i="mock">Сейчас показано пробное видео-образец: настоящий сервис видео ещё не подключён.</p></section>
+
+<section class="card" id="sg2"><h2 data-i="lib">Сохранённые видео</h2><div class="gal" id="gal"></div><p class="note" id="gempty" data-i="empty">Пока пусто. Сохранённые видео лежат только в этом браузере, на этом устройстве.</p></section>
+
+<section class="card"><p class="note" data-i="disc">Это мотивационная картинка надежды, а не медицинский совет и не обещание выздоровления. Фото используется только чтобы сделать видео и не хранится в приложении. Входа и платежей в этой первой версии нет.</p></section>
+<footer data-i="foot">Идея и код: Шурик · Studio Factura</footer>
+</div>
+<script src="/nbn-zerkalo/put/app.js?v=1"></script><script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body></html>

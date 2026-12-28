@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лапидус — голос Тембрика</title>
+<style>
+:root{--bg:#0e0d0b;--ink:#f1ece0;--mut:#b2a993;--gold:#d8b25a;--card:#1a1814;--line:#322e25;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Georgia,"Times New Roman",serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 90px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:10px 0 4px;color:var(--gold)}
+.sub{color:var(--mut);font:15px/1.5 system-ui,sans-serif}
+.top{display:flex;gap:14px;align-items:center;margin:8px 0 14px}
+.top img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:16px;flex:none}
+.bar{position:sticky;top:0;z-index:5;background:#0e0d0bf2;border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:14px system-ui,sans-serif}
+.bar select,.bar button{min-height:42px;border-radius:10px;border:1px solid #4a4435;background:#1d1b16;color:var(--ink);padding:6px 12px;font:inherit}
+.bar button.on{background:var(--gold);color:#1b1608;border-color:var(--gold);font-weight:700}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+.letter h2{margin:0 0 6px;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.letter h2 button{font:700 14px system-ui,sans-serif}
+p.pg{margin:0 0 10px;padding:8px 10px 8px 46px;border-radius:10px;position:relative;cursor:pointer}
+p.pg:hover{background:#242117}
+p.pg.now{background:#3a3115;outline:1px solid var(--gold)}
+p.pg .pb{position:absolute;left:6px;top:8px;width:34px;height:34px;border-radius:50%;border:1px solid #6b5e36;background:#221f17;color:var(--gold);font-size:14px;display:flex;align-items:center;justify-content:center}
+button.pl{min-height:36px;border-radius:999px;border:1px solid #6b5e36;background:#221f17;color:var(--gold);padding:4px 14px;cursor:pointer}
+.note{color:var(--mut);font:14px/1.5 system-ui,sans-serif;margin:8px 0}
+/* горизонтальная книга */
+#hbook{display:none}
+body.h #vbook{display:none}body.h #hbook{display:block}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#f4ecd8;color:#2a2418;border-radius:14px;overflow:hidden;min-height:60vh;box-shadow:0 14px 40px #000a}
+.spread .il{background:#fff;display:flex;align-items:center;justify-content:center;border-right:1px solid #d9cfb4}
+.spread .il img{width:100%;height:100%;object-fit:contain;max-height:70vh}
+.spread .tx{padding:22px;font-size:1.08rem;overflow:auto;max-height:70vh}
+.spread .tx small{display:block;font:700 12px system-ui;letter-spacing:.15em;text-transform:uppercase;color:#8a6f1d;margin-bottom:8px}
+@media(max-width:640px){.spread{grid-template-columns:1fr}.spread .il{border-right:0;border-bottom:1px solid #d9cfb4;max-height:34vh}}
+.nav{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;font:15px system-ui}
+.nav button{min-height:46px;min-width:46px;border-radius:12px;border:1px solid #4a4435;background:#1d1b16;color:var(--ink);font-size:18px;padding:0 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><img src="/nbn-zerkalo/img/ir/tembrik.webp?v=1" alt="Тембрик"><div><h1>Уважаемый господин Лапидус!</h1><div class="sub">Наум Сагаловский · роман в письмах. Читает Тембрик — каждому герою свой голос. Нажмите на любой абзац.</div></div></div>
+<div class="bar">
+<label>🎧 <select id="mode"><option value="roles">Тембрик по ролям</option><option value="one">Один голос</option><option value="naum">Голос Наума (запись)</option></select></label>
+<select id="one" hidden></select>
+<button id="all">▶ Читать всё</button><button id="stop">■ Стоп</button>
+<button id="view">📖 Горизонтальная книга</button>
+</div>
+<div class="note" id="msg"></div>
+<div id="vbook"></div>
+<div id="hbook"><div class="spread"><div class="il"><img id="hi" alt=""></div><div class="tx" id="ht"></div></div>
+<div class="nav"><button id="hp">◀</button><span id="hc"></span><button id="hn">▶</button><button id="hplay">▶ Читать</button></div>
+<div class="note">Иллюстрации к письмам подставятся автоматически из <code>/img/lapidus/p1.webp … p6.webp</code>, пока их нет — обложка книги.</div></div>
+</div>
+<script src="data.js"></script>
+<script>
+const ROLE={k:"muzh-starshe",l:"muzh-sredniy",s:"muzh-molodoy"};
+const NAME={k:"Копштейн",l:"Лапидус",s:"Шапиро"};
+const VOICES=[["muzh-molodoy","Молодой мужской"],["muzh-sredniy","Уверенный"],["muzh-starshe","Спокойный, старше"],["muzh-nizkiy","Низкий"],["zhen-srednyaya","Тёплый женский"],["phone","Голос телефона"]];
+const $=s=>document.querySelector(s),msg=t=>$("#msg").textContent=t||"";
+$("#one").innerHTML=VOICES.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
+$("#mode").onchange=()=>{$("#one").hidden=$("#mode").value!=="one";stop()};
+// список абзацев
+const items=[];
+const vb=$("#vbook");
+LAPIDUS.forEach((L,li)=>{
+  const d=document.createElement("div");d.className="letter";
+  d.innerHTML=`<h2>${L.t}<button class="pl" data-l="${li}">▶ Всё письмо</button></h2>`;
+  L.ps.forEach((t,pi)=>{const p=document.createElement("p");p.className="pg";p.innerHTML=`<span class="pb">▶</span>`;p.append(t);p.onclick=()=>playFrom(items.findIndex(x=>x.el===p),true);d.append(p);items.push({li,pi,t,w:L.w,el:p})});
+  vb.append(d);
+});
+vb.querySelectorAll("button.pl").forEach(b=>b.onclick=()=>playFrom(items.findIndex(x=>x.li==b.dataset.l),false,+b.dataset.l));
+// озвучка
+let au=null,run=0,cache=new Map();
+function stop(){run++;try{speechSynthesis.cancel()}catch{}if(au){au.pause();au=null}document.querySelectorAll(".now").forEach(e=>e.classList.remove("now"))}
+$("#stop").onclick=stop;
+function chunks(t){const out=[];let s=t.match(/[^.!?…]+[.!?…]+["»”)]*\s*|[^.!?…]+$/g)||[t],cur="";for(const x of s){if((cur+x).length>800){if(cur)out.push(cur);cur=x}else cur+=x}if(cur)out.push(cur);return out}
+function preset(w){const m=$("#mode").value;return m==="one"?$("#one").value:ROLE[w]}
+async function tts(text,pr){
+  const key=pr+"|"+text;if(cache.has(key))return cache.get(key);
+  const r=await fetch("/api/tts",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text,preset:pr,speed:.95})});
+  if(!r.ok||!/audio/.test(r.headers.get("content-type")||""))throw new Error(r.status);
+  const u=URL.createObjectURL(await r.blob());cache.set(key,u);return u}
+function playUrl(u,my){return new Promise(res=>{au=new Audio(u);au.onended=au.onerror=()=>res();au.play().catch(()=>res())})}
+function phoneSay(t,my){return new Promise(res=>{if(!window.speechSynthesis)return res();const u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";u.rate=.95;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)})}
+async function naumFile(li,pi){const u=`/audio/lapidus/p${li+1}-${pi+1}.mp3`;try{const r=await fetch(u,{method:"HEAD"});if(r.ok&&/audio/.test(r.headers.get("content-type")||""))return u}catch{}return null}
+async function playItem(it,my){
+  it.el.classList.add("now");it.el.scrollIntoView({block:"center",behavior:"smooth"});
+  const mode=$("#mode").value;
+  if(mode==="naum"){const u=await naumFile(it.li,it.pi);if(u){await playUrl(u,my);return}msg("Записи Наума пока нет — читает Тембрик.")}
+  const pr=mode==="naum"?ROLE[it.w]:preset(it.w);
+  if(pr==="phone"){await phoneSay(it.t,my);return}
+  try{for(const c of chunks(it.t)){if(my!==run)return;await playUrl(await tts(c.trim(),pr),my)}}
+  catch(e){if(my===run){msg("Голос Тембрика на сегодня исчерпан — читает голос телефона.");await phoneSay(it.t,my)}}
+}
+async function playFrom(i,single,letter){stop();const my=run;msg();
+  for(let k=i;k<items.length;k++){if(my!==run)return;if(letter!==undefined&&items[k].li!==letter)break;await playItem(items[k],my);items[k].el.classList.remove("now");if(single)break}}
+$("#all").onclick=()=>playFrom(0,false);
+// горизонтальная книга
+let hi=0;
+function hshow(){const L=LAPIDUS[hi];$("#ht").innerHTML=`<small>${L.t} · пишет ${NAME[L.w]}</small>`+L.ps.map(p=>`<p style="margin:0 0 .7em">${p}</p>`).join("");$("#hc").textContent=(hi+1)+" / "+LAPIDUS.length;
+  const im=$("#hi");im.onerror=()=>{im.onerror=null;im.src="/nbn-zerkalo/img/biblioteka/lapidus-cover.webp"};im.src=`/nbn-zerkalo/img/lapidus/p${hi+1}.webp`}
+$("#view").onclick=()=>{stop();const h=document.body.classList.toggle("h");$("#view").textContent=h?"📜 Вертикальная книга":"📖 Горизонтальная книга";if(h)hshow()};
+$("#hp").onclick=()=>{stop();hi=(hi+LAPIDUS.length-1)%LAPIDUS.length;hshow()};
+$("#hn").onclick=()=>{stop();hi=(hi+1)%LAPIDUS.length;hshow()};
+$("#hplay").onclick=()=>{const i=items.findIndex(x=>x.li===hi);playFrom(i,false,hi)};
+</script>
+<script src="/nbn-zerkalo/sf-ai-note.js?v=2" defer></script></body>
+</html>

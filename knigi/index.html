@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Книжная лавка — Studio Factura</title>
+<meta name="description" content="Книжная лавка Studio Factura: авторы продают свои книги, а рассказы мы иллюстрируем и издаём сами. Пришлите свою книгу.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#15110c;--card:#201a13;--card2:#2a2218;--ink:#f3ead8;--muted:#b3a78f;--gold:#e2b25a;--line:#3a2f20;--ok:#8fd19e;--bad:#ff9a8a;--f-d:"Playfair Display",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 70% at 50% 0%,#33261a,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding-block:14px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:26px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:16px}
+header{text-align:center;display:grid;gap:10px;justify-items:center}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.3rem)/1.08 var(--f-d);color:var(--gold);text-wrap:balance}
+header p{margin:0;max-width:640px;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font:800 1rem var(--f-b);cursor:pointer;text-decoration:none;background:var(--gold);color:#241a08}
+.btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+h2{margin:0 0 6px;font:800 1.7rem var(--f-d);color:var(--gold)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.tools input,.tools select,form input,form select,form textarea{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;min-width:0}
+.tools input{flex:1 1 220px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s}
+.book:hover{transform:translateY(-3px)}
+.cv{aspect-ratio:2/3;background:linear-gradient(160deg,#4a3720,#2b2012);display:grid;place-items:center;text-align:center;padding:14px;font:800 1.15rem/1.2 var(--f-d);color:var(--gold)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.bi{padding:12px 14px 14px;display:grid;gap:4px}
+.bi b{font:800 1.05rem/1.25 var(--f-d)}
+.bi small{color:var(--muted)}
+.pr{color:var(--gold);font-weight:800}
+.soon{font-size:.8rem;color:#241a08;background:var(--gold);border-radius:999px;padding:2px 10px;justify-self:start;font-weight:800}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font:800 1.25rem var(--f-d);color:var(--gold)}
+.card p{margin:6px 0;color:var(--muted)}
+.steps{counter-reset:s;display:grid;gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-left:44px;position:relative;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#241a08;font-weight:800;display:grid;place-items:center}
+.steps b{color:var(--ink)}
+form{display:grid;gap:12px}
+form label{display:grid;gap:5px;font-weight:700;font-size:.95rem}
+form label span{color:var(--muted);font-weight:500;font-size:.85rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+textarea{min-height:110px;resize:vertical}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;font:800 .98rem var(--f-b);cursor:pointer}
+.tab[aria-selected=true]{border-color:var(--gold);background:var(--gold);color:#241a08}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500!important}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.msg{padding:12px 14px;border-radius:10px;font-weight:700}
+.msg.ok{background:#1d3324;color:var(--ok)}.msg.bad{background:#3a1f1a;color:var(--bad)}
+.hp{position:absolute;left:-9999px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:640px;width:calc(100% - 28px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dg{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:20px}
+.dg .cv{border-radius:10px;overflow:hidden;font-size:.95rem}
+.dg h3{margin:0;font:800 1.4rem/1.2 var(--f-d);color:var(--gold)}
+.dg p{margin:8px 0;white-space:pre-line}
+.x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--muted);font-size:1.8rem;cursor:pointer}
+.buy{display:grid;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+@media(max-width:560px){.dg{grid-template-columns:1fr}.dg .cv{max-width:160px}}
+footer{color:var(--muted);text-align:center;font-size:.92rem}
+footer a,.card a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Студия</a><a href="#avtoram">Авторам</a></nav>
+<header>
+  <h1>Книжная лавка Studio Factura</h1>
+  <p>Здесь авторы продают свои книги, а рассказы и сказки мы иллюстрируем и издаём сами. Присылайте свои — покажем читателям.</p>
+  <div class="cta"><a class="btn" href="#avtoram">Прислать свою книгу</a><a class="btn alt" href="#polka">Смотреть книги</a></div>
+</header>
+
+<section id="polka">
+  <h2>Книги</h2>
+  <div class="tools"><input id="q" type="search" placeholder="Название, автор, жанр…" aria-label="Поиск"><select id="g" aria-label="Жанр"><option value="">Все жанры</option></select></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section id="avtoram">
+  <h2>Авторам</h2>
+  <div class="two">
+    <article class="card"><h3>Продавайте свою книгу сами</h3><p>Как на Амазоне: вы загружаете книгу, обложку, описание и цену — читатели видят её в нашей лавке, а покупатели пишут нам. Мы проверим и опубликуем.</p></article>
+    <article class="card"><h3>Пришлите рассказ — мы проиллюстрируем</h3><p>Отправьте рассказ, сказку или повесть. Мы нарисуем иллюстрации, сделаем из него красивую книгу и будем продавать на студии сами. Условия обсудим с вами лично и по-человечески.</p></article>
+  </div>
+  <ol class="steps" style="margin-top:16px">
+    <li><b>Заполните форму</b> — достаточно названия, вашего имени, почты и короткого описания.</li>
+    <li><b>Мы прочитаем</b> и ответим вам на почту.</li>
+    <li><b>Книга появится в лавке</b> — вашей, либо уже с нашими иллюстрациями.</li>
+  </ol>
+  <div class="card" style="margin-top:16px">
+    <div class="tabs" role="tablist"><button class="tab" role="tab" id="t-sell" aria-selected="true" type="button">Хочу продавать сам</button><button class="tab" role="tab" id="t-ill" aria-selected="false" type="button">Хочу, чтобы проиллюстрировали</button></div>
+    <form id="f" autocomplete="off" style="margin-top:14px">
+      <div class="row"><label>Название книги<input name="title" required maxlength="140"></label><label>Ваше имя (как подписать автора)<input name="author" required maxlength="100"></label></div>
+      <div class="row"><label>Ваша почта<span>только для ответа студии, на сайте её не покажем</span><input name="email" type="email" required maxlength="120"></label>
+        <label>Жанр<input name="genre" maxlength="60" placeholder="сказка, проза, стихи…"></label></div>
+      <div class="row"><label>Язык книги<input name="lang" maxlength="30" placeholder="русский"></label><label id="lpages">Страниц<input name="pages" type="number" min="0" max="5000"></label></div>
+      <div class="row" id="lprice"><label>Цена<input name="price" type="number" min="0" max="9999" step="0.01"></label><label>Валюта<select name="cur"><option>EUR</option><option>USD</option><option>UAH</option><option>PLN</option></select></label></div>
+      <label>О чём книга<span>несколько предложений для читателей</span><textarea name="descr" maxlength="1500"></textarea></label>
+      <label id="lsample">Отрывок для чтения<span>необязательно — первые страницы, которые увидят читатели</span><textarea name="sample" maxlength="4000"></textarea></label>
+      <label id="lms" hidden>Текст рассказа<span>вставьте сюда, либо дайте ссылку ниже</span><textarea name="manuscript" maxlength="60000" style="min-height:180px"></textarea></label>
+      <label id="llink">Ссылка<span id="llinkh">на файл книги или страницу, где она есть (Google Drive, сайт)</span><input name="link" type="url" maxlength="300" placeholder="https://"></label>
+      <label>Обложка<span>картинка, необязательно — мы ужмём её сами</span><input id="cov" type="file" accept="image/*"></label>
+      <input class="hp" name="website" tabindex="-1" aria-hidden="true">
+      <label class="chk"><input type="checkbox" name="agree" required><span>Я автор этой книги (или у меня есть право её публиковать) и согласен, что студия опубликует название, описание и отрывок на странице лавки.</span></label>
+      <button class="btn" type="submit" id="go">Отправить</button>
+      <div id="m" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>Вопросы — <a href="mailto:partners@studiofactura.com">partners@studiofactura.com</a> · Есть и наша собственная <a href="/nbn-zerkalo/kniga/">раскладная книга</a></footer>
+</div>
+
+<dialog id="dlg"><button class="x" id="dx" aria-label="Закрыть">×</button><div class="dg" id="dgb"></div></dialog>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var books=[],kind="sell",cover="";
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cv(b){return b.cover?'<div class="cv"><img src="'+esc(b.cover)+'" alt="" loading="lazy"></div>':'<div class="cv">'+esc(b.title)+'</div>'}
+function price(b){return b.kind==="sell"&&b.price?b.price+" "+b.cur:(b.kind==="sell"?"цена по запросу":"")}
+function draw(){
+  var q=$("q").value.toLowerCase(),g=$("g").value;
+  var list=books.filter(function(b){return(!g||b.genre===g)&&(!q||(b.title+" "+b.author+" "+b.genre).toLowerCase().indexOf(q)>-1)});
+  $("shelf").innerHTML=list.length?list.map(function(b){return'<article class="book" data-id="'+b.id+'">'+cv(b)+'<div class="bi"><b>'+esc(b.title)+'</b><small>'+esc(b.author)+(b.genre?" · "+esc(b.genre):"")+'</small>'+(b.kind==="illustrate"?'<span class="soon">Иллюстрируем</span>':'<span class="pr">'+esc(price(b))+'</span>')+'</div></article>'}).join(""):'<div class="empty" style="grid-column:1/-1">'+(books.length?"Ничего не нашлось.":"Полки только открываются — здесь появятся первые книги. Станьте первым автором: форма ниже.")+'</div>';
+}
+function genres(){var s={};books.forEach(function(b){if(b.genre)s[b.genre]=1});$("g").innerHTML='<option value="">Все жанры</option>'+Object.keys(s).sort().map(function(x){return'<option>'+esc(x)+'</option>'}).join("")}
+fetch("/api/knigi").then(function(r){return r.json()}).then(function(d){books=d.books||[];genres();draw()}).catch(function(){draw()});
+$("q").oninput=draw;$("g").onchange=draw;
+$("shelf").onclick=function(e){var a=e.target.closest(".book");if(!a)return;var b=books.filter(function(x){return x.id===a.dataset.id})[0];if(!b)return;
+  $("dgb").innerHTML=cv(b)+'<div><h3>'+esc(b.title)+'</h3><small style="color:var(--muted)">'+esc(b.author)+(b.genre?" · "+esc(b.genre):"")+(b.pages?" · "+b.pages+" стр.":"")+(b.lang?" · "+esc(b.lang):"")+'</small><p>'+esc(b.descr)+'</p>'+(b.sample?'<details><summary style="cursor:pointer;color:var(--gold);font-weight:800">Читать отрывок</summary><p>'+esc(b.sample)+'</p></details>':'')+
+  (b.kind==="illustrate"?'<p class="pr">Книга готовится: мы рисуем иллюстрации. Скоро будет в продаже.</p>':'<p class="pr">'+esc(price(b))+'</p><form class="buy" id="bf"><label>Ваша почта<input name="email" type="email" required placeholder="you@example.com"></label><button class="btn" type="submit">Хочу купить</button><small style="color:var(--muted)">Мы ответим вам ссылкой на оплату и пришлём книгу.</small><div id="bm"></div></form>')+'</div>';
+  $("dlg").showModal();
+  var bf=$("bf");if(bf)bf.onsubmit=function(ev){ev.preventDefault();fetch("/api/knigi",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({act:"order",book:b.id,email:bf.email.value})}).then(function(r){return r.json()}).then(function(d){$("bm").innerHTML=d.ok?'<div class="msg ok">Заявка принята. Мы напишем вам на почту.</div>':'<div class="msg bad">Не получилось. Попробуйте ещё раз.</div>'}).catch(function(){$("bm").innerHTML='<div class="msg bad">Нет связи. Попробуйте ещё раз.</div>'})}
+};
+$("dx").onclick=function(){$("dlg").close()};$("dlg").onclick=function(e){if(e.target===$("dlg"))$("dlg").close()};
+function setKind(k){kind=k;$("t-sell").setAttribute("aria-selected",k==="sell");$("t-ill").setAttribute("aria-selected",k==="illustrate");
+  $("lprice").hidden=$("lpages").hidden=$("lsample").hidden=k!=="sell";$("lms").hidden=k!=="illustrate";
+  $("llinkh").textContent=k==="sell"?"на файл книги или страницу, где она есть (Google Drive, сайт)":"если рассказ лежит файлом (Google Drive и т. п.) — необязательно"}
+$("t-sell").onclick=function(){setKind("sell")};$("t-ill").onclick=function(){setKind("illustrate")};
+$("cov").onchange=function(){cover="";var f=this.files[0];if(!f)return;var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cover=c.toDataURL("image/webp",.8);if(cover.indexOf("image/webp")<0)cover=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(u)};im.src=u};
+$("f").onsubmit=function(e){e.preventDefault();var f=this,o={kind:kind,cover:cover,agree:f.agree.checked};["title","author","email","genre","lang","pages","price","cur","descr","sample","manuscript","link","website"].forEach(function(n){if(f[n])o[n]=f[n].value});
+  $("go").disabled=true;
+  fetch("/api/knigi",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(d){
+    $("go").disabled=false;
+    if(d.ok){$("m").innerHTML='<div class="msg ok">Спасибо! Мы получили вашу книгу и ответим вам на почту.</div>';f.reset();cover=""}
+    else $("m").innerHTML='<div class="msg bad">'+(d.error==="email"?"Проверьте почту.":d.error==="need"?"Нужны название и имя автора.":"Не получилось отправить. Попробуйте ещё раз.")+'</div>'
+  }).catch(function(){$("go").disabled=false;$("m").innerHTML='<div class="msg bad">Нет связи. Попробуйте ещё раз.</div>'})};
+setKind("sell");
+})();
+</script>
+</body>
+</html>

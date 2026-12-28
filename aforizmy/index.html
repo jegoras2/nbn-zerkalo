@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная афоризмов — Studio Factura</title>
+<meta name="description" content="Мудрость в нескольких словах: афоризмы известных людей с источниками, афоризм дня и свои афоризмы.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#15110c;--panel:#201912;--ink:#f5ecdf;--muted:#c2b39f;--line:#3a2e22;--gold:#e8b85c;--f-d:"Playfair Display",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#3d2a17,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 var(--f-b)}
+.wrap{max-width:960px;margin:0 auto;padding-block:12px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top{display:flex;gap:16px;flex-wrap:wrap}.top a{color:var(--gold);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:700 clamp(2.1rem,7vw,3.5rem)/1.05 var(--f-d);color:var(--gold)}
+h2{margin:0;font:700 1.6rem var(--f-d);color:var(--gold)}
+.lead{margin:0;text-align:center;color:var(--muted);max-width:58ch;justify-self:center}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px 20px;display:grid;gap:10px;text-align:center}
+.day .t{font:italic 500 clamp(1.4rem,4.6vw,2.1rem)/1.3 var(--f-d);margin:0;text-wrap:balance}
+.day .a{font-weight:800;color:var(--gold)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#2a1c06;font:800 15px var(--f-b);padding:10px 18px;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #e8b85c88}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:800 14px var(--f-b);cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--gold);background:#3a2b18}
+input,textarea{font:600 16px var(--f-b);color:var(--ink);background:#0f0c08;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+.btn:focus-visible,.chips button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start}
+.q p{margin:0;font:600 1.15rem/1.35 var(--f-d)}
+.q .a{font-weight:800;color:var(--gold);font-size:14px}
+.q .s{color:var(--muted);font-size:13px}
+.q .n{color:#e9a07a;font-size:13px}
+.q .cp{justify-self:start;background:none;border:0;color:var(--muted);font:800 13px var(--f-b);cursor:pointer;padding:2px 0}
+.cnt{color:var(--muted);text-align:center;margin:0;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px}
+.note{margin:0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a><a href="/proverbs/">🗝 Пословицы</a><a href="/sayings/">💬 Поговорки</a></nav>
+<h1>Вселенная афоризмов</h1>
+<p class="lead">В нескольких словах — целая жизнь, целая наука. Мудрость людей разных веков и народов, с указанием, откуда взяты слова.</p>
+<section class="day" aria-live="polite"><p class="note">✨ Афоризм дня</p><p class="t" id="dt"></p><span class="a" id="da"></span>
+<div class="ctrl"><button type="button" class="btn" id="dn">🔀 Ещё один</button><button type="button" class="btn l" id="dc">📋 Скопировать</button><span class="note" id="dok"></span></div></section>
+<div class="chips" id="cats"></div>
+<input type="search" id="q" placeholder="Поиск: слово или автор, например «время» или «Чехов»">
+<p class="cnt" id="cnt"></p>
+<div class="grid" id="list"></div>
+<section class="panel"><h2>✍️ Мой афоризм</h2>
+<p class="note">У каждого есть своя мудрость, выстраданная жизнью. Запишите её — афоризм сохранится в этом браузере и появится в списке с вашим именем.</p>
+<textarea id="mt" rows="2" maxlength="240" placeholder="Например: «Давай без сожаления — и вернётся сторицей»"></textarea>
+<div class="ctrl" style="justify-content:start"><input id="ma" maxlength="40" placeholder="Ваше имя" style="max-width:260px"><button type="button" class="btn" id="ms">Сохранить</button><span class="note" id="mok"></span></div></section>
+</main>
+<script>
+// [текст, автор, источник, тема, примечание об авторстве]
+const A=[["Познай самого себя.", "Надпись в Дельфах", "храм Аполлона, Древняя Греция, VI–V вв. до н. э.", "Мудрость", ""], ["Я знаю только то, что ничего не знаю.", "Сократ", "по «Апологии» Платона, IV в. до н. э.", "Мудрость", "Краткий пересказ мысли Сократа, а не дословная цитата."], ["Нельзя дважды войти в одну и ту же реку.", "Гераклит", "в передаче Платона («Кратил»), VI–V вв. до н. э.", "Жизнь", ""], ["Учиться и не размышлять — напрасно терять время; размышлять и не учиться — опасно.", "Конфуций", "«Лунь юй», 2.15, Китай, V в. до н. э.", "Знание", ""], ["Кто знает людей — умён. Кто знает себя — просветлён.", "Лао-цзы", "«Дао Дэ Цзин», гл. 33", "Мудрость", ""], ["Путь в тысячу ли начинается с первого шага.", "Лао-цзы", "«Дао Дэ Цзин», гл. 64", "Жизнь", ""], ["Ненависть не прекращается ненавистью, а только отсутствием ненависти.", "Будда", "«Дхаммапада», стих 5", "Доброта", ""], ["Пока мы откладываем жизнь, она проходит.", "Сенека", "«Письма к Луцилию», письмо 1, I в.", "Время", ""], ["Нет лёгкого пути с земли к звёздам.", "Сенека", "трагедия «Геракл в безумии», I в.", "Труд", "Отсюда латинское «Per aspera ad astra» — «Через тернии к звёздам»."], ["Всему своё время, и время всякой вещи под небом.", "Екклесиаст", "Библия, Екклесиаст 3:1, Синодальный перевод", "Время", ""], ["Мыслю, следовательно, существую.", "Рене Декарт", "«Рассуждение о методе», 1637", "Знание", ""], ["Человек — всего лишь тростник, слабейший в природе, но это тростник мыслящий.", "Блез Паскаль", "«Мысли», XVII в.", "Мудрость", ""], ["Если я видел дальше других, то потому, что стоял на плечах гигантов.", "Исаак Ньютон", "письмо Роберту Гуку, 1675", "Знание", ""], ["Время — деньги.", "Бенджамин Франклин", "«Совет молодому торговцу», 1748", "Труд", ""], ["Весь мир — театр, а люди в нём — актёры.", "Уильям Шекспир", "комедия «Как вам это понравится», 1599", "Жизнь", ""], ["Быть или не быть — вот в чём вопрос.", "Уильям Шекспир", "трагедия «Гамлет», около 1600", "Жизнь", ""], ["Счастливые часов не наблюдают.", "Александр Грибоедов", "комедия «Горе от ума», 1824", "Счастье", ""], ["Чем меньше женщину мы любим, тем легче нравимся мы ей.", "Александр Пушкин", "роман в стихах «Евгений Онегин», 1833", "Любовь", ""], ["А Васька слушает да ест.", "Иван Крылов", "басня «Кот и Повар», 1813", "Жизнь", ""], ["Хочешь быть счастливым — будь им.", "Козьма Прутков", "«Мысли и афоризмы», XIX в.", "Счастье", "Эти слова часто приписывают Льву Толстому, но автор — Козьма Прутков."], ["Никто не обнимет необъятного.", "Козьма Прутков", "«Мысли и афоризмы», XIX в.", "Мудрость", ""], ["Зри в корень.", "Козьма Прутков", "«Мысли и афоризмы», XIX в.", "Мудрость", ""], ["Все счастливые семьи похожи друг на друга, каждая несчастливая семья несчастлива по-своему.", "Лев Толстой", "роман «Анна Каренина», 1877", "Семья", ""], ["Краткость — сестра таланта.", "Антон Чехов", "письмо брату Александру, 1889", "Творчество", ""], ["В человеке должно быть всё прекрасно: и лицо, и одежда, и душа, и мысли.", "Антон Чехов", "пьеса «Дядя Ваня», слова доктора Астрова, 1897", "Красота", ""], ["Красота спасёт мир.", "Фёдор Достоевский", "роман «Идиот», 1869", "Красота", "В романе эти слова приписывают князю Мышкину другие герои."], ["Воображение важнее знания.", "Альберт Эйнштейн", "интервью журналу The Saturday Evening Post, 1929", "Творчество", ""], ["Зорко одно лишь сердце. Самого главного глазами не увидишь.", "Антуан де Сент-Экзюпери", "сказка «Маленький принц», 1943", "Любовь", ""], ["Чтобы быть любимым, будь достоин любви.", "Овидий", "поэма «Наука любви», II, Рим, I в. до н. э.", "Любовь", ""], ["Пока дышу — надеюсь.", "Латинская пословица", "Dum spiro, spero", "Жизнь", "Часто приписывают Цицерону, но точного источника у него нет."], ["И всё-таки она вертится!", "Галилео Галилей", "легенда", "Знание", "Красивая легенда: доказательств, что Галилей это сказал, нет."], ["Тебе дано право на дело, но не на его плоды.", "«Бхагавад-гита»", "2.47, Индия", "Труд", ""], ["Любовь долготерпит, милосердствует, любовь не завидует.", "Апостол Павел", "1-е послание к Коринфянам 13:4, Синодальный перевод", "Любовь", ""], ["Не судите, да не судимы будете.", "Евангелие от Матфея", "7:1, Синодальный перевод", "Доброта", ""], ["Терпение и труд всё перетрут.", "Русская пословица", "народная мудрость", "Труд", ""], ["Дорога ложка к обеду.", "Русская пословица", "народная мудрость", "Время", ""], ["Не имей сто рублей, а имей сто друзей.", "Русская пословица", "народная мудрость", "Дружба", ""], ["Друг познаётся в беде.", "Русская пословица", "народная мудрость", "Дружба", ""], ["Победа — это отсутствие страха перед поражением.", "Автор неизвестен", "прислал Жора", "Смелость", "Мысль понравилась Жоре; кто её автор — пока неизвестно. Знаете — напишите нам."], ["Лучше поздно, чем никогда.", "Тит Ливий", "«История Рима от основания города», I в. до н. э.", "Время", ""], ["Не делай другим того, чего не желаешь себе.", "Конфуций", "«Лунь юй», 15.24, Китай, V в. до н. э.", "Доброта", ""], ["Человек — мера всех вещей.", "Протагор", "Древняя Греция, V в. до н. э.", "Мудрость", ""], ["Что посеет человек, то и пожнёт.", "Апостол Павел", "Послание к Галатам 6:7", "Мудрость", ""], ["Мы то, что мы постоянно делаем. Совершенство — не действие, а привычка.", "Уилл Дюрант", "«История философии», 1926, в пересказе мысли Аристотеля", "Мудрость", "Эти слова часто приписывают самому Аристотелю, но написал их американский историк Уилл Дюрант, пересказывая его идеи."], ["Мы в ответе за тех, кого приручили.", "Антуан де Сент-Экзюпери", "«Маленький принц», 1943 (слова Лиса)", "Доброта", ""], ["Рукописи не горят.", "Михаил Булгаков", "роман «Мастер и Маргарита», 1928–1940", "Творчество", "Эти слова говорит Воланд."], ["Мы ленивы и нелюбопытны.", "Александр Пушкин", "«Путешествие в Арзрум», 1836", "Знание", "Пушкин писал о современниках, но фраза давно стала шуткой над всеми нами."]];
+const $=i=>document.getElementById(i),esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const mine=()=>(ls("sf-aforizmy")||[]).map(x=>[x.t,x.a||"Мой афоризм","записан на этом сайте","Мои",""]);
+const all=()=>A.concat(mine());
+let cat="Все";
+function cats(){const c=["Все",...new Set(all().map(x=>x[3]))];$("cats").innerHTML=c.map(x=>`<button type="button" aria-pressed="${x===cat}">${esc(x)}</button>`).join("");$("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.textContent;cats();list()})}
+function list(){const q=$("q").value.trim().toLowerCase().replace(/ё/g,"е");const L=all().filter(x=>(cat==="Все"||x[3]===cat)&&(!q||(x[0]+" "+x[1]).toLowerCase().replace(/ё/g,"е").includes(q)));
+ $("cnt").textContent="Афоризмов: "+L.length;
+ $("list").innerHTML=L.map(([t,a,s,c,n])=>`<article class="q"><p>«${esc(t)}»</p><span class="a">${esc(a)}</span><span class="s">${esc(s)}</span>${n?`<span class="n">ⓘ ${esc(n)}</span>`:""}<button type="button" class="cp" data-t="${esc("«"+t+"» — "+a)}">📋 Скопировать</button></article>`).join("");
+ $("list").querySelectorAll(".cp").forEach(b=>b.onclick=()=>copy(b.dataset.t,b))}
+function copy(t,el){const done=()=>{const o=el.textContent;el.textContent="✓ Скопировано";setTimeout(()=>el.textContent=o,1500)};try{navigator.clipboard.writeText(t).then(done,()=>{})}catch{}}
+let di=0;function day(r){const L=A;di=r?Math.floor(Math.random()*L.length):Math.floor(Date.now()/864e5)%L.length;$("dt").textContent="«"+L[di][0]+"»";$("da").textContent="— "+L[di][1]}
+$("dn").onclick=()=>day(true);$("dc").onclick=()=>copy("«"+A[di][0]+"» — "+A[di][1],$("dc"));
+$("q").addEventListener("input",list);
+$("ms").onclick=()=>{const t=$("mt").value.trim().replace(/^«|»$/g,"");if(!t)return;const m=ls("sf-aforizmy")||[];m.unshift({t,a:$("ma").value.trim()});ls("sf-aforizmy",m);$("mt").value="";$("mok").textContent="Сохранено!";cat="Мои";cats();list()};
+day(false);cats();list();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

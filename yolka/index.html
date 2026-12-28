@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ёлка героев · Note by Note</title>
+<meta name="description" content="Ёлка героев Note by Note: наряди объёмную ёлку игрушками с нашими ребятишками и Николой, крути её и сохрани фото.">
+<meta property="og:title" content="Ёлка героев — наряди ёлку нашими друзьями">
+<meta property="og:image" content="https://notebynote.world/img/yolka/ava.webp">
+<style>
+:root{--bg:#0d1420;--card:#162033;--line:#26344d;--fg:#eef2f8;--mut:#9fb0c8;--gold:#e8c36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#1d2c47,var(--bg));color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left;margin:8px 0 18px}
+.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover}
+h1{font:700 clamp(28px,5vw,46px)/1.1 Georgia,serif;margin:0 0 8px;color:var(--gold)}
+.lead{color:var(--mut);margin:0}
+#stage{position:relative;width:100%;aspect-ratio:16/10;min-height:420px;border-radius:18px;overflow:hidden;background:#0b1322;box-shadow:0 10px 30px #0008;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:12px;top:10px;background:#0009;color:#dfe6f2;font-size:13px;padding:4px 10px;border-radius:999px;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bar button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font:600 14px system-ui;cursor:pointer;box-shadow:0 3px 0 #0006}
+.bar button:active{transform:translateY(2px);box-shadow:0 1px 0 #0006}
+.bar .gold{background:var(--gold);color:#2a1d05;border-color:#b8913c}
+h2{font:700 20px Georgia,serif;margin:22px 0 6px;color:var(--gold)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center;cursor:pointer;font-size:13px;color:var(--fg)}
+.chip img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px;border:3px solid #ffffff22;background:#fff}
+.chip.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.chip.on img{border-color:var(--gold)}
+.note{color:var(--mut);font-size:14px}
+.gal{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}.gal img{flex:1.778 1 0;min-width:0;max-width:100%;height:auto;border-radius:14px;cursor:zoom-in;box-shadow:0 6px 18px #0007}
+.song{background:#1b2133;border:1px solid #2c3758;border-radius:14px;padding:12px 14px;margin:8px 0 12px;color:#ffe9a8}
+.ys{display:grid;gap:10px}.ys>*{min-width:0}.yt h2{margin:0 0 6px;font-size:20px}
+@media(max-width:899px){.yt .pal{display:grid!important;grid-template-columns:none!important;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:78px;gap:8px;overflow-x:auto;padding:3px 3px 8px}}
+@media(min-width:900px){.ys{grid-template-columns:minmax(0,1fr) 312px}.ys #stage{aspect-ratio:auto;height:600px}.yt{height:600px;display:flex;flex-direction:column}.yt .pal{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px;overflow-y:auto;align-content:start;padding:3px}}
+</style>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+</head><body><div class="wrap">
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/yolka/ava.webp" alt="Шурик у новогодней ёлки"><div>
+<h1>Ёлка героев</h1>
+<p class="lead">Наряди объёмную ёлку нашими друзьями. Нажми на героя рядом с ёлкой, и его шарик повиснет на ветке. Ёлку можно крутить пальцем или мышкой и приближать. Нажмёшь на шарик на ёлке, и он снимется. Готовую ёлку сохрани фотографией и отправь друзьям.</p>
+</div></div>
+
+<div class="song"><b>🎵 Новогодняя песенка «Динь-динь-динь, нотка к нотке в путь!»</b><audio controls preload="metadata" src="/nbn-zerkalo/media/yolka/din-din-din.mp3" style="width:100%;margin-top:6px"></audio><b style="display:block;margin-top:10px">🇬🇧 English: «Ding-ding-ding, note by note we go!»</b><audio controls preload="metadata" src="/nbn-zerkalo/media/yolka/din-din-din-en.mp3" style="width:100%;margin-top:6px"></audio></div>
+<div class="song"><b>🎄 Ёлочка поёт припев</b><video src="/nbn-zerkalo/media/yolka/yolka-poet.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:6px"></video></div>
+
+<div class="ys">
+<div id="stage"><span class="hint">крути · нажми шарик, потом ветку — он переедет туда</span></div>
+<div class="yt"><h2>Игрушки</h2>
+<div class="pal" id="pal"></div></div>
+</div>
+<p class="note">Каждый герой — фарфоровый шарик со своим портретом. Повесь его, а потом нажми на любую ветку — шарик переедет туда. Нажми на героя ещё раз, и шарик снимется.</p>
+<div class="bar">
+<button class="gold" id="all">🎄 Нарядить всеми</button>
+<button id="clear">Снять все игрушки</button>
+<button id="lights">✨ Огоньки: вкл</button>
+<button id="spin">⟳ Крутить сама: вкл</button>
+<button id="photo">📸 Фото ёлки</button>
+</div>
+
+<!--yk4--><h2>🎬 Ёлочка — каждому: видео на четырёх языках</h2>
+<style>.yk4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}.yk4 video{width:100%;aspect-ratio:16/9;border-radius:12px;display:block;background:#000}</style>
+<div class="yk4"><figure class="pl-share" data-name="Ёлочка — каждому!" style="margin:0"><video src="/nbn-zerkalo/media/reels/yolka-kazhdomu-ru-16x9.mp4" poster="/nbn-zerkalo/media/reels/yolka-kazhdomu-ru-16x9.jpg" controls playsinline preload="none"></video><figcaption style="margin-top:6px;text-align:center"><b>Русский</b></figcaption></figure><figure class="pl-share" data-name="A Christmas tree for everyone!" style="margin:0"><video src="/nbn-zerkalo/media/reels/yolka-kazhdomu-en-16x9.mp4" poster="/nbn-zerkalo/media/reels/yolka-kazhdomu-en-16x9.jpg" controls playsinline preload="none"></video><figcaption style="margin-top:6px;text-align:center"><b>English</b></figcaption></figure><figure class="pl-share" data-name="Eglutė – kiekvienam!" style="margin:0"><video src="/nbn-zerkalo/media/reels/yolka-kazhdomu-lt-16x9.mp4" poster="/nbn-zerkalo/media/reels/yolka-kazhdomu-lt-16x9.jpg" controls playsinline preload="none"></video><figcaption style="margin-top:6px;text-align:center"><b>Lietuvių</b></figcaption></figure><figure class="pl-share" data-name="Ялинка — кожному!" style="margin:0"><video src="/nbn-zerkalo/media/reels/yolka-kazhdomu-uk-16x9.mp4" poster="/nbn-zerkalo/media/reels/yolka-kazhdomu-uk-16x9.jpg" controls playsinline preload="none"></video><figcaption style="margin-top:6px;text-align:center"><b>Українська</b></figcaption></figure></div><!--/yk4-->
+<h2>🎄 Ёлочка каждому</h2>
+<p class="note">Ёлочка приходит в каждый дом на Земле, в новый дом к ребёнку, которого забрали из детского дома, и к Пирату и Ромео: свой тёплый домик без цепей, угощения и кошки рядом.</p>
+<div class="gal"><img data-celikom style="flex:1.766 1 0" src="/nbn-zerkalo/img/yolka/yolochka-kazhdomu.webp" alt="Весёлая ёлочка в домах по всей Земле" loading="lazy"><img data-celikom style="flex:1.778 1 0" src="/nbn-zerkalo/img/yolka/rebyonok-doma.webp" alt="Малыш с родителями дома у весёлой ёлочки" loading="lazy"></div>
+<div class="gal"><img data-celikom style="flex:1.778 1 0" src="/nbn-zerkalo/img/yolka/pirat-romeo-dvor.webp" alt="Пират и Ромео без цепей у домика и ёлочки, кошки рядом" loading="lazy"><img data-celikom style="flex:1.778 1 0" src="/nbn-zerkalo/img/yolka/pirat-romeo-doma.webp" alt="Пират и Ромео дома у ёлочки с угощениями и кошками" loading="lazy"></div>
+
+
+<div class="song"><b>🖍 Раскраски с ёлочками</b> — ёлочка, ёлочка с глазками, с шариками, с подарками, снеговик и ёлочный шарик. Раскрась на экране или нажми «🖨 Печать» и раскрась карандашами: <a href="/nbn-zerkalo/raskraski/" style="color:#ffd166">https://notebynote.world/raskraski/</a> (вкладка «Простые»)</div>
+<div class="song">⛪ <a href="/nbn-zerkalo/rozhdestvo/" style="color:var(--gold)">Рождество</a> — поздравление отца Франциска, ёлочка у вертепа и литовский Кучюс.</div>
+<h2>🎯 Угадай, чья ёлочка?</h2>
+<p class="note">Посмотри, чем наряжена ёлочка, и угадай, у кого она стоит дома.</p>
+<div id="quiz" class="song" style="text-align:center">
+<img id="qImg" src="" alt="Чья это ёлочка?" style="width:100%;max-width:720px;height:auto;border-radius:14px;display:block;margin:0 auto 10px">
+<div id="qOpts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;max-width:720px;margin:0 auto"></div>
+<p id="qMsg" style="min-height:1.6em;margin:10px 0 4px;font-weight:700"></p>
+<p id="qScore" class="note" style="margin:0"></p>
+</div>
+<h2>Ёлочки дома у разных профессий</h2>
+<p class="note">Как выглядит ёлочка у повара, пожарного, учителя, программиста, художника, музыканта, электрика, космонавта и других. А у тебя дома какая?</p>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/povar-2.webp" alt="Ёлочка в доме: Повар" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/povar-1.webp" alt="Ёлочка в доме: Повар" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/pozharnyj-4.webp" alt="Ёлочка в доме: Пожарный" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/pozharnyj-1.webp" alt="Ёлочка в доме: Пожарный" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/uchitel-4.webp" alt="Ёлочка в доме: Учитель" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/uchitel-1.webp" alt="Ёлочка в доме: Учитель" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/programmist-2.webp" alt="Ёлочка в доме: Программист" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/programmist-1.webp" alt="Ёлочка в доме: Программист" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/hudozhnik-2.webp" alt="Ёлочка в доме: Художник" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/hudozhnik-1.webp" alt="Ёлочка в доме: Художник" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/muzykant-1.webp" alt="Ёлочка в доме: Музыкант" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/muzykant-2.webp" alt="Ёлочка в доме: Музыкант" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/elektrik-2.webp" alt="Ёлочка в доме: Электрик" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/elektrik-1.webp" alt="Ёлочка в доме: Электрик" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/kosmonavt-2.webp" alt="Ёлочка в доме: Космонавт" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/kosmonavt-1.webp" alt="Ёлочка в доме: Космонавт" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/fotograf-1.webp" alt="Ёлочка в доме: Фотограф" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/fotograf-2.webp" alt="Ёлочка в доме: Фотограф" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/parikmaher-2.webp" alt="Ёлочка в доме: Парикмахер" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/parikmaher-1.webp" alt="Ёлочка в доме: Парикмахер" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/sadovnik-1.webp" alt="Ёлочка в доме: Садовник" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/taksist-1.webp" alt="Ёлочка в доме: Таксист" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/veterinar-1.webp" alt="Ёлочка в доме: Ветеринар" loading="lazy"><img src="/nbn-zerkalo/img/yolka/prof/pchelovod-1.webp" alt="Ёлочка в доме: Пчеловод" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/prof/stroitel-1.webp" alt="Ёлочка в доме: Строитель" loading="lazy"><img src="/nbn-zerkalo/img/yolka/yolka-rot-smeshnaya.webp" alt="Ёлочка в доме стоматолога и ЛОРа" loading="lazy"></div>
+<h2>Красивые ёлочки</h2>
+<p class="note">Ёлочки наших художников. Нажми на картинку — откроется крупно.</p>
+<div class="gal"><img data-celikom src="/nbn-zerkalo/img/yolka/chetyre-yolki.webp" alt="Ёлочка растёт: от маленькой до нарядной" loading="lazy"></div>
+<div class="gal"><img data-celikom src="/nbn-zerkalo/img/yolka/rebyatishki-naryazhayut.webp" alt="Ребятишки наряжают ёлку" loading="lazy"><img data-celikom src="/nbn-zerkalo/img/yolka/shurik-olimp.webp" alt="Шурик у ёлки на Олимпе" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/yolka-rot.webp" alt="Весёлая ёлочка с глазками и улыбкой у камина" loading="lazy"><img src="/nbn-zerkalo/img/yolka/yolka-rot-smeshnaya.webp" alt="Ёлочка в доме стоматолога и ЛОРа: рот открыт, «скажи а-а-а»" loading="lazy"><img src="/nbn-zerkalo/img/yolka/kamin-2.webp" alt="Пушистая ёлочка у камина" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/les-siyanie.webp" alt="Ёлка в зимнем лесу под северным сиянием" loading="lazy"><img src="/nbn-zerkalo/img/yolka/kamin-1.webp" alt="Нарядная ёлочка у камина" loading="lazy"></div>
+<div class="gal"><img src="/nbn-zerkalo/img/yolka/shar-chatik.webp" alt="Ёлочный шарик с Чатиком" loading="lazy"><img src="/nbn-zerkalo/img/yolka/yolka-3d.webp" alt="Пушистая ёлочка для 3D" loading="lazy"></div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const H=[["shurik","Шурик"],["lyalya","Ляля"],["nikola","Никола"],["chatik","Чатик"],["dzhemma","Джемма"],["dina","Дина"],["cyan","Цян"],["garik","Гарик"],["notka","Нотка"],["arsik","Арсик"],["chipik","Чипик"],["kadrik","Кадрик"],["lola","Лола"],["luna","Луна"],["mira","Мира"],["mirosha","Мироша"],["optimus","Оптимус"],["pilotik","Пилотик"],["pochemuchka","Почемучка"],["rina","Рина"],["sakurik","Сакурик"],["tembrik","Тембрик"],["trisha","Триша"],["alisa","Алиса"],["aleksik","Алексик"],["iksik","Иксик"],["feysik","Фейсик"],["linkik","Линкик"],["gramik","Грамик"],["tokik","Токик"]];
+const COLS=[0xc8283a,0x1f6fd1,0xe0a52b,0x1d9a6c,0x8b3fc7,0xe2577f,0x23a5c9,0xd8692a];
+const st=document.getElementById("stage");
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;st.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x0b1322);S.fog=new THREE.Fog(0x0b1322,9,20);
+const C=new THREE.PerspectiveCamera(38,1,.1,60);C.position.set(0,2.3,7.4);
+const O=new OrbitControls(C,R.domElement);O.target.set(0,1.75,0);O.enableDamping=true;O.minDistance=3;O.maxDistance=11;O.maxPolarAngle=1.55;O.minPolarAngle=.6;O.autoRotate=true;O.autoRotateSpeed=.8;
+S.add(new THREE.HemisphereLight(0xcfe0ff,0x203018,1.1));const sun=new THREE.DirectionalLight(0xfff1d6,2.2);sun.position.set(3,6,5);S.add(sun);const rim=new THREE.DirectionalLight(0x88aaff,.8);rim.position.set(-4,3,-4);S.add(rim);
+// снег
+const snow=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0xeef3fb,roughness:.95}));snow.rotation.x=-Math.PI/2;S.add(snow);
+const fl=new THREE.BufferGeometry(),N=700,P=new Float32Array(N*3);for(let i=0;i<N;i++){P[i*3]=(Math.random()-.5)*16;P[i*3+1]=Math.random()*9;P[i*3+2]=(Math.random()-.5)*16}fl.setAttribute("position",new THREE.BufferAttribute(P,3));
+const flakes=new THREE.Points(fl,new THREE.PointsMaterial({color:0xffffff,size:.045,transparent:true,opacity:.85}));S.add(flakes);
+// ёлка: ярусы-конусы
+const tree=new THREE.Group();S.add(tree);
+const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.24,.7,16),new THREE.MeshStandardMaterial({color:0x6b4423,roughness:.9}));trunk.position.y=.35;tree.add(trunk);
+const TI=[[1.75,.55,1.5],[1.5,1.15,1.35],[1.25,1.7,1.2],[1.0,2.2,1.05],[.74,2.65,.9],[.48,3.05,.75]];// радиус, низ, высота
+const greens=[0x1f6b3a,0x226f3d,0x1d6337,0x24753f,0x1f6b3a,0x267a42];
+TI.forEach(([r,y,h],i)=>{const g=new THREE.ConeGeometry(r,h,48,4,true);const pos=g.attributes.position;for(let k=0;k<pos.count;k++){const yy=pos.getY(k);if(yy<-h/2+.01){const a=Math.atan2(pos.getZ(k),pos.getX(k));const w=1+.09*Math.sin(a*14);pos.setX(k,pos.getX(k)*w);pos.setZ(k,pos.getZ(k)*w);pos.setY(k,yy-.06*Math.abs(Math.sin(a*7)))}}g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:greens[i],roughness:.8,side:THREE.DoubleSide,flatShading:true}));m.position.y=y+h/2;tree.add(m)});
+let BB=null,SEL=null;const proc=[trunk,...tree.children.filter(o=>o.geometry&&o.geometry.type==="ConeGeometry")];let PROF=null,PH=3.8,YMIN=0;
+function rAt(y){if(PROF){const i=Math.max(0,Math.min(PROF.length-1,Math.floor(y/PH*PROF.length)));return PROF[i]}let m=0;for(const [r,b,h] of TI){if(y>=b-.08&&y<=b+h)m=Math.max(m,r*(1-Math.max(0,y-b)/h))}return m}
+// звезда
+const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,rr=i%2?.11:.26;i?sh.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):sh.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}
+const star=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelSize:.02,bevelThickness:.02}),new THREE.MeshStandardMaterial({color:0xffd34d,emissive:0xffb400,emissiveIntensity:1.2,metalness:.6,roughness:.3}));star.position.set(0,3.92,-.03);tree.add(star);
+const glow=new THREE.PointLight(0xffd27a,6,4);glow.position.set(0,3.9,.4);tree.add(glow);
+// гирлянда
+const bulbs=[];const bg=new THREE.SphereGeometry(.035,10,8);const bc=[0xffe08a,0xff6b6b,0x7ad1ff,0x9dff8a,0xffa0e0];
+for(let t=0;t<1;t+=.006){const y=.65+t*2.95,a=t*Math.PI*2*7,r=rAt(y)+.03;if(r<.05)continue;const m=new THREE.Mesh(bg,new THREE.MeshBasicMaterial({color:bc[bulbs.length%5]}));m.position.set(Math.cos(a)*r,y,Math.sin(a)*r);m.userData.ph=Math.random()*6;tree.add(m);bulbs.push(m)}
+// игрушки
+const TL=new THREE.TextureLoader();const ORN={};let lights=true;
+const slots=[];{let k=0;for(let y=.85;y<3.3;y+=.32){const r=rAt(y);const n=Math.max(3,Math.round(r*6.2));for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(k%2)*.5+y;slots.push({y,a,used:null})}k++}}
+function free(){const f=slots.filter(s=>!s.used);if(!f.length)return null;// ближе к камере сначала
+ const ca=Math.atan2(C.position.z,C.position.x);f.sort((p,q)=>Math.cos(q.a+tree.rotation.y-ca)-Math.cos(p.a+tree.rotation.y-ca)+(Math.random()-.5)*.8);return f[0]}
+function circleTex(img){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");g.save();g.beginPath();g.arc(128,128,104,0,7);g.clip();g.fillStyle="#fff";g.fillRect(0,0,256,256);g.drawImage(img,24,24,208,208);g.restore();g.lineWidth=9;g.strokeStyle="#e2bd62";g.beginPath();g.arc(128,128,108,0,7);g.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function hang(k,idx){if(ORN[k])return;const s=free();if(!s)return;const col=COLS[idx%COLS.length];
+ const g=new THREE.Group();const r=.2;
+ const ball=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),new THREE.MeshPhysicalMaterial({color:col,metalness:.3,roughness:.18,clearcoat:1,clearcoatRoughness:.08}));g.add(ball);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,.06,16),new THREE.MeshStandardMaterial({color:0xd9b25a,metalness:.9,roughness:.25}));cap.position.y=r+.02;g.add(cap);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.03,.008,8,16),cap.material);ring.position.y=r+.07;g.add(ring);
+ const thr=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.14,4),new THREE.MeshBasicMaterial({color:0xd9b25a}));thr.position.y=r+.16;g.add(thr);
+ const face=new THREE.Mesh(new THREE.SphereGeometry(r*1.006,40,24,Math.PI/2-1.0,2.0,Math.PI/2-1.0,2.0),new THREE.MeshPhysicalMaterial({transparent:true,roughness:.25,clearcoat:1,clearcoatRoughness:.1,opacity:0}));g.add(face);
+ TL.load(`/nbn-zerkalo/img/yolka/o-${k}.webp`,t=>{face.material.map=circleTex(t.image);face.material.opacity=1;face.material.needsUpdate=true});
+ const yy=YMIN?YMIN+(s.y-.6)/(PH-.6)*(PH-.5-YMIN):s.y-.18,rr=Math.max(rAt(yy),rAt(yy+.05))+.16;g.position.set(Math.cos(s.a)*rr,yy,Math.sin(s.a)*rr);g.rotation.y=Math.PI/2-s.a;g.userData={k,s,t0:performance.now()};
+ g.scale.setScalar(.01);tree.add(g);s.used=k;ORN[k]=g;SEL=k;g.traverse(o=>o.userData.k=k);mark();save()}
+function take(k){const g=ORN[k];if(!g)return;g.userData.s.used=null;tree.remove(g);delete ORN[k];mark();save()}
+function save(){try{localStorage.setItem("yolka",JSON.stringify(Object.keys(ORN)))}catch(e){}}
+// палитра
+const pal=document.getElementById("pal");H.forEach(([k,n],i)=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;b.innerHTML=`<img src="/nbn-zerkalo/img/yolka/o-${k}.webp" alt="${n}" loading="lazy">${n}`;b.onclick=()=>ORN[k]?take(k):hang(k,i);pal.appendChild(b)});
+function mark(){pal.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",!!ORN[b.dataset.k]))}
+document.getElementById("all").onclick=()=>H.forEach(([k],i)=>hang(k,i));
+document.getElementById("clear").onclick=()=>Object.keys(ORN).forEach(take);
+document.getElementById("lights").onclick=e=>{lights=!lights;e.target.textContent="✨ Огоньки: "+(lights?"вкл":"выкл")};
+document.getElementById("spin").onclick=e=>{O.autoRotate=!O.autoRotate;e.target.textContent="⟳ Крутить сама: "+(O.autoRotate?"вкл":"выкл")};
+document.getElementById("photo").onclick=()=>{R.render(S,C);const a=document.createElement("a");a.download="yolka-geroev.png";a.href=R.domElement.toDataURL("image/png");a.click()};
+// снять по нажатию
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
+R.domElement.addEventListener("pointerdown",e=>down=[e.clientX,e.clientY]);
+R.domElement.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const b=R.domElement.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mp,C);
+ const hit=ray.intersectObjects(Object.values(ORN),true)[0];if(hit&&hit.object.userData.k){SEL=hit.object.userData.k;ORN[SEL].userData.t0=performance.now()-200;return}
+ /* нажали на ветку — выбранный шарик переезжает туда */
+ if(!BB||!SEL||!ORN[SEL])return;const h2=ray.intersectObject(BB)[0];if(!h2)return;const pt=tree.worldToLocal(h2.point.clone());const dir=C.position.clone().setY(0).normalize().multiplyScalar(.16);
+ const g=ORN[SEL];g.position.set(pt.x+dir.x,pt.y-.12,pt.z+dir.z);g.rotation.y=Math.atan2(g.position.x,g.position.z);g.userData.t0=performance.now()-200});
+// начальная ёлка
+let start=[];try{start=JSON.parse(localStorage.getItem("yolka")||"null")}catch(e){}
+if(!Array.isArray(start)||!start.length)start=["shurik","lyalya","nikola","chatik","dzhemma","dina","cyan","garik","notka"];
+start.forEach(k=>{const i=H.findIndex(h=>h[0]===k);if(i>=0)hang(k,i)});
+
+// ёлка с картинки: три скрещённые плоскости, видна со всех сторон
+TL.load("/nbn-zerkalo/img/yolka/elka-kartinka.webp",t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+ const W=PH*605/736,PR=[0.142,0.131,0.138,0.141,0.141,0.376,0.415,0.474,0.491,0.492,0.482,0.38,0.426,0.437,0.437,0.416,0.338,0.373,0.38,0.378,0.357,0.284,0.302,0.312,0.311,0.292,0.229,0.246,0.246,0.226,0.193,0.194,0.185,0.116,0.125,0.126,0.064,0.043,0.042,0.034];
+ const mat=new THREE.MeshStandardMaterial({map:t,alphaTest:.45,side:THREE.DoubleSide,roughness:.9,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.35});
+ const g=new THREE.PlaneGeometry(W,PH);g.translate(0,PH/2,0);
+ /* ёлка из картинки: 6 скрещённых плоскостей через центр — вращается вместе с игрушками и с любой стороны выглядит пушистой */
+ BB=new THREE.Group();for(let q=0;q<6;q++){const pl=new THREE.Mesh(g,mat);pl.rotation.y=q*Math.PI/6;pl.renderOrder=-1;BB.add(pl)}tree.add(BB);
+ proc.forEach(o=>o.visible=false);PROF=PR.map(v=>v*W*.82);
+ const wood=new THREE.MeshStandardMaterial({color:0x8a5a2b,roughness:.85}),band=new THREE.MeshStandardMaterial({color:0x5a3a1c,metalness:.4,roughness:.5});
+ const tub=new THREE.Mesh(new THREE.CylinderGeometry(.44,.37,.5,28),wood);tub.position.y=.25;tree.add(tub);
+ [.1,.38].forEach(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(y<.2?.39:.43,.018,8,40),band);r.rotation.x=Math.PI/2;r.position.y=y;tree.add(r)});
+ star.position.y=PH+.05;glow.position.y=PH;
+ bulbs.forEach((b,j)=>{const q=j/bulbs.length,y=.75+q*(PH-1),a=q*Math.PI*2*7,r=rAt(y)+.02;b.position.set(Math.cos(a)*r,y,Math.sin(a)*r);b.visible=r>.05});
+ Object.values(ORN).forEach(o=>{const s=o.userData.s,yy=s.y-.18,rr=Math.max(rAt(yy),rAt(yy+.05))+.12;o.position.set(Math.cos(s.a)*rr,yy,Math.sin(s.a)*rr)});
+ /* настоящая объёмная ёлка из Tripo: когда загрузится — заменяет плоские картинки */
+ import("three/addons/loaders/GLTFLoader.js").then(({GLTFLoader})=>new GLTFLoader().load("/nbn-zerkalo/yolka/elka-3d.glb",gl=>{
+  const m=gl.scene;m.updateMatrixWorld(true);let bx=new THREE.Box3().setFromObject(m);const sz=bx.getSize(new THREE.Vector3());
+  const top=PH-.05,bot=.42,k=(top-bot)/sz.y;m.scale.setScalar(k);m.updateMatrixWorld(true);bx=new THREE.Box3().setFromObject(m);
+  const c=bx.getCenter(new THREE.Vector3());m.position.x-=c.x;m.position.z-=c.z;m.position.y+=bot-bx.min.y;m.updateMatrixWorld(true);
+  const N=40,pr=new Array(N).fill(0),v=new THREE.Vector3();
+  m.traverse(o=>{if(o.isMesh){o.castShadow=false;const a=o.geometry.attributes.position,st=Math.max(1,Math.floor(a.count/6000));for(let i=0;i<a.count;i+=st){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);const j=Math.floor(v.y/PH*N);if(j>=0&&j<N)pr[j]=Math.max(pr[j],Math.hypot(v.x,v.z)*.9)}}});
+  for(let j=1;j<N;j++)if(!pr[j])pr[j]=pr[j-1];
+  tree.remove(BB);BB=m;tree.add(m);PROF=pr;
+  bulbs.forEach((b,j)=>{const q=j/bulbs.length,y=.75+q*(PH-1),a=q*Math.PI*2*7,r=rAt(y)+.02;b.position.set(Math.cos(a)*r,y,Math.sin(a)*r);b.visible=r>.05});
+  const mx=Math.max(...pr);let j0=pr.findIndex(r=>r>mx*.55);YMIN=(j0+1)/N*PH;
+  Object.values(ORN).forEach(o=>{const s=o.userData.s,yy=YMIN+(s.y-.6)/(PH-.6)*(PH-.5-YMIN),rr=Math.max(rAt(yy),rAt(yy+.05))+.12;o.position.set(Math.cos(s.a)*rr,yy,Math.sin(s.a)*rr)});
+ })).catch(()=>{});
+});
+function size(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}addEventListener("resize",size);size();
+const clk=new THREE.Clock();
+R.setAnimationLoop(()=>{const t=clk.getElapsedTime(),dt=Math.min(.05,clk.getDelta());O.update();
+ bulbs.forEach(b=>{b.visible=lights;b.scale.setScalar(.7+.5*Math.max(0,Math.sin(t*3+b.userData.ph)))});glow.intensity=lights?5+Math.sin(t*2)*1.5:1.5;star.rotation.y=Math.sin(t*.8)*.4;
+ for(const k in ORN){const g=ORN[k],a=Math.min(1,(performance.now()-g.userData.t0)/450);g.scale.setScalar(a<1?(1-Math.pow(1-a,3))*1.0+.01:1);g.rotation.z=Math.sin(t*1.3+g.userData.s.a*3)*.06}
+ const p=fl.attributes.position;for(let i=0;i<N;i++){let y=p.getY(i)-.012;if(y<0)y=9;p.setY(i,y)}p.needsUpdate=true;
+ R.render(S,C)});
+</script>
+<script>
+(()=>{const Q=[["povar-2","Повар","🍳"],["pozharnyj-4","Пожарный","🚒"],["uchitel-4","Учитель","📚"],["programmist-2","Программист","💻"],["hudozhnik-2","Художник","🎨"],["../yolka-rot-smeshnaya","Стоматолог","🦷"],["muzykant-1","Музыкант","🎵"],["elektrik-2","Электрик","⚡"],["kosmonavt-2","Космонавт","🚀"],["fotograf-1","Фотограф","📷"],["parikmaher-2","Парикмахер","💇"],["sadovnik-1","Садовник","🌻"],["taksist-1","Таксист","🚕"],["veterinar-1","Ветеринар","🐾"],["pchelovod-1","Пчеловод","🐝"],["stroitel-1","Строитель","🔨"]];
+const ALL=["Повар","Пожарный","Учитель","Программист","Художник","Стоматолог","Космонавт","Музыкант","Садовник","Ветеринар","Электрик","Фотограф","Парикмахер","Таксист","Пчеловод","Строитель"];
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const pick=()=>sh(Q).slice(0,8);let order=pick(),i=0,ok=0;const $=id=>document.getElementById(id);
+function show(){if(i>=order.length){$("qImg").src="/nbn-zerkalo/img/yolka/yolka-rot.webp";$("qOpts").innerHTML='<button type="button" id="qAgain" style="padding:12px;border-radius:999px;border:0;background:#ffd166;font-weight:800;cursor:pointer">🔄 Играть ещё раз</button>';$("qMsg").textContent=ok===order.length?"🌟 Ура! Ты угадал все ёлочки!":"Молодец! Угадано "+ok+" из "+order.length+".";$("qScore").textContent="";$("qAgain").onclick=()=>{order=pick();i=0;ok=0;show()};return}
+const [img,ans]=order[i];$("qImg").src="/nbn-zerkalo/img/yolka/prof/"+img+".webp";$("qMsg").textContent="";$("qScore").textContent="Ёлочка "+(i+1)+" из "+order.length+" · угадано "+ok;
+const opts=sh([ans,...sh(ALL.filter(x=>x!==ans)).slice(0,3)]);$("qOpts").innerHTML="";
+for(const o of opts){const b=document.createElement("button");b.type="button";b.textContent=o;b.style.cssText="padding:12px;border-radius:12px;border:2px solid #2c3758;background:#1d2540;color:#eef2fb;font:700 16px system-ui;cursor:pointer";
+b.onclick=()=>{if(b.disabled)return;[...$("qOpts").children].forEach(x=>x.disabled=true);if(o===ans){ok++;b.style.background="#2e7d4f";$("qMsg").textContent="✅ Правильно! Это ёлочка: "+ans+" "+order[i][2]}else{b.style.background="#8a2c2c";[...$("qOpts").children].find(x=>x.textContent===ans).style.background="#2e7d4f";$("qMsg").textContent="Почти! Это ёлочка: "+ans+" "+order[i][2]}setTimeout(()=>{i++;show()},1600)};$("qOpts").append(b)}}
+show()})();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-share-video.js?v=1" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-oboi.js?v=1" defer></script>
+</body></html>

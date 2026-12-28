@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru" data-sf-src="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Тот мир — Стена признаний · Studio Factura</title>
+<style>
+:root{--bg:#070a12;--p:#111726;--ink:#e3e9f5;--m:#9aa6bd;--c:#ffb86b;--l:#242d42;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"Segoe UI",sans-serif;
+ background-image:radial-gradient(1px 1px at 12% 18%,#fff6 0,#0000 60%),radial-gradient(1px 1px at 28% 42%,#fff5 0,#0000 60%),
+ radial-gradient(1px 1px at 61% 12%,#fff6 0,#0000 60%),radial-gradient(1px 1px at 78% 36%,#fff4 0,#0000 60%),
+ radial-gradient(1px 1px at 45% 72%,#fff5 0,#0000 60%),radial-gradient(1px 1px at 88% 66%,#fff5 0,#0000 60%),
+ radial-gradient(120% 60% at 50% 0%,#17203a,#070a12 62%);background-attachment:fixed}
+.w{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 60px}
+h1{font:800 clamp(26px,6vw,38px)/1.2 Georgia,serif;margin:.2em 0;color:#f0e2c8}
+h2{font:800 1.25rem Georgia,serif;color:var(--c);margin:26px 0 8px}
+p{margin:.5em 0}
+.sub{color:var(--m);font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+a{color:#ffd8a6}
+.card{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--c);background:#ffb86b1a;color:#ffd8a6;
+ border-radius:999px;padding:10px 16px;font:700 15px/1.2 inherit;cursor:pointer;text-decoration:none}
+.btn.go{background:var(--c);color:#20160a;border-color:var(--c)}
+.btn.g{border-color:#3a4863;color:#c3cde0;background:#0000}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.side{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:14px;text-align:center;cursor:pointer}
+.side.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.side img{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 6px;border-radius:14px}
+.side b{display:block;font-size:17px}
+.side span{color:var(--m);font-size:14px}
+#map{width:100%;height:auto;display:block;border-radius:16px;background:#0a0f1c;border:1px solid var(--l)}
+.cd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+.cn{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.cn .fl{font-size:15px;color:var(--m)}
+.cn b{font-size:18px;color:#f3e7d2}
+.cn .ph{color:var(--c);font-style:italic}
+.cn .tx{color:#cdd6e8;font-size:15px}
+.fire{width:14px;height:20px;display:inline-block;vertical-align:-4px;border-radius:50% 50% 45% 45%;
+ background:radial-gradient(circle at 50% 70%,#fff2c0,#ffb347 55%,#ff7a18 80%);box-shadow:0 0 10px #ff9a3c,0 0 22px #ff7a1899;animation:fl 2.4s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(.94) translateY(1px);opacity:.9}to{transform:scale(1.06);opacity:1}}
+label{display:block;margin:10px 0 4px;color:var(--m);font-size:14px}
+input,select,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid #38425c;background:#0d1322;color:inherit;font:inherit}
+textarea{min-height:70px;resize:vertical}
+.note{color:var(--m);font-size:14px;line-height:1.5}
+.msg{margin:10px 0;padding:10px 12px;border-radius:12px;background:#15203a;border:1px solid #2b3a57}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:430px){.sides{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style></head><body>
+<div class="w">
+<p class="row" style="justify-content:space-between">
+  <a href="/nbn-zerkalo/stena/" class="btn g">☀️ Этот мир</a>
+  <span class="sub">Hic et Illic</span>
+</p>
+<h1>🌙 Тот мир</h1>
+<img src="/nbn-zerkalo/stena/tot-mir/img/zemlya-nochyu.webp" alt="Ночная Земля в огоньках свечей" loading="lazy" style="width:100%;border-radius:16px;display:block;margin:8px 0 10px">
+<p class="note">Эта сторона Стены — для тех, кого с нами больше нет. Здесь нет сердечек и поцелуев: здесь зажигают свечу, кладут цветок или камешек. Свечи не гаснут никогда, а в день памяти горят ярче.</p>
+
+<div class="sides" id="sides">
+ <div class="side on" data-kind="person">
+  <img src="/nbn-zerkalo/stena/tot-mir/img/siluet-lyudi.webp" alt="Силуэт человека из света" loading="lazy">
+  <b>👤 Люди</b><span id="cPer">—</span>
+ </div>
+ <div class="side" data-kind="pet">
+  <img src="/nbn-zerkalo/stena/tot-mir/img/siluet-zhivotnye.webp" alt="Силуэты собаки и кошки из света" loading="lazy">
+  <b>🐾 Животные</b><span id="cPet">—</span>
+ </div>
+</div>
+
+<canvas id="map" width="1000" height="520" aria-label="Ночная карта мира со свечами памяти"></canvas>
+<p class="note" id="mapHint">Карта ночью: каждая свеча стоит на стране, из которой её зажгли.</p>
+
+<h2 id="pitomcy">🐾 Наши питомцы</h2><p style="margin:0 0 8px;color:var(--m)">У каждого свой камешек памяти в 3D и своя история — нажми на любого. <a href="/nbn-zerkalo/stena/tot-mir/pitomcy/">Все вместе →</a></p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:0 0 18px"><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/chikita/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/chikita.webp" alt="Чикита" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Чикита</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/rozita/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/rozita.webp" alt="Розита" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Розита</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/bandzhi/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/bandzhi.webp" alt="Банджи" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Банджи</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/vudi/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/vudi.webp" alt="Вуди" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Вуди</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/balu/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/balu.webp" alt="Балу" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Балу</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/dolli/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/dolli.webp" alt="Долли" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Долли</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/tinka/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/tinka.webp" alt="Тинка" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Тинка</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/shurik/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/shurik.webp" alt="Шурик" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Шурик</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/kotya/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/kotya.webp" alt="Котя" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Котя</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/vasya/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/vasya.webp" alt="Вася" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Вася</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/kuzya/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/kuzya.webp" alt="Кузя" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Кузя</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/archi/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/archi.webp" alt="Арчи" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Арчи</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/nafanya/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/nafanya.webp" alt="Нафаня" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Нафаня</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/venya/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/venya.webp" alt="Веня" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Веня</a><a href="/nbn-zerkalo/stena/tot-mir/pitomcy/chika/" style="text-decoration:none;color:inherit;text-align:center;font-size:13px"><img src="/nbn-zerkalo/img/kameshki/chika.webp" alt="Чика" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px">Чика</a></div>
+<h2>🕯 Свечи памяти</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px">
+<img src="/nbn-zerkalo/stena/tot-mir/img/svecha-stena.webp" alt="Свеча на каменной стене среди записок" loading="lazy" style="width:100%;border-radius:14px;display:block">
+<img src="/nbn-zerkalo/stena/tot-mir/img/svecha-zapiski.webp" alt="Свеча и записки на стене" loading="lazy" style="width:100%;border-radius:14px;display:block">
+</div>
+<div id="list" class="cd"></div>
+<p class="note" id="empty" hidden>Здесь пока тихо. Ты можешь зажечь первую свечу.</p>
+
+<h2>Зажечь свечу памяти</h2>
+<div class="card">
+ <div class="row" id="kindRow">
+   <button class="btn go" type="button" data-k="person">👤 Человеку</button>
+   <button class="btn g" type="button" data-k="pet">🐾 Животному</button>
+ </div>
+ <label for="nm">Имя <span class="note">(как звали)</span></label><input id="nm" maxlength="40" placeholder="Например: Бабушка Мария · Чикита">
+ <label for="ph">Слова</label><select id="ph"></select>
+ <input id="phOwn" maxlength="60" placeholder="Напиши свои слова, коротко" hidden style="margin-top:8px">
+ <label for="tx">Несколько слов от себя <span class="note">(по желанию, до 140 знаков)</span></label><textarea id="tx" maxlength="140" placeholder="Тёплая строчка, которую хочется сказать"></textarea>
+ <div class="two">
+  <div><label for="bn">Год рождения <span class="note">(по желанию)</span></label><input id="bn" maxlength="10" placeholder="1948"></div>
+  <div><label for="gn">Год ухода <span class="note">(по желанию)</span></label><input id="gn" maxlength="10" placeholder="2019"></div>
+ </div>
+ <div class="two">
+  <div><label for="cc">Страна</label><select id="cc"><option value="">Не указывать</option></select></div>
+  <div><label for="pl">Город <span class="note">(по желанию)</span></label><input id="pl" maxlength="40" placeholder="Вильнюс"></div>
+ </div>
+ <label for="au">Моё имя <span class="note">(по желанию)</span></label><input id="au" maxlength="40" placeholder="Жора">
+ <label for="lk">Ссылка на страницу памяти <span class="note">(по желанию)</span></label>
+ <select id="lk"><option value="">Без ссылки</option><option value="/nbn-zerkalo/derevo/">🌳 Древо памяти — лист человека</option><option value="/nbn-zerkalo/memory-stones/">💎 Камешки питомцев — камешек друга</option></select>
+ <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;color:var(--m);font-size:15px;line-height:1.45;cursor:pointer">
+  <input type="checkbox" id="agree" style="width:20px;height:20px;flex:0 0 auto;margin-top:2px">
+  <span>Я прочитал(а) <a href="/nbn-zerkalo/pravila-povedeniya/" target="_blank" rel="noopener">правила поведения</a> и согласен(на) с ними. Это память, а не площадка для споров.</span>
+</label>
+<div class="row" style="margin-top:10px"><button class="btn go" id="send" type="button">🕯 Зажечь свечу</button></div>
+ <div class="msg" id="msg" hidden></div>
+ <p class="note" style="margin-top:10px"><a href="/nbn-zerkalo/pravila-povedeniya/" target="_blank" rel="noopener">Правила поведения</a> · Каждую свечу мы сначала смотрим сами — чтобы в «Том мире» не появилось ничего чужого. Посторонние не пишут комментариев: здесь можно только зажечь свечу рядом.</p>
+</div>
+<h2>🌗 Этот мир и Тот мир</h2>
+<p class="note">Один и тот же мир с двух сторон: день с солнцем — живым, ночь с луной — ушедшим. Огонёк человека родные могут перенести со светлой стороны на тёмную: по дороге он превращается в свечу, которая уже не гаснет.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:8px 0 6px">
+<img src="/nbn-zerkalo/stena/tot-mir/img/dva-mira.webp" alt="День и ночь одного мира" loading="lazy" style="width:100%;border-radius:14px;display:block">
+<img src="/nbn-zerkalo/stena/tot-mir/img/ogonek-perehod.webp" alt="Огонёк переходит со светлой стороны на тёмную" loading="lazy" style="width:100%;border-radius:14px;display:block">
+<img src="/nbn-zerkalo/stena/tot-mir/img/zhivotnye-doroga.webp" alt="Собака и кошка из света на звёздной дороге" loading="lazy" style="width:100%;border-radius:14px;display:block">
+</div>
+</div>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const API="/api/tot-mir";
+const CN={lt:"Литва",ua:"Украина",ru:"Россия",pl:"Польша",lv:"Латвия",ee:"Эстония",de:"Германия",gb:"Великобритания",us:"США",it:"Италия",fr:"Франция",es:"Испания",pt:"Португалия",nl:"Нидерланды",be:"Бельгия",se:"Швеция",no:"Норвегия",fi:"Финляндия",dk:"Дания",cz:"Чехия",sk:"Словакия",hu:"Венгрия",ro:"Румыния",bg:"Болгария",gr:"Греция",tr:"Турция",il:"Израиль",ge:"Грузия",am:"Армения",az:"Азербайджан",kz:"Казахстан",uz:"Узбекистан",by:"Беларусь",md:"Молдова",ca:"Канада",br:"Бразилия",ar:"Аргентина",au:"Австралия",nz:"Новая Зеландия",jp:"Япония",cn:"Китай",kr:"Корея",in:"Индия",vn:"Вьетнам",th:"Таиланд",ie:"Ирландия",ch:"Швейцария",at:"Австрия"};
+const flag=cc=>cc?String.fromCodePoint(...cc.toUpperCase().split("").map(c=>127397+c.charCodeAt(0))):"";
+Object.keys(CN).sort((a,b)=>CN[a].localeCompare(CN[b],"ru")).forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=flag(c)+" "+CN[c];$("cc").appendChild(o)});
+
+const PHR=["Помню","Люблю и помню","Спасибо за всё","Ты в моём сердце","До встречи"];
+PHR.forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;$("ph").appendChild(o)});
+{const o=document.createElement("option");o.value="__own";o.textContent="✍️ Свои слова";$("ph").appendChild(o)}
+$("ph").onchange=()=>{const own=$("ph").value==="__own";$("phOwn").hidden=!own;if(own)$("phOwn").focus()};
+let kind="person", all=[], lit=new Set(), D=null, paths={};
+try{D=await (await fetch("/nbn-zerkalo/stena/tot-mir/world.json")).json()}catch(e){}
+const cv=$("map"), g=cv.getContext("2d");
+if(D){D.c.forEach(c=>paths[c[0]]=new Path2D(c[2]));} else {cv.style.display="none";$("mapHint").hidden=true}
+
+function drawMap(){
+ if(!D)return;
+ const byCc={}; all.filter(x=>x.cc).forEach(x=>byCc[x.cc]=(byCc[x.cc]||0)+1);
+ g.clearRect(0,0,D.W,D.H);
+ D.c.forEach(([cc])=>{g.fillStyle=byCc[cc]?"#2b3550":"#121a2c";
+  g.fill(paths[cc]);g.strokeStyle="#1e2740";g.lineWidth=.6;g.stroke(paths[cc])});
+ // свечи: по точке на страну, яркость от числа свечей
+ const pts={}; D.p.forEach(p=>{if(p[0]>40&&p[0]<960)(pts[p[2]]=pts[p[2]]||[]).push(p)});
+ Object.keys(byCc).forEach(cc=>{const a=pts[cc];if(!a)return;
+  for(let i=0;i<Math.min(byCc[cc],12);i++){const s=a[(i*7+3)%a.length];
+   const r=3+Math.min(3,byCc[cc]/4);
+   const gr=g.createRadialGradient(s[0],s[1],0,s[0],s[1],r*3.2);
+   gr.addColorStop(0,"#fff0c8");gr.addColorStop(.35,"#ffb347cc");gr.addColorStop(1,"#ff7a1800");
+   g.fillStyle=gr;g.beginPath();g.arc(s[0],s[1],r*3.2,0,6.3);g.fill()}});
+}
+
+function card(c){
+ const d=document.createElement("div");d.className="cn";
+ const top=document.createElement("div");top.className="fl";
+ top.textContent=(c.kind==="pet"?"🐾 ":"👤 ")+(c.cc?flag(c.cc)+" ":"")+(c.place||CN[c.cc]||"");
+ const b=document.createElement("b");b.textContent=c.name+(c.born||c.gone?"  "+[c.born,c.gone].filter(Boolean).join(" — "):"");
+ const ph=document.createElement("div");ph.className="ph";ph.textContent="«"+c.phrase+"»";
+ d.append(top,b,ph);
+ if(c.text){const t=document.createElement("div");t.className="tx";t.textContent=c.text;d.appendChild(t)}
+ if(c.author){const a=document.createElement("div");a.className="fl";a.textContent="зажёг(ла): "+c.author;d.appendChild(a)}
+ const r=document.createElement("div");r.className="row";
+ const n=document.createElement("span");n.innerHTML='<span class="fire"></span> <b style="font-size:15px">'+c.lights+'</b>';
+ const bt=document.createElement("button");bt.className="btn";bt.textContent=lit.has(c.id)?"🕯 Свеча горит":"🕯 Зажечь рядом";
+ bt.disabled=lit.has(c.id);
+ bt.onclick=async()=>{bt.disabled=true;
+  try{const q=await (await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({act:"light",id:c.id})})).json();
+   if(q.ok){lit.add(c.id);bt.textContent="🕯 Свеча горит";n.innerHTML='<span class="fire"></span> <b style="font-size:15px">'+q.lights+'</b>'}}catch(e){bt.disabled=false}};
+ r.append(n,bt);
+ if(c.link){const a=document.createElement("a");a.className="btn g";a.href=c.link;a.textContent=c.kind==="pet"?(c.link.indexOf("/nbn-zerkalo/pitomcy/")>0?"🐾 Его страница":"💎 Его камешек"):"🌳 Его лист";r.appendChild(a)}
+ d.appendChild(r);
+ return d;
+}
+
+function draw(){
+ const L=all.filter(c=>c.kind===kind);
+ const box=$("list");box.textContent="";
+ $("empty").hidden=!!L.length;
+ L.forEach(c=>box.appendChild(card(c)));
+ drawMap();
+}
+
+async function load(){
+ try{const d=await (await fetch(API)).json();
+  all=d.candles||[]; lit=new Set(d.lit||[]);
+  const k={};(d.kinds||[]).forEach(x=>k[x.kind]=x.c);
+  $("cPer").textContent=(k.person||0)+" свечей"; $("cPet").textContent=(k.pet||0)+" свечей";
+  // список слов с сервера не трогаем: свой вариант уже добавлен
+  draw();
+ }catch(e){$("empty").hidden=false;$("empty").textContent="Пока не получилось загрузить свечи. Попробуй обновить страницу."}
+}
+
+$("sides").onclick=e=>{const s=e.target.closest(".side");if(!s)return;
+ kind=s.dataset.kind;[...$("sides").children].forEach(x=>x.classList.toggle("on",x===s));
+ [...$("kindRow").children].forEach(x=>x.className="btn "+(x.dataset.k===kind?"go":"g"));draw()};
+$("kindRow").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ kind=b.dataset.k;[...$("kindRow").children].forEach(x=>x.className="btn "+(x===b?"go":"g"));
+ [...$("sides").children].forEach(x=>x.classList.toggle("on",x.dataset.kind===kind));draw()};
+
+$("send").onclick=async()=>{
+ const m=$("msg");m.hidden=false;
+ if(!$("agree").checked){m.textContent="Поставь галочку согласия с правилами — без неё свечу зажечь нельзя.";return}
+ m.textContent="Зажигаю…";
+ const own=$("ph").value==="__own";
+ if(own&&$("phOwn").value.trim().length<2){m.textContent="Напиши свои слова или выбери готовые.";return}
+ const body={kind,name:$("nm").value,phrase:own?$("phOwn").value.trim():$("ph").value,text:$("tx").value,born:$("bn").value,gone:$("gn").value,
+  cc:$("cc").value,place:$("pl").value,author:$("au").value,link:$("lk").value,agree:1};
+ try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  const d=await r.json();
+  m.textContent=d.message||(d.ok?"Готово":"Не получилось. Попробуй ещё раз.");
+  if(d.ok){$("nm").value="";$("tx").value="";$("bn").value="";$("gn").value="";$("pl").value=""}
+ }catch(e){m.textContent="Нет связи. Попробуй ещё раз."}};
+
+drawMap();
+load();
+})();
+</script>
+</body></html>

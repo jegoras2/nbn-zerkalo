@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная истории — Studio Factura</title>
+<meta name="description" content="Вселенная истории: путешествие по эпохам вместе с кошкой Масяней и игра «Какой предмет не мог существовать в эту эпоху?»">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:20px}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.masya{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;color:var(--gold);font-weight:700;text-align:left}
+.masya img{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold);flex:none}
+.box{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px;min-width:0}
+.box h2{margin:0;font:800 1.35rem/1.25 var(--f-d);color:var(--gold)}
+.box p{margin:0}
+.scene{font-size:3rem;line-height:1}
+.sit{font-size:1.1rem;font-weight:700}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:1px solid var(--line);background:#0c0d16;color:var(--ink);border-radius:12px;padding:12px 14px;font:700 1rem var(--f-b);cursor:pointer;min-height:48px}
+.opts button.ok{border-color:#7fd18b;background:#11241a}.opts button.no{border-color:#c0563f;background:#24120f}
+.fb{min-height:1.5em;font-weight:800}
+.go{border:0;border-radius:999px;padding:10px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px;justify-self:start}
+.eras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.era{border:1px solid var(--line);border-radius:16px;background:#0c0d16;padding:12px;display:grid;gap:4px}
+.era b{font:800 1.05rem var(--f-d);color:var(--gold)}.era small{color:var(--muted);font-weight:700}
+.note{color:var(--muted);font-size:.95rem;margin:0}
+.invite{border:1px dashed var(--line);border-radius:20px;padding:18px;text-align:center;color:var(--muted)}.invite a{color:var(--gold);font-weight:800}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/proekty/">🎓 Уроки</a><a href="/nbn-zerkalo/history-of-art/">🎨 Искусство</a><a href="/nbn-zerkalo/history-of-religion/">🕯 Религия</a></nav>
+<header>
+<h1>Вселенная истории</h1>
+<p>Путешествие по эпохам: от Древнего Египта и Рима до наших дней. Смотрим, как жили люди, что у них было и чего не было.</p>
+<div class="masya"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Кошка Масяня"><span>🐾 Мур! Я прожила девять жизней и помню все эпохи. Давай проверим, заметишь ли ты лишнее!</span></div>
+</header>
+<section class="box" aria-label="Игра">
+<h2>🔎 Какой предмет не мог существовать в эту эпоху?</h2>
+<p class="note">В каждой сцене из прошлого спрятан один предмет, которого тогда ещё не было. Найди его.</p>
+<div id="g" hidden>
+<div class="scene" id="gs"></div><p class="sit" id="gt"></p><p id="gd"></p>
+<div class="opts" id="go"></div>
+<p class="fb" id="gf" aria-live="polite"></p>
+<button class="go" id="gn" hidden>Дальше</button>
+</div>
+<div id="gr" hidden></div>
+<button class="go" id="gb">Начать игру</button>
+</section>
+<section class="box"><h2>🗓 Эпохи, по которым мы пойдём</h2>
+<div class="eras">
+<div class="era"><b>🔺 Древний Египет</b><small>около 3000–30 до н. э.</small></div>
+<div class="era"><b>🏟️ Древняя Греция</b><small>VIII–II века до н. э.</small></div>
+<div class="era"><b>🏛️ Древний Рим</b><small>753 до н. э. – V век н. э.</small></div>
+<div class="era"><b>🐉 Древний Китай</b><small>династии Цинь и Хань</small></div>
+<div class="era"><b>⚓ Эпоха викингов</b><small>VIII–XI века</small></div>
+<div class="era"><b>🏰 Средние века</b><small>V–XV века</small></div>
+<div class="era"><b>🌴 Цивилизация майя</b><small>около 250–900 н. э.</small></div>
+<div class="era"><b>🎨 Возрождение</b><small>XIV–XVI века</small></div>
+</div>
+<p class="note">Скоро у каждой эпохи будет своя страница с картинками, картой и рассказом Масяни. Даты приблизительные.</p>
+</section>
+<p class="invite">Знаешь интересную историческую загадку или семейную историю? Напиши нам: <a href="mailto:partners@studiofactura.com">partners@studiofactura.com</a></p>
+</div>
+<script>
+(function(){
+var Q=[{"e": "🏛️", "t": "Рынок Древнего Рима", "d": "Торговцы в тогах, амфоры с маслом и вином, хлеб, оливки, инжир на деревянных прилавках, мраморный форум.", "o": ["Амфора с оливковым маслом", "Восковая табличка для записей", "Помидор", "Бронзовое зеркало"], "a": 2, "x": "Помидоры родом из Америки. В Европу их привезли только после 1492 года, а в Риме о них не слышали."}, {"e": "🔺", "t": "Стройка пирамиды в Египте", "d": "Рабочие тянут каменные блоки на деревянных санях, писец сидит со свитком, вдали течёт Нил.", "o": ["Папирус", "Тростниковая кисточка", "Шариковая ручка", "Глиняный кувшин с водой"], "a": 2, "x": "Шариковую ручку придумал венгр Ласло Бирó в 1930-х годах. Египетские писцы писали тростником и чернилами на папирусе."}, {"e": "🏟️", "t": "Стадион Древней Греции", "d": "Первые Олимпийские игры: бегуны, метатель диска, зрители в хитонах, храм на холме.", "o": ["Диск для метания", "Оливковый венок", "Амфора", "Пластиковая бутылка воды"], "a": 3, "x": "Пластик изобрели в XX веке, а бутылки из него стали массовыми только в 1970-х."}, {"e": "⚓", "t": "Деревня викингов", "d": "Драккар на берегу фьорда, круглые щиты, воины в мехах и кольчугах, сушится рыба.", "o": ["Круглый щит", "Меховой плащ", "Тёмные солнцезащитные очки", "Деревянный драккар"], "a": 2, "x": "Солнцезащитные очки в привычном виде появились в XX веке. У викингов были шлемы, щиты и костяные гребни, но не очки."}, {"e": "🏰", "t": "Кухня средневекового замка", "d": "Огромный камин, гусь на вертеле, железные котлы, пучки трав под балками.", "o": ["Сыр", "Железный котёл", "Картофель", "Гусь на вертеле"], "a": 2, "x": "Картофель вырос в Андах. В Европе его начали выращивать только в XVI веке, а есть привыкли ещё позже."}, {"e": "🐉", "t": "Императорский двор Древнего Китая", "d": "Времена династии Хань: красные колонны, чиновники в шёлке, учёный пишет кистью, бронзовая курильница.", "o": ["Шёлковый халат", "Бронзовая курильница", "Кисть для письма", "Велосипед"], "a": 3, "x": "Велосипед придумали в XIX веке в Европе. А вот бумагу, компас и шёлк китайцы знали очень давно."}, {"e": "🌴", "t": "Город майя", "d": "Ступенчатая пирамида, тропический лес, рынок с кукурузой и какао-бобами, площадка для игры в мяч.", "o": ["Лошадь", "Нефритовое украшение", "Какао-бобы", "Попугай ара"], "a": 0, "x": "Лошади вымерли в Америке много тысяч лет назад. Заново их привезли европейцы в XVI веке."}, {"e": "🎨", "t": "Мастерская эпохи Возрождения", "d": "Флоренция: мольберты, гипсовые бюсты, баночки с красками, подмастерье растирает пигменты.", "o": ["Лютня", "Масляная лампа", "Глобус", "Лампочка накаливания"], "a": 3, "x": "Практичную электрическую лампочку создали только в 1879 году, лет через 350 после Леонардо."}];
+var i=0,score=0,order=[];
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function show(){
+ var q=Q[i];$("gs").textContent=q.e;$("gt").textContent=(i+1)+" из "+Q.length+" · "+q.t;$("gd").textContent=q.d;
+ $("gf").textContent="";$("gn").hidden=true;
+ var box=$("go");box.textContent="";
+ order=shuffle(q.o.map(function(o,n){return{o:o,c:n===q.a}}));
+ order.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x.o;b.onclick=function(){pick(b,x)};box.appendChild(b)});
+}
+function pick(b,x){
+ var bs=$("go").children;
+ for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(order[k].c)bs[k].className="ok"}
+ if(x.c){score++;$("gf").textContent="Верно! "+Q[i].x}else{b.className="no";$("gf").textContent="Не угадал. Лишний здесь: «"+Q[i].o[Q[i].a]+"». "+Q[i].x}
+ $("gn").hidden=false;$("gn").textContent=i===Q.length-1?"Результат":"Дальше";
+}
+$("gn").onclick=function(){
+ if(i<Q.length-1){i++;show();return}
+ $("g").hidden=true;
+ var r=$("gr");r.hidden=false;
+ r.innerHTML="";var p=document.createElement("p");p.className="sit";
+ p.textContent="Ты нашёл лишнее "+score+" раз из "+Q.length+". "+(score>=6?"Мур! Настоящий историк!":score>=3?"Хорошо! Попробуй ещё раз, я выбираю другой порядок.":"Ничего, зато теперь запомнишь! Сыграем ещё?");
+ r.appendChild(p);$("gb").hidden=false;$("gb").textContent="Сыграть ещё раз";
+};
+$("gb").onclick=function(){i=0;score=0;shuffle(Q);$("gr").hidden=true;$("g").hidden=false;$("gb").hidden=true;show()};
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

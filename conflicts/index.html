@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная конфликтов — как ссора из-за ерунды становится большой бедой — Studio Factura</title>
+<meta name="description" content="Как конфликт начинается в семье и вырастает до общества, стран и континентов. Истории, которые помогают не повторять беду, и простые правила, как остановить ссору вовремя. Без обвинений.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--paper:#fbf8f1;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:20px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.masya{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;color:var(--gold);font-weight:700}
+.masya img{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.st{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start}
+.st .em{font-size:2.2rem}.st h2{margin:0;font:800 1.25rem/1.25 var(--f-d);color:var(--gold)}
+.st p{margin:0;color:var(--ink)}.st .tag{justify-self:start;font:800 .78rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#1a1406;background:var(--gold);border-radius:999px;padding:4px 10px}
+.st .tag.soon{background:#2a2c3d;color:var(--muted)}
+.truth{border:1px solid var(--gold);border-radius:18px;padding:14px 16px;text-align:center;font-weight:800;color:var(--gold);background:#1a1508}
+.invite{border:1px dashed var(--line);border-radius:20px;padding:18px;text-align:center;color:var(--muted)}.invite a{color:var(--gold);font-weight:800}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.w{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px;text-align:center}.w b{display:block;font:800 1.15rem var(--f-d);color:var(--gold)}.w small{color:var(--muted);font-weight:700}
+.big{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px;text-align:center}
+.big h2{margin:0;font:800 1.6rem var(--f-d);color:var(--gold)}
+.rules{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px}.rules h2{margin:0 0 8px;font:800 1.3rem var(--f-d);color:var(--gold)}.rules ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.game{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px}.game h2{margin:0;font:800 1.3rem var(--f-d);color:var(--gold)}
+.sit{font-size:1.1rem;font-weight:700}.opts{display:grid;gap:8px}.opts button{text-align:left;border:1px solid var(--line);background:#0c0d16;color:var(--ink);border-radius:12px;padding:12px 14px;font:700 1rem var(--f-b);cursor:pointer;min-height:44px}
+.opts button.ok{border-color:#7fd18b;background:#11241a}.opts button.no{border-color:#c0563f;background:#24120f}
+.fb{min-height:1.5em;font-weight:800}.go{border:0;border-radius:999px;padding:10px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px;justify-self:start}
+
+.pr{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px}.pr h2{margin:0;font:800 1.4rem var(--f-d);color:var(--gold)}
+.step{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:0;overflow:hidden}.step summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:56px}.step summary::-webkit-details-marker{display:none}
+.step .n{flex:none;width:36px;height:36px;border-radius:50%;background:#0c0d16;border:2px solid var(--gold);display:grid;place-items:center;font:800 1rem var(--f-d);color:var(--gold)}
+.step summary b{font:800 1.15rem var(--f-d);color:var(--ink)}.step summary small{display:block;color:var(--muted);font-weight:700}
+.step .in{padding:0 16px 16px;display:grid;gap:8px}.step .in p{margin:0}.step .in .k{color:var(--gold);font-weight:800}
+.step[open]{border-color:var(--gold)}.step:nth-of-type(n){--x:0}
+.bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#7fd18b,#f6cf63,#ff9a6b,#c0563f);margin:6px 0 0}
+.case{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;display:grid;gap:6px}.case h3{margin:0;font:800 1.15rem var(--f-d);color:var(--gold)}.case p{margin:0}.case .yr{color:var(--muted);font-weight:800;font-size:.85rem;letter-spacing:.05em}
+.case.peace{border-color:#7fd18b}.case.peace h3{color:#9fe0a8}
+.pay{border:1px solid #c0563f66;border-radius:20px;background:#1d0f0d;padding:18px;display:grid;gap:8px}.pay h2{margin:0;font:800 1.3rem var(--f-d);color:#ffb59f}
+.note{border:1px dashed var(--line);border-radius:16px;padding:12px 16px;color:var(--muted);font-size:.95rem}
+.sub{margin:0 0 10px;font:800 1.2rem var(--f-d);color:var(--gold)}
+.riddle .ropts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.riddle .ropts button{font:inherit;font-weight:700;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}.riddle .ropts button.good{background:#2f7d4f;border-color:#2f7d4f;color:#fff}.riddle .ropts button.bad{background:#7d2f2f;border-color:#7d2f2f;color:#fff}.riddle .q{font-weight:700}.riddle .ans{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+#uz:not([hidden]),#uzr:not([hidden]){display:grid;gap:12px}
+.wrap>*,.wrap section,.case,.ans{min-width:0}.prow{display:flex;gap:10px;overflow-x:auto;margin:10px 0;max-width:100%}.prow img{height:220px;width:auto;max-width:none;flex:0 0 auto;border-radius:12px;cursor:zoom-in;display:block}@media(max-width:600px){.prow img{height:170px}}.ans .prow img{height:180px}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+<style>.porok{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:14px;margin:6px auto 8px;cursor:zoom-in}.porok.big{max-width:560px}.porok2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}.porok2 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:zoom-in}</style>
+<style>.rw{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:10px 0}.rw figure{margin:0;display:grid;gap:4px;justify-items:center;max-width:100%}.rw img{display:block;height:clamp(150px,20vw,260px);width:auto;max-width:100%;border-radius:14px;cursor:zoom-in}.rw figcaption{color:var(--muted,#aaa);font-size:.85rem;text-align:center;max-width:32ch}@media(max-width:640px){.rw figure{width:100%}.rw img{width:100%;height:auto}}</style></head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/vezhlivost/">🎩 Вежливость</a></nav>
+<header>
+<h1>Вселенная конфликтов</h1>
+<p>Большие беды часто начинаются с маленькой обиды. Здесь мы рассказываем, как это бывает, чтобы больше не повторять.</p>
+<div class="masya"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Кошка Масяня"><span>🐾 Мур! Первая ссора всегда маленькая. Остановить её проще всего в самом начале.</span></div>
+<a href="#erunda" class="case" style="display:block;text-decoration:none;color:inherit;margin:12px 0;border-color:#f6cf6366"><span class="yr">ЗАГАДКА ДНЯ</span><h3>🔎 Ведро, пирожные, ухо и собака</h3><p>Каждая из этих вещей однажды стала поводом для войны. Угадаешь, где какая? <b style="color:var(--gold)">Открыть загадки ↓</b></p></a>
+</header>
+
+<section class="pr" aria-label="Главная мысль">
+<h2>🕊 Мы никого не обвиняем</h2>
+<p>Эта вселенная не ищет виноватых. Мы не выбираем сторон и не оцениваем чужие страны, народы и семьи. Мы показываем один путь: как обида растёт шаг за шагом и кто платит за это больше всех. Если мы видим дорогу, нам легче вовремя свернуть.</p>
+</section>
+
+<section aria-label="Лестница конфликта"><h2 class="sub">🪜 Лестница конфликта: шаг за шагом</h2>
+<p style="margin:0 0 10px;color:var(--muted)">Нажми на ступеньку. На каждой так же можно остановиться и спуститься вниз.</p>
+<div class="bar" aria-hidden="true"></div>
+<div style="display:grid;gap:10px;margin-top:12px">
+<details class="step"><summary><span class="n">1</span><span><b>🏠 В семье</b><small>чашка, дверь, носки, наследство</small></span></summary><div class="in">
+<p><span class="k">Как начинается.</span> Кто-то не помыл посуду. Кто-то не позвонил. Кто-то сказал шутку, которая задела. Или спор о деньгах, о доме, о том, «кто главнее».</p>
+<p><span class="k">Что растёт.</span> Обида, которую не сказали вслух. Фраза «ты всегда так делаешь». Молчание вместо разговора.</p>
+<p><span class="k">Кто страдает.</span> Дети. Они слышат крики, выбирают, на чьей они стороне, и чувствуют вину, которой нет.</p></div></details>
+<details class="step"><summary><span class="n">2</span><span><b>🚪 Родные и соседи</b><small>«а вот он сказал…»</small></span></summary><div class="in">
+<p><span class="k">Как начинается.</span> Спор выходит за порог. Про ссору узнают бабушки, братья, соседи, друзья.</p>
+<p><span class="k">Что растёт.</span> Каждый рассказывает по-своему и чуть добавляет от себя. Появляются «наши» и «не наши». Помириться становится труднее: теперь надо извиняться перед всеми.</p>
+<p><span class="k">Кто страдает.</span> Те, кто любит обе стороны и оказался посередине.</p></div></details>
+<details class="step"><summary><span class="n">3</span><span><b>👥 Общество</b><small>группы, чаты, улицы</small></span></summary><div class="in">
+<p><span class="k">Как начинается.</span> Ссора людей превращается в ссору групп: двор против двора, район против района, одна компания против другой. В сети всё идёт ещё быстрее: слово разлетается за минуту.</p>
+<p><span class="k">Что растёт.</span> Слова «мы» и «они». Ярлыки вместо имён. Людей начинают оценивать по группе, а не по поступкам.</p>
+<p><span class="k">Кто страдает.</span> Люди, которые ни в чём не участвовали, но оказались «не с теми».</p></div></details>
+<details class="step"><summary><span class="n">4</span><span><b>🏙 Города и области</b><small>земля, дороги, права, язык</small></span></summary><div class="in">
+<p><span class="k">Как начинается.</span> К обиде добавляются споры о земле, воде, налогах, языке, дорогах. Старые обиды достают из прошлого и кладут на стол вместе с новыми.</p>
+<p><span class="k">Что растёт.</span> Недоверие. Каждый шаг другой стороны читают как угрозу. Те, кому выгодна ссора, подливают масла в огонь.</p>
+<p><span class="k">Кто страдает.</span> Семьи на границах. Родные, которые перестали ездить друг к другу в гости.</p></div></details>
+<details class="step"><summary><span class="n">5</span><span><b>🗺 Страны</b><small>границы, союзы, гордость</small></span></summary><div class="in">
+<p><span class="k">Как начинается.</span> Спор становится делом чести государства. Появляются союзы: «кто с кем». Уступить значит «потерять лицо», и поэтому уступать никто не хочет.</p>
+<p><span class="k">Что растёт.</span> Страх и гордость. Каждая сторона готовится «на всякий случай», и другая видит это как подготовку к нападению.</p>
+<p><span class="k">Кто страдает.</span> Молодые, которых отправляют воевать. Матери, дети, пожилые. Разрушенные города и разделённые семьи.</p></div></details>
+<details class="step"><summary><span class="n">6</span><span><b>🌍 Континенты и весь мир</b><small>когда горит далеко, а дым везде</small></span></summary><div class="in">
+<p><span class="k">Как это выглядит.</span> Цепочка союзов втягивает в беду всё новые страны. Растут цены, исчезают рабочие места, люди уезжают из родных мест.</p>
+<p><span class="k">Что остаётся после.</span> Память, которая передаётся детям и внукам. Иногда обида живёт дольше, чем причина, из-за которой всё началось.</p>
+<p><span class="k">Главное.</span> На самом верху лестницы уже никто не помнит, из-за чего началось. Зато хорошо видно, чем это заканчивается.</p></div></details>
+</div></section>
+
+<section aria-label="Причины конфликтов"><h2 class="sub">🔍 Кто виноват? Об одной ловушке</h2>
+<p style="margin:0 0 10px;color:var(--muted)">Часто говорят: «во всём виноваты женщины», «виновата власть», «виноваты деньги», «виноваты другие». Любой ответ «виноват один» звучит понятно, но почти всегда неточен. Давай посмотрим, что за этим стоит.</p>
+<div style="display:grid;gap:12px">
+<div class="case"><h3>👩 «Во всём виноваты женщины» (или «мужчины»)</h3><p>Об этом спорили ещё в древних легендах: из-за прекрасной Елены началась Троянская война. Но воевали и мстили люди, а не одна половина человечества. Причиной бывает ревность, гордость, страх потерять и желание «не уронить лицо», а они есть у всех. Обвинение целого пола само становится топливом для новой ссоры.</p></div>
+<div class="case"><h3>👑 «Виновата власть»</h3><p>Власть может усиливать конфликты, если решает, что ей выгодно показать врага. Но власть состоит из людей, а конфликт часто питают и снизу: слухи, страх и желание найти виноватого. Там, где законы работают и у людей есть право голоса, ссоре проще остановиться, где нет, она растёт.</p></div>
+<div class="case"><h3>💰 «Виноваты деньги»</h3><p>Деньги сами по себе только инструмент. Спорят не о бумажках, а о справедливости, уважении, безопасности: «меня обделили», «мне не доверяют», «мне нечем кормить детей». Нехватка и несправедливость делят людей, а честные правила о деньгах мирят.</p></div>
+<div class="case"><h3>🌍 «Виноваты они, чужие»</h3><p>Это самая опасная фраза, потому что сразу превращает людей в «врагов». Когда человек говорит «они все такие», он уже стоит на третьей ступени лестницы. Люди по обе стороны чаще похожи, чем разные: любят детей и хотят спокойно жить.</p></div>
+</div>
+<div class="pr" style="margin-top:12px"><h2>🌱 Что лежит глубже</h2>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Неудовлетворённые потребности.</b> Безопасность, уважение, справедливость, принадлежность. Когда их не хватает, человек ищет, кого обвинить.</li>
+<li><b>Страх.</b> «Они хотят нас обмануть», «нас хотят лишить дома, работы, детей». Страх делает осторожного человека агрессивным.</li>
+<li><b>Гордость.</b> Уступить кажется позором, поэтому спор продолжают, хотя уже никому не нужен.</li>
+<li><b>Нехватка доверия к правилам.</b> Если люди не верят суду и договору, они берутся решать сами, и так возникает месть.</li>
+<li><b>Информация без проверки.</b> Слух, шутка, обрезанная цитата, злой пересказ. Один пересказ добавляет злобы, второй добавляет ещё.</li>
+<li><b>Выгода третьих лиц.</b> Бывает, что кому-то выгодна чужая ссора: ради просмотров, голосов, продаж, влияния.</li>
+<li><b>Усталость, боль, алкоголь, стресс.</b> В такие часы маленькая искра легко становится пожаром.</li>
+</ul>
+<p><b>Главное.</b> Конфликт почти никогда не имеет одного виновника, он вырастает из многих мелких шагов, и на каждом можно остановиться. Поэтому здесь мы не ищем «кто виноват», а спрашиваем: «что помогло бы остановиться на этой ступени?»</p></div>
+</section>
+
+<section aria-label="Пороки, из которых растёт ссора" id="poroki"><h2 class="sub">🐍 Из чего растёт ссора: зависть, ревность и другие пороки</h2>
+<img class="porok big" src="/nbn-zerkalo/img/conflicts/poroki/stol.webp" alt="Все семь пороков за одним праздничным столом тянут скатерть каждый на себя" loading="lazy"><p style="margin:0 0 10px;color:var(--muted)">Пороки есть у каждого — это не клеймо, а слабое место. Ссора начинается не тогда, когда порок появился, а когда человек перестал его замечать в себе и стал видеть только в другом.</p>
+<div style="display:grid;gap:12px">
+<div class="case"><h3>👁 Зависть</h3><img class="porok" src="/nbn-zerkalo/img/conflicts/poroki/zavist.webp?v=2" alt="Козёл у забора завидует соседу и не видит своих яблок" loading="lazy"><p>«Почему у него есть, а у меня нет?» Зависть не просит себе — она хочет, чтобы у другого не стало. Сосед купил машину, брат получил наследство, подруга удачно вышла замуж — и вот уже ищется, к чему придраться. <b>Чем кончается:</b> завистник не становится богаче, он только теряет соседа, брата и подругу.</p></div>
+<div class="case"><h3>💚 Ревность</h3><img class="porok" src="/nbn-zerkalo/img/conflicts/poroki/revnost.webp" alt="Кот-сторож на шкафу, а у кошки уже собран чемодан" loading="lazy"><p>Страх потерять, переодетый в право владеть. Проверка телефона, допросы, запреты — всё это не удерживает человека, а выталкивает. <b>Чем кончается:</b> тот, кого сторожат, уходит именно от сторожа. А в нетрезвой голове ревность — самая частая причина непоправимого.</p></div>
+<div class="case"><h3>🦚 Гордыня</h3><img class="porok" src="/nbn-zerkalo/img/conflicts/poroki/gordynya.webp" alt="Два барана годами стоят лоб в лоб на мостике" loading="lazy"><p>«Я первым не подойду». Двое ждут друг друга годами, и каждый уверен, что прав. <b>Чем кончается:</b> один из них однажды приходит — на похороны другого.</p></div>
+<div class="case"><h3>🪙 Жадность</h3><img class="porok" src="/nbn-zerkalo/img/conflicts/poroki/zhadnost.webp" alt="Братья-хомяки пилят родительский дом, лис-юрист забирает половину" loading="lazy"><p>Делят дом, землю, наследство — и родные люди становятся сторонами в суде. <b>Чем кончается:</b> половина спорного уходит юристам, а семьи больше нет ни у того, кто выиграл, ни у того, кто проиграл.</p></div>
+<div class="case"><h3>🔥 Гнев</h3><img class="porok" src="/nbn-zerkalo/img/conflicts/poroki/gnev.webp" alt="Медведь грохнул кулаком по столу, медвежонок испугался" loading="lazy"><p>Гнев длится минуты, а сказанное и сделанное в нём живёт десятилетиями. <b>Чем кончается:</b> словом, которое не вернуть, или ударом, после которого уже ничего не будет как раньше.</p></div>
+<div class="case"><h3>🗣 Злословие и сплетня</h3><img class="porok" src="/nbn-zerkalo/img/conflicts/poroki/spletnya.webp" alt="Птицы передают слух по цепочке, внизу зайцы уже готовы драться" loading="lazy"><p>«Я только передал, что слышал». Чужая ссора часто собрана из пересказов людей, которые сами в ней не участвуют. <b>Чем кончается:</b> двое воюют, третий смотрит.</p></div>
+<div class="case"><h3>🪞 Обидчивость и злопамятность</h3><img class="porok" src="/nbn-zerkalo/img/conflicts/poroki/zlopamyatnost.webp" alt="Черепаха тащит мешок обид и не видит заката и друзей" loading="lazy"><p>Обида, которую носят с собой и пересчитывают, как деньги. <b>Чем кончается:</b> человек помнит всё плохое за двадцать лет и не может вспомнить, из-за чего началось.</p></div>
+</div>
+<p class="note" style="margin-top:12px"><b>Что общего у всех.</b> Каждый порок обещает победу — «докажу», «накажу», «заберу своё» — и ни один её не даёт. Заметить порок в себе — уже половина дела: названный вслух, он слабеет. «Я сейчас завидую», «я ревную», «мне просто обидно» — после таких слов ссора обычно не начинается.</p><div class="porok2"><img src="/nbn-zerkalo/img/conflicts/poroki/final-1.webp" alt="Добрый финал: козёл несёт соседу корзину своих яблок" loading="lazy"><img src="/nbn-zerkalo/img/conflicts/poroki/final-2.webp" alt="Соседи вместе: яблоки и тачка, семьи смеются" loading="lazy"></div>
+</section>
+
+<section aria-label="Из-за ерунды" id="erunda"><h2 class="sub">🪣 «А началось-то из-за ерунды»: загадки истории</h2>
+<p style="margin:0 0 10px;color:var(--muted)">Перед тобой шесть настоящих историй. Сначала угадай повод, потом открой тайну. Настоящие причины обычно глубже, но повод показывает, как мало нужно, чтобы вспыхнуло. Мы никого не судим.</p>
+<p class="rscore" style="margin:0 0 10px;font-weight:800;color:var(--gold)">Угадано: <span id="rsc">0</span> из 6</p>
+<div style="display:grid;gap:12px">
+<div class="case riddle"><span class="yr">ИТАЛИЯ · 1325</span><h3>🔒 Загадка 1</h3><p class="q">Два итальянских города сражались из-за одной вещи. Какой?</p><div class="ropts"><button type="button" data-ok="0">колокол</button><button type="button" data-ok="1">ведро</button><button type="button" data-ok="0">корова</button></div><div class="ans" hidden><h3>Война из-за ведра</h3><div class="prow"><img src="/nbn-zerkalo/img/conflicts/zagadki/vedro.webp" alt="Солдаты Модены и Болоньи тянут деревянное ведро" loading="lazy"></div><p>Солдаты из города Модена унесли деревянное ведро из колодца в соседней Болонье. Ведро вернуть не вышло, и города сразились. В битве погибли тысячи людей. Ведро, по преданию, до сих пор показывают в Модене. У вражды были и другие причины, ведро стало последней каплей.</p></div></div>
+<div class="case riddle"><span class="yr">МЕКСИКА И ФРАНЦИЯ · 1838</span><h3>🔒 Загадка 2</h3><p class="q">Франция послала флот к берегам Мексики. С чего всё началось?</p><div class="ropts"><button type="button" data-ok="1">с лавки с пирожными</button><button type="button" data-ok="0">с украденной лошади</button><button type="button" data-ok="0">с бочки вина</button></div><div class="ans" hidden><h3>«Пирожковая война»</h3><div class="prow"><img src="/nbn-zerkalo/img/conflicts/zagadki/pirozhki.webp" alt="Французский кондитер плачет над разбитыми пирожными, у берега корабли" loading="lazy"></div><p>Французский кондитер в Мексике сказал, что солдаты разгромили его лавку, и потребовал денег. Спор о возмещении дорос до блокады портов и боёв. Из-за лавки с пирожными пострадали люди, которые не имели к ней никакого отношения.</p></div></div>
+<div class="case riddle"><span class="yr">САЛЬВАДОР И ГОНДУРАС · 1969</span><h3>🔒 Загадка 3</h3><p class="q">Две соседние страны оказались в войне через пару недель после… чего?</p><div class="ropts"><button type="button" data-ok="0">выборов</button><button type="button" data-ok="1">футбольных матчей</button><button type="button" data-ok="0">свадьбы</button></div><div class="ans" hidden><h3>«Футбольная война»</h3><p>После напряжённых отборочных матчей к чемпионату мира начались драки и обиды болельщиков, а через пару недель две страны оказались в войне. Футбол был только искрой: рядом лежали давние споры о земле и о людях, которые переезжали через границу. Погибли тысячи человек, в основном мирные жители.</p></div></div>
+<div class="case riddle"><span class="yr">США · 1870-е</span><h3>🔒 Загадка 4</h3><p class="q">Две семьи мстили друг другу годами. Повод по преданию:</p><div class="ropts"><button type="button" data-ok="0">невеста</button><button type="button" data-ok="0">ружьё</button><button type="button" data-ok="1">свинья</button></div><div class="ans" hidden><h3>Вражда двух семей</h3><p>По преданию, вражда двух больших семей в горах началась из-за спора о свинье. Годами родные мстили друг другу. Многие погибли, и дети росли с мыслью, что у них есть враги, которых они не выбирали.</p></div></div>
+<div class="case riddle"><span class="yr">ВЕЛИКОБРИТАНИЯ И ИСПАНИЯ · 1739</span><h3>🔒 Загадка 5</h3><p class="q">Британский капитан привёз в парламент странную улику. Что это было?</p><div class="ropts"><button type="button" data-ok="1">своё отрезанное ухо</button><button type="button" data-ok="0">сломанный компас</button><button type="button" data-ok="0">письмо короля</button></div><div class="ans" hidden><h3>«Война из-за уха»</h3><div class="prow"><img src="/nbn-zerkalo/img/conflicts/zagadki/uho-1.webp" alt="Капитан поднимает баночку перед парламентом" loading="lazy"><img src="/nbn-zerkalo/img/conflicts/zagadki/uho-2.webp" alt="Капитан-бульдог показывает баночку депутатам" loading="lazy"></div><p>Испанские таможенники задержали британское судно и отрезали капитану Дженкинсу ухо. Спустя годы, по рассказам, он показал это ухо в парламенте в стеклянной банке. Обиду «за ухо» подняли на щит, и началась война. Настоящими причинами были торговля и колонии, но в учебники война вошла под именем уха.</p></div></div>
+<div class="case riddle"><span class="yr">ГРЕЦИЯ И БОЛГАРИЯ · 1925</span><h3>🔒 Загадка 6</h3><p class="q">Пограничная стычка началась из-за того, что солдат побежал за…</p><div class="ropts"><button type="button" data-ok="0">украденным флагом</button><button type="button" data-ok="1">своей собакой</button><button type="button" data-ok="0">мячом</button></div><div class="ans" hidden><h3>«Война бродячей собаки»</h3><div class="prow"><img src="/nbn-zerkalo/img/conflicts/zagadki/sobaka.webp" alt="Пограничник бежит за собакой через границу" loading="lazy"></div><p>По рассказам, греческий солдат побежал за своей собакой через границу, и болгарский часовой выстрелил. В ответ греческие войска вошли на болгарскую землю. Через несколько дней вмешалась Лига Наций, и войска ушли. Ссору удалось остановить, но несколько десятков человек погибли.</p></div></div>
+</div><p style="margin:12px 0 0;color:var(--muted)">А какую ерунду из своей жизни вспомнишь ты, из-за которой чуть не поссорились? Напиши, лучший рассказ мы выложим главным.</p></section>
+
+<section aria-label="Истории, которые закончились мирно"><h2 class="sub">🕊 А бывает и так: остановились вовремя</h2>
+<div style="display:grid;gap:12px">
+<div class="case peace"><span class="yr">США И ВЕЛИКОБРИТАНИЯ · 1859</span><h3>Свиная война без выстрелов</h3><div class="prow"><img src="/nbn-zerkalo/img/conflicts/zagadki/svinya-1.webp" alt="Фермер и британский офицер спорят из-за свиньи в огороде" loading="lazy"><img src="/nbn-zerkalo/img/conflicts/zagadki/svinya-2.webp" alt="Свинья в огороде, двое спорят у забора, у берега корабли" loading="lazy"></div><p>На острове у границы американский фермер застрелил свинью, которая лазила в его огород. Хозяин свиньи был британцем. Обе стороны привели на остров солдат, но приказ был один: «не стрелять первыми». Много лет спорили за столом, а не на поле, и в итоге спор решил посредник. Единственным погибшим была свинья.</p></div>
+<div class="case peace"><span class="yr">ЕВРОПА · РОЖДЕСТВО 1914</span><h3>Рождественское перемирие</h3><p>Посреди тяжёлой войны солдаты по обе стороны окопов в рождественскую ночь перестали стрелять. Они пели песни, обменивались мелкими подарками и играли в мяч. Начальство такого не планировало: сами люди вспомнили, что они люди.</p></div>
+</div></section>
+
+<section aria-label="Разделённые одним домом" id="razdelennye"><h2 class="sub">🏠 Один дом, одна граница: когда близкие стали соседями</h2>
+<p style="margin:0 0 10px;color:var(--muted)">Бывает, что народы похожи как родственники: ели одну еду, пели одни песни, жили в одной стране. А потом границу провели, и родные оказались по разные стороны. Мы никого не обвиняем, мы пытаемся понять.</p>
+<div style="display:grid;gap:12px">
+<div class="case" id="india-pakistan"><span class="yr">ИНДИЯ И ПАКИСТАН · С 1947</span><h3>Одна культура, разные страны</h3><p>До 1947 года это была Британская Индия. Когда империя ушла, её разделили по религии: индуистам и сикхам в основном Индию, мусульманам Пакистан. По оценкам, около 15 миллионов человек переселились, и счёт погибшим идёт от нескольких сотен тысяч до миллиона. Родственники и соседи, жившие рядом веками, оказались по разные стороны границы. С тех пор были войны (1947–1948, 1965, 1971 годов, когда на карте появился Бангладеш) и стычки (Каргил, 1999). Главный спор идёт из-за Кашмира. Но общего у них до сих пор почти всё: язык урду и хинди в разговоре понятен обоим, одна музыка, кино, еда и крикет. Каждый вечер на границе в Вагхе и Аттари солдаты проводят красивую церемонию спуска флагов, и зрители с двух сторон приходят посмотреть. Многие семьи по-прежнему ищут родных за границей. Подробнее об общем — в разделе <a href="/nbn-zerkalo/strany/#dvojniki">«Страны»</a>.</p></div>
+<div class="case"><span class="yr">КОРЕЯ · С 1945</span><h3>Один народ, две страны</h3><p>Корею после Второй мировой войны разделили на две части, потом началась война 1950–1953 годов. Закончилась она перемирием, а не мирным договором. До сих пор семьи разделены границей, и встречи родных бывают редкими и короткими. Язык, песни и еда у корейцев с обеих сторон общие.</p></div>
+<div class="case"><span class="yr">СУДАН И ЮЖНЫЙ СУДАН · 2011</span><h3>Развод после долгих войн</h3><p>Десятилетиями на севере и юге шли тяжёлые войны. В 2011 году после референдума появилась новая страна, Южный Судан. Но мир не пришёл сразу: потом были внутренние конфликты, а в Судане в 2023 году началась новая война. Тысячи семей были вынуждены бежать.</p></div>
+</div></section>
+
+<section aria-label="Падение империй"><h2 class="sub">🏛 Как падали империи</h2>
+<p style="margin:0 0 10px;color:var(--muted)">Мы привыкли думать, что империю разрушает сильный враг снаружи. История показывает другое: чаще её подтачивают споры внутри, а враг только толкает в последний момент. Мы не оцениваем ни одну из этих держав, просто смотрим, как это бывало.</p>
+<div style="display:grid;gap:12px">
+<div class="case"><span class="yr">РИМ · V ВЕК</span><h3>Римская империя</h3><p>Много лет подряд в Риме боролись за трон: гражданские войны, смены императоров, раздел на западную и восточную части. Налоги росли, армия слабела, а на границах давили соседи. В 476 году закончилась западная часть империи, хотя восточная жила ещё почти тысячу лет.</p></div>
+<div class="case"><span class="yr">ВИЗАНТИЯ · 1204 И 1453</span><h3>Удар от своих и конец</h3><p>В 1204 году участники Четвёртого крестового похода, то есть такие же христиане, взяли и разграбили Константинополь. Византия после этого так и не оправилась и в 1453 году пала под ударом Османской империи. Раскол между «своими» подготовил беду раньше внешнего врага.</p></div>
+<div class="case"><span class="yr">МОНГОЛЬСКАЯ ИМПЕРИЯ · XIII ВЕК</span><h3>Ссора наследников</h3><p>Самая большая сухопутная империя в истории не дожила до конца XIII века целой: после смерти хана внуки и правнуки спорили о власти. В 1260-х годах империя распалась на несколько государств, каждое пошло своей дорогой.</p></div>
+<div class="case"><span class="yr">ИМПЕРИЯ ИНКОВ · 1529–1532</span><h3>Война двух братьев</h3><p>После смерти правителя двое его сыновей, Уаскар и Атауальпа, затеяли войну за престол. Страна измоталась, а в 1532 году с небольшим отрядом пришли испанцы и нашли империю ослабленной.</p></div>
+<div class="case"><span class="yr">АВСТРО-ВЕНГРИЯ · 1918</span><h3>Много народов, мало согласия</h3><p>В одном государстве жили десятки народов. Годами копились споры о языке, правах и власти. Тяжёлая война стала последней каплей, и в 1918 году империя распалась на новые страны.</p></div>
+<div class="case peace"><span class="yr">XX ВЕК</span><h3>Когда распад идёт спокойнее</h3><p>Бывает, что империя уходит без большой войны. Британская империя в XX веке шла к распаду десятилетиями: страны одна за другой получали самоуправление, часто по договорённости, хотя без боли и потерь не обошлось. Урок: договариваться вовремя дешевле, чем упираться до конца.</p></div>
+</div>
+<div class="pr" style="margin-top:12px"><h2>🪞 Никто не застрахован</h2>
+<p>Самая опасная мысль для сильного: «у нас такого не будет». Каждая империя считала себя вечной. Часто причины падения похожи: раскол внутри, борьба за власть, несправедливость, страх перемен, нежелание слушать недовольных, самоуверенность.</p>
+<p>И это касается не только государств. Свою «империю» можно разрушить в семье, в компании, в дружбе, в бизнесе, в общине: стоит перестать слушать, делить, обвинять и копить обиды. Чем крупнее и дольше всё держалось, тем больнее падать.</p>
+<p><b>Как не повторить.</b> Слушать тех, кто не согласен. Договариваться, пока ещё можно. Справедливо делить то, что есть. Не искать врага там, где можно найти общего соседа. Помнить: прочность держится не на силе, а на доверии.</p></div>
+</section>
+
+<section class="big" aria-label="Хочешь мира" style="text-align:left"><h2>🛡 «Хочешь мира — готовься к войне»?</h2>
+<p>Это старая римская мудрость: <i>Si vis pacem, para bellum</i>, ей почти полторы тысячи лет. Её сторонники говорят: сильного не тронут. Слабый, который ничего не может защитить, становится соблазном. В этом есть часть правды: страж у ворот нужен.</p>
+<p><b>Но есть и обратная сторона.</b> Когда одна сторона готовится «на всякий случай», другая видит это как угрозу и тоже готовится. Первая видит новую подготовку и усиливается ещё больше. Так страх поднимает обе стороны вверх по лестнице конфликта, хотя никто не хотел нападать.</p>
+<p><b>Мысленный опыт про пришельцев.</b> Жора рассуждает: если бы к нам прилетела недружелюбная цивилизация из космоса, она могла бы поглотить нас, как конкистадоры индейцев. Но сама дальняя дорога говорит о технологиях, перед которыми любое наше оружие вряд ли помогло бы. Мы не знаем, существуют ли такие гости, это только предположение. Но оно любопытно тем, что показывает: сила не всегда защищает.</p>
+<p><b>Что показывает история завоевания Америки.</b> Конкистадоры победили не одной техникой. Им помогли болезни, против которых у местных не было защиты, и союзники среди тех, кто враждовал с правителями. Империя инков была ослаблена войной двух братьев. То есть пришельцам, как и тогда, помогла раздробленность тех, кого завоёвывали.</p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Сила нужна, чтобы защищаться, но не как смысл жизни.</b> Страж у ворот и сосед за стеной могут быть одним человеком, и всё зависит от доверия.</li>
+<li><b>Готовься и к миру.</b> Договоры, торговля, школы, общие праздники и дружба между народами защищают не хуже стен: рядом с другом нападать труднее.</li>
+<li><b>Самая прочная защита человечества — единство.</b> Перед любой внешней бедой, будь то болезнь, стихия или гипотетические гости из космоса, помогает не раздробленность, а умение договариваться.</li>
+</ul>
+<p style="color:var(--muted)">Так что можно сказать иначе: «Хочешь мира — готовь и оружие, и дружбу, но дружбу начинай первой». Что думаете вы? <a href="mailto:info@studiofactura.com" style="color:var(--gold);font-weight:800">info@studiofactura.com</a></p>
+</section>
+
+<section class="pay" aria-label="Ненависть" style="border-color:#c0563f66"><h2>🖤 Ненависть: откуда она берётся и куда ведёт</h2>
+<p>Ненависть не рождается вместе с человеком. Ребёнок не ненавидит соседского мальчика с другим цветом кожи или другим языком, пока взрослые не научат. Это чувство вырастает, как сорняк, из почвы, которую мы сами удобряем.</p>
+<p><b>Откуда она берётся.</b></p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Из боли, которую не прожили.</b> Обида, унижение, потеря, если с ними не справиться и не получить поддержки, затвердевают в злобу.</li>
+<li><b>Из страха.</b> Мы ненавидим тех, кого боимся, и тех, на кого можно переложить свой страх: «это они виноваты, что мне плохо».</li>
+<li><b>Из зависти и чувства несправедливости.</b> Когда кажется, что другим достаётся больше, а мне меньше, обида ищет адресата.</li>
+<li><b>Из семьи и окружения.</b> Дети перенимают отношение к людям от родителей, друзей, улицы. Фраза «все они такие» передаётся по наследству.</li>
+<li><b>Из неполной истории.</b> Когда нам рассказывают только одну сторону, чужие становятся «злодеями» без лица и без причин.</li>
+<li><b>Из слов, которые разжигают.</b> Ярлыки, оскорбления, шутки на чужой счёт, злые заголовки и ролики приучают видеть в человеке не человека, а «врага».</li>
+<li><b>Из выгоды третьих лиц.</b> Тем, кто хочет власти, голосов или просмотров, нужны сердитые люди, потому что ими легко управлять.</li>
+<li><b>Из одиночества и пустоты.</b> Принадлежать к «нам против них» проще, чем искать своё место в жизни.</li>
+</ul>
+<p><b>К чему она приводит.</b></p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Бьёт по тому, кто ненавидит.</b> Ненависть отнимает сон, покой и радость, портит здоровье и отношения. Говорят: ненавидеть — это пить яд и ждать, что умрёт другой.</li>
+<li><b>Лишает способности видеть человека.</b> Тот, кого ненавидят, перестаёт быть живым: ему «можно» всё, и это открывает дверь к насилию.</li>
+<li><b>Растёт по ступеням.</b> От злых слов к травле, от травли к насилию, от насилия к войне. Все беды этой вселенной проходят через ненависть.</li>
+<li><b>Передаётся детям.</b> Дети ненавидящих людей растут с чужой ненавистью, не выбирая её, и несут её дальше.</li>
+<li><b>Разрушает общество.</b> Недоверие, страх, разделение на лагеря. Никто не чувствует себя в безопасности.</li>
+</ul>
+<p><b>Чем её остановить.</b> Знать лично человека «с той стороны»: ненавидеть труднее того, с кем пил чай. Называть боль своим именем и искать поддержку, не копить её. Проверять слухи, слушать обе стороны. Не передавать детям ярлыки. Замечать, кому выгодно, чтобы мы злились. И отвечать на злое слово не таким же, а паузой: это не слабость, а сила.</p>
+<p style="color:var(--muted)">Мы не говорим, что чувство гнева запрещено: злиться на несправедливость нормально. Но ненависть, которая становится образом жизни, разрушает самого человека.</p></section>
+
+<section class="case peace" aria-label="Притча о венике"><span class="yr">ПРИТЧА У МНОГИХ НАРОДОВ</span><h3>🌿 Веник, который не сломать</h3>
+<p>Старый отец позвал сыновей, которые всё время ссорились, и дал им веник, связанный из прутьев. «Сломайте его». Каждый пробовал по очереди, и никому не удавалось. Тогда отец развязал веник и дал каждому по одному пруту. Их сломали легко, одним движением.</p>
+<p>«Видите, — сказал отец. — Пока вы вместе, вас не сломать. Поодиночке сломает любой».</p>
+<p style="color:var(--muted)">Эту притчу рассказывают на разных языках: похожая басня есть у Эзопа, а у древних историков она связана с царём скифов Скилуром и пучком стрел. Это та же мысль, к которой мы пришли выше: самая прочная защита — единство. Хочешь, чтобы тебя не сломали, не разрывай связку сам: ссоры, обиды и «кто виноват» развязывают веник по прутику.</p></section>
+
+<section class="case" aria-label="Шаржи про подсчёт голосов" style="gap:12px"><span class="yr">ШАРЖИ · ПО-ФРАНЦУЗСКИ, КАК В ГАЗЕТАХ</span><h3>✏️ «Неважно, как проголосовали, важно, как посчитали»</h3>
+<p>Спор о выборах часто идёт не о том, за кого голосовали, а о том, можно ли верить подсчёту. Недоверие к подсчёту ссорит соседей и семьи не хуже самого спора. Поэтому мы нарисовали три шаржа, где смеёмся над самим подсчётом, а не над какой-либо партией или человеком: в них нет реальных политиков, флагов и партийных знаков.</p>
+<figure style="margin:0;display:grid;gap:6px"><img src="/nbn-zerkalo/img/conflicts/sharzh-podschet-1-chinovnik-so-schetami.webp" alt="Шарж: чиновник двигает костяшки на счётах рядом с урной" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"><figcaption style="color:var(--muted);font-size:.95rem">«Le dépouillement de la semaine» («Подсчёт недели»). Реплика: «Peu importe comment on a voté… ce qui compte, c’est comment on a compté !» («Неважно, как проголосовали… важно, как посчитали!»)</figcaption></figure><figure style="margin:0;display:grid;gap:6px"><img src="/nbn-zerkalo/img/conflicts/sharzh-podschet-2-prozrachnaya-urna.webp" alt="Шарж: жители площади вместе считают бюллетени у прозрачной урны" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"><figcaption style="color:var(--muted);font-size:.95rem">«L’urne transparente» («Прозрачная урна»). Подпись: «Et si on comptait tous ensemble ?» («А что, если считать всем вместе?»)</figcaption></figure><figure style="margin:0;display:grid;gap:6px"><img src="/nbn-zerkalo/img/conflicts/sharzh-podschet-3-petukh-schitaet.webp" alt="Шарж: галльский петух в берете считает бюллетени, мышка проверяет его с лупой" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"><figcaption style="color:var(--muted);font-size:.95rem">«Le coq compte» («Петух считает»). Подпись: «Une voix, c’est une voix.» («Один голос — это один голос.»)</figcaption></figure>
+<p style="color:var(--muted)">Фразу «неважно, как проголосовали, важно, как посчитали» часто приписывают Сталину, но достоверно это не подтверждено. Что бы ни говорили о выборах, спокойный и открытый подсчёт, при котором каждый может проверить результат, снимает половину ссор до того, как они начались.</p></section>
+
+<section class="pay" aria-label="Кто платит">
+<h2>💔 Кто платит дороже всех</h2>
+<p><b>Дети:</b> страх, переезды, потеря родителей, школа, которой больше нет.</p>
+<p><b>Молодые:</b> те, кому полагалось строить дом и учиться, а они идут туда, откуда не все возвращаются.</p>
+<p><b>Народы:</b> язык, песни, кладбища, семейные праздники, которые приходится оставить.</p>
+<p><b>Все мы:</b> потому что обида одного поколения становится наследством для следующего.</p>
+</section>
+
+<section class="pay" aria-label="Сплетни" id="spletni" style="border-color:#f6cf6366">
+<h2>🗣 Сплетни: как слух становится войной</h2>
+<img class="porok big" src="/nbn-zerkalo/img/conflicts/poroki/spletnya.webp" alt="Птицы передают слух по цепочке, а внизу два зайца-соседа уже готовы драться" loading="lazy"><div class="prow"><img src="/nbn-zerkalo/img/conflicts/spletni/telefon.webp" alt="Испорченный телефон: у первой птицы пёрышко, у последней — грозовая туча" loading="lazy"><img src="/nbn-zerkalo/img/conflicts/spletni/tri-sita.webp" alt="Мудрая сова с тремя ситами: правда, доброта, польза" loading="lazy"><img src="/nbn-zerkalo/img/conflicts/spletni/skazhesh-sam.webp" alt="Заяц показывает вороне на дверь соседа: «скажешь ему сам»" loading="lazy"><img src="/nbn-zerkalo/img/conflicts/spletni/cepochka.webp" alt="Цепочка слуха кончается на барсуке" loading="lazy"></div>
+<p>Сплетня кажется безобидной: «я только сказал, что слышал». Но половина ссор между соседями, родственниками и коллегами начинается не с поступка, а с пересказа. Двое ещё ничего друг другу не сделали — а уже враги.</p>
+<p><b>Как работает «испорченный телефон».</b> Каждый, кто передаёт, чуть-чуть добавляет от себя: тон, догадку, «а мне кажется». Через три пересказа «она устала и ушла пораньше» превращается в «она тебя терпеть не может и ушла, чтобы с тобой не сидеть».</p>
+<p><b>Почему люди сплетничают.</b> От скуки. Из зависти. Чтобы побыть в центре внимания — у кого новость, того слушают. Из страха — обсуждая другого, человек чувствует себя «своим» в компании. И почти никогда — со зла с самого начала.</p>
+<p><b>Кто передал — тот участник.</b> Нельзя «просто передать». Пересказал — значит, подбросил полено в чужой костёр. В соцсетях это ещё быстрее: одна кнопка «поделиться» — и слух уходит к тысячам людей, а опровержение не дочитает никто.</p>
+<div class="rules" style="margin-top:10px"><h3 style="margin:0 0 6px">🧰 Как остановить сплетню</h3>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Три сита.</b> Старая притча: прежде чем пересказать, пропусти через три сита. Это правда — ты сам видел? Это доброе? Это нужно тому, кому ты говоришь? Если нет хотя бы одного «да» — промолчи.</li>
+<li><b>Спроси: «А ты ему это сам скажешь?»</b> Если человек не готов сказать в лицо — значит, и за спиной говорить не стоит.</li>
+<li><b>Проверь у источника.</b> Позвони тому, о ком говорят, а не тому, кто говорит. Чаще всего всё оказывается проще.</li>
+<li><b>Не неси дальше.</b> Сплетня живёт, пока её передают. На тебе цепочка может закончиться.</li>
+<li><b>Если сплетничают о тебе.</b> Не мсти той же монетой. Подойди к человеку и спокойно скажи: «Я слышал, что ты говорил обо мне. Если есть вопрос — спроси меня напрямую». Обычно после этого сплетни заканчиваются.</li>
+</ul></div>
+<p class="note" style="margin-top:12px">🗣 <b>Живой вопрос:</b> а вам приходилось потом узнавать, что слух о вас был совсем не правдой? Как вы с этим справились? Лучший ответ опубликуем главным.</p>
+</section>
+
+<section class="pay" aria-label="Вранье, которому поверили" id="vranyo" style="border-color:#f6cf6366">
+<h2>🤥 Вранье, которому поверили: когда никто не проверил</h2>
+<p>Один человек говорит неправду. Остальные не проверяют: так проще, так удобнее, так интереснее, так страшно усомниться. Ложь начинает жить сама: на неё опираются, под неё строят планы, из-за неё ссорятся и тратят деньги. Ситуация меняется, всё идёт по неправильной дороге. А потом правда всплывает, и все кусают локти: «Ведь можно было спросить».</p>
+<p><b>Ложь рождается у одного, а вырастает у всех, кто не стал проверять.</b></p><div class="rw"><figure><img src="/nbn-zerkalo/img/conflicts/vranyo-lozh-1.webp" alt="Шёпот переходит из уст в уста и растёт в грозовую тучу" loading="lazy"></figure><figure><img src="/nbn-zerkalo/img/conflicts/vranyo-lozh-2.webp" alt="Маленький пузырёк лжи — и огромная туча над всеми" loading="lazy"></figure></div><p style="text-align:center;color:var(--muted,#aaa);font-size:.9rem;margin:0">Маленький пузырёк, пущенный одним, превращается в тучу над всем городом.</p><div class="rw"><figure><img src="/nbn-zerkalo/img/conflicts/vranyo-kapitan-1.webp" alt="Капитан из секонд-хенда ведёт солдат-зайцев" loading="lazy"></figure><figure><img src="/nbn-zerkalo/img/conflicts/vranyo-kapitan-2.webp" alt="Капитан в треуголке командует у ворот" loading="lazy"></figure><figure><img src="/nbn-zerkalo/img/conflicts/vranyo-kapitan-3.webp" alt="Бургомистр-барсук смотрит из окна" loading="lazy"></figure><figure><img src="/nbn-zerkalo/img/conflicts/vranyo-kapitan-4.webp" alt="Енот в чужой шинели и зайцы с пиками" loading="lazy"></figure></div><p style="text-align:center;color:var(--muted,#aaa);font-size:.9rem;margin:0">«Капитан из секонд-хенда»: мундир с барахолки оказался убедительнее любого приказа.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0"><div class="case"><span class="yr">ДАНИЯ · 1837 · СКАЗКА</span><h3>👑 Новое платье короля</h3><p>Два ткача пообещали королю наряд, который не видят глупцы и недостойные. Короля ничего не было видно, но он не решился в этом признаться. Министры тоже. Весь город кричал, какое прекрасное платье. Ложь держалась, потому что каждый боялся оказаться тем самым глупцом. Правду сказал ребёнок. И тогда все вздохнули, но процессия уже шла дальше. Страшнее всего не то, что ткачи соврали, а то, что никто не спросил.</p></div><div class="case"><span class="yr">КЁПЕНИК · 1906</span><h3>🎖️ Капитан из секонд-хенда</h3><p>Безработный сапожник купил на барахолке старый офицерский мундир, остановил на улице солдат, сказал: «Следуйте за мной» — и те пошли. Они заняли ратушу, арестовали бургомистра и забрали городскую кассу. Никто не спросил бумагу с приказом: форма была убедительнее документа. Обман раскрылся через несколько часов, но город смеялся над собой ещё много лет. Автора через два года помиловал сам император.</p></div><div class="case"><span class="yr">НЬЮ-ЙОРК · 1835</span><h3>🌙 Лунные люди</h3><p>Газета напечатала серию статей о том, что знаменитый астроном увидел на Луне озёра, единорогов и крылатых людей. Тираж взлетел, читатели спорили в тавернах, священники читали проповеди. Астроном же в это время сидел в Африке и ничего не знал. Проверить было не у кого и некогда: интереснее было верить. Когда газета признала шутку, читатели сказали «ну да, конечно, мы так и думали» и купили следующий номер.</p></div><div class="case"><span class="yr">АНГЛИЯ · 1912–1953</span><h3>🦴 Пилтдаунский человек</h3><p>Любитель-археолог принёс в музей черепные кости и челюсть: «недостающее звено» между обезьяной и человеком. Учёные хотели такого звена, и в музее поверили. Сорок лет об этих костях писали в учебниках, а сомневавшихся считали упрямцами. В 1953 году проверили современными методами: человеческий череп и челюсть орангутана, подкрашенные под древность. Сорок лет науки пошли по ложному следу.</p></div><div class="case"><span class="yr">НЬЮ-ЙОРК · 2008</span><h3>💸 Прибыль, которая всегда одинакова</h3><p>Уважаемый финансист много лет обещал вкладчикам ровный доход, без падений. Умные люди знали, что так не бывает, но соседи получали деньги, и все верили соседям. Один аналитик не раз писал в надзорный орган, что цифры невозможны, и его не слушали. Когда пришёл кризис, вкладчики захотели забрать деньги — а денег не было. Это называется финансовой пирамидой. Потери исчислялись десятками миллиардов долларов.</p></div><div class="case"><span class="yr">ВО ДВОРЕ, В ОФИСЕ, В СЕМЬЕ</span><h3>🗣️ «Она говорит, что ты…»</h3><p>Одна фраза, сказанная шёпотом: «Начальник собирается всех сократить», «Соседка украла посылку», «Он тебе изменяет». Ни у кого нет доказательств, но у каждого есть причина верить: страшно, обидно, интересно. Люди звонят друг другу, меняют планы, увольняются, ссорятся. К тому времени, когда выясняется, что фраза была неправдой, уже уволились двое, а двое не разговаривают. Ложь придумал один, а расплачиваются все.</p></div></div>
+<h3>🔗 Как ложь растёт</h3>
+<ol><li><b>Её говорят уверенно.</b> Уверенный голос и красивая форма заменяют доказательства.</li><li><b>Её удобно принять.</b> Она подтверждает то, чего мы боимся или чего хотим.</li><li><b>Её повторяют.</b> Каждый, кто поверил, становится ручательством для следующего.</li><li><b>Под неё действуют.</b> Деньги отданы, слова сказаны, решения приняты. Назад уже нелегко.</li><li><b>Правда всплывает.</b> И расплачиваются не только лжец, но и те, кто не проверил.</li></ol>
+<h3>🧭 Пять вопросов, чтобы не стать частью чужой лжи</h3>
+<ol><li>Откуда это известно? Сам видел или слышал от кого-то?</li><li>Можно проверить за пять минут? Позвонить, спросить, посмотреть документ.</li><li>Кому выгодно, чтобы я в это поверил?</li><li>Что изменится, если я ошибусь и это неправда?</li><li>Я верю, потому что это правда, или потому что мне так удобно?</li></ol>
+<h3>🕯️ Когда правда всплыла</h3>
+<p>Самое трудное — не искать виноватого, а признать, что поверил. Скажи вслух: «Я не проверил». Это не стыдно: так поступали короли, учёные и целые города. Потом вернись к тем, кого вовлёк, и поправь то, что можно поправить. А следующий раз просто спроси.</p>
+<p class="note">Факты в этой истории даны по памяти и требуют сверки с источниками. <a class="own-only" href="/pult/zadumki/">Задумки для картинок →</a></p>
+</section>
+<section class="pay" aria-label="В суд из-за пустяка" id="sud" style="border-color:#f6cf6366">
+<h2>⚖️ В суд из-за пустяка: когда всплывает всё остальное</h2>
+<img src="/nbn-zerkalo/img/conflicts/sud/glavnaya.webp" alt="Суд зверей: заяц показывает на пуговицу, а прожектор светит на него самого, и из шкафа за его спиной сыплются письма и башмаки" loading="lazy" style="width:100%;height:auto;border-radius:14px;cursor:zoom-in">
+<p>Человек идёт в суд доказать одну маленькую вещь: что его обидели словом, испортили брюки, не так написали в газете. Но суд — не увеличительное стекло, которое смотрит только на пустяк. Суд — это прожектор. Вторая сторона имеет право защищаться, а значит — спрашивать, вызывать свидетелей, читать вслух письма. И вместо одной обиды на свет выходит вся жизнь.</p>
+<p><b>Обиду видели десятеро. Суд читают все.</b></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0">
+<div class="case"><span class="yr">ВАШИНГТОН · 2005–2007</span><img src="/nbn-zerkalo/img/conflicts/sud/bryuki.webp" alt="Барсук в судейской мантии с пустой вешалкой и семья ежей из химчистки" loading="lazy" style="width:100%;height:auto;border-radius:12px;cursor:zoom-in"><h3>👖 Брюки за 54 миллиона</h3><p>Химчистка потеряла брюки. Их владелец, судья, подал иск сначала на 67, потом на 54 миллиона долларов — из-за таблички «Удовлетворение гарантировано». На процессе он плакал, рассказывая о брюках. Суд он проиграл, над ним смеялась вся страна, а на новый срок в судьи его не утвердили. Хозяева химчистки, семья приезжих из Кореи, от расходов на адвокатов закрыли мастерскую. Проиграли все.</p></div>
+<div class="case"><span class="yr">ЛОНДОН · 1895</span><img src="/nbn-zerkalo/img/conflicts/sud/kartochka.webp" alt="Лев в цилиндре с карточкой шагает к суду, лис тянет его назад" loading="lazy" style="width:100%;height:auto;border-radius:12px;cursor:zoom-in"><h3>✉️ Одна визитная карточка</h3><p>Маркиз оставил в клубе карточку с обидной надписью в адрес знаменитого писателя. Друзья советовали порвать её и забыть. Писатель подал в суд за клевету — и защита маркиза привела свидетелей, которые рассказали о личной жизни самого истца. Иск пришлось отозвать, а писателя в тот же день арестовали. Через несколько недель он получил два года каторжных работ. Карточку видели десять человек. Суд читала вся Европа.</p></div>
+<div class="case"><span class="yr">АНГЛИЯ · 1891</span><img src="/nbn-zerkalo/img/conflicts/sud/karty.webp" alt="Волк-полковник и морж в короне за картами, сороки заглядывают в окно" loading="lazy" style="width:100%;height:auto;border-radius:12px;cursor:zoom-in"><h3>🃏 Партия в баккара</h3><p>В загородном доме гвардейского полковника заподозрили в нечестной игре. Дело хотели замять: он подписал бумагу, что больше не сядет за карты. Но слух пошёл, и полковник подал в суд за клевету. Свидетелем вызвали наследника престола — и вся страна узнала, что будущий король играет в запрещённую игру и возит с собой собственные фишки. Полковник проиграл и был уволен из армии, принца освистали на скачках.</p></div>
+<div class="case"><span class="yr">ЛОНДОН · 1878</span><img src="/nbn-zerkalo/img/conflicts/sud/farting.webp" alt="Обезьяна-художник смотрит на монетку, бобры выносят картины" loading="lazy" style="width:100%;height:auto;border-radius:12px;cursor:zoom-in"><h3>🎨 Фартинг за обиду</h3><p>Критик написал, что художник «швырнул публике в лицо банку краски». Художник потребовал в суде тысячу фунтов. На процессе под смех зала выясняли, сколько часов он писал картину и не вверх ли ногами она висит. Суд он выиграл — и получил один фартинг, самую мелкую монету. Судебные расходы разорили его: через полгода дом и картины ушли с молотка. Фартинг он потом носил на цепочке от часов.</p></div>
+<div class="case"><span class="yr">АНГЛИЯ · 2019–2022</span><h3>📱 Одна запись в соцсети</h3><p>Жена одного футболиста написала в соцсети, что её секреты продаёт газетам жена другого. Та подала в суд за клевету. На процессе вслух зачитали личную переписку истицы с её помощницей — с такими словами о знакомых, какие не говорят в лицо, — а телефон помощницы с главными уликами «утонул в Северном море». Суд она проиграла и была обязана оплатить расходы противницы — больше миллиона фунтов. Газеты прозвали дело «Вагата Кристи».</p></div>
+<div class="case"><span class="yr">МИРГОРОД · 1834, ПОВЕСТЬ ГОГОЛЯ</span><h3>🪿 «Гусак»</h3><p>Иван Иванович и Иван Никифорович дружили всю жизнь, пока один в сердцах не назвал другого гусаком. Пошли прошения в суд, одно толще другого; в них припомнили всё — от старого ружья до родословной. Прошли годы, оба поседели, а дело всё «решится завтра». Это выдумка — но каждый судья знает такую пару.</p></div>
+</div>
+<p><b>Почему так выходит.</b> В суде проверяют не только поступок, но и того, кто жалуется. Сказал «он оклеветал моё доброе имя» — и противник вправе доказывать, что имя было не таким уж добрым. Потребовал миллион за обиду — и придётся объяснять под присягой, чем ты жил, с кем дружил и что писал по ночам. К тому же суд идёт долго: пустяк, который забылся бы за неделю, живёт годами — и всё это время кормит газеты и соседей.</p>
+<div class="rules" style="margin-top:10px"><img src="/nbn-zerkalo/img/conflicts/sud/pyat-voprosov.webp" alt="Сова у дверей суда останавливает зайца с портфелем; в стороне двое мирятся за чаем" loading="lazy" style="width:100%;height:auto;border-radius:12px;cursor:zoom-in;margin-bottom:8px"><h3 style="margin:0 0 6px">🧰 Пять вопросов перед тем, как идти в суд из-за мелочи</h3>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Сколько человек об этом знает сейчас — и сколько узнает после суда?</b></li>
+<li><b>Что обо мне может рассказать вторая сторона?</b> Письма, переписка, свидетели — всё это станет общим.</li>
+<li><b>Чего я хочу: денег, извинения или чтобы ему было плохо?</b> Третье суд не выдаёт.</li>
+<li><b>Сколько это будет стоить — и сколько лет?</b> Художник выиграл и разорился.</li>
+<li><b>Пробовал ли я поговорить?</b> Сам или через посредника, которого уважают оба. Мировая не оставляет следа в газетах.</li>
+</ul></div>
+<p class="note" style="margin-top:10px">Это не про то, что в суд ходить нельзя: когда нарушены права, суд для того и существует. Это про пустяк, из которого гордость делает дело всей жизни. Мы не юристы и советов по вашему делу не даём — только рассказываем, чем такие истории кончались.</p>
+<p style="text-align:center;font-weight:800;color:var(--gold)">А вы бы порвали ту карточку — или пошли в суд? Напишите нам: лучший ответ опубликуем.</p>
+</section>
+
+<section class="pr" aria-label="Никто не выигрывает" id="nikto">
+<h2>🏳 Никто не выигрывает</h2>
+<img class="porok big" src="/nbn-zerkalo/img/conflicts/poroki/nikto.webp" alt="Две лисы сидят в лужах по разные стороны лопнувшего каната, кубок никому, плачут лисята" loading="lazy">
+<p>В ссоре между близкими <b>победителя не бывает — оба проигравшие</b>. Тот, кто перекричал, додавил, отсудил или ударил, остаётся с тем же, что и другой: без семьи, без сна, с детьми, которые боятся или не хотят его видеть.</p>
+<p>Развод — два человека, каждый стал беднее и более одиноким. Драка — один в больнице, другой под судом. А если была водка и нож — один в земле, другой в тюрьме, дети в приюте. И платят всегда третьи: дети, старики-родители, друзья, которым приходится выбирать сторону.</p>
+<p style="margin:0"><a href="/nbn-zerkalo/conflicts/cifry/" style="display:inline-block;border:1px solid var(--gold);border-radius:14px;padding:10px 16px;color:var(--gold);font-weight:800;text-decoration:none">📊 Конфликты в цифрах: разводы и насилие в мире — с графиками →</a></p>
+</section>
+
+<section class="rules" aria-label="Семья: что видят дети"><h2>👨‍👩‍👧 Что видит ребёнок, то и несёт во взрослую жизнь</h2>
+<p>Дети учатся не тому, что им говорят, а тому, что видят дома каждый день. Если ребёнок растёт среди постоянных ссор, крика и страха, он запоминает это как «так у людей принято». Мальчик, который видел, как отец поднимал руку на мать, может решить, что так и должен вести себя муж. Девочка, выросшая в такой семье, может решить, что боль и унижение — это нормально, и терпеть их, когда этого не нужно делать.</p>
+<ul>
+<li><b>Это не приговор.</b> Шаблон можно заметить и сломать. Многие вырастали в тяжёлых семьях и строили добрые, спокойные дома. Для этого нужно осознать: «со мной так было, но я выбираю по-другому».</li>
+<li><b>Ребёнок чувствует и без слов.</b> Даже когда взрослые «ссорятся тихо», дети слышат напряжение. Тишина после ссоры без примирения учит так же, как крик.</li>
+<li><b>Самый сильный урок — примирение.</b> Пусть дети видят не только ссору, но и то, как родители потом говорят «прости», обнимаются и находят решение.</li>
+<li><b>Насилие не норма никогда.</b> Если в семье бьют, унижают или запугивают, это не «характер» и не «у всех так». Здесь нужна помощь: специалиста, близких, службы поддержки. В Литве экстренный номер 112.</li>
+</ul></section>
+
+<section class="pay" aria-label="Сладкие советы со стороны" style="border-color:#f6cf6366;background:#1a1508"><h2 style="color:var(--gold)">📱 «Ты достойна большего!» — «Тебе нужна другая!»</h2>
+<p>Сегодня в сети множество советчиков: блогеры, «коучи», «эксперты по отношениям». Они говорят женщине: «Ты королева, а он клоун, он тебя не ценит». Мужчине: «Она тебя использует, найди себе другую». Слушать приятно: тебе сочувствуют и тебя возвышают. Но обратите внимание на три вещи.</p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Они слышат только одну сторону.</b> Блогер не знает вашей семьи, вашего прошлого, вашего партнёра. Он видит только то, что рассказали ему, и только в том виде, в каком рассказали.</li>
+<li><b>Им выгодно, чтобы вы злились.</b> Просмотры, подписки и продажи растут от острых слов. Мирные советы вроде «поговорите, потерпите, поймите» не набирают лайков.</li>
+<li><b>Они не отвечают за последствия.</b> Если семья рассыплется, блогер идёт делать следующий ролик. А дети остаются, и платят они.</li>
+</ul>
+<p><b>Это не значит, что любой совет со стороны вреден.</b> Иногда человеку действительно нужна поддержка и помощь, особенно если ему угрожают. Но разница в том, к чему подталкивают. Хороший помощник помогает понять себя и найти выход. Плохой подсказывает, кого считать врагом.</p>
+<p><b>Проверь себя:</b> перед тем как решать «он невыносим», спроси: говорила ли я с ним спокойно, один на один, о том, что меня ранит? Слышал ли он меня? Был ли рядом человек, который знает нас обоих? Если нет, начни с этого. Если в семье есть насилие и угроза, помощь нужна сразу, и это не про блогеров, а про специалистов и службы поддержки.</p>
+</section>
+
+<section class="pay" aria-label="Алкоголь и ссоры" style="border-color:#c0563f66"><h2>🍺 Когда в ссору входит алкоголь</h2>
+<p>Самые тяжёлые случаи, например драки с ножом, чаще всего случаются, когда люди нетрезвые. Алкоголь снижает самоконтроль и тормоза, обида кажется больше, чем она есть, а слова и руки опережают мысли. Трезвым человек часто потом сам не понимает, как это вышло, но поправить уже ничего нельзя.</p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Не спорь с нетрезвым.</b> Доказывать что-то пьяному бесполезно, спор о правде сейчас превращается в спор о силе.</li>
+<li><b>Уйди и вернись утром.</b> Выйди из комнаты, из двора, из компании. Разговор лучше перенести на трезвую голову.</li>
+<li><b>Не пей, когда злишься или обижен.</b> Алкоголь раздувает обиду, а не лечит её.</li>
+<li><b>Не принимай «вызов».</b> Фраза «а ну-ка выйдем» чаще всего предложение шагнуть на самую высокую ступень лестницы.</li>
+<li><b>Если появился нож, не геройствуй.</b> Отойди, отдай, что просят, зови помощь по номеру <b>112</b>. Вещи заменимы, жизнь нет.</li>
+<li><b>Если близкий человек срывается, выпив,</b> это не «такой характер», это повод позвать помощь: родных, врача или службу поддержки. Решать проблему нужно, пока никто не пострадал.</li>
+</ul></section>
+
+<section class="pay" aria-label="Ревность и измена" style="border-color:#c0563f66"><h2>💔 Ревность и измена в семье</h2>
+<p>Одни из самых тяжёлых семейных конфликтов вырастают из ревности или измены. Боль в такие минуты огромная, кажется, что рушится весь мир. Именно тогда люди совершают поступки, о которых потом жалеют всю жизнь, а страдают дети и близкие.</p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Ревность часто растёт из страха потерять.</b> Иногда за ней стоит реальный повод, а иногда догадки, слухи и чужие «советы». Прежде чем решать, постарайся отделить факты от домыслов.</li>
+<li><b>Не решай в первые часы.</b> В боли и гневе человек видит только одну дорогу. Дай себе несколько дней: поспи, поговори с близким другом или специалистом.</li>
+<li><b>Не мсти и не устраивай расправу.</b> Месть почти всегда бьёт по тем, кто рядом: по детям, родителям, самому себе. Закон и развод существуют именно для того, чтобы не решать такие вопросы руками.</li>
+<li><b>Не слушай толпу.</b> Подруги, коллеги и блогеры охотно советуют «бросить» или «проучить», но жить потом тебе, а не им.</li>
+<li><b>Говори о боли, а не только об обвинении.</b> «Мне очень больно и страшно» открывает разговор, а «ты предатель» закрывает его.</li>
+<li><b>Не втягивай детей.</b> Они не судьи и не гонцы между родителями, им нужны оба.</li>
+<li><b>Попроси помощи.</b> Семейный психолог, медиатор, священник, мудрый близкий человек помогут пройти самый тяжёлый момент. Решение остаться или расстаться может быть любым, но пусть оно будет спокойным.</li>
+<li><b>Если рядом звучат угрозы или появляется насилие,</b> немедленно уходи в безопасное место и звони <b>112</b>.</li>
+</ul></section>
+
+<section class="pay" aria-label="Кровная месть" style="border-color:#c0563f66"><h2>🩸 Кровная месть: когда обида передаётся по наследству</h2>
+<p>Кровная месть — это обычай, по которому за убийство или тяжёлую обиду должна ответить семья или род обидчика, а не только он сам. Такое бывало на разных континентах и у разных народов: в горах и на островах, в кланах и племенах, в деревнях и городах. Это не черта одного народа, а ловушка, в которую попадали очень разные люди, когда рядом не было закона или ему не доверяли.</p>
+<p><b>Как она работает.</b> Одно убийство требует ответа. Ответ требует нового ответа. Так цепочка идёт десятилетиями, и каждый раз кто-то теряет отца, сына или брата. Часто никто уже не помнит, с чего всё началось, но помнит, что «мы не можем простить».</p>
+<p><b>Кто платит.</b> Мальчики, которые растут с мыслью, что должны мстить. Семьи, сидящие взаперти из страха выйти на улицу, дети, которые не ходят в школу. Матери, которые хоронят одного сына за другим.</p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Месть не возвращает погибшего.</b> Она только добавляет новые могилы, и счёт никогда не бывает «равным».</li>
+<li><b>Закон и суд существуют, чтобы разорвать цепочку.</b> Передать дело закону не слабость, а способ спасти своих детей.</li>
+<li><b>Примирение возможно.</b> В Косове в 1990–1991 годах старейшины и студенты за несколько месяцев помирили тысячи семей, которые годами жили во вражде. Подобные примирения проходили и в других странах: люди садились за общий стол, просили и давали прощение.</li>
+<li><b>Прощение не означает «забыть».</b> Это значит выбрать, что цепочка на мне заканчивается.</li>
+<li><b>Не передавай мстительность детям.</b> Расскажи им о боли и о том, как не допустить такой беды, но не воспитывай мстителя.</li>
+</ul>
+<p>Мы никого не обвиняем, это не про один народ или страну. Это история о том, как беда вырастает из обиды, и о том, что остановить её может каждое поколение.</p></section>
+
+<section class="big" aria-label="Помнить или забыть" style="text-align:left">
+<h2>🕯 Помнить или забыть? Разговор по дороге на кладбище</h2>
+<p>Жора рассказывает: «Мы с дядей ехали на кладбище к его родителям. Дядя был настоящий интеллектуал: он разгадывал любой кроссворд и знал ответ почти на любой вопрос. Я сказал: может быть, историю надо забыть и жить по сегодняшним правилам. Он ответил: <i>историю забывать нельзя, её надо помнить, чтобы не повторять ошибок</i>.»</p>
+<p>«Я возразил: люди начинают изучать историю, иногда перевёрнутую и неправильную, и вдруг начинают не любить другую сторону, а порой ненавидеть. Конфликты возникают на пустом месте. Мы заговорили о кровной мести, и дядя согласился: такое лучше не вспоминать и не передавать детям. Вот и вопрос, который я не могу решить до сих пор».</p>
+<div class="grid" style="margin-top:6px">
+<div class="st"><span class="tag">Довод «помнить»</span><h2>Чтобы не повторить</h2><p>Тот, кто не знает, как начинались беды, не заметит, что идёт той же дорогой. Память о жертвах — это долг перед ними и предупреждение для детей.</p></div>
+<div class="st"><span class="tag soon">Довод «забыть»</span><h2>Чтобы не мстить</h2><p>История, которую рассказывают как счёт к оплате, превращается в оружие. Кровная месть живёт именно потому, что каждое поколение учит помнить обиду.</p></div>
+<div class="st"><span class="tag">Сомнение</span><h2>А что мы вообще знаем?</h2><p>Летописцев было много, и у каждого свой взгляд. До нас дошла одна летопись или несколько, и обычно ту сторону, которая выжила и писала. Другие голоса пропали. Мы опираемся на то, что уцелело, а не на всё, что было.</p></div>
+</div>
+<p><b>Что предлагает эта вселенная?</b> Не выбирать между «помнить» и «забыть», а менять то, как мы помним:</p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Помнить боль, а не вражду.</b> Хранить память о тех, кто пострадал, и не передавать детям ненависть к живым людям.</li>
+<li><b>Читать не одну летопись.</b> Если источников мало, это повод для осторожности: «так писали с одной стороны» не то же самое, что «так было».</li>
+<li><b>Отличать факт от толкования.</b> Дата и имя — факт. «Они всегда были такими» — уже чьё-то мнение.</li>
+<li><b>Помнить как предупреждение, а не как приговор.</b> История нужна, чтобы увидеть лестницу конфликта сверху и не взойти на неё снова.</li>
+<li><b>Не наказывать внуков за дедов.</b> Каждый человек начинает с чистого листа и сам отвечает за свои поступки.</li>
+</ul>
+<p style="color:var(--muted)">Это вопрос, на который философы отвечают по-разному. Ответ за каждым из нас, а мы лишь предлагаем подумать вместе. Что думаете вы? <a href="mailto:info@studiofactura.com" style="color:var(--gold);font-weight:800">info@studiofactura.com</a></p>
+</section>
+
+<section class="pay" aria-label="Угрозы в конфликте" style="border-color:#c0563f66"><h2>⚠️ Угрозы в конфликте: чем опасны и к чему приводят</h2>
+<p>Угроза — это ступенька лестницы конфликта, после которой возвращаться труднее. Сказанная «сгоряча», она остаётся в памяти: тот, кому угрожали, перестаёт чувствовать себя в безопасности, а тот, кто угрожал, может и сам поверить, что «обратной дороги нет».</p>
+<ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+<li><b>Слова-угрозы:</b> «убью», «я тебе устрою», «пожалеешь», «заберу детей», «опозорю на весь город». Они пугают, ломают доверие и часто повторяются с каждым разом сильнее.</li>
+<li><b>Скрытые угрозы:</b> шантаж, «или ты делаешь, как я хочу, или…», угроза уйти, лишить денег, рассказать чужие секреты, выложить фото или переписку. Такое давление тоже наносит вред, хоть и без крика.</li>
+<li><b>Демонстрация силы:</b> удар кулаком по столу, показанный нож, оружие в руках «для острастки». Достают его, чтобы испугать, но оружие часто оказывается применённым, как только вторая сторона не отступает.</li>
+<li><b>Угроза самому себе:</b> «я тебе покажу, что со мной будет», если она звучит как способ надавить. Любая такая фраза требует серьёзного отношения и помощи специалиста или службы 112.</li>
+<li><b>К чему это приводит:</b> к ответной агрессии, драке, травмам и самообороне, которая тоже может закончиться бедой; к уголовной ответственности (в большинстве стран угроза расправой сама по себе является преступлением); к разрыву семьи и дружбы; к потере работы и репутации; к страху, тревоге и бессоннице у обеих сторон.</li>
+<li><b>Для детей:</b> ребёнок, который слышит угрозы, учится, что так «можно» решать вопросы, или живёт в постоянном страхе. Часто такие дети потом либо угрожают сами, либо терпят угрозы в своих семьях.</li>
+<li><b>Для общества:</b> угрозы между отдельными людьми дают тот же рисунок, что и между группами и странами: ультиматум, ответная угроза, мобилизация, а затем война. Чем громче угроза, тем меньше места для переговоров.</li>
+</ul>
+<p><b>Что делать, если угрожают тебе.</b> Не отвечай угрозой. Отойди, увеличь расстояние, не оставайся один на один. Запомни или запиши слова и время, сохрани сообщения. Расскажи близким и обратись в службу помощи или полицию: <b>112</b>. Угроза расправой — не «просто слова».</p>
+<p><b>Что делать, если угрожаешь ты.</b> Остановись и уйди. Сказанное можно взять назад: «Я перегнул, давай поговорим позже». Обратись к кому-то, кому доверяешь, если злость накрывает слишком часто.</p>
+<p style="color:var(--muted)">Правило, которое знают те, кто носит оружие для самообороны: достать его легко, вернуть слова и последствия невозможно. Лучше сделать так, чтобы доставать не пришлось.</p></section>
+
+<section class="rules" id="par" aria-label="Выпустить пар"><h2>♨️ Если кипит: выпусти пар, чтобы не разорвало</h2><div class="prow"><img src="/nbn-zerkalo/img/conflicts/par/kastryulya.webp" alt="Медведь держит крышку кастрюли, медведица приоткрывает окно" loading="lazy"><img src="/nbn-zerkalo/img/conflicts/par/pyat-minut.webp" alt="Ёжик выговаривается, кролик молча слушает с песочными часами" loading="lazy"></div>
+<p style="margin:0 0 10px">Злость, которую держат в себе, не исчезает. Она копится, как пар в закрытой кастрюле, и однажды срывает крышку в самый неподходящий момент. Выговориться нужно. Важно только, <b>как</b>: без оскорблений и без претензий, чтобы пар ушёл, а близкий человек не обжёгся.</p>
+<ul>
+<li><b>Предупреди.</b> «Мне надо выговориться. Не спорь сейчас и не решай, просто послушай пять минут». Человек, который знает, что его не обвиняют, слушает спокойнее.</li>
+<li><b>Говори о том, что чувствуешь, а не о том, кто виноват.</b> «Я злюсь. Мне тяжело. Я устал» вместо «Ты меня довёл». Чувство можно выпустить, не бросая его ни в кого.</li>
+<li><b>Без ярлыков и «всегда/никогда».</b> Не «ты эгоист», а «мне не хватило помощи сегодня». Одно слово-ярлык перечёркивает всё остальное.</li>
+<li><b>Пар — отдельно, просьбы — потом.</b> Сначала выговорился, остыл, и только потом, на свежую голову: «Давай договоримся, как сделать по-другому».</li>
+<li><b>Если некому сказать — скажи без адресата.</b> Напиши письмо и не отправляй. Проговори всё вслух на прогулке. Расскажи другу, который не участвует в ссоре и не будет подливать масла.</li>
+<li><b>Дай пару выход через тело.</b> Быстрая ходьба, лестница, работа руками, спорт, громкая песня в машине. Злость — это энергия, её лучше потратить, чем выплеснуть на человека.</li>
+<li><b>Слушающему: не отвечай на каждое слово.</b> Если близкий выпускает пар, просто скажи «я слышу, тебе тяжело». Спорить с паром бесполезно, он уходит сам, когда его выслушали.</li>
+</ul>
+<p style="margin:10px 0 0;color:var(--muted)">А как выпускаешь пар ты, чтобы никого не задеть? Напиши свой способ: лучший ответ, который нам понравится, мы выложим главным.</p>
+</section>
+<section class="rules"><h2>🧰 Как остановить конфликт, пока он маленький</h2>
+<ul>
+<li><b>Пауза.</b> Сосчитай до десяти. Выйди из комнаты на пять минут. В гневе слова вылетают быстрее мыслей.</li>
+<li><b>Спроси:</b> «Что для тебя тут самое важное?» Часто спор идёт о посуде, а человеку важно, чтобы его услышали.</li>
+<li><b>Говори про себя, а не про другого.</b> «Мне обидно, когда…» вместо «Ты всегда…».</li>
+<li><b>Не втягивай детей.</b> Ребёнок не судья и не гонец. Он любит обоих.</li>
+<li><b>Не копи.</b> Мелкую обиду проще сказать сегодня, чем тащить годами.</li>
+<li><b>Не разноси.</b> Не пересказывай чужие слова третьим людям, особенно в чатах: каждый пересказ делает их хуже.</li>
+<li><b>Извиниться первым не слабость.</b> Это сила. Лестница спускается так же ступенька за ступенькой.</li>
+<li><b>Позови того, кого уважают обе стороны.</b> Человек со стороны, который не выбирает сторону, часто находит выход.</li>
+<li><b>Помни, чем это может закончиться.</b> Запомни не того, кто победил в споре, а то, кого ты потерял.</li>
+</ul></section>
+
+<section class="rules" id="uznaj" aria-label="Узнай себя">
+<h2>🪞 Узнай себя: какой ты в ссоре</h2>
+<p style="background:#0c0d16;border:1px solid var(--line);border-radius:14px;padding:12px 14px">🧭 Это часть большого раздела <b>«Узнай себя»</b>: там ещё тесты — <b>сова ты или жаворонок</b>, <b>какой у тебя темперамент</b> (холерик, сангвиник, флегматик, меланхолик) и <b>интроверт или экстраверт</b>. Что это значит, как подправить и кто из великих был таким же. <a href="/nbn-zerkalo/uznaj-sebya/" style="color:var(--gold);font-weight:800">Открыть «Узнай себя» ›</a></p>
+<p>Десять жизненных ситуаций. Выбирай не «как правильно», а как ты на самом деле поступаешь. Неправильных ответов нет: у каждого способа есть сила и есть ловушка. В конце узнаешь свой главный стиль и что с ним делать. Ответы никуда не отправляются.</p>
+<div id="uz">
+<p class="cnt" id="uzc" style="margin:0;color:var(--gold);font-weight:800"></p>
+<p class="sit" id="uzs" style="margin:0"></p>
+<div class="opts" id="uzo"></div>
+</div>
+<div id="uzr" hidden></div>
+</section>
+<script>
+(function(){
+const ST={
+ t:{n:"🦁 Боец",l:"Соперничество",d:"Ты защищаешь своё прямо и быстро. Не боишься спора и умеешь отстоять правду, когда на кону важное.",p:"Сила: решительность, тебя трудно продавить.",r:"Ловушка: выиграть спор и потерять человека. Привычка побеждать легко превращает мелочь в войну.",a:"Попробуй: прежде чем ответить, спроси себя — «это правда так важно, или мне просто важно выиграть?» Иногда сила в том, чтобы уступить в мелочи."},
+ c:{n:"🤝 Миротворец-строитель",l:"Сотрудничество",d:"Ты ищешь решение, где выиграют оба. Готов долго разговаривать, слушать и придумывать новый выход.",p:"Сила: после твоих споров люди становятся ближе, а не дальше.",r:"Ловушка: на мелочи уходит слишком много сил, а некоторые люди просто не хотят договариваться.",a:"Попробуй: выбирай, где стоит строить общее решение, а где хватит быстрого компромисса."},
+ k:{n:"⚖️ Дипломат",l:"Компромисс",d:"Ты быстро находишь середину: «давай пополам». Споры у тебя не затягиваются.",p:"Сила: ты умеешь вовремя остановить ссору.",r:"Ловушка: середина не всегда честна, и важное можно разменять на спокойствие.",a:"Попробуй: в главных для тебя вопросах сначала скажи, чего ты хочешь на самом деле, а потом уже торгуйся."},
+ i:{n:"🐢 Черепаха",l:"Избегание",d:"Ты уходишь от спора: молчишь, откладываешь, переводишь разговор. Бережёшь силы и нервы.",p:"Сила: ты не подливаешь масла в огонь и даёшь всем остыть.",r:"Ловушка: невысказанное копится, а потом взрывается — у тебя или у другого. Молчание тоже бывает стеной.",a:"Попробуй: «я сейчас не готов, давай вернёмся к этому вечером» — и правда вернуться."},
+ u:{n:"🕊 Добряк",l:"Приспособление",d:"Ты уступаешь, чтобы сохранить мир и отношения. Чужое спокойствие тебе часто важнее своего.",p:"Сила: с тобой легко, ты умеешь беречь близких.",r:"Ловушка: если уступать всегда, другие перестают замечать твои желания, а внутри растёт обида.",a:"Попробуй: хотя бы раз в неделю спокойно сказать «а я хочу по-другому». Ты имеешь на это право."}
+};
+const Q=[
+ ["Сосед третий вечер шумит после полуночи.",[["Иду и прямо говорю: так больше нельзя","t"],["Захожу днём, вместе придумываем, как быть, чтобы всем было удобно","c"],["Предлагаю: до 23:00 шуми, после — тише","k"],["Терплю, само пройдёт","i"],["Ладно, человеку тоже надо отдыхать, куплю беруши","u"]]],
+ ["Коллега выдал твою идею за свою.",[["Говорю при всех, чья это идея","t"],["Подхожу к нему, обсуждаем, как дальше делать вместе","c"],["Договариваемся: эту оставим ему, следующая — моя","k"],["Молчу, не хочу скандала","i"],["Пусть, главное — общее дело","u"]]],
+ ["Близкий человек обиделся, а ты не понимаешь за что.",[["Объясняю, что я ни в чём не виноват","t"],["Сажусь рядом и спрашиваю, что его задело, слушаю до конца","c"],["Говорю: давай оба признаем, что погорячились","k"],["Жду, пока отойдёт сам","i"],["Сразу извиняюсь, даже не разбираясь","u"]]],
+ ["В семейном чате спорят о политике.",[["Пишу своё мнение и доказываю","t"],["Предлагаю: каждый расскажет, почему так думает, без обид","c"],["Пишу: давайте сойдёмся на том, что все хотят мира","k"],["Выключаю уведомления","i"],["Ставлю всем сердечки, лишь бы не ссорились","u"]]],
+ ["В магазине продали испорченный товар, продавец спорит.",[["Требую старшего и не уйду без возврата","t"],["Спокойно показываю, ищем вместе, как решить","c"],["Согласен на обмен вместо возврата денег","k"],["Ухожу, не стоит нервов","i"],["Извиняюсь, что побеспокоил, может, я сам виноват","u"]]],
+ ["Друг постоянно опаздывает.",[["Высказываю ему всё в следующий раз","t"],["Говорю, что меня это ранит, спрашиваю, что ему мешает","c"],["Договариваемся: жду 15 минут, потом ухожу","k"],["Просто перестаю звать на встречи","i"],["Привыкаю и прихожу позже сам","u"]]],
+ ["Ребёнок (или младший) не хочет делать то, о чём договорились.",[["Настаиваю: договор есть договор","t"],["Выясняю, что случилось, и меняем план вместе","c"],["Половину сейчас, половину завтра","k"],["Оставляю, потом разберёмся","i"],["Делаю за него сам","u"]]],
+ ["Тебе грубят в интернете под твоим постом.",[["Отвечаю так же жёстко","t"],["Спокойно спрашиваю, что именно не понравилось","c"],["Отвечаю: у каждого своё мнение, давай уважать","k"],["Не отвечаю и удаляю","i"],["Извиняюсь, если кого-то задел","u"]]],
+ ["Делите с родными наследство или общее имущество.",[["Добиваюсь своей законной доли","t"],["Собираю всех и ищем вариант, который устроит каждого","c"],["Делим поровну, без разбирательств","k"],["Отказываюсь участвовать, пусть решают сами","i"],["Отдаю своё, лишь бы не ругаться","u"]]],
+ ["Ты понял, что в споре был неправ.",[["Не признаю, лучше сменю тему","t"],["Признаю и предлагаю, как исправить вместе","c"],["Говорю: оба были немного неправы","k"],["Молчу, со временем забудется","i"],["Долго извиняюсь и чувствую вину","u"]]]
+];
+let i=0,sc={t:0,c:0,k:0,i:0,u:0};
+const $=x=>document.getElementById(x);
+function sh(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
+function show(){
+ if(i>=Q.length)return res();
+ $("uzc").textContent="Ситуация "+(i+1)+" из "+Q.length;
+ $("uzs").textContent=Q[i][0];
+ const o=$("uzo");o.innerHTML="";
+ sh(Q[i][1]).forEach(a=>{const b=document.createElement("button");b.type="button";b.textContent=a[0];b.onclick=()=>{sc[a[1]]++;i++;show()};o.appendChild(b)});
+}
+function res(){
+ $("uz").hidden=true;const r=$("uzr");r.hidden=false;
+ const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]),m=ST[ord[0]],m2=ST[ord[1]];try{localStorage.setItem("nosce_konf",ord[0])}catch(e){}
+ let bars=ord.map(k=>'<div style="display:grid;grid-template-columns:minmax(0,11em) 1fr auto;gap:8px;align-items:center"><span>'+ST[k].n+'</span><span style="height:12px;border-radius:6px;background:#0c0d16;overflow:hidden"><span style="display:block;height:100%;width:'+(sc[k]*10)+'%;background:var(--gold)"></span></span><b>'+sc[k]+'</b></div>').join("");
+ r.innerHTML='<p class="sit" style="margin:0">Твой главный стиль: '+m.n+' <span style="color:var(--muted);font-weight:600">('+m.l+')</span></p><p style="margin:0">'+m.d+'</p><p style="margin:0">✅ '+m.p+'</p><p style="margin:0">⚠️ '+m.r+'</p><p style="margin:0">💡 '+m.a+'</p>'+(sc[ord[1]]>=3?'<p style="margin:0;color:var(--muted)">Второй по силе — '+m2.n+'. Значит, в разных ситуациях ты умеешь по-разному, и это хорошо.</p>':'')+'<div style="display:grid;gap:6px">'+bars+'</div><p style="margin:0;color:var(--muted)">Нет плохих стилей. Мудрость в том, чтобы выбирать способ под ситуацию, а не действовать всегда одинаково. А какой стиль у тебя вышел? Расскажи друзьям — и сравните.</p><a class="go" href="/nbn-zerkalo/uznaj-sebya/" style="text-decoration:none;display:inline-flex">Узнать себя дальше: сова, темперамент, интроверт ›</a><button class="go" type="button" id="uzagain">Пройти ещё раз</button>';
+ $("uzagain").onclick=()=>{i=0;sc={t:0,c:0,k:0,i:0,u:0};r.hidden=true;$("uz").hidden=false;show();$("uznaj").scrollIntoView({behavior:"smooth"})};
+}
+show();
+})();
+</script>
+<section class="game" aria-label="Игра Останови ссору">
+<h2>🎮 Игра «Останови ссору»</h2>
+<p class="cnt" id="gc"></p>
+<p class="sit" id="gs"></p>
+<div class="opts" id="go"></div>
+<p class="fb" id="gf" role="status"></p>
+<button class="go" type="button" id="gn" hidden>Дальше ›</button>
+</section>
+
+<p class="note">Если дома или рядом с вами кому-то угрожают или делают больно, не оставайтесь одни: в Литве звоните по номеру <b>112</b>, в других странах — по местному номеру экстренной помощи. Это тоже способ остановить беду вовремя.</p>
+<p class="invite">Знаете историю о том, как в вашей семье вовремя помирились и остановили большую ссору? Напишите нам, без имён и обвинений: <a href="mailto:info@studiofactura.com">info@studiofactura.com</a>.<br>Мы соберём такие истории здесь: пусть их читают дети.</p>
+</div>
+<p class="sf-ost" style="max-width:760px;margin:26px auto 8px;padding:12px 16px;text-align:center;border:1px solid #ffd27a66;border-radius:16px;background:#15131f;color:#f1efe9;font:600 15px/1.5 system-ui,sans-serif">Если совсем тяжело и не хочется жить — <a href="/nbn-zerkalo/ostansya/" style="color:#ffd27a;font-weight:800">останься: здесь телефоны, по которым ответят прямо сейчас →</a></p>
+
+<script>
+(() => {
+  const G = [
+    ["Брат и сестра поссорились из-за пульта. Брат кричит: «Ты всегда всё забираешь себе!»", ["Крикнуть в ответ: «А ты вообще эгоист!»", "Сделать паузу и спросить: «Что тебе важно: посмотреть своё или чтобы тебя спросили?»", "Пожаловаться маме и бабушке, что брат кричит"], 1],
+    ["В чате двора кто-то написал злую шутку про твоего соседа. Все смеются.", ["Поставить смешок, чтобы не выделяться", "Написать соседу напрямую и сказать, что тебе жаль, и не повторять шутку", "Переслать шутку друзьям, чтобы они тоже посмеялись"], 1],
+    ["Мама и папа спорят на кухне, и ты слышишь. Папа говорит: «Скажи сыну, что я прав!»", ["Выбрать сторону, чтобы одному из них стало легче", "Сказать: «Я люблю вас обоих, и мне тяжело слышать, как вы кричите. Давайте поговорим спокойно»", "Убежать в комнату и закрыть дверь на замок"], 1],
+    ["Ты ошибся и обидел друга: сказал при всех то, что не стоило. Он больше не подходит к тебе.", ["Ждать, пока он сам придёт", "Подойти первым и сказать: «Я был неправ. Прости, мне жаль, что тебя это задело»", "Рассказать всем, что он «обиделся на ерунду»"], 1],
+    ["Двое соседей спорят о заборе. Оба зовут тебя в свидетели: «Скажи, кто прав!»", ["Выбрать того, кто громче", "Предложить пойти втроём, измерить вместе и выслушать обоих без криков", "Рассказать каждому, что говорит второй, чтобы они увидели, какой он плохой"], 1],
+    ["Ты читаешь в сети новость, где одну страну или народ изображают как «врагов». Хочется написать гневный комментарий.", ["Написать резко и поставить «лайки» тем, кто со мной согласен", "Остановиться, проверить, что ещё об этом известно, и вспомнить: там живут обычные люди, как мы", "Отправить всем друзьям, пока не остыло"], 1]
+  ];
+  let i = 0, score = 0, done = false;
+  const $ = (id) => document.getElementById(id);
+  function show() {
+    done = false; $("gf").textContent = ""; $("gn").hidden = true;
+    if (i >= G.length) {
+      $("gc").textContent = "";
+      $("gs").textContent = `Готово! Мудрых решений: ${score} из ${G.length}. ` + (score === G.length ? "Мур! Ты умеешь останавливать ссоры 🕊" : "Мур! Попробуй ещё раз: остановиться никогда не поздно 🐾");
+      $("go").replaceChildren(); const b = document.createElement("button"); b.type = "button"; b.textContent = "Играть снова"; b.onclick = () => { i = 0; score = 0; show(); }; $("go").append(b); return;
+    }
+    const [s, o0, k0] = G[i]; const ord = o0.map((_, j) => j).sort(() => Math.random() - 0.5); const opts = ord.map((j) => o0[j]); const ok = ord.indexOf(k0);
+    $("gc").textContent = `Ситуация ${i + 1} из ${G.length}`; $("gs").textContent = s; $("go").replaceChildren();
+    opts.forEach((t, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+      b.onclick = () => { if (done) return; done = true; const right = k === ok; if (right) score++;
+        b.classList.add(right ? "ok" : "no"); if (!right) $("go").children[ok].classList.add("ok");
+        $("gf").textContent = right ? "✅ Мудро! Ссора остановлена." : "🙀 Так ссора может вырасти. Лучший ответ отмечен зелёным.";
+        $("gn").hidden = false; };
+      $("go").append(b); });
+  }
+  $("gn").onclick = () => { i++; show(); };
+  show();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script>(function(){var sc=0;document.querySelectorAll('.riddle').forEach(function(c){var done=false;c.querySelectorAll('.ropts button').forEach(function(b){b.addEventListener('click',function(){if(done)return;done=true;var good=b.dataset.ok==='1';b.classList.add(good?'good':'bad');if(!good){c.querySelector('[data-ok="1"]').classList.add('good')}else{sc++;document.getElementById('rsc').textContent=sc}c.querySelector('h3').textContent=good?'✅ Угадал!':'🔓 Вот как было';c.querySelector('.ans').hidden=false;});});});})();</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js?v=3" defer></script><script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+</body>
+</html>

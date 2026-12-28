@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dronum — дрон по вашим картинкам · Studio Factura</title>
+<meta name="description" content="Загрузите картинки дрона из Арены: программа соберёт его в 3D, даст менять раму, винты, батареи, тепловизор, мегафон, Wi-Fi, сброс спасательных комплектов, бак для тушения и посчитает время полёта и все узлы.">
+<style>
+:root{--bg:#0e1612;--panel:#151f1a;--line:#2a3a31;--ink:#ecebe6;--mut:#9fb0a5;--gold:#e0b45c;--ok:#6fcf8c;--bad:#ff8a80;--acc:#8be08a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 430px;height:100vh;height:100dvh}
+.stage{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 38%,#2a4234 0,#0e1612 72%)}
+#wrap{position:absolute;inset:0;touch-action:none}
+#cv{display:block;width:100%;height:100%;outline:none}
+.brand{position:absolute;left:14px;top:12px;pointer-events:none;font-weight:800;letter-spacing:.5px}
+.brand small{display:block;font-weight:600;color:var(--mut);letter-spacing:0;font-size:12px}
+.brand b{color:var(--acc)}
+.views{position:absolute;right:12px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:72%}
+.views button,.tg button{border:1px solid var(--line);background:rgba(16,28,22,.88);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.views button:hover,.tg button:hover{border-color:var(--acc);color:var(--acc)}
+.tg{position:absolute;left:12px;bottom:34px;display:flex;gap:6px;flex-wrap:wrap}
+.tg button.on{background:var(--acc);color:#082008;border-color:var(--acc)}
+.hint{position:absolute;left:14px;bottom:10px;right:14px;color:var(--mut);font-size:12.5px;pointer-events:none}
+.kpi{position:absolute;right:12px;bottom:34px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:55%;pointer-events:none}
+.kpi span{background:rgba(16,28,22,.88);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:700}
+.kpi b{color:var(--acc)}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-left:1px solid var(--line)}
+.tabs{display:flex;gap:4px;padding:10px 10px 0;flex-wrap:wrap}
+.tabs button{flex:1 1 auto;border:1px solid var(--line);background:#101a15;color:var(--ink);border-radius:10px 10px 0 0;padding:9px 6px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--panel);border-bottom-color:var(--panel);color:var(--acc)}
+.pane{flex:1;overflow:auto;padding:12px 14px 28px;border-top:1px solid var(--line);margin-top:-1px}
+.pane[hidden]{display:none}
+h3{margin:16px 0 6px;font-size:14px;color:var(--acc);letter-spacing:.3px}
+h3:first-child{margin-top:2px}
+label{display:block;color:var(--mut);font-size:12.5px;margin:8px 0 3px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input[type=text],input[type=number],select,textarea{width:100%;background:#0f1914;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;background:#0f1914;padding:2px}
+input[type=range]{width:100%}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{border:1px solid var(--line);background:#1b2b22;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--acc)}
+.btn.gold{background:var(--acc);color:#082008;border-color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btns .btn{flex:1 1 auto}
+.note{color:var(--mut);font-size:12.5px;margin:6px 0}
+.warn{color:#ffb4a8;font-size:13px;margin:6px 0;padding:8px 10px;border:1px solid #6a3a34;border-radius:8px;background:#26171a}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button.on{border-color:var(--acc);box-shadow:0 0 0 2px #0e1612 inset}
+.ck{display:flex;align-items:center;gap:8px;margin:7px 0;color:var(--ink);font-size:14px}
+.ck input{width:18px;height:18px;accent-color:#8be08a}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+tr.g td{color:var(--acc);font-weight:800;padding-top:12px;border-bottom:2px solid var(--line)}
+tr.sel td{background:#1d3326}
+.sec{border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.sec>summary{cursor:pointer;padding:10px 12px;font-weight:800;background:#101a15;list-style:none}
+.sec>summary span{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
+.sec[open]>summary{border-bottom:1px solid var(--line)}
+.vc{border:1px solid var(--line);border-radius:10px;margin:10px 8px;padding:8px 10px;background:#111c16}
+.vh{display:flex;align-items:center;gap:8px}
+.vn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:#26382d;font-weight:800;font-size:12px}
+.vt{flex:1;font-weight:700;font-size:13.5px}
+.vb{border:0;background:var(--gold);color:#241a05;font-weight:800;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12.5px}
+.vp{background:#0b130f;border-radius:8px;padding:8px 10px;margin:8px 0 4px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#d8e8de;word-break:break-word}
+.vru{margin:4px 0 2px;color:var(--mut);font-size:12.5px}
+canvas#pick{max-width:100%;border:1px solid var(--line);border-radius:8px;cursor:crosshair;display:block;margin:6px 0}
+canvas#chart{width:100%;height:150px;border:1px solid var(--line);border-radius:8px;background:#0f1914;display:block}
+.th{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.th img{width:72px;height:54px;object-fit:cover;border-radius:6px;border:2px solid var(--line);cursor:pointer}
+.th img.on{border-color:var(--acc)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.kv div{background:#101a15;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12.5px;color:var(--mut)}
+.kv b{display:block;color:var(--ink);font-size:15px}
+.legal{font-size:12px;color:var(--mut);margin:14px 0 4px}
+.legal a{color:var(--acc)}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr;grid-template-rows:54vh minmax(0,1fr);height:auto;min-height:100dvh}
+ .side{border-left:0;border-top:1px solid var(--line)}
+ .pane{overflow:visible}
+ .stage{height:54vh}
+ .kpi{display:none}
+ .row{grid-template-columns:repeat(2,1fr)}
+}
+.av{width:52px;height:52px;border-radius:13px;vertical-align:middle;margin-right:10px;flex:none;float:left}</style>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/vehiculorum/lib/three.module.min.js","three/addons/":"/nbn-zerkalo/vehiculorum/lib/addons/"}}</script>
+</head>
+<body>
+<div class="app">
+ <div class="stage">
+  <div id="wrap"><canvas id="cv"></canvas></div>
+  <div class="brand"><img class="av" src="/nbn-zerkalo/img/ava/dronum.webp" alt="DRONUM"><h1 style="all:unset"><b></b> AERIA<small>Дрон по вашим картинкам · Studio Factura</small></h1></div>
+  <div class="views"><button data-v="three">3/4</button><button data-v="front">Спереди</button><button data-v="side">Сбоку</button><button data-v="top">Сверху</button><button data-v="under">Снизу</button></div>
+  <div class="tg"><button id="tSpin" class="on">🌀 Винты крутятся</button><button id="tXray">🔋 Внутри корпуса</button><button id="tDrop">📦 Сбросить груз</button><button id="tBeam">💡 Свет и звук</button></div>
+  <div class="kpi" id="kpi"></div>
+  <div class="hint">Крутите дрон пальцем или мышкой. Всё справа меняется сразу: рама, винты, батареи, камеры, мегафон, сброс, бак.</div>
+ </div>
+ <div class="side">
+  <div class="tabs">
+   <button data-t="img" class="on">1 · Образы</button>
+   <button data-t="des">2 · Дизайн</button>
+   <button data-t="fly">3 · Полёт и батареи</button>
+   <button data-t="bom">4 · Узлы</button>
+   <button data-t="ar">5 · Арена</button>
+   <button data-t="prj">6 · Проект</button>
+  </div>
+  <div class="pane" id="p-img">
+   <h3>Готовый набор под задачу</h3>
+   <select id="preset"></select>
+   <div class="btns"><button class="btn" id="applyPreset">Применить набор</button></div>
+   <h3>Картинки из Арены</h3>
+   <p class="note">Загрузите 1–4 картинки одного дрона. Программа поймёт раму, цвета, камеры, мегафон, сброс, бак и соберёт дрон в 3D.</p>
+   <input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple>
+   <div class="th" id="th"></div>
+   <canvas id="pick" hidden></canvas>
+   <p class="note" id="pickNote" hidden>Пипетка: нажмите на корпус на картинке, и цвет корпуса станет таким же.</p>
+   <label for="hint">Пожелание (необязательно)</label>
+   <input type="text" id="hint" placeholder="например: гексакоптер для поиска людей ночью">
+   <div class="btns"><button class="btn gold" id="analyze">✨ Распознать по картинкам</button></div>
+   <p class="note" id="ast"></p><div id="anotes"></div>
+   <h3>Модель по картинке (Tripo)</h3>
+   <p class="note">Необязательно: объёмная копия дрона по первой картинке, встанет рядом для сравнения.</p>
+   <p class="note" style="opacity:.85">🔒 Картинка передаётся стороннему сервису 3D-генерации Tripo (он может находиться за пределами ЕС) только для построения модели.</p>
+   <div class="btns"><button class="btn" id="tripo">Построить 3D по картинке</button><button class="btn" id="tripoOff" hidden>Убрать модель</button></div>
+   <div class="note" id="tst"></div>
+  </div>
+  <div class="pane" id="p-des" hidden>
+   <h3>Рама</h3>
+   <div class="row2"><div><label for="frame">Тип</label><select id="frame"></select></div><div><label for="body">Корпус</label><select id="body"><option value="round">Круглый</option><option value="box">Прямоугольный</option></select></div></div>
+   <div class="row3"><div><label for="wb">База, мм</label><input type="number" id="wb" min="150" max="2200" step="10"></div><div><label for="prop">Винт, дюймов</label><input type="number" id="prop" min="5" max="36" step="1"></div><div><label for="propStyle">Лопасти</label><select id="propStyle"><option value="two">2</option><option value="three">3</option></select></div></div>
+   <h3>Цвета</h3>
+   <div class="sw" id="sw"></div>
+   <div class="row2"><div><label for="color">Корпус</label><input type="color" id="color"></div><div><label for="armColor">Лучи</label><input type="color" id="armColor"></div></div>
+   <h3>Шасси</h3>
+   <select id="legs"><option value="fixed">Фиксированные</option><option value="fold">Складные</option><option value="dock">Для док-станции (контакты заряда)</option></select>
+   <h3>Камеры</h3>
+   <div class="row2"><div><label for="eo">Видимая камера</label><select id="eo"><option value="none">Нет</option><option value="cam4k">4K на подвесе</option><option value="zoom">Зум 30×</option></select></div><div><label for="ir">Тепловизор</label><select id="ir"><option value="none">Нет</option><option value="ir640">640×512</option><option value="ir1280">1280×1024</option></select></div></div>
+   <h3>Оповещение и связь</h3>
+   <label class="ck"><input type="checkbox" id="speaker"> Мегафон (громкоговоритель)</label>
+   <label class="ck"><input type="checkbox" id="wifi"> Wi-Fi / LTE точка доступа</label>
+   <label class="ck"><input type="checkbox" id="light"> Прожектор</label>
+   <h3>Спасение и тушение</h3>
+   <div class="row2"><div><label for="rescue">Сброс комплекта</label><select id="rescue"><option value="none">Нет</option><option value="hook">Крюк-сбрасыватель</option><option value="kit2">2 жилета</option><option value="kit4">Аптечка + 4 жилета</option><option value="raft">Спасательный круг</option></select></div><div><label for="fire">Бак для тушения</label><select id="fire"><option value="none">Нет</option><option value="tank5">5 л</option><option value="tank15">15 л</option><option value="tank30">30 л</option></select></div></div>
+   <h3>Безопасность и прочее</h3>
+   <label class="ck"><input type="checkbox" id="parachute"> Аварийный парашют</label>
+   <label class="ck"><input type="checkbox" id="strobe"> Огни и стробы</label>
+   <label class="ck"><input type="checkbox" id="rid"> Remote ID</label>
+   <label class="ck"><input type="checkbox" id="rtk"> RTK (точная посадка на станцию)</label>
+   <label class="ck"><input type="checkbox" id="tether"> Привязной кабель (питание с земли)</label>
+  </div>
+  <div class="pane" id="p-fly" hidden>
+   <h3>Батарея</h3>
+   <div class="row3"><div><label for="S">Ячеек (S)</label><select id="S"></select></div><div><label for="Ah">Ёмкость, А·ч</label><input type="number" id="Ah" min="0.5" max="120" step="0.5"></div><div><label for="packs">Батарей</label><select id="packs"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div></div>
+   <div class="row2"><div><label for="cell">Тип</label><select id="cell"></select></div><div><label for="hot">Установка</label><select id="hot"><option value="0">Встроенные</option><option value="1">Быстросъёмные (горячая замена)</option></select></div></div>
+   <h3>Для расчёта задач</h3>
+   <div class="row3"><div><label for="lens">Объектив тепловизора, мм</label><select id="lens"></select></div><div><label for="dist">До очага/цели, км</label><input type="number" id="dist" min="0.2" max="20" step="0.1"></div><div><label for="vcruise">Скорость, м/с</label><input type="number" id="vcruise" min="4" max="25" step="1"></div></div>
+   <div class="row2"><div><label for="target">Нужное время полёта, мин</label><input type="number" id="target" min="5" max="180" step="1" value="40"></div><div class="btns" style="align-self:end"><button class="btn gold" id="solve">Подобрать батарею</button></div></div>
+   <div id="warns"></div>
+   <div id="res"></div>
+   <h3>Время полёта и груз</h3>
+   <canvas id="chart" width="560" height="180"></canvas>
+   <p class="note">Как падает время полёта, если добавлять груз. Красная линия: предел по тяге.</p>
+   <h3>Более мощные и дополнительные батареи</h3>
+   <p class="note">Сравнение вариантов: что даёт замена на ёмкую батарею или вторую-третью. Нажмите строку, чтобы применить.</p>
+   <div id="opts"></div>
+  </div>
+  <div class="pane" id="p-bom" hidden>
+   <div class="btns"><button class="btn gold" id="copyBom">Скопировать спецификацию</button></div>
+   <div id="bomT"></div>
+  </div>
+  <div class="pane" id="p-ar" hidden>
+   <p class="note">Задумки для Арены (Image Edit) по каждому узлу. Загрузите в Арену картинку дрона, выберите «редактирование по картинке» и вставьте задумку. Под каждой задумкой её перевод.</p>
+   <div id="arT"></div>
+  </div>
+  <div class="pane" id="p-prj" hidden>
+   <h3>Проект</h3>
+   <div class="btns"><button class="btn gold" id="png">Сохранить картинку 3D</button><button class="btn" id="save">Сохранить проект (файл)</button><button class="btn" id="loadB">Открыть проект</button><button class="btn" id="reset">Сбросить</button></div>
+   <input type="file" id="loadF" accept="application/json,.json" hidden>
+   <h3>В программу автоматической работы</h3>
+   <p class="note">Передаёт этот дрон в <a href="/nbn-zerkalo/flotilla/" style="color:var(--acc)">Flotilla</a>: там вы расставите пары и блоки дронов, станции зарядки и запустите расчёт дежурства.</p>
+   <div class="btns"><button class="btn gold" id="toFlot">Передать этот дрон во Flotilla</button></div>
+   <p class="note" id="fst"></p>
+   <p class="legal">Все расчёты (масса, тяга, время полёта, зона слышимости, дальность тепловизора) — концептуальная оценка для эскизного проекта, а не лётная сертификация. Полёты проводятся по правилам EASA и разрешениям местных властей: над людьми, за пределами прямой видимости, с огнём и водой нужны особые разрешения. Программа предназначена только для гражданских задач: поиск, спасение, тушение, охрана и осмотр. Оружие и опасные грузы не поддерживаются.</p>
+   <p class="legal">⚖️ Платные версии и подписки на наши программы мы не оформляем заказчикам из России и Беларуси: этого требуют санкции Европейского союза.</p>
+   <p class="legal">Идея: <a href="/nbn-zerkalo/dronum/shary">огнетушащие капсулы: дрон разбивает окно и тушит изнутри</a></p>
+   <p class="legal">📷 <a href="/nbn-zerkalo/dronum/galereya">Как это выглядит: картинки и видео дрона-спасателя и дрона-пожарного</a></p>
+   <p class="legal">Другие программы: <a href="/nbn-zerkalo/flotilla/">Flotilla</a> · <a href="/nbn-zerkalo/vehiculorum/">Vehiculorum</a> · <a href="/nbn-zerkalo/">все проекты Studio Factura</a></p>
+  </div>
+ </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {FRAMES,CELLT,MODS,LENS,DEFAULT,compute,bom,specText,batteryOptions,solveBattery} from './spec.js';
+import {makePrompts} from './prompts.js';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f0=n=>Math.round(n).toLocaleString('ru-RU'),f1=n=>(Math.round(n*10)/10).toLocaleString('ru-RU'),f2=n=>(Math.round(n*100)/100).toLocaleString('ru-RU');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+const PRESETS={
+ hobby:{n:'Любительский: камера 4K, 4 винта',c:{frame:'quad',wb:300,prop:7,S:4,Ah:3,packs:1,eo:'cam4k',ir:'none',speaker:0,wifi:0,light:0,rescue:'none',fire:'none',parachute:0,strobe:1,rid:1,rtk:0,tether:0,legs:'fixed',hot:0,color:'#e8ecef'}},
+ semi:{n:'Полупрофи: тепловизор + прожектор',c:{frame:'quad',wb:650,prop:13,S:6,Ah:10,packs:2,eo:'zoom',ir:'ir640',speaker:0,wifi:0,light:1,rescue:'none',fire:'none',parachute:1,strobe:1,rid:1,rtk:1,tether:0,legs:'fold',hot:1,color:'#222a33'}},
+ sar:{n:'Поиск людей: тепловизор, мегафон, сброс жилетов',c:{frame:'hex',wb:900,prop:17,S:12,Ah:16,packs:2,eo:'zoom',ir:'ir640',speaker:1,wifi:1,light:1,rescue:'kit2',fire:'none',parachute:1,strobe:1,rid:1,rtk:1,tether:0,legs:'fixed',hot:1,color:'#f06a1a'}},
+ sec:{n:'Охрана предприятия: док-станция, свет, оповещение, Wi-Fi',c:{frame:'quad',wb:700,prop:15,S:12,Ah:12,packs:1,eo:'zoom',ir:'ir640',speaker:1,wifi:1,light:1,rescue:'none',fire:'none',parachute:1,strobe:1,rid:1,rtk:1,tether:0,legs:'dock',hot:1,color:'#2d4a8a'}},
+ fire:{n:'Пожарный: бак 15 л, тепловизор',c:{frame:'octo',wb:1500,prop:30,S:12,Ah:22,packs:2,eo:'cam4k',ir:'ir640',speaker:0,wifi:0,light:1,rescue:'none',fire:'tank15',parachute:1,strobe:1,rid:1,rtk:1,tether:0,legs:'fold',hot:1,color:'#c4271e'}},
+ mesh:{n:'Связь: Wi-Fi/LTE ретранслятор на привязи',c:{frame:'quad',wb:700,prop:15,S:12,Ah:10,packs:1,eo:'cam4k',ir:'none',speaker:1,wifi:1,light:0,rescue:'none',fire:'none',parachute:0,strobe:1,rid:1,rtk:0,tether:1,legs:'fixed',hot:0,color:'#e9e6df'}}
+};
+let C={...DEFAULT};
+try{const s=JSON.parse(localStorage.getItem('dronum-cfg')||'null');if(s&&typeof s==='object'&&s.frame)C={...C,...s.cfg||s}}catch(e){}
+let imgs=[],R=null;
+const UI={spin:true,xray:false,drop:0,beam:false};
+
+/* ---------- сцена ---------- */
+const cv=$('cv'),wrap=$('wrap');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(36,1,0.02,200);
+const controls=new OrbitControls(camera,cv);controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=.2;controls.maxPolarAngle=Math.PI*.98;
+scene.add(new THREE.HemisphereLight(0xdfffe8,0x3a3328,1.25));
+const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(4,7,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-4;sun.shadow.camera.right=4;sun.shadow.camera.top=4;sun.shadow.camera.bottom=-4;scene.add(sun);
+const fill=new THREE.DirectionalLight(0x9fffc4,.8);fill.position.set(-5,3,-4);scene.add(fill);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(30,64).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x1b2c22,roughness:.95}));ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(30,60,0x3a5a47,0x25382d);grid.position.y=.002;grid.material.transparent=true;grid.material.opacity=.3;scene.add(grid);
+const drone=new THREE.Group();scene.add(drone);
+function resize(){const r=wrap.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/Math.max(r.height,1);camera.updateProjectionMatrix()}
+addEventListener('resize',resize);
+
+/* ---------- построение дрона ---------- */
+let M={},props=[],kit=null,beamG=null,shellMats=[],xrayG=null;
+const std=(c,r=.5,m=.3)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function mats(){
+ M.body=new THREE.MeshPhysicalMaterial({color:C.color,roughness:.35,metalness:.4,clearcoat:.6});
+ M.arm=std(C.armColor,.5,.4);M.dark=std(0x0b0c0e,.6,.3);M.steel=std(0x8a9096,.4,.85);M.rubber=std(0x151618,.9,0);
+ M.blade=std(0x16181b,.55,.1);M.disc=new THREE.MeshBasicMaterial({color:0xaab4bd,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false});
+ M.lens=new THREE.MeshStandardMaterial({color:0x1a2a44,roughness:.05,metalness:.9});M.ir=new THREE.MeshStandardMaterial({color:0x3a2a14,roughness:.1,metalness:.9,emissive:0x331a00});
+ M.orange=std(0xff7a1a,.5,.2);M.red=std(0xd4261f,.5,.2);M.yellow=std(0xf2c200,.5,.2);M.tank=new THREE.MeshPhysicalMaterial({color:0x4aa8ff,roughness:.1,transparent:true,opacity:.6});
+ M.batt=std(C.cell==='liion'?0x2f7a4a:0x2d4a7a,.5,.3);M.tray=std(0xf2c200,.6,.2);M.board=std(0x1f6b3a,.6,.3);
+ M.beam=new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide});
+ M.sound=new THREE.MeshBasicMaterial({color:0x8be08a,transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide});
+}
+const mesh=(g,m)=>{const x=new THREE.Mesh(g,m);x.castShadow=true;return x};
+function motorPositions(){
+ const n=FRAMES[C.frame].m,r=C.wb/2000,out=[];
+ if(C.frame==='x8'){for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;out.push({x:Math.cos(a)*r,z:Math.sin(a)*r,y:.04,a},{x:Math.cos(a)*r,z:Math.sin(a)*r,y:-.0,a})}}
+ else if(C.frame==='quad'){for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;out.push({x:Math.cos(a)*r,z:Math.sin(a)*r,y:.03,a})}}
+ else{for(let i=0;i<n;i++){const a=(i+.5)*2*Math.PI/n;out.push({x:Math.cos(a)*r,z:Math.sin(a)*r,y:.03,a})}}
+ return out;
+}
+function build(){
+ while(drone.children.length){const o=drone.children[0];drone.remove(o);o.traverse(n=>{if(n.geometry)n.geometry.dispose()})}
+ props=[];kit=null;beamG=null;
+ R=compute(C);mats();
+ const s=Math.pow(C.wb/450,.8);const bw=.06*Math.pow(C.wb/450,.7),bh=bw*.72;
+ const D=C.prop*.0254,pr=D/2;
+ const arms=new THREE.Group(),shell=new THREE.Group();
+ const bodyY=pr*0.0+.0;
+ // корпус
+ const body=C.body==='box'?mesh(new THREE.BoxGeometry(bw*2.2,bh,bw*1.5),M.body):mesh(new THREE.CylinderGeometry(bw,bw*1.05,bh,36),M.body);body.position.y=0;shell.add(body);
+ const top=C.body==='box'?mesh(new THREE.BoxGeometry(bw*1.7,bh*.5,bw*1.2),M.body):mesh(new THREE.CylinderGeometry(bw*.75,bw*.9,bh*.5,36),M.body);top.position.y=bh*.75;shell.add(top);
+ drone.add(shell);
+ // лучи, моторы, винты
+ const mp=motorPositions(),n=mp.length;
+ const seen=new Set();
+ mp.forEach(m=>{
+  const key=C.frame==='x8'?Math.round(m.a*100):Math.random();
+  if(!seen.has(key)){seen.add(key);const len=Math.hypot(m.x,m.z);const arm=mesh(new THREE.BoxGeometry(len,.014*s+.008,.022*s+.01),M.arm);arm.position.set(m.x/2,.0,m.z/2);arm.rotation.y=-Math.atan2(m.z,m.x);arms.add(arm)}
+  const mo=mesh(new THREE.CylinderGeometry(D*.085,D*.09,.045*s+.015,20),M.steel);mo.position.set(m.x,m.y+.01,m.z);arms.add(mo);
+  const bell=mesh(new THREE.CylinderGeometry(D*.07,D*.07,.012,20),M.dark);bell.position.set(m.x,m.y+.04,m.z);arms.add(bell);
+  const pg=new THREE.Group();pg.position.set(m.x,m.y+.052,m.z);
+  const nb=C.propStyle==='three'?3:2;
+  for(let b=0;b<nb;b++){const bl=mesh(new THREE.BoxGeometry(pr*.97,.003,D*.055),M.blade);bl.position.x=pr*.48;const bg=new THREE.Group();bg.add(bl);bg.rotation.y=b*2*Math.PI/nb;pg.add(bg)}
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(pr,40).rotateX(-Math.PI/2),M.disc);pg.add(disc);
+  pg.userData={dir:(props.length%2?1:-1)};props.push(pg);arms.add(pg);
+  // огни
+  if(C.strobe){const l=new THREE.Mesh(new THREE.SphereGeometry(.009*s+.004,10,8),new THREE.MeshBasicMaterial({color:m.x>0?(m.z>0?0x39ff7a:0xff2a2a):0xffffff}));l.position.set(m.x*1.0,m.y-.01,m.z);arms.add(l)}
+ });
+ drone.add(arms);
+ // батареи
+ const bl=bw*1.5,bws=bw*(C.packs===1?1.2:C.packs===2?.8:.55);
+ const batt=new THREE.Group();
+ for(let i=0;i<C.packs;i++){const z=(i-(C.packs-1)/2)*(bws+.006);const b=mesh(new THREE.BoxGeometry(bl*1.4,bh*.7,bws),M.batt);b.position.set(0,bh*1.3,z);batt.add(b);
+  if(C.hot){const h=mesh(new THREE.BoxGeometry(.012,bh*.25,bws*.6),M.tray);h.position.set(-bl*.75,bh*1.3,z);batt.add(h)}}
+ if(C.hot){[-1,1].forEach(sg=>{const r=mesh(new THREE.BoxGeometry(bl*1.5,.01,.008),M.tray);r.position.set(0,bh*.95,sg*(C.packs*(bws+.006)/2));batt.add(r)})}
+ drone.add(batt);
+ // парашют, GNSS, антенны
+ if(C.parachute){const p=mesh(new THREE.CylinderGeometry(.018*s+.008,.018*s+.008,.05*s+.025,18),M.red);p.position.set(-bw*.3,bh*1.9,0);drone.add(p)}
+ if(C.rtk||true){const g=mesh(new THREE.CylinderGeometry(.018,.018,.014,16),M.dark);g.position.set(bw*.4,bh*2.0,bws*.9);const pole=mesh(new THREE.CylinderGeometry(.003,.003,.05,6),M.dark);pole.position.set(bw*.4,bh*1.8,bws*.9);drone.add(pole,g)}
+ if(C.wifi){[-1,1].forEach(sg=>{const a=mesh(new THREE.CylinderGeometry(.004,.004,.14*s+.04,6),M.dark);a.position.set(-bw*1.1,bh*1.6+.05,sg*bw*.9);drone.add(a)});const pnl=mesh(new THREE.BoxGeometry(.012,.06*s+.02,.09*s+.03),M.dark);pnl.position.set(-bw*1.2,bh*1.1,0);drone.add(pnl)}
+ // шасси
+ const lg=new THREE.Group();const lh=Math.max(.06,pr*.5);
+ if(C.legs==='fixed'||C.legs==='fold'){[-1,1].forEach(sg=>{const sk=mesh(new THREE.CylinderGeometry(.007,.007,bw*3.4,10).rotateZ(Math.PI/2),M.rubber);sk.position.set(0,-bh/2-lh,sg*bw*1.1);lg.add(sk);[-1,1].forEach(e=>{const st=mesh(new THREE.CylinderGeometry(.006,.006,lh,8),M.dark);st.position.set(e*bw*1.2,-bh/2-lh/2,sg*bw*1.1);if(C.legs==='fold'){st.rotation.z=e*.25}lg.add(st)})})}
+ else{[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{const st=mesh(new THREE.CylinderGeometry(.007,.007,lh,8),M.dark);st.position.set(a*bw*1.1,-bh/2-lh/2,b*bw*1.1);lg.add(st);const pl=mesh(new THREE.BoxGeometry(.04,.006,.04),M.yellow);pl.position.set(a*bw*1.1,-bh/2-lh,b*bw*1.1);lg.add(pl)})}
+ drone.add(lg);
+ const floorY=-bh/2-lh-.004;drone.position.y=-floorY+.0;
+ // нагрузки под корпусом
+ const under=new THREE.Group();
+ if(C.eo!=='none'||C.ir!=='none'){
+  const g=new THREE.Group();g.position.set(bw*.95,-bh/2-.03,0);
+  const ball=mesh(new THREE.SphereGeometry(.035*s+.015,20,16),M.dark);g.add(ball);
+  if(C.eo!=='none'){const l=mesh(new THREE.CylinderGeometry(.018*s+.008,.018*s+.008,.03*s+.01,16).rotateZ(Math.PI/2),M.lens);l.position.set(.03*s+.015,0,C.ir!=='none'?.016*s+.008:0);g.add(l)}
+  if(C.ir!=='none'){const l=mesh(new THREE.CylinderGeometry(.016*s+.007,.016*s+.007,.034*s+.01,16).rotateZ(Math.PI/2),M.ir);l.position.set(.03*s+.015,0,C.eo!=='none'?-.016*s-.008:0);g.add(l)}
+  under.add(g);
+ }
+ if(C.light){const l=mesh(new THREE.CylinderGeometry(.03*s+.01,.016*s+.008,.04*s+.012,18).rotateZ(Math.PI/2),M.yellow);l.position.set(bw*1.15,-bh/2-.01,bw*.8);under.add(l)}
+ if(C.speaker){const h=mesh(new THREE.CylinderGeometry(.075*s+.02,.025*s+.01,.1*s+.03,22).rotateZ(-Math.PI/2),M.dark);h.position.set(-bw*.7-.04,-bh/2-.05,0);under.add(h)}
+ if(C.fire!=='none'){const L={tank5:5,tank15:15,tank30:30}[C.fire];const rr=Math.min(bw*1.3,.06*Math.cbrt(L)+.03),hh=L/1000/(Math.PI*rr*rr)*1.2;const t=mesh(new THREE.CylinderGeometry(rr,rr,Math.min(hh,.4),24),M.tank);t.position.set(0,-bh/2-Math.min(hh,.4)/2-.01,0);under.add(t);const nz=mesh(new THREE.CylinderGeometry(.008,.014,.06,10),M.dark);nz.position.set(0,-bh/2-Math.min(hh,.4)-.04,0);under.add(nz)}
+ if(C.rescue!=='none'){
+  const hk=mesh(new THREE.TorusGeometry(.012,.004,6,14),M.steel);hk.position.set(0,-bh/2-.02,C.fire!=='none'?bw*.9:0);under.add(hk);
+  if(C.rescue!=='hook'){kit=new THREE.Group();const k=C.rescue==='raft'?mesh(new THREE.TorusGeometry(.08,.025,10,24).rotateX(Math.PI/2),M.orange):mesh(new THREE.BoxGeometry(.12,.07,.09),C.rescue==='kit4'?M.red:M.orange);
+   kit.add(k);const rope=mesh(new THREE.CylinderGeometry(.002,.002,.1,5),M.dark);rope.position.y=.07;kit.add(rope);kit.position.set(0,-bh/2-.12,C.fire!=='none'?bw*.9:0);kit.userData.y0=kit.position.y;under.add(kit)}}
+ if(C.tether){const t=mesh(new THREE.CylinderGeometry(.003,.003,3,5),M.dark);t.position.set(0,-1.5,0);under.add(t)}
+ drone.add(under);
+ // внутренности
+ xrayG=new THREE.Group();
+ const fc=mesh(new THREE.BoxGeometry(bw*.9,.008,bw*.9),M.board);fc.position.y=-.005;xrayG.add(fc);
+ const pdb=mesh(new THREE.BoxGeometry(bw*1.3,.006,bw*1.3),std(0x6b1f1f));pdb.position.y=-.02;xrayG.add(pdb);
+ mp.forEach(m=>{const e=mesh(new THREE.BoxGeometry(.04*s+.01,.008,.016*s+.008),std(0x1d4a6b));e.position.set(m.x*.45,.016,m.z*.45);e.rotation.y=-Math.atan2(m.z,m.x);xrayG.add(e)});
+ drone.add(xrayG);
+ // луч света и звук
+ beamG=new THREE.Group();
+ if(C.light){const c=mesh(new THREE.ConeGeometry(.4,.9,28,1,true).translate(0,-.45,0).rotateZ(Math.PI/2*0),M.beam);c.position.set(bw*1.15,-bh/2-.01,bw*.8);c.castShadow=false;beamG.add(c)}
+ if(C.speaker){for(let i=1;i<=3;i++){const r=mesh(new THREE.TorusGeometry(.12*i,.004,6,36),M.sound);r.rotation.y=Math.PI/2;r.position.set(-bw*.7-.1-i*.1,-bh/2-.05-i*.03,0);r.castShadow=false;beamG.add(r)}}
+ drone.add(beamG);
+ drone.userData={bw,bh,pr,s};
+ applyView();uiOut();
+ try{localStorage.setItem('dronum-cfg',JSON.stringify({cfg:C,sum:summary()}))}catch(e){}
+}
+function summary(){return {t:R.t,tE:R.tE,mass:R.mass,Wh:R.Wh,vc:C.vcruise,twr:R.twr,wind:R.wind,payloadCap:R.payloadCap,tChg:R.tChg,pChg:R.pChg,fire:!!R.fire,L:R.fireWater,rescue:!!R.rescue,eo:C.eo,ir:C.ir,speaker:!!C.speaker,wifi:!!C.wifi,light:!!C.light,hot:C.hot,packs:C.packs,frame:C.frame,name:FRAMES[C.frame].n}}
+function applyView(){
+ const a=UI.xray;
+ M.body.transparent=a;M.body.opacity=a?.18:1;M.body.depthWrite=!a;
+ if(xrayG)xrayG.visible=a;
+ if(beamG)beamG.visible=UI.beam;
+ $('tSpin').classList.toggle('on',UI.spin);$('tXray').classList.toggle('on',a);$('tBeam').classList.toggle('on',UI.beam);$('tDrop').classList.toggle('on',UI.drop>0);
+}
+function setView(v){
+ const e=Math.max(.5,C.wb/1000)*1.9;const y=drone.position.y;
+ let p;
+ if(v==='front')p=V3(e,y+e*.2,.01);else if(v==='side')p=V3(.01,y+e*.2,e);else if(v==='top')p=V3(.01,e*1.3,.01);else if(v==='under')p=V3(e*.7,.05,e*.7);else p=V3(e*.8,y+e*.55,e*.85);
+ camera.position.copy(p);controls.target.set(0,y+.0,0);controls.update();
+}
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+$('tSpin').onclick=()=>{UI.spin=!UI.spin;applyView()};
+$('tXray').onclick=()=>{UI.xray=!UI.xray;applyView()};
+$('tBeam').onclick=()=>{UI.beam=!UI.beam;applyView()};
+$('tDrop').onclick=()=>{UI.drop=UI.drop>0?0:1;if(UI.drop&&!kit&&C.fire==='none'){}applyView()};
+
+/* ---------- интерфейс ---------- */
+const COLORS=['#e8ecef','#222a33','#f06a1a','#f2c200','#c4271e','#2d4a8a','#2f7a4a','#7a8793','#ffffff','#6b3f7a'];
+$('sw').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="цвет ${c}"></button>`).join('');
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.color=b.dataset.c;sync();build()};
+$('frame').innerHTML=Object.entries(FRAMES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+$('S').innerHTML=[3,4,6,8,10,12,14].map(v=>`<option value="${v}">${v}S</option>`).join('');
+$('cell').innerHTML=Object.entries(CELLT).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+$('lens').innerHTML=LENS.map(v=>`<option>${v}</option>`).join('');
+$('preset').innerHTML=Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+$('applyPreset').onclick=()=>{const p=PRESETS[$('preset').value];C={...DEFAULT,...p.c};sync();build();setView('three')};
+const NUM=['wb','prop','Ah','dist','vcruise'],SEL=['frame','body','propStyle','legs','eo','ir','rescue','fire','S','packs','cell','hot','lens'],CHK=['speaker','wifi','light','parachute','strobe','rid','rtk','tether'],COL=['color','armColor'];
+function sync(){
+ NUM.forEach(k=>$(k).value=C[k]);SEL.forEach(k=>$(k).value=String(C[k]));CHK.forEach(k=>$(k).checked=!!C[k]);COL.forEach(k=>$(k).value=C[k]);
+ document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===String(C.color).toLowerCase()));
+}
+NUM.forEach(k=>$(k).addEventListener('input',()=>{const v=+$(k).value;if(!isFinite(v)||v<=0)return;C[k]=v;build()}));
+SEL.forEach(k=>$(k).addEventListener('change',()=>{let v=$(k).value;if(['S','packs','hot','lens'].includes(k))v=+v;C[k]=v;
+ if(k==='frame'&&v==='hex'&&C.wb<500){C.wb=800;C.prop=15}if(k==='frame'&&v==='octo'&&C.wb<900){C.wb=1200;C.prop=22}
+ sync();build()}));
+CHK.forEach(k=>$(k).addEventListener('change',()=>{C[k]=$(k).checked?1:0;build()}));
+COL.forEach(k=>$(k).addEventListener('input',()=>{C[k]=$(k).value;sync();build()}));
+
+function uiOut(){
+ const r=R;
+ $('kpi').innerHTML=`<span>⏱ <b>${C.tether?'∞':f0(r.t)}</b> мин</span><span>⚖ <b>${f1(r.mass)}</b> кг</span><span>🔋 <b>${f0(r.Wh)}</b> Вт·ч</span><span>⬆ TWR <b>${f1(r.twr)}</b></span>`;
+ $('warns').innerHTML=r.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('');
+ let ex='';
+ if(r.ir)ex+=`<div>Тепловизор ${r.ir.res}, объектив ${C.lens} мм<b>человек: ${f0(r.ir.detect)} м (обнаружение), ${f0(r.ir.recog)} м (распознавание)</b></div>`;
+ if(r.sp)ex+=`<div>Мегафон 120 дБ<b>слышно на земле до ≈${f0(r.sp.ground(40))} м (с 40 м высоты)</b></div>`;
+ if(r.wf)ex+=`<div>Wi-Fi/LTE ретранслятор<b>радиус ≈${f0(r.wf.r24*1000)} м (2,4 ГГц) / ≈${f0(r.wf.r58*1000)} м (5,8)</b></div>`;
+ if(r.rescue)ex+=`<div>Спасательный сброс (${f1(r.rescueKit)} кг)<b>радиус доставки ≈${f1(r.rescue.radius)} км</b></div>`;
+ if(r.fire)ex+=`<div>Пожаротушение ${r.fireWater} л<b>≈${f0(r.fire.perHour)} л/ч при ${C.dist} км · один вылет ≈${f1(r.fire.tsort/60)} мин</b></div>`;
+ $('res').innerHTML=`<h3>Результат</h3><div class="kv">
+  <div>Масса со всем<b>${f2(r.mass)} кг</b></div><div>Без груза (после сброса)<b>${f2(r.emptyMass)} кг</b></div>
+  <div>Тяговооружённость<b>${f2(r.twr)} (пустой ${f2(r.twrEmpty)})</b></div><div>Макс. тяга всех моторов<b>${f1(r.Tk)} кг</b></div>
+  <div>Время полёта (висение)<b>${C.tether?'без ограничения':f1(r.t)+' мин'}</b></div><div>После сброса груза<b>${C.tether?'—':f1(r.tE)+' мин'}</b></div>
+  <div>Батарея<b>${f0(r.Wh)} Вт·ч · ${f1(r.battKg)} кг</b></div><div>Мощность при висении<b>${f0(r.Ph)} Вт</b></div>
+  <div>Дальность на ${r.vc} м/с<b>≈${f1(r.range)} км</b></div><div>Ветер, который держит<b>до ≈${f0(r.wind)} м/с</b></div>
+  <div>Груз сверх текущего (по тяге 2:1)<b>до ${f1(r.payloadCap)} кг</b></div><div>Заряд 0→80%<b>≈${f0(r.tChg)} мин · ${f1(r.pChg)} кВт</b></div>
+  <div>Категория ЕС (ориентир)<b>${esc(r.eu)}</b></div><div>Замена батареи<b>${C.hot?'≈20 с (горячая)':'≈2 мин (винты/крышка)'}</b></div>
+  ${ex}</div>`;
+ chart();
+ const opts=batteryOptions(C);
+ $('opts').innerHTML='<table><thead><tr><th>Вариант</th><th class="n">мин</th><th class="n">кг</th><th class="n">TWR</th></tr></thead><tbody>'+opts.map((o,i)=>`<tr data-i="${i}" style="cursor:pointer" class="${(o.packs===C.packs&&o.Ah===C.Ah&&o.ct===C.cell)?'sel':''}"><td>${esc(o.label)}<br><span style="color:var(--mut)">${f0(o.Wh)} Вт·ч, груз +${f1(o.cap)} кг</span></td><td class="n">${f1(o.t)}</td><td class="n">${f1(o.mass)}</td><td class="n" style="${o.ok?'':'color:#ff8a80'}">${f1(o.twr)}</td></tr>`).join('')+'</tbody></table>';
+ $('opts')._o=opts;
+ const rows=bom(r);let gname='',h='<table><tbody>';
+ rows.forEach(x=>{if(x.g!==gname){gname=x.g;h+=`<tr class="g"><td colspan="3">${esc(gname)}</td></tr>`}h+=`<tr><td><b>${esc(x.n)}</b><br><span style="color:var(--mut)">${esc(x.s)}${x.note?' · '+esc(x.note):''}</span></td><td class="n">${x.q>1?'×'+x.q:''}</td><td class="n">${x.kg!==''?x.kg+' кг':''}</td></tr>`});
+ h+=`<tr class="g"><td colspan="3">Масса по статьям</td></tr>`+r.items.map(x=>`<tr><td>${esc(x.n)}</td><td></td><td class="n">${f2(x.kg)} кг</td></tr>`).join('')+`<tr><td><b>Итого</b></td><td></td><td class="n"><b>${f2(r.mass)} кг</b></td></tr>`;
+ $('bomT').innerHTML=h+'</tbody></table>';$('bomT').dataset.txt=specText(r,rows);
+}
+$('opts').onclick=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const o=$('opts')._o[+tr.dataset.i];C.packs=o.packs;C.Ah=o.Ah;C.cell=o.ct;sync();build()};
+$('solve').onclick=()=>{const t=+$('target').value||40;const {Ah,r}=solveBattery({...C,tether:0},t);C.Ah=Ah;sync();build();$('warns').insertAdjacentHTML('afterbegin',`<p class="note" style="color:var(--acc)">Для ${t} мин нужна батарея ≈${Ah} А·ч (всего ${f0(r.Wh)} Вт·ч, масса дрона ${f1(r.mass)} кг, тяговооружённость ${f2(r.twr)}).</p>`)};
+function chart(){
+ const cvs=$('chart'),x=cvs.getContext('2d'),W=cvs.width,H=cvs.height;x.clearRect(0,0,W,H);
+ const cap=Math.max(.5,R.payloadCap),pts=[];
+ for(let i=0;i<=24;i++){const p=cap*1.15*i/24;const r=compute({...C,extra:p});pts.push([p,r.t,r.twr])}
+ const tmax=Math.max(...pts.map(p=>p[1]),1),pm=cap*1.15;
+ x.strokeStyle='#2a3a31';x.lineWidth=1;x.fillStyle='#9fb0a5';x.font='11px system-ui';
+ for(let i=0;i<=4;i++){const yy=10+(H-30)*i/4;x.beginPath();x.moveTo(34,yy);x.lineTo(W-6,yy);x.stroke();x.fillText(f0(tmax*(1-i/4)),4,yy+4)}
+ x.beginPath();x.strokeStyle='#8be08a';x.lineWidth=2.5;
+ pts.forEach((p,i)=>{const px=34+(W-40)*p[0]/pm,py=10+(H-30)*(1-p[1]/tmax);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+ const lim=pts.find(p=>p[2]<2);if(lim){const px=34+(W-40)*lim[0]/pm;x.strokeStyle='#ff6a5a';x.lineWidth=2;x.beginPath();x.moveTo(px,6);x.lineTo(px,H-20);x.stroke()}
+ x.fillStyle='#9fb0a5';x.fillText('груз, кг: 0',34,H-4);x.fillText(f1(pm),W-30,H-4);x.fillText('мин',4,8);
+}
+$('copyBom').onclick=async()=>{const t=$('bomT').dataset.txt||'';try{await navigator.clipboard.writeText(t);$('copyBom').textContent='Скопировано ✓'}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('copyBom').textContent='Скопировано ✓'}catch(_){}ta.remove()}setTimeout(()=>$('copyBom').textContent='Скопировать спецификацию',1600)};
+
+/* ---------- Арена ---------- */
+function renderArena(){
+ const G=makePrompts(C);let h='';
+ G.forEach((gr,gi)=>{h+=`<details class="sec"${gi===0?' open':''}><summary>${esc(gr.title)}<span>${gr.items.length} задумок · ${esc(gr.note)}</span></summary>`;
+  gr.items.forEach((it,i)=>{h+=`<div class="vc"><div class="vh"><span class="vn">${i+1}</span><span class="vt">${esc(it.t)}</span><button class="vb" type="button">Копировать</button></div><div class="vp">${esc(it.en)}</div><p class="vru">${esc(it.ru)}</p></div>`});h+='</details>'});
+ $('arT').innerHTML=h;
+}
+$('arT').onclick=async e=>{const b=e.target.closest('.vb');if(!b)return;const t=b.closest('.vc').querySelector('.vp').textContent;
+ try{await navigator.clipboard.writeText(t)}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(__){}ta.remove()}
+ b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Копировать',1500)};
+
+/* ---------- картинки и распознавание ---------- */
+const pick=$('pick'),px=pick.getContext('2d',{willReadFrequently:true});
+function fileToImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>res({im,u});im.onerror=rej;im.src=u})}
+function shrink(im,max){const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
+$('files').onchange=async e=>{
+ const fs=[...e.target.files].filter(f=>/^image\/(png|jpeg|webp)$/.test(f.type)).slice(0,4);imgs=[];
+ for(const f of fs){try{const {im,u}=await fileToImg(f);const c=shrink(im,1024);imgs.push({url:u,im,data:c.toDataURL('image/jpeg',.85).split(',')[1],mt:'image/jpeg'})}catch(_){}}
+ $('th').innerHTML=imgs.map((x,i)=>`<img src="${x.url}" data-i="${i}" alt="картинка ${i+1}" class="${i?'':'on'}">`).join('');
+ if(imgs.length)showPick(0);else{pick.hidden=true;$('pickNote').hidden=true}
+};
+$('th').onclick=e=>{const i=e.target.closest('img');if(!i)return;document.querySelectorAll('#th img').forEach(x=>x.classList.toggle('on',x===i));showPick(+i.dataset.i)};
+function showPick(i){const c=shrink(imgs[i].im,520);pick.width=c.width;pick.height=c.height;px.drawImage(c,0,0);pick.hidden=false;$('pickNote').hidden=false}
+pick.onclick=e=>{const r=pick.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)*pick.width/r.width),y=Math.floor((e.clientY-r.top)*pick.height/r.height);
+ const d=px.getImageData(Math.max(0,x-3),Math.max(0,y-3),7,7).data;let a=0,b=0,c=0,n=0;for(let i=0;i<d.length;i+=4){a+=d[i];b+=d[i+1];c+=d[i+2];n++}
+ C.color='#'+[a,b,c].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('');sync();build()};
+const HEX=/^#[0-9a-f]{6}$/i;
+function applySpec(s){
+ const n={};const oneOf=(k,l)=>{if(l.includes(s[k]))n[k]=s[k]};
+ oneOf('frame',Object.keys(FRAMES));oneOf('body',['round','box']);oneOf('propStyle',['two','three']);oneOf('legs',['fixed','fold','dock']);oneOf('eo',['none','cam4k','zoom']);oneOf('ir',['none','ir640','ir1280']);oneOf('rescue',['none','hook','kit2','kit4','raft']);oneOf('fire',['none','tank5','tank15','tank30']);
+ ['color','armColor'].forEach(k=>{if(typeof s[k]==='string'&&HEX.test(s[k]))n[k]=s[k]});
+ ['speaker','wifi','light','tether','parachute','strobe'].forEach(k=>{if(typeof s[k]==='boolean')n[k]=s[k]?1:0});
+ if(isFinite(+s.wb))n.wb=clamp(Math.round(+s.wb),150,2200);if(isFinite(+s.prop))n.prop=clamp(Math.round(+s.prop),5,36);
+ if([1,2,3].includes(+s.packs))n.packs=+s.packs;if([3,4,6,8,10,12,14].includes(+s.S))n.S=+s.S;if(isFinite(+s.Ah))n.Ah=clamp(+s.Ah,.5,120);
+ Object.assign(C,n);sync();build();setView('three');
+}
+$('analyze').onclick=async()=>{
+ if(!imgs.length){$('ast').textContent='Сначала загрузите картинки.';return}
+ $('ast').textContent='Разбираю картинки… обычно 10–30 секунд.';$('analyze').disabled=true;
+ try{
+  const r=await fetch('/api/dronum',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({images:imgs.map(x=>({data:x.data,mediaType:x.mt})),hint:$('hint').value})});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===451){$('ast').textContent=d.error||'Эта функция недоступна в вашем регионе.';return}
+  if(!r.ok||!d.spec){$('ast').textContent=d.text||'Не получилось распознать. Попробуйте ещё раз.';return}
+  applySpec(d.spec);$('ast').textContent='Готово: дрон собран по вашим картинкам. Дальше меняйте всё на вкладках «Дизайн» и «Полёт».';
+  $('anotes').innerHTML=d.spec.notes?`<p class="note"><b>Что я увидела и что предположила:</b> ${esc(String(d.spec.notes).slice(0,500))}</p>`:'';
+ }catch(e){$('ast').textContent='Нет связи. Попробуйте ещё раз.'}finally{$('analyze').disabled=false}
+};
+let pollT=null,ghost=null;
+const tsay=(t,err)=>{const e=$('tst');e.textContent=t;e.style.color=err?'var(--bad)':'var(--mut)'};
+$('tripo').onclick=async()=>{
+ const inp=$('files').files[0];if(!inp){tsay('Сначала загрузите картинку.',1);return}
+ if(inp.size>10*1024*1024){tsay('Картинка больше 10 МБ, уменьшите её.',1);return}
+ tsay('Отправляю картинку…');
+ try{const fd=new FormData();fd.append('image',inp);let tk='';try{tk=localStorage.getItem('sf-tripo-key')||''}catch(_){}
+  const r=await fetch('/api/tripo',{method:'POST',body:fd,headers:tk?{'x-user-tripo':tk}:{}});const d=await r.json();
+  if(!r.ok||!d.task)throw new Error(d.error==='limit'?'Сегодня бесплатные модели закончились. Попробуйте завтра.':d.error==='off'?'Генератор 3D ещё подключается. Загляните чуть позже.':'Не получилось. Попробуйте ещё раз.');
+  tsay('Строю объём… обычно 1–3 минуты.');poll(d.task,Date.now());
+ }catch(err){tsay(err.message||'Не получилось.',1)}
+};
+async function poll(id,t0){clearTimeout(pollT);
+ try{const r=await fetch('/api/tripo?task='+encodeURIComponent(id));const d=await r.json();if(!r.ok)throw new Error('Связь с генератором прервалась.');
+  if(d.status==='success'&&d.glb){loadGlb(d.glb);return}
+  if(/failed|cancelled|banned|expired|unknown/.test(d.status||''))throw new Error('Эта картинка не превратилась в 3D. Попробуйте другую: один дрон на простом фоне.');
+  if(Date.now()-t0>8*60e3)throw new Error('Слишком долго. Попробуйте позже.');
+  tsay('Строю объём… '+Math.max(6,Math.min(99,d.progress||0))+'%');pollT=setTimeout(()=>poll(id,t0),3500);
+ }catch(err){tsay(err.message,1)}}
+function loadGlb(url){new GLTFLoader().load(url.startsWith('http')?'/api/tripo?glb='+encodeURIComponent(url):url,g=>{
+ if(ghost)scene.remove(ghost);ghost=g.scene;ghost.updateMatrixWorld(true);let b=new THREE.Box3().setFromObject(ghost),sz=b.getSize(new THREE.Vector3());
+ const k=(C.wb/1000*1.3)/Math.max(sz.x,sz.z);ghost.scale.setScalar(k);ghost.updateMatrixWorld(true);b=new THREE.Box3().setFromObject(ghost);const c=b.getCenter(new THREE.Vector3());
+ ghost.position.set(-c.x,-b.min.y+.4,-c.z+C.wb/1000+.8);scene.add(ghost);$('tripoOff').hidden=false;tsay('Готово: модель стоит рядом, вид «3/4».');
+ },undefined,()=>tsay('Не получилось открыть модель.',1))}
+$('tripoOff').onclick=()=>{if(ghost){scene.remove(ghost);ghost=null}$('tripoOff').hidden=true};
+
+/* ---------- проект ---------- */
+$('png').onclick=()=>{renderer.render(scene,camera);const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='dronum.png';a.click()};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:'application/json'}));a.download='dronum-project.json';a.click()};
+$('loadB').onclick=()=>$('loadF').click();
+$('loadF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j&&j.frame){C={...DEFAULT,...j};sync();build()}}catch(_){alert('Не получилось открыть файл проекта.')}};
+$('reset').onclick=()=>{C={...DEFAULT};sync();build();setView('three')};
+$('toFlot').onclick=()=>{try{localStorage.setItem('dronum-cfg',JSON.stringify({cfg:C,sum:summary(),sent:Date.now()}));$('fst').innerHTML='Дрон передан. <a href="/nbn-zerkalo/flotilla/" style="color:var(--acc)">Открыть Flotilla</a>'}catch(e){$('fst').textContent='Не получилось сохранить: разрешите хранение в браузере.'}};
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ ['img','des','fly','bom','ar','prj'].forEach(t=>$('p-'+t).hidden=t!==b.dataset.t);
+ if(b.dataset.t==='ar')renderArena();if(b.dataset.t==='fly')chart();
+});
+
+/* ---------- старт ---------- */
+resize();sync();build();setView('three');
+window.__d={C,get R(){return R},build,setView,UI,applyView,camera,controls,scene,renderer,applySpec,PRESETS};
+let last=performance.now();
+(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
+ if(UI.spin)props.forEach(p=>{p.rotation.y+=p.userData.dir*dt*40});
+ if(kit){const tgt=UI.drop>0?-2.2:0;const y=kit.userData.y0;const cur=kit.position.y-y;kit.position.y=y+cur+(tgt-cur)*Math.min(1,dt*(UI.drop>0?2.5:4));if(UI.drop>0&&kit.position.y<y-1.8)kit.visible=false;else kit.visible=true}
+ controls.update();renderer.render(scene,camera)})(last);
+</script>
+<section class="card" id="galereya" style="max-width:1000px;margin:18px auto;padding:0 14px"><h2>🖼 Галерея (3)</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px"><a href="/nbn-zerkalo/img/gal/dron/dron-01.webp"><img src="/nbn-zerkalo/img/gal/dron/dron-01.webp" loading="lazy" alt="Дроны" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/dron/dron-03.webp"><img src="/nbn-zerkalo/img/gal/dron/dron-03.webp" loading="lazy" alt="Дроны" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/dron/dron-05.webp"><img src="/nbn-zerkalo/img/gal/dron/dron-05.webp" loading="lazy" alt="Дроны" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a></div><p style="margin:14px 0 0"><a id="k-spasatelyam" href="/nbn-zerkalo/flotilla/" style="display:inline-block;background:#7be07b;color:#0d1a12;font-weight:800;border-radius:999px;padding:12px 20px;text-decoration:none">Дрон спасателей: дежурство парами и блоками →</a></p></section><script>(function(){var g=document.getElementById("galereya");if(!g)return;g.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out";var i=document.createElement("img");i.src=a.href;i.style.cssText="max-width:96vw;max-height:96vh";o.appendChild(i);o.onclick=function(){o.remove()};document.body.appendChild(o)})})();</script><script src="/nbn-zerkalo/sf-ai-note.js?v=2" defer></script><script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script></body>
+</html>

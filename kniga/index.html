@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Раскладная книга — Studio Factura</title>
+<meta name="description" content="Раскладная книга Studio Factura: Шурик и Ляля в бумажном диораме. Нажимай на предметы — они оживают, страницы переворачиваются.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0e1a17;--ink:#f4efe2;--muted:#a9b8ae;--gold:#f6cf63;--paper:#efe3c4;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#1f3a31,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.5 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding-block:12px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center}
+h1{margin:6px 0 0;font:800 clamp(1.9rem,6vw,3rem)/1.05 var(--f-d);color:var(--gold);text-wrap:balance}
+header p{margin:8px auto 0;max-width:60ch;color:var(--muted)}
+.stage{position:relative;aspect-ratio:16/10;width:100%;perspective:1500px;border-radius:22px;overflow:hidden;background:radial-gradient(90% 90% at 50% 20%,#25483c,#0f1e1a);border:1px solid #2c4a3f;touch-action:manipulation}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.base{position:absolute;left:4%;width:92%;bottom:3%;height:46%;transform:rotateX(62deg);transform-origin:50% 100%;background:linear-gradient(90deg,#e9dcb8 0 49.6%,#b9a77c 49.6% 50.4%,#f1e6c6 50.4%);border-radius:10px;box-shadow:0 30px 40px #0008,0 0 0 6px #6b3f2a,0 0 0 9px #4a2a1c}
+.pop{position:absolute;left:5%;width:90%;bottom:15%;height:80%;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .5s;filter:drop-shadow(0 14px 10px #0006)}
+.pop svg{width:100%;height:100%;display:block;overflow:visible}
+.pop.out{transform:rotateX(-82deg);opacity:0}
+.pop.pre{transform:rotateX(82deg);opacity:0;transition:none}
+.hint{position:absolute;left:12px;bottom:10px;font-size:.85rem;background:#0009;border-radius:999px;padding:4px 12px;color:var(--gold);font-weight:800;pointer-events:none;z-index:3}
+.card{border:1px solid #2c4a3f;border-radius:18px;background:#13261f;padding:16px 18px;display:grid;gap:6px}
+.card h2{margin:0;font:800 1.45rem/1.2 var(--f-d);color:var(--gold)}
+.card .place{color:var(--muted);font-size:.9rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.card p{margin:0;font-size:1.08rem}
+.nav{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.nav button{border:0;border-radius:999px;background:var(--gold);color:#2b2208;font:800 1rem var(--f-b);padding:12px 22px;min-height:48px;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:#3a5a4e}.dots i.on{background:var(--gold)}
+/* animations */
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 1.4s linear 3}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob .5s ease-in-out 4}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:sw .35s ease-in-out 8}
+@keyframes sw{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.sail{animation:sl 3.5s ease-in-out 1}
+@keyframes sl{0%{transform:translateX(0)}50%{transform:translateX(-170px)}100%{transform:translateX(0)}}
+.beam{transform-box:fill-box;transform-origin:0 50%;animation:bm 2.6s ease-in-out 1}
+@keyframes bm{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}70%{transform:rotate(12deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl .5s ease-in-out 3}
+@keyframes pl{50%{transform:scale(1.25)}}
+.rise{transition:transform 1.4s ease}
+.pop g[data-t]{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.spin,.bob,.swing,.sail,.beam,.pulse{animation-duration:.01s}.pop{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/nbn-zerkalo/">← На главную</a><a href="/nbn-zerkalo/proekty/">Проекты</a></div>
+  <header>
+    <h1>Раскладная книга</h1>
+    <p>Бумажные сказки Studio Factura. Нажимай на предметы и героев — они оживают. Страница открывается, как в настоящей книге.</p>
+  </header>
+  <div class="stage" id="stage">
+    <div class="tilt" id="tilt"><div class="base"></div><div class="pop" id="pop"></div></div>
+    <div class="hint" id="hint">Нажми на предмет</div>
+  </div>
+  <div class="card"><div class="place" id="place"></div><h2 id="title"></h2><p id="text"></p></div>
+  <div class="nav"><button id="prev">← Назад</button><div class="dots" id="dots"></div><button id="next">Дальше →</button></div>
+</div>
+<script>
+(function(){
+var P={ink:"#3b2a1e"};
+/* paper pieces */
+function tri(a,b,c,f){return '<polygon points="'+a+' '+b+' '+c+'" fill="'+f+'"/>'}
+function pine(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-5" y="-6" width="10" height="22" fill="#6b4630"/>'+tri('-34,-4','0,-62','0,-4','#2f6b4f')+tri('0,-4','0,-62','34,-4','#24563f')+tri('-26,-34','0,-92','0,-34','#3a7d5c')+tri('0,-34','0,-92','26,-34','#2c6a4b')+'</g>'}
+function sun(x,y,id){return '<g data-t="sun" id="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="34" fill="#f6b73c"/><circle cx="'+x+'" cy="'+y+'" r="24" fill="#ffd25e"/></g>'}
+function hill(f1,f2,y){return '<path d="M-40 '+(y+120)+' L90 '+(y+10)+' L230 '+(y+70)+' L380 '+y+' L560 '+(y+80)+' L720 '+(y+20)+' L860 '+(y+90)+' L860 520 L-40 520Z" fill="'+f1+'"/><path d="M380 '+y+' L560 '+(y+80)+' L440 520 L380 520Z" fill="'+f2+'" opacity=".5"/>'}
+/* knight Shurik */
+function shurik(x,y,id){return '<g data-t="shurik" id="'+id+'" transform="translate('+x+' '+y+')"><g class="who"><rect x="-17" y="-50" width="34" height="48" rx="6" fill="#8f9aa6"/><rect x="-17" y="-50" width="17" height="48" rx="6" fill="#a8b3be"/><rect x="-16" y="-4" width="12" height="18" fill="#5c6670"/><rect x="4" y="-4" width="12" height="18" fill="#4b545d"/><rect x="-24" y="-46" width="10" height="30" rx="5" fill="#7b8691"/><rect x="14" y="-46" width="10" height="30" rx="5" fill="#68727c"/><circle cx="0" cy="-66" r="21" fill="#a8b3be"/><path d="M0 -87 A21 21 0 0 1 21 -66 L0 -66Z" fill="#8f9aa6"/><rect x="-14" y="-72" width="28" height="7" rx="3" fill="#2a2f35"/><path d="M-2 -88 Q-24 -112 -8 -96 Q6 -122 8 -88Z" fill="#cf3a34"/><path d="M-12 -34 L0 -22 L12 -34" fill="none" stroke="#f6cf63" stroke-width="3"/></g></g>'}
+/* queen Lyalya */
+function lyalya(x,y,id){return '<g data-t="lyalya" id="'+id+'" transform="translate('+x+' '+y+')"><g class="who"><path d="M-12 -46 L12 -46 L30 14 L-30 14Z" fill="#e0707f"/><path d="M0 -46 L12 -46 L30 14 L0 14Z" fill="#c95667"/><rect x="-10" y="-52" width="20" height="10" rx="4" fill="#f6cf63"/><circle cx="0" cy="-66" r="17" fill="#f3c9a0"/><path d="M-19 -66 Q-20 -90 0 -88 Q20 -90 19 -66 Q22 -40 12 -34 L12 -60 L-12 -60 L-12 -34 Q-22 -40 -19 -66Z" fill="#7a4a2a"/><path d="M-12 -86 L-8 -98 L-3 -88 L0 -100 L3 -88 L8 -98 L12 -86Z" fill="#f6cf63"/><circle cx="-6" cy="-65" r="2" fill="#3b2a1e"/><circle cx="6" cy="-65" r="2" fill="#3b2a1e"/><path d="M-4 -58 Q0 -55 4 -58" fill="none" stroke="#b5483f" stroke-width="2"/></g></g>'}
+/* scenes */
+var S=[
+{place:"Долина ветров",title:"Мельница, которая пишет письма",text:"Шурик и Ляля пришли на старую мельницу. Мельник говорит: «Крутани крыло — и мука превратится в письма людям». Нажми на крыло, на солнце и на героев.",
+ svg:function(){return '<svg viewBox="0 0 800 500">'+hill('#9cc16a','#6f9a49',270)+sun(120,90,'sun')+'<g transform="translate(560 300)"><polygon points="-70,0 70,0 46,-180 -46,-180" fill="#d9b072"/><polygon points="0,0 70,0 46,-180 0,-180" fill="#b8905a"/><polygon points="-56,-180 56,-180 0,-250" fill="#b5483f"/><polygon points="0,-180 56,-180 0,-250" fill="#913a33"/><rect x="-16" y="-60" width="32" height="60" rx="4" fill="#6b4630"/><g data-t="mill"><g class="spin" id="blades" transform="translate(0 -200)"><rect x="-8" y="-110" width="16" height="220" fill="#8b5a36"/><rect x="-110" y="-8" width="220" height="16" fill="#8b5a36"/><polygon points="-6,-108 -44,-108 -44,-40 -6,-40" fill="#f2e8cf"/><polygon points="108,-6 108,-44 40,-44 40,-6" fill="#f2e8cf"/><polygon points="6,108 44,108 44,40 6,40" fill="#e3d6b4"/><polygon points="-108,6 -108,44 -40,44 -40,6" fill="#e3d6b4"/><circle r="12" fill="#3b2a1e"/></g></g></g>'+pine(70,400,1.1)+pine(740,420,.9)+pine(360,420,.7)+'<g transform="translate(250 430)">'+shurik(0,0,'a1').replace('translate(0 0)','translate(0 0)')+'</g>'+lyalya(340,445,'a2')+'</svg>'},
+ hint:"Нажми на крыло мельницы",
+ act:{mill:function(r){var b=r.querySelector('#blades');b.classList.remove('spin');void b.getBoundingClientRect();b.classList.add('spin');say('Крыло закрутилось! Из мешка летят письма — их получат те, кто ждёт добрых слов.')},
+  sun:function(r){var s=r.querySelector('#sun');s.style.transform='translate(60px,-14px)';s.style.transition='transform 1.6s';say('Солнце поднялось выше — стало совсем тепло.')},
+  shurik:function(r){bob(r,'#a1');say('Шурик: «Я рядом, ничего не бойся!»')},
+  lyalya:function(r){bob(r,'#a2');say('Ляля: «Давай поможем всем, кому сегодня грустно».')}}},
+{place:"Мыс Чайки",title:"Последний свет",text:"Ночь. Маяк погас, а в море лодка с рыбаками. Нажми на медную лампу — маяк даст свет. Нажми на лодку — она поплывёт к берегу.",
+ svg:function(){return '<svg viewBox="0 0 800 500"><rect x="-40" y="-40" width="880" height="560" fill="none"/>'+'<path d="M-40 330 L120 300 L300 340 L500 310 L700 345 L860 320 L860 520 L-40 520Z" fill="#3f7f92"/><path d="M-40 400 L200 380 L420 410 L620 385 L860 405 L860 520 L-40 520Z" fill="#35707f"/><path d="M430 520 L520 330 L760 350 L860 520Z" fill="#7d8b8f"/><path d="M520 330 L760 350 L690 520 L600 520Z" fill="#6c797d"/><g data-t="moon"><circle cx="140" cy="80" r="30" fill="#f6e6a0"/><circle cx="154" cy="72" r="26" fill="#25483c"/></g><g fill="#f6e6a0"><circle cx="260" cy="60" r="3"/><circle cx="340" cy="110" r="2.5"/><circle cx="60" cy="150" r="2.5"/><circle cx="420" cy="40" r="3"/></g>'+'<g transform="translate(610 340)"><polygon points="-52,0 52,0 34,-60 -34,-60" fill="#d94a3f"/><polygon points="-34,-60 34,-60 22,-120 -22,-120" fill="#f2e8cf"/><polygon points="-22,-120 22,-120 14,-175 -14,-175" fill="#d94a3f"/><polygon points="0,0 52,0 34,-60 0,-60" fill="#b73a31" opacity=".7"/><polygon points="-26,-175 26,-175 0,-215" fill="#3b2a1e"/><g data-t="lamp"><rect x="-16" y="-198" width="32" height="26" rx="4" fill="#f6cf63" id="lamp" opacity=".55"/><g id="beam" style="opacity:0"><polygon points="0,-185 -420,-250 -420,-120" fill="#fff2a8" opacity=".55"/></g></g></g>'+'<g data-t="boat"><g class="sailg" id="boat" transform="translate(300 395)"><polygon points="-60,0 60,0 44,24 -44,24" fill="#b5483f"/><rect x="-3" y="-90" width="6" height="90" fill="#6b4630"/><polygon points="3,-86 56,-6 3,-6" fill="#f2e8cf"/><polygon points="-3,-70 -40,-6 -3,-6" fill="#e3d6b4"/></g></g>'+pine(440,430,.8)+pine(80,420,.9)+shurik(200,450,'b1')+lyalya(285,462,'b2')+'</svg>'},
+ hint:"Нажми на лампу маяка или на лодку",
+ act:{lamp:function(r){var l=r.querySelector('#lamp');l.setAttribute('opacity','1');var b=r.querySelector('#beam');b.style.opacity='1';b.classList.remove('beam');void b.getBoundingClientRect();b.classList.add('beam');say('Маяк загорелся! Луч пробежал по волнам — рыбаки увидели берег.')},
+  boat:function(r){var b=r.querySelector('#boat');b.style.transition='transform 3s ease-in-out';b.style.transform='translate(470px,395px)';setTimeout(function(){b.style.transform='translate(300px,395px)'},3200);say('Лодка плывёт к берегу — вернётся с рыбаками на рассвете.')},
+  moon:function(r){say('Луна смотрит сверху и ничего не говорит — она хранит тайну моря.')},
+  shurik:function(r){bob(r,'#b1');say('Шурик машет лодке: «Мы здесь, держите на свет!»')},
+  lyalya:function(r){bob(r,'#b2');say('Ляля: «Свет маяка — это когда кто-то ждёт тебя дома».')}}},
+{place:"Фонарная долина",title:"Ворота с колокольчиком",text:"У ворот долины висит колокольчик. Кто позвонит — тому откроется следующая сказка. Нажми на колокол, потом на ворота.",
+ svg:function(){return '<svg viewBox="0 0 800 500">'+hill('#a8c870','#7fa653',280)+sun(660,90,'sun')+'<g transform="translate(400 330)"><polygon points="-150,0 150,0 150,-140 -150,-140" fill="#c9965c"/><polygon points="0,0 150,0 150,-140 0,-140" fill="#a97b46"/><polygon points="-180,-140 180,-140 0,-240" fill="#d94a3f"/><polygon points="0,-140 180,-140 0,-240" fill="#b73a31"/><g data-t="gate"><rect x="-56" y="-100" width="112" height="100" rx="6" fill="#5b3a27" id="gate"/><rect x="-56" y="-100" width="56" height="100" rx="6" fill="#6f4730"/><circle cx="-14" cy="-50" r="5" fill="#f6cf63"/></g><g data-t="bell"><g id="bell" transform="translate(0 -125)"><rect x="-2" y="-14" width="4" height="14" fill="#3b2a1e"/><path d="M-20 22 Q-20 -6 0 -6 Q20 -6 20 22Z" fill="#f6cf63"/><path d="M0 -6 Q20 -6 20 22 L0 22Z" fill="#d9a93a"/><circle cx="0" cy="26" r="5" fill="#8b5a36"/></g></g></g>'+pine(90,420,1.1)+pine(730,430,1)+pine(210,440,.7)+'<g id="stars" style="opacity:0" fill="#f6cf63"><polygon points="300,150 306,168 324,168 310,178 316,196 300,185 284,196 290,178 276,168 294,168"/><polygon points="500,130 505,145 520,145 508,154 513,169 500,160 487,169 492,154 480,145 495,145"/></g>'+shurik(200,450,'c1')+lyalya(600,455,'c2')+'</svg>'},
+ hint:"Нажми на колокольчик",
+ act:{bell:function(r){var b=r.querySelector('#bell');b.classList.remove('swing');void b.getBoundingClientRect();b.classList.add('swing');r.querySelector('#stars').style.opacity='1';say('Дзынь! Над долиной засветились звёзды — колокольчик услышали далеко.')},
+  gate:function(r){var g=r.querySelector('#gate');g.setAttribute('fill','#f6cf63');setTimeout(function(){g.setAttribute('fill','#5b3a27')},900);say('Ворота скрипнули: «Ещё одна сказка скоро откроется. Заходи в гости завтра!»')},
+  sun:function(r){var s=r.querySelector('#sun');s.classList.add('pulse');say('Солнце подмигнуло.')},
+  shurik:function(r){bob(r,'#c1');say('Шурик: «Книга только начинается!»')},
+  lyalya:function(r){bob(r,'#c2');say('Ляля: «Какую сказку нарисуем следующей — подскажи нам».')}}}
+];
+var i=0,pop=document.getElementById('pop'),base=0,busy=false;
+function $(id){return document.getElementById(id)}
+function say(t){$('text').textContent=t}
+function bob(r,sel){var e=r.querySelector(sel+' .who');if(!e)return;e.classList.remove('bob');void e.getBoundingClientRect();e.classList.add('bob')}
+function paint(){var s=S[i];pop.innerHTML=s.svg();$('place').textContent=s.place;$('title').textContent=s.title;$('text').textContent=s.text;$('hint').textContent=s.hint;
+ $('prev').disabled=i===0;$('next').disabled=i===S.length-1;
+ $('dots').innerHTML=S.map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>'}).join('');
+ pop.querySelectorAll('g[data-t]').forEach(function(g){g.addEventListener('click',function(e){e.stopPropagation();var f=s.act[g.getAttribute('data-t')];if(f)f(pop)})})}
+function go(d){if(busy)return;var n=i+d;if(n<0||n>=S.length)return;busy=true;pop.classList.add('out');setTimeout(function(){i=n;pop.classList.remove('out');pop.classList.add('pre');paint();void pop.offsetWidth;pop.classList.remove('pre');setTimeout(function(){busy=false},700)},550)}
+$('prev').onclick=function(){go(-1)};$('next').onclick=function(){go(1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+var st=$('stage'),tl=$('tilt');
+st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*5)+'deg)'});
+st.addEventListener('pointerleave',function(){tl.style.transform=''});
+var tx=null;st.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',function(e){if(tx==null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(d<0?1:-1);tx=null});
+paint();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная финансов — Studio Factura</title>
+<meta name="description" content="Финансовая грамотность для детей и взрослых: что такое деньги, три копилки, как накопить на мечту, зачем налоги и как защититься от обмана.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--paper:#fbf8f1;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:20px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.masya{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;color:var(--gold);font-weight:700}
+.masya img{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.st{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start}
+.st .em{font-size:2.2rem}.st h2{margin:0;font:800 1.25rem/1.25 var(--f-d);color:var(--gold)}
+.st p{margin:0;color:var(--ink)}.st .tag{justify-self:start;font:800 .78rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#1a1406;background:var(--gold);border-radius:999px;padding:4px 10px}
+.st .tag.soon{background:#2a2c3d;color:var(--muted)}
+.truth{border:1px solid var(--gold);border-radius:18px;padding:14px 16px;text-align:center;font-weight:800;color:var(--gold);background:#1a1508}
+.invite{border:1px dashed var(--line);border-radius:20px;padding:18px;text-align:center;color:var(--muted)}.invite a{color:var(--gold);font-weight:800}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.w{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px;text-align:center}.w b{display:block;font:800 1.15rem var(--f-d);color:var(--gold)}.w small{color:var(--muted);font-weight:700}
+.big{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px;text-align:center}
+.big h2{margin:0;font:800 1.6rem var(--f-d);color:var(--gold)}
+.rules{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px}.rules h2{margin:0 0 8px;font:800 1.3rem var(--f-d);color:var(--gold)}.rules ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.game{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px}.game h2{margin:0;font:800 1.3rem var(--f-d);color:var(--gold)}
+.sit{font-size:1.1rem;font-weight:700}.opts{display:grid;gap:8px}.opts button{text-align:left;border:1px solid var(--line);background:#0c0d16;color:var(--ink);border-radius:12px;padding:12px 14px;font:700 1rem var(--f-b);cursor:pointer;min-height:44px}
+.opts button.ok{border-color:#7fd18b;background:#11241a}.opts button.no{border-color:#c0563f;background:#24120f}
+.fb{min-height:1.5em;font-weight:800}.go{border:0;border-radius:999px;padding:10px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px;justify-self:start}
+.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jar{border:1px solid var(--line);border-radius:18px;background:#0c0d16;padding:12px;text-align:center;display:grid;gap:4px}.jar b{font:800 1.6rem var(--f-d);color:var(--gold)}.jar small{color:var(--muted);font-weight:700}
+.calc{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.calc label{display:grid;gap:4px;font-weight:800;color:var(--muted);font-size:.9rem}
+.calc input{width:130px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c0d16;color:var(--ink);font:800 1.1rem var(--f-b)}
+.res{font:800 1.15rem var(--f-d);color:var(--gold)}
+.life{border:1px solid #3c7fd6;border-radius:20px;background:#0f1726;padding:18px;display:grid;gap:10px}
+.life h2{margin:0;font:800 1.3rem var(--f-d);color:#8ec0ff}
+.life ol{margin:0;padding-left:20px;display:grid;gap:6px}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/angels/">😇 Ангелы</a></nav>
+<header>
+<h1>Вселенная финансов</h1>
+<p>Деньги — это не волшебство, а результат труда. Здесь мы учимся понимать деньги: откуда они берутся, как их беречь, копить на мечту и делиться. Просто и честно — для детей и взрослых.</p>
+<div class="masya"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Кошка Масяня"><span>🐾 Мур! Лучшая копилка — это голова. Инвестируй в себя!</span></div>
+</header>
+<section class="big" aria-label="Слоган"><h2>💡 «Инвестируй в себя»</h2><p>Самое надёжное вложение — в знания, здоровье, умения и доброе имя. Их нельзя потерять, и они растут всю жизнь.</p></section>
+<p class="fine" style="text-align:center">Хотите узнать больше? <a href="/nbn-zerkalo/dengi/" style="color:var(--gold)">🪙 Вселенная денег</a> · <a href="/nbn-zerkalo/banki/" style="color:var(--gold)">🏦 Вселенная банков</a></p>
+<section class="rules"><h2>💶 Что такое деньги</h2><ul>
+<li>Деньги — это обмен: ты отдаёшь свой труд и время, а получаешь деньги, на которые можно купить то, что сделали другие.</li>
+<li>Зарплата — это благодарность за работу. Поэтому деньги стоит уважать.</li>
+<li>Деньги бывают наличными и на карте — но это одни и те же деньги.</li>
+</ul></section>
+<section class="game" aria-label="Три копилки">
+<h2>🐷 Три копилки Масяни</h2>
+<p>Получил карманные деньги или подарок? Раздели их на три копилки: <b>Потратить</b> — на радости сейчас, <b>Накопить</b> — на мечту, <b>Подарить</b> — чтобы порадовать или помочь другим.</p>
+<div class="calc"><label>Сколько у тебя, €<input id="sum" type="number" min="0" step="1" value="20" inputmode="numeric"></label></div>
+<div class="jars"><div class="jar"><small>🎈 Потратить · 50%</small><b id="j1">10 €</b></div><div class="jar"><small>🎯 Накопить · 40%</small><b id="j2">8 €</b></div><div class="jar"><small>🎁 Подарить · 10%</small><b id="j3">2 €</b></div></div>
+<p class="fine" style="text-align:left">Это просто пример. Договорись с родителями о своих долях.</p>
+</section>
+<section class="game" aria-label="Мечта">
+<h2>🚲 Как накопить на мечту</h2>
+<div class="calc"><label>Мечта стоит, €<input id="goal" type="number" min="1" step="1" value="150" inputmode="numeric"></label><label>Откладываю в неделю, €<input id="week" type="number" min="1" step="1" value="5" inputmode="numeric"></label></div>
+<p class="res" id="res"></p>
+</section>
+<section class="rules"><h2>⚠️ Ошибки, которых лучше не делать</h2><ul>
+<li>Тратить всё сразу, как только деньги появились.</li>
+<li>Покупать то, что хочется «прямо сейчас», не подумав: а нужно ли это мне?</li>
+<li>Брать в долг на игрушки и развлечения.</li>
+<li>Покупать в играх и приложениях без разрешения родителей.</li>
+<li>Хвастаться деньгами и рассказывать незнакомым, сколько у тебя есть.</li>
+</ul></section>
+<section class="rules"><h2>😇 Налоги — это наша общая забота</h2><ul>
+<li>Из налогов платят врачам, пожарным, спасателям, полиции и учителям.</li>
+<li>Из налогов лечат в больницах, доплачивают пенсии бабушкам и дедушкам, помогают тем, кому трудно.</li>
+<li>Честно заплаченные налоги — это то, из чего общество благодарит своих ангелов. <a href="/angels/" style="color:var(--gold);font-weight:800">Вселенная ангелов →</a></li>
+</ul></section>
+<section class="rules" aria-label="Честно — дешевле и спокойнее"><h2>⚖️ Честно — дешевле и спокойнее</h2><ul><li>Лёгкие деньги на нарушении закона оборачиваются долгами на годы. Пять настоящих историй — на странице <a href="/payback/">«Расплата приходит всё равно»</a>.</li></ul></section>
+<section class="rules" aria-label="Музей денег"><h2>🏛 Совет Жоры: сходите в Музей денег</h2><ul>
+<li>В Вильнюсе есть <b>Музей денег Банка Литвы</b> — интерактивный, на двух этажах. Жоре очень понравилось: история денег от древности до евро, литовские литы, можно многое потрогать и попробовать самому.</li>
+<li><b>Вход и экскурсии бесплатные.</b> Одному можно прийти без записи, на групповые экскурсии и занятия записываются заранее.</li>
+<li><b>Адрес:</b> <a href="https://maps.google.com/?q=Totorių+g.+2/8,+Vilnius">Totorių g. 2/8, Вильнюс</a>.</li>
+<li><b>Часы:</b> с 1 октября по 30 июня — вт–пт 9:00–18:00, сб 10:00–17:00; с 1 июля по 30 сентября — вт–пт 10:00–19:00, сб 11:00–18:00. Перед визитом проверьте на сайте.</li>
+<li>Сайт: <a href="https://www.pinigumuziejus.lt/">pinigumuziejus.lt</a> · <a href="https://www.lb.lt/lt/kontakt-pinigu-muziejus">контакты на сайте Банка Литвы</a>. Есть музей и в Каунасе.</li>
+</ul></section>
+<section class="life" aria-label="Безопасность"><h2>🛡 Защити свои деньги</h2><ol>
+<li>Никогда никому не называй код карты (PIN), пароли и коды из SMS — даже «сотруднику банка». Настоящий банк их никогда не спрашивает.</li>
+<li>Не переходи по ссылкам из подозрительных сообщений.</li>
+<li>«Вы выиграли приз!» без лотереи — это обман.</li>
+<li>Сомневаешься — остановись и спроси взрослых или позвони в банк сам по номеру с карты.</li>
+</ol></section>
+<p class="fine">Здесь — основы финансовой грамотности, а не финансовые советы. Важные решения о деньгах принимайте вместе со взрослыми и специалистами.</p>
+<p class="invite">Банк или финансовая компания и хотите учить детей финансовой грамотности вместе с нами?<br>Напишите: <a href="mailto:partners@studiofactura.com">partners@studiofactura.com</a></p>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const eur = (v) => (Math.round(v * 100) / 100).toLocaleString("ru-RU") + " €";
+  function jars() { const s = Math.max(0, +$("sum").value || 0); $("j1").textContent = eur(s * 0.5); $("j2").textContent = eur(s * 0.4); $("j3").textContent = eur(s * 0.1); }
+  function goal() { const g = Math.max(0, +$("goal").value || 0), w = Math.max(0, +$("week").value || 0);
+    if (!g || !w) { $("res").textContent = "Введи цену мечты и сколько откладываешь в неделю."; return; }
+    const n = Math.ceil(g / w), m = Math.round(n / 4.345 * 10) / 10;
+    $("res").textContent = `Мечта будет твоей через ${n} недель (примерно ${m.toLocaleString("ru-RU")} мес.). Мур! Терпение — тоже богатство 🐾`; }
+  ["sum"].forEach((id) => $(id).addEventListener("input", jars)); ["goal", "week"].forEach((id) => $(id).addEventListener("input", goal));
+  jars(); goal();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная ТВ и радио — Studio Factura</title>
+<meta name="description" content="Бесплатное телевидение и радио только из официальных источников: LRT, новости Европы, спорт, опера и концерты, познавательные каналы, детям, Мелодія FM и другие станции — смотреть и слушать прямо на сайте.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#090b10;--panel:#131824;--panel2:#1b2232;--ink:#eef2f8;--muted:#a7b1c4;--line:#2a3448;--acc:#5fd0ff;--live:#ff4d5a;--gold:#ffd166;--ok:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#1d2740,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,6vw,3rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+h2{margin:0 0 8px;font:800 1.25rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+.note{color:var(--muted);font-size:14px}
+a{color:var(--acc)}
+ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid #2e5a46;background:#12261d;color:var(--ok);font-weight:800;font-size:14px}
+.mode{display:flex;gap:8px;justify-content:center}
+.mode button,.chips button,.subch button,.ctl button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font:800 14px "Nunito",sans-serif;cursor:pointer}
+.mode button{font-size:16px;padding:10px 20px}
+.mode button[aria-pressed="true"],.chips button[aria-pressed="true"],.subch button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#06121c}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+.screen{background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:16/9;position:relative;display:grid;place-items:center;max-width:100%}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen.radio{aspect-ratio:auto;min-height:220px;background:radial-gradient(80% 90% at 50% 30%,#22304a,#0b0f18)}
+.idle{padding:24px;text-align:center;color:var(--muted)}
+.idle b{display:block;font:800 1.3rem "Rubik",sans-serif;color:var(--ink);margin-bottom:6px}
+.now{display:grid;gap:6px;margin-top:12px}
+.now .t{font:800 1.3rem "Rubik",sans-serif}
+.now .m{font-size:14px;color:var(--gold);font-weight:800}
+.now .s{font-size:14px;color:var(--muted)}
+.now .s::before{content:"✔ ";color:var(--ok)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ctl a{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 14px;font:800 14px "Nunito",sans-serif;text-decoration:none}
+.ctl .fav[aria-pressed="true"]{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.subch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.eq{display:flex;gap:5px;align-items:flex-end;height:46px;margin:6px auto}
+.eq i{width:7px;background:var(--acc);border-radius:3px;height:12px}
+.playing .eq i{animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{0%,100%{height:10px}50%{height:42px}}
+@media (prefers-reduced-motion:reduce){.playing .eq i{animation:none;height:30px}}
+.side{display:grid;gap:10px;max-height:78vh;overflow:auto;padding-right:2px}
+@media (max-width:900px){.side{max-height:none;overflow:visible}}
+#q{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:11px 14px;font:700 16px "Nunito",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:6px 11px;font-size:13px}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);cursor:pointer;font:inherit}
+.ch[aria-current="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.ch b{font:800 1rem "Rubik",sans-serif;min-width:0}
+.ch small{grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.35}
+.ch .k{font-size:12px;font-weight:800;color:var(--gold)}
+.grp{font:800 13px "Nunito",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 2px 0}
+.more{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.more a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.honest{border-left:4px solid var(--gold)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a></nav>
+<h1>📺 Вселенная ТВ и радио</h1>
+<p class="lead">Телевидение, концерты, спорт, познавательные каналы и радио — только с официальных сайтов и каналов тех, кто их делает. Смотрите и слушайте прямо здесь.</p>
+<p style="text-align:center;margin:0"><span class="badge">🟢 Бесплатно · легально · официальный источник</span></p>
+<div class="mode" role="group" aria-label="Что включить"><button type="button" id="mTv" aria-pressed="true">📺 Телевидение</button><button type="button" id="mRadio" aria-pressed="false">📻 Радио</button></div>
+
+<div class="studio">
+<section class="card" aria-label="Плеер">
+<div class="screen" id="screen"><div class="idle"><b>Выберите канал справа</b>или нажмите «Следующий канал»</div></div>
+<div class="now" id="now" hidden><span class="t" id="nT"></span><span class="m" id="nM"></span><span id="nD"></span><span class="s" id="nS"></span></div>
+<div class="subch" id="subch" hidden></div>
+<div class="ctl">
+<button type="button" id="next">⏭ Следующий канал</button>
+<button type="button" class="fav" id="fav" aria-pressed="false" hidden>☆ В избранное</button>
+<a id="ext" href="#" target="_blank" rel="noopener" hidden>Открыть на официальном сайте ↗</a>
+</div>
+<p class="note" id="hint" hidden></p>
+<div class="more" style="margin-top:14px"><span>Ещё во Вселенной:</span><a href="/nbn-zerkalo/memory-stones/">🪨 Камешки питомцев</a><a href="/tree-of-life/">🌳 Дерево жизни</a><a href="/cartoons/">🎬 Мультфильмы</a></div>
+</section>
+<aside class="card side" aria-label="Каналы">
+<input id="q" type="search" placeholder="Поиск: LRT, опера, NASA, Мелодія…" aria-label="Поиск по каналам">
+<div class="chips" id="chips" role="group" aria-label="Подборки"></div>
+<div id="list"></div>
+<p class="note" id="empty" hidden>Ничего не нашлось.</p>
+</aside>
+</div>
+
+<section class="card honest">
+<h2>⚽ Честно про большой футбол</h2>
+<p>Матчи топ-лиг (Лига чемпионов, английская, испанская, итальянская) бесплатно и легально почти никогда не показывают: права на них у платных сервисов. Бесплатно и официально — обзоры лиг, архив и фильмы FIFA+, а также турниры, которые показывает общественное телевидение, например LRT.</p>
+</section>
+<section class="card">
+<h2>🛡 Почему здесь нет пиратских трансляций</h2>
+<ul>
+<li>Матчи, фильмы и концерты делают живые люди. Смотря официально, мы их поддерживаем.</li>
+<li>Пиратские сайты и «бесплатные плейлисты» заражают телефоны вирусами и крадут пароли и данные карт.</li>
+<li>Официального бесплатного много — его здесь и собрали. У каждой карточки указано, чей это официальный источник.</li>
+</ul>
+</section>
+<section class="card">
+<h2>📌 Полезно знать</h2>
+<ul>
+<li>Некоторые передачи доступны не во всех странах — так устроены права. Если видео не открылось, нажмите «Открыть на официальном сайте».</li>
+<li>Если официальный плеер станции не открывается внутри нашей страницы, это решение самой станции — ссылка на её плеер всегда под экраном.</li>
+<li>Pluto TV и Samsung TV Plus мы не включили: мы не нашли подтверждения, что они официально работают в Литве. Частные литовские каналы (LNK, TV3, BTV) смотрят онлайн в их платных сервисах.</li>
+</ul>
+<p class="note">Список проверен 18 октября 2026 года. Если что-то стало платным или пропало — напишите нам.</p>
+</section>
+<section class="card">
+<h2>Источники</h2>
+<ul class="note">
+<li><a href="https://www.melodiafm.ua/online/">Мелодія FM — «Як слухати онлайн»: ефір, International, Disco, Romantic</a></li>
+<li><a href="https://www.lrt.lt/naujienos/tavo-lrt/15/3055139/lrt-transliuos-fiba-tarpkontinentine-taure-nuo-vilniaus-ryto-grupiu-etapo-iki-finalo">LRT — баскетбол на LRT Plius и LRT TV</a></li>
+<li><a href="https://klaipedosmuzikinis.lt/en/?p=13789">Клайпедский музыкальный театр — об OperaVision</a></li>
+<li><a href="https://ecml.at/en/Resources/ICT/InventoryID/307">ECML — ARTE на шести языках</a></li>
+<li><a href="https://www.nasa.gov/nasatv/">NASA — NASA TV теперь NASA+</a></li>
+<li><a href="https://olympics.com/en/sport-events">Olympics.com — бесплатные трансляции</a></li>
+<li><a href="https://eurohoops.net/en/fiba/701927/all-youth-eurobasket-games-to-be-available-for-free">Eurohoops — молодёжные Евробаскеты бесплатно на YouTube FIBA</a></li>
+<li><a href="https://gizmodo.com/download/fifa-plus">Gizmodo — что бесплатно на FIFA+</a></li>
+<li><a href="https://apps.apple.com/app/id364269164">App Store — Red Bull TV</a></li>
+<li><a href="https://www.digitalconcerthall.com/en/concert/56535">Digital Concert Hall — бесплатный концерт</a></li>
+</ul>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<script>
+(() => {
+  // Только официальные источники. play: yt — прямой эфир официального YouTube-канала; ytl — видео официального канала;
+  // frame — официальный веб-плеер станции; hls — официальный поток с домена вещателя; нет play — только ссылка.
+  const LRT = "официальный сайт LRT";
+  const TV = [
+    {id:"lrt-tv",g:"lt",n:"LRT televizija",m:"Литва · литовский",d:"Главный общественный канал Литвы: новости, фильмы, шоу, большие спортивные события.",s:LRT,u:"https://www.lrt.lt/mediateka/tiesiogiai/lrt-televizija"},
+    {id:"lrt-plius",g:"lt",n:"LRT Plius",m:"Литва · литовский",d:"Культура, познавательные передачи и спорт, например баскетбол с литовскими клубами.",s:LRT,u:"https://www.lrt.lt/mediateka/tiesiogiai/lrt-plius"},
+    {id:"lrt-lit",g:"lt",n:"LRT Lituanica",m:"Литва · литовский",d:"Канал для литовцев за границей: лучшее из программ LRT.",s:LRT,u:"https://www.lrt.lt/mediateka/tiesiogiai/lrt-lituanica"},
+    {id:"dw",g:"news",n:"DW News",m:"Германия · английский",d:"Deutsche Welle: новости, репортажи, документальные фильмы — прямой эфир.",s:"официальный YouTube-канал DW News",u:"https://www.dw.com/",p:["yt","UCknLrEdhRCp1aegoMqRaCZg"]},
+    {id:"f24",g:"news",n:"France 24 English",m:"Франция · английский",d:"Международные новости в прямом эфире.",s:"официальный YouTube-канал France 24",u:"https://www.france24.com/",p:["yt","UCQfwfsi5VrQ8yKZ-UWmAEFg"]},
+    {id:"euronews",g:"news",n:"Euronews",m:"Европа · английский",d:"Новости Европы и мира в прямом эфире.",s:"официальный YouTube-канал Euronews",u:"https://www.euronews.com/",p:["yt","UCSrZ3UV4jOidv8ppoVuvW9Q"]},
+    {id:"arte",g:"news",n:"ARTE",m:"Франция и Германия · 6 языков, в том числе английский и польский",d:"Документальное кино, фильмы, репортажи. Часть передач доступна не во всех странах.",s:"официальный сайт ARTE",u:"https://www.arte.tv/"},
+    {id:"lrt-sport",g:"sport",n:"Спорт на LRT",m:"Литва · литовский",d:"Часть турниров, в том числе баскетбол, бесплатно в эфире LRT Plius и LRT TV. Некоторые трансляции только для зрителей в Литве.",s:LRT,u:"https://www.lrt.lt/mediateka/tiesiogiai/lrt-plius"},
+    {id:"fiba",g:"sport",n:"FIBA",m:"Мир · английский",d:"Официальный канал Международной федерации баскетбола: обзоры и целые матчи молодёжных турниров.",s:"официальный YouTube-канал FIBA",u:"https://www.youtube.com/FIBA"},
+    {id:"olympics",g:"sport",n:"Olympics.com",m:"Мир",d:"Бесплатные трансляции и повторы олимпийских видов спорта — там, где позволяют права.",s:"официальный сайт МОК",u:"https://olympics.com/en/sport-events"},
+    {id:"redbull",g:"sport",n:"Red Bull TV",m:"Мир · английский",d:"Мотогонки, маунтинбайк, сёрфинг, падел, клифф-дайвинг — бесплатно.",s:"официальный сайт Red Bull TV",u:"https://www.redbull.com/tv"},
+    {id:"fifa",g:"sport",n:"FIFA+",m:"Мир",d:"Архив чемпионатов мира (больше 2000 часов), фильмы и шоу бесплатно. Большинство живых матчей — в платных сервисах.",s:"официальный сайт FIFA",u:"https://www.plus.fifa.com/"},
+    {id:"opera",g:"show",n:"OperaVision",m:"Европа · субтитры",d:"Онлайн-оперный театр: оперы, балеты, концерты театров Европы бесплатно. Среди участников — Клайпедский музыкальный театр.",s:"официальный сайт OperaVision",u:"https://operavision.eu/"},
+    {id:"artec",g:"show",n:"ARTE Concert",m:"Европа",d:"Концерты: классика, джаз, рок, поп, фестивали.",s:"официальный сайт ARTE",u:"https://www.arte.tv/en/arte-concert/"},
+    {id:"dch",g:"show",n:"Digital Concert Hall",m:"Германия",d:"Берлинский филармонический оркестр: в основном по подписке, бывают бесплатные концерты и пробный доступ.",s:"официальный сайт Берлинской филармонии",u:"https://www.digitalconcerthall.com/"},
+    {id:"esc",g:"show",n:"Евровидение",m:"Европа",d:"В Литве конкурс показывает LRT; выступления и новости — на официальном сайте конкурса.",s:"официальный сайт Eurovision",u:"https://eurovision.tv/"},
+    {id:"nasa",g:"edu",n:"NASA",m:"США · английский",d:"Запуски ракет, выходы в открытый космос, вид Земли со станции.",s:"официальный YouTube-канал NASA · NASA+",u:"https://plus.nasa.gov/",p:["yt","UCLA_DiR1FfKNvjuUpBHmylQ"]},
+    {id:"ted",g:"edu",n:"TED",m:"Мир · субтитры",d:"Короткие выступления учёных, изобретателей и мастеров своего дела.",s:"официальный YouTube-канал TED",u:"https://www.ted.com/talks",p:["ytl","UCAuUUnT6oDeKwE6v1NGQxug"]},
+    {id:"kurz",g:"edu",n:"Kurzgesagt",m:"Германия · английский",d:"Мультфильмы о науке: космос, тело человека, природа.",s:"официальный YouTube-канал Kurzgesagt",u:"https://www.youtube.com/@kurzgesagt",p:["ytl","UCsXVk37bltHxD1rDPwtNM8Q"]},
+    {id:"natgeo",g:"edu",n:"National Geographic",m:"США · английский",d:"Природа, путешествия, животные, история.",s:"официальный YouTube-канал National Geographic",u:"https://www.youtube.com/@NatGeo",p:["ytl","UCpVm7bg6pXKo1Pr6k5kxG9A"]},
+    {id:"tedEd",g:"kids",n:"TED-Ed",m:"Мир · субтитры",d:"Познавательные мультфильмы для школьников: почему и как это работает.",s:"официальный YouTube-канал TED-Ed",u:"https://www.youtube.com/@TEDEd",p:["ytl","UCsooa4yRKGN_zEE8iknghZA"]},
+    {id:"panama",g:"kids",n:"Детский балет на OperaVision",m:"Литва · без слов",d:"«Как прекрасна Панама!» — детский балет Клайпедского музыкального театра.",s:"официальный сайт OperaVision",u:"https://operavision.eu/"},
+  ];
+  const RADIO = [
+    {id:"melodia",g:"ua",n:"Мелодія FM",m:"Украина · 4 канала",d:"Любимое радио Жоры: эфир и три онлайн-канала — International, Disco и Romantic. Переключайте кнопками под плеером.",s:"официальный плеер Мелодія FM (TAVR Media)",u:"https://www.melodiafm.ua/online/",
+      sub:[["Ефір","https://play.tavr.media/melodiafm/"],["International","https://play.tavr.media/melodiafm/int/"],["Disco","https://play.tavr.media/melodiafm/disco/"],["Romantic","https://play.tavr.media/melodiafm/romantic/"]],retro:1},
+    {id:"lrt-opus",g:"lt",n:"LRT Opus",m:"Литва · литовский",d:"Современная музыка, электроника, новая литовская сцена.",s:LRT,u:"https://www.lrt.lt/mediateka/tiesiogiai/lrt-opus",p:["hls","https://stream-live.lrt.lt/opus/master.m3u8"]},
+    {id:"lrt-r",g:"lt",n:"LRT RADIJAS",m:"Литва · литовский",d:"Новости, разговоры, передачи общественного радио.",s:LRT,u:"https://www.lrt.lt/mediateka/tiesiogiai/lrt-radijas"},
+    {id:"lrt-k",g:"classic",n:"LRT KLASIKA",m:"Литва · литовский",d:"Классическая музыка, концерты и культура.",s:LRT,u:"https://www.lrt.lt/mediateka/tiesiogiai/lrt-klasika"},
+    {id:"abs80",g:"retro",n:"Absolute 80s",m:"Великобритания · английский",d:"Хиты 80-х круглые сутки.",s:"официальный сайт Planet Radio (Bauer)",u:"https://planetradio.co.uk/absolute-80s/",retro:1},
+    {id:"garden",g:"world",n:"Radio Garden",m:"Мир · все языки",d:"Глобус с тысячами станций мира: крутите Землю и слушайте любой город. Играет открытые эфиры самих станций.",s:"официальный сайт Radio Garden",u:"https://radio.garden/"},
+  ];
+  const TVG = [["all","Все"],["fav","⭐ Избранное"],["recent","🕘 Недавно"],["lt","🇱🇹 Литва"],["news","📰 Новости"],["sport","🏀 Спорт"],["show","🎭 Концерты и шоу"],["edu","🔭 Познавательное"],["kids","🧸 Детям"]];
+  const RG = [["all","Все"],["fav","⭐ Избранное"],["recent","🕘 Недавно"],["ua","🇺🇦 Украина"],["retro","📼 Ретро 70–80-х"],["lt","🇱🇹 Литва"],["classic","🎻 Классика"],["world","🌍 Мир"]];
+  const $ = (s) => document.getElementById(s);
+  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  let mode = store.get("tv-mode", "tv"), grp = "all", cur = null, sub = 0, hls = null;
+  let fav = new Set(store.get("tv-fav", [])), recent = store.get("tv-recent", []);
+  const data = () => (mode === "tv" ? TV : RADIO), groups = () => (mode === "tv" ? TVG : RG);
+  const gname = (k) => (groups().find((g) => g[0] === k) || [k, k])[1];
+  function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function inGroup(c) {
+    if (grp === "all") return true; if (grp === "fav") return fav.has(c.id); if (grp === "recent") return recent.includes(c.id);
+    if (grp === "retro") return !!c.retro || c.g === "retro"; return c.g === grp;
+  }
+  function visible() {
+    const s = $("q").value.trim().toLowerCase();
+    let L = data().filter(inGroup).filter((c) => !s || (c.n + " " + c.m + " " + c.d + " " + c.s).toLowerCase().includes(s));
+    if (grp === "recent") L.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
+    return L;
+  }
+  function renderChips() {
+    const box = $("chips"); box.textContent = "";
+    for (const [k, t] of groups()) { const b = el("button", null, t); b.type = "button"; b.setAttribute("aria-pressed", grp === k); b.onclick = () => { grp = k; renderChips(); renderList(); }; box.append(b); }
+  }
+  function renderList() {
+    const box = $("list"); box.textContent = ""; const L = visible(); let last = null;
+    for (const c of L) {
+      if (grp === "all" && c.g !== last) { box.append(el("p", "grp", gname(c.g))); last = c.g; }
+      const b = el("button", "ch"); b.type = "button"; b.setAttribute("aria-current", cur && cur.id === c.id);
+      b.append(el("b", null, (fav.has(c.id) ? "⭐ " : "") + c.n), el("span", "k", c.p || c.sub ? (mode === "tv" ? "▶ здесь" : "▶ здесь") : "↗ сайт"), el("small", null, c.m + " — " + c.d));
+      b.onclick = () => play(c); box.append(b);
+    }
+    $("empty").hidden = L.length > 0;
+  }
+  function stopAudio() { if (hls) { try { hls.destroy(); } catch (e) {} hls = null; } }
+  function play(c, keepSub) {
+    cur = c; if (!keepSub) sub = 0; stopAudio();
+    recent = [c.id, ...recent.filter((x) => x !== c.id)].slice(0, 12); store.set("tv-recent", recent);
+    const scr = $("screen"); scr.textContent = ""; scr.classList.toggle("radio", mode === "radio"); scr.classList.remove("playing");
+    const hint = $("hint"); hint.hidden = true;
+    const ext = $("ext"); ext.href = c.sub ? c.sub[sub][1] : c.u; ext.hidden = false;
+    ext.textContent = (mode === "tv" ? "Открыть на официальном сайте ↗" : "Открыть официальный плеер ↗");
+    const p = c.p;
+    if (c.sub) {
+      const f = el("iframe"); f.src = c.sub[sub][1]; f.title = c.n + " — " + c.sub[sub][0]; f.allow = "autoplay; encrypted-media"; f.referrerPolicy = "strict-origin-when-cross-origin"; scr.style.minHeight = "420px"; scr.append(f);
+      hint.textContent = "Играет официальный плеер станции. Если он не открылся внутри страницы — нажмите «Открыть официальный плеер»."; hint.hidden = false;
+    } else if (p && (p[0] === "yt" || p[0] === "ytl")) {
+      scr.style.minHeight = "";
+      const f = el("iframe"); f.title = c.n;
+      f.src = p[0] === "yt" ? "https://www.youtube-nocookie.com/embed/live_stream?channel=" + p[1] + "&autoplay=1" : "https://www.youtube-nocookie.com/embed/videoseries?list=UU" + p[1].slice(2) + "&autoplay=1";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; scr.append(f);
+      hint.textContent = p[0] === "yt" ? "Если прямой эфир сейчас не идёт, YouTube покажет заставку — откройте сайт канала." : "Новые видео официального канала одно за другим."; hint.hidden = false;
+    } else if (p && p[0] === "hls") {
+      scr.style.minHeight = "";
+      const w = el("div", "idle"); w.append(el("b", null, c.n)); const eq = el("div", "eq"); for (let i = 0; i < 5; i++) eq.append(el("i")); w.append(eq);
+      const a = el("audio"); a.controls = true; a.style.width = "min(420px,90%)"; w.append(a); scr.append(w);
+      const fail = () => { hint.textContent = "Поток не запустился здесь — нажмите «Открыть официальный плеер»."; hint.hidden = false; scr.classList.remove("playing"); };
+      a.onplaying = () => scr.classList.add("playing"); a.onpause = () => scr.classList.remove("playing"); a.onerror = fail;
+      if (a.canPlayType("application/vnd.apple.mpegurl")) { a.src = p[1]; }
+      else if (window.Hls && Hls.isSupported()) { hls = new Hls(); hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); }); hls.loadSource(p[1]); hls.attachMedia(a); }
+      else fail();
+      a.play().catch(() => {});
+    } else {
+      scr.style.minHeight = "";
+      const w = el("div", "idle"); w.append(el("b", null, c.n), el("span", null, "Этот источник показывает передачи только на своём официальном сайте."));
+      const a = el("a", "go", mode === "tv" ? "Смотреть на сайте канала ↗" : "Слушать на сайте станции ↗"); a.href = c.u; a.target = "_blank"; a.rel = "noopener";
+      a.style.cssText = "display:inline-block;margin-top:12px;background:var(--live);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px";
+      w.append(el("br"), a); scr.append(w);
+    }
+    $("now").hidden = false; $("nT").textContent = c.n + (c.sub ? " · " + c.sub[sub][0] : ""); $("nM").textContent = c.m; $("nD").textContent = c.d; $("nS").textContent = c.s;
+    const sc = $("subch"); sc.textContent = ""; sc.hidden = !c.sub;
+    if (c.sub) c.sub.forEach(([t], i) => { const b = el("button", null, t); b.type = "button"; b.setAttribute("aria-pressed", i === sub); b.onclick = () => { sub = i; play(c, true); }; sc.append(b); });
+    const fb = $("fav"); fb.hidden = false; fb.setAttribute("aria-pressed", fav.has(c.id)); fb.textContent = fav.has(c.id) ? "★ В избранном" : "☆ В избранное";
+    $("next").textContent = mode === "tv" ? "⏭ Следующий канал" : "⏭ Следующая станция";
+    renderList();
+  }
+  $("fav").onclick = () => { if (!cur) return; fav.has(cur.id) ? fav.delete(cur.id) : fav.add(cur.id); store.set("tv-fav", [...fav]); play(cur, true); };
+  $("next").onclick = () => { const L = visible().length ? visible() : data(); const i = cur ? L.findIndex((c) => c.id === cur.id) : -1; play(L[(i + 1) % L.length]); };
+  function setMode(m) {
+    mode = m; store.set("tv-mode", m); grp = "all"; cur = null; stopAudio();
+    $("mTv").setAttribute("aria-pressed", m === "tv"); $("mRadio").setAttribute("aria-pressed", m === "radio");
+    const scr = $("screen"); scr.textContent = ""; scr.style.minHeight = ""; scr.classList.toggle("radio", m === "radio");
+    const w = el("div", "idle"); w.append(el("b", null, m === "tv" ? "Выберите канал справа" : "Выберите станцию справа"), el("span", null, m === "tv" ? "или нажмите «Следующий канал»" : "первая — любимая «Мелодія FM»")); scr.append(w);
+    $("now").hidden = true; $("subch").hidden = true; $("fav").hidden = true; $("ext").hidden = true; $("hint").hidden = true;
+    $("next").textContent = m === "tv" ? "⏭ Следующий канал" : "⏭ Следующая станция";
+    $("q").placeholder = m === "tv" ? "Поиск: LRT, опера, NASA…" : "Поиск: Мелодія, LRT, 80-е…";
+    renderChips(); renderList();
+  }
+  $("mTv").onclick = () => setMode("tv"); $("mRadio").onclick = () => setMode("radio");
+  $("q").addEventListener("input", renderList);
+  if (location.hash === "#radio") mode = "radio";
+  setMode(mode);
+})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

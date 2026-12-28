@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="lt">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Люся — парикмахер-стилист</title>
+<meta name="description" content="Люся — парикмахер-стилист из Вильнюса. Мечта с детства, школа Людмилы Зинченко, международный конкурс 2002 года.">
+<meta name="theme-color" content="#3b1218">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ee;--panel:#fffdf9;--ink:#2a1a1c;--muted:#6f5e60;--wine:#7a1f2b;--gold:#b8892f;--line:#eadfce;--chip:#f3e9da}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#160d0f;--panel:#21151a;--ink:#f5ece4;--muted:#bba9a5;--wine:#d06a76;--gold:#e0b55a;--line:#3a2a2c;--chip:#2c1d21}}
+:root[data-theme=dark]{--bg:#160d0f;--panel:#21151a;--ink:#f5ece4;--muted:#bba9a5;--wine:#d06a76;--gold:#e0b55a;--line:#3a2a2c;--chip:#2c1d21}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.langs{display:flex;justify-content:flex-end;padding:12px 0;position:relative}.lmenu{position:absolute;top:calc(100% - 6px);right:0;z-index:20;display:grid;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 10px 30px #3b121833}.lmenu[hidden]{display:none}.lmenu button{text-align:left;min-width:150px;padding:8px 14px}
+.langs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.85rem;cursor:pointer;font-family:inherit}
+.langs button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;padding:10px 0 26px}
+.links{display:grid;gap:12px}
+.lk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit;padding:12px;border:1px solid #e6d9d0;border-radius:16px;background:#fff}
+.lk img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.lk .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#f3ece4}
+.lk b{display:block;color:#7B1E2B;font-size:17px}.lk span{color:#6b5a55;font-size:14px}
+.petv{display:block;margin-top:22px;text-decoration:none;border-radius:20px;overflow:hidden;border:1px solid #f6cb5c55;box-shadow:0 14px 34px #0004;background:#111}.petv video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.petv span{display:block;padding:10px 14px;font-weight:700;color:#c9a14a}
+.hero-wrap{position:relative}
+.mini3d{position:absolute;left:8px;bottom:8px;width:22%;aspect-ratio:3/4;border:2px solid #fff;border-radius:18px;background:radial-gradient(80% 70% at 50% 40%,#ffffff,#e9efe9);box-shadow:0 8px 24px #0003;padding:0;cursor:zoom-in;overflow:hidden}
+.mini3d canvas{width:100%;height:100%;display:block}
+.mini3d .b3{position:absolute;top:6px;left:6px;font:700 11px/1 system-ui,sans-serif;color:#4f7464;background:#ffffffd0;border-radius:999px;padding:4px 7px;z-index:1}
+.ov3d{position:fixed;inset:0;z-index:50;background:radial-gradient(80% 70% at 50% 40%,#ffffff,#dfe7e1);display:none}
+.ov3d.on{display:block}
+.ov3d canvas{width:100%;height:100%;display:block;touch-action:none}
+.ov3d .x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#7B1E2B;color:#fff;font-size:24px;cursor:pointer}
+.ov3d .tip{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:#4f7464;font:600 14px system-ui,sans-serif}
+.hero-fig{margin:0;display:grid;gap:8px}.love{text-align:center;font-size:13px;letter-spacing:.06em;color:#c9a14a;font-style:italic}
+.logo-hero{width:100%;height:auto;display:block;border-radius:24px;background:#fff;box-shadow:0 20px 50px #3b121833}
+.fig3d{position:relative;aspect-ratio:734/1100;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px #3b121844;background:radial-gradient(80% 60% at 50% 40%,#3a2a2c,#1a1214)}.fig3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}.fig3d canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .6s}.fig3d.on canvas{opacity:1}.fig3d.on img{opacity:0}.fig-hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:.8rem;color:#f3e6d6cc;pointer-events:none;opacity:0;transition:opacity .6s}.fig3d.on .fig-hint{opacity:1}
+.hero img{width:100%;border-radius:24px;box-shadow:0 20px 50px #3b121844;background:#1a1214}
+.kick{color:var(--gold);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.85rem;margin:0}
+h1{font:700 clamp(46px,9vw,76px)/1 "Cormorant Garamond",Georgia,serif;margin:6px 0 8px;color:var(--wine)}
+.sub{font-size:1.15rem;color:var(--muted);margin:0 0 18px}
+.btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:13px 20px}
+.btn.ghost{background:transparent;color:var(--wine);border:2px solid var(--wine);margin-left:8px}
+h2{font:700 2rem/1.15 "Cormorant Garamond",Georgia,serif;color:var(--wine);margin:0 0 12px}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin:0 0 18px}
+.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.steps b.y{font:700 1.5rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.svc div{background:var(--chip);border-radius:16px;padding:14px;font-weight:700}
+.svc span{display:block;font-size:1.6rem}
+.side p{line-height:1.6;margin:0 0 12px}.side .sd0{font-style:italic;border-left:3px solid var(--gold);padding-left:12px}.side .sign{text-align:right;font-style:italic;opacity:.8;margin:6px 0 0}
+.quote{font:600 1.5rem/1.35 "Cormorant Garamond",Georgia,serif;color:var(--ink);border-left:4px solid var(--gold);padding-left:16px;margin:0}
+.note{color:var(--muted);font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:20px 0 40px}
+footer a{color:inherit}
+.kubok{margin:22px auto 0;max-width:300px;text-align:center}.kubok img{width:100%;border-radius:18px;box-shadow:0 14px 36px #3b121833}.kubok figcaption{margin-top:10px;font-style:italic;opacity:.8}
+@media (max-width:680px){.steps li{grid-template-columns:1fr;gap:2px}.hero{grid-template-columns:1fr}.hero-fig{max-width:360px;margin:0 auto}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langs" id="langs"></div>
+  <header class="hero">
+    <figure class="hero-fig"><div class="hero-wrap"><img class="logo-hero" id="heroImg" src="/nbn-zerkalo/img/mastera/lyusya-hero.webp?v=2" alt="Lucy — Hairdresser &amp; Stylist" width="896" height="1168"><button type="button" class="mini3d" id="mini3d" aria-label="3D"><span class="b3">3D</span></button></div><figcaption class="love" data-t="love">Сделано с любовью!</figcaption></figure>
+    <div>
+      <p class="kick" data-t="kick"></p>
+      <h1 data-t="name"></h1>
+      <p class="sub" data-t="sub"></p>
+      <a class="btn" id="book" href="mailto:liusi@studiofactura.com" data-t="book"></a><a class="btn ghost" href="tel:+37062052858">📞 +370 620 52858</a>
+      <a class="petv" href="/nbn-zerkalo/memory-stones/"><video src="/nbn-zerkalo/img/kameshki/hero.mp4" poster="/nbn-zerkalo/img/kameshki/hero.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span data-t="pets_t"></span></a>
+    </div>
+  </header>
+
+  <section class="card"><p class="quote" data-t="quote"></p></section>
+
+  <section class="card" id="pesnya-lyusi"><h2>🎵 Песня для Люси · A song for Lucy</h2><video controls preload="none" playsinline poster="/nbn-zerkalo/lyusya/media/serenada.jpg" src="/nbn-zerkalo/lyusya/media/serenada.mp4" style="width:100%;border-radius:14px;background:#000;display:block;margin-top:8px"></video><h3 style="margin:16px 0 6px;font-size:1.05rem">🎶 Canzone Infinita: дуэт на итальянском</h3><p style="margin:0 0 8px;opacity:.85">Он поёт «Ti amo, Lucia», она отвечает «Ti amo, Antonio». Бесконечная песня для двоих.</p><audio controls preload="none" src="/nbn-zerkalo/lyusya/media/canzone-infinita.mp3" style="width:100%"></audio></section>
+
+  <section class="card" id="istoriya">
+    <h2 data-t="h_story"></h2>
+    <ul class="steps">
+      <li><b class="y" data-t="y1"></b><span data-t="s1"></span></li>
+      <li><b class="y" data-t="y2"></b><span data-t="s2"></span></li>
+      <li><b class="y">2002</b><span data-t="s3"></span></li>
+      <li><b class="y" data-t="y4"></b><span data-t="s4"></span></li>
+    </ul>
+    <figure class="kubok"><img src="/nbn-zerkalo/img/mastera/lyusya-kubok.webp?v=2" alt="" id="kubokImg" loading="lazy"><figcaption data-t="kubok"></figcaption></figure>
+  </section>
+
+
+  <section class="card">
+    <h2 data-t="h_svc"></h2>
+    <div class="svc">
+      <div><span>✂️</span><b data-t="v1"></b></div>
+      <div><span>🎨</span><b data-t="v6"></b></div>
+      <div><span>💇‍♀️</span><b data-t="v2"></b></div>
+      <div><span>🌿</span><b data-t="v8"></b></div>
+      <div><span>💬</span><b data-t="v4"></b></div>
+    </div>
+    <div class="lgal" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px"><img src="/nbn-zerkalo/img/mastera/lyusya-strizhki.webp" alt="" data-t-alt="v1" width="1000" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:16px"><img src="/nbn-zerkalo/img/mastera/lyusya-okrashivanie.webp" alt="" data-t-alt="v6" width="1000" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:16px"><img src="/nbn-zerkalo/img/mastera/lyusya-uhod.webp" alt="" data-t-alt="v8" width="1000" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:16px"><img src="/nbn-zerkalo/img/mastera/lyusya-pricheska.webp" alt="" data-t-alt="v2" width="1000" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:16px"></div>
+    <p class="note" data-t="svc_note"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-t="h_more"></h2>
+    <p data-t="more"></p>
+  </section>
+
+  <section class="card" style="text-align:center">
+    <h2 data-t="h_contact"></h2>
+    <p data-t="contact"></p>
+    <a class="btn" href="tel:+37062052858" data-t="call"></a> <a class="btn ghost" href="mailto:liusi@studiofactura.com" data-t="book2"></a>
+    <p style="margin:14px 0 0;font-weight:700">📍 <a href="https://www.google.com/maps/search/?api=1&query=Kareivi%C5%B3%20g.%202F%2C%20Vilnius" target="_blank" rel="noopener" style="color:var(--wine)">Kareivių g. 2F-18, Vilnius</a></p>
+    <p class="note" style="margin-top:12px"><a href="tel:+37062052858" style="color:inherit">+370 620 52858</a> · liusi@studiofactura.com</p>
+  </section>
+</div>
+<img class="koltsa" src="/nbn-zerkalo/img/zhora-lyusya-koltsa.webp" alt="Люся и Жора" width="900" height="536" style="display:block;width:min(100%,380px);height:auto;margin:10px auto">
+<section class="card links">
+    <a class="lk" href="/nbn-zerkalo/zhorik/Lucy.apk"><img src="/nbn-zerkalo/img/mastera/lucy-ramka.png?v=1" alt="" width="64" height="64"><div><b data-t="app_t"></b><span data-t="app_d"></span></div></a>
+    <a class="lk" href="https://www.youtube.com/@DUDOYPRODUCTION"><span class="ic">📺</span><div><b data-t="mult_t"></b><span>Dudoy Production · YouTube</span></div></a>
+    <a class="lk" href="/nbn-zerkalo/memory-stones/"><span class="ic">💎</span><div><b>Studio Factura</b><span data-t="sf_d"></span></div></a>
+  </section>
+<footer><span data-t="foot"></span> · <a href="/nbn-zerkalo/memory-stones/">Studio Factura</a></footer>
+<script>
+(()=>{
+const T={
+ru:{title:"Люся — парикмахер-стилист",kick:"Парикмахер-стилист · Вильнюс",name:"Люся",sub:"Причёска, в которой вы — это вы, только счастливее.",book:"Записаться",story:"Моя история",
+quote:"«Мечту стать парикмахером я несу с детства. Каждый человек приходит со своей красотой — моя работа в том, чтобы она стала видна».",
+h_side:"Взгляд со стороны",sd0:"Почему это не реклама? Всё хорошее, что появляется в моей жизни, я стараюсь передать друзьям. Часто они и сами не знают, что им это нужно, — а потом говорят: «Где ты был раньше?» Поэтому просто делюсь.",sd1:"Я тоже клиент Люси и много лет вижу её работу со стороны. К ней приезжают из Дании, Германии и других стран. Бывало, за её работу ей целовали руки.",sd2:"Записаться к ней порой можно только за две недели. Она никогда не подвинет одного человека ради другого — но если время освобождается, сама перезванивает и предлагает прийти раньше.",sd3:"Её не выбить из колеи. Бывали невесты, которые приходили на нервах, — Люся спокойно делала своё дело, а потом они возвращались с цветами: на свадьбе все восхищались не платьем, а образом, который так красиво лёг на лицо.",sd4:"Даже меня она дома не подстригает: «Я тебя запишу — в салон». Для неё это вопрос уважения к работе: всё должно быть там, где для этого всё приготовлено.",sd5:"А однажды Люся привела к своей учительнице Людмиле Зинченко подругу. Та спросила прямо: «А если мне не понравится то, что вы сделаете?» Людмила ответила просто: «Тогда больше ко мне не придёшь». Ни «верну деньги», ни «переделаю» — только спокойная уверенность в своей работе. Вот у какого мастера училась Люся.",sd_sign:"— Дружеский совет от Жоры. Ни в коем случае не реклама.",h_story:"Моя история",y1:"Детство",s1:"Моя бабушка работала кассиром в знаменитом львовском салоне «Чародейка». Там, среди зеркал и запаха лака, родилась мечта — стать мастером.",
+y2:"Учёба",s2:"Ещё до переезда в Литву я прошла частные курсы у Людмилы Зинченко — парикмахера, которого знает вся Украина. Она стала моим первым учителем: поставила мне руки и с любовью передала почти все свои знания.",
+kubok:"Мой приз с конкурса 2002 года — стеклянная голова с локонами.",s3:"Международный конкурс парикмахеров: моя работа заняла второе место в своей категории.",y4:"Сегодня",s4:"Живу и работаю в Литве. Не перестаю учиться: с тех пор мастерство только выросло, и каждую новую технику я сначала пробую сама. Не раз проходила курсы у мастеров школы Долорес Кондрашовой — в Вильнюсе и в Риге.",
+love:"Сделано с любовью!",pets_t:"💎 Камешки питомцев — светлая память о любимцах →",mult_t:"Мультики для детей",app_t:"📱 Приложение Люси",app_d:"Голосовая помощница для Android: записи, напоминания клиентам, звонки",sf_d:"Камешки памяти и другие работы студии",fig_hint:"Крутите фигурку пальцем",h_svc:"С чем я помогу",v1:"Стрижки — женские и мужские",v2:"Причёски к празднику",v3:"Свадебные причёски",v5:"Мужские стрижки и причёски",v6:"Окрашивание",v7:"Плетение кос",v4:"Совет: какая стрижка подойдёт именно вам",v8:"Восстанавливающие процедуры для волос",svc_note:"Принимаю в салоне. Цены и свободное время — по записи. Позвоните или напишите. Обычно запись — на одну-две недели вперёд. Если время освободится раньше, я сама перезвоню.",
+h_more:"Не только волосы",more:"Я люблю делать красоту руками: шью авторских кукол (первую — рыжую старушку-фею в очках и с волшебной палочкой — сделала на мастер-классе у Ольги) и выращиваю цветы — анютины глазки в плетёных корзинках, бегонии, сирень.",
+h_contact:"Записаться",contact:"Позвоните или напишите, какую причёску хотите и когда вам удобно, — я подберу время.",call:"📞 Позвонить",book2:"✉️ Написать Люсе",foot:"Страница сделана с любовью в Studio Factura"},
+lt:{title:"Liusia — kirpėja stilistė",kick:"Kirpėja stilistė · Vilnius",name:"Liusia",sub:"Šukuosena, su kuria jūs — tai jūs, tik laimingesni.",book:"Užsiregistruoti",story:"Mano istorija",
+quote:"„Svajonę tapti kirpėja nešiojuosi nuo vaikystės. Kiekvienas žmogus ateina su savo grožiu — mano darbas, kad jis taptų matomas.“",
+h_side:"Žvilgsnis iš šalies",sd0:"Kodėl tai ne reklama? Viskuo geru, kas atsiranda mano gyvenime, stengiuosi pasidalyti su draugais. Dažnai jie patys nežino, kad jiems to reikia, — o paskui sako: „Kur tu buvai anksčiau?“ Todėl tiesiog dalijuosi.",sd1:"Aš irgi esu Liusios klientas ir daug metų matau jos darbą iš šalies. Pas ją atvyksta iš Danijos, Vokietijos ir kitų šalių. Būdavo, už jos darbą jai bučiuodavo rankas.",sd2:"Užsiregistruoti pas ją kartais galima tik po dviejų savaičių. Ji niekada nenustums vieno žmogaus dėl kito — bet jei laikas atsilaisvina, pati paskambina ir pasiūlo ateiti anksčiau.",sd3:"Jos neišmuši iš vėžių. Būdavo nuotakų, kurios ateidavo susinervinusios, — Liusia ramiai darydavo savo darbą, o paskui jos sugrįždavo su gėlėmis: vestuvėse visi žavėjosi ne suknele, o įvaizdžiu, kuris taip gražiai derėjo prie veido.",sd4:"Net manęs ji namuose nekerpa: „Užregistruosiu tave — į saloną.“ Jai tai pagarbos darbui klausimas: viskas turi vykti ten, kur viskam pasiruošta.",sd5:"Kartą Liusia atsivedė pas savo mokytoją Liudmilą Zinčenko draugę. Ši tiesiai paklausė: „O jei man nepatiks tai, ką padarysite?“ Liudmila atsakė paprastai: „Tada daugiau pas mane neateisi.“ Nei „grąžinsiu pinigus“, nei „perdarysiu“ — tik ramus pasitikėjimas savo darbu. Štai pas kokią meistrę mokėsi Liusia.",sd_sign:"— Draugiškas Žoros patarimas. Jokiu būdu ne reklama.",h_story:"Mano istorija",y1:"Vaikystė",s1:"Mano močiutė dirbo kasininke garsiame Lvovo grožio salone „Čarodeika“. Ten, tarp veidrodžių ir lako kvapo, gimė svajonė tapti meistre.",
+y2:"Mokslai",s2:"Dar prieš persikeldama į Lietuvą baigiau privačius kursus pas Liudmilą Zinčenko — kirpėją, kurią žino visa Ukraina. Ji tapo mano pirmąja mokytoja: išmokė mano rankas ir su meile perdavė beveik visas savo žinias.",
+kubok:"Mano 2002 metų konkurso prizas — stiklinė galva su garbanomis.",s3:"Tarptautinis kirpėjų konkursas: mano darbas savo kategorijoje užėmė antrąją vietą.",y4:"Šiandien",s4:"Gyvenu ir dirbu Lietuvoje. Nenustoju mokytis: meistriškumas nuo tada tik augo, o kiekvieną naują techniką pirmiausia išbandau pati. Ne kartą baigiau Dolores Kondrašovos mokyklos meistrų kursus Vilniuje ir Rygoje.",
+love:"Sukurta su meile!",pets_t:"💎 Augintinių akmenėliai — šviesus atminimas apie mylimus gyvūnus →",mult_t:"Animaciniai filmukai vaikams",app_t:"📱 Liusios programėlė",app_d:"Balso padėjėja Android telefonui: registracijos, priminimai klientams, skambučiai",sf_d:"Atminimo akmenėliai ir kiti studijos darbai",fig_hint:"Pasukite figūrėlę pirštu",h_svc:"Kuo galiu padėti",v1:"Kirpimai — moterims ir vyrams",v2:"Proginės šukuosenos",v3:"Vestuvinės šukuosenos",v5:"Vyriški kirpimai ir šukuosenos",v6:"Dažymai",v7:"Kasų pynimas",v4:"Patarimas: koks kirpimas tinka būtent jums",v8:"Atstatančios procedūros plaukams",svc_note:"Priimu salone. Kainos ir laisvas laikas — registruojantis. Parašykite, ir aš atsakysiu. Paprastai registruojamasi savaitei ar dviem į priekį. Jei laikas atsilaisvins anksčiau, pati paskambinsiu.",
+h_more:"Ne tik plaukai",more:"Mėgstu kurti grožį rankomis: siuvu autorines lėles (pirmąją — rudaplaukę senutę fėją su akiniais ir stebuklinga lazdele — sukūriau Olgos meistriškumo pamokoje) ir auginu gėles — našlaites pintuose krepšeliuose, begonijas, alyvas.",
+h_contact:"Užsiregistruoti",contact:"Paskambinkite arba parašykite, kokios šukuosenos norite ir kada jums patogu, — parinksiu laiką.",call:"📞 Paskambinti",book2:"✉️ Parašyti Liusiai",foot:"Puslapis sukurtas su meile Studio Factura"},
+pl:{title:"Lusia — fryzjerka stylistka",kick:"Fryzjerka stylistka · Wilno",name:"Lusia",sub:"Fryzura, w której jesteś sobą — tylko szczęśliwszą.",book:"Umów się",story:"Moja historia",
+quote:"„Marzenie, by zostać fryzjerką, noszę w sobie od dzieciństwa. Każdy przychodzi ze swoim pięknem — moją pracą jest sprawić, by stało się widoczne.”",
+h_side:"Spojrzenie z boku",sd0:"Dlaczego to nie reklama? Wszystkim dobrym, co pojawia się w moim życiu, staram się dzielić z przyjaciółmi. Często sami nie wiedzą, że tego potrzebują, — a potem mówią: „Gdzie byłeś wcześniej?” Dlatego po prostu się dzielę.",sd1:"Ja też jestem klientem Lusi i od lat widzę jej pracę z boku. Przyjeżdżają do niej z Danii, Niemiec i innych krajów. Zdarzało się, że za jej pracę całowano ją po rękach.",sd2:"Zapisać się do niej czasem można dopiero za dwa tygodnie. Nigdy nie przesunie jednej osoby dla drugiej — ale gdy zwolni się termin, sama oddzwania i proponuje przyjść wcześniej.",sd3:"Nic nie wytrąci jej z równowagi. Zdarzały się panny młode, które przychodziły zdenerwowane, — Lusia spokojnie robiła swoje, a potem wracały z kwiatami: na weselu wszyscy zachwycali się nie suknią, lecz wizerunkiem, który tak pięknie pasował do twarzy.",sd4:"Nawet mnie nie strzyże w domu: „Zapiszę cię — do salonu.” Dla niej to kwestia szacunku do pracy: wszystko powinno dziać się tam, gdzie wszystko jest do tego przygotowane.",sd5:"Kiedyś Lusia przyprowadziła do swojej nauczycielki Ludmiły Zinczenko przyjaciółkę. Ta zapytała wprost: „A jeśli nie spodoba mi się to, co pani zrobi?” Ludmiła odpowiedziała po prostu: „To więcej do mnie nie przyjdziesz.” Ani „oddam pieniądze”, ani „poprawię” — tylko spokojna pewność swojej pracy. Oto u jakiej mistrzyni uczyła się Lusia.",sd_sign:"— Przyjacielska rada od Żory. W żadnym wypadku nie reklama.",h_story:"Moja historia",y1:"Dzieciństwo",s1:"Moja babcia pracowała jako kasjerka w słynnym lwowskim salonie „Czarodziejka”. Tam, wśród luster i zapachu lakieru, narodziło się marzenie, by zostać mistrzynią.",
+y2:"Nauka",s2:"Jeszcze przed przeprowadzką na Litwę ukończyłam prywatne kursy u Ludmiły Zinczenko — fryzjerki, którą zna cała Ukraina. Stała się moją pierwszą nauczycielką: wyrobiła mi rękę i z miłością przekazała niemal całą swoją wiedzę.",
+kubok:"Moja nagroda z konkursu w 2002 roku — szklana głowa z lokami.",s3:"Międzynarodowy konkurs fryzjerski: moja praca zajęła drugie miejsce w swojej kategorii.",y4:"Dziś",s4:"Mieszkam i pracuję na Litwie. Wciąż się uczę: od tamtej pory umiejętności tylko urosły, a każdą nową technikę najpierw wypróbowuję na sobie. Wielokrotnie kończyłam kursy u mistrzów szkoły Dolores Kondraszowej — w Wilnie i w Rydze.",
+love:"Zrobione z miłością!",pets_t:"💎 Kamyki zwierzaków — jasna pamięć o ukochanych pupilach →",mult_t:"Bajki dla dzieci",app_t:"📱 Aplikacja Lusi",app_d:"Asystentka głosowa na Androida: wizyty, przypomnienia dla klientów, połączenia",sf_d:"Kamyki pamięci i inne prace studia",fig_hint:"Obróć figurkę palcem",h_svc:"W czym pomogę",v1:"Strzyżenie — damskie i męskie",v2:"Fryzury okolicznościowe",v3:"Fryzury ślubne",v5:"Strzyżenie i fryzury męskie",v6:"Koloryzacja",v7:"Plecenie warkoczy",v4:"Porada: jakie strzyżenie pasuje właśnie Tobie",v8:"Zabiegi regenerujące włosy",svc_note:"Przyjmuję w salonie. Ceny i wolne terminy — przy zapisie. Napisz, a odpowiem. Zwykle zapisy są na tydzień lub dwa do przodu. Jeśli termin zwolni się wcześniej, sama zadzwonię.",
+h_more:"Nie tylko włosy",more:"Lubię tworzyć piękno rękami: szyję autorskie lalki (pierwszą — rudą staruszkę wróżkę w okularach i z różdżką — zrobiłam na warsztatach u Olgi) i hoduję kwiaty — bratki w wiklinowych koszykach, begonie, bez.",
+h_contact:"Umów się",contact:"Zadzwoń lub napisz, jaką fryzurę chcesz i kiedy Ci pasuje — dobiorę termin.",call:"📞 Zadzwoń",book2:"✉️ Napisz do Lusi",foot:"Strona stworzona z miłością w Studio Factura"},
+uk:{title:"Люся — перукар-стиліст",kick:"Перукар-стиліст · Вільнюс",name:"Люся",sub:"Зачіска, у якій ви — це ви, тільки щасливіші.",book:"Записатися",story:"Моя історія",
+quote:"«Мрію стати перукарем я несу з дитинства. Кожна людина приходить зі своєю красою — моя робота в тому, щоб вона стала помітною».",
+h_side:"Погляд збоку",sd0:"Чому це не реклама? Усім добрим, що з'являється в моєму житті, я намагаюся поділитися з друзями. Часто вони й самі не знають, що їм це потрібно, — а потім кажуть: «Де ти був раніше?» Тому просто ділюся.",sd1:"Я теж клієнт Люсі й багато років бачу її роботу збоку. До неї приїжджають з Данії, Німеччини та інших країн. Бувало, за її роботу їй цілували руки.",sd2:"Записатися до неї часом можна лише за два тижні. Вона ніколи не посуне одну людину заради іншої — але якщо час звільняється, сама передзвонює й пропонує прийти раніше.",sd3:"Її не вибити з колії. Бували наречені, які приходили на нервах, — Люся спокійно робила свою справу, а потім вони поверталися з квітами: на весіллі всі захоплювалися не сукнею, а образом, який так гарно ліг на обличчя.",sd4:"Навіть мене вона вдома не підстригає: «Я тебе запишу — в салон». Для неї це питання поваги до роботи: усе має відбуватися там, де для цього все приготовано.",sd5:"Якось Люся привела до своєї вчительки Людмили Зінченко подругу. Та спитала прямо: «А якщо мені не сподобається те, що ви зробите?» Людмила відповіла просто: «Тоді більше до мене не прийдеш». Ні «поверну гроші», ні «перероблю» — лише спокійна впевненість у своїй роботі. Ось у якого майстра вчилася Люся.",sd_sign:"— Дружня порада від Жори. У жодному разі не реклама.",h_story:"Моя історія",y1:"Дитинство",s1:"Моя бабуся працювала касиркою у знаменитому львівському салоні «Чарівниця». Там, серед дзеркал і запаху лаку, народилася мрія — стати майстром.",
+y2:"Навчання",s2:"Ще до переїзду до Литви я пройшла приватні курси в Людмили Зінченко — перукаря, якого знає вся Україна. Вона стала моєю першою вчителькою: поставила мені руки й з любов'ю передала майже всі свої знання.",
+kubok:"Мій приз з конкурсу 2002 року — скляна голова з локонами.",s3:"Міжнародний конкурс перукарів: моя робота посіла друге місце у своїй категорії.",y4:"Сьогодні",s4:"Живу й працюю в Литві. Не припиняю вчитися: відтоді майстерність тільки зросла, і кожну нову техніку я спершу пробую на собі. Не раз проходила курси в майстрів школи Долорес Кондрашової — у Вільнюсі та в Ризі.",
+love:"Зроблено з любов\u2019ю!",pets_t:"💎 Камінчики улюбленців — світла пам\u2019ять про улюбленців →",mult_t:"Мультики для дітей",app_t:"📱 Застосунок Люсі",app_d:"Голосова помічниця для Android: записи, нагадування клієнтам, дзвінки",sf_d:"Камінчики пам\u2019яті та інші роботи студії",fig_hint:"Покрутіть фігурку пальцем",h_svc:"З чим я допоможу",v1:"Стрижки — жіночі й чоловічі",v2:"Зачіски до свята",v3:"Весільні зачіски",v5:"Чоловічі стрижки та зачіски",v6:"Фарбування",v7:"Плетіння кіс",v4:"Порада: яка стрижка пасує саме вам",v8:"Відновлювальні процедури для волосся",svc_note:"Приймаю в салоні. Ціни та вільний час — за записом. Напишіть, і я відповім. Зазвичай запис — на один-два тижні вперед. Якщо час звільниться раніше, я сама передзвоню.",
+h_more:"Не тільки волосся",more:"Я люблю створювати красу руками: шию авторських ляльок (першу — руду бабусю-фею в окулярах і з чарівною паличкою — зробила на майстер-класі в Ольги) і вирощую квіти — братки в плетених кошиках, бегонії, бузок.",
+h_contact:"Записатися",contact:"Зателефонуйте або напишіть, яку зачіску хочете і коли вам зручно, — я підберу час.",call:"📞 Зателефонувати",book2:"✉️ Написати Люсі",foot:"Сторінку зроблено з любов'ю в Studio Factura"}
+};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+let lang=new URLSearchParams(location.search).get("lang")||LS("ly-lang")||"lt";if(!T[lang])lang="lt";
+const subj={ru:"Запись к Люсе",lt:"Registracija pas Liusią",pl:"Zapis do Lusi",uk:"Запис до Люсі"};
+function render(){const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
+ document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(t[k]!=null)e.textContent=t[k]});
+ document.getElementById("heroImg").alt=t.title;document.getElementById("kubokImg").alt=t.kubok;document.querySelectorAll("[data-t-alt]").forEach(e=>{e.alt=t[e.dataset.tAlt]||""});
+ document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href="mailto:liusi@studiofactura.com?subject="+encodeURIComponent(subj[lang]));
+ {const L=[["lt","LT","Lietuvių"],["pl","PL","Polski"],["uk","UA","Українська"],["ru","RU","Русский"]],cur=L.find(x=>x[0]===lang);
+ document.getElementById("langs").innerHTML=`<button id="lbtn" aria-haspopup="true" aria-expanded="false">🌐 ${cur[1]} ▾</button><div class="lmenu" id="lmenu" hidden>${L.map(([k,c,n])=>`<button data-l="${k}" class="${k===lang?"on":""}" aria-pressed="${k===lang}">${c} · ${n}</button>`).join("")}</div>`}}
+document.getElementById("langs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="lbtn"){const m=document.getElementById("lmenu");m.hidden=!m.hidden;b.setAttribute("aria-expanded",!m.hidden);return}const l=b.dataset.l;if(l){lang=l;LS("ly-lang",l);render()}};document.addEventListener("click",e=>{if(!e.target.closest("#langs")){const m=document.getElementById("lmenu");if(m)m.hidden=true}});
+render();
+})();
+</script>
+
+<div class="ov3d" id="ov3d" role="dialog" aria-label="3D"><button type="button" class="x" id="x3d" aria-label="✕">✕</button><div class="tip">↻ 👆 · 🔍 🤏</div></div>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from '/nbn-zerkalo/lib/three/addons/loaders/GLTFLoader.js';import {OrbitControls} from '/nbn-zerkalo/lib/three/addons/controls/OrbitControls.js';
+const mini=document.getElementById('mini3d'),ov=document.getElementById('ov3d');
+try{
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+const cv=r.domElement;mini.appendChild(cv);
+const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0xb8c4bc,1.6));const d=new THREE.DirectionalLight(0xffffff,1.8);d.position.set(1.5,2.5,2.5);sc.add(d);const d2=new THREE.DirectionalLight(0xfff2e6,0.7);d2.position.set(-2,1.5,-1.5);sc.add(d2);
+const cam=new THREE.PerspectiveCamera(28,3/4,0.01,50);const oc=new OrbitControls(cam,cv);oc.enableDamping=true;oc.enablePan=false;oc.enableZoom=false;oc.enableRotate=false;oc.autoRotate=true;oc.autoRotateSpeed=2.2;
+let big=false,home=null;
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',size);
+new GLTFLoader().load('/nbn-zerkalo/img/mastera/lucy3d.glb',g=>{const m=g.scene;sc.add(m);const b=new THREE.Box3().setFromObject(m),c=b.getCenter(new THREE.Vector3()),h=b.getSize(new THREE.Vector3()).y;oc.target.set(c.x,c.y+h*0.04,c.z);const dist=h*0.5/Math.tan(THREE.MathUtils.degToRad(14))*1.22;cam.position.set(c.x,c.y+h*0.08,c.z+dist);oc.minDistance=dist*0.25;oc.maxDistance=dist*1.6;home=cam.position.clone();oc.update();size();
+ (function loop(){requestAnimationFrame(loop);oc.update();r.render(sc,cam)})()});
+function open(){big=true;ov.classList.add('on');ov.insertBefore(cv,ov.firstChild);oc.enableRotate=true;oc.enableZoom=true;oc.autoRotateSpeed=1.2;setTimeout(size,30);cv.addEventListener('pointerdown',stop,{once:true})}
+function stop(){oc.autoRotate=false}
+function close(){big=false;ov.classList.remove('on');mini.appendChild(cv);oc.enableRotate=false;oc.enableZoom=false;oc.autoRotate=true;oc.autoRotateSpeed=2.2;if(home)cam.position.copy(home);oc.update();setTimeout(size,30)}
+mini.addEventListener('click',()=>{if(!big)open()});document.getElementById('x3d').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&big)close()});
+}catch(e){mini.remove()}
+</script>
+<script src="/nbn-zerkalo/sf-apps.js" data-app="lucy" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

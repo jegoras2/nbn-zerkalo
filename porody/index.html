@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Породы собак и кошек · Studio Factura</title>
+<meta name="description" content="Породы собак и кошек: милые, охранные, бойцовые; вес и рост; у каких знаменитых людей жили эти питомцы.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<style>
+:root{--bg:#f6f2ea;--panel:#fff;--ink:#1f1d1a;--mut:#6c675f;--line:#e4dccd;--gold:#b8832a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1426;--panel:#18203a;--ink:#f1efe9;--mut:#a7acc4;--line:#2b3556;--gold:#e0b552;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1426;--panel:#18203a;--ink:#f1efe9;--mut:#a7acc4;--line:#2b3556;--gold:#e0b552;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:14px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+a{color:var(--gold);font-weight:700}
+h1{margin:0;font-size:clamp(26px,6vw,38px)} p{margin:0}
+.lead{color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.cards{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.card h3{margin:0;font-size:19px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.m{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
+.own{color:var(--mut);font-size:15px}
+.note{color:var(--mut);font-size:14px}
+footer{color:var(--mut);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/nbn-zerkalo/">← Studio Factura</a></nav>
+<header><h1>🐕🐈 Породы собак и кошек</h1><p class="lead">Какие бывают породы, кто милый, кто охраняет, а кто был бойцовым. Вес и рост, а ещё у каких известных людей жили такие питомцы.</p></header>
+<p><a href="/nbn-zerkalo/veterinar/privivki/">💉 Прививки, глисты и болезни питомцев →</a></p>
+<div class="tabs" id="pets"></div>
+<div class="tabs" id="kinds"></div>
+<div class="cards" id="list"></div>
+<p class="note">Вес и рост взяты как средние ориентиры для взрослых животных. У отдельной собаки или кошки цифры могут отличаться. Бойцовыми называют породы, которых раньше выводили для травли и боёв. Характер животного зависит от воспитания, а в ряде стран на такие породы есть ограничения. Перед покупкой посоветуйся с кинологом, фелинологом и ветеринаром.</p>
+<footer>© 2026 Studio Factura · Породы собак и кошек</footer>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+let D={dogs:[],cats:[]},P="dogs",K="Все";
+const KD=["Все","милая","охранная","бойцовая"],KC=["Все","ласковая","спокойная","игривая","энергичная","независимая","разговорчивая"];
+function ui(){$("pets").innerHTML=[["dogs","🐕 Собаки"],["cats","🐈 Кошки"]].map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${k===P}">${l}</button>`).join("");
+ const ks=P==="dogs"?KD:KC;if(!ks.includes(K))K="Все";
+ $("kinds").innerHTML=ks.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===K}">${k==="Все"?"Все":esc(k)}</button>`).join("");
+ $("list").innerHTML=D[P].filter(x=>K==="Все"||x.c===K).map(x=>`<article class="card"><h3>${esc(x.n)}</h3><div class="row"><span class="tag">${esc(x.t)}</span><span class="tag">${esc(x.c)}</span></div><div class="m"><span>⚖️ ${esc(x.w)}</span><span>📏 ${esc(x.h)}</span></div><p>${esc(x.d)}</p><p class="own">⭐ ${esc(x.o)}</p></article>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.p){P=b.dataset.p;K="Все";ui()}else if(b.dataset.k){K=b.dataset.k;ui()}});
+fetch("/nbn-zerkalo/porody/data.json?v=1").then(r=>r.json()).then(j=>{D=j;ui()});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-faq.js?v=1" defer></script>
+</body>
+</html>

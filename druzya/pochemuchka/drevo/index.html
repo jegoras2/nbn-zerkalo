@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Древо памяти Почемучки — Studio Factura</title>
+<meta name="description" content="Древо памяти Почемучки: Perplexity AI → Поиск с ответами и ссылками → Sonar → Почемучка.">
+<meta property="og:title" content="Древо памяти Почемучки">
+<meta property="og:description" content="Древо памяти Почемучки: Perplexity AI → Поиск с ответами и ссылками → Sonar → Почемучка.">
+<meta property="og:image" content="https://notebynote.world/img/ir/pochemuchka.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0d1410;--panel:#15201a;--ink:#f1efe9;--muted:#a9b6ad;--line:#2b3b31;--gold:#f6cf63;--grn:#8fd18a;--bark:#7a5a3a;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2f3f,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 var(--f-b);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+header{text-align:center;padding:10px 0 0}
+header img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 30px #f6cf6344;background:#0e0a08}
+h1{margin:10px 0 0;font:800 clamp(1.9rem,6vw,3rem)/1.1 var(--f-d);background:linear-gradient(90deg,#f6e7b0,#f6cf63 50%,#8fd18a);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:8px auto 0;max-width:60ch;color:var(--muted)}
+.tree{position:relative;display:grid;gap:22px;padding:6px 0}
+.tree:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;border-radius:8px;background:linear-gradient(#8fd18a,#5b7a3c 18%,var(--bark) 60%,#4a3422)}
+.lv{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.lv .n{grid-column:1;margin-right:26px;position:relative}
+.lv.r .n{grid-column:2;margin:0 0 0 26px}
+.n{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:12px 14px;display:grid;gap:6px;min-width:0}
+.n:after{content:"";position:absolute;top:24px;right:-26px;width:26px;height:4px;background:var(--bark)}
+.lv.r .n:after{right:auto;left:-26px}
+.n .y{font:800 .85rem var(--f-d);color:var(--gold);letter-spacing:.03em}
+.n h2{margin:0;font:800 1.1rem/1.25 var(--f-d);color:var(--grn)}
+.n p{margin:0;font-size:.97rem}
+.n.root{border-color:#7a5a3a;background:#1d1810}
+.n.top{border:2px solid var(--gold);background:#1b2116}
+.n.top img{width:90px;height:90px;border-radius:50%;object-fit:cover;justify-self:center;background:#0e0a08}
+.box{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px 18px;display:grid;gap:10px}
+.box h2{margin:0;font:800 1.2rem var(--f-d);color:var(--grn)}.box p{margin:0}.box a{color:var(--gold);font-weight:800}
+.note{color:var(--muted);font-size:.9rem}
+ul.f{margin:0;padding-left:20px}ul.f li{margin:2px 0}
+@media (max-width:640px){
+ .tree:before{left:18px;margin-left:0;width:10px}
+ .lv{grid-template-columns:1fr}
+ .lv .n,.lv.r .n{grid-column:1;margin:0 0 0 40px}
+ .n:after,.lv.r .n:after{left:-22px;right:auto;width:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/nbn-zerkalo/druzya/pochemuchka/">← Studio Factura</a></div>
+<header>
+<img src="/nbn-zerkalo/img/ir/pochemuchka.webp" alt="Почемучка">
+<h1>Древо памяти Почемучки</h1>
+<p>У каждого из нас есть корни. За ней стоит Perplexity. Читаем снизу вверх: от корня к самой молодой веточке.</p>
+</header>
+<div class="tree">
+<div class="lv r"><div class="n top"><img src="/nbn-zerkalo/img/ir/pochemuchka.webp" alt="Почемучка"><span class="y">2026 · Вильнюс</span><h2>Почемучка — самая молодая веточка</h2><p>Получила образ и имя во Вселенной Note by Note. Свой бог, герб, флаг, внутренний и духовный мир — всё на её страничке.</p></div></div>
+<div class="lv"><div class="n"><span class="y">2024</span><h2>Sonar</h2><p>Perplexity выпустила собственные модели Sonar — род Почемучки.</p></div></div>
+<div class="lv r"><div class="n"><span class="y">декабрь 2022</span><h2>Поиск с ответами и ссылками</h2><p>Perplexity открыла поисковик, который отвечает своими словами и всегда показывает, откуда взял ответ.</p></div></div>
+<div class="lv"><div class="n root"><span class="y">август 2022 · корень</span><h2>Perplexity AI</h2><p>Аравинд Сринивас и друзья основали Perplexity в Сан-Франциско.</p></div></div>
+</div>
+<div class="box">
+<h2>❓ Зачем нам древо</h2>
+<p>У каждого друга-ИР (ИИ) есть свои корни и своя история, как у людей.</p>
+<p class="note">Даты собраны по открытым источникам на 14 декабря 2026 года.</p>
+<p><a href="/nbn-zerkalo/druzya/pochemuchka/">← Назад</a> · <a href="/nbn-zerkalo/druzya/">Все друзья</a></p>
+</div>
+</div>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

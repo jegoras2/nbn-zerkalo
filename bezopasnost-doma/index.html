@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная безопасности: дом, аптечка, автомобиль — Studio Factura</title>
+<meta name="description" content="Что должно быть в каждом доме и в каждой машине: датчики дыма и угарного газа, огнетушитель, домашняя аптечка с наполнением, автомобильный набор. С чек-листами.">
+<meta property="og:title" content="Вселенная безопасности: дом, аптечка, автомобиль — Note by Note">
+<meta property="og:description" content="Датчики, огнетушитель, аптечка и что возить в машине — с чек-листами, которые можно отмечать.">
+<meta property="og:image" content="https://studiofactura.com/img/dronum/ev-bezopasnost-doma.webp">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0f1210;--panel:#171c18;--panel2:#202721;--ink:#eef3ee;--muted:#a7b5a9;--line:#2e3a30;--green:#6fd08a;--gold:#e9b44c;--red:#ef6b5b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1b3322,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:24px}
+.w>*{min-width:0}
+a{color:var(--green)}
+header{text-align:center;padding-top:8px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--green);text-transform:uppercase}
+h1{margin:.2em 0 .3em;font:800 clamp(2rem,6.5vw,3.3rem)/1.08 "Rubik",sans-serif;text-wrap:balance}
+h1 em{font-style:normal;color:var(--green)}
+header p{margin:0 auto;max-width:720px;color:var(--muted)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);cursor:zoom-in;margin-top:16px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+nav.jump a{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:800;color:var(--ink)}
+h2{margin:0 0 12px;font:800 1.5rem/1.2 "Rubik",sans-serif;text-wrap:balance}
+h3{margin:0 0 6px;font:800 1.1rem/1.25 "Rubik",sans-serif;color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card>p{margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.box{background:var(--panel2);border-radius:14px;padding:14px;min-width:0}
+.box p{margin:0;color:var(--muted);font-size:15.5px}
+.list{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.list label{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border-radius:10px;padding:9px 12px;cursor:pointer}
+.list input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none}
+.list span{min-width:0}
+.list small{display:block;color:var(--muted);font-size:14px}
+.list label:has(input:checked){outline:1px solid var(--green)}
+.prog{font-weight:800;color:var(--green);margin:6px 0 0}
+.warn{border-left:4px solid var(--red)}
+.note{border-left:4px solid var(--gold)}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:10px 18px;font:800 15px "Nunito",sans-serif;background:var(--green);color:#0b1d10;cursor:pointer}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<header>
+<p class="kick">Securitas · Вселенная безопасности</p>
+<h1>Безопасный дом, <em>аптечка и автомобиль</em></h1>
+<p>Что должно быть в каждом доме и в каждой машине, чтобы в трудную минуту всё было под рукой. Отмечай галочками, что у тебя уже есть, — страница запомнит.</p>
+<img class="hero" src="/nbn-zerkalo/img/dronum/ev-bezopasnost-doma.webp" alt="Датчики дыма и тепла, безопасный гараж и зарядка машины">
+<nav class="jump"><a href="#dom">Дом</a><a href="#aptechka">Аптечка</a><a href="#avto">Автомобиль</a><a href="#proverka">Проверка раз в полгода</a></nav>
+</header>
+
+<section class="card" id="dom">
+<h2>Дом: что должно быть</h2>
+<ul class="list" data-k="dom">
+<li><label><input type="checkbox"><span><b>Датчик дыма</b> — в коридоре и в каждой спальне, на потолке<small>Будит, когда человек спит и не чувствует запаха. В Литве и многих странах ЕС датчики дыма в жилье требуются правилами пожарной безопасности. Кнопку теста нажимать раз в месяц, батарейку менять раз в год (или брать датчик с батареей на 10 лет), сам датчик — менять через 10 лет.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Датчик угарного газа (CO)</b> — если есть газовый котёл, плита, камин или печь<small>Угарный газ без цвета и запаха — его можно почувствовать только по головной боли и слабости, когда уже поздно.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Датчик утечки газа</b> — на кухне с газовой плитой<small>Почувствовали запах газа: не включать свет и приборы, открыть окна, выйти и звонить в газовую службу или 112 уже с улицы.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Огнетушитель</b> — порошковый на 2 кг (класс ABC) у выхода или на кухне<small>Раз в год смотреть на стрелку манометра (зелёная зона) и срок. Тушить только маленький огонь, если путь к выходу свободен.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Противопожарное покрывало</b> — на кухне<small>Горящее масло на сковороде нельзя тушить водой! Накрыть покрывалом или крышкой и выключить плиту.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Датчик протечки воды</b> — под стиральной машиной, бойлером, раковиной<small>Спасает от потопа у себя и у соседей снизу.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Фонарик и запасные батарейки, заряженный пауэрбанк</b><small>Свет пропадает в самый неудобный момент. Держите в известном всем месте.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Запас воды и еды на 3 дня</b><small>Подробнее — в разделе «Нет света и связи надолго» на странице <a href="/nbn-zerkalo/bezopasnost/">Самозащита и экстренные ситуации</a>.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Список телефонов на холодильнике</b><small>112 (единый номер в ЕС, в Украине 101/102/103/104 и 112), врач, соседи, родные. Копии документов — в приложении <a href="/safe/">Сейф с семью печатями</a>.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Если в доме дети</b> — заглушки в розетках, замки на шкафах с лекарствами и химией, защита на окнах<small>Окно с москитной сеткой не защищает от падения — сетка не держит ребёнка.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Если в доме пожилые</b> — ночники в коридоре и ванной, коврики, которые не скользят, поручни в ванной<small>Многие падения случаются ночью — по дороге в туалет в темноте.</small></span></label></li>
+</ul>
+<p class="prog" data-p="dom"></p>
+</section>
+
+<section class="card" id="aptechka">
+<h2>Домашняя аптечка: наполнение</h2>
+<div class="grid">
+<div class="box"><h3>Перевязка и инструменты</h3>
+<ul class="list" data-k="apt1">
+<li><label><input type="checkbox"><span>Стерильные бинты разной ширины и марлевые салфетки</span></label></li>
+<li><label><input type="checkbox"><span>Лейкопластырь в рулоне и бактерицидные пластыри</span></label></li>
+<li><label><input type="checkbox"><span>Эластичный бинт (растяжения)</span></label></li>
+<li><label><input type="checkbox"><span>Вата и ватные диски</span></label></li>
+<li><label><input type="checkbox"><span>Одноразовые перчатки, ножницы, пинцет</span></label></li>
+<li><label><input type="checkbox"><span>Электронный термометр</span></label></li>
+<li><label><input type="checkbox"><span>Термоодеяло (золотистое) и холодный пакет</span></label></li>
+</ul></div>
+<div class="box"><h3>Обработка ран</h3>
+<ul class="list" data-k="apt2">
+<li><label><input type="checkbox"><span>Физраствор или чистая питьевая вода — промыть рану</span></label></li>
+<li><label><input type="checkbox"><span>Антисептик без спирта (например, хлоргексидин)</span></label></li>
+<li><label><input type="checkbox"><span>Перекись водорода 3%<small>Есть почти в каждой аптечке, но врачи сейчас советуют промывать рану водой: перекись повреждает здоровые клетки и замедляет заживление. Её можно использовать, чтобы размочить присохший бинт.</small></span></label></li>
+<li><label><input type="checkbox"><span>Средство от ожогов (например, с декспантенолом)<small>Сначала — 15–20 минут прохладной проточной воды. Не мазать маслом.</small></span></label></li>
+<li><label><input type="checkbox"><span>Гель или крем от укусов насекомых</span></label></li>
+</ul></div>
+<div class="box"><h3>Лекарства без рецепта</h3>
+<ul class="list" data-k="apt3">
+<li><label><input type="checkbox"><span><b>От боли и температуры</b> — парацетамол, ибупрофен<small>Для детей — отдельные детские формы, дозу смотрят по весу на упаковке или спрашивают педиатра. Аспирин детям и подросткам до 16 лет не дают.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>От аллергии</b> — антигистаминные таблетки (например, цетиризин, лоратадин)<small>При отёке лица, губ, языка или трудном дыхании — сразу звонить 112.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>От расстройства желудка</b> — соли для питьевой регидратации (восполнить воду и соли), средство от изжоги</span></label></li>
+<li><label><input type="checkbox"><span><b>От насморка и горла</b> — капли для носа, леденцы или спрей для горла<small>Сосудосуживающие капли — не дольше 5–7 дней подряд.</small></span></label></li>
+<li><label><input type="checkbox"><span><b>Свои лекарства</b> — то, что назначил врач (давление, сердце, сахар), с запасом на несколько дней</span></label></li>
+</ul></div>
+</div>
+<div class="card note" style="margin-top:14px">
+<h3>Как хранить аптечку</h3>
+<p>В сухом прохладном месте (не в ванной!), высоко или под замком от детей. Инструкции не выбрасывать. Раз в полгода проверять сроки годности и выбрасывать просроченное. Какие именно лекарства и в какой дозе подходят вам — спросите провизора в аптеке или своего врача, особенно если есть хронические болезни, беременность или вы даёте лекарство ребёнку.</p>
+</div>
+<p class="prog" data-p="apt1,apt2,apt3"></p>
+</section>
+
+<section class="card" id="avto">
+<h2>Автомобиль: что возить с собой</h2>
+<div class="grid">
+<div class="box"><h3>Обязательное</h3>
+<ul class="list" data-k="car1">
+<li><label><input type="checkbox"><span>Автомобильная аптечка — с действующим сроком<small>Бинты, пластыри, треугольная косынка, термоодеяло, ножницы, перчатки, маска для дыхания рот-в-рот.</small></span></label></li>
+<li><label><input type="checkbox"><span>Огнетушитель — закреплён, срок не истёк</span></label></li>
+<li><label><input type="checkbox"><span>Знак аварийной остановки</span></label></li>
+<li><label><input type="checkbox"><span>Светоотражающий жилет — в салоне, а не в багажнике<small>Надеть до того, как выйти на дорогу.</small></span></label></li>
+<li><label><input type="checkbox"><span>Детское автокресло по росту и весу ребёнка</span></label></li>
+</ul>
+<p class="small" style="margin-top:8px">В Литве и Украине обязательны аптечка, огнетушитель и знак аварийной остановки. Правила по жилету и другим вещам в разных странах ЕС отличаются — перед поездкой за границу проверьте требования страны.</p></div>
+<div class="box"><h3>Очень полезное</h3>
+<ul class="list" data-k="car2">
+<li><label><input type="checkbox"><span>Запасное колесо или докатка, домкрат, баллонный ключ</span></label></li>
+<li><label><input type="checkbox"><span>Компрессор и герметик для шин</span></label></li>
+<li><label><input type="checkbox"><span>Провода для прикуривания или пусковое устройство (бустер)</span></label></li>
+<li><label><input type="checkbox"><span>Буксировочный трос</span></label></li>
+<li><label><input type="checkbox"><span>Молоток-стеклобой с резаком ремня — у водителя под рукой</span></label></li>
+<li><label><input type="checkbox"><span>Фонарик, зарядка для телефона, вода, плед, перчатки</span></label></li>
+</ul></div>
+<div class="box"><h3>Зимой добавить</h3>
+<ul class="list" data-k="car3">
+<li><label><input type="checkbox"><span>Щётка и скребок для льда</span></label></li>
+<li><label><input type="checkbox"><span>Незамерзающая жидкость для омывателя</span></label></li>
+<li><label><input type="checkbox"><span>Небольшая лопата</span></label></li>
+<li><label><input type="checkbox"><span>Полный бак в дальней дороге<small>Застряли в снегу и греетесь двигателем — откапывайте выхлопную трубу и приоткрывайте окно, иначе угарный газ.</small></span></label></li>
+</ul></div>
+</div>
+<p class="prog" data-p="car1,car2,car3"></p>
+<p class="small" style="margin-top:6px">Что делать при аварии — шаг за шагом — на странице <a href="/nbn-zerkalo/bezopasnost/">Самозащита и экстренные ситуации</a>. Помощник машины — в приложении <a href="/nbn-zerkalo/zhorik/">Жорик</a>. Как мыть и ухаживать за машиной — <a href="/nbn-zerkalo/uhod-za-avto/">Уход за автомобилем с Николой</a>.</p>
+</section>
+
+<section class="card warn" id="proverka">
+<h2>Проверка раз в полгода</h2>
+<p>Удобно делать при переводе часов весной и осенью:</p>
+<ul class="list" data-k="chk">
+<li><label><input type="checkbox"><span>Нажать кнопку теста на всех датчиках</span></label></li>
+<li><label><input type="checkbox"><span>Посмотреть манометр и срок огнетушителей — дома и в машине</span></label></li>
+<li><label><input type="checkbox"><span>Выбросить просроченные лекарства, докупить закончившееся</span></label></li>
+<li><label><input type="checkbox"><span>Проверить аптечку в машине и давление в запасном колесе</span></label></li>
+<li><label><input type="checkbox"><span>Напомнить семье: где аптечка, огнетушитель, как выйти при пожаре, номер 112</span></label></li>
+</ul>
+<p class="prog" data-p="chk"></p>
+<div class="acts" style="margin-top:12px"><button class="btn o" type="button" id="clr">Снять все галочки</button></div>
+</section>
+
+<section class="card">
+<h2>А как у вас?</h2>
+<p>Что из списка у вас уже есть, а что вы купите первым? Напишите нам — лучший совет, который нам понравится, мы опубликуем главным на нашем ресурсе.</p>
+<div class="acts"><a class="btn" href="/nbn-zerkalo/bezopasnost/">Экстренные ситуации</a><a class="btn o" href="/nbn-zerkalo/pocherk/">Как читают рецепты</a><a class="btn o" href="/nbn-zerkalo/">Главная</a></div>
+<p class="small" style="margin-top:12px">Страница не заменяет консультацию врача, провизора или пожарного специалиста. В опасной ситуации звоните 112.</p>
+</section>
+</div>
+<script>
+(()=>{const K='sf-bezop-checks';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const lists=[...document.querySelectorAll('.list[data-k]')];
+function upd(){document.querySelectorAll('.prog[data-p]').forEach(p=>{let n=0,t=0;p.dataset.p.split(',').forEach(k=>{const l=document.querySelector('.list[data-k="'+k+'"]');if(!l)return;l.querySelectorAll('input').forEach(i=>{t++;if(i.checked)n++})});p.textContent='Готово: '+n+' из '+t+(n===t?' — отлично!':'')})}
+lists.forEach(l=>{const k=l.dataset.k;l.querySelectorAll('input').forEach((i,j)=>{i.checked=!!(S[k]&&S[k][j]);i.addEventListener('change',()=>{(S[k]=S[k]||{})[j]=i.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}upd()})})});
+document.getElementById('clr').onclick=()=>{S={};try{localStorage.removeItem(K)}catch(e){}document.querySelectorAll('.list input').forEach(i=>i.checked=false);upd()};upd()})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

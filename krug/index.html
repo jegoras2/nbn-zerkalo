@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Круг поддержки — Studio Factura</title>
+<meta name="description" content="Люди по интересам помогают друг другу продвигать своё: музыка, танцы, мультики, фото. Посмотрел чужое — покажут твоё.">
+<style>
+:root{--bg:#14120f;--panel:#1f1c17;--line:#3a3329;--ink:#ece9e2;--soft:#a8a49b;--gold:#d9b25a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:26px max(16px,env(safe-area-inset-left)) 70px}
+.w{max-width:860px;margin:0 auto}
+a{color:var(--gold)}
+.back{font-size:14px;text-decoration:none;color:var(--soft)}
+h1{font:700 clamp(28px,5vw,44px)/1.1 Georgia,serif;color:var(--gold);margin:.3em 0 .2em}
+.lead{color:var(--soft);max-width:64ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 15px;font:600 14px system-ui;cursor:pointer}
+.chips button.on{background:var(--gold);color:#1a1916;border-color:var(--gold)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.stat b{display:block;font-size:26px;color:var(--gold)}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.post h3{margin:.1em 0 .2em;font-size:18px}
+.meta{color:var(--soft);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{border:0;border-radius:11px;padding:10px 18px;font:700 14px system-ui;cursor:pointer;background:var(--gold);color:#1a1916}
+.btn:disabled{opacity:.45;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input,textarea{background:#14120f;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
+.cm{flex:1;min-width:220px}
+.mine{border-color:var(--gold)}
+.note{color:var(--soft);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.add{margin-top:22px}
+.lad{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}.lad div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.lad .av{display:block;width:100%;max-width:200px;aspect-ratio:1;border-radius:16px;margin:0 auto 8px}.lad .lt{display:block;font-size:12px;font-weight:400;font-style:italic;letter-spacing:.08em;color:var(--muted,#a8a49b);margin-top:2px}.lad b{display:block;color:var(--gold);font-size:18px;margin-bottom:2px}.lad small{color:var(--soft);display:block}.lad em{color:var(--ink);font-style:normal;font-weight:700}.lad .top{border-color:var(--gold)}.rule{background:var(--panel);border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;margin:10px 0 4px}
+</style>
+</head>
+<body>
+<div class="w">
+<a class="back" href="/nbn-zerkalo/">← Studio Factura</a>
+<h1>Круг поддержки</h1>
+<p class="lead">Не «друзья» из ленты, которые не смотрят, а люди с общим интересом. Посмотри чужую работу и скажи о ней по-настоящему — тогда и твою покажут кругу.</p>
+<h2 style="font:700 22px Georgia,serif;color:var(--gold);margin:26px 0 4px">Степени близости: не просто «друг»</h2>
+<p class="lead">В обычных соцсетях все «друзья» одинаковы, даже те, кто ни разу не посмотрел твою работу. У нас близость заслуживают живой поддержкой, и она растёт или остывает.</p>
+<div class="lad">
+<div><img class="av" src="/nbn-zerkalo/img/krug/notus.webp?v=1" alt="Знакомый · Notus" loading="lazy"><b>Знакомый<span class="lt">Notus · Nota</span></b><small><em>Что это значит:</em> человек, которого ты знаешь по имени и с кем уже встречался или переписывался. Доверия и близости пока нет, это только начало. Начальная степень для каждого.</small></div>
+<div><img class="av" src="/nbn-zerkalo/img/krug/familiaris.webp?v=1" alt="Приятель · Familiaris" loading="lazy"><b>Приятель<span class="lt">Familiaris</span></b><small><em>Что это значит:</em> с ним легко и приятно общаться, у вас есть общие темы. Но отношения лёгкие, без глубокого доверия: вы не делитесь самым личным и не ждёте помощи в трудный час.</small></div>
+<div><img class="av" src="/nbn-zerkalo/img/krug/socius.webp?v=1" alt="Товарищ · Socius" loading="lazy"><b>Товарищ<span class="lt">Socius · Socia</span></b><small><em>Что это значит:</em> человек, с которым вас связывает общее дело, увлечение или путь. На него можно положиться в этом деле, он идёт рядом и не подводит. Близость держится на общей цели.</small></div>
+<div><img class="av" src="/nbn-zerkalo/img/krug/amicus.webp?v=1" alt="Друг · Amicus" loading="lazy"><b>Друг<span class="lt">Amicus · Amica</span></b><small><em>Что это значит:</em> близкий человек, которому ты доверяешь. Он искренне радуется твоим успехам, говорит честно и поддерживает и в добре, и в беде. Дружбу заслуживают постоянной живой поддержкой.</small></div>
+<div class="top"><img class="av" src="/nbn-zerkalo/img/krug/frater.webp?v=1" alt="Брат / сестра · Frater Soror" loading="lazy"><b>Брат / сестра<span class="lt">Frater · Soror</span></b><small><em>Что это значит:</em> самый высокий статус. Родной по духу, а не по крови: человек, которому доверяешь как себе. Он рядом всегда, делит с тобой радость и беду, прощает и не бросает.</small></div>
+</div>
+<p class="lead" style="margin:16px 0 0">Есть ещё три особых статуса. Они не ступени лестницы, а роли: человека можно назвать учителем, наставником или кумиром независимо от степени близости, и даже вместе с ней, например «брат и наставник».</p>
+<div class="lad">
+<div class="top"><img class="av" src="/nbn-zerkalo/img/krug/magister.webp?v=1" alt="Учитель · Magister" loading="lazy"><b>Учитель<span class="lt">Magister · Magistra</span></b><small><em>Что это значит:</em> тот, кто передаёт знания и умения: музыке, ремеслу, языку, жизни. У него учатся и благодарны ему за каждый урок. Его уважают за то, что он отдаёт.</small></div>
+<div class="top"><img class="av" src="/nbn-zerkalo/img/krug/mentor.webp?v=1" alt="Наставник · Mentor" loading="lazy"><b>Наставник<span class="lt">Mentor</span></b><small><em>Что это значит:</em> тот, кто ведёт по жизненному пути: советует, поддерживает, показывает своим примером, помогает выбрать дорогу и не сдаваться. Это больше, чем учёба: он отвечает за то, каким ты растёшь.</small></div>
+<div class="top"><img class="av" src="/nbn-zerkalo/img/krug/exemplar.webp?v=1" alt="Кумир · Exemplar" loading="lazy"><b>Кумир<span class="lt">Exemplar</span></b><small><em>Что это значит:</em> человек, которым восхищаешься и на кого хочешь быть похожим. Он может не знать тебя лично, но его пример вдохновляет и задаёт планку. Восхищение идёт издалека, без близости.</small></div>
+</div>
+<div class="rule"><b>Правило круга.</b> Если друг перестаёт поддерживать твои посты, он не пропадает, а переходит в приятели. Как только поддержка возвращается, степень снова растёт: знакомый, приятель, товарищ, друг, брат или сестра. Лайк без просмотра не считается.</div>
+<div class="rule"><b>Называй по-своему.</b> Названия степеней можно менять под себя: кому как нравится, пусть сам и меняет. Вместо «брат» — брателло, братишка, братик; вместо «сестра» — сестрёнка; вместо «друг» — дружище; вместо «кумир» — кумирище. Сестра может быть сестричкой, сестрёнкой, сестрищей. Свою аватарку для степени тоже можно сделать самому: наши аватарки — это образец, а не обязанность. Латинское имя и смысл степени остаются прежними, меняется только то, как ты называешь человека. Названия в этом прототипе пока ориентировочные.</div>
+<div class="chips" id="chips"></div>
+<div class="stats"><div class="stat"><b id="sGave">0</b>ты поддержал</div><div class="stat"><b id="sGot">0</b>поддержали тебя</div><div class="stat"><b id="sNeed">3</b>до своего поста</div></div>
+<div id="feed"></div>
+<div class="post add" id="addBox">
+<h3>Показать свою работу кругу</h3>
+<div class="meta" id="addHint">Сначала поддержи три чужие работы — так в круге заведено.</div>
+<div class="row"><input id="aT" placeholder="Название" style="flex:1;min-width:200px"><input id="aL" placeholder="Ссылка (YouTube, сайт…)" style="flex:1;min-width:200px"><button class="btn" id="aB" disabled>Показать кругу</button></div>
+</div>
+<p class="note">Степени и сроки пока придуманы для примера, мы подберём их вместе с первыми участниками. Это прототип: примеры работ тестовые, поддержка пока сохраняется только в твоём браузере. Лайки без просмотра не считаются, а короткие отзывы вроде «класс!» не засчитываются: поддерживаем по-настоящему.</p>
+</div>
+<script>
+(function(){
+var C=['Музыка','Танцы','Мультики','Фото','Книги','Рукоделие'];
+var SEED=[
+ {c:'Музыка',t:'Песня «Две тёти»',a:'Жора',u:'https://studiofactura.com'},
+ {c:'Музыка',t:'Колыбельная для внучки',a:'Автор из Каунаса',u:'https://studiofactura.com'},
+ {c:'Танцы',t:'Карнавалы мира: один большой танцпол',a:'Studio Factura',u:'https://youtu.be/R7etyfpuDds'},
+ {c:'Танцы',t:'Исторические танцы за минуту',a:'Studio Factura',u:'https://youtu.be/yrkIR6rahKY'},
+ {c:'Мультики',t:'Два короля на музыкальном ринге',a:'Studio Factura',u:'https://youtu.be/LzITMmM6yL8'},
+ {c:'Фото',t:'Осенний Вильнюс с дрона',a:'Автор из Вильнюса',u:'https://studiofactura.com'},
+ {c:'Книги',t:'Письма господина Лапидуса: иллюстрации',a:'Studio Factura',u:'https://studiofactura.com'},
+ {c:'Рукоделие',t:'Авторская кукла из ткани',a:'Мастерица',u:'https://studiofactura.com'}];
+var S={cur:C[0],gave:0,got:0,done:{},mine:[]};
+try{var x=JSON.parse(localStorage.getItem('sf-krug')||'null');if(x)S=x}catch(e){}
+function save(){try{localStorage.setItem('sf-krug',JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function safe(u){return /^https?:\/\//i.test(u)?u:'#'}
+function render(){
+ var ch=document.getElementById('chips');ch.innerHTML='';
+ C.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c===S.cur)b.className='on';b.onclick=function(){S.cur=c;save();render()};ch.appendChild(b)});
+ document.getElementById('sGave').textContent=S.gave;document.getElementById('sGot').textContent=S.got;
+ var need=Math.max(0,3-S.gave);document.getElementById('sNeed').textContent=need;
+ document.getElementById('aB').disabled=need>0;
+ document.getElementById('addHint').textContent=need>0?'Сначала поддержи ещё '+need+' чужие работы — так в круге заведено.':'Готово! Покажи свою работу кругу «'+S.cur+'».';
+ var f=document.getElementById('feed');f.innerHTML='';
+ var list=S.mine.filter(function(p){return p.c===S.cur}).concat(SEED.filter(function(p){return p.c===S.cur}));
+ if(!list.length){f.innerHTML='<p class="meta">В этом круге пока пусто. Будь первым.</p>'}
+ list.forEach(function(p,i){
+  var key=p.c+'|'+p.t,d=document.createElement('div'),mine=p.mine;
+  d.className='post'+(mine?' mine':'');
+  d.innerHTML='<h3>'+esc(p.t)+'</h3><div class="meta">'+esc(p.a)+' · круг «'+esc(p.c)+'»'+(mine?' · твоя работа':'')+'</div>'+
+   '<div class="row"><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(safe(p.u))+'">Смотреть</a></div>';
+  if(!mine){
+   var r=document.createElement('div');r.className='row';
+   if(S.done[key]){r.innerHTML='<span class="meta">Ты поддержал эту работу. Спасибо!</span>'}
+   else{r.innerHTML='<input class="cm" placeholder="Что тебе понравилось? (от 15 букв)" disabled><button class="btn" disabled>Поддержать</button>';
+    var a=d.querySelector('a'),inp=r.querySelector('input'),bt=r.querySelector('button'),opened=false;
+    a.addEventListener('click',function(){if(opened)return;opened=true;bt.textContent='Смотрю…';setTimeout(function(){inp.disabled=false;bt.disabled=false;bt.textContent='Поддержать'},8000)});
+    inp.placeholder='Сначала посмотри работу — отзыв откроется через 8 секунд';
+    inp.addEventListener('focus',function(){inp.placeholder='Что тебе понравилось? (от 15 букв)'});
+    bt.onclick=function(){if(inp.value.trim().length<15){inp.focus();inp.placeholder='Напиши чуть подробнее — от 15 букв';return}S.done[key]=1;S.gave++;save();render()};
+   }
+   d.appendChild(r);
+  }
+  f.appendChild(d)});
+}
+document.getElementById('aB').onclick=function(){
+ var t=document.getElementById('aT').value.trim(),u=document.getElementById('aL').value.trim();
+ if(!t||!/^https?:\/\//i.test(u))return;
+ S.mine.unshift({c:S.cur,t:t,a:'Ты',u:u,mine:true});S.got+=0;save();
+ document.getElementById('aT').value='';document.getElementById('aL').value='';render()};
+render();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

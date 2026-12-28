@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная трудоустройства · Vocatio</title>
+<meta name="description" content="Бесплатная доска работы для всего мира: работодатель кладёт критерии, человек — свои навыки, агент сверяет их и всегда объясняет причину отказа. Без поля «возраст».">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#0a0d12;--panel:#141a26;--panel2:#1c2433;--ink:#eef2f8;--muted:#a7b1c4;--line:#2a3448;--acc:#7fd4a8;--gold:#ffd166;--ok:#8fe3b0;--warn:#ff9f7a;--bad:#ff8080;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#1b2a33,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.65 "Nunito",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);text-decoration:none;font-weight:700}
+h1{font:800 clamp(26px,5vw,38px)/1.15 "Rubik",system-ui;margin:4px 0 0;text-wrap:balance}
+h2{font:800 21px/1.25 "Rubik",system-ui;margin:0 0 10px;color:var(--gold)}
+h3{font:800 17px/1.3 "Rubik",system-ui;margin:0 0 6px}
+.lead{color:var(--muted);margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rules{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.rule{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rule b{color:var(--acc);display:block;margin-bottom:4px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--acc);color:#0a1a12;border-color:var(--acc)}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+label span{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin:6px 0}
+.chk input{width:auto}
+.lrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:6px 0}
+button.go{background:var(--acc);border:0;color:#0a1a12;border-radius:10px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:14px}
+button.go:disabled{opacity:.6;cursor:default}
+button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+button.small{padding:8px 12px;font-size:15px}
+.item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.item .ttl{font:800 18px/1.25 "Rubik",system-ui}
+.meta{color:var(--muted);font-size:15px;margin-top:4px}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{background:#243046;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px}
+.v{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:800;font-size:14px}
+.v.zvat{background:#1d4032;color:var(--ok)}.v.mozhno{background:#3b3722;color:var(--gold)}.v.net{background:#40272a;color:var(--bad)}
+.why{margin:8px 0 0;padding-left:20px;font-size:15px}
+.why li{margin:3px 0}
+.why.minus li{color:var(--warn)}.why.plus li{color:var(--ok)}
+.tips{background:#16202c;border-left:3px solid var(--acc);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px}
+.note{color:var(--muted);font-size:15px}
+.keybox{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.keybox input{flex:1 1 240px;letter-spacing:.1em;text-transform:uppercase}
+.msg{margin-top:12px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.keyout{background:#16202c;border:1px dashed var(--acc);border-radius:12px;padding:14px;margin-top:14px;display:none}
+.keyout b{font:800 22px/1.2 "Rubik",system-ui;color:var(--gold);letter-spacing:.12em}
+[hidden]{display:none!important}
+ul.plain{margin:8px 0 0;padding-left:20px}ul.plain li{margin:4px 0}
+.school{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.hint{color:var(--muted);font-size:14px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="top"><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/nuntius/">Nuntius</a></p>
+
+<header>
+<h1>Вселенная трудоустройства</h1>
+<p class="lead">Vocatio — бесплатная доска для всего мира. С одной стороны работодатель со своими критериями, с другой человек со своими навыками. Агент сверяет одно с другим и честно говорит каждой стороне, что получилось, — а если не подошло, объясняет почему и что сделать. Денег не берём ни с кого.</p>
+</header>
+
+<section class="card">
+<h2>Четыре правила, из-за которых мы это сделали</h2>
+<div class="rules">
+ <div class="rule"><b>Отказ всегда с причиной</b>Не «мы вам перезвоним», а по пунктам: не хватило стажа, нет языка, впереди человек с таким-то навыком. И что подучить, чтобы в следующий раз взяли.</div>
+ <div class="rule"><b>Поля «возраст» здесь нет</b>Ни «до 30», ни «после 40». Отсеять по году рождения через нашу доску просто нечем. Считаются стаж, навыки, рекомендации, готовность работать.</div>
+ <div class="rule"><b>Весь мир, любой язык</b>Человек из Нью-Йорка может приехать работать в Литву, литовца может позвать корпорация из Японии. Поиск идёт не по твоему району, а по всей доске; язык общения — дело переводчика, а не причина отказа.</div>
+ <div class="rule"><b>Анкету делаешь ты, а не робот за тебя</b>Шурик задаёт вопросы и помогает собрать слова, но рассказываешь о себе ты. Поэтому на разговоре ты можешь повторить каждое своё слово.</div>
+</div>
+</section>
+
+<nav class="tabs" role="tablist">
+ <button role="tab" id="t-find" aria-selected="true">🙋 Ищу работу</button>
+ <button role="tab" id="t-hire" aria-selected="false">🏭 Ищу работника</button>
+ <button role="tab" id="t-board" aria-selected="false">📋 Доска</button>
+ <button role="tab" id="t-mine" aria-selected="false">🔑 Моё</button>
+ <button role="tab" id="t-start" aria-selected="false">🚀 С чего начать</button>
+ <button role="tab" id="t-school" aria-selected="false">🎓 Школа азов</button>
+</nav>
+
+<!-- ——— Ищу работу ——— -->
+<section class="card" id="p-find">
+<h2>Анкета — собираем вместе</h2>
+<p class="note">Заполняй своими словами. Там, где трудно, нажми «Помочь рассказать» — Шурик предложит формулировку по тому, что ты уже написал, а ты поправишь под себя.</p>
+<div class="two">
+ <div><label>Как к тебе обращаться <span>(имя)</span></label><input id="c-name" maxlength="60" placeholder="Егор"></div>
+ <div><label>Кем хочешь работать</label><input id="c-title" maxlength="120" placeholder="Начальник производства"></div>
+ <div><label>Город</label><input id="c-city" maxlength="60" placeholder="Вильнюс"></div>
+ <div><label>Страна</label><input id="c-country" maxlength="60" placeholder="Литва"></div>
+</div>
+<div class="two">
+ <div><label>Стаж по этой работе, лет</label><input id="c-years" type="number" min="0" max="60" value="0"></div>
+ <div><label>Образование</label><select id="c-edu"><option value="any">школа / без требований</option><option value="prof">профессиональное</option><option value="high">высшее</option></select></div>
+ <div><label>Где готов работать</label><select id="c-mode"><option value="site">на месте</option><option value="hybrid">смешанно</option><option value="remote">удалённо</option></select></div>
+ <div><label>Занятость</label><select id="c-load"><option value="full">полная</option><option value="part">частичная</option><option value="shift">смены</option><option value="project">проект</option><option value="any">любая</option></select></div>
+ <div><label>Хочу от, € в месяц <span>(на руки или до налогов — выбери рядом)</span></label><input id="c-pay" type="number" min="0" max="99999" value="0"></div>
+ <div><label>Какая это сумма</label><select id="c-paykind"><option value="brutto">до налогов</option><option value="netto">на руки</option></select></div>
+</div>
+<label class="chk"><input type="checkbox" id="c-move"> Готов переехать в другой город</label>
+<label class="chk"><input type="checkbox" id="c-world"> Готов уехать в другую страну</label>
+<label class="chk"><input type="checkbox" id="c-visa"> Нужно разрешение на работу (виза, вид на жительство)</label>
+<label class="chk"><input type="checkbox" id="c-refs"> Есть рекомендации с прошлых работ</label>
+<label>Языки <span>(отметь уровень, пустое — не знаю)</span></label>
+<div id="c-langs"></div>
+<label>Права и удостоверения</label>
+<div id="c-lic" class="tagrow"></div>
+<label>Что умею <span>(через запятую: сварка, чтение чертежей, Excel, литовский документооборот…)</span></label>
+<textarea id="c-skills" maxlength="400" placeholder="планирование смены, чтение чертежей, охрана труда, 1С"></textarea>
+<label>Чего хочу от работы <span>(это читает работодатель)</span></label>
+<textarea id="c-want" maxlength="1000" placeholder="Хочу отвечать за участок целиком, а не за одну операцию. Важны понятные нормы и спокойное отношение к людям."></textarea>
+<label>О себе: что сделал руками <span>(примеры работ весят больше красивых слов)</span></label>
+<textarea id="c-about" maxlength="2000" placeholder="Запускал участок из 15 человек, снизил брак с 7% до 2% за полгода…"></textarea>
+<button class="alt small" id="c-help">✍ Помочь рассказать о себе</button>
+<p class="hint">Шурик пишет черновик по твоим же словам — поправь его, чтобы это звучало как ты.</p>
+<div class="two">
+ <div><label>Когда можешь начать</label><input id="c-start" maxlength="60" placeholder="через 2 недели"></div>
+ <div><label>Почта <span>(на неё придёт ключ и отклики)</span></label><input id="c-email" type="email" maxlength="120" placeholder="ty@pochta.lt"></div>
+</div>
+<button class="go" id="c-send">Разместить анкету — бесплатно</button>
+<p class="msg" id="c-msg"></p>
+<div class="keyout" id="c-key"></div>
+</section>
+
+<!-- ——— Ищу работника ——— -->
+<section class="card" id="p-hire" hidden>
+<h2>Вакансия — по критериям, а не по году рождения</h2>
+<p class="note">Обязательные требования агент проверяет жёстко, желательные — добавляют процент совпадения. Чем честнее вилка зарплаты, тем меньше пустых разговоров.</p>
+<div class="two">
+ <div><label>Должность</label><input id="j-title" maxlength="120" placeholder="Начальник производства"></div>
+ <div><label>Компания</label><input id="j-company" maxlength="120" placeholder="UAB Žybartuva"></div>
+ <div><label>Город</label><input id="j-city" maxlength="60" placeholder="Вильнюс"></div>
+ <div><label>Страна</label><input id="j-country" maxlength="60" placeholder="Литва"></div>
+</div>
+<div class="two">
+ <div><label>Нужен стаж от, лет</label><input id="j-years" type="number" min="0" max="40" value="0"></div>
+ <div><label>Образование</label><select id="j-edu"><option value="any">не важно</option><option value="prof">профессиональное</option><option value="high">высшее</option></select></div>
+ <div><label>Где работа</label><select id="j-mode"><option value="site">на месте</option><option value="hybrid">смешанно</option><option value="remote">удалённо</option></select></div>
+ <div><label>Занятость</label><select id="j-load"><option value="full">полная</option><option value="part">частичная</option><option value="shift">смены</option><option value="project">проект</option><option value="any">любая</option></select></div>
+ <div><label>Зарплата от, €</label><input id="j-payfrom" type="number" min="0" max="99999" value="0"></div>
+ <div><label>до, €</label><input id="j-payto" type="number" min="0" max="99999" value="0"></div>
+ <div><label>Какая это сумма</label><select id="j-paykind"><option value="brutto">до налогов</option><option value="netto">на руки</option></select></div>
+</div>
+<label class="chk"><input type="checkbox" id="j-movehelp"> Помогаем с переездом</label>
+<label class="chk"><input type="checkbox" id="j-visahelp"> Помогаем с разрешением на работу</label>
+<label>Языки, которые реально нужны</label>
+<div id="j-langs"></div>
+<label>Права и удостоверения — обязательные</label>
+<div id="j-lic" class="tagrow"></div>
+<label>Обязательные навыки <span>(через запятую; без них не возьмём)</span></label>
+<textarea id="j-skills" maxlength="400" placeholder="планирование производства, чтение чертежей, охрана труда"></textarea>
+<label>Желательные навыки <span>(добавляют процент совпадения)</span></label>
+<textarea id="j-nice" maxlength="400" placeholder="1С, бережливое производство, опыт с литьём"></textarea>
+<label>Описание работы</label>
+<textarea id="j-descr" maxlength="2000" placeholder="Участок 20 человек, две смены, камень и обработка. Что входит в задачи, кому подчиняется, что считаем результатом."></textarea>
+<div class="two">
+ <div><label>Язык объявления</label><select id="j-lang"><option value="ru">русский</option><option value="lt">литовский</option><option value="en">английский</option><option value="pl">польский</option><option value="uk">украинский</option></select></div>
+ <div><label>Почта <span>(на неё придут отклики и ключ)</span></label><input id="j-email" type="email" maxlength="120" placeholder="hr@firma.lt"></div>
+</div>
+<button class="go" id="j-send">Разместить вакансию — бесплатно</button>
+<p class="msg" id="j-msg"></p>
+<div class="keyout" id="j-key"></div>
+</section>
+
+<!-- ——— Доска ——— -->
+<section class="card" id="p-board" hidden>
+<h2>Доска</h2>
+<div class="keybox">
+ <input id="b-q" placeholder="слово: сварщик, Вильнюс, Japan…" style="text-transform:none;letter-spacing:normal">
+ <button class="alt small" id="b-refresh">Обновить</button>
+</div>
+<p class="note" id="b-count">Загружаю…</p>
+<h3 style="margin-top:14px">Вакансии</h3>
+<div id="b-jobs"></div>
+<h3 style="margin-top:18px">Люди, которые ищут работу</h3>
+<p class="note">Почта человека не показывается никому: её открывает только отклик.</p>
+<div id="b-cvs"></div>
+</section>
+
+<!-- ——— Моё ——— -->
+<section class="card" id="p-mine" hidden>
+<h2>Моё — по ключу</h2>
+<p class="note">Ключ из письма (16 знаков). По нему видно свои объявления, кто подходит, причины и отклики.</p>
+<div class="keybox">
+ <input id="m-key" maxlength="19" placeholder="ACDE-FGHJ-KLMN-PQRT">
+ <button class="go" style="margin:0" id="m-go">Открыть</button>
+</div>
+<p class="msg" id="m-msg"></p>
+<div id="m-out"></div>
+</section>
+
+<!-- ——— С чего начать ——— -->
+<section class="card" id="p-start" hidden>
+<h2>Остался без работы — с чего начать</h2>
+<p class="note">Это не теория. Так советовал живой консультант по трудоустройству, и совет оказался правильный.</p>
+<div class="rules" style="margin-top:12px">
+ <div class="rule"><b>1. Не цепляйся сразу за свою сферу</b>Искать работу именно там, где хочется, — самое долгое. Сначала задача простая: зацепиться и быть обеспеченным уже завтра.</div>
+ <div class="rule"><b>2. Рассылай широко</b>Собери адреса компаний — много, разных — и отправь всем короткое письмо. Отвечает малая часть, поэтому и нужен большой список.</div>
+ <div class="rule"><b>3. Зацепился — расти</b>На месте осваиваешь навыки, а новую работу ищешь уже спокойно, с зарплатой в кармане, а не в панике.</div>
+</div>
+<h3 style="margin-top:18px">Письмо для рассылки</h3>
+<p class="note">Заполни коротко — Шурик соберёт черновик, ты поправишь и разошлёшь. Одно и то же письмо, разным компаниям.</p>
+<div class="two">
+ <div><label>Кем готов работать <span>(можно 2–3 варианта)</span></label><input id="s-title" maxlength="140" placeholder="начальник производства, мастер участка, логист"></div>
+ <div><label>Город и готовность ехать</label><input id="s-city" maxlength="100" placeholder="Вильнюс, готов к переезду"></div>
+</div>
+<label>Что умею и что делал</label>
+<textarea id="s-skills" maxlength="600" placeholder="20 лет в производстве и логистике, запускал участки, работал с документами на груз, литовский и английский"></textarea>
+<button class="alt small" id="s-make">✍ Собрать письмо</button>
+<label style="margin-top:14px">Черновик письма</label>
+<textarea id="s-out" maxlength="2000" style="min-height:160px" placeholder="здесь появится письмо — правь его как хочешь"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="alt small" id="s-copy">📋 Копировать письмо</button><a class="alt small" style="text-decoration:none;display:inline-block" href="/nbn-zerkalo/razgovor/">💬 Поговорить с Шуриком</a></div>
+<p class="msg" id="s-msg"></p>
+<h3 style="margin-top:18px">Куда рассылать</h3>
+<ul class="plain">
+ <li>Все вакансии с нашей доски — вкладка «📋 Доска», письмо туда же.</li>
+ <li>Компании своего города, даже без вакансии: половина мест никогда не публикуется.</li>
+ <li>Литовская бесплатная доска <a href="https://darbo.lt" style="color:var(--acc)" target="_blank" rel="noopener">darbo.lt</a> — живёт давно, денег не берёт, известна мало.</li>
+ <li>Веди свой список: куда, когда отправил, что ответили. Без списка на тридцатом письме всё путается.</li>
+</ul>
+</section>
+
+<!-- ——— Школа азов ——— -->
+<section class="card" id="p-school" hidden>
+<h2>Школа азов</h2>
+<p class="note">Университет закончил, а опыта нет — это не приговор. Доска сама показывает, какого навыка не хватило под конкретную вакансию, и даёт короткий план: что прочесть, что сделать руками и как это показать. Не «курс за деньги», а работа-пример, которую можно положить в анкету.</p>
+<ul class="plain">
+ <li><b>Шаг 1.</b> Размести анкету — даже с нулевым стажем.</li>
+ <li><b>Шаг 2.</b> Открой «Моё» по ключу: напротив каждой вакансии написано, чего не хватает именно тебе.</li>
+ <li><b>Шаг 3.</b> Возьми один пункт и сделай по плану ниже. Появился навык — допиши его в анкету, и совпадение пересчитается само.</li>
+</ul>
+<div class="school" style="margin-top:14px">
+ <div class="rule"><b>Чтение чертежей</b>2 недели: обозначения, допуски, виды и разрезы. Работа-пример: описать словами чертёж узла и проверить себя с Шуриком.</div>
+ <div class="rule"><b>Язык до рабочего уровня</b>20 минут вслух каждый день + разговор с Шуриком на этом языке. Уровень «хороший» — за 2–3 месяца, и он снимает половину отказов.</div>
+ <div class="rule"><b>Таблицы и отчёты</b>Формулы, ПРОСМОТРX, сводные. Работа-пример: настоящий отчёт по своим цифрам за месяц.</div>
+ <div class="rule"><b>Руководство участком</b>Планирование смены, нормы, брак, охрана труда, разговор с людьми. Работа-пример: расписать запуск смены на 15 человек.</div>
+ <div class="rule"><b>Склад и логистика</b>Приёмка, адресное хранение, инвентаризация, CMR. Работа-пример: разобрать один рейс от заказа до оплаты.</div>
+ <div class="rule"><b>Удостоверения и права</b>Самый быстрый шаг: погрузчик, электробезопасность, аттестация сварщика — недели, а без них вакансия закрыта наглухо.</div>
+</div>
+<p class="note" style="margin-top:14px">Разбор своего случая — <a href="/nbn-zerkalo/razgovor/" style="color:var(--acc)">поговорить с Шуриком</a>: он спросит, куда ты хочешь, и назовёт первые три шага.</p>
+</section>
+
+<section class="card">
+<h2>Честно о доске</h2>
+<ul class="plain">
+ <li>Денег не берём ни с работодателя, ни с человека. Доска живёт внутри Studio Factura.</li>
+ <li>Почту человека видит только тот работодатель, которому он откликнулся, или тот, кто позвал его сам.</li>
+ <li>Агент не решает за людей: он отсеивает только по тем критериям, которые работодатель написал сам, и всегда показывает, по какому именно пункту не прошло.</li>
+ <li>Ключ объявления — единственный вход к нему. Потерял ключ — напиши на partners@studiofactura.com с той же почты.</li>
+</ul>
+</section>
+</div>
+
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js?v=3" defer></script>
+<script>
+(function(){
+var LANGS=[["lt","литовский"],["en","английский"],["ru","русский"],["pl","польский"],["uk","украинский"],["de","немецкий"],["lv","латышский"],["fr","французский"],["it","итальянский"],["es","испанский"],["ja","японский"],["zh","китайский"]];
+var LICS=[["B","права B"],["BE","права BE"],["C","права C"],["CE","права CE"],["D","права D"],["forklift","погрузчик"],["crane","кран"],["welder","сварка (аттестация)"],["electric","электробезопасность"]];
+var LVL=["—","базовый","хороший","свободный"],MODE={site:"на месте",hybrid:"смешанно",remote:"удалённо"},LOAD={full:"полная",part:"частичная",shift:"смены",project:"проект",any:"любая"},EDU={any:"без требований",prof:"профессиональное",high:"высшее"};
+var LN={};LANGS.forEach(function(l){LN[l[0]]=l[1]});var LIN={};LICS.forEach(function(l){LIN[l[0]]=l[1]});
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+
+// языки и права в формах
+function langRows(box){box.innerHTML=LANGS.map(function(l){return '<div class="lrow"><span>'+l[1]+'</span><select data-lang="'+l[0]+'"><option value="0">—</option><option value="1">базовый</option><option value="2">хороший</option><option value="3">свободный</option></select></div>'}).join("")}
+function licRow(box){box.innerHTML=LICS.map(function(l){return '<label class="chk" style="margin:0"><input type="checkbox" data-lic="'+l[0]+'"> '+l[1]+'</label>'}).join("")}
+function readLangs(box){return [].map.call(box.querySelectorAll("select"),function(s){return{code:s.dataset.lang,level:+s.value}}).filter(function(x){return x.level>0})}
+function readLics(box){return [].filter.call(box.querySelectorAll("input"),function(i){return i.checked}).map(function(i){return i.dataset.lic})}
+langRows($("#c-langs"));langRows($("#j-langs"));licRow($("#c-lic"));licRow($("#j-lic"));
+
+// табы
+var TABS=[["t-find","p-find"],["t-hire","p-hire"],["t-board","p-board"],["t-mine","p-mine"],["t-start","p-start"],["t-school","p-school"]];
+function tab(id){TABS.forEach(function(t){var b=document.getElementById(t[0]),p=document.getElementById(t[1]);b.setAttribute("aria-selected",t[0]===id?"true":"false");p.hidden=t[0]!==id});if(id==="t-board")board()}
+TABS.forEach(function(t){document.getElementById(t[0]).onclick=function(){tab(t[0])}});
+
+function post(a,body){return fetch("/api/vocatio?a="+a,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}})})}
+function say(el,t,cls){el.textContent=t;el.className="msg "+(cls||"")}
+var ERR={title:"Напиши должность (хотя бы 3 буквы).",name:"Напиши, как к тебе обращаться.",email:"Проверь почту.",key:"Ключ из 16 знаков.",notfound:"По этому ключу ничего не нашлось.",origin:"Отправляй со страницы сайта.",no_db:"База сейчас недоступна, попробуй позже."};
+
+// ——— анкета ———
+$("#c-help").onclick=function(){
+  var b=$("#c-help");b.disabled=true;var old=b.textContent;b.textContent="Шурик думает…";
+  var d=["Хочу работать: "+$("#c-title").value,"Стаж: "+$("#c-years").value+" лет","Умею: "+$("#c-skills").value,"Чего хочу от работы: "+$("#c-want").value,"Своими словами: "+$("#c-about").value].join("\n");
+  fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({task:"vocatio",page:"/nbn-zerkalo/vocatio/",messages:[{role:"user",content:"Помоги человеку рассказать о себе работодателю. Вот что он написал сам:\n"+d+"\n\nСобери 3–4 коротких предложения от первого лица: что делал руками, какой получился результат, чего хочет дальше. Только по его словам, ничего не придумывай. Если данных мало — напиши, какие два факта ему стоит добавить."}]})})
+  .then(function(r){return r.json()}).then(function(j){
+    var t=(j&&j.text||"").trim();
+    if(t){var el=$("#c-about");el.value=t;el.focus();say($("#c-msg"),"Черновик готов — поправь под себя, это твои слова.","ok")}
+    else say($("#c-msg"),"Шурик сейчас не ответил. Напиши своими словами — так даже лучше.","err");
+  }).catch(function(){say($("#c-msg"),"Нет связи с Шуриком. Напиши своими словами.","err")})
+  .then(function(){b.disabled=false;b.textContent=old});
+};
+$("#c-send").onclick=function(){
+  var b=$("#c-send");b.disabled=true;say($("#c-msg"),"Отправляю…");
+  post("cv_add",{name:$("#c-name").value,title:$("#c-title").value,city:$("#c-city").value,country:$("#c-country").value,move:$("#c-move").checked,world:$("#c-world").checked,need_visa:$("#c-visa").checked,refs:$("#c-refs").checked,mode:$("#c-mode").value,load:$("#c-load").value,pay_from:$("#c-pay").value,pay_kind:$("#c-paykind").value,years:$("#c-years").value,edu:$("#c-edu").value,langs:readLangs($("#c-langs")),lic:readLics($("#c-lic")),skills:$("#c-skills").value,want:$("#c-want").value,about:$("#c-about").value,start:$("#c-start").value,email:$("#c-email").value})
+  .then(function(j){
+    if(j&&j.ok){say($("#c-msg"),"Анкета на доске.","ok");var k=$("#c-key");k.style.display="block";k.innerHTML='Твой ключ: <b>'+esc(j.key)+'</b><br><span class="note">Запиши его. Он же ушёл на почту. По нему смотри подходящие вакансии и причины отказов в разделе «Моё».</span>';$("#m-key").value=j.key;}
+    else say($("#c-msg"),ERR[j&&j.error]||"Не получилось, проверь поля.","err");
+  }).catch(function(){say($("#c-msg"),"Нет связи. Попробуй ещё раз.","err")}).then(function(){b.disabled=false});
+};
+
+// ——— вакансия ———
+$("#j-send").onclick=function(){
+  var b=$("#j-send");b.disabled=true;say($("#j-msg"),"Отправляю…");
+  post("job_add",{title:$("#j-title").value,company:$("#j-company").value,city:$("#j-city").value,country:$("#j-country").value,mode:$("#j-mode").value,load:$("#j-load").value,pay_from:$("#j-payfrom").value,pay_to:$("#j-payto").value,pay_kind:$("#j-paykind").value,years:$("#j-years").value,edu:$("#j-edu").value,langs:readLangs($("#j-langs")),lic:readLics($("#j-lic")),skills:$("#j-skills").value,nice:$("#j-nice").value,descr:$("#j-descr").value,lang:$("#j-lang").value,move_help:$("#j-movehelp").checked,visa_help:$("#j-visahelp").checked,email:$("#j-email").value})
+  .then(function(j){
+    if(j&&j.ok){say($("#j-msg"),"Вакансия на доске.","ok");var k=$("#j-key");k.style.display="block";k.innerHTML='Ключ управления: <b>'+esc(j.key)+'</b><br><span class="note">По нему в разделе «Моё» видно подходящих людей, с процентом и разбором по пунктам.</span>';$("#m-key").value=j.key;}
+    else say($("#j-msg"),ERR[j&&j.error]||"Не получилось, проверь поля.","err");
+  }).catch(function(){say($("#j-msg"),"Нет связи. Попробуй ещё раз.","err")}).then(function(){b.disabled=false});
+};
+
+// ——— доска ———
+var DATA={jobs:[],cvs:[]};
+function money(f,t,k){if(!f&&!t)return"";var s=f&&t?Math.round(f)+"–"+Math.round(t)+" €":(f?"от "+Math.round(f)+" €":"до "+Math.round(t)+" €");return s+" "+(k==="netto"?"на руки":"до налогов")}
+function tagsHtml(a){return a&&a.length?'<div class="tagrow">'+a.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+"</div>":""}
+function langsStr(a){return a&&a.length?a.map(function(l){return (LN[l.code]||l.code)+" "+LVL[l.level]}).join(", "):"не важны"}
+function jobHtml(j){
+  return '<div class="item"><div class="ttl">'+esc(j.title)+'</div><div class="meta">'+[esc(j.company||""),esc(j.city||""),esc(j.country||""),MODE[j.mode],LOAD[j.load],money(j.pay_from,j.pay_to,j.pay_kind)].filter(Boolean).join(" · ")+'</div>'
+  +'<div class="meta">Стаж от '+j.years+' г. · образование: '+EDU[j.edu]+' · языки: '+esc(langsStr(j.langs))+(j.lic&&j.lic.length?' · '+j.lic.map(function(l){return esc(LIN[l]||l)}).join(", "):"")+(j.move_help?" · помогают с переездом":"")+(j.visa_help?" · помогают с разрешением":"")+'</div>'
+  +(j.descr?'<p class="meta">'+esc(j.descr)+'</p>':"")+tagsHtml(j.skills)+(j.nice&&j.nice.length?'<div class="meta" style="margin-top:6px">желательно: '+j.nice.map(esc).join(", ")+'</div>':"")+'</div>';
+}
+function cvHtml(c){
+  return '<div class="item"><div class="ttl">'+esc(c.title)+'</div><div class="meta">'+[esc(c.name),esc(c.city||""),esc(c.country||""),MODE[c.mode],LOAD[c.load],c.pay_from?"хочет от "+Math.round(c.pay_from)+" €":"",c.years+" г. стажа",EDU[c.edu]].filter(Boolean).join(" · ")+'</div>'
+  +'<div class="meta">языки: '+esc(langsStr(c.langs))+(c.lic&&c.lic.length?' · '+c.lic.map(function(l){return esc(LIN[l]||l)}).join(", "):"")+(c.move?" · готов(а) к переезду":"")+(c.world?" · готов(а) в другую страну":"")+(c.refs?" · есть рекомендации":"")+(c.start?" · начнёт: "+esc(c.start):"")+'</div>'
+  +(c.want?'<p class="meta">Чего хочет: '+esc(c.want)+'</p>':"")+(c.about?'<p class="meta">'+esc(c.about)+'</p>':"")+tagsHtml(c.skills)+'</div>';
+}
+function drawBoard(){
+  var q=($("#b-q").value||"").toLowerCase().trim();
+  var f=function(o){return !q||JSON.stringify(o).toLowerCase().indexOf(q)>=0};
+  var jj=DATA.jobs.filter(f),cc=DATA.cvs.filter(f);
+  $("#b-jobs").innerHTML=jj.length?jj.map(jobHtml).join(""):'<p class="note">Вакансий по этому слову нет.</p>';
+  $("#b-cvs").innerHTML=cc.length?cc.map(cvHtml).join(""):'<p class="note">Анкет по этому слову нет.</p>';
+  $("#b-count").textContent="Вакансий: "+DATA.jobs.length+" · анкет: "+DATA.cvs.length+(q?" · показано "+jj.length+" и "+cc.length:"");
+}
+function board(){
+  fetch("/api/vocatio?a=list").then(function(r){return r.json()}).then(function(j){DATA.jobs=j.jobs||[];DATA.cvs=j.cvs||[];drawBoard()})
+  .catch(function(){$("#b-count").textContent="Доска сейчас не отвечает."});
+}
+$("#b-refresh").onclick=board;$("#b-q").oninput=drawBoard;
+
+// ——— моё ———
+$("#m-key").oninput=function(){var v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);this.value=v.replace(/(.{4})(?=.)/g,"$1-")};
+function keyVal(){return ($("#m-key").value||"").replace(/[^A-Z0-9]/gi,"").toUpperCase()}
+function whyList(x){
+  var h="";
+  if(x.stop&&x.stop.length)h+='<ul class="why">'+x.stop.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ul>";
+  if(x.plus&&x.plus.length)h+='<ul class="why plus">'+x.plus.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ul>";
+  if(x.minus&&x.minus.length)h+='<ul class="why minus">'+x.minus.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ul>";
+  if(x.tips&&x.tips.length)h+='<div class="tips"><b>Что подучить:</b><ul class="why">'+x.tips.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ul></div>";
+  return h;
+}
+function mine(){
+  var k=keyVal();if(k.length!==16){say($("#m-msg"),"Ключ из 16 знаков.","err");return}
+  say($("#m-msg"),"Смотрю…");
+  fetch("/api/vocatio?a=my&key="+k).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){say($("#m-msg"),ERR[j&&j.error]||"Не получилось.","err");$("#m-out").innerHTML="";return}
+    say($("#m-msg"),"","");var V=j.verdicts||{},h="";
+    (j.jobs||[]).forEach(function(b){
+      h+='<div class="item"><div class="ttl">'+esc(b.job.title)+(b.status!=="open"?" · закрыта":"")+'</div><div class="meta">'+[esc(b.job.company||""),esc(b.job.city||"")].filter(Boolean).join(" · ")+' · откликов: '+b.hits.length+'</div>';
+      h+='<div style="margin-top:8px"><button class="alt small" data-close="'+b.job.id+'">'+(b.status==="open"?"Закрыть вакансию":"Открыть снова")+'</button></div>';
+      var fit=b.people.filter(function(p){return p.verdict!=="net"}),no=b.people.filter(function(p){return p.verdict==="net"});
+      h+='<p class="meta" style="margin-top:10px"><b>Подходят: '+fit.length+'</b> из '+b.people.length+' анкет на доске</p>';
+      fit.forEach(function(p){
+        h+='<div class="item" style="background:#1a2432"><span class="v '+p.verdict+'">'+esc(V[p.verdict]||"")+' · '+p.score+'%</span><div class="ttl" style="font-size:16px;margin-top:6px">'+esc(p.cv.name)+' — '+esc(p.cv.title)+'</div><div class="meta">'+[esc(p.cv.city||""),esc(p.cv.country||""),p.cv.years+" г. стажа",p.cv.pay_from?"хочет от "+Math.round(p.cv.pay_from)+" €":""].filter(Boolean).join(" · ")+'</div>'+whyList(p)+tagsHtml(p.cv.skills)
+        +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="alt small" data-inv="'+b.job.id+":"+p.cv.id+'">✉ Позвать на разговор</button><button class="alt small" data-ref="'+b.job.id+":"+p.cv.id+'">Отказать с причиной</button></div>';
+        var hh=b.hits.filter(function(x){return x.cv_id===p.cv.id});
+        if(hh.length)h+='<p class="meta" style="margin-top:6px">Почта открыта: '+esc(hh[0].email||"")+'</p>';
+        h+='</div>';
+      });
+      if(no.length){
+        h+='<p class="meta" style="margin-top:10px">Не подходят по вашим же критериям: '+no.length+'. Каждому можно отправить причину — это две секунды, а человек поймёт, что делать.</p>';
+        no.slice(0,8).forEach(function(p){
+          h+='<div class="item" style="background:#1a2432"><span class="v net">не подходит</span><div class="ttl" style="font-size:16px;margin-top:6px">'+esc(p.cv.name)+' — '+esc(p.cv.title)+'</div>'+whyList(p)+'<div style="margin-top:8px"><button class="alt small" data-ref="'+b.job.id+":"+p.cv.id+'">Отправить причину</button></div></div>';
+        });
+      }
+      h+='</div>';
+    });
+    (j.cvs||[]).forEach(function(b){
+      h+='<div class="item"><div class="ttl">'+esc(b.cv.title)+(b.status!=="open"?" · скрыта":"")+'</div><div class="meta">'+esc(b.cv.name)+' · '+[esc(b.cv.city||""),b.cv.years+" г. стажа"].filter(Boolean).join(" · ")+' · отклики: '+b.hits.length+'</div>';
+      h+='<div style="margin-top:8px"><button class="alt small" data-closecv="'+b.cv.id+'">'+(b.status==="open"?"Скрыть анкету":"Показать снова")+'</button></div>';
+      var fit=b.places.filter(function(p){return p.verdict!=="net"}),no=b.places.filter(function(p){return p.verdict==="net"});
+      h+='<p class="meta" style="margin-top:10px"><b>Тебе подходят: '+fit.length+'</b> из '+b.places.length+' вакансий</p>';
+      fit.forEach(function(p){
+        h+='<div class="item" style="background:#1a2432"><span class="v '+p.verdict+'">'+esc(V[p.verdict]||"")+' · '+p.score+'%</span><div class="ttl" style="font-size:16px;margin-top:6px">'+esc(p.job.title)+'</div><div class="meta">'+[esc(p.job.company||""),esc(p.job.city||""),esc(p.job.country||""),money(p.job.pay_from,p.job.pay_to,p.job.pay_kind)].filter(Boolean).join(" · ")+'</div>'+whyList(p)
+        +(p.rank&&p.rank.pos?'<p class="meta">Твоё место по совпадению: '+p.rank.pos+' из '+p.rank.fit+' подходящих'+(p.rank.better&&p.rank.better.length?'. У тех, кто впереди, есть: '+p.rank.better.map(esc).join(", "):"")+(p.rank.ahead_years?'. У кого-то стаж '+p.rank.ahead_years+' г.':"")+'</p>':"")
+        +'<div style="margin-top:10px"><button class="alt small" data-apply="'+p.job.id+":"+b.cv.id+'">✉ Откликнуться</button></div></div>';
+      });
+      if(no.length){
+        h+='<p class="meta" style="margin-top:10px">Пока не подходят: '+no.length+'. Вот почему — и что с этим делать.</p>';
+        no.slice(0,10).forEach(function(p){
+          h+='<div class="item" style="background:#1a2432"><span class="v net">пока нет</span><div class="ttl" style="font-size:16px;margin-top:6px">'+esc(p.job.title)+'</div><div class="meta">'+[esc(p.job.company||""),esc(p.job.city||""),money(p.job.pay_from,p.job.pay_to,p.job.pay_kind)].filter(Boolean).join(" · ")+'</div>'+whyList(p)+'</div>';
+        });
+      }
+      h+='</div>';
+    });
+    $("#m-out").innerHTML=h||'<p class="note">Пусто.</p>';
+  }).catch(function(){say($("#m-msg"),"Нет связи.","err")});
+}
+$("#m-go").onclick=mine;
+$("#m-out").addEventListener("click",function(e){
+  var t=e.target;if(t.tagName!=="BUTTON")return;var k=keyVal();
+  var p=function(a,body,done){t.disabled=true;post(a,body).then(function(j){if(j&&j.ok)done(j);else say($("#m-msg"),ERR[j&&j.error]||"Не получилось.","err")}).catch(function(){say($("#m-msg"),"Нет связи.","err")}).then(function(){t.disabled=false})};
+  if(t.dataset.close)p("job_close",{key:k,id:+t.dataset.close},mine);
+  else if(t.dataset.closecv)p("cv_close",{key:k,id:+t.dataset.closecv},mine);
+  else if(t.dataset.inv){var a=t.dataset.inv.split(":");p("invite",{key:k,job_id:+a[0],cv_id:+a[1],note:""},function(j){say($("#m-msg"),"Приглашение ушло. Почта человека: "+(j.email||""),"ok");mine()})}
+  else if(t.dataset.apply){var b=t.dataset.apply.split(":");p("invite",{key:k,job_id:+b[0],cv_id:+b[1],note:""},function(j){say($("#m-msg"),"Отклик ушёл работодателю. Его почта: "+(j.email||""),"ok");mine()})}
+  else if(t.dataset.ref){var c=t.dataset.ref.split(":");var note=prompt("Что добавить от себя? (можно пусто — причины по критериям уйдут сами)")||"";p("refuse",{key:k,job_id:+c[0],cv_id:+c[1],note:note},function(){say($("#m-msg"),"Причина отправлена человеку — он знает, что делать дальше.","ok")})}
+});
+
+// ——— письмо для рассылки ———
+$("#s-make").onclick=function(){
+  var b=$("#s-make");b.disabled=true;var old=b.textContent;b.textContent="Шурик пишет…";
+  var d="Кем готов работать: "+$("#s-title").value+"\nГород: "+$("#s-city").value+"\nЧто умею: "+$("#s-skills").value;
+  fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({task:"vocatio",page:"/nbn-zerkalo/vocatio/",messages:[{role:"user",content:"Составь короткое письмо в компанию о поиске работы — для рассылки по многим адресам. Данные человека:\n"+d+"\n\nТребования: тема письма одной строкой, затем 5–7 строк текста от первого лица, просто и по-человечески, без пафоса и без выдуманных фактов. Смысл: готов работать, вот что умею, готов начать с любой подходящей позиции, прошу иметь в виду. В конце — строка про почту и телефон как [моя почта] и [мой телефон]."}]})})
+  .then(function(r){return r.json()}).then(function(j){
+    var t=(j&&j.text||"").trim();
+    if(t){$("#s-out").value=t;say($("#s-msg"),"Готово — поправь под себя и рассылай.","ok")}
+    else say($("#s-msg"),"Шурик сейчас не ответил, попробуй через минуту.","err");
+  }).catch(function(){say($("#s-msg"),"Нет связи с Шуриком.","err")})
+  .then(function(){b.disabled=false;b.textContent=old});
+};
+$("#s-copy").onclick=function(){
+  var v=$("#s-out").value;if(!v){say($("#s-msg"),"Сначала собери письмо.","err");return}
+  var done=function(){say($("#s-msg"),"Письмо в буфере — вставляй в почту.","ok")};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done).catch(function(){$("#s-out").select();done()});
+  else{$("#s-out").select();done()}
+};
+
+// ключ из ссылки: /nbn-zerkalo/vocatio/?key=…
+var qk=new URLSearchParams(location.search).get("key");
+if(qk){$("#m-key").value=qk.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16).replace(/(.{4})(?=.)/g,"$1-");tab("t-mine");mine()}
+})();
+</script>
+</body>
+</html>

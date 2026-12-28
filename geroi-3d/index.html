@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вся наша команда в 3D · Note by Note</title>
+<meta name="description" content="Все герои Note by Note стоят вместе и крутятся в 3D. Нажми на любого, и он выйдет вперёд.">
+<meta property="og:title" content="Вся наша команда в 3D"><meta property="og:description" content="Нажми на любого героя, и он выйдет вперёд"><meta property="og:image" content="https://notebynote.world/opros-3d/oblozhka.jpg?v=6">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--bg:#10162a;--fg:#f1f4fb;--mut:#b3bedb;--gold:#ffd27a;--line:#46558a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1600px;margin:0 auto;padding-block:64px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(28px,5vw,46px)/1.1 Georgia,serif;margin:0 0 6px;color:var(--gold)}p{margin:0 0 14px;color:var(--mut);max-width:64ch}a{color:var(--gold)}
+#st{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#5c6ca8,#11162a 85%)}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:pointer}
+#st.max{position:fixed;inset:0;z-index:9998;aspect-ratio:auto;border-radius:0}#st:fullscreen{aspect-ratio:auto;border-radius:0}
+#zg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#0b1020d9;border-radius:999px;padding:7px 16px;font-weight:700;white-space:nowrap}
+#nm{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#0b1020e6;border:1px solid var(--gold);border-radius:16px;padding:8px 16px;display:flex;gap:14px;align-items:center;font-weight:700;max-width:94%}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{font:700 16px system-ui;min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:#0000;color:var(--gold);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}#nm button{min-width:44px;min-height:44px;padding:4px 12px}
+@media(max-width:700px){#st{aspect-ratio:3/4}}[hidden]{display:none!important}
+</style></head><body><main class="w"><h1>Вся наша команда</h1><p>Нажми на любого героя, и он выйдет вперёд. Веди пальцем вбок, чтобы повернуть.</p>
+<div id="st"><canvas id="c" aria-label="Все герои в 3D"></canvas><div id="nm" hidden><span></span><a hidden>Страница</a><button type="button" id="x" aria-label="Назад в строй">✕</button></div><div id="zg">Собираемся…</div></div>
+<div class="b"><button type="button" id="pz">Остановить</button><button type="button" id="fs">Во весь экран</button></div><p><a href="/nbn-zerkalo/opros-3d/">Выбери любимца: голосование</a></p></main>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+<script type="module">
+import * as T from "three";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+const $=i=>document.getElementById(i),st=$("st"),L=await (await fetch("/nbn-zerkalo/geroi-3d/stroj.json?v=2")).json();
+const R=new T.WebGLRenderer({canvas:$("c"),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(20,1,.1,200);
+{const e=new T.Scene(),bx=(c,i,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};e.background=new T.Color(0x59617c);bx(0xffffff,7,0,9,3,9,5);bx(0xfff1d8,4,-8,3,5,4,7);bx(0xd8e6ff,4,8,3,5,4,7);bx(0xffffff,1.6,0,1,9,12,6);bx(0x9fb4ff,3,0,4,-9,12,4);S.environment=new T.PMREMGenerator(R).fromScene(e,.03).texture}
+const kl=new T.DirectionalLight(0xffffff,1.1);kl.position.set(3,6,8);S.add(kl);
+const tn=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,2,32,32,31);g.addColorStop(0,"#000a");g.addColorStop(1,"#0000");x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+const A=[];let FS=1,sel=null,run=!matchMedia("(prefers-reduced-motion:reduce)").matches,VW=1,VH=1,wsp=null;
+const zad=L.map((h,i)=>{const g=new T.Group(),p=new T.Group();g.add(p);const s=new T.Mesh(new T.PlaneGeometry(1.1,.3),new T.MeshBasicMaterial({map:tn,transparent:true,depthWrite:false}));s.position.set(0,.02,-.02);g.add(s);S.add(g);const o={h,g,p,i,a:0,v:0,f:0,x:0,y:0};g.userData.o=p.userData.o=o;A.push(o);return o});
+const ld=new GLTFLoader(),tl=new T.TextureLoader();let n=0;const ok=()=>{n++;$("zg").textContent=`Собираемся: ${n} из ${L.length}`;if(n===L.length)$("zg").hidden=true};
+async function odin(o){try{if(o.h.f){const t=await tl.loadAsync(o.h.f);t.colorSpace=T.SRGBColorSpace;const k=o.h.r,m=new T.Mesh(new T.PlaneGeometry(k*t.image.width/t.image.height,k),new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,side:T.DoubleSide,toneMapped:false}));m.position.y=k/2;o.p.add(m)}
+ else{const q=(await ld.loadAsync("/nbn-zerkalo/img/geroi3d/mini/"+o.h.s+".glb?v=1")).scene,b=new T.Box3().setFromObject(q),z=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),k=o.h.r/z.y;q.scale.setScalar(k);q.position.set(-c.x*k,-b.min.y*k,-c.z*k);o.p.add(q)}}catch(e){console.warn(o.h.s,e)}ok()}
+function mesta(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const kol=w/h>1.2?0:w/h>.9?10:8;let r=[];if(kol){for(let i=0;i<A.length;i+=kol)r.push(A.slice(i,i+kol))}else for(const o of A)(r[o.h.y]??=[]).push(o);
+ const W=Math.max(...r.map(q=>q.length))*(kol?.98:.95),rh=Math.max(1.36,Math.min(1.66,W/(w/h)/(r.length+.12)));FS=Math.min(1.2,rh/1.36);const H=r.length*rh+.1;r.forEach((q,j)=>{const sh=W/q.length;q.forEach((o,i)=>{o.x=(i+.5)*sh-W/2;o.y=(r.length-1-j)*rh-H/2+.12})});const t=Math.tan(cam.fov*Math.PI/360);cam.position.set(0,0,Math.max(H/2/t,W/2/t/cam.aspect)+.5);VH=t*(cam.position.z-3)*2;VW=VH*cam.aspect}
+new ResizeObserver(mesta).observe(st);mesta();
+const ray=new T.Raycaster(),kto=e=>{const b=$("c").getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);const pl=new T.Vector3();ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),0),pl);let m=1e9,q=null;for(const o of A){const dx=pl.x-o.x,dy=pl.y-o.y-.5,d=Math.hypot(dx*1.6,dy);if(Math.abs(dx)<.55&&Math.abs(dy)<.7&&d<m){m=d;q=o}}return q};
+let tx=null,mv=0;const vyb=o=>{sel=o;if(o)o.a=0;$("nm").hidden=!o;if(o){$("nm").firstElementChild.textContent=o.h.n;const a=$("nm").querySelector("a");a.hidden=!o.h.u;if(o.h.u)a.href=o.h.u}};
+$("c").onpointerdown=e=>{tx=e.clientX;mv=0};addEventListener("pointermove",e=>{if(tx===null)return;const d=e.clientX-tx;tx=e.clientX;mv+=Math.abs(d);for(const o of sel?[sel]:A)o.a+=d*.012});addEventListener("pointerup",e=>{if(tx!==null&&mv<8&&e.target===$("c")){vyb(sel?null:kto(e))}tx=null});addEventListener("pointercancel",()=>tx=null);
+$("x").onclick=()=>vyb(null);addEventListener("keydown",e=>{if(e.key==="Escape")vyb(null)});
+$("pz").onclick=()=>{run=!run;$("pz").textContent=run?"Остановить":"Крутить";mv=0};if(!run)$("pz").textContent="Крутить";
+$("fs").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(st.requestFullscreen)st.requestFullscreen().catch(()=>st.classList.toggle("max"));else st.classList.toggle("max")};
+let vid=true;new IntersectionObserver(e=>vid=e[0].isIntersecting).observe(st);let t0=0;
+R.setAnimationLoop(t=>{const d=Math.min(.05,(t-t0)/1e3);t0=t;if(!vid)return;for(const o of A){const s=o===sel;o.f+=((s?1:0)-o.f)*Math.min(1,d*6);if(!run&&!sel&&tx===null&&mv<8){const q=Math.round(o.a/6.2832)*6.2832+(o.i%5)*.1;o.a+=(q-o.a)*Math.min(1,d*4)}else if(run&&tx===null)o.a+=d*(s?.75:.18+.85*(1-Math.cos(o.p.rotation.y))/2);const k=1+o.f*(Math.min(VH*.78,VW*.9)-1);const e=o.f;o.g.position.set(o.x*(1-e),o.y*(1-e)+e*(-VH*.44),e*3);o.g.scale.setScalar(k*(1+(FS-1)*(1-e)));
+ o.p.rotation.y=o.h.f?Math.sin(o.a)*.55:o.a-(o.i%5)*.1;o.g.visible=!sel||s||o.f>.02||sel.f<.98;o.g.traverse(m=>{if(s&&m.isMesh)m.renderOrder=2})}
+ $("c").style.opacity=1;R.render(S,cam)});
+const q=[...A];for(let i=0;i<5;i++)(async()=>{while(q.length)await odin(q.shift())})();
+</script><script src="/nbn-zerkalo/sf-back.js" defer></script><script src="/nbn-zerkalo/sf-share.js" defer></script></body></html>

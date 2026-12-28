@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная конструкторов — Studio Factura</title>
+<meta name="description" content="Стань конструктором: придумай свой самолёт, вертолёт, дрон, лодку, катер, яхту, лайнер, подводную лодку или ракету — и получи настоящий чертёж в трёх видах с размерами. Скачай и распечатай!">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#081324;--panel:#0f1f38;--ink:#e8f1ff;--muted:#9fb3d1;--line:#1f3a63;--gold:#f6cb5c;--bp:#0b3d91;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;--f-m:"JetBrains Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#14315e,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:8px;justify-items:center}
+h1{margin:0;font:800 clamp(2rem,6vw,3.4rem)/1.05 var(--f-d);color:#fff;text-wrap:balance}h1 span{color:var(--gold)}
+header p{margin:0;max-width:64ch;color:var(--muted)}
+.types{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.types button{border:2px solid #f6cb5c66;background:transparent;color:var(--ink);border-radius:999px;padding:9px 15px;font:800 15px var(--f-b);cursor:pointer}
+.types button[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.lay{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:1fr}}
+.ctl{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;display:grid;gap:12px}
+.ctl h2{margin:0;font:800 1.15rem var(--f-d)}
+label{display:grid;gap:4px;font-weight:800;font-size:14px}
+label .v{color:var(--gold);font-family:var(--f-m)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=text],select{min-height:42px;border-radius:10px;border:1px solid var(--line);background:#071020;color:var(--ink);padding:0 10px;font:700 15px var(--f-b);width:100%}
+.spec{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:4px;font-size:14px}
+.spec div{display:flex;justify-content:space-between;gap:8px}.spec b{font-family:var(--f-m);color:var(--gold)}
+.board{border:1px solid var(--line);border-radius:18px;background:var(--bp);overflow:hidden;min-width:0}
+.board svg{display:block;width:100%;height:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 15px var(--f-b);padding:10px 18px;cursor:pointer;text-decoration:none}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f6cb5c77}
+details summary{cursor:pointer;font-weight:800;color:var(--gold)}
+details code{display:block;margin-top:6px;font:13px/1.45 var(--f-m);white-space:pre-wrap;background:#071020;border:1px solid var(--line);border-radius:8px;padding:8px}
+.how{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;display:grid;gap:6px}
+.how h2{margin:0;font:800 1.2rem var(--f-d)}.how p{margin:0;color:var(--muted)}
+footer{color:var(--muted);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/machines/">🚗 Вселенная техники</a></nav>
+<header><h1>📐 Вселенная <span>конструкторов</span></h1><p>Придумай свою машину для неба, воды и космоса! Двигай ползунки — и чертёж сам перерисуется в трёх видах: сбоку, сверху и спереди, с размерами, как у настоящих инженеров.</p></header>
+<div class="types" id="types"></div>
+<div class="lay">
+<aside class="ctl"><h2 id="th"></h2><label>Название твоей машины<input type="text" id="nm" maxlength="30"></label><label>Конструктор<input type="text" id="au" maxlength="30" placeholder="Твоё имя"></label><div id="ps" style="display:grid;gap:10px"></div><div class="spec" id="spec"></div></aside>
+<section style="display:grid;gap:12px;min-width:0">
+<div class="board" id="board"></div>
+<div class="row"><button class="btn" id="png" type="button">⬇ Скачать чертёж (PNG)</button><button class="btn l" id="svgdl" type="button">⬇ SVG для печати</button><button class="btn l" id="rnd" type="button">🎲 Случайный проект</button></div>
+<details><summary>🎨 Задумка: оживить твой проект в 3D (Arena → Tripo)</summary><code id="pr"></code><p id="prru" style="font-size:14px;color:var(--muted)"></p></details>
+</section>
+</div>
+<section class="how"><h2>🛠 Как работают конструкторы</h2><p>Настоящий конструктор сначала рисует чертёж: вид сбоку, сверху и спереди в одном масштабе. По нему потом строят модель, проверяют в аэродинамической трубе или бассейне — и только после этого собирают настоящую машину. Цифры характеристик здесь — примерные, для игры, но законы похожи на настоящие: чем больше крыло, тем больше подъёмная сила; чем шире корпус, тем устойчивее лодка.</p></section>
+<p style="max-width:900px;margin:14px auto;padding:0 16px;font-size:13px;opacity:.75;text-align:center">⚖️ Платные версии и подписки на наши программы мы не оформляем заказчикам из России и Беларуси: этого требуют санкции Европейского союза.</p>
+<footer>© 2026 Studio Factura · Вселенная конструкторов</footer>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const T={
+plane:{n:"✈️ Самолёт",nm:"Ласточка-1",p:[["L","Длина, м",6,80,30],["S","Размах крыла, м",6,90,32],["sw","Стреловидность крыла, °",0,45,20],["e","Двигатели",1,6,2],["et","Тип двигателя",["Реактивный","Винтовой"]],["tl","Хвост",["Обычный","T-образный","Двойной киль"]]]},
+heli:{n:"🚁 Вертолёт",nm:"Стрекоза",p:[["L","Длина корпуса, м",4,30,12],["R","Диаметр винта, м",4,30,14],["b","Лопасти",2,7,4],["sk","Шасси",["Полозья","Колёса"]]]},
+drone:{n:"🛸 Дрон",nm:"Пчёлка",p:[["n","Лучи с винтами",["4","6","8"]],["A","Длина луча, см",10,80,30],["P","Винт, дюймы",3,24,10],["H","Высота корпуса, см",4,30,10]]},
+boat:{n:"🚣 Лодка",nm:"Ёршик",p:[["L","Длина, м",2,8,4],["B","Ширина, м",0.8,3,1.4],["oar",'Вёсла',["Да","Нет"]]]},
+kater:{n:"🚤 Катер",nm:"Молния",p:[["L","Длина, м",4,30,10],["B","Ширина, м",1.5,8,3],["cb","Высота рубки, м",0,4,1.6],["e","Моторы",1,4,2]]},
+yacht:{n:"⛵ Яхта",nm:"Чайка",p:[["L","Длина, м",5,60,14],["B","Ширина, м",1.8,12,4],["M","Высота мачты, м",5,70,18],["m","Мачты",1,3,1]]},
+liner:{n:"🚢 Лайнер",nm:"Звезда Балтики",p:[["L","Длина, м",80,400,280],["B","Ширина, м",12,70,36],["d","Палубы надстройки",1,14,8],["f","Трубы",0,4,2]]},
+sub:{n:"🌊 Подводная лодка",nm:"Наутилус",p:[["L","Длина, м",8,180,90],["D","Диаметр корпуса, м",1.5,15,10],["T","Высота рубки, м",0.5,10,5]]},
+rocket:{n:"🚀 Ракета",nm:"Восход",p:[["H","Высота, м",10,120,60],["D","Диаметр, м",1,12,4],["st","Ступени",1,3,2],["bo","Боковые ускорители",[ "0","2","4"]],["fn","Стабилизаторы",["Да","Нет"]]]}};
+let type="plane",V={};
+const num=(k)=>+V[k];
+$("types").innerHTML=Object.entries(T).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===type}">${t.n}</button>`).join("");
+$("types").querySelectorAll("button").forEach(b=>b.onclick=()=>{type=b.dataset.k;$("types").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));setup()});
+function setup(rand){const t=T[type];$("th").textContent=t.n;$("nm").value=t.nm;V={};
+ $("ps").innerHTML=t.p.map(([k,l,a,b,d])=>{if(Array.isArray(a)){const i=rand?Math.random()*a.length|0:0;V[k]=a[i];return`<label>${l}<select data-k="${k}">${a.map((o,j)=>`<option${j===i?" selected":""}>${o}</option>`).join("")}</select></label>`}
+  const st=(b-a)<=10&&Number.isInteger(a)&&Number.isInteger(b)&&b-a<=10?1:(b-a)<=4?.1:1;let v=rand?a+Math.random()*(b-a):d;v=Math.round(v/st)*st;V[k]=+v.toFixed(1);return`<label>${l}: <span class="v" data-v="${k}">${V[k]}</span><input type="range" data-k="${k}" min="${a}" max="${b}" step="${st}" value="${V[k]}"></label>`}).join("");
+ $("ps").querySelectorAll("[data-k]").forEach(el=>el.oninput=()=>{V[el.dataset.k]=el.tagName==="SELECT"?el.value:+el.value;const s=$("ps").querySelector(`[data-v="${el.dataset.k}"]`);if(s)s.textContent=V[el.dataset.k];draw()});draw()}
+$("nm").oninput=draw;$("au").oninput=draw;$("rnd").onclick=()=>setup(true);
+// ---------- геометрия: каждый вид — список SVG-элементов в метрах (y вниз) ----------
+const P=(pts,cl=1)=>"M"+pts.map(p=>p[0].toFixed(3)+" "+p[1].toFixed(3)).join("L")+(cl?"Z":"");
+const C=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;const E=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+const Pa=(d,c="")=>`<path d="${d}" ${c}/>`;const Ln=(a,b,c,d,cl="")=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${cl}/>`;
+function geo(){const g={side:[],top:[],front:[],dims:{}};const S=g.side,Tp=g.top,F=g.front;
+ if(type==="plane"){const L=num("L"),Sp=num("S"),sw=num("sw")*Math.PI/180,n=num("e"),jet=V.et==="Реактивный",D=Math.max(1,L*.11),cr=Math.max(1.5,L*.2),ct=cr*.4,xr=L*.36,off=Math.tan(sw)*Sp/2;
+  S.push(Pa(`M0 ${-D/2} Q${-D*.2} 0 0 ${D/2} L${L*.85} ${D/2} L${L} ${D*.1} L${L} ${-D*.25} L${L*.75} ${-D/2} Z`));S.push(Pa(`M${D*.35} ${-D*.42} L${D*1.2} ${-D*.42} L${D*1.3} ${-D*.15} L${D*.25} ${-D*.15}Z`,'class="g"'));
+  const fh=D*1.7;if(V.tl==="Двойной киль"){S.push(Pa(P([[L*.82,-D*.3],[L*.92,-D*.3-fh*.8],[L,-D*.3-fh*.8],[L,-D*.25]])))}else S.push(Pa(P([[L*.78,-D/2],[L*.9,-D/2-fh],[L*.98,-D/2-fh],[L,-D*.25]])));
+  if(V.tl==="T-образный")S.push(Ln(L*.86,-D/2-fh,L*1.0,-D/2-fh,'class="b"'));else S.push(Ln(L*.84,-D*.15,L*1.0,-D*.15,'class="b"'));
+  S.push(Ln(xr,D*.1,xr+cr,D*.1,'class="b"'));for(let i=0;i<n;i++)S.push(E(xr+cr*.25,D*.55,cr*.2,D*.22));
+  for(let w=0;w<5;w++)S.push(C(D*.6+w*D*.5,-D*.05,D*.08));
+  Tp.push(Pa(`M0 0 Q0 ${-D/2} ${D} ${-D/2} L${L*.9} ${-D*.3} L${L} 0 L${L*.9} ${D*.3} L${D} ${D/2} Q0 ${D/2} 0 0Z`));
+  Tp.push(Pa(P([[xr,-D/2],[xr+off,-Sp/2],[xr+off+ct,-Sp/2],[xr+cr,-D/2]])));Tp.push(Pa(P([[xr,D/2],[xr+off,Sp/2],[xr+off+ct,Sp/2],[xr+cr,D/2]])));
+  const hs=Sp*.32;Tp.push(Pa(P([[L*.84,-D*.3],[L*.84+hs*.25,-hs/2],[L*.97,-hs/2],[L*.98,-D*.2]])));Tp.push(Pa(P([[L*.84,D*.3],[L*.84+hs*.25,hs/2],[L*.97,hs/2],[L*.98,D*.2]])));
+  const pos=[];for(let i=0;i<n;i++){const k=n===1?0:(Math.floor(i/2)+1)/(Math.ceil(n/2)+1)*(n%2&&i===n-1?0:1);pos.push(n%2&&i===n-1?0:(i%2?1:-1)*k)}
+  pos.forEach(k=>{const y=k*Sp/2,x=xr+Math.abs(k)*off+cr*.05;if(k===0&&n%2){Tp.push(Pa(`M${L*.8} -${D*.25} L${L*.95} -${D*.25} L${L*.95} ${D*.25} L${L*.8} ${D*.25}Z`));return}Tp.push(Pa(`M${x-cr*.15} ${y-D*.2} L${x+cr*.4} ${y-D*.2} L${x+cr*.4} ${y+D*.2} L${x-cr*.15} ${y+D*.2}Z`));if(!jet)Tp.push(Ln(x-cr*.2,y-D*.9,x-cr*.2,y+D*.9,'class="b"'))});
+  F.push(C(0,0,D/2));F.push(Pa(`M${-Sp/2} ${D*.05-Sp*.03} L${-D/2} ${D*.15} M${D/2} ${D*.15} L${Sp/2} ${D*.05-Sp*.03}`,'class="b"'));
+  if(V.tl==="Двойной киль"){F.push(Ln(-hs/2,-D*.3,-hs/2,-D*.3-fh*.8,'class="b"'));F.push(Ln(hs/2,-D*.3,hs/2,-D*.3-fh*.8,'class="b"'));F.push(Ln(-hs/2,-D*.3,hs/2,-D*.3))}else{F.push(Ln(0,-D/2,0,-D/2-fh,'class="b"'));const hy=V.tl==="T-образный"?-D/2-fh:-D*.15;F.push(Ln(-hs/2,hy,hs/2,hy))}
+  pos.forEach(k=>{if(k===0&&n%2)return;const x=k*Sp/2;F.push(C(x,D*.45,D*.22));if(!jet)F.push(C(x,D*.45,D*.85))});
+  g.dims={len:L,wid:Sp,hei:D+fh,lenN:"Длина",widN:"Размах"}}
+ if(type==="heli"){const L=num("L"),R=num("R")/2,b=num("b"),H=L*.22;
+  S.push(Pa(`M0 0 Q0 ${-H} ${H} ${-H} L${L*.42} ${-H} Q${L*.5} ${-H} ${L*.5} ${-H*.4} L${L*.95} ${-H*.45} L${L} ${-H*1.1} L${L} ${-H*.2} L${L*.5} ${-H*.05} L${L*.45} 0 Z`));S.push(Pa(`M${H*.15} ${-H*.3} Q${H*.2} ${-H*.85} ${H*.8} ${-H*.85} L${H*1.1} ${-H*.85} L${H*1.1} ${-H*.3}Z`,'class="g"'));
+  S.push(Ln(L*.25,-H,L*.25,-H*1.35,'class="b"'));S.push(Ln(L*.25-R,-H*1.35,L*.25+R,-H*1.35,'class="b"'));S.push(C(L,-H*.7,R*.18));
+  if(V.sk==="Полозья"){S.push(Ln(L*.05,H*.35,L*.45,H*.35,'class="b"'));S.push(Ln(L*.12,0,L*.12,H*.35));S.push(Ln(L*.38,0,L*.38,H*.35))}else{S.push(C(L*.1,H*.2,H*.18));S.push(C(L*.4,H*.2,H*.18))}
+  Tp.push(Pa(`M0 0 Q0 ${-H*.5} ${H} ${-H*.5} L${L*.5} ${-H*.4} L${L} ${-H*.1} L${L} ${H*.1} L${L*.5} ${H*.4} L${H} ${H*.5} Q0 ${H*.5} 0 0Z`));Tp.push(`<circle class="d" cx="${L*.25}" cy="0" r="${R}"/>`);
+  for(let i=0;i<b;i++){const a=i/b*Math.PI*2+.3;Tp.push(Ln(L*.25,0,L*.25+Math.cos(a)*R,Math.sin(a)*R,'class="b"'))}Tp.push(C(L*.25,0,R*.05));
+  F.push(E(0,-H*.5,H*.5,H*.5));F.push(Ln(0,-H,0,-H*1.35,'class="b"'));F.push(Ln(-R,-H*1.35,R,-H*1.35,'class="b"'));if(V.sk==="Полозья"){F.push(Ln(-H*.6,H*.35,-H*.6,H*.35));F.push(Pa(`M${-H*.6} ${H*.35} L${-H*.35} 0 M${H*.6} ${H*.35} L${H*.35} 0`,'class="b"'))}
+  g.dims={len:L,wid:R*2,hei:H*2.4,lenN:"Длина",widN:"Диаметр винта"}}
+ if(type==="drone"){const n=+V.n,A=num("A")/100,P0=num("P")*.0254/2,H=num("H")/100,body=Math.max(.06,A*.35);
+  Tp.push(C(0,0,body));for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.PI/n,x=Math.cos(a)*(A+body*.5),y=Math.sin(a)*(A+body*.5);Tp.push(Ln(Math.cos(a)*body,Math.sin(a)*body,x,y,'class="b"'));Tp.push(`<circle class="d" cx="${x}" cy="${y}" r="${P0}"/>`);Tp.push(C(x,y,P0*.12))}
+  const w=A+body*.5;S.push(Pa(`M${-body} ${-H/2} L${body} ${-H/2} L${body} ${H/2} L${-body} ${H/2}Z`));S.push(Ln(-w,-H/2,w,-H/2,'class="b"'));[-w,w,-w*.3,w*.3].forEach(x=>{S.push(Ln(x-P0,-H/2-H*.35,x+P0,-H/2-H*.35,'class="b"'));S.push(Ln(x,-H/2,x,-H/2-H*.35))});S.push(Pa(`M${-body*.8} ${H/2} L${-body*1.2} ${H*1.3} M${body*.8} ${H/2} L${body*1.2} ${H*1.3}`,'class="b"'));
+  F.push(Pa(`M${-body} ${-H/2} L${body} ${-H/2} L${body} ${H/2} L${-body} ${H/2}Z`));F.push(Ln(-w,-H/2,w,-H/2,'class="b"'));F.push(C(0,0,H*.22));
+  g.dims={len:2*(w+P0),wid:2*(w+P0),hei:H*2.2,lenN:"Ширина",widN:"Размах",unit:"cm"}}
+ if(["boat","kater","yacht","liner"].includes(type)){const L=num("L"),B=num("B"),hf=type==="liner"?B*.4:type==="boat"?B*.35:B*.3,dr=hf*.6;
+  S.push(Pa(`M0 ${-hf} L${L*.9} ${-hf*1.1} Q${L} ${-hf*1.15} ${L} ${-hf*.9} Q${L*.98} ${dr*.6} ${L*.8} ${dr} L${L*.08} ${dr} Q0 ${dr} 0 ${-hf*.2}Z`));S.push(`<line class="w" x1="${-L*.05}" y1="0" x2="${L*1.05}" y2="0"/>`);
+  Tp.push(Pa(`M0 ${-B*.42} L${L*.6} ${-B/2} Q${L*.92} ${-B*.45} ${L} 0 Q${L*.92} ${B*.45} ${L*.6} ${B/2} L0 ${B*.42}Z`));
+  F.push(Pa(`M${-B/2} ${-hf} L${B/2} ${-hf} Q${B*.45} ${dr} 0 ${dr} Q${-B*.45} ${dr} ${-B/2} ${-hf}Z`));F.push(`<line class="w" x1="${-B*.7}" y1="0" x2="${B*.7}" y2="0"/>`);
+  let top=hf;
+  if(type==="boat"){Tp.push(Ln(L*.35,-B*.45,L*.35,B*.45));Tp.push(Ln(L*.6,-B*.48,L*.6,B*.48));if(V.oar==="Да"){Tp.push(Ln(L*.42,-B*.5,L*.2,-B*1.25,'class="b"'));Tp.push(Ln(L*.42,B*.5,L*.2,B*1.25,'class="b"'));S.push(Ln(L*.42,-hf,L*.15,dr*1.2,'class="b"'))}}
+  if(type==="kater"){const ch=num("cb"),e=num("e");if(ch>0){S.push(Pa(P([[L*.35,-hf*1.05],[L*.4,-hf-ch],[L*.62,-hf-ch],[L*.72,-hf*1.07]])));S.push(Pa(P([[L*.44,-hf-ch*.85],[L*.6,-hf-ch*.85],[L*.66,-hf-ch*.25],[L*.42,-hf-ch*.25]]),'class="g"'));Tp.push(Pa(P([[L*.38,-B*.32],[L*.68,-B*.3],[L*.68,B*.3],[L*.38,B*.32]])));F.push(Pa(P([[-B*.32,-hf],[-B*.26,-hf-ch],[B*.26,-hf-ch],[B*.32,-hf]])))}top=hf+ch;
+   for(let i=0;i<e;i++){const y=(i-(e-1)/2)*B*.22;Tp.push(Pa(P([[-L*.06,y-B*.06],[0,y-B*.06],[0,y+B*.06],[-L*.06,y+B*.06]])));F.push(C(y,dr*.6,B*.05))}S.push(Pa(P([[-L*.06,-hf*.6],[0,-hf*.6],[0,dr*1.4],[-L*.06,dr*1.4]])))}
+  if(type==="yacht"){const M=num("M"),m=num("m");for(let i=0;i<m;i++){const x=L*(m===1?.45:.32+i*.36/(m-1||1)),h=M*(i===0||m===1?1:.8);S.push(Ln(x,-hf,x,-hf-h,'class="b"'));S.push(Pa(P([[x+L*.01,-hf-h*.97],[x+L*.01,-hf*1.3],[x+L*.3*(h/M),-hf*1.3]]),'class="s"'));if(i===m-1)S.push(Pa(P([[x-L*.01,-hf-h*.9],[L*.98,-hf*1.2],[x-L*.01,-hf*1.3]]),'class="s"'));Tp.push(C(x,0,B*.04));Tp.push(Ln(x,0,x+L*.3*(h/M),0,'class="b"'));F.push(Ln(0,-hf,0,-hf-h,'class="b"'))}
+   S.push(Pa(P([[L*.25,-hf*1.05],[L*.3,-hf*1.45],[L*.45,-hf*1.45],[L*.5,-hf*1.07]])));S.push(Pa(`M${L*.42} ${dr} L${L*.45} ${dr+hf*1.4} L${L*.55} ${dr+hf*1.4} L${L*.56} ${dr}`));top=hf+M}
+  if(type==="liner"){const d=num("d"),f=num("f"),dh=2.8;for(let i=0;i<d;i++){const x0=L*(.12+i*.012),x1=L*(.82-i*.02);S.push(Pa(P([[x0,-hf-i*dh],[x0,-hf-(i+1)*dh],[x1,-hf-(i+1)*dh],[x1,-hf-i*dh]])));for(let w=x0+3;w<x1-3;w+=6)S.push(`<rect class="g" x="${w}" y="${-hf-(i+.7)*dh}" width="2.4" height="1.2"/>`)}
+   Tp.push(Pa(P([[L*.12,-B*.42],[L*.82,-B*.42],[L*.82,B*.42],[L*.12,B*.42]])));for(let i=0;i<f;i++){const x=L*(.35+i*.12),y0=-hf-d*dh;S.push(Pa(P([[x,y0],[x+L*.015,y0-dh*3.2],[x+L*.055,y0-dh*3.2],[x+L*.05,y0]])));Tp.push(E(x+L*.03,0,L*.025,B*.12))}
+   F.push(Pa(P([[-B*.42,-hf],[-B*.42,-hf-d*dh],[B*.42,-hf-d*dh],[B*.42,-hf]])));if(f)F.push(Pa(P([[-B*.12,-hf-d*dh],[-B*.1,-hf-d*dh-dh*3.2],[B*.1,-hf-d*dh-dh*3.2],[B*.12,-hf-d*dh]])));top=hf+d*dh+(f?dh*3.2:0)}
+  g.dims={len:L,wid:B,hei:top+dr,lenN:"Длина",widN:"Ширина"}}
+ if(type==="sub"){const L=num("L"),D=num("D"),Tt=num("T");
+  S.push(Pa(`M0 0 Q0 ${-D/2} ${D} ${-D/2} L${L*.75} ${-D/2} Q${L*.95} ${-D*.35} ${L} 0 Q${L*.95} ${D*.35} ${L*.75} ${D/2} L${D} ${D/2} Q0 ${D/2} 0 0Z`));S.push(Pa(P([[L*.25,-D/2],[L*.28,-D/2-Tt],[L*.38,-D/2-Tt],[L*.42,-D/2]])));S.push(Ln(L*.3,-D/2-Tt,L*.3,-D/2-Tt*1.4,'class="b"'));
+  S.push(Pa(P([[L*.92,-D*.15],[L*.97,-D*.6],[L*.99,-D*.6],[L*.99,-D*.1]])));S.push(E(L*1.01,0,D*.06,D*.4));for(let i=0;i<4;i++)S.push(C(D*.8+i*D*.4,0,D*.07));
+  Tp.push(Pa(`M0 0 Q0 ${-D/2} ${D} ${-D/2} L${L*.75} ${-D/2} Q${L*.95} ${-D*.35} ${L} 0 Q${L*.95} ${D*.35} ${L*.75} ${D/2} L${D} ${D/2} Q0 ${D/2} 0 0Z`));Tp.push(Pa(P([[L*.26,-D*.12],[L*.4,-D*.12],[L*.4,D*.12],[L*.26,D*.12]])));Tp.push(Ln(L*.3,-D*.9,L*.3,D*.9,'class="b"'));Tp.push(Pa(P([[L*.9,-D*.2],[L*.96,-D*.85],[L*.98,-D*.85],[L*.99,-D*.15]])));Tp.push(Pa(P([[L*.9,D*.2],[L*.96,D*.85],[L*.98,D*.85],[L*.99,D*.15]])));
+  F.push(C(0,0,D/2));F.push(Pa(P([[-D*.12,-D/2],[-D*.1,-D/2-Tt],[D*.1,-D/2-Tt],[D*.12,-D/2]])));F.push(Ln(-D*.9,-D/2-Tt*.6,D*.9,-D/2-Tt*.6,'class="b"'));F.push(`<line class="w" x1="${-D}" y1="${-D/2-Tt*1.2}" x2="${D}" y2="${-D/2-Tt*1.2}"/>`);
+  g.dims={len:L,wid:D*1.8,hei:D+Tt*1.4,lenN:"Длина",widN:"Ширина с рулями"}}
+ if(type==="rocket"){const H=num("H"),D=num("D"),st=num("st"),bo=+V.bo,fn=V.fn==="Да",nose=D*2.2;
+  let y=0;const hs=(H-nose)/st;for(let i=0;i<st;i++){const w=D*(1-i*.12);S.push(Pa(P([[-w/2,-y],[-w/2,-y-hs],[w/2,-y-hs],[w/2,-y]])));S.push(Ln(-w/2,-y-hs*.5,w/2,-y-hs*.5,'class="t"'));y+=hs}const wt=D*(1-(st-1)*.12);S.push(Pa(`M${-wt/2} ${-y} Q${-wt/2} ${-y-nose*.6} 0 ${-y-nose} Q${wt/2} ${-y-nose*.6} ${wt/2} ${-y}Z`));
+  S.push(Pa(P([[-D*.35,0],[-D*.45,D*.5],[D*.45,D*.5],[D*.35,0]])));
+  if(bo){const bh=H*.38;[-1,1].forEach(s=>{const x=s*(D/2+D*.3);S.push(Pa(`M${x-D*.3} 0 L${x-D*.3} ${-bh} Q${x} ${-bh-D*1.1} ${x+D*.3} ${-bh} L${x+D*.3} 0Z`))})}
+  if(fn){[-1,1].forEach(s=>S.push(Pa(P([[s*D/2,-D*.2],[s*D/2,-D*2.2],[s*(D/2+D*.7),0],[s*(D/2+D*.7),D*.3]]))))}
+  Tp.push(C(0,0,D/2));Tp.push(C(0,0,D*.08));for(let i=0;i<bo;i++){const a=i/bo*Math.PI*2+(bo===2?0:Math.PI/4);Tp.push(C(Math.cos(a)*(D/2+D*.3),Math.sin(a)*(D/2+D*.3),D*.3))}if(fn)for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;Tp.push(Ln(Math.cos(a)*D/2,Math.sin(a)*D/2,Math.cos(a)*(D/2+D*.7),Math.sin(a)*(D/2+D*.7),'class="b"'))}
+  F.push(...S.filter(x=>!x.includes('class="t"')));
+  g.dims={len:H,wid:D+(bo?D*1.2:0)+(fn?D*1.4:0),hei:H,lenN:"Высота",widN:"Ширина",vert:1}}
+ return g}
+function bbox(arr){const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.style.cssText="position:absolute;left:-9999px;width:10px;height:10px";svg.innerHTML=`<g>${arr.join("")}</g>`;document.body.append(svg);const b=svg.firstChild.getBBox();svg.remove();return b}
+function fmt(m,u){return u==="cm"?(m*100).toFixed(0)+" см":m>=10?m.toFixed(0)+" м":m.toFixed(1)+" м"}
+function specs(){const t=type,o=[];const k=(a,b)=>o.push([a,b]);
+ if(t==="plane"){const L=num("L"),S=num("S"),e=num("e"),jet=V.et==="Реактивный",sw=num("sw");const v=jet?Math.min(1050,380+L*7+sw*6):Math.min(620,180+L*5+e*15);k("Скорость (примерно)",Math.round(v)+" км/ч");k("Пассажиры",Math.max(1,Math.round(L*L*.18))+" чел.");k("Дальность",Math.round((jet?1200:600)+S*55)+" км");k("Подъёмная сила крыла",S>L*1.1?"большая — для дальних полётов":S<L*.8?"маленькая — нужна высокая скорость":"сбалансированная")}
+ if(t==="heli"){const R=num("R"),b=num("b"),L=num("L");k("Скорость",Math.round(180+b*12+L*2)+" км/ч");k("Грузоподъёмность",(R*R*.035*b/4).toFixed(1)+" т");k("Мест",Math.max(1,Math.round(L*1.2)))}
+ if(t==="drone"){const n=+V.n,A=num("A"),P0=num("P");k("Время полёта",Math.round(14+P0*1.2-n*.6)+" мин");k("Груз",(n*P0*P0*.006).toFixed(1)+" кг");k("Устойчивость к ветру",n>=8?"отличная":n>=6?"хорошая":"обычная")}
+ if(["boat","kater","yacht","liner"].includes(t)){const L=num("L"),B=num("B");const hull=Math.sqrt(L)*4.5;k("Скорость корпуса (примерно)",Math.round(t==="kater"?Math.min(90,25+num("e")*12+L*.6):hull*(t==="liner"?1:1))+" км/ч");k("Устойчивость",L/B<3?"очень устойчивая, но медленная":L/B>7?"быстрая, но валкая":"хорошая");k(t==="liner"?"Пассажиры":"Мест",Math.max(1,Math.round(t==="liner"?L*B*num("d")*.09:L*B*.35)));if(t==="yacht")k("Площадь парусов",Math.round(num("M")*L*.35*num("m"))+" м²")}
+ if(t==="sub"){const L=num("L"),D=num("D");k("Глубина погружения",Math.round(150+D*35)+" м");k("Экипаж",Math.max(2,Math.round(L*D*.12))+" чел.");k("Подводная скорость",Math.round(20+Math.sqrt(L)*2)+" км/ч")}
+ if(t==="rocket"){const H=num("H"),D=num("D"),st=num("st"),bo=+V.bo;const m=Math.round(H*D*D*.9*(1+bo*.25));k("Стартовая масса",m+" т");const pl=(m*.018*(st/2)).toFixed(1);k("Груз на орбиту",pl+" т");k("Куда долетит",st>=3&&bo?"до Луны! 🌙":st>=2?"на орбиту Земли 🛰":"в космос и обратно ⤴")}
+ return o}
+function draw(){const g=geo(),t=T[type],dm=g.dims;const W=1200,H=820;
+ const views=[["side","ВИД СБОКУ"],["top",type==="rocket"?"ВИД СНИЗУ":"ВИД СВЕРХУ"],["front",type==="rocket"?"ВИД СПЕРЕДИ":"ВИД СПЕРЕДИ"]];
+ const B=views.map(([k])=>bbox(g[k]));
+ const box=[[40,60,760,360],[40,450,760,330],[830,60,330,360]];
+ let sc=Infinity;B.forEach((b,i)=>{const [x,y,w,h]=box[i];sc=Math.min(sc,(w-60)/Math.max(b.width,1e-3),(h-80)/Math.max(b.height,1e-3))});
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="JetBrains Mono, Consolas, monospace"><defs><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff14"/></pattern><pattern id="gr2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#ffffff26"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+ <rect width="${W}" height="${H}" fill="#0b3d91"/><rect width="${W}" height="${H}" fill="url(#gr)"/><rect width="${W}" height="${H}" fill="url(#gr2)"/><rect x="14" y="14" width="${W-28}" height="${H-28}" fill="none" stroke="#fff" stroke-width="2"/>
+ <style>.v path,.v circle,.v ellipse,.v rect,.v line{fill:none;stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}.v .g{fill:#ffffff22;stroke-width:1}.v .b{stroke-width:2.6}.v .d{stroke-dasharray:6 5;stroke:#cfe3ff}.v .s{fill:#ffffff18}.v .w{stroke:#7fd1ff;stroke-dasharray:10 6}.v .t{stroke-dasharray:3 4;stroke:#cfe3ff}.dim{stroke:#fff;stroke-width:1}.lb{fill:#fff;font-size:15px;font-weight:700}.sm{fill:#cfe3ff;font-size:13px}</style>`;
+ views.forEach(([k,lab],i)=>{const b=B[i],[x,y,w,h]=box[i];const ox=x+(w-b.width*sc)/2-b.x*sc,oy=y+20+(h-40-b.height*sc)/2-b.y*sc;
+  s+=`<text class="lb" x="${x}" y="${y}">${lab}</text><g class="v" transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${sc.toFixed(4)})">${g[k].join("")}</g>`;
+  const L0=ox+b.x*sc,L1=ox+(b.x+b.width)*sc,T0=oy+b.y*sc,T1=oy+(b.y+b.height)*sc;
+  if(i===0||i===1){const yy=Math.min(y+h-6,T1+28);const val=i===0?(dm.vert?dm.wid:dm.len):(i===1&&type!=="rocket"?dm.len:dm.wid);s+=`<line class="dim" x1="${L0}" y1="${yy}" x2="${L1}" y2="${yy}" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="sm" x="${(L0+L1)/2}" y="${yy-6}" text-anchor="middle">${i===0?(dm.vert?dm.widN:dm.lenN):(type==="rocket"?dm.widN:dm.lenN)}: ${fmt(val,dm.unit)}</text>`}
+  if(i===1&&type!=="rocket"){const xx=Math.max(x+4,L0-24);s+=`<line class="dim" x1="${xx}" y1="${T0}" x2="${xx}" y2="${T1}" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="sm" transform="translate(${xx-8} ${(T0+T1)/2}) rotate(-90)" text-anchor="middle">${dm.widN}: ${fmt(dm.wid,dm.unit)}</text>`}
+  if(i===2||(i===0&&dm.vert)){const xx=Math.min(x+w-4,L1+26);s+=`<line class="dim" x1="${xx}" y1="${T0}" x2="${xx}" y2="${T1}" marker-start="url(#ar)" marker-end="url(#ar)"/><text class="sm" transform="translate(${xx+16} ${(T0+T1)/2}) rotate(-90)" text-anchor="middle">${i===0?dm.lenN:"Высота"}: ${fmt(i===0?dm.len:dm.hei,dm.unit)}</text>`}});
+ const nm=$("nm").value.trim()||t.nm,au=$("au").value.trim()||"Юный конструктор";const d=new Date().toLocaleDateString("ru-RU");
+ const scale=`1 : ${Math.max(1,Math.round(1/(sc*0.000264)))}`;
+ s+=`<g transform="translate(830 450)"><rect width="330" height="330" fill="#0b3d91" stroke="#fff" stroke-width="2"/>${[50,100,150,200,250,290].map(y=>`<line x1="0" y1="${y}" x2="330" y2="${y}" stroke="#fff" stroke-width="1"/>`).join("")}
+ <text class="sm" x="10" y="20">ПРОЕКТ</text><text class="lb" x="10" y="42" font-size="20">${esc(nm).slice(0,24)}</text><text class="sm" x="10" y="70">ТИП</text><text class="lb" x="10" y="92">${esc(t.n.replace(/^\S+\s/,""))}</text>
+ <text class="sm" x="10" y="120">КОНСТРУКТОР</text><text class="lb" x="10" y="142">${esc(au).slice(0,26)}</text><text class="sm" x="10" y="170">МАСШТАБ (на экране)</text><text class="lb" x="10" y="192">${scale}</text>
+ <text class="sm" x="10" y="220">ДАТА</text><text class="lb" x="10" y="242">${d}</text><text class="sm" x="10" y="275">ЛИСТ 1 · ЧЕРТЁЖ ОБЩЕГО ВИДА</text><text class="lb" x="10" y="316" font-size="17">STUDIO FACTURA · КБ</text></g></svg>`;
+ $("board").innerHTML=s;
+ $("spec").innerHTML="<b style='font-family:var(--f-b);color:var(--ink)'>📊 Характеристики (для игры)</b>"+specs().map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+ const desc={plane:`a custom ${V.et==="Реактивный"?"jet":"propeller"} airplane, ${num("L")} m long, ${num("S")} m wingspan, wings swept ${num("sw")} degrees, ${num("e")} engines, ${V.tl==="T-образный"?"T-tail":V.tl==="Двойной киль"?"twin vertical tails":"conventional tail"}`,heli:`a custom helicopter, ${num("L")} m long body, ${num("b")}-blade main rotor ${num("R")} m in diameter, ${V.sk==="Полозья"?"landing skids":"wheeled landing gear"}`,drone:`a custom ${V.n}-rotor drone, ${num("A")} cm arms, ${num("P")}-inch propellers, compact body`,boat:`a small rowing boat ${num("L")} m long and ${num("B")} m wide${V.oar==="Да"?" with two wooden oars":""}`,kater:`a custom motor boat ${num("L")} m long, ${num("B")} m beam, ${num("cb")>0?"with a windshield cabin":"open deck"}, ${num("e")} outboard motors`,yacht:`a custom sailing yacht ${num("L")} m long with ${num("m")} mast(s) ${num("M")} m tall, white sails`,liner:`a custom cruise liner ${num("L")} m long with ${num("d")} superstructure decks and ${num("f")} funnels`,sub:`a custom submarine ${num("L")} m long, ${num("D")} m hull diameter, conning tower ${num("T")} m tall`,rocket:`a custom space rocket ${num("H")} m tall, ${num("D")} m diameter, ${num("st")} stages, ${V.bo} side boosters${V.fn==="Да"?", tail fins":""}`}[type];
+ $("pr").textContent=`Photorealistic highly detailed scale model of ${desc}, named "${nm}", engineering design, clean modern details, painted metal, isolated on pure white background, soft even studio lighting, no shadow, no people, ready for image-to-3D conversion, 1:1`;
+ $("prru").textContent=`Фотореалистичная модель твоего проекта «${nm}» по параметрам чертежа, белый фон без тени — для Arena, потом в 3D (Tripo).`}
+function svgText(){return $("board").innerHTML}
+$("svgdl").onclick=()=>{const b=new Blob([svgText()],{type:"image/svg+xml"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=($("nm").value||"chertezh")+".svg";a.click()};
+$("png").onclick=()=>{const img=new Image();const b=new Blob([svgText()],{type:"image/svg+xml"});const u=URL.createObjectURL(b);img.onload=()=>{const c=document.createElement("canvas");c.width=2400;c.height=1640;const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);c.toBlob(bl=>{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=($("nm").value||"chertezh")+".png";a.click()})};img.src=u};
+setup();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

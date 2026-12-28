@@ -1,0 +1,83 @@
+{
+ "light": [
+  {
+   "id": "sf_kohayu_ru",
+   "t": "«Я тебе кохаю, моя мила»",
+   "au": "Жора · Studio Factura",
+   "l": "ru",
+   "a": "/nbn-zerkalo/stena/video/video-ru.mp4"
+  },
+  {
+   "id": "sf_kohayu_en",
+   "t": "I Love You, My Dear",
+   "au": "Жора · Studio Factura",
+   "l": "en",
+   "a": "/nbn-zerkalo/stena/video/video-en.mp4"
+  },
+  {
+   "id": "sf_out_loud",
+   "t": "I Say It Out Loud",
+   "au": "Studio Factura · он поёт ей",
+   "l": "en",
+   "a": "/nbn-zerkalo/stena/song/say-it-out-loud.mp3"
+  },
+  {
+   "id": "sf_whisper",
+   "t": "I Whisper It Low",
+   "au": "Studio Factura · она поёт ему",
+   "l": "en",
+   "a": "/nbn-zerkalo/stena/song/whisper-it-low.mp3"
+  },
+  {
+   "id": "sf_lopsine_lape",
+   "t": "«Miega mano maža lapė»",
+   "au": "Лайма поёт Лапе · колыбельная",
+   "l": "lt",
+   "a": "/nbn-zerkalo/media/zvuk/lopsine-lape-lt.mp3"
+  }
+ ],
+ "dark": [
+  {
+   "id": "sf_chikita_song",
+   "t": "«Песенка Чикиты»",
+   "au": "Жора поёт Чиките",
+   "l": "ru",
+   "a": "/nbn-zerkalo/img/kameshki/pesenka-chikity.mp3"
+  },
+  {
+   "id": "sf_chikita_prosti",
+   "t": "«Прости, Чикитка»",
+   "au": "Жора поёт Чиките",
+   "l": "ru",
+   "a": "/nbn-zerkalo/img/kameshki/prosti-chikitka.mp3"
+  },
+  {
+   "id": "sf_kletka_ru",
+   "t": "«Клетка №14»",
+   "au": "Studio Factura",
+   "l": "ru",
+   "a": "/nbn-zerkalo/media/kletka-14/kletka-14-ru.mp3"
+  },
+  {
+   "id": "sf_kletka_ua",
+   "t": "«Клітка №14»",
+   "au": "Studio Factura",
+   "l": "uk",
+   "a": "/nbn-zerkalo/media/kletka-14/klitka-14-ua.mp3"
+  },
+  {
+   "id": "sf_kletka_en",
+   "t": "Cage No. 14",
+   "au": "Studio Factura",
+   "l": "en",
+   "a": "/nbn-zerkalo/media/kletka-14/cage-14-en.mp3"
+  },
+  {
+   "id": "sf_kletka_lt",
+   "t": "«Narvas Nr. 14»",
+   "au": "Studio Factura",
+   "l": "lt",
+   "a": "/nbn-zerkalo/media/kletka-14/narvas-14-lt.mp3"
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Окна — Studio Factura</title>
+<meta name="description" content="Откройте сразу 2, 3 или 4 раздела Studio Factura рядом, как на складном телефоне: меняйте размер окон, двигайте и меняйте их местами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--bg:#f4f1ea;--panel:#fff;--ink:#1f1d1a;--muted:#6c675f;--line:#e2dccf;--gold:#e8a33a;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101117;--panel:#1b1d27;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2f3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101117;--panel:#1b1d27;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2f3d;color-scheme:dark}
+*{box-sizing:border-box}
+html{margin:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.4 var(--f-b);display:grid;grid-template-rows:auto 1fr;overflow-x:hidden;overflow-y:auto}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top a{color:#d9412b;font-weight:800;text-decoration:none}
+.top h1{margin:0 8px 0 4px;font:800 18px/1 var(--f-d)}
+.lay{display:flex;gap:6px}
+.lay button{display:grid;place-items:center;width:52px;height:40px;border:2px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;padding:5px}
+.lay button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--panel))}
+.lay svg{width:100%;height:100%}.lay rect{fill:var(--muted)}.lay button[aria-pressed="true"] rect{fill:var(--gold)}
+.hint{display:none}.sfsh,.sf-cnt,.sf-req{display:none!important}/* окна на весь экран: подсказка и блок «Поделиться» не отнимают высоту */
+#stage{position:relative;overflow:hidden;padding:6px}
+.pane{position:absolute;display:grid;grid-template-rows:auto 1fr;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px -12px #000a;transition:outline-color .2s}
+.pane.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.bar{display:flex;align-items:center;gap:6px;padding:5px 6px;border-bottom:1px solid var(--line);cursor:grab;user-select:none;background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.bar .grip{font-size:16px;color:var(--muted);padding:0 4px}
+.bar select{flex:1;min-width:0;font:800 14px var(--f-b);border:1px solid var(--line);border-radius:8px;padding:5px 6px;background:var(--panel);color:var(--ink)}
+.bar button{width:32px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:15px;cursor:pointer}
+.bar button:hover{border-color:var(--gold)}
+.pane iframe{width:100%;height:100%;border:0;background:var(--bg)}
+.pane.max{z-index:5}
+.ext{display:grid;align-content:center;justify-items:center;gap:10px;padding:18px;text-align:center;overflow:auto}.ext .ico{font-size:46px;line-height:1}.ext b{font:800 22px var(--f-d)}.ext p{margin:0;max-width:44ch;color:var(--muted)}.ext .tip{color:var(--ink);font-weight:700}
+.ext button,.studio{border:2px solid var(--gold);border-radius:999px;padding:10px 18px;font:800 15px var(--f-b);cursor:pointer;background:var(--gold);color:#1a1406;min-height:44px}.ext button.fit{background:transparent;color:var(--ink)}.ext .sites{display:grid;gap:8px;width:min(100%,360px)}
+.studio{padding:6px 14px;min-height:40px}.studio.l{background:transparent;color:var(--ink)}
+.split{position:absolute;z-index:6;touch-action:none}
+.split.v,.split.v3{width:18px;margin-left:-9px;cursor:col-resize}
+.split.h,.split.hl,.split.hr{height:18px;margin-top:-9px;cursor:row-resize}
+.split::after{content:"";position:absolute;inset:0;margin:auto;border-radius:4px;background:var(--line)}
+.split.v::after,.split.v3::after{width:6px;height:80px}.split.h::after,.split.hl::after,.split.hr::after{height:6px;width:80px}
+.split:hover::after,.split.on::after{background:var(--gold)}
+.hub{position:absolute;z-index:7;transform:translate(-50%,-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--panel);border:2px solid var(--gold);box-shadow:0 8px 20px -8px #000a;touch-action:none;cursor:move}
+.hub button{width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--gold) 22%,var(--panel));color:var(--ink);font-size:16px;cursor:pointer}
+.hub button:hover{background:var(--gold);color:#1a1406}
+.shield{position:absolute;inset:0;z-index:4;display:none}
+body.dragging .shield{display:block}
+.sets{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sets .lbl{font:800 13px var(--f-b);color:var(--muted)}
+.sets input{font:700 14px var(--f-b);border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel);color:var(--ink);width:150px;min-height:36px}
+.sets button.sv{border:2px solid var(--gold);background:var(--gold);color:#1a1406;border-radius:999px;font:800 14px var(--f-b);padding:6px 12px;min-height:36px;cursor:pointer}
+.sets .chip{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--panel);overflow:hidden}
+.sets .chip button{border:0;background:transparent;color:var(--ink);font:800 14px var(--f-b);padding:6px 10px;min-height:36px;cursor:pointer}
+.sets .chip button.x{color:var(--muted);padding:6px 9px}
+@media(max-width:700px){.hint{display:none}.top h1{font-size:16px}}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<header class="top">
+  <a href="/nbn-zerkalo/">← Studio Factura</a>
+  <h1 title="Тяните разделитель или кружок в центре: окна меняют размер. Перетащите окно за ⠿ на другое: они поменяются местами.">▦ Окна</h1>
+  <div class="lay" role="group" aria-label="Сколько окон">
+    <button type="button" data-n="1" title="Одно окно" aria-label="Одно окно"><svg viewBox="0 0 24 16"><rect x="1" y="1" width="22" height="14" rx="2"/></svg></button>
+    <button type="button" data-n="2" title="Два окна рядом" aria-label="Два окна"><svg viewBox="0 0 24 16"><rect x="1" y="1" width="10.5" height="14" rx="2"/><rect x="12.5" y="1" width="10.5" height="14" rx="2"/></svg></button>
+    <button type="button" data-n="3" title="Три окна: большое и два поменьше" aria-label="Три окна"><svg viewBox="0 0 24 16"><rect x="1" y="1" width="12" height="14" rx="2"/><rect x="14" y="1" width="9" height="6.5" rx="2"/><rect x="14" y="8.5" width="9" height="6.5" rx="2"/></svg></button>
+    <button type="button" data-n="4" title="Четыре окна" aria-label="Четыре окна"><svg viewBox="0 0 24 16"><rect x="1" y="1" width="10.5" height="6.5" rx="2"/><rect x="12.5" y="1" width="10.5" height="6.5" rx="2"/><rect x="1" y="8.5" width="10.5" height="6.5" rx="2"/><rect x="12.5" y="8.5" width="10.5" height="6.5" rx="2"/></svg></button>
+  </div>
+  <button type="button" class="studio" id="bStudio" title="Сайт + Arena + Suno + Kling">🧰 Студия ИР</button>
+  <button type="button" class="studio" id="bShurik4" title="Шурик в четырёх окнах: каждое окно можно переключить на задумки или Лялю">♘ 4 × Шурик</button>
+  <button type="button" class="studio l" id="bAll" title="Открыть или поставить на место все внешние окна">▶ Открыть Arena, Suno, Kling</button>
+  <div class="sets" id="sets"><span class="lbl">Наборы:</span><input id="setName" maxlength="24" placeholder="Название набора"><button type="button" class="sv" id="setSave">💾 Сохранить</button><span id="setList" style="display:contents"></span></div>
+  <span class="hint">Тяните разделитель или кружок в центре — окна меняют размер. Перетащите окно за ⠿ на другое — они поменяются местами. 🧰 Студия ИР: слева сайт с задумками, справа Arena, Suno и Kling.</span>
+</header>
+<main id="stage"><div class="shield"></div></main>
+
+<script>
+(() => {
+  const SECTIONS = [
+    ["/nbn-zerkalo/okna/zhorik/", "🧑 Жорик"], ["/nbn-zerkalo/okna/shurik/", "🤖 Шурик"], ["ext:waze", "🗺 Карта (Waze)"], ["/#home", "🏠 Главная"], ["ext:chrome", "🌐 Chrome: Arena · Suno · Kling"], ["/#chat", "♘ Чат с Шуриком"], ["/nbn-zerkalo/lyalya/", "💗 Ляля"], ["/#work", "♞ Работа"], ["/#arena", "🥊 Ринг"],
+    ["/#chess", "♚ Шахматы и шашки"], ["/#rating", "🏆 Рейтинг"], ["/#project", "🎵 Проекты песен"],
+    ["/#photo", "📷 Фото"], ["/#meme", "😄 Мемы"], ["/#avatar", "🙂 Аватары"],
+    ["/editor/", "🖼️ Редактор картинок"], ["/nbn-zerkalo/figurki/", "🧸 3D-фигурки"], ["/guess-the-hero/", "⏳ Угадай героя"],
+    ["/spot-the-difference/", "🔍 Найди отличия"], ["/peoples-chess/", "♞ Шахматы народов"], ["/projects/", "♟️ Проекты Вселенной"], ["/protect-your-idea/", "🛡️ Защита идей"], ["/looks-trainer/", "🧠 Тренажёр образов"], ["/nbn-zerkalo/myachi/", "⚽ Вселенная мячей"], ["/translator/", "🗣 Переводчик Жоры"], ["/ai-review/", "🤖 Обзор ИР"], ["/advice/", "💡 Вселенная советов"], ["/incredible/", "🤩 Невероятная Вселенная"], ["/masters/", "🧚 Вселенная мастеров"], ["/space/", "🪐 Вселенная космоса"], ["/nbn-zerkalo/3d/", "🧊 3D-Вселенная"], ["/coloring/", "🎨 Раскраски"], ["/dance/", "💃 Вселенная танца"],
+    ["ext:arena", "🖼 Arena — картинки"], ["ext:suno", "🎵 Suno — музыка"], ["ext:kling", "🎬 Kling — видео"], ["ext:zadumki", "📝 Все задумки (Claude)"],
+  ];
+  const EXT = {
+    waze: { name: "Карта Waze", url: "https://www.waze.com/live-map", ico: "🗺", what: "дорогу и карту", tip: "Карта открывается отдельным окном ровно на месте этой панели." },
+    arena: { name: "Arena", url: "https://lmarena.ai/", ico: "🖼", what: "картинки", tip: "Скопируй задумку в левом окне → вставь сюда → сгенерируй → скачай картинку." },
+    suno: { name: "Suno", url: "https://suno.com/create", ico: "🎵", what: "музыку", tip: "Сначала вставь Lyrics, потом Style of Music — из левого окна." },
+    zadumki: { name: "Все задумки", url: "https://claude.ai/artifact/5qGc1uk3zYyHM7PDEpr4xn", ico: "📝", what: "выбираем задумки", tip: "Нажми «Копировать» у задумки и вставь её в окно Arena, Suno или Kling." },
+    chrome: { name: "Chrome", url: "https://lmarena.ai/", ico: "🌐", what: "картинки, музыку и видео", tip: "Один браузер на этой панели: нажимай Arena, Suno или Kling — сайт откроется в том же окне, ссылки сохраняются." },
+    kling: { name: "Kling", url: "https://app.klingai.com/global/", ico: "🎬", what: "видео", tip: "Загрузи картинку из Arena и вставь задумку для оживления." },
+  };
+  const STUDIO = ["/#home", "ext:arena", "ext:suno", "ext:kling"];
+  const wins = {};
+  const DEF = ["ext:waze", "/nbn-zerkalo/okna/zhorik/", "/nbn-zerkalo/okna/shurik/", "ext:suno"];
+  const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+  const S = Object.assign({ n: 2, x: 0.5, y: 0.5, src: DEF.slice() }, ls("sf-okna3") || {});
+  if (innerWidth < 700 && !ls("sf-okna3")) S.n = 1; else if (!ls("sf-okna3")) S.n = 3;
+  const stage = document.getElementById("stage");
+  const save = () => ls("sf-okna3", S);
+  // окна Жорика и Шурика просят открыть раздел в соседнем окне
+  addEventListener("message", (e) => {
+    const m = e.data; if (!m || m.sfOkna !== "open" || typeof m.src !== "string") return;
+    const own = S.src.findIndex((u, k) => k < S.n && u === "/nbn-zerkalo/okna/" + m.from + "/"); const me = own >= 0 ? own : (m.from === "zhorik" ? 0 : 1); let t = m.from === "shurik" && own >= 0 ? own : S.src.findIndex((u, k) => k < S.n && k !== me && u === m.src);
+    if (t < 0) t = [2, 1, 0, 3].find((k) => k < S.n && k !== me && !S.src[k].startsWith("/nbn-zerkalo/okna/")) ?? (S.n > 1 ? 1 : 0);
+    S.src[t] = m.src; frames[t] = null; save(); build();
+  });
+  let panes = [], frames = {};
+
+  function rects() {
+    const { x, y, n } = S, y2 = S.y2 == null ? S.y : S.y2;
+    if (n === 1) return [[0, 0, 1, 1]];
+    if (n === 2) return innerWidth < 700 ? [[0, 0, 1, y], [0, y, 1, 1]] : [[0, 0, x, 1], [x, 0, 1, 1]];
+    if (n === 3) return [[0, 0, 1, y], [0, y, x, 1], [x, y, 1, 1]];
+    return [[0, 0, x, y], [x, 0, 1, y2], [0, y, x, 1], [x, y2, 1, 1]];
+  }
+
+  function option(sel, v) { sel.innerHTML = SECTIONS.map(([u, t]) => `<option value="${u}"${u === v ? " selected" : ""}>${t}</option>`).join(""); }
+
+  function build() {
+    stage.querySelectorAll(".pane,.split,.hub").forEach((e) => e.remove());
+    panes = [];
+    for (let i = 0; i < S.n; i++) {
+      const p = document.createElement("section"); p.className = "pane"; p.dataset.i = i;
+      p.innerHTML = `<div class="bar" draggable="true"><span class="grip" aria-hidden="true">⠿</span><select aria-label="Раздел в окне ${i + 1}"></select><button type="button" data-a="max" title="Развернуть это окно">⤢</button><button type="button" data-a="reload" title="Обновить">↻</button>${S.n > 1 ? '<button type="button" data-a="close" title="Закрыть окно">✕</button>' : ""}</div>`;
+      const sel = p.querySelector("select"); option(sel, S.src[i]);
+      sel.onchange = () => { S.src[i] = sel.value; save(); load(p, sel.value, true); };
+      let fr = frames[i];
+      if (!fr || fr.dataset.src !== S.src[i]) { fr = makeView(S.src[i], i); frames[i] = fr; }
+      p.append(fr);
+      p.querySelector('[data-a="max"]').onclick = () => { S.src = [S.src[i], ...S.src.filter((_, k) => k !== i)].concat(DEF).slice(0, 4); S.n = 1; frames = { 0: frames[i] }; save(); paintLayBtns(); build(); };
+      p.querySelector('[data-a="reload"]').onclick = () => { if (fr.tagName === "IFRAME") fr.src = S.src[i]; else openExt(S.src[i].slice(4), p); };
+      const cl = p.querySelector('[data-a="close"]');
+      if (cl) cl.onclick = () => { const keep = S.src.filter((_, k) => k !== i); const fk = {}; let j = 0; for (let k = 0; k < S.n; k++) if (k !== i) fk[j++] = frames[k]; S.src = keep.concat(DEF).slice(0, 4); frames = fk; S.n -= 1; save(); paintLayBtns(); build(); };
+      // перетаскивание окна на другое — поменять местами
+      const bar = p.querySelector(".bar");
+      bar.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", String(i)); document.body.classList.add("dragging"); });
+      bar.addEventListener("dragend", () => document.body.classList.remove("dragging"));
+      p.addEventListener("dragover", (e) => { e.preventDefault(); p.classList.add("drop"); });
+      p.addEventListener("dragleave", () => p.classList.remove("drop"));
+      p.addEventListener("drop", (e) => { e.preventDefault(); p.classList.remove("drop"); document.body.classList.remove("dragging"); const a = +e.dataTransfer.getData("text/plain"); if (isNaN(a) || a === i) return; swap(a, i); });
+      stage.append(p); panes.push(p);
+    }
+    // разделители
+    const L = rects();
+    const addSplit = (kind) => { const d = document.createElement("div"); d.className = "split " + kind; d.dataset.k = kind; stage.append(d); dragger(d, kind); return d; };
+    if (S.n === 2) addSplit(innerWidth < 700 ? "h" : "v");
+    if (S.n === 3) { addSplit("h"); addSplit("v3"); }
+    if (S.n === 4) { addSplit("v"); addSplit("hl"); addSplit("hr"); }
+    if (S.n >= 2) {
+      const hub = document.createElement("div"); hub.className = "hub"; hub.title = "Тяните, чтобы менять размеры окон";
+      hub.innerHTML = '<button type="button" data-a="swap" title="Поменять окна местами">⇄</button><button type="button" data-a="eq" title="Сделать окна одинаковыми">⊞</button>';
+      hub.querySelector('[data-a="swap"]').onclick = (e) => { e.stopPropagation(); rotate(); };
+      hub.querySelector('[data-a="eq"]').onclick = (e) => { e.stopPropagation(); S.x = 0.5; S.y = 0.5; S.y2 = null; save(); layout(); };
+      stage.append(hub); dragger(hub, "hub");
+    }
+    layout();
+  }
+
+  function load(p, url, fresh) { const i = +p.dataset.i; if (!fresh) return; const old = frames[i]; const fr = makeView(url, i); frames[i] = fr; if (old) old.replaceWith(fr); else p.append(fr); }
+
+  // Внешние программы (Arena, Suno, Kling) не разрешают встраивать себя в чужие страницы,
+  // поэтому открываем их настоящим окном браузера точно на месте этой панели.
+  function makeView(src, i) {
+    if (!src.startsWith("ext:")) { const fr = document.createElement("iframe"); fr.title = "Окно " + (i + 1); fr.dataset.src = src; fr.src = src; return fr; }
+    const k = src.slice(4), t = EXT[k];
+    const d = document.createElement("div"); d.className = "ext"; d.dataset.src = src;
+    if (k === "chrome") {
+      d.innerHTML = `<div class="ico">🌐</div><b>Chrome</b><p>Выбери сайт: он откроется отдельным окном ровно на месте этой панели. Нажимай другую кнопку — окно переключится на другой сайт.</p><p class="tip">↩ Окно ушло за страницу? Просто нажми на эту панель в любом пустом месте — оно вернётся вперёд.</p><div class="sites"><button type="button" class="go" data-s="https://lmarena.ai/">🖼 Arena — картинки</button><button type="button" class="go" data-s="https://suno.com/create">🎵 Suno — музыка</button><button type="button" class="go" data-s="https://app.klingai.com/global/">🎬 Kling — видео</button></div><button type="button" class="fit">⤢ Поставить окно на место</button><p class="tip">💡 ${t.tip}</p>`;
+      d.querySelectorAll("[data-s]").forEach((b) => { b.onclick = () => openChrome(b.dataset.s, d.closest(".pane")); });
+      d.querySelector(".fit").onclick = () => fitExt("chrome", d.closest(".pane"));
+      d.addEventListener("click", (e) => { if (e.target.closest("button")) return; const w = wins.chrome; if (w && !w.closed) { try { w.focus(); } catch {} } });
+      return d;
+    }
+    d.innerHTML = `<div class="ico">${t.ico}</div><b>${t.name}</b><p>Здесь делаем ${t.what}. ${t.name} не разрешает вставлять себя внутрь чужих страниц, поэтому откроется отдельным окном — ровно на месте этой панели.</p><button type="button" class="go">▶ Открыть ${t.name} здесь</button><button type="button" class="fit">⤢ Поставить окно на место</button><p class="tip">💡 ${t.tip}</p>`;
+    d.querySelector(".go").onclick = () => openExt(k, d.closest(".pane"));
+    d.querySelector(".fit").onclick = () => fitExt(k, d.closest(".pane"));
+    d.addEventListener("click", (e) => { if (e.target.closest("button")) return; const w = wins[k]; if (w && !w.closed) { try { w.focus(); } catch {} } });
+    return d;
+  }
+  function geo(p) {
+    const r = p.getBoundingClientRect();
+    const bx = screenX + Math.max(0, (outerWidth - innerWidth) / 2), by = screenY + Math.max(0, outerHeight - innerHeight);
+    return { left: Math.round(bx + r.left), top: Math.round(by + r.top), width: Math.round(r.width), height: Math.round(r.height) };
+  }
+  // Окно браузера всегда больше своей «начинки» на рамку и адресную строку, поэтому сначала открываем пустое окно
+  // (оно нашего сайта, ему можно менять размер), ставим внешний размер ровно по панели и только потом загружаем сайт.
+  function popupFit(url, name, g) {
+    const w = window.open("", name, `popup=yes,left=${g.left},top=${g.top},width=${g.width},height=${g.height}`);
+    if (!w) return null;
+    let fresh = false; try { fresh = w.location.href === "about:blank"; } catch {}
+    try { w.resizeTo(g.width, g.height); w.moveTo(g.left, g.top); } catch {}
+    if (fresh) { try { w.location.replace(url); } catch { w.location.href = url; } }
+    return w;
+  }
+  function blocked() { alert("Браузер не дал открыть окно. Разреши всплывающие окна для этого сайта (значок справа в адресной строке) и нажми ещё раз."); }
+  function openExt(k, p) {
+    const cur = wins[k]; if (cur && !cur.closed) return fitExt(k, p);
+    const w = popupFit(EXT[k].url, "sf-" + k, geo(p));
+    if (!w) return blocked();
+    wins[k] = w; try { w.focus(); } catch {}
+  }
+  function openChrome(url, p) {
+    const g = geo(p), cur = wins.chrome;
+    // окно уже открыто на этом сайте — не перезагружаем (иначе пропадёт история и введённое), просто возвращаем вперёд
+    if (cur && !cur.closed && wins.chromeUrl === url) { try { cur.resizeTo(g.width, g.height); cur.moveTo(g.left, g.top); } catch {} try { cur.focus(); } catch {} return; }
+    wins.chromeUrl = url;
+    if (cur && !cur.closed) { try { cur.close(); } catch {} }
+    const w = popupFit(url, "sf-chrome", g);
+    if (!w) return blocked();
+    wins.chrome = w; try { w.focus(); } catch {}
+  }
+  function fitExt(k, p) {
+    const w = wins[k]; if (!w || w.closed) return openExt(k, p);
+    const g = geo(p);
+    try { w.resizeTo(g.width, g.height); w.moveTo(g.left, g.top); w.focus(); }
+    catch {
+      // чужой сайт не даёт менять размер своего окна — закрываем и открываем заново ровно по панели (вход в аккаунт сохранится)
+      try { w.close(); } catch {}
+      wins[k] = null; setTimeout(() => openExt(k, p), 200);
+    }
+  }
+  function openAllExt() {
+    let n = 0; panes.forEach((p, i) => { const s = S.src[i]; if (s && s.startsWith("ext:")) { const k = s.slice(4); setTimeout(() => (wins[k] && !wins[k].closed ? fitExt(k, p) : openExt(k, p)), n++ * 250); } });
+  }
+
+  function swap(a, b) { [S.src[a], S.src[b]] = [S.src[b], S.src[a]]; [frames[a], frames[b]] = [frames[b], frames[a]]; save(); build(); }
+  function rotate() { const n = S.n; const s = S.src.slice(0, n); s.unshift(s.pop()); S.src = s.concat(S.src.slice(n)); const f = {}; for (let k = 0; k < n; k++) f[(k + 1) % n] = frames[k]; frames = f; save(); build(); }
+
+  function layout() {
+    const rowsN = S.n >= 3 || (S.n === 2 && innerWidth < 700) ? 2 : 1; stage.style.minHeight = (rowsN * 430 + 12) + "px";
+    const W = stage.clientWidth - 12, H = stage.clientHeight - 12, g = 6;
+    rects().forEach(([x0, y0, x1, y1], i) => {
+      const p = panes[i]; if (!p) return;
+      Object.assign(p.style, { left: 6 + x0 * W + (x0 ? g / 2 : 0) + "px", top: 6 + y0 * H + (y0 ? g / 2 : 0) + "px", width: (x1 - x0) * W - (x0 ? g / 2 : 0) - (x1 < 1 ? g / 2 : 0) + "px", height: (y1 - y0) * H - (y0 ? g / 2 : 0) - (y1 < 1 ? g / 2 : 0) + "px" });
+    });
+    stage.querySelectorAll(".split").forEach((d) => {
+      const k = d.dataset.k;
+      if (k === "v") Object.assign(d.style, { left: 6 + S.x * W + "px", top: "6px", height: H + "px" });
+      if (k === "h") Object.assign(d.style, { top: 6 + S.y * H + "px", left: "6px", width: W + "px" });
+      if (k === "hl") Object.assign(d.style, { top: 6 + S.y * H + "px", left: "6px", width: S.x * W + "px" });
+      if (k === "hr") Object.assign(d.style, { top: 6 + (S.y2 == null ? S.y : S.y2) * H + "px", left: 6 + S.x * W + "px", width: (1 - S.x) * W + "px" });
+      if (k === "v3") Object.assign(d.style, { left: 6 + S.x * W + "px", top: 6 + S.y * H + "px", height: (1 - S.y) * H + "px" });
+    });
+    const hub = stage.querySelector(".hub");
+    if (hub) {
+      let hx = S.x, hy = S.n === 4 && S.y2 != null ? (S.y + S.y2) / 2 : S.y;
+      if (S.n === 2) { if (innerWidth < 700) hx = 0.5; else hy = 0.5; }
+      if (S.n === 3) { hx = S.x; hy = S.y; }
+      Object.assign(hub.style, { left: 6 + hx * W + "px", top: 6 + hy * H + "px" });
+    }
+  }
+
+  function dragger(el, kind) {
+    el.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add("on"); document.body.classList.add("dragging");
+      const r = stage.getBoundingClientRect();
+      const move = (ev) => {
+        const fx = Math.min(0.96, Math.max(0.04, (ev.clientX - r.left - 6) / (r.width - 12)));
+        const fy = Math.min(0.96, Math.max(0.04, (ev.clientY - r.top - 6) / (r.height - 12)));
+        if (kind === "v" || kind === "v3") S.x = fx; else if (kind === "h" || kind === "hl") S.y = fy; else if (kind === "hr") S.y2 = fy;
+        else { if (!(S.n === 2 && innerWidth < 700)) S.x = fx; if (S.n !== 2 || innerWidth < 700) { S.y = fy; if (S.n === 4) S.y2 = fy; } }
+        layout();
+      };
+      const up = () => { el.classList.remove("on"); document.body.classList.remove("dragging"); el.removeEventListener("pointermove", move); save(); };
+      el.addEventListener("pointermove", move); el.addEventListener("pointerup", up, { once: true }); el.addEventListener("pointercancel", up, { once: true });
+    });
+  }
+
+  function paintLayBtns() { document.querySelectorAll(".lay button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === S.n))); }
+  document.querySelectorAll(".lay button").forEach((b) => b.onclick = () => { S.n = +b.dataset.n; S.src = S.src.concat(DEF).slice(0, 4); save(); paintLayBtns(); build(); });
+  let narrow = innerWidth < 700;
+  try { new ResizeObserver(() => { clearTimeout(window.__ro); window.__ro = setTimeout(layout, 30); }).observe(stage); } catch {}
+  document.fonts && document.fonts.ready.then(() => layout());
+  addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => { const nw = innerWidth < 700; if (nw !== narrow) { narrow = nw; build(); } else layout(); }, 120); });
+  try { const t = localStorage.getItem("sf-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
+  const studio = () => { S.n = 4; S.src = STUDIO.slice(); frames = {}; save(); paintLayBtns(); build(); };
+  const SHURIK4 = ["/#chat", "/#chat", "/#chat", "/#chat"];
+  const shurik4 = () => { S.n = 4; S.src = SHURIK4.slice(); frames = {}; save(); paintLayBtns(); build(); };
+  document.getElementById("bShurik4").onclick = shurik4;
+  document.getElementById("bStudio").onclick = studio;
+  document.getElementById("bAll").onclick = openAllExt;
+  if (new URLSearchParams(location.search).has("shurik4")) { S.n = 4; S.src = SHURIK4.slice(); save(); }
+  if (new URLSearchParams(location.search).has("studio")) { S.n = 4; S.src = STUDIO.slice(); save(); }
+  // Наборы окон: сохранить расклад (сколько окон, какие разделы, где стоят, размеры) под именем и открывать одним нажатием.
+  // В Жорике набор можно ещё и вынести ярлыком на рабочий стол телефона (как «пара приложений» в Самсунге).
+  const SETS = "sf-okna-sets";
+  const getSets = () => { const a = ls(SETS); return Array.isArray(a) ? a : []; };
+  const BUILTIN = [{ name: "Суно + Waze", n: 2, x: 0.5, y: 0.5, src: ["ext:suno", "ext:waze"], builtin: true }];
+  const pack = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const unpack = (t) => { try { return JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, "+").replace(/_/g, "/"))))); } catch { return null; } };
+  const snap = (name) => ({ name, n: S.n, x: S.x, y: S.y, src: S.src.slice(0, 4) });
+  function applySet(o) { if (!o || !o.n) return; S.n = +o.n; S.x = +o.x || 0.5; S.y = +o.y || 0.5; S.src = (o.src || []).concat(DEF).slice(0, 4); frames = {}; save(); paintLayBtns(); build(); }
+  function paintSets() {
+    const box = document.getElementById("setList"); box.innerHTML = "";
+    const inApp = !!(window.ZhorikOkna && window.ZhorikOkna.pin);
+    BUILTIN.concat(getSets()).forEach((o, i0) => {
+      const i = i0 - BUILTIN.length;
+      const c = document.createElement("span"); c.className = "chip";
+      const b = document.createElement("button"); b.type = "button"; b.textContent = "▦ " + o.name; b.title = "Открыть набор"; b.onclick = () => applySet(o); c.append(b);
+      if (inApp) { const p = document.createElement("button"); p.type = "button"; p.className = "x"; p.textContent = "📌"; p.title = "Вынести на рабочий стол телефона"; p.onclick = () => { try { window.ZhorikOkna.pin(o.name, location.origin + "/nbn-zerkalo/okna/?set=" + pack(o)); } catch {} }; c.append(p); }
+      if (!o.builtin) { const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "✕"; x.title = "Удалить набор"; x.onclick = () => { const a = getSets(); a.splice(i, 1); ls(SETS, a); paintSets(); }; c.append(x); }
+      box.append(c);
+    });
+  }
+  document.getElementById("setSave").onclick = () => {
+    const inp = document.getElementById("setName"); const name = inp.value.trim() || ("Набор " + (getSets().length + 1));
+    const a = getSets().filter((o) => o.name !== name); a.push(snap(name)); ls(SETS, a); inp.value = ""; paintSets();
+  };
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("pair") === "suno-waze") { S.n = 2; S.x = 0.5; S.y = 0.5; S.src = ["ext:suno", "ext:waze"].concat(DEF).slice(0, 4); save(); }
+  if (qs.get("set")) { const o = unpack(qs.get("set")); if (o && o.n) { S.n = +o.n; S.x = +o.x || 0.5; S.y = +o.y || 0.5; S.src = (o.src || []).concat(DEF).slice(0, 4); save(); } }
+  paintSets();
+  paintLayBtns(); build();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

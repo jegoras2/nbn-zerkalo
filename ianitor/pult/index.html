@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ianitor: пульт доступа — Studio Factura</title>
+<meta name="description" content="Пульт Amice Care Ianitor: сотрудники и карты, двери, группы доступа по расписанию, журнал проходов и табель. Демо-версия работает прямо в браузере.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0b0f12;--panel:#141a1f;--panel2:#1c242b;--ink:#eaf1f4;--muted:#9fb0ba;--line:#2a3640;--teal:#3fd0b8;--gold:#e7b453;--red:#e86a5a;--green:#55c27a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) 70px max(16px,env(safe-area-inset-left));display:grid;gap:16px}
+.w>*{min-width:0}
+a{color:var(--teal)}
+h1{margin:6px 0 0;font:800 clamp(1.6rem,5vw,2.4rem)/1.1 "Rubik",sans-serif}
+h1 em{font-style:normal;color:var(--teal)}
+.sub{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font:800 14.5px "Nunito",sans-serif;cursor:pointer}
+.tab.on{background:var(--teal);color:#062520;border-color:var(--teal)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+h2{margin:0 0 10px;font:800 1.25rem/1.2 "Rubik",sans-serif}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>*{min-width:0}
+label{font-weight:800;font-size:13.5px;color:var(--muted);display:grid;gap:4px}
+input,select{background:#0a0e11;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;min-width:0}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:800 14.5px "Nunito",sans-serif;background:var(--teal);color:#062520;cursor:pointer}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.r{background:var(--red);color:#fff}
+.tbl{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--gold);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12.5px}
+.ok{background:#1f4a2e;color:#8fe3a8}.no{background:#4a1f1f;color:#f3a69a}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{flex-direction:row;display:flex;align-items:center;gap:6px;background:var(--panel2);padding:6px 10px;border-radius:9px;color:var(--ink);font-weight:700}
+.reader{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
+.dev{background:linear-gradient(160deg,#26313a,#121820);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center}
+.led{width:16px;height:16px;border-radius:50%;margin:0 auto 10px;background:#445;box-shadow:0 0 0 3px #0006}
+.led.g{background:var(--green);box-shadow:0 0 18px var(--green)}.led.r{background:var(--red);box-shadow:0 0 18px var(--red)}
+.dev .nfc{font:800 34px "Rubik";color:#7d8f9c}
+.verdict{font:800 1.3rem "Rubik";min-height:1.6em}
+.small{font-size:13.5px;color:var(--muted)}
+.hide{display:none}
+@media (max-width:700px){.reader{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<div>
+<h1>Amice Care <em>Ianitor</em> · пульт доступа</h1>
+<p class="sub">Демо-версия программы. Всё хранится только в этом браузере — можно смело пробовать. <a href="/nbn-zerkalo/ianitor/">О программе и оборудовании</a></p>
+</div>
+<div class="tabs" role="tablist">
+<button class="tab on" data-t="check">Проверка карты</button>
+<button class="tab" data-t="people">Сотрудники и карты</button>
+<button class="tab" data-t="doors">Двери</button>
+<button class="tab" data-t="groups">Группы и расписание</button>
+<button class="tab" data-t="log">Журнал</button>
+<button class="tab" data-t="tabel">Табель</button>
+</div>
+
+<section class="card" id="t-check">
+<h2>Приложите карту к считывателю</h2>
+<div class="reader">
+<div class="dev"><div class="led" id="led"></div><div class="nfc">))) </div><div class="small" id="devname">Считыватель</div></div>
+<div>
+<div class="row">
+<label>Дверь<select id="cDoor"></select></label>
+<label>Карта<select id="cCard"></select></label>
+<label>Время<input id="cTime" type="datetime-local"></label>
+<button class="btn" id="cGo" type="button">Приложить</button>
+</div>
+<p class="verdict" id="verdict"></p>
+<p class="small" id="reason"></p>
+</div>
+</div>
+</section>
+
+<section class="card hide" id="t-people">
+<h2>Сотрудники и карты</h2>
+<div class="row">
+<label>Имя и фамилия<input id="pName" maxlength="60"></label>
+<label>Должность<input id="pRole" maxlength="40"></label>
+<label>Номер карты (UID)<input id="pUid" maxlength="20" placeholder="например 04A1B2C3"></label>
+<label>Группа<select id="pGroup"></select></label>
+<button class="btn" id="pAdd" type="button">Добавить</button>
+</div>
+<p class="small">Номер карты считывается настольным считывателем (USB) — он печатает номер как клавиатура прямо в это поле.</p>
+<div class="tbl"><table><thead><tr><th>Сотрудник</th><th>Карта</th><th>Группа</th><th>Статус</th><th></th></tr></thead><tbody id="pList"></tbody></table></div>
+</section>
+
+<section class="card hide" id="t-doors">
+<h2>Двери и считыватели</h2>
+<div class="row">
+<label>Название двери<input id="dName" maxlength="40" placeholder="например: Склад"></label>
+<button class="btn" id="dAdd" type="button">Добавить дверь</button>
+</div>
+<div class="tbl"><table><thead><tr><th>Дверь</th><th>Режим</th><th></th></tr></thead><tbody id="dList"></tbody></table></div>
+<p class="small">Режим «Открыта» — например, во время пожарной тревоги замки обязаны отпустить двери. «Закрыта для всех» — на время ремонта или отпуска.</p>
+</section>
+
+<section class="card hide" id="t-groups">
+<h2>Группы доступа и расписание</h2>
+<div class="row">
+<label>Название группы<input id="gName" maxlength="40" placeholder="например: Бухгалтерия"></label>
+<label>С<input id="gFrom" type="time" value="08:00"></label>
+<label>До<input id="gTo" type="time" value="18:00"></label>
+<button class="btn" id="gAdd" type="button">Добавить группу</button>
+</div>
+<div id="gList" style="display:grid;gap:12px;margin-top:12px"></div>
+</section>
+
+<section class="card hide" id="t-log">
+<h2>Журнал проходов</h2>
+<div class="row"><button class="btn o" id="lClear" type="button">Очистить журнал</button></div>
+<div class="tbl"><table><thead><tr><th>Время</th><th>Дверь</th><th>Кто</th><th>Результат</th></tr></thead><tbody id="lList"></tbody></table></div>
+<p class="small">Журнал проходов — это персональные данные. По правилам ЕС (GDPR) сотрудников предупреждают о системе, а записи хранят не дольше нужного (например, 1–3 месяца).</p>
+</section>
+
+<section class="card hide" id="t-tabel">
+<h2>Табель: первый вход и последний выход</h2>
+<div class="row"><label>День<input id="tDay" type="date"></label></div>
+<div class="tbl"><table><thead><tr><th>Сотрудник</th><th>Пришёл</th><th>Ушёл</th><th>На работе</th></tr></thead><tbody id="tList"></tbody></table></div>
+</section>
+
+<section class="card">
+<div class="row"><button class="btn o" id="reset" type="button">Вернуть демо-данные</button><a class="btn o" href="/nbn-zerkalo/ianitor/" style="text-decoration:none">Оборудование и как подключить</a></div>
+</section>
+</div>
+<script>
+(()=>{
+const K='ianitor-demo-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+function demo(){
+ const doors=[{id:'d1',name:'Главный вход',mode:'normal'},{id:'d2',name:'Офис',mode:'normal'},{id:'d3',name:'Склад',mode:'normal'},{id:'d4',name:'Серверная',mode:'normal'}];
+ const groups=[{id:'g1',name:'Все сотрудники',from:'07:00',to:'20:00',days:[1,2,3,4,5],doors:['d1','d2']},{id:'g2',name:'Склад',from:'06:00',to:'22:00',days:[1,2,3,4,5,6],doors:['d1','d3']},{id:'g3',name:'Руководство и IT',from:'00:00',to:'23:59',days:[0,1,2,3,4,5,6],doors:['d1','d2','d3','d4']}];
+ const people=[{id:'p1',name:'Анна Петрайтене',role:'Бухгалтер',card:'04A1B2C3',group:'g1',blocked:false},{id:'p2',name:'Томас Каразия',role:'Кладовщик',card:'04D4E5F6',group:'g2',blocked:false},{id:'p3',name:'Ирина Мельник',role:'Директор',card:'0477AA10',group:'g3',blocked:false},{id:'p4',name:'Гость (потерянная карта)',role:'—',card:'04CC0001',group:'g1',blocked:true}];
+ return {doors,groups,people,log:[]};
+}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.doors)S=demo();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const DAYS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const gById=id=>S.groups.find(g=>g.id===id);
+const dById=id=>S.doors.find(d=>d.id===id);
+function decide(doorId,card,t){
+ const d=dById(doorId); const p=S.people.find(x=>x.card.toUpperCase()===String(card).toUpperCase());
+ if(!d)return [false,'Нет такой двери',p];
+ if(d.mode==='open')return [true,'Дверь в режиме «Открыта»',p];
+ if(d.mode==='closed')return [false,'Дверь закрыта для всех',p];
+ if(!p)return [false,'Неизвестная карта — такой нет в системе',p];
+ if(p.blocked)return [false,'Карта заблокирована (потеряна или сотрудник уволен)',p];
+ const g=gById(p.group); if(!g)return [false,'У сотрудника нет группы доступа',p];
+ if(!g.doors.includes(doorId))return [false,'Группе «'+g.name+'» нельзя в эту дверь',p];
+ if(!g.days.includes(t.getDay()))return [false,'Сегодня ('+DAYS[t.getDay()]+') у группы выходной',p];
+ const hm=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+ if(hm<g.from||hm>g.to)return [false,'Вне расписания группы: '+g.from+'–'+g.to,p];
+ return [true,'Доступ по группе «'+g.name+'»',p];
+}
+function fillSelects(){
+ $('cDoor').innerHTML=S.doors.map(d=>'<option value="'+d.id+'">'+esc(d.name)+'</option>').join('');
+ $('cCard').innerHTML=S.people.map(p=>'<option value="'+esc(p.card)+'">'+esc(p.name)+' · '+esc(p.card)+'</option>').join('')+'<option value="0000DEAD">Чужая карта · 0000DEAD</option>';
+ $('pGroup').innerHTML=S.groups.map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join('');
+}
+function renderPeople(){
+ $('pList').innerHTML=S.people.map(p=>'<tr><td><b>'+esc(p.name)+'</b><br><span class="small">'+esc(p.role)+'</span></td><td><code>'+esc(p.card)+'</code></td><td><select data-g="'+p.id+'">'+S.groups.map(g=>'<option value="'+g.id+'"'+(g.id===p.group?' selected':'')+'>'+esc(g.name)+'</option>').join('')+'</select></td><td>'+(p.blocked?'<span class="pill no">Заблокирована</span>':'<span class="pill ok">Активна</span>')+'</td><td><button class="btn o" data-b="'+p.id+'">'+(p.blocked?'Разблокировать':'Заблокировать')+'</button> <button class="btn r" data-x="'+p.id+'">Удалить</button></td></tr>').join('');
+}
+function renderDoors(){
+ $('dList').innerHTML=S.doors.map(d=>'<tr><td><b>'+esc(d.name)+'</b></td><td><select data-m="'+d.id+'"><option value="normal"'+(d.mode==='normal'?' selected':'')+'>По картам</option><option value="open"'+(d.mode==='open'?' selected':'')+'>Открыта</option><option value="closed"'+(d.mode==='closed'?' selected':'')+'>Закрыта для всех</option></select></td><td><button class="btn r" data-xd="'+d.id+'">Удалить</button></td></tr>').join('');
+}
+function renderGroups(){
+ $('gList').innerHTML=S.groups.map(g=>'<div style="background:var(--panel2);border-radius:12px;padding:12px"><div class="row" style="justify-content:space-between"><b>'+esc(g.name)+'</b><span class="small">'+g.from+'–'+g.to+'</span><button class="btn r" data-xg="'+g.id+'">Удалить</button></div><div class="small" style="margin:8px 0 4px">Дни:</div><div class="chk">'+DAYS.map((n,i)=>'<label><input type="checkbox" data-gd="'+g.id+'" value="'+i+'"'+(g.days.includes(i)?' checked':'')+'> '+n+'</label>').join('')+'</div><div class="small" style="margin:8px 0 4px">Двери:</div><div class="chk">'+S.doors.map(d=>'<label><input type="checkbox" data-gdo="'+g.id+'" value="'+d.id+'"'+(g.doors.includes(d.id)?' checked':'')+'> '+esc(d.name)+'</label>').join('')+'</div></div>').join('');
+}
+function fmt(ts){const d=new Date(ts);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+function renderLog(){
+ $('lList').innerHTML=S.log.slice().reverse().slice(0,200).map(l=>'<tr><td>'+fmt(l.t)+'</td><td>'+esc(l.door)+'</td><td>'+esc(l.who)+'</td><td>'+(l.ok?'<span class="pill ok">Пропущен</span>':'<span class="pill no">Отказ</span>')+' <span class="small">'+esc(l.why)+'</span></td></tr>').join('')||'<tr><td colspan="4" class="small">Пока пусто — приложите карту на вкладке «Проверка карты».</td></tr>';
+}
+function renderTabel(){
+ const day=$('tDay').value; if(!day){$('tList').innerHTML='';return}
+ const rows={};S.log.filter(l=>l.ok&&l.pid&&new Date(l.t).toISOString().slice(0,10)===day).forEach(l=>{const r=rows[l.pid]||(rows[l.pid]={who:l.who,a:l.t,b:l.t});r.a=Math.min(r.a,l.t);r.b=Math.max(r.b,l.t)});
+ const tm=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+ $('tList').innerHTML=Object.values(rows).map(r=>{const m=Math.round((r.b-r.a)/60000);return '<tr><td>'+esc(r.who)+'</td><td>'+tm(r.a)+'</td><td>'+tm(r.b)+'</td><td>'+Math.floor(m/60)+' ч '+(m%60)+' мин</td></tr>'}).join('')||'<tr><td colspan="4" class="small">В этот день проходов нет.</td></tr>';
+}
+function all(){fillSelects();renderPeople();renderDoors();renderGroups();renderLog();renderTabel();save()}
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+$('cTime').value=nowLocal(); $('tDay').value=nowLocal().slice(0,10);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[id^="t-"]').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+b.dataset.t));if(b.dataset.t==='tabel')renderTabel()});
+$('cGo').onclick=()=>{const t=new Date($('cTime').value||Date.now());const door=$('cDoor').value,card=$('cCard').value;const [ok,why,p]=decide(door,card,t);
+ $('led').className='led '+(ok?'g':'r');$('verdict').textContent=ok?'✔ Проходите':'✖ Доступ запрещён';$('verdict').style.color=ok?'var(--green)':'var(--red)';$('reason').textContent=why;$('devname').textContent=dById(door).name;
+ S.log.push({t:t.getTime(),door:dById(door).name,who:p?p.name:'Карта '+card,pid:p?p.id:'',ok,why});if(S.log.length>2000)S.log=S.log.slice(-2000);save();renderLog();setTimeout(()=>{$('led').className='led'},2500)};
+$('pAdd').onclick=()=>{const n=$('pName').value.trim(),c=$('pUid').value.trim().toUpperCase().replace(/[^0-9A-F]/g,'');if(!n||!c){alertBox('Впиши имя и номер карты');return}
+ if(S.people.some(p=>p.card===c)){alertBox('Такая карта уже выдана');return}
+ S.people.push({id:uid(),name:n,role:$('pRole').value.trim()||'—',card:c,group:$('pGroup').value,blocked:false});$('pName').value=$('pRole').value=$('pUid').value='';all()};
+function alertBox(m){const s=document.createElement('p');s.className='small';s.style.color='var(--red)';s.textContent=m;$('t-people').append(s);setTimeout(()=>s.remove(),3000)}
+$('dAdd').onclick=()=>{const n=$('dName').value.trim();if(!n)return;S.doors.push({id:uid(),name:n,mode:'normal'});$('dName').value='';all()};
+$('gAdd').onclick=()=>{const n=$('gName').value.trim();if(!n)return;S.groups.push({id:uid(),name:n,from:$('gFrom').value||'08:00',to:$('gTo').value||'18:00',days:[1,2,3,4,5],doors:[]});$('gName').value='';all()};
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.b){const p=S.people.find(x=>x.id===t.dataset.b);p.blocked=!p.blocked;all()}
+ if(t.dataset.x){if(t.dataset.sure){S.people=S.people.filter(x=>x.id!==t.dataset.x);all()}else{t.dataset.sure=1;t.textContent='Точно удалить?'}}
+ if(t.dataset.xd){if(t.dataset.sure){S.doors=S.doors.filter(x=>x.id!==t.dataset.xd);S.groups.forEach(g=>g.doors=g.doors.filter(d=>d!==t.dataset.xd));all()}else{t.dataset.sure=1;t.textContent='Точно удалить?'}}
+ if(t.dataset.xg){if(t.dataset.sure){S.groups=S.groups.filter(x=>x.id!==t.dataset.xg);all()}else{t.dataset.sure=1;t.textContent='Точно удалить?'}}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.g){S.people.find(x=>x.id===t.dataset.g).group=t.value;save()}
+ if(t.dataset.m){dById(t.dataset.m).mode=t.value;save()}
+ if(t.dataset.gd){const g=gById(t.dataset.gd),v=+t.value;g.days=t.checked?[...new Set([...g.days,v])]:g.days.filter(x=>x!==v);save()}
+ if(t.dataset.gdo){const g=gById(t.dataset.gdo),v=t.value;g.doors=t.checked?[...new Set([...g.doors,v])]:g.doors.filter(x=>x!==v);save()}
+ if(t.id==='tDay')renderTabel();
+});
+$('lClear').onclick=()=>{S.log=[];all()};
+$('reset').onclick=()=>{S=demo();all()};
+all();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

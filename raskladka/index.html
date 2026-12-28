@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrector — исправитель раскладки</title>
+<meta name="description" content="Набрал русский текст на английской раскладке (или наоборот) — вставь сюда, и он сам станет нормальным. Бесплатно, прямо в браузере.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png">
+<style>
+body{margin:0;background:#14130f;color:#ece9e2;font:17px/1.55 system-ui,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:2rem;margin:.4em 0 .1em;color:#ffd27a}p.s{color:#a8a49b;margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bar button{background:#2e2d29;color:#ece9e2;border:1px solid #3a3833;border-radius:10px;padding:10px 14px;font-size:1rem;cursor:pointer}
+.bar button.on{background:#d9b25a;color:#1a1916;border-color:#d9b25a;font-weight:800}
+textarea{width:100%;box-sizing:border-box;min-height:160px;background:#24231f;color:#ece9e2;border:1px solid #3a3833;border-radius:12px;padding:12px;font:17px/1.5 system-ui,sans-serif;resize:vertical}
+.out{white-space:pre-wrap;min-height:160px;background:#24231f;border:1px solid #d9b25a55;border-radius:12px;padding:12px;margin-top:12px}
+.cp{width:100%;margin-top:10px;background:#d9b25a;color:#1a1916;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:1rem;cursor:pointer}
+label{display:flex;gap:8px;align-items:center;color:#a8a49b;margin:8px 0}
+</style></head><body><div class="w">
+<a href="/nbn-zerkalo/" style="color:#d9b25a;text-decoration:none;font-weight:700">← Studio Factura</a>
+<h1>Corrector</h1>
+<p class="s">Набрал русские слова английскими буквами («ghbdtn») или наоборот — вставь сюда. Каждое слово определяется отдельно, так что в одном тексте можно мешать языки.</p>
+<div class="bar"><label style="margin:0">Язык раскладки <select id="lay" style="background:#24231f;color:#ece9e2;border:1px solid #3a3833;border-radius:10px;padding:10px;font-size:1rem"></select></label></div>
+<div class="bar" id="mode"><button data-m="auto" class="on">Авто</button><button data-m="to">Всё в выбранный язык</button><button data-m="en">Всё в английский</button></div>
+<textarea id="in" placeholder="Вставь или набери текст здесь…" spellcheck="true" lang="ru"></textarea>
+<label><input type="checkbox" id="tidy" checked> Навести порядок: двойные пробелы, пробел после запятой, заглавная после точки</label>
+<p class="s">Бесплатно на сайте и в приложении «Жорик». Версия для скачивания (на компьютер и телефон) платная, по подписке: пишите в Studio Factura — <a href="mailto:partners@studiofactura.com" style="color:#d9b25a">partners@studiofactura.com</a>. Другие раскладки (немецкая, французская, арабская, грузинская и остальные) добавляем по очереди.</p>
+<div class="out" id="out" aria-live="polite"></div>
+<button class="cp" id="cp" type="button">Копировать результат</button>
+<section id="windows" style="margin-top:34px;background:#24231f;border:1px solid #3a3833;border-radius:14px;padding:18px">
+<h2 style="margin:0 0 6px;color:#ffd27a;font-size:1.4rem">Corrector 2 для Windows</h2>
+<p class="s" style="margin-bottom:12px">Программа для компьютера. Бесплатно, без регистрации и без рекламы.</p>
+<a href="/nbn-zerkalo/raskladka/Corrector2-StudioFactura.zip?v=211226" style="display:block;text-align:center;background:#d9b25a;color:#1a1916;border-radius:10px;padding:14px;font-weight:800;font-size:1.05rem;text-decoration:none">Скачать Corrector 2 (архив, 6 МБ)</a>
+<ul style="line-height:1.6;padding-left:20px;margin:14px 0 8px">
+<li>Набрал слово не в той раскладке (ghbdtn) — после пробела оно само станет «привет», и раскладка переключится.</li>
+<li>Обычные английские слова (hello, Studio) программа не трогает.</li>
+<li>Двойной Shift — исправить слово или выделенный текст, а сразу после автозамены — отменить её.</li>
+<li>Ctrl+Alt+A — включить или выключить автопереключение. Ctrl+Alt+Q — закрыть программу.</li>
+<li>В окне четыре кнопки, зелёная — включено, красная — выключено: автопереключение, исправление ошибок и <b style="color:#ffd27a">запуск вместе с компьютером</b> — нажми её один раз, и Corrector будет включаться сам.</li><li><b style="color:#ffd27a">Программа говорит на шести языках:</b> русский, English, lietuvių, українська, polski, Deutsch. Язык окна берётся из Windows сам, а нижней кнопкой его можно переключить — выбор запоминается.</li>
+<li>Раскладки: русская и украинская.</li>
+</ul>
+<p class="s" style="margin:8px 0"><b style="color:#ece9e2">Как поставить.</b> Распакуй архив в любую папку и запусти Corrector.exe. Windows может написать «неизвестный издатель»: нажми «Подробнее», затем «Выполнить в любом случае». Так бывает со всеми программами без платной подписи издателя.</p>
+<p class="s" style="margin:8px 0;word-break:break-all">Контрольная сумма SHA-256: edca5d6948ab3ceaae4508b4e9dfbd67e600e891b42ac722051f6fd8337c2bc6</p>
+</section>
+</div>
+<script>
+var EN="qwertyuiop[]asdfghjkl;'zxcvbnm,.`";
+var LAY={ru:["Русский","йцукенгшщзхъфывапролджэячсмитьбюё"],uk:["Українська","йцукенгшщзхїфівапролджєячсмитьбюґ"],
+he:["עברית","/'קראטוןםפ][שדגכעיחלךף,זסבהנמצתץ;"],el:["Ελληνικά",";ςερτυθιοπ[]ασδφγηξκλ΄΄ζχψωβνμ,.`"]};
+var cur="ru",E2X={},X2E={};
+function setLay(c){cur=c;E2X={};X2E={};var lo=LAY[c][1],up=LAY[c][1].toUpperCase();
+ for(var i=0;i<EN.length;i++){E2X[EN[i]]=lo[i];E2X[EN[i].toUpperCase()]=up[i]}
+ if(c==="ru"||c==="uk"){E2X["/"]=".";E2X["?"]=",";E2X["&"]="?";E2X["."]="ю";E2X[","]="б";E2X["<"]="Б";E2X[">"]="Ю";E2X["{"]="Х";E2X["}"]=c==="ru"?"Ъ":"Ї";E2X[":"]="Ж";E2X['"']=c==="ru"?"Э":"Є"}
+ for(var k in E2X)if(!X2E[E2X[k]])X2E[E2X[k]]=k;
+ if(c==="ru"||c==="uk"){X2E["."]="/";X2E[","]="?";X2E["ю"]=".";X2E["б"]=",";X2E["Б"]="<";X2E["Ю"]=">"}}
+var ENB="th he in er an re on at en nd ti es or te of ed is it al ar st to nt ng se ha as ou io le ve co me de hi ri ro ic ne ea ra ce li ch ll be ma si om ur ly wa wh ye yo".split(" "),
+TB={ru:"ст но то на ен ов ни ра во ко по ре ор ро ос ер ол пр ал ав ел ан ть ие ны ог го ли ет ит ри ль ле ка ск ая ем ти ме да ча ки ми ва до за не пе бы он".split(" ")};
+TB.uk=TB.ru.concat("ій ся ть ння ого іх ви".split(" "));
+function sc(w,B){w=w.toLowerCase();if(w.length<2)return 0;var n=0;for(var i=0;i<w.length-1;i++)if(B.indexOf(w.substr(i,2))>=0)n++;return n/(w.length-1)}
+function conv(w,M){var o="";for(var i=0;i<w.length;i++)o+=M[w[i]]!=null?M[w[i]]:w[i];return o}
+var LT=/[A-Za-z]/;
+function isTarget(w){var lo=LAY[cur][1];for(var i=0;i<w.length;i++)if(lo.indexOf(w[i].toLowerCase())>=0&&!LT.test(w[i])&&w[i]!==";"&&w[i]!=="/")return true;return false}
+function word(w,mode){
+ var lat=LT.test(w),tg=isTarget(w);
+ if(mode==="to")return lat&&!tg?conv(w,E2X):w;
+ if(mode==="en")return tg?conv(w,X2E):w;
+ if(lat&&!tg){var L=w.replace(/[^A-Za-z]/g,"");if(L.length<2)return w;var r=conv(w,E2X),se=sc(L,ENB),noV=!/[aeiouyAEIOUY]/.test(L);
+  if(noV||/[\[\];'`]/.test(w)&&se<0.5)return r;
+  var B=TB[cur];if(B){var sr=sc(r.replace(LT,""),B);return sr>se+0.05?r:w}
+  return se<0.2?r:w}
+ if(tg&&!lat){var c=w.replace(/[^Ѐ-ӿ֐-׿Ͱ-Ͽ]/g,"");if(c.length>=3){var e=conv(c,X2E),B2=TB[cur];if(sc(e,ENB)>0.2&&(!B2||sc(c,B2)<0.3))return conv(w,X2E)}}
+ return w}
+function run(){
+ var mode=document.querySelector("#mode .on").dataset.m,t=document.getElementById("in").value;
+ var o=t.replace(/[^\s]+/g,function(tok){return word(tok,mode)});
+ if(document.getElementById("tidy").checked&&(cur==="ru"||cur==="uk"||true)){
+  o=o.replace(/[ \t]{2,}/g," ").replace(/\s+([,.;:!?])/g,"$1").replace(/([,;:!?])(?=[^\s\d,;:!?.)»"])/g,"$1 ").replace(/(^|[.!?]\s+|\n)([а-яёіїєґa-z])/g,function(_,a,b){return a+b.toUpperCase()});
+ }
+ document.getElementById("out").textContent=o;}
+var sel=document.getElementById("lay");for(var c in LAY){var o=document.createElement("option");o.value=c;o.textContent=LAY[c][0];sel.appendChild(o)}
+sel.onchange=function(){setLay(sel.value);document.getElementById("in").lang=sel.value;run()};
+document.getElementById("in").oninput=run;document.getElementById("tidy").onchange=run;
+document.querySelectorAll("#mode button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#mode button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");run()}});
+document.getElementById("cp").onclick=function(){var t=document.getElementById("out").textContent,b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}).then(function(){b.textContent="Скопировано ✓";setTimeout(function(){b.textContent="Копировать результат"},1500)});};
+setLay("ru");run();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script><script src="/nbn-zerkalo/sf-share.js" defer></script>
+</body></html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная недвижимости · Praedium</title>
+<meta name="description" content="Бесплатная доска недвижимости: выставить объект, посмотреть чужие, снять 3D-тур и узнать у агента, в рынке ли ваша цена и какая при ней вероятность продажи.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#0a0c11;--panel:#151a25;--panel2:#1d2534;--ink:#eef2f8;--muted:#a7b1c4;--line:#2b3447;--acc:#8ab9ff;--gold:#ffd166;--ok:#8fe3b0;--warn:#ffc07a;--bad:#ff8f8f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#1d2a3d,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.65 "Nunito",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);text-decoration:none;font-weight:700}
+h1{font:800 clamp(26px,5vw,38px)/1.15 "Rubik",system-ui;margin:4px 0 0;text-wrap:balance}
+h2{font:800 21px/1.25 "Rubik",system-ui;margin:0 0 10px;color:var(--gold)}
+h3{font:800 17px/1.3 "Rubik",system-ui;margin:0 0 6px}
+.lead{color:var(--muted);margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rules{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.rule{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rule b{color:var(--acc);display:block;margin-bottom:4px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--acc);color:#0a1424;border-color:var(--acc)}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+label span{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+button.go{background:var(--acc);border:0;color:#0a1424;border-radius:10px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:14px}
+button.go:disabled{opacity:.6;cursor:default}
+button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+button.small{padding:8px 12px;font-size:15px}
+.item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.item .ttl{font:800 18px/1.25 "Rubik",system-ui}
+.meta{color:var(--muted);font-size:15px;margin-top:4px}
+.price{font:800 24px/1.2 "Rubik",system-ui;color:var(--gold);margin-top:6px}
+.v{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:800;font-size:14px}
+.v.nizkaya,.v.nizhe{background:#1d4032;color:var(--ok)}
+.v.v_rynke{background:#223348;color:var(--acc)}
+.v.vyshe{background:#3b3722;color:var(--warn)}
+.v.sil_vyshe{background:#40272a;color:var(--bad)}
+.v.net_ceny{background:#2a3244;color:var(--muted)}
+.val{background:#16202c;border-left:3px solid var(--acc);border-radius:8px;padding:12px;margin-top:10px}
+.bar{height:10px;border-radius:999px;background:#243046;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8fe3b0,#ffd166)}
+.note{color:var(--muted);font-size:15px}
+.keybox{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.keybox input{flex:1 1 240px}
+.msg{margin-top:12px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.keyout{background:#16202c;border:1px dashed var(--acc);border-radius:12px;padding:14px;margin-top:14px;display:none}
+.keyout b{font:800 22px/1.2 "Rubik",system-ui;color:var(--gold);letter-spacing:.12em}
+ul.plain{margin:8px 0 0;padding-left:20px}ul.plain li{margin:4px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="top"><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/nbn-zerkalo/vocatio/">Vocatio</a> · <a href="/nbn-zerkalo/tour360/">3D-тур</a></p>
+
+<header>
+<h1>Вселенная недвижимости</h1>
+<p class="lead">Praedium — доска, где человек сам выставляет своё жильё и сам смотрит чужое. Объект снимаешь нашей 3D-камерой, описание даёшь своими словами, а агент считает цену за квадрат и говорит прямо: дёшево отдаёшь, цена в рынке или ждать придётся долго. Денег за объявления не берём.</p>
+</header>
+
+<section class="card">
+<h2>Что делает агент</h2>
+<div class="rules">
+ <div class="rule"><b>Считает по похожим</b>Берёт объявления того же города и вида, считает медиану цены за м² и сравнивает с твоей. Пока похожих мало — честно говорит, что считает по рыночному ориентиру.</div>
+ <div class="rule"><b>Говорит про вероятность</b>Не «продайте дороже», а «при такой цене покупателя ждать долго, вероятность около 30%». Дальше решаешь сам: ждать роста рынка или снижать.</div>
+ <div class="rule"><b>3D вместо десяти фото</b>Снимаешь квартиру нашей камерой — человек проходит по ней сам и не тратит ни твоё, ни своё время на пустые показы.</div>
+ <div class="rule"><b>Почта не светится</b>Твой адрес никто не видит: вопрос по объекту приходит тебе письмом, отвечаешь кому хочешь.</div>
+</div>
+</section>
+
+<nav class="tabs" role="tablist">
+ <button role="tab" id="t-val" aria-selected="true">💶 Оценить цену</button>
+ <button role="tab" id="t-add" aria-selected="false">🏷 Выставить</button>
+ <button role="tab" id="t-see" aria-selected="false">🔎 Смотреть</button>
+ <button role="tab" id="t-mine" aria-selected="false">🔑 Моё</button>
+</nav>
+
+<!-- ——— Оценить ——— -->
+<section class="card" id="p-val">
+<h2>Сколько это стоит</h2>
+<p class="note">Ничего размещать не нужно — просто спроси агента. Данные никуда не сохраняются.</p>
+<div class="two">
+ <div><label>Что оцениваем</label><select id="v-kind"><option value="flat">квартира</option><option value="house">дом</option><option value="land">участок</option><option value="commercial">коммерция</option><option value="garage">гараж</option></select></div>
+ <div><label>Сделка</label><select id="v-deal"><option value="sale">продажа</option><option value="rent">аренда</option></select></div>
+ <div><label>Город</label><input id="v-city" maxlength="60" placeholder="Вильнюс"></div>
+ <div><label>Площадь, м²</label><input id="v-area" type="number" min="1" max="100000" value="60"></div>
+ <div><label>Состояние</label><select id="v-cond"><option value="new">новое</option><option value="good" selected>хорошее</option><option value="repair">нужен ремонт</option><option value="raw">без отделки</option></select></div>
+ <div><label>Ваша цена, €</label><input id="v-price" type="number" min="0" max="99999999" value="0"></div>
+</div>
+<button class="go" id="v-go">Спросить агента</button>
+<p class="msg" id="v-msg"></p>
+<div id="v-out"></div>
+</section>
+
+<!-- ——— Выставить ——— -->
+<section class="card" id="p-add" hidden>
+<h2>Выставить объект</h2>
+<div class="two">
+ <div><label>Коротко об объекте</label><input id="a-title" maxlength="140" placeholder="2 комнаты, Жирмунай, с балконом"></div>
+ <div><label>Сделка</label><select id="a-deal"><option value="sale">продажа</option><option value="rent">аренда</option></select></div>
+ <div><label>Вид</label><select id="a-kind"><option value="flat">квартира</option><option value="house">дом</option><option value="land">участок</option><option value="commercial">коммерция</option><option value="garage">гараж</option></select></div>
+ <div><label>Город</label><input id="a-city" maxlength="60" placeholder="Вильнюс"></div>
+ <div><label>Страна</label><input id="a-country" maxlength="60" placeholder="Литва"></div>
+ <div><label>Район <span>(адрес не нужен)</span></label><input id="a-district" maxlength="80" placeholder="Жирмунай"></div>
+ <div><label>Площадь, м²</label><input id="a-area" type="number" min="1" max="100000" value="0"></div>
+ <div><label>Комнат</label><input id="a-rooms" type="number" min="0" max="50" value="0"></div>
+ <div><label>Этаж</label><input id="a-floor" type="number" min="0" max="200" value="0"></div>
+ <div><label>Этажей в доме</label><input id="a-floors" type="number" min="0" max="200" value="0"></div>
+ <div><label>Год постройки</label><input id="a-year" type="number" min="1800" max="2100" placeholder="1998"></div>
+ <div><label>Состояние</label><select id="a-cond"><option value="new">новое</option><option value="good" selected>хорошее</option><option value="repair">нужен ремонт</option><option value="raw">без отделки</option></select></div>
+ <div><label>Энергокласс <span>(если знаете)</span></label><input id="a-energy" maxlength="4" placeholder="B"></div>
+ <div><label>Цена, €</label><input id="a-price" type="number" min="0" max="99999999" value="0"></div>
+</div>
+<label>Ссылка на 3D-тур <span>(https://…)</span></label>
+<input id="a-tour" maxlength="300" placeholder="https://…">
+<p class="note">Нет тура? Снимите сами — <a href="/nbn-zerkalo/tour360/" style="color:var(--acc)">наша 3D-съёмка помещения</a>, телефоном, без оборудования.</p>
+<label>Описание своими словами</label>
+<textarea id="a-descr" maxlength="2000" placeholder="Тёплая, солнечная сторона, рядом школа и рынок. Крыша менялась в 2021-м, окна — свои."></textarea>
+<label>Почта <span>(на неё придут вопросы и ключ; в объявлении её не видно)</span></label>
+<input id="a-email" type="email" maxlength="120" placeholder="ty@pochta.lt">
+<button class="go" id="a-go">Разместить — бесплатно</button>
+<p class="msg" id="a-msg"></p>
+<div class="keyout" id="a-key"></div>
+<div id="a-val"></div>
+</section>
+
+<!-- ——— Смотреть ——— -->
+<section class="card" id="p-see" hidden>
+<h2>Что продают и сдают</h2>
+<div class="keybox">
+ <input id="s-q" placeholder="слово: Вильнюс, дом, Жирмунай…">
+ <select id="s-deal" style="flex:0 0 160px"><option value="">любая сделка</option><option value="sale">продажа</option><option value="rent">аренда</option></select>
+ <button class="alt small" id="s-refresh">Обновить</button>
+</div>
+<p class="note" id="s-count">Загружаю…</p>
+<div id="s-list"></div>
+</section>
+
+<!-- ——— Моё ——— -->
+<section class="card" id="p-mine" hidden>
+<h2>Моё — по ключу</h2>
+<p class="note">Ключ из письма (16 знаков). Видно свои объекты и свежую оценку агента по каждому.</p>
+<div class="keybox">
+ <input id="m-key" maxlength="19" placeholder="ACDE-FGHJ-KLMN-PQRT" style="letter-spacing:.1em;text-transform:uppercase">
+ <button class="go" style="margin:0" id="m-go">Открыть</button>
+</div>
+<p class="msg" id="m-msg"></p>
+<div id="m-out"></div>
+</section>
+
+<section class="card">
+<h2>Честно об оценке</h2>
+<ul class="plain">
+ <li>Агент считает по объявлениям, а не по сделкам: это цены, за которые просят, а не за которые купили.</li>
+ <li>Пока похожих объектов на доске мало, он берёт рыночный ориентир по городу и честно это пишет.</li>
+ <li>Ориентир не знает ни вашего района, ни вида из окна, ни соседей — поэтому последнее слово всегда за вами.</li>
+ <li>Это не оценка для банка и не отчёт оценщика: для кредита и наследства нужен лицензированный оценщик.</li>
+</ul>
+</section>
+</div>
+
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js?v=3" defer></script>
+<script>
+(function(){
+var KIND={flat:"квартира",house:"дом",land:"участок",commercial:"коммерция",garage:"гараж"},DEAL={sale:"продажа",rent:"аренда"},COND={new:"новое",good:"хорошее",repair:"нужен ремонт",raw:"без отделки"};
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var TABS=[["t-val","p-val"],["t-add","p-add"],["t-see","p-see"],["t-mine","p-mine"]];
+function tab(id){TABS.forEach(function(t){document.getElementById(t[0]).setAttribute("aria-selected",t[0]===id?"true":"false");document.getElementById(t[1]).hidden=t[0]!==id});if(id==="t-see")load()}
+TABS.forEach(function(t){document.getElementById(t[0]).onclick=function(){tab(t[0])}});
+function post(a,body){return fetch("/api/praedium?a="+a,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}})})}
+function say(el,t,cls){el.textContent=t;el.className="msg "+(cls||"")}
+var ERR={email:"Проверь почту.",area:"Укажи площадь в м².",key:"Ключ из 16 знаков.",notfound:"По этому ключу ничего не нашлось.",msg:"Напиши вопрос и свою почту.",origin:"Отправляй со страницы сайта.",no_db:"База сейчас недоступна, попробуй позже."};
+var V={};
+function money(n){return (Math.round(n)||0).toLocaleString("ru-RU")+" €"}
+function valHtml(v){
+  if(!v)return"";
+  if(!v.ok)return '<div class="val">'+esc(v.why)+'</div>';
+  var h='<div class="val"><span class="v '+v.verdict+'">'+esc(V[v.verdict]||v.verdict)+'</span>';
+  if(v.per_m2)h+=' <b>'+money(v.per_m2)+'/м²</b> при ориентире '+money(v.base_m2)+'/м² ('+(v.dev>0?"+":"")+v.dev+'%)';
+  else h+=' ориентир '+money(v.base_m2)+'/м²';
+  h+='<div class="meta">Цена по ориентиру: <b>'+money(v.fair)+'</b> · считал '+esc(v.src)+'</div>';
+  if(v.chance)h+='<div class="meta">Вероятность продажи при такой цене: '+v.chance+'%</div><div class="bar"><i style="width:'+v.chance+'%"></i></div>';
+  h+='<p style="margin:8px 0 0">'+esc(v.advice)+'</p>';
+  if(v.note)h+='<p class="meta">'+esc(v.note)+'</p>';
+  return h+'</div>';
+}
+// оценка
+$("#v-go").onclick=function(){
+  var b=$("#v-go");b.disabled=true;say($("#v-msg"),"Считаю…");
+  post("value",{kind:$("#v-kind").value,deal:$("#v-deal").value,city:$("#v-city").value,area:$("#v-area").value,cond:$("#v-cond").value,price:$("#v-price").value})
+  .then(function(j){ if(j&&j.ok){V=j.verdicts||{};say($("#v-msg"),"","");$("#v-out").innerHTML=valHtml(j.value)} else say($("#v-msg"),ERR[j&&j.error]||"Не получилось.","err") })
+  .catch(function(){say($("#v-msg"),"Нет связи.","err")}).then(function(){b.disabled=false});
+};
+// разместить
+$("#a-go").onclick=function(){
+  var b=$("#a-go");b.disabled=true;say($("#a-msg"),"Отправляю…");
+  post("add",{title:$("#a-title").value,deal:$("#a-deal").value,kind:$("#a-kind").value,city:$("#a-city").value,country:$("#a-country").value,district:$("#a-district").value,area:$("#a-area").value,rooms:$("#a-rooms").value,floor:$("#a-floor").value,floors:$("#a-floors").value,year:$("#a-year").value,cond:$("#a-cond").value,energy:$("#a-energy").value,price:$("#a-price").value,tour:$("#a-tour").value,descr:$("#a-descr").value,email:$("#a-email").value})
+  .then(function(j){
+    if(j&&j.ok){V=j.verdicts||{};say($("#a-msg"),"Объект на доске.","ok");var k=$("#a-key");k.style.display="block";k.innerHTML='Ключ управления: <b>'+esc(j.key)+'</b><br><span class="note">Запиши его — он же ушёл на почту. По нему смотри свои объекты и оценку в разделе «Моё».</span>';$("#m-key").value=j.key;$("#a-val").innerHTML=valHtml(j.value)}
+    else say($("#a-msg"),ERR[j&&j.error]||"Не получилось, проверь поля.","err");
+  }).catch(function(){say($("#a-msg"),"Нет связи.","err")}).then(function(){b.disabled=false});
+};
+// доска
+var LIST=[];
+function objHtml(o,withAsk){
+  var per=o.area>0&&o.price>0?Math.round(o.price/o.area):0;
+  return '<div class="item"><div class="ttl">'+esc(o.title||((KIND[o.kind]||"")+", "+(o.city||"")))+'</div>'
+  +'<div class="meta">'+[DEAL[o.deal],KIND[o.kind],esc(o.city||""),esc(o.district||""),esc(o.country||""),o.area?o.area+" м²":"",o.rooms?o.rooms+" комн.":"",o.floor?o.floor+(o.floors?"/"+o.floors:"")+" этаж":"",o.year?o.year+" г.":"",COND[o.cond],o.energy?"класс "+esc(o.energy):""].filter(Boolean).join(" · ")+'</div>'
+  +(o.price?'<div class="price">'+money(o.price)+(per?' <span class="note">· '+money(per)+'/м²</span>':"")+'</div>':'<div class="meta">цена не указана</div>')
+  +(o.descr?'<p class="meta">'+esc(o.descr)+'</p>':"")
+  +(o.tour?'<p style="margin-top:8px"><a class="alt small" style="text-decoration:none;display:inline-block" href="'+esc(o.tour)+'" target="_blank" rel="noopener">🏠 Пройти по 3D-туру</a></p>':"")
+  +(withAsk?'<div style="margin-top:10px"><button class="alt small" data-ask="'+o.id+'">✉ Спросить хозяина</button></div>':"")
+  +'</div>';
+}
+function draw(){
+  var q=($("#s-q").value||"").toLowerCase().trim(),d=$("#s-deal").value;
+  var r=LIST.filter(function(o){return (!d||o.deal===d)&&(!q||JSON.stringify(o).toLowerCase().indexOf(q)>=0)});
+  $("#s-list").innerHTML=r.length?r.map(function(o){return objHtml(o,true)}).join(""):'<p class="note">Пока ничего не найдено. Будь первым — вкладка «🏷 Выставить».</p>';
+  $("#s-count").textContent="Объектов на доске: "+LIST.length+(r.length!==LIST.length?" · показано "+r.length:"");
+}
+function load(){fetch("/api/praedium?a=list").then(function(r){return r.json()}).then(function(j){LIST=j.items||[];V=j.verdicts||{};draw()}).catch(function(){$("#s-count").textContent="Доска сейчас не отвечает."})}
+$("#s-refresh").onclick=load;$("#s-q").oninput=draw;$("#s-deal").onchange=draw;
+$("#s-list").addEventListener("click",function(e){
+  var t=e.target;if(t.tagName!=="BUTTON"||!t.dataset.ask)return;
+  var from=prompt("Твоя почта — хозяин ответит на неё:");if(!from)return;
+  var msg=prompt("Что спросить про объект?");if(!msg)return;
+  t.disabled=true;
+  post("ask",{id:+t.dataset.ask,from:from,msg:msg}).then(function(j){alert(j&&j.ok?"Вопрос ушёл хозяину. Ответ придёт тебе на почту.":(ERR[j&&j.error]||"Не получилось."))}).catch(function(){alert("Нет связи.")}).then(function(){t.disabled=false});
+});
+// моё
+$("#m-key").oninput=function(){var v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);this.value=v.replace(/(.{4})(?=.)/g,"$1-")};
+function mine(){
+  var k=($("#m-key").value||"").replace(/[^A-Z0-9]/gi,"").toUpperCase();
+  if(k.length!==16){say($("#m-msg"),"Ключ из 16 знаков.","err");return}
+  say($("#m-msg"),"Смотрю…");
+  fetch("/api/praedium?a=my&key="+k).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){say($("#m-msg"),ERR[j&&j.error]||"Не получилось.","err");$("#m-out").innerHTML="";return}
+    V=j.verdicts||{};say($("#m-msg"),"","");
+    $("#m-out").innerHTML=(j.items||[]).map(function(x){
+      return objHtml(x.obj,false)+'<div class="item" style="margin-top:8px">'+(x.status==="open"?"":'<p class="meta">Снят с доски — другие его не видят.</p>')+valHtml(x.value)+'<div style="margin-top:10px"><button class="alt small" data-close="'+x.obj.id+'">'+(x.status==="open"?"Снять с доски":"Вернуть на доску")+'</button></div></div>';
+    }).join("")||'<p class="note">Пусто.</p>';
+  }).catch(function(){say($("#m-msg"),"Нет связи.","err")});
+}
+$("#m-go").onclick=mine;
+$("#m-out").addEventListener("click",function(e){
+  var t=e.target;if(t.tagName!=="BUTTON"||!t.dataset.close)return;
+  var k=($("#m-key").value||"").replace(/[^A-Z0-9]/gi,"").toUpperCase();
+  t.disabled=true;
+  post(t.textContent.indexOf("Снять")>=0?"close":"reopen",{key:k,id:+t.dataset.close}).then(function(j){if(j&&j.ok)mine();else say($("#m-msg"),ERR[j&&j.error]||"Не получилось.","err")}).catch(function(){say($("#m-msg"),"Нет связи.","err")}).then(function(){t.disabled=false});
+});
+var qk=new URLSearchParams(location.search).get("key");
+if(qk){$("#m-key").value=qk.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16).replace(/(.{4})(?=.)/g,"$1-");tab("t-mine");mine()}
+})();
+</script>
+</body>
+</html>

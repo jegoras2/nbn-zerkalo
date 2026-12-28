@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Как защитить свою идею — Studio Factura</title>
+<meta name="description" content="Простые шаги, чтобы вашу идею, песню или проект не присвоили: что сделать заранее и что бывает, если этого не сделать.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root {
+  --bg: #f4f1ea; --panel: #ffffff; --ink: #1f1d1a; --muted: #6c675f; --line: #e2dccf;
+  --stage: #1a1a2e; --stage-2: #2a2747; --accent: #e8a33a; --red: #d9412b; --ok: #2f8f4e;
+  --f-display: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #12131a; --panel: #1b1d27; --ink: #f1efe9; --muted: #a7a3b4; --line: #2c2f3d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #12131a; --panel: #1b1d27; --ink: #f1efe9; --muted: #a7a3b4; --line: #2c2f3d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 12px 16px 56px; display: grid; gap: 22px; }
+.top { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9rem; }
+.top a { color: var(--red); text-decoration: none; font-weight: 800; }
+.hero { display: grid; grid-template-columns: 1fr 200px; gap: 18px; align-items: center; background: radial-gradient(120% 90% at 50% 15%, var(--stage-2), var(--stage)); color: #fff; border-radius: 24px; padding: 22px; }
+.hero h1 { margin: 0; font: 800 clamp(1.8rem, 5vw, 2.8rem)/1.05 var(--f-display); text-wrap: balance; }
+.hero p { margin: 8px 0 0; color: #d8d2e8; }
+.hero img { width: 100%; height: auto; filter: drop-shadow(0 10px 16px #0009); }
+.quote { font: 800 1.15rem/1.35 var(--f-display); color: var(--accent); margin: 10px 0 0; }
+h2 { margin: 0 0 10px; font: 800 1.5rem/1.2 var(--f-display); }
+.steps { display: grid; gap: 10px; counter-reset: s; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px 14px 60px; position: relative; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #2a1a00; display: grid; place-items: center; font-weight: 800; }
+.step h3 { margin: 0 0 4px; font: 800 1.08rem/1.25 var(--f-display); }
+.step p { margin: 0; color: var(--muted); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.card h3 { margin: 0 0 6px; font: 800 1.05rem/1.25 var(--f-display); }
+.card p, .card li { color: var(--muted); margin: 0; }
+.card ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.bad { border-color: color-mix(in srgb, var(--red) 45%, var(--line)); }
+.bad h3 { color: var(--red); }
+.good h3 { color: var(--ok); }
+.kids { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line)); border-radius: 20px; padding: 16px; display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center; }
+.kids img { width: 100%; height: auto; }
+.kids h3 { margin: 0 0 4px; font: 800 1.1rem/1.25 var(--f-display); }
+.kids p { margin: 0; color: var(--muted); }
+.note { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .hero img { width: 150px; justify-self: center; } .cols { grid-template-columns: 1fr; } .kids { grid-template-columns: 80px 1fr; } }
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/projects/">♟️ Проекты</a></nav>
+
+  <header class="hero">
+    <div>
+      <h1>Как защитить свою идею, чтобы её не присвоили</h1>
+      <p>Песня, мультфильм, проект, бизнес-план — всё это можно потерять, если показать чужому человеку без защиты. Шерлок собрал простые шаги, которые стоит сделать заранее.</p>
+      <p class="quote">«Улика номер один — дата. Кто докажет, что придумал раньше, тот и автор».</p>
+    </div>
+    <img src="/nbn-zerkalo/figurki/thumbs/sherlock.webp" alt="Шерлок — шахматная фигура Studio Factura">
+  </header>
+
+  <section>
+    <h2>Что сделать заранее</h2>
+    <div class="steps">
+      <div class="step"><h3>Запишите идею и поставьте дату</h3><p>Сама идея в голове не защищена — защищено то, как она выражена: текст, рисунок, сценарий, макет, запись песни. Запишите подробно и сохраните с датой: файл в облаке, письмо самому себе по электронной почте, черновики, фото эскизов.</p></div>
+      <div class="step"><h3>Закрепите дату официально</h3><p>Запечатанный конверт со своей подписью на клапане и почтовым штемпелем — старый способ, но в споре он слабоват. Надёжнее депонировать работу: у нотариуса, в организации по авторскому праву или в сервисе, который фиксирует дату электронно.</p></div>
+      <div class="step"><h3>Зарегистрируйте название и знак</h3><p>Название студии, бренда, героя или премии защищается как товарный знак. В Литве — в Государственном патентном бюро, для всего Евросоюза — в EUIPO. Форму фигурки или статуэтки можно защитить как промышленный дизайн.</p></div>
+      <div class="step"><h3>Перед показом — соглашение о неразглашении</h3><p>Прежде чем рассказывать подробности партнёру, продюсеру или инвестору, попросите подписать NDA — соглашение о неразглашении. Честный партнёр не обидится. А тот, кто отказывается, — уже ответ.</p></div>
+      <div class="step"><h3>Показывайте только нужное</h3><p>На первой встрече хватит сути и готового примера. Полный план, расчёты и исходники — только после договора.</p></div>
+      <div class="step"><h3>Любую договорённость — письменно</h3><p>Кто автор, кто что делает, как делится доход, чьё последнее слово. Даже с друзьями и родными: хорошие отношения от этого только крепче.</p></div>
+      <div class="step"><h3>Храните всё</h3><p>Переписку, черновики, версии файлов, письма с отправкой проекта. Именно эти «мелочи» потом доказывают, кто был первым.</p></div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="card bad">
+      <h3>Что бывает, если этого не сделать</h3>
+      <ul>
+        <li>Проект «кладут на стол» начальнику или продюсеру — и через время он выходит под чужим именем.</li>
+        <li>Доказать, что вы придумали первым, нечем: ни даты, ни черновиков, ни писем.</li>
+        <li>Название, которое вы раскрутили, регистрирует другой — и запрещает вам им пользоваться.</li>
+        <li>Друзья-партнёры ссорятся из-за денег, потому что «договаривались на словах».</li>
+        <li>Суд долгий и дорогой, а без доказательств его почти невозможно выиграть.</li>
+      </ul>
+    </div>
+    <div class="card good">
+      <h3>Что даёт защита</h3>
+      <ul>
+        <li>Вы спокойно показываете проект партнёрам и инвесторам.</li>
+        <li>Ваше имя остаётся на вашей работе — везде и навсегда.</li>
+        <li>Если кто-то всё же присвоит идею, у вас есть дата, документы и договор.</li>
+        <li>Партнёры видят, что вы относитесь к делу серьёзно, — и доверяют больше.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="kids">
+    <img src="/nbn-zerkalo/figurki/thumbs/zhora.webp" alt="Жора — шахматная фигура">
+    <div>
+      <h3>Для детей: совет от Жоры</h3>
+      <p>Нарисовал рисунок — подпиши имя и дату в уголке. Придумал игру — расскажи маме или папе, пусть запомнят, что придумал её ты. А если хочешь взять чужой рисунок или песню — сначала вежливо спроси разрешения у автора. Так делают все честные художники.</p>
+    </div>
+  </section>
+
+  <p class="note">Это общие советы, а не юридическая консультация. Для важного проекта, договора или регистрации знака обратитесь к юристу или патентному поверенному — правила в разных странах отличаются.</p>
+</div>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

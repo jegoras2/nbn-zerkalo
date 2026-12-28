@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Жизнь мозга: от искры до звёзд · Vita Cerebri — Studio Factura</title>
+<meta name="description" content="Как устроен и как живёт мозг: от первых недель внутри мамы до последней вспышки. Мозг ребёнка, взрослого и пожилого, мужчины и женщины, в радости, смехе, злости, печали, во сне и в творчестве — простыми словами.">
+<link rel="canonical" href="https://notebynote.world/mozg/">
+<meta property="og:title" content="Жизнь мозга: от искры до звёзд · Vita Cerebri">
+<meta property="og:description" content="Как устроен и как живёт мозг: от первых недель внутри мамы до последней вспышки. Мозг ребёнка, взрослого и пожилого, мужчины и женщины, в радости, смехе, злости, печали, во сне и в творчестве — простыми словами.">
+<meta property="og:image" content="https://notebynote.world/img/mozg/obzor.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--acc:#7fd8e8;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#16263f,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 var(--f-b);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:10px 0 0}
+h1{margin:0;font:800 clamp(1.9rem,6.2vw,3.1rem)/1.08 var(--f-d);background:linear-gradient(90deg,var(--acc),#f6cf63);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+header .lat{color:var(--acc);font:800 .95rem var(--f-b);letter-spacing:.14em;text-transform:uppercase;margin:6px 0 0}
+header .mean{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+header p.l{margin:10px auto 0;max-width:64ch;color:var(--muted)}
+.truth{border:1px solid var(--acc);border-radius:18px;padding:14px 16px;text-align:center;font-weight:800;color:var(--acc);background:#0d1220;text-wrap:balance}
+.st{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.st>*{min-width:0}
+.st h2{margin:0;font:800 1.25rem/1.28 var(--f-d);color:var(--acc);text-wrap:balance}
+.st h3{margin:6px 0 0;font:800 1.02rem var(--f-d);color:var(--gold)}
+.st p{margin:0}
+.st .tag{justify-self:start;font:800 .76rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#07131f;background:var(--acc);border-radius:999px;padding:4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>div{border-radius:14px;padding:12px;min-width:0}
+.two .a{background:#101a2b;border:1px solid #2b4466}.two .b{background:#2a1a12;border:1px solid #6b4426}
+.two b.h{display:block;font:800 .8rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.two .a b.h{color:#8cc4ff}.two .b b.h{color:#ffb86b}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.nrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0;min-width:0}.nrow figure{margin:0;display:grid;gap:4px;justify-items:center;min-width:0}.nrow img{height:clamp(150px,30vw,300px);width:auto;max-width:100%;object-fit:contain;border-radius:12px;cursor:zoom-in;display:block}.nrow figcaption{font-size:.86rem;color:var(--muted);text-align:center;max-width:360px}
+.ci{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:zoom-in;display:block}
+.ask{border:1px dashed var(--gold);border-radius:18px;padding:14px 16px;text-align:center;color:var(--gold);font-weight:700}
+.note{color:var(--muted);font-size:.92rem}
+.links{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px}
+.links h2{margin:0 0 10px;font:800 1.2rem var(--f-d);color:var(--gold)}
+.links a{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 14px;margin:0 8px 8px 0;text-decoration:none;font:800 14px var(--f-d)}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left;margin:6px 0 10px}.hrow>div{min-width:0;flex:1 1 0}.hrow h1{margin-top:0}.hrow p{margin-left:0!important;margin-right:0!important;text-align:left}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px)!important;height:auto!important;aspect-ratio:1;border-radius:22%!important;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover;display:block;margin:0!important;border:0!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/nbn-zerkalo/">← На главную</a><a href="/nbn-zerkalo/chelovek/">Вселенная человека</a></div>
+<header>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/vita-cerebri.webp" alt="Значок STUDIO FACTURA · VITA CEREBRI" width="320" height="320"><div>
+<h1>Жизнь мозга: от искры до звёзд</h1>
+
+<p class="lat">Vita Cerebri</p>
+<p class="mean">по-латыни «жизнь мозга» · Life of the Brain · Smegenų gyvenimas · Життя мозку</p>
+<p class="l">Одиннадцать историй о том, как живёт мозг — от первых недель внутри мамы до последней вспышки. Простыми словами и без выдумок: где наука знает — говорим, где не знает — так и пишем.</p>
+</div></div>
+</header>
+<div class="nrow"><figure><img src="/nbn-zerkalo/img/mozg/obzor.webp" alt="Обзор серии «Жизнь мозга»: одиннадцать тем от зачатия до последней вспышки" loading="lazy"><figcaption>Вся серия на одном листе</figcaption></figure></div>
+<div class="truth">У каждого из нас в голове около 86 миллиардов нейронов — и ни у кого на свете они не соединены так же, как у тебя.</div>
+<div class="grid">
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/01-zachatie.webp" alt="Зачатие и развитие внутри мамы" loading="lazy"><span class="tag">Искра</span><h2>1. Зачатие и развитие внутри мамы</h2><p>Уже на 3–4-й неделе после зачатия пластинка клеток сворачивается в нервную трубку — из неё вырастут головной и спинной мозг. Потом начинается стройка, равной которой нет: в разгар её появляются сотни тысяч новых нейронов в минуту. Каждый нейрон сам добирается до своего места и протягивает отростки к соседям.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/02-rozhdenie.webp" alt="Рождение" loading="lazy"><span class="tag">Первый вдох</span><h2>2. Рождение</h2><p>Малыш рождается почти с полным набором нейронов — их около 86 миллиардов. А вот связей между ними пока мало, и мозг весит примерно четверть взрослого. Мамин голос, запах, прикосновение — от каждого впечатления вспыхивают новые связи. В первые годы жизни их возникает до миллиона в секунду.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/03-vozrasty.webp" alt="Ребёнок, взрослый, пожилой" loading="lazy"><span class="tag">Три возраста</span><h2>3. Ребёнок, взрослый, пожилой</h2><p>У ребёнка мозг — густой лес тонких веточек: связей больше, чем нужно. Те, которыми пользуются, крепнут, остальные исчезают — так мозг настраивается на свою жизнь. Лобные доли, которые отвечают за планы и самообладание, дозревают примерно к 25 годам. У пожилого человека скорость меньше, зато проторённые тропы опыта и запас слов остаются с ним.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/04-muzhchina-zhenshchina.webp" alt="Мужчина и женщина" loading="lazy"><span class="tag">Честно</span><h2>4. Мужчина и женщина</h2><p>Средние различия есть, но они невелики, а разброс внутри каждой группы намного больше, чем между группами. «Мужского» и «женского» мозга как двух разных устройств нет: у каждого человека он — своя мозаика из множества черт.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/05-radost.webp" alt="Радость" loading="lazy"><span class="tag">Золото</span><h2>5. Радость</h2><p>Когда нам хорошо, включается система награды: в глубине мозга выделяется дофамин, и приятное хочется повторить. Радость не сидит в одной точке — она расходится по всей сети, поэтому в радости легче думается и легче запоминается.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/06-smeh.webp" alt="Веселье и смех" loading="lazy"><span class="tag">Светлячки</span><h2>6. Веселье и смех</h2><p>Смех заразителен: мозг откликается на чужой смех раньше, чем мы успеваем понять шутку. Смеёмся мы чаще всего не над анекдотом, а вместе с кем-то — это древний способ сказать «мы свои».</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/07-zlost.webp" alt="Злость" loading="lazy"><span class="tag">Гроза</span><h2>7. Злость</h2><p>Тревогу поднимает миндалина — маленький сторож в глубине мозга. Сердце стучит, мышцы напрягаются, тело готово к бою. Удержать эту грозу должны лобные доли, но в первые секунды они отстают. Поэтому совет «сосчитай до десяти» — не пустые слова: за это время лобные доли успевают вернуться к управлению.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/08-pechal.webp" alt="Печаль" loading="lazy"><span class="tag">Тихий дождь</span><h2>8. Печаль</h2><p>В печали мозг замедляется и поворачивается внутрь: мы перебираем случившееся, ищем, что потеряли и как жить дальше. Печаль — не поломка, а работа. Но если она не уходит неделями и забирает силы — это повод поговорить с врачом, а не терпеть. Если совсем темно — <a href="/nbn-zerkalo/ostansya/" style="color:var(--gold);font-weight:800">останься, вот телефоны</a>.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/09-son.webp" alt="Сон и сновидения" loading="lazy"><span class="tag">Ночная смена</span><h2>9. Сон и сновидения</h2><p>Во сне мозг не выключается. В медленном сне он перекладывает дневные впечатления в долгую память и промывает себя от накопившегося за день. В быстром сне приходят самые яркие сновидения — мозг активен почти как наяву, а тело неподвижно.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/10-tvorchestvo.webp" alt="Творчество" loading="lazy"><span class="tag">Мост</span><h2>10. Творчество</h2><p>Нет «творческого полушария». Новая мысль рождается, когда вместе работают сети, которые обычно заняты разным: одна свободно блуждает и предлагает неожиданное, другая отбирает и доводит до дела. Творчество — это мост между далёкими идеями.</p></div>
+<div class="st"><img class="ci" src="/nbn-zerkalo/img/mozg/11-vspyshka.webp" alt="Последняя вспышка" loading="lazy"><span class="tag">Звёзды</span><h2>11. Последняя вспышка</h2><p>В немногих записях, сделанных в последние минуты жизни, учёные видели короткий всплеск быстрых волн — тех самых, что сопровождают воспоминания. Что переживает человек в этот миг, наука пока не знает. Мы рисуем это бережно: огоньки вспыхивают в последний раз и уходят звёздами.</p></div>
+</div>
+<div class="st"><h2>Как беречь свой мозг</h2><p>Сон — не роскошь, а ночная уборка. Движение — лучшее, что известно науке для памяти. Новое дело — язык, инструмент, танец — прокладывает новые тропы в любом возрасте. И люди рядом: разговор для мозга труднее и полезнее любой головоломки.</p><p class="note">Страница рассказывает, как устроен мозг, и не заменяет врача. Если тревожит память, сон или настроение — обратитесь к специалисту.</p></div>
+<div class="ask">А вы замечали, что в радости всё получается легче? Напишите нам, какая из одиннадцати тем вам ближе — лучший ответ опубликуем.</div>
+<div class="st"><h2>Ещё виды тех же тем</h2><div class="nrow"><figure><img src="/nbn-zerkalo/img/mozg/02-rozhdenie-b.webp" alt="Рождение, второй вид" loading="lazy"><figcaption>Рождение, второй вид</figcaption></figure><figure><img src="/nbn-zerkalo/img/mozg/03-vozrasty-b.webp" alt="Три возраста на закате" loading="lazy"><figcaption>Три возраста на закате</figcaption></figure><figure><img src="/nbn-zerkalo/img/mozg/03-vozrasty-c.webp" alt="Три возраста, третий вид" loading="lazy"><figcaption>Три возраста, третий вид</figcaption></figure><figure><img src="/nbn-zerkalo/img/mozg/05-radost-b.webp" alt="Радость, второй вид" loading="lazy"><figcaption>Радость, второй вид</figcaption></figure><figure><img src="/nbn-zerkalo/img/mozg/06-smeh-b.webp" alt="Смех, второй вид" loading="lazy"><figcaption>Смех, второй вид</figcaption></figure><figure><img src="/nbn-zerkalo/img/mozg/08-pechal-b.webp" alt="Печаль, второй вид" loading="lazy"><figcaption>Печаль, второй вид</figcaption></figure><figure><img src="/nbn-zerkalo/img/mozg/09-son-b.webp" alt="Сон, второй вид" loading="lazy"><figcaption>Сон, второй вид</figcaption></figure><figure><img src="/nbn-zerkalo/img/mozg/11-vspyshka-b.webp" alt="Последняя вспышка, второй вид" loading="lazy"><figcaption>Последняя вспышка, второй вид</figcaption></figure></div></div>
+<div class="st"><h2>Что будет дальше</h2><p>Все одиннадцать картин готовы. Дальше из них сложится фильм — от искры до звёзд.</p></div>
+<div class="links"><h2>Куда идти дальше</h2><a href="/nbn-zerkalo/chelovek/">🧍 Вселенная человека</a><a href="/nbn-zerkalo/uznaj-sebya/">🪞 Узнай себя</a><a href="/nbn-zerkalo/harakter/">🧭 Вселенная характера</a><a href="/nbn-zerkalo/dva-puti/">👨‍👩‍👦 Два пути</a><a href="/nbn-zerkalo/bolezni/">🩺 Вселенная заболеваний</a><a href="/nbn-zerkalo/galaktika/">🌌 Галактика</a></div>
+</div>
+<script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+</body>
+</html>

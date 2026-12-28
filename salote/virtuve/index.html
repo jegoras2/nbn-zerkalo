@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="lt">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salote Namoss — virtuvė</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#173d2f">
+<style>
+:root{--bg:#f6f1e7;--panel:#fffdf8;--ink:#1c2a24;--muted:#5d6b64;--green:#24583f;--gold:#c99a3c;--red:#a8432f;--line:#e4dccb;--chip:#efe7d6;--new:#fff1cc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a16;--panel:#16231e;--ink:#eef2ec;--muted:#a3b2aa;--green:#2f6e50;--gold:#e0b55a;--red:#d9715c;--line:#2a3a33;--chip:#1f2f28;--new:#3a3218}}
+:root[data-theme=dark]{--bg:#101a16;--panel:#16231e;--ink:#eef2ec;--muted:#a3b2aa;--green:#2f6e50;--gold:#e0b55a;--red:#d9715c;--line:#2a3a33;--chip:#1f2f28;--new:#3a3218}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+header{background:#173d2f;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:1.15rem;flex:1}header button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.9rem;font-family:inherit;line-height:1.2;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+header button.on{background:var(--gold);color:#1c2a24}
+main{max-width:1100px;margin:0 auto;padding:14px 16px 60px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+h2{font-size:1.1rem;margin:4px 0 8px}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.it.new{background:var(--new);border-color:var(--gold)}
+.it .top{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.it small{color:var(--muted)}.it ul{margin:6px 0;padding-left:18px}
+.it .st{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.it .st button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 10px;font-weight:700;font-size:.85rem;font-family:inherit;line-height:1.2;cursor:pointer}
+.it .st button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.it a{color:var(--green);font-weight:700}
+.login{max-width:340px;margin:60px auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.login input{width:100%;font-weight:700;font-size:1.4rem;font-family:inherit;line-height:1.2;text-align:center;letter-spacing:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.login button,.btn{margin-top:12px;width:100%;border:0;background:var(--gold);color:#1c2a24;font-weight:800;font-size:1rem;font-family:inherit;line-height:1.2;border-radius:12px;padding:12px;cursor:pointer}
+.off{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.off label{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}
+.off label.x{opacity:.55;text-decoration:line-through}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><b>🍽 Salote Namoss — virtuvė</b><button id="tW" class="on">🛍 Išsinešti</button><button id="tR">📅 Rezervacijos</button><button id="tE">🎉 Šventės</button><button id="tM">📖 Meniu</button><button id="snd">🔔</button></header>
+<main id="main"></main>
+<script src="/nbn-zerkalo/salote/menu.js?v=1"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+let pin=LS("sal-pin")||"",view="order",data={items:[],off:[]},seen=new Set(JSON.parse(LS("sal-seen")||"[]")),sound=LS("sal-snd")!=="0";
+const ST={order:[["new","Naujas"],["accepted","Gaminama"],["ready","Paruošta"],["done","Atsiimta"],["cancelled","Atšaukta"]],reservation:[["new","Nauja"],["confirmed","Patvirtinta"],["done","Įvyko"],["cancelled","Atšaukta"]],event:[["new","Nauja"],["contacted","Susisiekta"],["confirmed","Patvirtinta"],["cancelled","Atšaukta"]]};
+const OCC={wedding:"Vestuvės",christening:"Krikštynos",birthday:"Gimtadienis",corporate:"Įmonės šventė",funeral:"Gedulingi pietūs",other:"Kita"},ZONE={hall:"Salė",terrace:"Terasa",any:"Nesvarbu"};
+const api=async(p,o={})=>{const r=await fetch("/api/salote/"+p,{...o,headers:{"content-type":"application/json","x-pin":pin}});if(r.status===401){pin="";LS("sal-pin","");login();throw 0}return r.json()};
+function login(){$("#main").innerHTML=`<div class="login"><h2>PIN</h2><input id="pin" inputmode="numeric" maxlength="8" autofocus><button id="go">Įeiti</button><p class="muted">Demo PIN: 2468</p></div>`;$("#go").onclick=()=>{pin=$("#pin").value.trim();LS("sal-pin",pin);load()};$("#pin").onkeydown=e=>{if(e.key==="Enter")$("#go").click()}}
+function beep(){if(!sound)return;try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch{}}
+const tm=ms=>new Date(ms).toLocaleString("lt-LT",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+function card(x){const L=x.lines?JSON.parse(x.lines):[];const isNew=x.status==="new";
+ return `<div class="it${isNew?" new":""}"><div class="top"><span>${esc(x.code)} · ${esc(x.name)}</span><span>${x.total!=null?x.total.toFixed(2)+" €":""}</span></div>
+ <small>${tm(x.created_at)} · <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>${x.email?` · ${esc(x.email)}`:""}${x.lang?` · ${esc(x.lang.toUpperCase())}`:""}</small>
+ ${x.kind==="order"?`<div><b>⏱ ${x.at==="asap"?"Kuo greičiau":esc(x.at)}</b></div><ul>${L.map(l=>`<li>${l.qty} × ${esc(l.name)}</li>`).join("")}</ul>`:""}
+ ${x.kind==="reservation"?`<div><b>📅 ${esc(x.at)} · 👥 ${x.people} · ${esc(ZONE[x.zone]||x.zone||"")}</b></div>`:""}
+ ${x.kind==="event"?`<div><b>${esc(OCC[x.occasion]||x.occasion)} · 📅 ${esc(x.at||"—")} · 👥 ${x.people}</b></div>`:""}
+ ${x.note?`<div class="muted">💬 ${esc(x.note)}</div>`:""}
+ <div class="st">${ST[x.kind].map(([k,v])=>`<button data-id="${x.id}" data-s="${k}" class="${x.status===k?"on":""}">${v}</button>`).join("")}</div></div>`}
+function render(){["tW","tR","tE","tM"].forEach((id,i)=>$("#"+id).classList.toggle("on",view===["order","reservation","event","menu"][i]));$("#snd").textContent=sound?"🔔":"🔕";
+ const m=$("#main");
+ if(view==="menu"){m.innerHTML=`<h2>Kas šiandien baigėsi? Pažymėtas patiekalas meniu svečiams rodomas kaip „Šiandien baigėsi“.</h2><div class="off">${SALOTE_MENU.dishes.map(d=>{const o=data.off.includes(d.id);return `<label class="${o?"x":""}"><input type="checkbox" data-d="${d.id}"${o?" checked":""}> ${esc(d.n.lt)}</label>`}).join("")}</div>`;return}
+ const all=data.items.filter(x=>x.kind===view),act=all.filter(x=>!["done","cancelled"].includes(x.status)),old=all.filter(x=>["done","cancelled"].includes(x.status));
+ m.innerHTML=`<div class="cols"><div><h2>Aktyvūs (${act.length})</h2>${act.map(card).join("")||'<p class="muted">Nieko naujo.</p>'}</div><div><h2>Užbaigti</h2>${old.slice(0,30).map(card).join("")||'<p class="muted">—</p>'}</div></div>`}
+async function load(){if(!pin)return login();try{data=await api("list")}catch{return}
+ const fresh=data.items.filter(x=>x.status==="new"&&!seen.has(x.id));if(fresh.length){beep();fresh.forEach(x=>seen.add(x.id));LS("sal-seen",JSON.stringify([...seen].slice(-500)))}
+ document.title=(data.items.filter(x=>x.status==="new").length?"🔴 ":"")+"Salote Namoss — virtuvė";render()}
+$("#main").addEventListener("click",async e=>{const b=e.target.closest("button[data-s]");if(!b)return;await api("status/"+b.dataset.id,{method:"POST",body:JSON.stringify({status:b.dataset.s})}).catch(()=>{});load()});
+$("#main").addEventListener("change",async e=>{const d=e.target.dataset.d;if(!d)return;await api("off",{method:"POST",body:JSON.stringify({dish:d,off:e.target.checked})}).catch(()=>{});load()});
+[["tW","order"],["tR","reservation"],["tE","event"],["tM","menu"]].forEach(([id,v])=>$("#"+id).onclick=()=>{view=v;pin?render():login()});
+$("#snd").onclick=()=>{sound=!sound;LS("sal-snd",sound?"1":"0");if(sound)beep();render()};
+load();setInterval(()=>{if(pin)load()},10000);
+})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

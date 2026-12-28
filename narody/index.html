@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шахматы народов мира — Studio Factura</title>
+<meta name="description" content="3D-шахматы с героями народов мира. Загрузите свой набор фигур, голосуйте и ставьте оценки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Мастерская резчика: светлый клён и чёрное дерево, карточки как фигуры на доске */
+:root {
+  --bg: #f3f1ec; --panel: #ffffff; --ink: #1d2023; --muted: #6b6f72; --line: #dcd8cf; --chip: #ece8df;
+  --accent: #c2410c; --accent-ink: #ffffff;
+  --maple: #e3c9a0; --ebony: #24201d; --silver: #b9bcc0; --star: #d08a12; --heart: #c81e3a;
+  --ok: #15803d; --warn: #b45309;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r: 12px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171a; --panel: #1c2024; --ink: #ecebe6; --muted: #9a9ea0; --line: #2d3237; --chip: #252a2f;
+    --accent: #fb923c; --accent-ink: #1a1206; --maple: #b8946a; --ebony: #0e0d0c; --silver: #8d9196;
+    --star: #f5b83d; --heart: #fb5571; --ok: #4ade80; --warn: #fbbf24; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171a; --panel: #1c2024; --ink: #ecebe6; --muted: #9a9ea0; --line: #2d3237; --chip: #252a2f;
+  --accent: #fb923c; --accent-ink: #1a1206; --maple: #b8946a; --ebony: #0e0d0c; --silver: #8d9196;
+  --star: #f5b83d; --heart: #fb5571; --ok: #4ade80; --warn: #fbbf24; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; padding-block: 18px 64px; display: grid; gap: 28px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .9rem; }
+.topbar a { text-decoration: none; font-weight: 500; }
+.brand { font-family: var(--f-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; font-size: .75rem; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.hero h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.02; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.02em; }
+.hero p { margin: 0 0 18px; color: var(--muted); max-width: 58ch; font-size: 1.02rem; }
+.hero .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.board { aspect-ratio: 1; max-width: 100%; border-radius: var(--r); overflow: hidden; display: grid; grid-template-columns: repeat(8, 1fr); border: 6px solid var(--ebony); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.board i { display: grid; place-items: center; font-style: normal; font-size: clamp(1.1rem, 3.2vw, 2rem); }
+.board i:nth-child(16n+1), .board i:nth-child(16n+3), .board i:nth-child(16n+5), .board i:nth-child(16n+7),
+.board i:nth-child(16n+10), .board i:nth-child(16n+12), .board i:nth-child(16n+14), .board i:nth-child(16n+16) { background: var(--maple); }
+.board i { background: #7a5232; }
+.board .w { color: #fff8ec; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.board .b { color: #15110e; text-shadow: 0 1px 0 rgba(255,255,255,.25); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-weight: 500; text-decoration: none; color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.small { padding: 6px 10px; font-size: .85rem; }
+
+.style-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+.style-note .swatches { display: flex; gap: 6px; }
+.style-note { align-items: start; }
+.style-note .swatches { display: grid; grid-template-columns: repeat(2, 30px); gap: 6px; }
+.style-note .swatches span { width: 30px; height: 42px; border-radius: 15px 15px 5px 5px; }
+.tips { display: grid; gap: 8px; min-width: 0; }
+.tips h2 { margin: 0; font-family: var(--f-display); font-size: 1.2rem; }
+.tips p, .tips ul { margin: 0; color: var(--muted); font-size: .92rem; max-width: 80ch; }
+.tips ul { padding-left: 18px; display: grid; gap: 3px; }
+.tips b { color: var(--ink); }
+.tips summary { cursor: pointer; font-weight: 500; color: var(--accent); }
+.tips details { display: grid; gap: 8px; }
+.tips pre { margin: 8px 0; background: var(--chip); border-radius: 8px; padding: 10px 12px; font: .8rem/1.55 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.leader { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 18px; align-items: center; background: var(--ebony); color: #f4efe6; border-radius: var(--r); padding: 16px; }
+.leader img { width: 140px; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #2a2622; }
+.leader .eyebrow { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--star); }
+.leader h2 { font-family: var(--f-display); margin: 4px 0; font-size: 1.5rem; line-height: 1.15; }
+.leader p { margin: 0; color: #c9c2b6; font-size: .92rem; }
+.leader button { margin-top: 10px; }
+
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--chip); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: .88rem; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+select { padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.card .cover { all: unset; cursor: pointer; display: block; aspect-ratio: 1; background: #1b1a1d; position: relative; }
+.card .cover img { width: 100%; height: 100%; object-fit: cover; }
+.card .cover .count { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; font: 500 .72rem var(--f-mono); padding: 3px 7px; border-radius: 6px; }
+.card .body { padding: 12px 14px 4px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.card h3 { margin: 0; font-family: var(--f-display); font-size: 1.12rem; line-height: 1.2; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.people { display: inline-block; background: var(--chip); border-radius: 6px; padding: 1px 7px; font-size: .78rem; color: var(--ink); margin-right: 4px; }
+.badge-win { display: inline-block; background: var(--star); color: #1a1206; border-radius: 6px; padding: 1px 7px; font-size: .75rem; font-weight: 600; }
+
+.vote { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px 12px; border-top: 1px solid var(--line); margin-top: 8px; flex-wrap: wrap; }
+.stars { display: flex; align-items: center; gap: 2px; }
+.stars button { all: unset; cursor: pointer; font-size: 1.3rem; line-height: 1; color: var(--line); padding: 2px; border-radius: 4px; }
+.stars button.on { color: var(--star); }
+.stars button:focus-visible { outline: 2px solid var(--accent); }
+.stars .avg { font: 500 .8rem var(--f-mono); color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.like { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-weight: 500; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.like .h { color: var(--muted); font-size: 1rem; }
+.like[aria-pressed="true"] { border-color: var(--heart); color: var(--heart); }
+.like[aria-pressed="true"] .h { color: var(--heart); }
+
+.empty { background: var(--panel); border: 1px dashed var(--line); border-radius: var(--r); padding: 28px 20px; text-align: center; color: var(--muted); display: grid; gap: 10px; justify-items: center; }
+.empty h3 { margin: 0; color: var(--ink); font-family: var(--f-display); font-size: 1.3rem; }
+.notice { border-radius: 10px; padding: 10px 14px; font-size: .92rem; background: var(--chip); border: 1px solid var(--line); }
+.notice.err { border-color: var(--warn); }
+.notice.ok { border-color: var(--ok); }
+
+dialog { border: 0; padding: 0; border-radius: 16px; background: var(--panel); color: var(--ink); width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+dialog::backdrop { background: rgba(10, 8, 6, .6); }
+.dlg { display: grid; gap: 16px; padding: 18px; }
+.dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.dlg-head h2 { margin: 0; font-family: var(--f-display); font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
+.x { all: unset; cursor: pointer; font-size: 1.5rem; line-height: 1; padding: 4px 8px; border-radius: 8px; color: var(--muted); }
+
+.pieces { display: grid; gap: 10px; }
+.side-label { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.row6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.piece { display: grid; gap: 4px; text-align: center; font-size: .78rem; color: var(--muted); min-width: 0; }
+.piece .ph { aspect-ratio: 3/4; border-radius: 10px; overflow: hidden; background: #1b1a1d; display: grid; place-items: center; color: #6a6460; font-size: 1.8rem; }
+.piece .ph img { width: 100%; height: 100%; object-fit: cover; }
+.detail-cover { border-radius: 12px; overflow: hidden; background: #1b1a1d; max-height: 60vh; }
+.detail-cover img { width: 100%; max-height: 60vh; object-fit: contain; }
+.desc { margin: 0; max-width: 70ch; white-space: pre-line; }
+
+form.upload { display: grid; gap: 16px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-weight: 500; font-size: .9rem; }
+.field .hint { color: var(--muted); font-size: .8rem; }
+input[type=text], input[type=url], input[type=password], textarea { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); }
+textarea { min-height: 80px; resize: vertical; }
+.slots { display: grid; gap: 10px; }
+.slot { position: relative; display: grid; gap: 4px; text-align: center; font-size: .76rem; color: var(--muted); min-width: 0; }
+.slot label { cursor: pointer; aspect-ratio: 3/4; border-radius: 10px; border: 1.5px dashed var(--line); background: var(--bg); display: grid; place-items: center; overflow: hidden; color: var(--muted); font-size: 1.6rem; }
+.slot.cover label { aspect-ratio: auto; height: 120px; font-size: .95rem; }
+.slot.cover label img { object-fit: contain; background: #1b1a1d; }
+.slot label img { width: 100%; height: 100%; object-fit: cover; }
+.slot input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.slot input[type=file]:focus-visible + label { outline: 2px solid var(--accent); }
+.slot .clear { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,.65); color: #fff; border: 0; border-radius: 6px; width: 22px; height: 22px; cursor: pointer; font-size: .85rem; line-height: 22px; }
+.rules { background: var(--chip); border-radius: 10px; padding: 12px 14px; font-size: .88rem; }
+.rules ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; }
+.check { display: flex; gap: 8px; align-items: start; font-size: .9rem; }
+.check input { margin-top: 4px; }
+.form-foot { display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+.form-foot .status { flex: 1; min-width: 200px; font-size: .9rem; color: var(--muted); }
+
+.print { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.print h2 { margin: 0 0 6px; font-family: var(--f-display); font-size: 1.4rem; text-wrap: balance; }
+.print p { margin: 0 0 12px; color: var(--muted); max-width: 62ch; }
+.print .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.print-art { display: flex; gap: 8px; justify-content: center; }
+.print-art span { width: 52px; height: 70px; border-radius: 12px; display: grid; place-items: center; font-size: 2rem; color: #fff8ec; background: linear-gradient(160deg, #f3d27a, #a87414); box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.18); }
+.print-art span:nth-child(2) { background: linear-gradient(160deg, #eef0f2, #8e949a); color: #1d2023; transform: translateY(-10px); }
+.print-art span:nth-child(3) { background: linear-gradient(160deg, #c9894a, #7a4a21); }
+.mono { font-family: var(--f-mono); user-select: all; }
+.admin { background: var(--panel); border: 2px solid var(--warn); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; }
+.admin h2 { margin: 0; font-family: var(--f-display); }
+.admin .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.admin .row input { max-width: 280px; }
+.mod-item { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 10px; }
+.mod-item .thumbs { display: flex; gap: 6px; overflow-x: auto; }
+.mod-item .thumbs img { width: 72px; height: 96px; object-fit: cover; border-radius: 6px; background: #1b1a1d; flex: none; }
+
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .board { max-width: 360px; }
+  .fields { grid-template-columns: 1fr; }
+  .row6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .leader { grid-template-columns: 96px minmax(0, 1fr); }
+  .leader img { width: 96px; }
+  .print { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.1); }
+}
+
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang button { all: unset; cursor: pointer; padding: 4px 10px; font: 500 .78rem var(--f-mono); color: var(--muted); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.lang button:focus-visible { outline: 2px solid var(--accent); }
+.qs { display: grid; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid var(--line); margin-top: 8px; }
+.q { display: grid; gap: 6px; }
+.q-title { font-size: .85rem; font-weight: 600; }
+.yn { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.yn button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-weight: 500; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.yn button[aria-pressed="true"].yes { border-color: var(--ok); color: var(--ok); }
+.yn button[aria-pressed="true"].no { border-color: var(--heart); color: var(--heart); }
+.q select { width: 100%; max-width: 100%; }
+.result { font-size: .84rem; color: var(--muted); display: grid; gap: 2px; }
+.result b { color: var(--ink); font-weight: 600; }
+.result .hit { color: var(--ok); font-weight: 600; }
+.result .miss { color: var(--warn); font-weight: 600; }
+.linkbtn { all: unset; cursor: pointer; color: var(--accent); font-size: .82rem; text-decoration: underline; }
+.mystery { display: inline-block; background: var(--chip); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 7px; font-size: .78rem; color: var(--muted); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); }
+.duo.one { grid-template-columns: 1fr; }
+.duo-fig { all: unset; cursor: pointer; position: relative; aspect-ratio: 3/4; background: #1b1a1d; display: block; overflow: hidden; }
+.duo.one .duo-fig { aspect-ratio: 3/2; }
+.duo-fig img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.duo-fig:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.duo-label { position: absolute; left: 6px; bottom: 6px; background: rgba(0,0,0,.6); color: #fff; font: 500 .7rem var(--f-mono); padding: 3px 7px; border-radius: 6px; }
+@media (prefers-reduced-motion: no-preference) { .duo-fig:hover img { transform: scale(1.04); } }
+.by { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); padding: 4px 0; min-width: 0; }
+.by:hover b { text-decoration: underline; }
+.by-text { display: grid; line-height: 1.2; min-width: 0; }
+.by-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.by-label { font: 500 .68rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.by-arrow { margin-left: auto; color: var(--accent); }
+.ava { border-radius: 50%; object-fit: cover; flex: none; background: var(--chip); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.ava-letter { display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; color: var(--accent-ink); background: var(--accent); }
+.viewall { justify-self: start; margin-top: 6px; }
+.viewall-n { color: var(--muted); font-weight: 400; font-size: .8rem; }
+.fav-head h3 { margin: 0; font-family: var(--f-display); font-size: 1.15rem; }
+.fav-head p { margin: 2px 0 0; }
+.piece.pick { all: unset; cursor: pointer; display: grid; gap: 4px; text-align: center; font-size: .78rem; color: var(--muted); border-radius: 12px; padding: 4px; border: 2px solid transparent; min-width: 0; }
+.piece.pick:hover .ph { box-shadow: 0 0 0 2px var(--line); }
+.piece.pick:focus-visible { border-color: var(--accent); }
+.piece.pick.mine { border-color: var(--heart); }
+.piece .ph { position: relative; }
+.fav-n { font: 500 .74rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.piece.mine .fav-n { color: var(--heart); }
+.fav-top { position: absolute; left: 4px; right: 4px; bottom: 4px; background: var(--heart); color: #fff; border-radius: 6px; font-size: .66rem; font-weight: 600; padding: 2px 4px; }
+.signature { margin: 0; font-size: .88rem; color: var(--muted); font-style: italic; }
+.profile { display: grid; gap: 18px; }
+.profile .back { text-decoration: none; font-weight: 500; }
+.prof-head { display: flex; gap: 20px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.prof-head h1 { margin: 0; font-family: var(--f-display); font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.05; overflow-wrap: anywhere; }
+.prof-head .eyebrow { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.profile h2.sec { margin: 0; font-family: var(--f-display); font-size: 1.3rem; }
+.author-box { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: start; }
+.slot.ava-slot label { aspect-ratio: 1; border-radius: 50%; font-size: .8rem; }
+.slot.ava-slot { font-size: .72rem; }
+@media (max-width: 760px) { .prof-head { flex-direction: column; align-items: flex-start; } .author-box { grid-template-columns: 90px minmax(0, 1fr); } }
+.slot .slot-name { width: 100%; padding: 5px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); font-size: .74rem; }
+.quiz { display: grid; gap: 10px; }
+.quiz-score { font-weight: 600; font-size: .9rem; }
+.quiz-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.quiz-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 8px; background: var(--bg); }
+.quiz-item img { width: 76px; height: 100px; object-fit: cover; border-radius: 8px; background: #1b1a1d; }
+.quiz-body { display: grid; gap: 6px; min-width: 0; font-size: .84rem; }
+.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.quiz-opt { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 8px; cursor: pointer; font-size: .8rem; text-align: left; overflow-wrap: anywhere; }
+.quiz-opt:hover:not(:disabled) { border-color: var(--accent); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt.right { border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.quiz-opt.wrong { border-color: var(--heart); color: var(--heart); text-decoration: line-through; }
+.quiz-opt.dim { opacity: .5; }
+.quiz .hit { color: var(--ok); font-weight: 600; }
+.quiz .miss { color: var(--warn); font-weight: 600; }
+.draft-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#3a2c1855;border:1px dashed #e8a33a99;border-radius:12px;padding:8px 12px;margin:0 0 10px;font-weight:700}.draft-bar[hidden]{display:none}.draft-mark{font-size:.82rem;color:var(--muted);margin-right:auto}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="/nbn-zerkalo/" data-t="back">← Studio Factura</a>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span class="brand" data-t="brand"></span>
+      <div class="lang" role="group" aria-label="Язык / Language" id="lang"></div>
+    </div>
+  </div>
+
+  <section class="admin" id="admin" hidden>
+    <h2>Модерация</h2>
+    <div class="row">
+      <input type="password" id="admin-key" placeholder="Ключ модератора" autocomplete="off">
+      <button class="btn small primary" type="button" id="admin-load">Показать новые наборы</button>
+      <button class="btn small" type="button" id="admin-approved">Опубликованные</button>
+    </div>
+    <div id="admin-list" class="grid" style="grid-template-columns:1fr"></div>
+  </section>
+
+  <section class="profile" id="profile" hidden aria-live="polite"></section>
+
+  <section data-main class="hero">
+    <div>
+      <h1 data-t="h1"></h1>
+      <p data-t="lead"></p>
+      <div class="row">
+        <button class="btn primary" type="button" id="open-upload" data-t="upload"></button>
+        <a class="btn" href="#rules" data-t="rulesBtn"></a>
+      </div>
+    </div>
+    <div class="board" aria-hidden="true" id="board"></div>
+  </section>
+
+  <section data-main class="style-note" aria-labelledby="tips-title">
+    <div class="swatches" aria-hidden="true"><span style="background:var(--maple)"></span><span style="background:var(--ebony);outline:1px solid var(--silver)"></span><span style="background:linear-gradient(160deg,#c9894a,#7a4a21)"></span><span style="background:linear-gradient(160deg,#eef0f2,#8e949a)"></span><span style="background:linear-gradient(160deg,#f3d27a,#a87414)"></span><span style="background:linear-gradient(160deg,#2b6fd6,#0d2f73)"></span></div>
+    <div class="tips">
+      <h2 id="tips-title" data-t="tipsTitle"></h2>
+      <p><b data-t="tipsBold"></b> <span data-t="tipsRest"></span></p>
+      <ul><li data-t="tip1"></li><li data-t="tip2"></li><li data-t="tip3"></li></ul>
+      <details>
+        <summary data-t="tplSummary"></summary>
+        <pre id="tpl">Stylized Pixar-quality 3D render of a single collectible chess [KING / QUEEN / BISHOP / KNIGHT / ROOK / PAWN] figurine: [YOUR HERO AND THEIR PEOPLE], carved from [polished walnut wood / cast bronze / sterling silver / gold with colored enamel inlays], painted face with big expressive eyes, detailed traditional costume, standing on a turned chess base with an engraved ornament, plain dark gradient background, soft studio lighting, front view, ultra-detailed, square 1:1</pre>
+        <button class="btn small" type="button" id="tpl-copy" data-t="copy"></button>
+      </details>
+    </div>
+  </section>
+
+  <section data-main class="leader" id="leader" hidden></section>
+
+  <section data-main style="display:grid;gap:14px">
+    <div class="toolbar">
+      <h2 style="margin:0;font-family:var(--f-display);font-size:1.4rem" data-t="galleryTitle"></h2>
+      <label class="meta"><span data-t="sortLabel"></span>
+        <select id="sort">
+          <option value="votes" data-t="sortVotes"></option>
+          <option value="unguessed" data-t="sortUnguessed"></option>
+          <option value="new" data-t="sortNew"></option>
+        </select>
+      </label>
+    </div>
+    <p class="meta" style="margin:-6px 0 0;max-width:70ch" data-t="galleryHint"></p>
+    <div id="notice" class="notice" hidden></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h3 data-t="emptyTitle"></h3>
+      <p data-t="emptyText"></p>
+      <button class="btn primary" type="button" data-open-upload data-t="emptyBtn"></button>
+    </div>
+  </section>
+
+  <section data-main class="print" aria-labelledby="print-title">
+    <div class="print-art" aria-hidden="true"><span>♞</span><span>♛</span><span>♜</span></div>
+    <div>
+      <h2 id="print-title" data-t="printTitle"></h2>
+      <p data-t="printText"></p>
+      <div class="row">
+        <a class="btn primary" id="print-order" href="mailto:partners@studiofactura.com" data-t="printBtn"></a>
+        <span class="meta"><span data-t="writeTo"></span> <span class="mono">partners@studiofactura.com</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section data-main id="rules" class="rules" style="background:var(--panel);border:1px solid var(--line)">
+    <b data-t="rulesTitle"></b>
+    <ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li></ul>
+  </section>
+
+  <footer data-t="footer"></footer>
+</div>
+
+<dialog id="dlg-detail" aria-labelledby="detail-title"><div class="dlg" id="detail"></div></dialog>
+
+<dialog id="dlg-upload" aria-labelledby="upload-title">
+  <form class="dlg upload" id="upload-form" novalidate>
+    <div class="dlg-head">
+      <h2 id="upload-title" data-t="upload"></h2>
+      <button class="x" type="button" data-close aria-label="×">×</button>
+    </div>
+    <div class="draft-bar" id="draft-bar" hidden><span>📝 <span id="draft-info"></span></span><button class="btn small" type="button" id="draft-new" data-t="draftNew"></button></div>
+    <div class="fields">
+      <div class="field"><label for="f-title" data-t="fTitle"></label><input type="text" id="f-title" maxlength="80" data-tp="fTitlePh"></div>
+      <div class="field"><label for="f-country" data-t="fCountry"></label><select id="f-country"></select></div>
+      <div class="field"><label for="f-people" data-t="fPeople"></label><input type="text" id="f-people" maxlength="60" data-tp="fPeoplePh"></div>
+      <div class="field"><label for="f-author" data-t="fAuthor"></label><input type="text" id="f-author" maxlength="60" data-tp="fAuthorPh"></div>
+      <div class="field wide author-box">
+        <div id="slot-avatar"></div>
+        <div style="display:grid;gap:4px;min-width:0"><label for="f-bio" data-t="fBio"></label><textarea id="f-bio" maxlength="300" data-tp="fBioPh" style="min-height:64px"></textarea></div>
+      </div>
+      <div class="field wide"><label for="f-code" data-t="fCode"></label><input type="text" id="f-code" maxlength="40" autocomplete="off" placeholder="SF-XXXXXX-XXXXXX"><span class="hint" data-t="fCodeHint"></span></div>
+      <div class="field wide"><label for="f-link" data-t="fLink"></label><input type="url" id="f-link" maxlength="200" placeholder="youtube.com/@channel"><span class="hint" data-t="optional"></span></div>
+      <div class="field wide"><label for="f-desc" data-t="fDesc"></label><textarea id="f-desc" maxlength="600" data-tp="fDescPh"></textarea></div>
+    </div>
+
+    <div class="slots">
+      <span class="side-label" data-t="coverLabel"></span>
+      <div id="slot-cover"></div>
+      <span class="side-label" data-t="light"></span>
+      <div class="row6" id="slots-w"></div>
+      <span class="side-label" data-t="dark"></span>
+      <div class="row6" id="slots-b"></div>
+      <span class="hint" style="color:var(--muted);font-size:.82rem" data-t="slotsHint"></span>
+    </div>
+
+    <div class="rules">
+      <b data-t="checkTitle"></b>
+      <ul><li data-t="check1"></li><li data-t="check2"></li></ul>
+    </div>
+    <label class="check"><input type="checkbox" id="f-rules"> <span data-t="agree"></span></label>
+    <label class="check"><input type="checkbox" id="f-print"> <span data-t="agreePrint"></span></label>
+    <div class="form-foot">
+      <span class="status" id="upload-status" role="status"></span>
+      <span class="draft-mark" id="draft-mark" aria-live="polite"></span>
+      <button class="btn" type="button" id="draft-save" data-t="draftSave"></button>
+      <button class="btn" type="button" data-close data-t="cancel"></button>
+      <button class="btn primary" type="submit" id="upload-submit" data-t="send"></button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const API = "/api/narody";
+  const ORDER = ["K", "Q", "B", "N", "R", "P"];
+  const GLYPH = { K: "♚", Q: "♛", B: "♝", N: "♞", R: "♜", P: "♟" };
+  const COUNTRIES = ["UA","PL","LT","LV","EE","BY","MD","RO","BG","GE","AM","AZ","KZ","UZ","KG","TJ","TM","MN","RU","TR","GR","IT","ES","PT","FR","DE","AT","CH","NL","BE","GB","IE","NO","SE","FI","DK","IS","CZ","SK","HU","RS","HR","SI","BA","ME","MK","AL","IL","EG","MA","TN","DZ","SA","AE","IR","IN","PK","CN","JP","KR","VN","TH","ID","PH","AU","NZ","US","CA","MX","CU","BR","AR","PE","CL","CO","NG","ET","KE","ZA","GH","SN"];
+
+  const T = {
+    ru: {
+      back: "← Studio Factura", brand: "Конкурс фигур",
+      quizTitle: "Угадай персонажа", quizHint: "Кто изображён на фигуре? Выберите один из четырёх вариантов. Ответ засчитывается с первого раза.", quizQ: "Кто это?", right: "Верно!", wrong: "Неверно. Это", guessedPct: "{p}% угадали", score: "Угадано {a} из {b}", namePh: "Имя героя",
+      viewAll: "Посмотреть всю коллекцию", openProfile: "Открыть профиль автора", favTitle: "Выберите самого понравившегося персонажа", favHint: "Нажмите на фигуру. Выбор можно поменять в любой момент.", crowdFav: "любимец публики", yourFav: "ваш выбор", lightOne: "Светлый", darkOne: "Тёмный", lightOneF: "Светлая", darkOneF: "Тёмная", femPieces: "RP", allSets: "← Все наборы", profileLabel: "Открытый профиль автора", worksTitle: "Опубликованные и подписанные работы", worksForms: ["работа", "работы", "работ"], authorLinkLabel: "Сайт или канал автора", signed: "Подпись автора", fAvatar: "Аватар", avatarSlot: "＋ Фото", fBio: "О себе", fBioPh: "Пара слов о вас для открытого профиля", fCode: "Код автора", fCodeHint: "Есть код с прошлой загрузки? Вставьте его, и набор попадёт в ваш профиль. Нет кода — профиль создастся сам.", sentCode: "Ваш код автора: {code}. Сохраните его: с ним новые наборы попадут в тот же профиль, даже с другого устройства.", profileAfter: "Открытый профиль появится после одобрения первой работы.", h1: "Шахматы народов мира",
+      lead: "Объёмные 3D-фигуры с героями разных народов: казаки, самураи, викинги, джигиты и все, кого вы придумаете. Загрузите свой набор, а у чужих ответьте на два вопроса: нравится ли он вам и к какой стране вы бы отнесли этих персонажей. В полной коллекции выберите самого любимого героя.",
+      upload: "Загрузить свои шахматы", rulesBtn: "Правила",
+      tipsTitle: "Как сделать фигуры красивыми", tipsBold: "Делайте фигуры объёмными, в 3D, из благородных материалов:",
+      tipsRest: "дерево, бронза, серебро, золото с эмалью. Такие фигурки смотрятся как настоящие коллекционные шахматы и выигрывают в голосовании.",
+      tip1: "Светлые и тёмные должны чётко различаться: клён и чёрное дерево, серебро и бронза, золото и тёмная эмаль.",
+      tip2: "Лица и руки можно раскрасить, а одежду оставить в материале: резьба, гравировка, эмалевый узор.",
+      tip3: "Каждая фигура стоит на точёной подставке, фон однотонный и тёмный, одна фигура в кадре.",
+      tplSummary: "Готовая задумка для генератора картинок", copy: "Копировать задумку", copied: "Скопировано ✓", selected: "Выделено, скопируйте",
+      galleryTitle: "Голосование", draftSave: "💾 Сохранить черновик", draftSaved: "Черновик сохранён", draftSavedLong: "Черновик сохранён в этом браузере. Можно закрыть окно и вернуться позже.", draftRestored: "Это ваш черновик от", draftNew: "Начать заново", draftSure: "Точно стереть?", draftFail: "Черновик не сохраняется в этом браузере", galleryHint: "Страна набора скрыта, пока вы не ответите. Угадайте её по костюмам, оружию и лицам, а потом посмотрите, что задумал автор и что выбрали другие.",
+      sortLabel: "Сортировка ", sortVotes: "Больше всего нравится", sortUnguessed: "Ещё не отвечал", sortNew: "Новые",
+      emptyTitle: "Здесь появятся наборы участников", emptyText: "Пока никто не загрузил свои шахматы. Станьте первым: нужна хотя бы обложка или одна фигура.", emptyBtn: "Загрузить набор",
+      printTitle: "Коллекция шахмат всего мира в 3D", printText: "Лучшие наборы мы печатаем на объёмных 3D-картинках и магнитиках: для коллекционеров и в подарок. Можно заказать одну фигуру, весь набор или магнитики всех лидеров месяца.",
+      printBtn: "Заказать печать", writeTo: "Пишите на",
+      rulesTitle: "Правила конкурса",
+      r1: "Только свои персонажи. Героев известных мультфильмов, фильмов и игр загружать нельзя.",
+      r2: "Можно: народные костюмы, сказочное оружие (мечи, сабли, щиты, луки), смешные злодеи в чёрном, разбойники как антигерои.",
+      r3: "Нельзя: виселицы, орудия пыток, кровь, образы террористов, оскорбления народов и религий.",
+      r4: "Каждый набор проверяет модератор, и только после этого он появляется в голосовании.",
+      r5: "Один человек может загрузить до трёх наборов в сутки. На вопросы о каждом наборе отвечают один раз, ответ можно изменить.",
+      footer: "Studio Factura · Шахматы народов мира. Набор, который больше всех понравился за месяц, попадает на главную страницу.",
+      fTitle: "Название набора", fTitlePh: "Например, «Запорожская Сечь»", fCountry: "Страна персонажей", fPeople: "Народ или культура", fPeoplePh: "Например, запорожские казаки",
+      fAuthor: "Автор", fAuthorPh: "Имя или ник", fLink: "Ссылка на ваш профиль", optional: "Необязательно", fDesc: "Пара слов о наборе", fDescPh: "Кто герои, кто злодеи, откуда идея",
+      coverLabel: "Обложка: весь набор одним кадром", coverSlot: "＋ Весь набор одним кадром", light: "Светлые фигуры", dark: "Тёмные фигуры",
+      slotsHint: "Можно загрузить только обложку или только часть фигур. Картинки сожмутся автоматически.",
+      checkTitle: "Перед отправкой проверьте", check1: "Персонажи придуманы вами, а не взяты из мультфильмов, фильмов или игр.",
+      check2: "Нет виселиц, орудий пыток, крови, образов террористов, оскорблений народов и религий. Сказочное оружие можно.",
+      agree: "Персонажи мои, набор соблюдает правила", agreePrint: "Разрешаю Studio Factura печатать мои фигуры на 3D-картинках и магнитиках с указанием меня как автора. Необязательно",
+      cancel: "Отмена", send: "Отправить на проверку", pickCountry: "Выберите страну",
+      sending: "Отправляю…", shrinking: "Сжимаю картинку…", badFile: "Не удалось открыть картинку. Попробуйте JPEG или PNG.",
+      needFields: "Заполните название, страну, народ и имя автора.", needImage: "Добавьте хотя бы одну картинку: обложку или фигуру.", needRules: "Отметьте, что персонажи ваши и соблюдают правила.",
+      sent: "Набор отправлен на проверку. Он появится в голосовании, как только модератор его одобрит.",
+      soon: "Раздел открывается: голосование и загрузка заработают совсем скоро.", loadFail: "Не удалось загрузить наборы.",
+      K: "Король", Q: "Ферзь", B: "Слон", N: "Конь", R: "Ладья", P: "Пешка", lightShort: "Светлые", darkShort: "Тёмные",
+      author: "Автор", q1: "Нравится?", yes: "Да", no: "Нет", q2: "К какой стране вы бы их отнесли?",
+      hidden: "Страна скрыта", yourAnswer: "Ваш ответ", authorMeant: "Автор задумал", others: "Другие выбрали", change: "Изменить ответ", hit: "Угадали!", miss: "Не совпало",
+      leader: "Лидер месяца", leaderLine: "{n} ответов «нравится» в этом месяце", view: "Смотреть набор", open: "Открыть набор",
+      pieces: ["фигура", "фигуры", "фигур"], orderLine: "Этот набор можно заказать на 3D-картинках и магнитиках:", orderLink: "заказать печать", close: "Закрыть",
+    },
+    uk: {
+      back: "← Studio Factura", brand: "Конкурс фігур",
+      quizTitle: "Вгадай персонажа", quizHint: "Хто зображений на фігурі? Оберіть один із чотирьох варіантів. Відповідь зараховується з першого разу.", quizQ: "Хто це?", right: "Правильно!", wrong: "Неправильно. Це", guessedPct: "{p}% вгадали", score: "Вгадано {a} з {b}", namePh: "Ім'я героя",
+      viewAll: "Переглянути всю колекцію", openProfile: "Відкрити профіль автора", favTitle: "Оберіть персонажа, який сподобався найбільше", favHint: "Натисніть на фігуру. Вибір можна змінити будь-коли.", crowdFav: "улюбленець публіки", yourFav: "ваш вибір", lightOne: "Світлий", darkOne: "Темний", lightOneF: "Світла", darkOneF: "Темна", femPieces: "R", allSets: "← Усі набори", profileLabel: "Відкритий профіль автора", worksTitle: "Опубліковані та підписані роботи", worksForms: ["робота", "роботи", "робіт"], authorLinkLabel: "Сайт або канал автора", signed: "Підпис автора", fAvatar: "Аватар", avatarSlot: "＋ Фото", fBio: "Про себе", fBioPh: "Кілька слів про вас для відкритого профілю", fCode: "Код автора", fCodeHint: "Маєте код з минулого завантаження? Вставте його, і набір потрапить у ваш профіль. Немає коду — профіль створиться сам.", sentCode: "Ваш код автора: {code}. Збережіть його: з ним нові набори потраплять у той самий профіль, навіть з іншого пристрою.", profileAfter: "Відкритий профіль з'явиться після схвалення першої роботи.", h1: "Шахи народів світу",
+      lead: "Об'ємні 3D-фігури з героями різних народів: козаки, самураї, вікінги, джигіти та всі, кого ви вигадаєте. Завантажте свій набір, а в чужих дайте відповідь на два запитання: чи подобається він вам і до якої країни ви б віднесли цих персонажів.",
+      upload: "Завантажити свої шахи", rulesBtn: "Правила",
+      tipsTitle: "Як зробити фігури гарними", tipsBold: "Робіть фігури об'ємними, у 3D, з шляхетних матеріалів:",
+      tipsRest: "дерево, бронза, срібло, золото з емаллю. Такі фігурки виглядають як справжні колекційні шахи й перемагають у голосуванні.",
+      tip1: "Світлі й темні мають чітко відрізнятися: клен і чорне дерево, срібло й бронза, золото й темна емаль.",
+      tip2: "Обличчя й руки можна розфарбувати, а одяг залишити в матеріалі: різьба, гравіювання, емалевий візерунок.",
+      tip3: "Кожна фігура стоїть на точеній підставці, фон однотонний і темний, одна фігура в кадрі.",
+      tplSummary: "Готова задумка для генератора зображень", copy: "Копіювати задумку", copied: "Скопійовано ✓", selected: "Виділено, скопіюйте",
+      galleryTitle: "Голосування", draftSave: "💾 Зберегти чернетку", draftSaved: "Чернетку збережено", draftSavedLong: "Чернетку збережено в цьому браузері. Можна закрити вікно й повернутися пізніше.", draftRestored: "Це ваша чернетка від", draftNew: "Почати заново", draftSure: "Точно стерти?", draftFail: "Чернетка не зберігається в цьому браузері", galleryHint: "Країну набору приховано, доки ви не відповісте. Вгадайте її за костюмами, зброєю та обличчями, а потім подивіться, що задумав автор і що обрали інші.",
+      sortLabel: "Сортування ", sortVotes: "Найбільше подобається", sortUnguessed: "Ще не відповідав", sortNew: "Нові",
+      emptyTitle: "Тут з'являться набори учасників", emptyText: "Поки що ніхто не завантажив свої шахи. Станьте першим: потрібна хоча б обкладинка або одна фігура.", emptyBtn: "Завантажити набір",
+      printTitle: "Колекція шахів усього світу в 3D", printText: "Найкращі набори ми друкуємо на об'ємних 3D-картинках і магнітиках: для колекціонерів і в подарунок. Можна замовити одну фігуру, увесь набір або магнітики всіх лідерів місяця.",
+      printBtn: "Замовити друк", writeTo: "Пишіть на",
+      rulesTitle: "Правила конкурсу",
+      r1: "Лише власні персонажі. Героїв відомих мультфільмів, фільмів та ігор завантажувати не можна.",
+      r2: "Можна: народні костюми, казкова зброя (мечі, шаблі, щити, луки), кумедні лиходії в чорному, розбійники як антигерої.",
+      r3: "Не можна: шибениці, знаряддя катувань, кров, образи терористів, образи народів і релігій.",
+      r4: "Кожен набір перевіряє модератор, і лише після цього він з'являється в голосуванні.",
+      r5: "Одна людина може завантажити до трьох наборів на добу. На запитання про кожен набір відповідають один раз, відповідь можна змінити.",
+      footer: "Studio Factura · Шахи народів світу. Набір, який найбільше сподобався за місяць, потрапляє на головну сторінку.",
+      fTitle: "Назва набору", fTitlePh: "Наприклад, «Запорізька Січ»", fCountry: "Країна персонажів", fPeople: "Народ або культура", fPeoplePh: "Наприклад, запорізькі козаки",
+      fAuthor: "Автор", fAuthorPh: "Ім'я або нік", fLink: "Посилання на ваш профіль", optional: "Необов'язково", fDesc: "Кілька слів про набір", fDescPh: "Хто герої, хто лиходії, звідки ідея",
+      coverLabel: "Обкладинка: увесь набір одним кадром", coverSlot: "＋ Увесь набір одним кадром", light: "Світлі фігури", dark: "Темні фігури",
+      slotsHint: "Можна завантажити лише обкладинку або лише частину фігур. Зображення стиснуться автоматично.",
+      checkTitle: "Перед надсиланням перевірте", check1: "Персонажів вигадали ви, а не взяли з мультфільмів, фільмів чи ігор.",
+      check2: "Немає шибениць, знарядь катувань, крові, образів терористів, образ народів і релігій. Казкова зброя дозволена.",
+      agree: "Персонажі мої, набір відповідає правилам", agreePrint: "Дозволяю Studio Factura друкувати мої фігури на 3D-картинках і магнітиках із зазначенням мене як автора. Необов'язково",
+      cancel: "Скасувати", send: "Надіслати на перевірку", pickCountry: "Оберіть країну",
+      sending: "Надсилаю…", shrinking: "Стискаю зображення…", badFile: "Не вдалося відкрити зображення. Спробуйте JPEG або PNG.",
+      needFields: "Заповніть назву, країну, народ та ім'я автора.", needImage: "Додайте хоча б одне зображення: обкладинку або фігуру.", needRules: "Позначте, що персонажі ваші й відповідають правилам.",
+      sent: "Набір надіслано на перевірку. Він з'явиться в голосуванні, щойно модератор його схвалить.",
+      soon: "Розділ відкривається: голосування й завантаження запрацюють зовсім скоро.", loadFail: "Не вдалося завантажити набори.",
+      K: "Король", Q: "Ферзь", B: "Слон", N: "Кінь", R: "Тура", P: "Пішак", lightShort: "Світлі", darkShort: "Темні",
+      author: "Автор", q1: "Подобається?", yes: "Так", no: "Ні", q2: "До якої країни ви б їх віднесли?",
+      hidden: "Країну приховано", yourAnswer: "Ваша відповідь", authorMeant: "Автор задумав", others: "Інші обрали", change: "Змінити відповідь", hit: "Вгадали!", miss: "Не збіглося",
+      leader: "Лідер місяця", leaderLine: "{n} відповідей «подобається» цього місяця", view: "Дивитися набір", open: "Відкрити набір",
+      pieces: ["фігура", "фігури", "фігур"], orderLine: "Цей набір можна замовити на 3D-картинках і магнітиках:", orderLink: "замовити друк", close: "Закрити",
+    },
+    en: {
+      back: "← Studio Factura", brand: "Figure contest",
+      quizTitle: "Guess the character", quizHint: "Who is this figure? Pick one of four options. Only your first answer counts.", quizQ: "Who is this?", right: "Correct!", wrong: "Wrong. It is", guessedPct: "{p}% guessed right", score: "{a} of {b} guessed", namePh: "Hero's name",
+      viewAll: "View the whole collection", openProfile: "Open the author's profile", favTitle: "Pick the character you like most", favHint: "Tap a figure. You can change your choice at any time.", crowdFav: "crowd favourite", yourFav: "your pick", lightOne: "Light", darkOne: "Dark", lightOneF: "Light", darkOneF: "Dark", femPieces: "", allSets: "← All sets", profileLabel: "Author's public profile", worksTitle: "Published and signed works", worksForms: ["work", "works"], authorLinkLabel: "Author's site or channel", signed: "Signed by", fAvatar: "Avatar", avatarSlot: "＋ Photo", fBio: "About you", fBioPh: "A few words about you for your public profile", fCode: "Author code", fCodeHint: "Have a code from a previous upload? Paste it and the set joins your profile. No code: a new profile is created automatically.", sentCode: "Your author code: {code}. Keep it: with it, new sets go to the same profile, even from another device.", profileAfter: "Your public profile appears once your first work is approved.", h1: "Chess of the Peoples of the World",
+      lead: "3D chess figures with heroes of different peoples: Cossacks, samurai, Vikings, highlanders and anyone you can imagine. Upload your own set, and answer two questions about other sets: do you like it, and which country would you place these characters in.",
+      upload: "Upload your chess set", rulesBtn: "Rules",
+      tipsTitle: "How to make great figures", tipsBold: "Make your figures three-dimensional, in 3D, from noble materials:",
+      tipsRest: "wood, bronze, silver, gold with enamel. Figures like these look like real collector's chess and win the vote.",
+      tip1: "Light and dark sides must differ clearly: maple and ebony, silver and bronze, gold and dark enamel.",
+      tip2: "Paint the faces and hands, and leave the clothes in the material: carving, engraving, enamel pattern.",
+      tip3: "Each figure stands on a turned base, on a plain dark background, one figure per picture.",
+      tplSummary: "Ready-made prompt for an image generator", copy: "Copy prompt", copied: "Copied ✓", selected: "Selected, copy it",
+      galleryTitle: "Vote", draftSave: "💾 Save draft", draftSaved: "Draft saved", draftSavedLong: "Draft saved in this browser. You can close the window and come back later.", draftRestored: "This is your draft from", draftNew: "Start over", draftSure: "Really erase?", draftFail: "Drafts can't be saved in this browser", galleryHint: "A set's country stays hidden until you answer. Guess it from the costumes, weapons and faces, then see what the author intended and what others chose.",
+      sortLabel: "Sort ", sortVotes: "Most liked", sortUnguessed: "Not answered yet", sortNew: "Newest",
+      emptyTitle: "Participants' sets will appear here", emptyText: "No one has uploaded a chess set yet. Be the first: a cover or a single figure is enough.", emptyBtn: "Upload a set",
+      printTitle: "World chess collection in 3D", printText: "We print the best sets as 3D lenticular pictures and magnets, for collectors and as gifts. Order one figure, a full set, or magnets of every monthly leader.",
+      printBtn: "Order prints", writeTo: "Write to",
+      rulesTitle: "Contest rules",
+      r1: "Your own characters only. Heroes from well-known cartoons, films and games are not allowed.",
+      r2: "Allowed: folk costumes, fairy-tale weapons (swords, sabres, shields, bows), funny villains in black, robbers as anti-heroes.",
+      r3: "Not allowed: gallows, torture devices, blood, terrorist imagery, insults to peoples or religions.",
+      r4: "A moderator checks every set before it appears in the vote.",
+      r5: "One person can upload up to three sets a day. You answer the questions about each set once and can change your answer.",
+      footer: "Studio Factura · Chess of the Peoples of the World. The most liked set of the month goes to the home page.",
+      fTitle: "Set name", fTitlePh: "For example, “Zaporozhian Sich”", fCountry: "Characters' country", fPeople: "People or culture", fPeoplePh: "For example, Zaporozhian Cossacks",
+      fAuthor: "Author", fAuthorPh: "Name or nickname", fLink: "Link to your profile", optional: "Optional", fDesc: "A few words about the set", fDescPh: "Who the heroes and villains are, where the idea came from",
+      coverLabel: "Cover: the whole set in one picture", coverSlot: "＋ The whole set in one picture", light: "Light figures", dark: "Dark figures",
+      slotsHint: "You can upload just a cover or only some of the figures. Images are compressed automatically.",
+      checkTitle: "Before sending, check that", check1: "You invented the characters; they are not taken from cartoons, films or games.",
+      check2: "There are no gallows, torture devices, blood, terrorist imagery or insults to peoples and religions. Fairy-tale weapons are fine.",
+      agree: "The characters are mine and the set follows the rules", agreePrint: "I allow Studio Factura to print my figures as 3D pictures and magnets, credited to me. Optional",
+      cancel: "Cancel", send: "Send for review", pickCountry: "Choose a country",
+      sending: "Sending…", shrinking: "Compressing image…", badFile: "Couldn't open the image. Try JPEG or PNG.",
+      needFields: "Fill in the set name, country, people and author.", needImage: "Add at least one image: a cover or a figure.", needRules: "Confirm that the characters are yours and follow the rules.",
+      sent: "Your set has been sent for review. It will appear in the vote once a moderator approves it.",
+      soon: "This section is opening: voting and uploads will work very soon.", loadFail: "Couldn't load the sets.",
+      K: "King", Q: "Queen", B: "Bishop", N: "Knight", R: "Rook", P: "Pawn", lightShort: "Light", darkShort: "Dark",
+      author: "Author", q1: "Do you like it?", yes: "Yes", no: "No", q2: "Which country would you place them in?",
+      hidden: "Country hidden", yourAnswer: "Your answer", authorMeant: "Author intended", others: "Others chose", change: "Change answer", hit: "You got it!", miss: "Not a match",
+      leader: "Leader of the month", leaderLine: "{n} “like” answers this month", view: "View set", open: "Open set",
+      pieces: ["figure", "figures"], orderLine: "This set is available as 3D pictures and magnets:", orderLink: "order prints", close: "Close",
+    },
+  };
+  const LANGS = [["en", "EN"], ["uk", "UA"], ["ru", "RU"]];
+  const $ = (id) => document.getElementById(id);
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const guessLang = () => { const n = (navigator.language || "ru").slice(0, 2); return T[n] ? n : n === "be" ? "ru" : "ru"; };
+  let lang = T[ls.get("narody-lang")] ? ls.get("narody-lang") : guessLang();
+  const t = (k) => T[lang][k] ?? T.ru[k] ?? k;
+  let regionNames;
+  const cname = (code) => { try { return regionNames.of(code) || code; } catch { return code; } };
+  const flag = (code) => /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "";
+  const plural = (n, forms) => { const r = new Intl.PluralRules(lang).select(n); const idx = forms.length === 2 ? (r === "one" ? 0 : 1) : r === "one" ? 0 : r === "few" ? 1 : 2; return forms[idx]; };
+
+  const state = { sets: [], winnerId: null, sort: ls.get("narody-sort") || "votes", images: {}, editing: new Set() };
+
+  (() => {
+    const back = ["♜", "♞", "♝", "♛", "♚", "♝", "♞", "♜"], b = $("board");
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const i = document.createElement("i");
+      if (r === 0) { i.textContent = back[c]; i.className = "b"; } else if (r === 1) { i.textContent = "♟"; i.className = "b"; }
+      else if (r === 6) { i.textContent = "♟"; i.className = "w"; } else if (r === 7) { i.textContent = back[c]; i.className = "w"; }
+      b.append(i);
+    }
+  })();
+
+  const h = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "text") e.textContent = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== false) e.append(k);
+    return e;
+  };
+  const imgUrl = (set, slot, key) => `${API}/img/${encodeURIComponent(set.id)}/${slot}${key ? `?key=${encodeURIComponent(key)}` : ""}`;
+  const firstSlot = (set) => set.slots.includes("cover") ? "cover" : set.slots[0];
+  const sortedCountries = () => [...COUNTRIES].sort((a, b) => cname(a).localeCompare(cname(b), lang));
+  const countrySelect = (id, value) => {
+    const sel = h("select", { id }, h("option", { value: "", text: t("pickCountry") }));
+    for (const c of sortedCountries()) sel.append(h("option", { value: c, text: `${flag(c)} ${cname(c)}` }));
+    sel.value = value || ""; return sel;
+  };
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    regionNames = new Intl.DisplayNames([lang], { type: "region" });
+    document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
+    document.querySelectorAll("[data-tp]").forEach((e) => { e.placeholder = t(e.dataset.tp); });
+    document.title = `${t("h1")} — Studio Factura`;
+    $("lang").replaceChildren(...LANGS.map(([code, label]) => h("button", { type: "button", "aria-pressed": String(code === lang), text: label, onclick: () => { lang = code; ls.set("narody-lang", code); applyLang(); } })));
+    const fc = $("f-country"), keep = fc.value; fc.replaceWith(countrySelect("f-country", keep));
+    render();
+  }
+
+  function notice(text, kind = "") { const n = $("notice"); if (!text) { n.hidden = true; return; } n.className = `notice ${kind}`; n.textContent = text; n.hidden = false; }
+
+  async function api(path, opts = {}) {
+    const res = await fetch(API + path, { ...opts, headers: { "content-type": "application/json", ...(opts.headers || {}) } });
+    let data = {}; try { data = await res.json(); } catch {}
+    if (!res.ok) { const e = new Error(data.message || "Error"); e.code = data.error; throw e; }
+    return data;
+  }
+
+  async function load() {
+    try { const d = await api("/sets"); state.sets = d.sets; state.winnerId = d.winnerId; state.err = null; notice(""); }
+    catch (e) { state.sets = []; state.err = e.code === "no_db" ? "soon" : "fail"; notice(e.code === "no_db" ? t("soon") : `${t("loadFail")} ${e.message}`, "err"); }
+    render();
+  }
+
+  // Два вопроса под каждым набором
+  function questions(set) {
+    const box = h("div", { class: "qs" });
+    const yn = h("div", { class: "yn" },
+      h("button", { type: "button", class: "yes", "aria-pressed": String(set.my.liked === 1), onclick: () => like(set, set.my.liked === 1 ? 0 : 1) }, "👍 ", t("yes"), h("span", { class: "meta", text: ` ${set.likes}` })),
+      h("button", { type: "button", class: "no", "aria-pressed": String(set.my.liked === -1), onclick: () => like(set, set.my.liked === -1 ? 0 : -1) }, "👎 ", t("no"), h("span", { class: "meta", text: ` ${set.dislikes}` })));
+    box.append(h("div", { class: "q" }, h("span", { class: "q-title", text: t("q1") }), yn));
+
+    const q2 = h("div", { class: "q" }, h("label", { class: "q-title", for: `g-${set.id}`, text: t("q2") }));
+    if (set.my.guess && !state.editing.has(set.id)) {
+      const ok = set.my.guess === set.country;
+      const top = set.guessTop.map((g) => `${flag(g.code)} ${cname(g.code)} ${Math.round((g.n / Math.max(1, set.guessTotal)) * 100)}%`).join(" · ");
+      q2.append(h("div", { class: "result" },
+        h("span", {}, `${t("yourAnswer")}: `, h("b", { text: `${flag(set.my.guess)} ${cname(set.my.guess)}` }), " ", h("span", { class: ok ? "hit" : "miss", text: ok ? t("hit") : t("miss") })),
+        set.country ? h("span", {}, `${t("authorMeant")}: `, h("b", { text: `${flag(set.country)} ${cname(set.country)} · ${set.people}` })) : null,
+        top ? h("span", { text: `${t("others")}: ${top}` }) : null,
+        h("span", {}, h("button", { type: "button", class: "linkbtn", text: t("change"), onclick: () => { state.editing.add(set.id); render(); } }))));
+    } else {
+      const sel = countrySelect(`g-${set.id}`, set.my.guess);
+      sel.addEventListener("change", () => sel.value && guess(set, sel.value));
+      q2.append(sel);
+    }
+    box.append(q2);
+    return box;
+  }
+
+  function chip(set) {
+    return set.my.guess ? h("span", { class: "people", text: `${flag(set.country)} ${cname(set.country)}` }) : h("span", { class: "mystery", text: `? ${t("hidden")}` });
+  }
+
+  // Две главные фигуры: светлый и тёмный король, иначе ферзи или первые загруженные
+  function mainSlots(set) {
+    const p = set.slots.filter((x) => x !== "cover"), pick = [];
+    for (const x of ["wK", "bK", "wQ", "bQ", ...p]) if (pick.length < 2 && p.includes(x) && !pick.includes(x)) pick.push(x);
+    return pick.length ? pick : ["cover"];
+  }
+  const pieceName = (slot) => { const fem = (t("femPieces") || "").includes(slot[1]); return `${t((slot[0] === "w" ? "lightOne" : "darkOne") + (fem ? "F" : ""))} ${t(slot[1]).toLowerCase()}`; };
+  const profileUrl = (a) => `/peoples-chess/?author=${encodeURIComponent(a.id)}`;
+  const findSet = (id) => state.sets.find((x) => x.id === id) || state.profile?.sets?.find((x) => x.id === id);
+
+  function avatar(a, size = 40) {
+    return a.hasAvatar
+      ? h("img", { class: "ava", src: `${API}/avatar/${encodeURIComponent(a.id)}`, alt: "", width: size, height: size, style: `width:${size}px;height:${size}px`, loading: "lazy" })
+      : h("span", { class: "ava ava-letter", style: `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px`, "aria-hidden": "true", text: (a.name || "?").trim().charAt(0).toUpperCase() });
+  }
+  function authorRow(set) {
+    return h("a", { class: "by", href: profileUrl(set.author), title: t("openProfile") },
+      avatar(set.author),
+      h("span", { class: "by-text" }, h("span", { class: "by-label", text: t("author") }), h("b", { text: set.author.name })),
+      h("span", { class: "by-arrow", "aria-hidden": "true", text: "→" }));
+  }
+
+  function card(set) {
+    const pieces = set.slots.filter((x) => x !== "cover").length;
+    const main = mainSlots(set);
+    return h("article", { class: "card" },
+      h("div", { class: `duo${main.length === 1 ? " one" : ""}` }, main.map((slot) =>
+        h("button", { class: "duo-fig", type: "button", "aria-label": `${t("viewAll")}: ${set.title}`, onclick: () => openDetail(set.id) },
+          h("img", { src: imgUrl(set, slot), alt: slot === "cover" ? set.title : pieceName(slot), loading: "lazy" }),
+          slot === "cover" ? null : h("span", { class: "duo-label", text: pieceName(slot) })))),
+      h("div", { class: "body" },
+        authorRow(set),
+        h("h3", { text: set.title }),
+        h("div", { class: "meta" }, chip(set), set.id === state.winnerId ? h("span", { class: "badge-win", text: t("leader") }) : null,
+          pieces ? h("span", { class: "viewall-n", text: ` ${pieces} ${plural(pieces, t("pieces"))}` }) : null),
+        h("button", { class: "btn small viewall", type: "button", onclick: () => openDetail(set.id) }, t("viewAll"))),
+      questions(set));
+  }
+
+  function render() {
+    $("sort").value = state.sort;
+    const list = [...state.sets];
+    const by = { votes: (a, b) => b.likes - b.dislikes - (a.likes - a.dislikes) || b.createdAt - a.createdAt, unguessed: (a, b) => Number(Boolean(a.my.guess)) - Number(Boolean(b.my.guess)) || b.createdAt - a.createdAt, new: (a, b) => b.createdAt - a.createdAt };
+    list.sort(by[state.sort]);
+    $("grid").replaceChildren(...list.map(card));
+    $("empty").hidden = state.sets.length > 0 || state.err === "fail";
+
+    const w = state.sets.find((s) => s.id === state.winnerId), L = $("leader");
+    if (w) {
+      L.replaceChildren(h("img", { src: imgUrl(w, mainSlots(w)[0]), alt: w.title }),
+        h("div", {}, h("div", { class: "eyebrow", text: t("leader") }), h("h2", { text: w.title }),
+          h("p", { text: `${t("author")}: ${w.author.name} · ${t("leaderLine").replace("{n}", w.monthLikes)}` }),
+          h("button", { class: "btn small", type: "button", onclick: () => openDetail(w.id), text: t("view") })));
+      L.hidden = false;
+    } else L.hidden = true;
+    if ($("dlg-detail").open && state.openId) fillDetail(state.openId);
+    renderProfile();
+  }
+
+  function replaceSet(u) {
+    for (const list of [state.sets, state.profile?.sets || []]) { const i = list.findIndex((x) => x.id === u.id); if (i >= 0) list[i] = u; }
+    render();
+  }
+  async function like(set, liked) { try { replaceSet((await api("/like", { method: "POST", body: JSON.stringify({ id: set.id, liked }) })).set); } catch (e) { notice(e.message, "err"); } }
+  async function guess(set, country) { try { state.editing.delete(set.id); replaceSet((await api("/guess", { method: "POST", body: JSON.stringify({ id: set.id, country }) })).set); } catch (e) { notice(e.message, "err"); } }
+  async function answerQuiz(set, slot, choice) { try { replaceSet((await api("/quiz", { method: "POST", body: JSON.stringify({ id: set.id, slot, choice }) })).set); } catch (e) { notice(e.message, "err"); } }
+  async function favorite(set, slot) { try { replaceSet((await api("/fav", { method: "POST", body: JSON.stringify({ id: set.id, slot }) })).set); } catch (e) { notice(e.message, "err"); } }
+
+  // Вся коллекция: каждую загруженную фигуру можно выбрать любимой
+  function piecesGrid(set, key, pick = false) {
+    const counts = set.favCounts || {}, max = Math.max(0, ...Object.values(counts));
+    const side = (c, label) => h("div", { class: "pieces" }, h("span", { class: "side-label", text: label }),
+      h("div", { class: "row6" }, ORDER.map((p) => {
+        const slot = c + p, has = set.slots.includes(slot), n = counts[slot] || 0, mine = set.my.fav === slot;
+        const inner = [
+          h("div", { class: "ph" }, has ? h("img", { src: imgUrl(set, slot, key), alt: pieceName(slot), loading: "lazy" }) : GLYPH[p],
+            pick && n > 0 && n === max ? h("span", { class: "fav-top", text: `♥ ${t("crowdFav")}` }) : null),
+          h("span", { text: set.quiz?.[slot]?.name || t(p) }),
+          pick && has ? h("span", { class: "fav-n", text: mine ? `♥ ${t("yourFav")} · ${n}` : `♡ ${n}` }) : null];
+        return pick && has
+          ? h("button", { type: "button", class: `piece pick${mine ? " mine" : ""}`, "aria-pressed": String(mine), "aria-label": `${t("favTitle")}: ${pieceName(slot)}`, onclick: () => favorite(set, slot) }, inner)
+          : h("div", { class: "piece" }, inner);
+      })));
+    return [side("w", t("lightShort")), side("b", t("darkShort"))];
+  }
+
+  function orderLink(set) {
+    const subj = `Печать: «${set.title}»`;
+    const body = `Набор «${set.title}», автор ${set.author.name}.\n3D-картинка / магнитики:\nКоличество:\nИмя и город:\n${location.origin}/narody/`;
+    return `mailto:partners@studiofactura.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  }
+
+  // «Угадай персонажа»: фигура, вопрос «Кто это?» и четыре варианта
+  function quizBlock(set) {
+    const slots = ["wK", "wQ", "wB", "wN", "wR", "wP", "bK", "bQ", "bB", "bN", "bR", "bP"].filter((x) => set.quiz?.[x]);
+    if (!slots.length) return null;
+    const answered = slots.filter((x) => set.quiz[x].answered), ok = answered.filter((x) => set.quiz[x].correct).length;
+    return h("div", { class: "quiz" },
+      h("div", { class: "fav-head" }, h("h3", { text: t("quizTitle") }), h("p", { class: "meta", text: t("quizHint") })),
+      answered.length ? h("div", { class: "quiz-score", text: t("score").replace("{a}", ok).replace("{b}", answered.length) }) : null,
+      h("div", { class: "quiz-list" }, slots.map((slot) => {
+        const q = set.quiz[slot];
+        return h("div", { class: "quiz-item" },
+          h("img", { src: imgUrl(set, slot), alt: t("quizQ"), loading: "lazy" }),
+          h("div", { class: "quiz-body" },
+            h("b", { text: `${t("quizQ")} · ${pieceName(slot)}` }),
+            h("div", { class: "quiz-opts" }, q.options.map((o) => {
+              const state2 = !q.answered ? "" : o === q.name ? " right" : o === q.answered ? " wrong" : " dim";
+              return h("button", { type: "button", class: `quiz-opt${state2}`, disabled: Boolean(q.answered), onclick: () => answerQuiz(set, slot, o), text: o });
+            })),
+            q.answered ? h("span", { class: q.correct ? "hit" : "miss", text: q.correct ? t("right") : `${t("wrong")} ${q.name}` }) : null,
+            q.answered && q.pct !== null ? h("span", { class: "meta", text: t("guessedPct").replace("{p}", q.pct) }) : null));
+      })));
+  }
+
+  function fillDetail(id) {
+    const set = findSet(id);
+    if (!set) { $("dlg-detail").close(); return; }
+    const hasPieces = set.slots.some((x) => x !== "cover");
+    $("detail").replaceChildren(...[
+      h("div", { class: "dlg-head" },
+        h("div", { style: "display:grid;gap:8px;min-width:0" }, h("h2", { id: "detail-title", text: set.title }),
+          h("div", { class: "meta" }, chip(set), set.id === state.winnerId ? h("span", { class: "badge-win", text: t("leader") }) : null), authorRow(set)),
+        h("button", { class: "x", type: "button", "aria-label": t("close"), onclick: () => $("dlg-detail").close(), text: "×" })),
+      set.slots.includes("cover") ? h("div", { class: "detail-cover" }, h("img", { src: imgUrl(set, "cover"), alt: set.title })) : null,
+      set.description && set.my.guess ? h("p", { class: "desc", text: set.description }) : null,
+      hasPieces ? h("div", { class: "fav-head" }, h("h3", { text: t("favTitle") }), h("p", { class: "meta", text: t("favHint") })) : null,
+      ...piecesGrid(set, null, true),
+      quizBlock(set),
+      h("p", { class: "signature" }, `${t("signed")}: `, h("a", { href: profileUrl(set.author), text: set.author.name })),
+      set.printOk ? h("div", { class: "meta" }, `${t("orderLine")} `, h("a", { href: orderLink(set), text: t("orderLink") }), " · ", h("span", { class: "mono", text: "partners@studiofactura.com" })) : null,
+      questions(set)].filter(Boolean));
+  }
+  function openDetail(id) { state.openId = id; fillDetail(id); $("dlg-detail").showModal(); }
+
+  // Открытый профиль автора: /peoples-chess/?author=ID
+  const profileId = new URLSearchParams(location.search).get("author");
+  async function loadProfile() {
+    if (!profileId) return;
+    try { state.profile = await api(`/author/${encodeURIComponent(profileId)}`); }
+    catch (e) { state.profile = { error: e.code === "no_db" ? t("soon") : e.message }; }
+    renderProfile();
+  }
+  function renderProfile() {
+    const P = $("profile"), d = state.profile;
+    if (!profileId || !d) return;
+    if (d.error) { P.replaceChildren(h("a", { class: "back", href: "/peoples-chess/", text: t("allSets") }), h("div", { class: "empty" }, h("h3", { text: d.error }))); return; }
+    const a = d.author;
+    P.replaceChildren(
+      h("a", { class: "back", href: "/peoples-chess/", text: t("allSets") }),
+      h("div", { class: "prof-head" }, avatar(a, 104),
+        h("div", { style: "min-width:0;display:grid;gap:6px" },
+          h("div", { class: "eyebrow", text: t("profileLabel") }),
+          h("h1", { text: a.name }),
+          a.bio ? h("p", { class: "desc", text: a.bio }) : null,
+          h("div", { class: "meta" }, `${d.totals.sets} ${plural(d.totals.sets, t("worksForms"))} · 👍 ${d.totals.likes}`,
+            a.link ? [" · ", h("a", { href: a.link, target: "_blank", rel: "noopener nofollow ugc", text: t("authorLinkLabel") })] : null))),
+      h("h2", { class: "sec", text: t("worksTitle") }),
+      h("div", { class: "grid" }, d.sets.map(card)));
+    document.title = `${a.name} — ${t("h1")}`;
+  }
+
+  const SETIMG = {};
+  // ---------- черновик: всё, что введено и загружено, хранится в браузере (IndexedDB) ----------
+  const DF = ["f-title", "f-country", "f-people", "f-author", "f-bio", "f-code", "f-link", "f-desc"];
+  const idb = () => new Promise((ok, bad) => { try { const r = indexedDB.open("narody-draft", 1); r.onupgradeneeded = () => r.result.createObjectStore("d"); r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); } catch (e) { bad(e); } });
+  const idbDo = async (mode, fn) => { const db = await idb(); return new Promise((ok, bad) => { const tx = db.transaction("d", mode); const st = tx.objectStore("d"); const r = fn(st); tx.oncomplete = () => ok(r && r.result); tx.onerror = () => bad(tx.error); }); };
+  let draftTimer = 0, draftOn = false;
+  function draftCollect() {
+    const names = {}; document.querySelectorAll(".slot-name").forEach((el) => { if (el.value.trim()) names[el.id] = el.value; });
+    return { v: 1, at: Date.now(), fields: Object.fromEntries(DF.map((id) => [id, $(id).value])), rules: $("f-rules").checked, print: $("f-print").checked, names, images: { ...state.images } };
+  }
+  function draftSave(now) {
+    if (!draftOn) return; clearTimeout(draftTimer);
+    const go = async () => { try { const d = draftCollect(); const empty = !Object.keys(d.images).length && !Object.values(d.fields).some((x) => x && x.trim()) && !Object.keys(d.names).length; if (empty) { await idbDo("readwrite", (st) => st.delete("cur")); draftMark(""); return; } await idbDo("readwrite", (st) => st.put(d, "cur")); draftMark(t("draftSaved") + " " + new Date(d.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })); } catch { draftMark(t("draftFail")); } };
+    if (now) return go(); draftTimer = setTimeout(go, 600);
+  }
+  const draftMark = (txt) => { const m = $("draft-mark"); if (m) m.textContent = txt; };
+  async function draftLoad() { try { return await idbDo("readonly", (st) => st.get("cur")); } catch { return null; } }
+  async function draftClear() { clearTimeout(draftTimer); try { await idbDo("readwrite", (st) => st.delete("cur")); } catch {} draftMark(""); }
+  function draftApply(d) {
+    for (const [id, val] of Object.entries(d.fields || {})) if ($(id) && val != null) $(id).value = val;
+    $("f-rules").checked = !!d.rules; $("f-print").checked = !!d.print;
+    for (const [id, val] of Object.entries(d.names || {})) if ($(id)) $(id).value = val;
+    for (const [slot, src] of Object.entries(d.images || {})) if (SETIMG[slot]) SETIMG[slot](src);
+  }
+
+  function buildSlots() {
+    const mk = (slot, label, glyph) => {
+      const wrap = h("div", { class: `slot${slot === "cover" ? " cover" : ""}` });
+      const input = h("input", { type: "file", accept: "image/*", id: `slot-${slot}-in` });
+      const lab = h("label", { for: `slot-${slot}-in`, title: label }, glyph);
+      input.addEventListener("change", async () => {
+        const f = input.files[0]; if (!f) return;
+        $("upload-status").textContent = t("shrinking");
+        try {
+          setImg(await shrink(f));
+          $("upload-status").textContent = "";
+          draftSave();
+        } catch { $("upload-status").textContent = t("badFile"); }
+      });
+      function setImg(src) {
+        state.images[slot] = src;
+        lab.replaceChildren(h("img", { src, alt: label }));
+        if (!wrap.querySelector(".clear")) wrap.append(h("button", { type: "button", class: "clear", "aria-label": "×", text: "×", onclick: () => { delete state.images[slot]; input.value = ""; lab.replaceChildren(glyph); wrap.querySelector(".clear").remove(); draftSave(); } }));
+      }
+      SETIMG[slot] = setImg;
+      const nameIn = /^[wb][KQBNRP]$/.test(slot) ? h("input", { type: "text", class: "slot-name", id: `name-${slot}`, maxlength: "40", placeholder: t("namePh"), "aria-label": `${t("namePh")}: ${label}` }) : null;
+      wrap.append(...[input, lab, slot === "cover" ? null : h("span", { text: label }), nameIn].filter(Boolean));
+      return wrap;
+    };
+    $("slot-cover").replaceChildren(mk("cover", t("coverLabel"), t("coverSlot")));
+    $("slots-w").replaceChildren(...ORDER.map((p) => mk("w" + p, t(p), GLYPH[p])));
+    $("slots-b").replaceChildren(...ORDER.map((p) => mk("b" + p, t(p), GLYPH[p])));
+    const ava = mk("avatar", t("fAvatar"), t("avatarSlot")); ava.classList.add("ava-slot");
+    $("slot-avatar").replaceChildren(ava);
+  }
+
+  async function shrink(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+      let max = 1000;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        const g = c.getContext("2d");
+        for (const q of [0.86, 0.75, 0.62]) {
+          g.clearRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+          let out = c.toDataURL("image/webp", q);
+          if (!out.startsWith("data:image/webp")) {
+            g.globalCompositeOperation = "destination-over"; g.fillStyle = "#1c1b1f"; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = "source-over";
+            out = c.toDataURL("image/jpeg", q);
+          }
+          if (out.length * 0.75 < 420000) return out;
+        }
+        max = Math.round(max * 0.8);
+      }
+      throw new Error("too big");
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  async function openUpload(fresh) {
+    draftOn = false; buildSlots(); state.images = {};
+    $("upload-form").reset(); $("upload-status").textContent = ""; $("upload-submit").disabled = false;
+    $("f-code").value = ls.get("narody-author-code") || "";
+    $("f-author").value = ls.get("narody-author-name") || "";
+    const bar = $("draft-bar"); bar.hidden = true;
+    const d = fresh === true ? null : await draftLoad();
+    if (d) { draftApply(d); bar.hidden = false; $("draft-info").textContent = t("draftRestored") + " " + new Date(d.at).toLocaleString([], { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); }
+    draftMark(d ? t("draftSaved") : "");
+    if (!$("dlg-upload").open) $("dlg-upload").showModal();
+    draftOn = true;
+  }
+  $("upload-form").addEventListener("input", (e) => { if (e.target.type !== "file") draftSave(); });
+  $("upload-form").addEventListener("change", (e) => { if (e.target.type !== "file") draftSave(); });
+  $("draft-save").addEventListener("click", async () => { await draftSave(true); $("upload-status").textContent = t("draftSavedLong"); });
+  $("draft-new").addEventListener("click", async () => { if (!$("draft-new").dataset.sure) { $("draft-new").dataset.sure = "1"; $("draft-new").textContent = t("draftSure"); setTimeout(() => { delete $("draft-new").dataset.sure; $("draft-new").textContent = t("draftNew"); }, 3000); return; } delete $("draft-new").dataset.sure; $("draft-new").textContent = t("draftNew"); await draftClear(); openUpload(true); });
+  $("open-upload").addEventListener("click", () => openUpload());
+  document.querySelectorAll("[data-open-upload]").forEach((b) => b.addEventListener("click", () => openUpload()));
+  document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+  for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+
+  $("upload-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const st = $("upload-status"), v = (id) => $(id).value.trim();
+    if (!v("f-title") || !v("f-country") || !v("f-people") || !v("f-author")) { st.textContent = t("needFields"); return; }
+    if (!Object.keys(state.images).some((k) => k !== "avatar")) { st.textContent = t("needImage"); return; }
+    if (!$("f-rules").checked) { st.textContent = t("needRules"); return; }
+    $("upload-submit").disabled = true; st.textContent = t("sending");
+    try {
+      const { avatar: ava, ...images } = state.images;
+      const names = {};
+      for (const k of Object.keys(images)) { const el = $(`name-${k}`); if (el && el.value.trim()) names[k] = el.value.trim(); }
+      const r = await api("/sets", { method: "POST", body: JSON.stringify({ title: v("f-title"), country: v("f-country"), people: v("f-people"), author: v("f-author"), authorLink: v("f-link"), authorBio: v("f-bio"), authorCode: v("f-code"), avatar: ava || null, description: v("f-desc"), rules: true, printOk: $("f-print").checked, images, names }) });
+      ls.set("narody-author-name", v("f-author"));
+      if (r.authorCode) ls.set("narody-author-code", r.authorCode);
+      if (r.authorId) ls.set("narody-author-id", r.authorId);
+      draftOn = false; await draftClear();
+      $("dlg-upload").close();
+      notice(`${t("sent")} ${r.authorCode ? t("sentCode").replace("{code}", r.authorCode) : ""} ${t("profileAfter")}`, "ok");
+    } catch (err) { st.textContent = err.message; $("upload-submit").disabled = false; }
+  });
+
+  $("tpl-copy").addEventListener("click", async (e) => {
+    const b = e.currentTarget, txt = $("tpl").textContent;
+    try { await navigator.clipboard.writeText(txt); b.textContent = t("copied"); }
+    catch { const r = document.createRange(); r.selectNodeContents($("tpl")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = t("selected"); }
+    setTimeout(() => (b.textContent = t("copy")), 1500);
+  });
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; ls.set("narody-sort", state.sort); render(); });
+
+  // Модерация: studiofactura.com/narody/#admin
+  function setupAdmin() {
+    if (location.hash !== "#admin") { $("admin").hidden = true; return; }
+    $("admin").hidden = false;
+    $("admin-key").value = ls.get("narody-admin") || "";
+    const list = async (kind) => {
+      const key = $("admin-key").value.trim(); ls.set("narody-admin", key);
+      const out = $("admin-list"); out.replaceChildren(h("p", { class: "meta", text: "Загружаю…" }));
+      try {
+        const d = await api(`/admin/${kind}`, { headers: { "x-admin-key": key } });
+        if (!d.sets.length) { out.replaceChildren(h("p", { class: "meta", text: kind === "pending" ? "Новых наборов нет." : "Опубликованных наборов нет." })); return; }
+        out.replaceChildren(...d.sets.map((s) => {
+          const alertBox = h("span", { class: "meta" });
+          const delBtn = h("button", { class: "btn small", type: "button", text: "Удалить" });
+          const act = async (action) => {
+            if (action === "delete" && !item.dataset.sure) { item.dataset.sure = "1"; delBtn.textContent = "Точно удалить?"; return; }
+            try { await api("/admin/moderate", { method: "POST", headers: { "x-admin-key": key }, body: JSON.stringify({ id: s.id, action }) }); item.remove(); load(); }
+            catch (e) { alertBox.textContent = e.message; }
+          };
+          delBtn.onclick = () => act("delete");
+          const item = h("div", { class: "mod-item" },
+            h("div", {}, h("b", { text: s.title }), h("div", { class: "meta", text: `${flag(s.country)} ${cname(s.country)} · ${s.people} · ${s.author.name}${s.author.link ? ` · ${s.author.link}` : ""} · ${new Date(s.createdAt).toLocaleString("ru")}${s.printOk ? " · печать разрешена" : ""}` }),
+              s.description ? h("p", { class: "desc meta", text: s.description }) : null,
+              Object.keys(s.quiz || {}).length ? h("p", { class: "meta", text: "Имена для викторины: " + Object.entries(s.quiz).map(([k, q]) => `${k}: ${q.name}`).join(", ") }) : null),
+            h("div", { class: "thumbs" }, s.author.hasAvatar ? h("img", { src: `${API}/avatar/${s.author.id}?key=${encodeURIComponent(key)}`, alt: "аватар", style: "border-radius:50%;width:72px;height:72px" }) : null, s.slots.map((slot) => h("img", { src: imgUrl(s, slot, key), alt: slot, loading: "lazy" }))),
+            h("div", { class: "row" },
+              kind === "pending" ? h("button", { class: "btn small primary", type: "button", onclick: () => act("approve"), text: "Опубликовать" }) : null,
+              kind === "pending" ? h("button", { class: "btn small", type: "button", onclick: () => act("reject"), text: "Отклонить" }) : null,
+              s.author.hasAvatar ? h("button", { class: "btn small", type: "button", text: "Убрать аватар", onclick: async () => { try { await api("/admin/moderate", { method: "POST", headers: { "x-admin-key": key }, body: JSON.stringify({ id: s.author.id, action: "remove_avatar" }) }); alertBox.textContent = "Аватар убран"; } catch (e) { alertBox.textContent = e.message; } } }) : null,
+              delBtn, alertBox));
+          return item;
+        }));
+      } catch (e) { out.replaceChildren(h("p", { class: "meta", text: e.message })); }
+    };
+    $("admin-load").onclick = () => list("pending");
+    $("admin-approved").onclick = () => list("approved");
+  }
+  addEventListener("hashchange", setupAdmin);
+  setupAdmin();
+  if (profileId) { document.querySelectorAll("[data-main]").forEach((e) => (e.hidden = true)); $("profile").hidden = false; }
+  applyLang();
+  load();
+  loadProfile();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

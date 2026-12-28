@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Космос в 3D · Iter Stellare — Studio Factura</title>
+<meta name="description" content="Интерактивный 3D-космос: лети в любую сторону, приближайся к планетам, звёздам, туманностям и галактикам и узнавай о них. Созвездия, Млечный Путь, стерео-очки и VR.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--ink:#e9ecf6;--mut:#a3acc6;--gold:#ffd27a;--panel:rgba(10,14,30,.86);--line:#26305a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:1}
+#lx{float:right;background:none;border:0;color:var(--mut);font-size:1.4rem;cursor:pointer;line-height:1;padding:2px 4px}
+@media(min-width:601px){#top{right:170px}}
+.ui{position:fixed;z-index:5}
+#top{top:max(10px,env(safe-area-inset-top,0px));left:max(70px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+#top>*{pointer-events:auto}
+.tt{font:900 1.05rem Georgia,serif;color:var(--gold);text-shadow:0 1px 6px #000;margin-right:6px}
+.b{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font:700 .88rem system-ui,sans-serif;cursor:pointer;min-height:40px}
+.b.on{border-color:var(--gold);color:var(--gold)}
+select.b{padding:8px 10px}
+#info{left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:none;max-height:42vh;overflow:auto}
+#info h3{margin:0 0 2px;font:800 1.2rem system-ui,sans-serif;color:var(--gold)}
+#info .ty{color:var(--mut);font-size:.9rem;margin:0 0 6px}
+#info .pa{font-size:.92rem;color:#cfe0ff;margin:0 0 6px}
+#info p{margin:0 0 6px}
+#info .x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--mut);font-size:1.3rem;cursor:pointer}
+#list{right:max(10px,env(safe-area-inset-right,0px));top:calc(max(10px,env(safe-area-inset-top,0px)) + 104px);width:min(300px,calc(100% - 20px));max-height:60vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;display:none}
+#list input{width:100%;background:#050816;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;margin-bottom:8px}
+#list button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:7px 6px;border-radius:8px;font:inherit;cursor:pointer}
+#list button:hover{background:#ffffff12}
+#list small{color:var(--mut)}
+#pad{left:max(12px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:grid;gap:8px}
+#pad button{width:58px;height:58px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--gold);font-size:1.4rem;cursor:pointer;touch-action:none}
+#help{left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:86vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+#help h2{margin:0 0 6px;font:900 1.4rem Georgia,serif;color:var(--gold)}
+#help ul{margin:6px 0 10px;padding-left:20px}
+#spd{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:.85rem;color:var(--mut)}
+@media(max-width:600px){.tt{display:none}#spd input{width:80px}.b{padding:6px 10px;font-size:.78rem;min-height:36px}#top{left:max(64px,env(safe-area-inset-left,0px));gap:6px}#list{top:auto;bottom:90px}}
+#hud{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:calc(max(10px,env(safe-area-inset-top,0px)) + 56px);z-index:4;display:flex;gap:8px;align-items:flex-start;pointer-events:none;font:600 .78rem/1.35 ui-monospace,Menlo,Consolas,monospace;color:#9fe0ff;text-shadow:0 1px 3px #000}
+#hud .ht{background:rgba(4,10,24,.55);border:1px solid #1d3a5c;border-radius:10px;padding:6px 9px;white-space:nowrap}
+#hud canvas{width:96px;height:96px}
+#cross{position:fixed;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:1px solid rgba(159,224,255,.5);border-radius:50%;z-index:3;pointer-events:none}
+#cross::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;background:#9fe0ff;border-radius:50%}
+#spd .hr{display:flex;gap:6px;align-items:center}#spd input{width:110px;accent-color:#ffd27a}
+@media(max-width:600px){#hud{top:calc(max(10px,env(safe-area-inset-top,0px)) + 132px)}#where{display:none}#hud canvas{width:72px;height:72px}#hud .ht{font-size:.68rem}}
+#where{position:fixed;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top,0px)) + 56px);z-index:4;color:var(--mut);font-size:.85rem;text-shadow:0 1px 4px #000;pointer-events:none;text-align:center;width:calc(100% - 24px)}
+</style>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="3D-космос"></canvas>
+<div class="ui" id="top">
+<span class="tt">Космос 3D</span>
+<button class="b" id="bList">🔭 Объекты</button>
+<button class="b" id="bTour">🚀 Экскурсия</button>
+<button class="b" id="bBack" title="Вернуться туда, где был">↩ Назад</button>
+<button class="b" id="bHome" title="Вернуться к Солнцу">🏠 Домой</button>
+<button class="b on" id="bLab">Имена</button>
+<button class="b on" id="bCon">Созвездия</button>
+<button class="b on" id="bOurs">🌌 Наша Вселенная</button>
+<select class="b" id="mode" aria-label="Режим просмотра"><option value="n">Обычный экран</option><option value="a">3D-очки красно-синие</option><option value="s">Стерео для VR-очков с телефоном</option></select>
+<span id="vrslot"></span>
+<button class="b" id="bHelp">?</button>
+</div>
+<div id="where"></div>
+<div class="ui" id="list"><button id="lx" type="button" aria-label="Закрыть список">×</button><b style="color:var(--gold)">Объекты</b><input id="q" style="margin-top:8px" placeholder="Найти: Андромеда, Сириус, Орион…" aria-label="Поиск"><div id="li"></div></div>
+<div class="ui" id="info"><button class="x" id="ix" aria-label="Закрыть">×</button><h3 id="in"></h3><p class="ty" id="it"></p><p class="pa" id="ip"></p><p id="ixx"></p><a id="ilink" class="b" style="display:none;text-decoration:none;width:max-content" href="#">Открыть раздел →</a></div>
+<div class="ui" id="pad"><button id="fw" aria-label="Вперёд">▲</button><button id="bk" aria-label="Назад">▼</button></div>
+<div id="spd"><div class="hr"><span>Тяга</span><input type="range" id="thr" min="-2" max="6" step="0.1" value="0" aria-label="Тяга"><b id="sv">1</b>×</div><div class="hr"><span>Манёвр</span><input type="range" id="man" min="0.5" max="10" step="0.5" value="4" aria-label="Манёвренность"></div></div>
+<div id="hud"><div class="hc"><canvas id="cmp" width="120" height="120" aria-label="Компас"></canvas></div><div class="ht" id="ht"></div></div>
+<div id="cross"></div>
+<div class="ui" id="help">
+<h2>Iter Stellare — путешествие по космосу</h2>
+<p>Ты в центре Солнечной системы. Вокруг — планеты, ближние звёзды, туманности, скопления и далёкие галактики, каждая в своём настоящем направлении на небе.</p>
+<ul>
+<li><b>Смотреть:</b> тяни мышкой или пальцем.</li>
+<li><b>Лететь:</b> W / S или ▲ ▼, вбок — A / D, вверх-вниз — Q / E, быстрее — Shift или колёсико.</li>
+<li><b>Нажми на объект</b> — подлетишь к нему и узнаешь, что это.</li>
+<li><b>🔭 Объекты</b> — список с поиском, <b>🚀 Экскурсия</b> — облёт сам.</li>
+<li><b>Приборы:</b> слева — расстояние от Солнца, курс (прямое восхождение α и склонение δ, как у астрономов), скорость в долях скорости света; компас: жёлтая стрелка — к Солнцу, зелёная — к цели. Внизу справа — тяга и манёвренность корабля.</li>
+<li><b>🌌 Наша Вселенная</b> — за галактиками, в стороне северного полюса Галактики, сияет наш придуманный мир: от одной нотки — к Галактике Note by Note, Хаосу и монетам.</li>
+<li><b>3D:</b> красно-синие очки, стерео для VR-очков с телефоном, а в VR-шлеме — кнопка «VR».</li>
+</ul>
+<p style="color:var(--mut);font-size:.88rem">Расстояния в космосе огромны: до Андромеды свет летит 2,5 миллиона лет. Чтобы всё поместилось в одно путешествие, расстояния здесь сжаты (чем дальше, тем сильнее), а направления — настоящие. Настоящие числа — в описании каждого объекта.</p>
+<p style="color:var(--gold);font-weight:700;margin:0 0 10px">Космос безграничен — и наши возможности тоже. Шурик летит рядом с тобой ✦</p>
+<button class="b on" id="go" style="font-size:1rem">Полетели ✦</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {VRButton} from 'three/addons/webxr/VRButton.js';
+import {StereoEffect} from 'three/addons/effects/StereoEffect.js';
+import {AnaglyphEffect} from 'three/addons/effects/AnaglyphEffect.js';
+import {PLANETS,OBJ,OURS} from './data.js';
+const $=id=>document.getElementById(id);
+const cv=$("c"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.xr.enabled=true;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,0.01,5000);
+const rig=new THREE.Group();rig.add(cam);scene.add(rig);
+rig.position.set(0,1.2,7);
+const stereo=new StereoEffect(R),anag=new AnaglyphEffect(R);stereo.setSize(innerWidth,innerHeight);anag.setSize(innerWidth,innerHeight);
+const rad=Math.PI/180;
+function dir(ra,dec){return new THREE.Vector3(Math.cos(dec*rad)*Math.cos(ra*rad),Math.sin(dec*rad),-Math.cos(dec*rad)*Math.sin(ra*rad))}
+const D=d=>d<=0?0:13+24*Math.log10(1+d);  // сжатие расстояний
+// текстура свечения
+function glowTex(){const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.18,"rgba(255,255,255,.85)");gr.addColorStop(.45,"rgba(255,255,255,.22)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+function cloudTex(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");for(let i=0;i<70;i++){const x=128+(Math.random()-.5)*150,y=128+(Math.random()-.5)*150,r=20+Math.random()*60,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(255,255,255,.18)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,256,256)}return new THREE.CanvasTexture(c)}
+const GT=glowTex(),CT=cloudTex();
+function sprite(color,size,tex=GT,op=1){const m=new THREE.SpriteMaterial({map:tex,color,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending});const s=new THREE.Sprite(m);s.scale.set(size,size,1);return s}
+function label(text,size=1){const c=document.createElement("canvas"),g=c.getContext("2d");g.font="700 44px system-ui,sans-serif";const w=Math.ceil(g.measureText(text).width)+24;c.width=w;c.height=64;g.font="700 44px system-ui,sans-serif";g.fillStyle="rgba(0,0,0,.45)";g.fillRect(0,6,w,52);g.fillStyle="#ffe6a8";g.textBaseline="middle";g.fillText(text,12,33);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,sizeAttenuation:false}));s.scale.set(0.00055*w*size,0.00055*64*size,1);s.center.set(0.5,-0.4);return s}
+const clickable=[],labels=[];
+let labOn=true;function addLabel(obj,text,size,lim){const l=label(text,size);l.userData.lim=lim||40;obj.add(l);labels.push(l)}
+// Солнце
+const sun=new THREE.Mesh(new THREE.SphereGeometry(0.55,48,32),new THREE.MeshBasicMaterial({color:"#ffd27a"}));scene.add(sun);
+const sg=sprite("#ffb84a",5);sun.add(sg);sun.userData=OBJ[0];clickable.push(sun);addLabel(sun,"Солнце",1,60);
+scene.add(new THREE.PointLight("#fff4e0",3,0,0.6));scene.add(new THREE.AmbientLight("#334",0.6));
+// планеты
+const ecl=new THREE.Group();ecl.rotation.x=-23.44*rad;scene.add(ecl);const pls=[];
+for(const p of PLANETS){const a=1.2+1.9*Math.sqrt(p.au);const orb=new THREE.Mesh(new THREE.RingGeometry(a-0.006,a+0.006,160),new THREE.MeshBasicMaterial({color:"#33406e",side:THREE.DoubleSide,transparent:true,opacity:.6}));orb.rotation.x=Math.PI/2;ecl.add(orb);
+ const m=new THREE.Mesh(new THREE.SphereGeometry(p.r,32,20),new THREE.MeshStandardMaterial({color:p.c,roughness:.8,emissive:p.c,emissiveIntensity:.08}));
+ if(p.ring){const rg=new THREE.Mesh(new THREE.RingGeometry(p.r*1.3,p.r*2.2,64),new THREE.MeshBasicMaterial({color:"#e6d6a8",side:THREE.DoubleSide,transparent:true,opacity:.7}));rg.rotation.x=Math.PI/2.4;m.add(rg)}
+ if(p.id==="zemlya"){const moon=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),new THREE.MeshStandardMaterial({color:"#ccc"}));moon.position.set(.32,0,0);m.add(moon);m.userData.moon=moon}
+ m.userData={...m.userData,...p,x:p.d,p:p.p,t:p.t,kind:"pl",a,ph:Math.random()*6.28};ecl.add(m);pls.push(m);clickable.push(m);addLabel(m,p.n,.8,30)}
+// звёзды и дальние объекты
+const far=[];
+for(const o of OBJ.slice(1)){const pos=dir(o.ra,o.dec).multiplyScalar(D(o.d));const g=new THREE.Group();g.position.copy(pos);
+ if(o.gal&&o.id!=="centr"){const n=o.s>6?2600:1600,geo=new THREE.BufferGeometry(),arr=new Float32Array(n*3),col=new Float32Array(n*3),base=new THREE.Color(o.c);
+  const arms=o.id==="sombrero"||o.id==="sigara"?0:2;for(let i=0;i<n;i++){const r=Math.pow(Math.random(),.6)*o.s;let ang=Math.random()*6.28;if(arms){ang=(i%arms)*Math.PI+r*1.6+(Math.random()-.5)*.6}arr[i*3]=Math.cos(ang)*r;arr[i*3+1]=(Math.random()-.5)*o.s*(arms?.06:.12);arr[i*3+2]=Math.sin(ang)*r*(o.id==="sigara"?.3:1);const k=.6+.4*Math.random()*(1-r/o.s);col[i*3]=base.r*k+.2*(1-r/o.s);col[i*3+1]=base.g*k;col[i*3+2]=base.b*k}
+  geo.setAttribute("position",new THREE.BufferAttribute(arr,3));geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:o.s*.035,vertexColors:true,map:GT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));pts.rotation.set(Math.random()*3,Math.random()*3,0);g.add(pts);g.add(sprite(o.c,o.s*.9,GT,.8))}
+ else if(o.gal){g.add(sprite("#ffcf8a",o.s*2,CT,.9));g.add(sprite("#fff1c0",o.s*.6))}
+ else if(o.neb){for(let i=0;i<5;i++){const s=sprite(o.c,o.s*(1+Math.random()),CT,.9);s.position.set((Math.random()-.5)*o.s*.5,(Math.random()-.5)*o.s*.5,(Math.random()-.5)*o.s*.5);g.add(s)}g.add(sprite("#ffffff",o.s*.25))}
+ else if(o.cl){const n=o.id.startsWith("omega")||o.id==="m13"?600:120;for(let i=0;i<Math.min(n,160);i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(Math.pow(Math.random(),o.id==="pleyady"||o.id==="giady"?.8:2.5)*o.s*.6);const s=sprite(o.c,o.s*.12+Math.random()*o.s*.1);s.position.copy(v);g.add(s)}}
+ else{const core=new THREE.Mesh(new THREE.SphereGeometry(.12*o.s,24,16),new THREE.MeshBasicMaterial({color:o.c}));g.add(core);g.add(sprite(o.c,o.s*2.6))}
+ const hit=new THREE.Mesh(new THREE.SphereGeometry(Math.max(o.s*.9,.6),12,8),new THREE.MeshBasicMaterial({visible:false}));g.add(hit);hit.userData=o;g.userData=o;clickable.push(hit);
+ scene.add(g);far.push(g);addLabel(g,o.n,o.gal?1.05:.85,o.gal?260:(o.neb||o.cl?90:45));labels[labels.length-1].position.y=Math.max(o.s*.5,.4)}
+// наша Вселенная Note by Note
+const oursG=new THREE.Group();scene.add(oursG);{const base=dir(192.86,27.13).multiplyScalar(205);const up=new THREE.Vector3(0,1,0),side=new THREE.Vector3().crossVectors(base,up).normalize(),up2=new THREE.Vector3().crossVectors(side,base).normalize();const TL=new THREE.TextureLoader();
+ for(const o of OURS){const g=new THREE.Group();g.position.copy(base).addScaledVector(side,o.dx).addScaledVector(up2,o.dy);const t=TL.load(o.img);t.colorSpace=THREE.SRGBColorSpace;
+  const pl=new THREE.Mesh(new THREE.CircleGeometry(o.s/2,64),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,transparent:true}));pl.lookAt(new THREE.Vector3(0,0,0).sub(g.position).add(g.position.clone().multiplyScalar(0)));g.add(pl);g.add(sprite("#ffd27a",o.s*1.6,GT,.35));
+  pl.userData={...o,kind:"ours"};g.userData=pl.userData;clickable.push(pl);oursG.add(g);far.push(g);addLabel(g,o.n,1,400);labels[labels.length-1].position.y=o.s*.55}
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(26,.06,8,160),new THREE.MeshBasicMaterial({color:"#ffd27a",transparent:true,opacity:.35}));ring.position.copy(base);ring.lookAt(0,0,0);oursG.add(ring)}
+// небесная сфера: звёзды, Млечный Путь, созвездия
+const SKY=900,skyG=new THREE.Group();scene.add(skyG);const conG=new THREE.Group();skyG.add(conG);
+function galToEq(l,b){const a=192.85948*rad,d=27.12825*rad,lo=122.93192*rad;l*=rad;b*=rad;const sd=Math.sin(b)*Math.sin(d)+Math.cos(b)*Math.cos(d)*Math.cos(lo-l);const dec=Math.asin(sd);const y=Math.cos(b)*Math.sin(lo-l),x=Math.sin(b)*Math.cos(d)-Math.cos(b)*Math.sin(d)*Math.cos(lo-l);return [(Math.atan2(y,x)+a)/rad,dec/rad]}
+{const n=9000,arr=new Float32Array(n*3),col=new Float32Array(n*3);for(let i=0;i<n;i++){let l=Math.random()*360;if(Math.random()<.45)l=(Math.random()-.5)*120;const b=(Math.random()+Math.random()+Math.random()-1.5)*9*(1+Math.abs(Math.cos(l*rad))*.0);const [ra,dec]=galToEq(l,b);const v=dir(ra,dec).multiplyScalar(SKY*1.02);arr.set([v.x,v.y,v.z],i*3);const k=.25+.35*Math.random()*(Math.abs(((l+180)%360)-180)<60?1.5:1);col.set([k*.95,k*.92,k],i*3)}
+ const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(arr,3));geo.setAttribute("color",new THREE.BufferAttribute(col,3));skyG.add(new THREE.Points(geo,new THREE.PointsMaterial({size:5,vertexColors:true,map:GT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:false})))}
+fetch("/nbn-zerkalo/zvyozdnoe-nebo/nebo.json").then(r=>r.json()).then(N=>{
+ const n=N.stars.length,arr=new Float32Array(n*3),col=new Float32Array(n*3),sz=[];
+ const bvc=bv=>bv<0?[.7,.8,1]:bv<.3?[.88,.92,1]:bv<.6?[1,.98,.93]:bv<1?[1,.9,.72]:bv<1.4?[1,.78,.55]:[1,.65,.45];
+ N.stars.forEach((s,i)=>{const v=dir(s[0],s[1]).multiplyScalar(SKY);arr.set([v.x,v.y,v.z],i*3);const k=Math.min(1,Math.max(.25,(6.2-s[2])/5));const c=bvc(s[3]);col.set([c[0]*k,c[1]*k,c[2]*k],i*3)});
+ const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(arr,3));geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+ skyG.add(new THREE.Points(geo,new THREE.PointsMaterial({size:3.2,vertexColors:true,map:GT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:false})));
+ const lp=[];for(const k in N.lines)for(const seg of N.lines[k])for(let i=0;i<seg.length-1;i++){const a=dir(seg[i][0],seg[i][1]).multiplyScalar(SKY*.99),b=dir(seg[i+1][0],seg[i+1][1]).multiplyScalar(SKY*.99);lp.push(a.x,a.y,a.z,b.x,b.y,b.z)}
+ const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(lp,3));conG.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:"#5b78c8",transparent:true,opacity:.55})));
+ for(const c of N.cons){if(c[5]>2)continue;const s=label(c[1].toUpperCase(),c[5]==1?.9:.7);s.material.color.set("#9fb8ff");s.position.copy(dir(c[3],c[4]).multiplyScalar(SKY*.98));conG.add(s)}
+});
+// управление
+let yaw=0,pitch=-0.12,drag=null,speed=1,keys={},fly=null,mode="n",tour=null,tgt=null;const vel=new THREE.Vector3();
+function look(){cam.rotation.set(0,0,0);rig.rotation.set(0,0,0);rig.rotateY(yaw);cam.rotation.x=pitch}
+look();
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,t:performance.now(),m:0}});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;yaw-=dx*.004;pitch=Math.max(-1.5,Math.min(1.5,pitch-dy*.004));look()});
+addEventListener("pointerup",e=>{if(drag&&drag.m<8)pick(e);drag=null});
+addEventListener("keydown",e=>{keys[e.code]=true;if(e.key==="+"||e.key==="=")setSpeed(speed*2);if(e.key==="-")setSpeed(speed/2)});addEventListener("keyup",e=>keys[e.code]=false);
+addEventListener("wheel",e=>{setSpeed(e.deltaY<0?speed*1.4:speed/1.4)},{passive:true});
+function setSpeed(v){speed=Math.max(.25,Math.min(64,v));$("sv").textContent=speed<1?speed.toFixed(2):Math.round(speed);$("thr").value=Math.log2(speed)}
+$("thr").oninput=e=>setSpeed(Math.pow(2,+e.target.value));
+const hold=(id,k)=>{const b=$(id);b.onpointerdown=e=>{e.preventDefault();keys[k]=true};b.onpointerup=b.onpointerleave=()=>keys[k]=false};hold("fw","KeyW");hold("bk","KeyS");
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+function pick(e){if(mode==="s")return;mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(clickable,false);if(h.length)goTo(h[0].object)}
+function worldOf(o){const v=new THREE.Vector3();(o.parent&&o.parent.userData===o.userData?o.parent:o).getWorldPosition(v);return v}
+function goTo(o,quiet){if(typeof pushPos==="function")pushPos();tgt=o;const u=o.userData;const target=worldOf(o);const size=u.kind==="pl"?u.r:(u.s||1);const from=rig.position.clone();const off=from.clone().sub(target).normalize();if(!isFinite(off.x)||off.length()<.5)off.set(0,.2,1);const dest=target.clone().add(off.multiplyScalar(Math.max(size*4,1.2)));fly={from,dest,target,t:0,dur:Math.min(6,1.5+from.distanceTo(dest)*.02),o};show(u);}
+function show(u){$("in").textContent=u.n;$("it").textContent=u.t||"";$("ip").textContent=u.p||"";$("ixx").textContent=u.x||u.d||"";const L=$("ilink");if(u.link){L.href=u.link;L.style.display="inline-block"}else L.style.display="none";$("info").style.display="block";if(innerWidth<600){$("pad").style.display="none";$("spd").style.display="none"}}
+$("ix").onclick=()=>{$("info").style.display="none";$("spd").style.display="";if(mode!=="s")$("pad").style.display="grid"};
+// список
+const ALL=[...pls.map(m=>m),...clickable.filter(c=>c.userData&&(!c.userData.kind||c.userData.kind==="ours")&&c!==sun),sun];
+function fillList(q=""){q=q.toLowerCase();$("li").innerHTML="";ALL.filter(o=>o.userData.n.toLowerCase().includes(q)||(o.userData.t||"").toLowerCase().includes(q)).forEach(o=>{const b=document.createElement("button");b.innerHTML=o.userData.n+" <small>· "+(o.userData.t||"")+"</small>";b.onclick=()=>{goTo(o);$("list").style.display="none"};$("li").appendChild(b)})}
+fillList();$("q").oninput=e=>fillList(e.target.value);
+$("bList").onclick=()=>{const l=$("list");l.style.display=l.style.display==="block"?"none":"block"};
+$("lx").onclick=()=>$("list").style.display="none";
+const hist=[];function pushPos(){hist.push({p:rig.position.clone(),yaw,pitch});if(hist.length>30)hist.shift()}
+function flyToPos(dest,ny,np){fly={from:rig.position.clone(),dest,target:null,t:0,dur:Math.min(5,1.2+rig.position.distanceTo(dest)*.015),o:null,ny,np};vel.set(0,0,0)}
+$("bBack").onclick=()=>{const h=hist.pop();if(!h){$("where").textContent="Ты уже в начале пути";return}flyToPos(h.p,h.yaw,h.pitch);$("info").style.display="none"};
+$("bHome").onclick=()=>{pushPos();tgt=null;flyToPos(new THREE.Vector3(0,1.2,7),0,-0.12);$("info").style.display="none";$("list").style.display="none"};
+$("bLab").onclick=e=>{labOn=e.target.classList.toggle("on")};
+$("bCon").onclick=e=>{conG.visible=e.target.classList.toggle("on")};
+$("bOurs").onclick=e=>{oursG.visible=e.target.classList.toggle("on")};
+$("bHelp").onclick=()=>$("help").style.display="block";$("go").onclick=()=>$("help").style.display="none";
+$("mode").onchange=e=>{mode=e.target.value;resize()};
+const TOUR=["zemlya","saturn","proksima","sirius","pleyady","orion-m42","betelgeyze","krab","centr","bmo","andromeda","vodovorot","galaktika-nbn","haos","zoloto"];
+$("bTour").onclick=e=>{if(tour){tour=null;e.target.classList.remove("on");return}e.target.classList.add("on");tour={i:0,next:0}};
+// VR
+const vb=VRButton.createButton(R);vb.style.position="static";vb.style.padding="8px 13px";vb.style.borderRadius="999px";vb.style.font="700 .88rem system-ui";vb.style.width="auto";vb.style.minHeight="40px";$("vrslot").appendChild(vb);if(!navigator.xr)$("vrslot").style.display="none";else navigator.xr.isSessionSupported("immersive-vr").then(ok=>{if(!ok)$("vrslot").style.display="none"}).catch(()=>$("vrslot").style.display="none");
+const ctrl=R.xr.getController(0);rig.add(ctrl);ctrl.addEventListener("selectstart",()=>keys.KeyW=true);ctrl.addEventListener("selectend",()=>keys.KeyW=false);
+function placeHud(){const b=$("top").getBoundingClientRect().bottom+8;if(innerWidth>600)$("hud").style.top=b+"px";else $("hud").style.top=(b+4)+"px";$("where").style.top=b+"px";$("list").style.top=(innerWidth>600?b:"")+(innerWidth>600?"px":"")}
+function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);stereo.setSize(innerWidth,innerHeight);anag.setSize(innerWidth,innerHeight);$("pad").style.display=mode==="s"?"none":"grid"}
+addEventListener("resize",()=>{resize();placeHud()});resize();setTimeout(placeHud,50);setTimeout(placeHud,1500);
+// приборы
+function realDist(r){if(r<13){const au=Math.max(0,(r-1.2)/1.9)**2;return {au,ly:au/63241}}const ly=Math.pow(10,(r-13)/24)-1;return {au:ly*63241,ly}}
+function fmtD(x){if(x.ly<0.05)return x.au.toFixed(x.au<10?2:1)+" а.е.";if(x.ly<1000)return x.ly.toFixed(x.ly<10?2:0)+" св. лет";if(x.ly<1e6)return Math.round(x.ly/1000)+" тыс. св. лет";return (x.ly/1e6).toFixed(1)+" млн св. лет"}
+function hud(f){const r=rig.position.length(),rd=realDist(r);const dec=Math.asin(Math.max(-1,Math.min(1,f.y)))/rad;let ra=Math.atan2(-f.z,f.x)/rad;ra=(ra+360)%360;
+ const v=vel.length(),r2=realDist(r+v),dly=Math.max(0,r2.ly-rd.ly);const dau=Math.max(0,r2.au-rd.au),kms=dau*149597870,c=kms/299792;let spd;if(c<1)spd=Math.round(kms).toLocaleString("ru")+" км/с";else spd=(c<1000?c.toFixed(c<10?1:0):Math.round(c).toLocaleString("ru"))+" × скорости света";
+ let tg="";if(tgt){const tp=worldOf(tgt);const dd=tp.distanceTo(rig.position);const tr=realDist(tp.length()),me=rd;const real={ly:Math.abs(tr.ly-me.ly),au:Math.abs(tr.au-me.au)};tg="\nЦель: "+tgt.userData.n+"\nДо цели ≈ "+fmtD(dd<1?{ly:0,au:dd}:real);}
+ const h=Math.round(ra/15*100)/100,hh=Math.floor(h),mm=Math.round((h-hh)*60);
+ $("ht").innerText="От Солнца: "+fmtD(rd)+"\nКурс: α "+hh+"ч "+mm+"м · δ "+(dec>=0?"+":"")+dec.toFixed(1)+"°\nСкорость: "+(v<0.001?"0":spd)+tg;
+ const g=$("cmp").getContext("2d");g.clearRect(0,0,120,120);g.strokeStyle="#2c5a86";g.lineWidth=2;g.beginPath();g.arc(60,60,52,0,7);g.stroke();
+ g.save();g.translate(60,60);g.rotate(-ra*rad);g.fillStyle="#9fe0ff";g.font="700 12px system-ui";g.textAlign="center";[["0ч",0],["6ч",90],["12ч",180],["18ч",270]].forEach(([t,a])=>{g.save();g.rotate(a*rad);g.fillText(t,0,-38);g.restore()});g.restore();
+ g.fillStyle="#ffd27a";g.beginPath();g.moveTo(60,10);g.lineTo(54,24);g.lineTo(66,24);g.fill();
+ const arrow=(wp,col)=>{const p=wp.clone().project(cam);let ang=Math.atan2(p.x,p.y);if(p.z>1)ang+=Math.PI;g.save();g.translate(60,60);g.rotate(ang);g.fillStyle=col;g.beginPath();g.moveTo(0,-30);g.lineTo(-6,-16);g.lineTo(6,-16);g.fill();g.restore()};
+ arrow(new THREE.Vector3(0,0,0),"#ffb84a");if(tgt)arrow(worldOf(tgt),"#7fffb0");
+ g.fillStyle="#9fe0ff";g.font="600 10px system-ui";g.textAlign="center";g.fillText("☀ "+(tgt?"· ◆ цель":""),60,64)}
+// где мы
+function where(){const p=rig.position.length();let t="";if(p<9)t="Солнечная система";else{let best=null,bd=1e9;for(const g of far){const d=g.position.distanceTo(rig.position);if(d<bd){bd=d;best=g}}t=bd<12?"Рядом: "+best.userData.n:"Межзвёздное пространство"}$("where").textContent=t}
+const clock=new THREE.Clock(),fwd=new THREE.Vector3(),tmp=new THREE.Vector3();let simT=0,wt=0,hudT=0;
+R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);simT+=dt;
+ for(const m of pls){const ang=m.userData.ph+simT/(m.userData.yr*18)*6.283;m.position.set(Math.cos(ang)*m.userData.a,0,-Math.sin(ang)*m.userData.a);m.rotation.y+=dt*.5;if(m.userData.moon){const a2=simT*2;m.userData.moon.position.set(Math.cos(a2)*.32,0,Math.sin(a2)*.32)}}
+ for(const g of far){if(g.children[0]&&g.children[0].isPoints)g.children[0].rotation.y+=dt*.02}
+ sun.rotation.y+=dt*.05;
+ if(fly){fly.t+=dt/fly.dur;const k=fly.t>=1?1:(1-Math.cos(Math.PI*fly.t))/2;rig.position.lerpVectors(fly.from,fly.dest,k);
+  if(fly.target&&R.xr.isPresenting===false){tmp.copy(fly.target).sub(rig.position);const ty=Math.atan2(-tmp.x,-tmp.z),tp=Math.atan2(tmp.y,Math.hypot(tmp.x,tmp.z));let dy=((ty-yaw)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;yaw+=Math.max(-.06,Math.min(.06,dy));pitch+=(tp-pitch)*.08;look()}
+  if(!fly.target&&fly.ny!==undefined){yaw+=(fly.ny-yaw)*.1;pitch+=(fly.np-pitch)*.1;look()}
+  if(fly.t>=1){fly=null}}
+ if(tour&&!fly&&simT>tour.next){const id=TOUR[tour.i%TOUR.length];const o=ALL.find(x=>x.userData.id===id);if(o)goTo(o);tour.i++;tour.next=simT+9}
+ const sp=speed*(keys.ShiftLeft||keys.ShiftRight?4:1)*(1+rig.position.length()*.03)*2;
+ const xrCam=R.xr.isPresenting?R.xr.getCamera():cam;xrCam.getWorldDirection(fwd);
+ tmp.crossVectors(fwd,cam.up).normalize();const want=new THREE.Vector3();
+ if(keys.KeyW||keys.ArrowUp)want.addScaledVector(fwd,sp);if(keys.KeyS||keys.ArrowDown)want.addScaledVector(fwd,-sp);
+ if(keys.KeyD||keys.ArrowRight)want.addScaledVector(tmp,sp);if(keys.KeyA||keys.ArrowLeft)want.addScaledVector(tmp,-sp);
+ if(keys.KeyE)want.y+=sp;if(keys.KeyQ)want.y-=sp;
+ if(want.lengthSq()>0)fly=null;
+ const man=+$("man").value;vel.lerp(want,Math.min(1,dt*man));if(!fly)rig.position.addScaledVector(vel,dt);else vel.set(0,0,0);
+ hudT+=dt;if(hudT>.15){hudT=0;hud(fwd)}
+ skyG.position.copy(rig.position);
+ wt+=dt;if(wt>.5){wt=0;where()}
+ for(const l of labels){l.getWorldPosition(tmp);l.visible=labOn&&tmp.distanceTo(rig.position)<l.userData.lim}
+ if(R.xr.isPresenting||mode==="n")R.render(scene,cam);else if(mode==="a")anag.render(scene,cam);else stereo.render(scene,cam);
+});
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

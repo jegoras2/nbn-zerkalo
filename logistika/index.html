@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная логистики — Studio Factura</title>
+<meta name="description" content="Логистика простыми словами: виды перевозок, Инкотермс, CMR и TIR, таможня, как заказать перевозку и не ошибиться, дальние рейсы из Европы в Казахстан и Азербайджан — истории Жоры и мастер Лина.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#101418;--panel:#1a2128;--panel2:#242e38;--ink:#eef3f7;--muted:#a9b7c4;--line:#37465a;--acc:#ff9f43;--gold:#ffd166;--green:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2e4a63,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.myth{border-left:4px solid var(--gold);padding-left:12px}
+.note{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+a{color:var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--panel2);color:var(--acc)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;background:var(--panel2);border-radius:14px;padding:10px 12px 10px 48px;position:relative}.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#06122a;font-weight:800;display:grid;place-items:center;font-size:14px}
+.ladder{display:grid;gap:10px;list-style:none;padding:0}
+.ladder li{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;align-items:start}
+.ladder .k{font:800 1.25rem "Rubik",sans-serif;color:var(--gold)}
+.ladder .k small{display:block;font:700 12px "Nunito",sans-serif;color:var(--muted);letter-spacing:.02em}
+.ladder p{margin:0}
+@media (max-width:520px){.ladder li{grid-template-columns:minmax(0,1fr)}}
+.planes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.plane{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.plane span{font-size:15px;color:var(--muted)}.plane b{font:800 1.05rem "Rubik",sans-serif}
+.plane .tag{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.plane .num{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hero-sky{font-size:clamp(2.2rem,9vw,3.4rem);text-align:center;margin:0;letter-spacing:.2em}
+
+.ph{display:inline-block;background:#3a2a00;color:var(--gold);border:1px dashed var(--gold);border-radius:8px;padding:0 6px;font-size:14px;font-weight:800}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line)}.zimg{float:right;width:min(42%,260px);margin:0 0 12px 16px;border-radius:14px;border:1px solid var(--line)}.photo{background:var(--panel2);border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.time{list-style:none;padding:0;display:grid;gap:8px}
+.time li{background:var(--panel2);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}
+.time b.y{font:800 1.1rem "Rubik",sans-serif;color:var(--gold)}
+
+.stance{background:linear-gradient(135deg,#123d2a,#0c1d3d);border:2px solid var(--green);border-radius:22px;padding:20px}.stance h2{color:var(--green)}
+.warn{border-left:4px solid #ff8a7a;padding-left:12px}
+a.plane{text-decoration:none;color:inherit;display:block}a.plane:hover{outline:2px solid currentColor}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a> · <a href="/business-etiquette/">💼 Деловой этикет</a> · <a href="/countries/">🧭 Страны и континенты</a></nav>
+<p class="hero-sky" aria-hidden="true">🚚🌍📦</p>
+<h1>Вселенная логистики</h1>
+<p class="lead">Как груз из Италии или Швейцарии попадает в Астану или Баку. Виды перевозок, главные документы и правила, как заказать перевозку и не ошибиться — простыми словами и из жизни.</p>
+<div class="tabs"><a href="#programmy">📱 Программы</a><a href="#zhora">История Жоры</a><a href="#chto">Что такое логистика</a><a href="#vidy">Виды перевозок</a><a href="#kto">Кто есть кто</a><a href="#incoterms">Инкотермс</a><a href="#dokumenty">CMR, TIR, таможня</a><a href="#sovety">Как заказать перевозку</a><a href="#master">Мастер Лина</a><a href="#istochniki">Источники</a></div>
+
+<section class="card" id="zhora">
+<h2>🚛 История Жоры</h2>
+<img src="/nbn-zerkalo/img/truckers/druzya-dorogi.webp" alt="Красный тягач, синий грузовик и жёлтая машинка с добрыми глазами на закатной дороге" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block;margin:0 0 12px">
+<p>Когда Жора впервые пришёл в логистику, он даже не понимал, что означает это слово. Так что если вы сейчас тоже не понимаете — не страшно: этой вселенной учатся, и всё начинается с простых вопросов.</p>
+<p>Жора дважды работал в логистике — и честно говорит, что больше туда не вернётся: это очень сложная вселенная, которая требует особых навыков, железных нервов и умения держать в голове сразу десятки машин, грузов и сроков.</p>
+<p>Компания возила грузы из Европы — из Италии, Швейцарии и других стран — в Казахстан и Азербайджан. Одно время шли материалы для большого строительства в Астане. Контракты с заказчиками были подписаны, а самым главным и самым трудным было <b>найти свободный транспорт</b>: машину, которая готова идти тысячи километров, через несколько границ, вовремя и без потерь.</p>
+<p>Дальние рейсы приносили посреднику в разы больше, чем перевозки внутри Европы, — но и ответственность была совсем другая. А душой и мозгом этих перевозок была Лина — ведущий менеджер, которую Жора называет «богиней логистики» (о ней — ниже).</p>
+<p class="note"><span class="ph">[Жора дополнит]</span> случаи на границе, как искали машины, самые трудные рейсы.</p>
+</section>
+
+<section class="card" id="programmy">
+<h2>📱 Программы вселенной — у каждого вида перевозки своя</h2>
+<p>Сайт один, а приложения разные: у автоперевозок, моря, авиа, железной дороги и мультимодальных перевозок свои этапы, документы и проблемы, поэтому в кучу их не смешиваем. В каждом — заказы без цены, предложения перевозчиков, выбор по цене и рейтингу, очередь на случай отказа, фото груза и документов, кнопки проблем и перевод сообщений на язык каждого.</p>
+<div class="planes">
+<a class="plane" href="/logistics/app/" style="display:grid;gap:4px;align-content:start"><img src="/nbn-zerkalo/img/logos/logistika-avto.webp" alt="" width="72" height="72" style="width:72px;height:72px;object-fit:cover;border-radius:16px"><b>🚚 Автоперевозки</b><span>Выезжаю → склад → загрузка → таможня → выгрузка. GPS машины на карте.</span></a>
+<a class="plane" href="/logistics/more/" style="display:grid;gap:4px;align-content:start"><img src="/nbn-zerkalo/img/logos/logistika-more.webp" alt="" width="72" height="72" style="width:72px;height:72px;object-fit:cover;border-radius:16px"><b>🚢 Морские перевозки</b><span>Контейнер → терминал порта → судно → перевалка → порт назначения → таможня. Коносамент, VGM, демередж.</span></a>
+<a class="plane" href="/logistics/avia/" style="display:grid;gap:4px;align-content:start"><img src="/nbn-zerkalo/img/logos/logistika-avia.webp" alt="" width="72" height="72" style="width:72px;height:72px;object-fit:cover;border-radius:16px"><b>✈️ Авиаперевозки</b><span>Склад аэропорта → досмотр → рейс → прилёт → таможня. AWB, опасные грузы, снятие с рейса.</span></a>
+<a class="plane" href="/logistics/zhd/" style="display:grid;gap:4px;align-content:start"><b>🚂 Железнодорожные перевозки</b><span>Подача вагона → загрузка → станция → граница и смена колеи 1435/1520 → станция назначения. ЦИМ/СМГС.</span></a>
+<a class="plane" href="/logistics/multi/" style="display:grid;gap:4px;align-content:start"><img src="/nbn-zerkalo/img/logos/logistika-multi.webp" alt="" width="72" height="72" style="width:72px;height:72px;object-fit:cover;border-radius:16px"><b>🔀 Мультимодальные перевозки</b><span>Один груз — несколько видов транспорта: например, фура до порта → судно → поезд. Отдельное приложение собирает все плечи вместе, а каждое плечо ведётся в программе своего транспорта.</span></a>
+</div>
+</section>
+
+<section class="card" id="chto">
+<h2>📦 Что такое логистика</h2>
+<p>Логистика — это искусство доставить <b>нужный груз в нужное место, вовремя, целым и за разумные деньги</b>. Перевезти — только часть дела. Нужно подобрать транспорт, оформить документы, пройти таможню, застраховать груз, рассчитать маршрут и время, а если что-то пошло не так — быстро найти выход.</p>
+</section>
+
+<section class="card" id="vidy">
+<h2>🛣 Виды перевозок</h2>
+<div class="planes">
+<div class="plane"><b>🚚 Автоперевозки</b><span>Самые гибкие: от двери до двери. FTL — целая машина под один груз, LTL (сборный груз) — груз делит машину с другими. Тент — около 13,6 м и до 20–24 тонн.</span></div>
+<div class="plane"><b>🚆 Железная дорога</b><span>Дешевле на большие расстояния и тяжёлые грузы. В страны СНГ — своя ширина колеи (1520 мм), на границе с Европой вагоны перегружают или меняют тележки.</span></div>
+<div class="plane"><b>🚢 Море</b><span>Самый дешёвый способ для больших объёмов, но медленный. Контейнеры 20 и 40 футов. Перевозки через Каспий связывают Азербайджан и Казахстан.</span></div>
+<div class="plane"><b>✈️ Авиа</b><span>Быстро и дорого — для срочного, ценного и лёгкого.</span></div>
+<div class="plane"><b>🔀 Мультимодальные</b><span>Несколько видов транспорта под одним договором. Пример — «Средний коридор»: Европа — Турция или Чёрное море — Грузия — Азербайджан — паром через Каспий — Казахстан.</span></div>
+</div>
+</section>
+
+<section class="card" id="kto">
+<h2>👥 Кто есть кто</h2>
+<ul>
+<li><b>Грузоотправитель и грузополучатель</b> — кто отправляет и кто получает.</li>
+<li><b>Перевозчик</b> — тот, у кого машины, вагоны, суда.</li>
+<li><b>Экспедитор</b> — организует перевозку целиком: ищет транспорт, оформляет документы, следит за грузом, отвечает перед клиентом. Именно этим занимались Жора и Лина.</li>
+<li><b>Таможенный брокер</b> — оформляет груз на таможне.</li>
+<li><b>Биржи грузов</b> — интернет-площадки, где перевозчики ищут грузы, а экспедиторы — свободные машины.</li>
+</ul>
+</section>
+
+<section class="card" id="incoterms">
+<h2>📜 Инкотермс — кто за что платит</h2>
+<p>Инкотермс — международные правила Международной торговой палаты (ICC). Три буквы в договоре сразу говорят, кто платит за перевозку, кто делает таможню и в какой момент риск переходит от продавца к покупателю. Сейчас действует редакция <b>Инкотермс 2020</b>.</p>
+<div class="tw"><table><tr><th>Термин</th><th>Название</th><th>Что значит</th></tr><tr><td><b>EXW</b></td><td>Франко-завод</td><td>Покупатель забирает товар у продавца на складе и отвечает за всё остальное.</td></tr><tr><td><b>FCA</b></td><td>Франко-перевозчик</td><td>Продавец передаёт товар перевозчику покупателя, обычно уже с экспортной таможней.</td></tr><tr><td><b>CPT / CIP</b></td><td>Перевозка (и страхование) оплачены до…</td><td>Продавец платит за перевозку до места назначения; риск переходит раньше — при передаче первому перевозчику. В CIP продавец ещё и страхует груз.</td></tr><tr><td><b>DAP</b></td><td>Поставка в месте назначения</td><td>Продавец довозит до указанного места, разгрузка и импортная таможня — на покупателе.</td></tr><tr><td><b>DPU</b></td><td>Поставка с разгрузкой</td><td>Как DAP, но продавец ещё и разгружает.</td></tr><tr><td><b>DDP</b></td><td>С оплатой пошлин</td><td>Продавец берёт на себя всё, включая импортную таможню и пошлины. Самый удобный для покупателя.</td></tr><tr><td><b>FAS / FOB / CFR / CIF</b></td><td>Только море</td><td>Термины для морских и речных перевозок: вдоль борта, на борту, стоимость и фрахт, плюс страхование.</td></tr></table></div>
+</section>
+
+<section class="card" id="dokumenty">
+<h2>🧾 CMR, TIR и таможня</h2>
+<ul>
+<li><b>CMR</b> — международная автомобильная накладная по Конвенции ООН 1956 года. Обычно в трёх экземплярах: отправителю, перевозчику и получателю. Подтверждает договор перевозки и определяет ответственность перевозчика.</li>
+<li><b>TIR (книжка МДП)</b> — позволяет везти груз через несколько стран под таможенной пломбой без досмотра на каждой границе. Действует по Конвенции МДП 1975 года, выдаёт Международный союз автомобильного транспорта (IRU).</li>
+<li><b>Транзит ЕС (NCTS)</b> — электронный транзит по территории Евросоюза.</li>
+<li><b>EORI</b> — номер, без которого компания не может работать с таможней ЕС.</li>
+<li><b>Счёт-фактура (инвойс), упаковочный лист, сертификат происхождения</b> — основные документы на груз.</li>
+<li><b>Страхование груза</b> — ответственность перевозчика по CMR ограничена, поэтому ценные грузы страхуют отдельно.</li>
+</ul>
+</section>
+
+<section class="card" id="sovety">
+<h2>✅ Как заказать перевозку и не ошибиться</h2>
+<ol class="steps">
+<li>Опишите груз точно: вес, размеры, количество мест, можно ли штабелировать, нужен ли температурный режим, опасный ли груз.</li>
+<li>Договоритесь об Инкотермс с продавцом — тогда сразу ясно, кто платит и отвечает.</li>
+<li>Проверьте перевозчика или экспедитора: регистрацию, отзывы, страховку ответственности.</li>
+<li>Всё — письменно: заявка с маршрутом, датами, ценой, условиями оплаты и простоя.</li>
+<li>Заранее подготовьте документы и узнайте таможенные правила страны назначения.</li>
+<li>Застрахуйте ценный груз.</li>
+<li>При получении проверьте груз до подписи CMR. Повреждения — сразу записать в накладную.</li>
+</ol>
+</section>
+
+<section class="card" id="master">
+<h2>👩‍💼 Мастер вселенной — Лина</h2>
+<div class="photo">📷 фото и фигурка — скоро</div>
+<p>Лина много лет была ведущим менеджером международной логистической компании и вела перевозки из Европы в Казахстан и Азербайджан. Жора называет её «богиней логистики»: она знает, как найти свободную машину, провести груз через несколько границ и довезти его вовремя.</p>
+<p class="note">Страница мастера появится с согласия Лины. Связаться — через <a href="/contacts/">контакты студии</a>.</p>
+</section>
+
+<section class="card" id="istochniki">
+<h2>📚 Источники</h2>
+<ul class="note">
+<li><a href="https://iccwbo.org/business-solutions/incoterms-rules/">ICC — Incoterms 2020</a></li>
+<li><a href="https://unece.org/transport/road-transport/cmr">ЕЭК ООН — Конвенция CMR</a></li>
+<li><a href="https://www.iru.org/what-we-do/facilitating-trade-and-transit/tir">IRU — система TIR</a></li>
+<li><a href="https://taxation-customs.ec.europa.eu/customs-4/customs-procedures-import-and-export/customs-procedures/economic-operators-registration-and-identification-number-eori_en">Европейская комиссия — номер EORI</a></li>
+<li><a href="https://www.worldbank.org/en/region/eca/publication/middle-trade-and-transport-corridor">Всемирный банк — Средний транспортный коридор</a></li>
+</ul>
+<p class="note">Страница познавательная. Таможенные правила и требования к документам меняются — проверяйте их перед перевозкой.</p>
+</section>
+</main>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script></body>
+</html>

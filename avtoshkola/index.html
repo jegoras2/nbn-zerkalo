@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Автошкола Николы — Studio Factura</title>
+<meta name="description" content="Инструктор Никола (электромобиль с живыми глазами и бровями-дворниками) ведёт ученика через всё, что надо сделать перед поездкой, и отвечает на вопросы: как повернуть на перекрёстке и почему.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07090f;--panel:#121722;--ink:#eef3fb;--muted:#a7b3c6;--line:#263044;--lime:#c6f432;--gold:#ffc83d;--red:#ff5a4f;--blue:#3d8bff;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#12263a,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left)) 80px;display:grid;gap:18px}
+.top a{color:var(--lime);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;font:800 clamp(1.9rem,6.5vw,3rem)/1.05 Rubik,sans-serif;background:linear-gradient(90deg,var(--lime),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.lead{text-align:center;color:var(--muted);margin:0 auto;max-width:62ch}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px;display:grid;gap:12px;min-width:0}
+.panel>h2{margin:0;font:800 1.3rem Rubik}
+button{border:2px solid #c6f43255;background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font:800 15px Nunito,system-ui,sans-serif;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--lime);color:#121a02;border-color:var(--lime)}
+.go{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+/* Никола */
+.nik{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:center}
+@media(max-width:720px){.nik{grid-template-columns:1fr}}
+.car{position:relative;width:100%;aspect-ratio:958/560;animation:bob 4s ease-in-out infinite}
+.car.talk{animation:talk .5s ease-in-out infinite}
+.car img{border-radius:14px;position:absolute;inset:0;width:100%;height:100%;display:block}
+.car .br{position:absolute;height:auto;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
+.br.l{left:32.57%;top:10.18%;width:10.75%}.br.r{left:43.32%;top:10.18%;width:10.75%}
+.car.up .br.l{transform:translateY(-22%) rotate(-9deg)}.car.up .br.r{transform:translateY(-22%) rotate(9deg)}
+.car.frown .br.l{transform:translateY(8%) rotate(10deg)}.car.frown .br.r{transform:translateY(8%) rotate(-10deg)}
+.lid{position:absolute;background:radial-gradient(ellipse at 50% 100%,#8fb0c4,#6f93ab);border-radius:50%;transform:scaleY(0);transform-origin:50% 0;pointer-events:none}
+.lid.l{left:29.7%;top:19.6%;width:9.1%;height:12.4%}
+.lid.r{left:41.8%;top:19.6%;width:11.2%;height:12.4%}
+.car.blink .lid{animation:blink .22s ease-in-out}
+@keyframes blink{0%{transform:scaleY(0)}45%{transform:scaleY(1.06)}100%{transform:scaleY(0)}}
+@keyframes bob{50%{transform:translateY(-2%)}}
+@keyframes talk{50%{transform:translateY(-1.5%) rotate(-.6deg)}}
+@media(prefers-reduced-motion:reduce){.car,.car.talk{animation:none}.car .br{transition:none}}
+.pick{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:16px;padding:6px;min-width:96px;font-size:13px;border-color:var(--line)}
+.pick button img{width:84px;height:56px;object-fit:cover;border-radius:10px;display:block}
+.pick button[disabled]{opacity:.45;cursor:default}
+.car img.alt{object-fit:contain;background:#0b1019}
+.car.still .br,.car.still .lid,.car.still>img:first-child{display:none}
+.say{background:#ffffff0a;border:2px solid var(--lime);border-radius:20px;padding:14px 16px;position:relative;min-height:9em;display:grid;gap:8px;align-content:start}
+.say .n{font:800 .9rem Rubik;color:var(--lime);letter-spacing:.04em;text-transform:uppercase}
+.say h3{margin:0;font:800 1.25rem/1.25 Rubik}
+.say p{margin:0}
+.say ul{margin:0;padding-left:20px}.say li{margin:2px 0}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ffffff22;cursor:pointer;border:0;display:block}
+.dots i.on{background:var(--gold)}.dots i.done{background:var(--lime)}
+.bar{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--gold));width:0;transition:width .3s}
+/* список */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#ffffff06;cursor:pointer}
+.item input{width:22px;height:22px;margin-top:3px;accent-color:#c6f432;flex:none}
+.item b{display:block}.item span{font-size:15px;color:var(--muted)}
+/* вопрос */
+.who{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font-size:14px;min-height:38px;padding:6px 12px;border-color:var(--line)}
+textarea{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--line);background:#0b1019;color:var(--ink);padding:10px 12px;font:600 16px Nunito,system-ui,sans-serif;resize:vertical}
+textarea:focus{outline:none;border-color:var(--lime)}
+.ans{white-space:pre-wrap;background:#c6f4320d;border-left:4px solid var(--lime);border-radius:0 14px 14px 0;padding:12px 14px}
+small.note{color:var(--muted);font-size:13.5px;display:block;text-align:center}
+.lead2{margin:0;color:var(--muted)}#ruki h3{margin:6px 0 0;font:800 1.05rem Rubik}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}#ruki figure,#krash figure{margin:0;display:grid;gap:6px;background:#0d111a;border:1px solid var(--line);border-radius:14px;padding:8px;min-width:0}#ruki figure img,#krash figure img{width:100%;height:auto;border-radius:10px;cursor:zoom-in;display:block}#ruki figcaption,#krash figcaption{display:grid;gap:2px;font-size:15px}#ruki figcaption span,#krash figcaption span{color:var(--muted)}#zb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:99;padding:16px;cursor:zoom-out}#zb img{max-width:100%;max-height:100%;border-radius:10px}
+</style><script src="/nbn-zerkalo/sf-speak.js?v=1"></script></head><body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/pdd/">🚦 Вселенная ПДД</a><a href="/nbn-zerkalo/znaki/">🚸 Знаки Европы</a><a href="/nbn-zerkalo/za-rulem/">🚗 За рулём за границей</a></nav>
+<h1>🚗 Автошкола Николы</h1>
+<p class="lead">Никола — электромобиль-инструктор. Он ведёт по всему, что надо сделать до того, как повернуть ключ, а потом отвечает на любой вопрос: «как тут повернуть?», «что мне делать в этой ситуации?» — и объясняет, почему именно так.</p>
+
+<section class="panel">
+<h2 id="h2i">🧭 Перед поездкой — с инструктором</h2>
+<div class="pick" id="pick" role="group" aria-label="Выбери инструктора"></div>
+<div class="nik">
+<div class="car" id="car">
+<img src="/nbn-zerkalo/img/pdd/nikola-base.webp" alt="Никола — белый электромобиль с живыми глазами" width="958" height="560">
+<img class="alt" id="alt" src="" alt="" hidden width="958" height="560"><i class="lid l"></i><i class="lid r"></i>
+<img class="br l" src="/nbn-zerkalo/img/pdd/nikola-brow-l.webp" alt="">
+<img class="br r" src="/nbn-zerkalo/img/pdd/nikola-brow-r.webp" alt="">
+</div>
+<div>
+<div class="say" id="say" aria-live="polite"></div>
+<div id="vpick" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button id="prev">← Назад</button><button id="speak">🔊 Послушать</button><button class="go" id="next">Дальше →</button></div>
+</div></div>
+<div class="bar"><b id="bar"></b></div>
+<div class="dots" id="dots"></div>
+</section>
+
+<section class="panel" id="ruki">
+<h2>🖐 Руки на руле: обе сверху</h2>
+<p class="lead2">Многие держат руль одной рукой, пальцем или снизу: так удобнее, пока едешь прямо. Но руль нужен в тот момент, когда что-то случилось. Вот почему обе руки лучше держать сверху.</p>
+<h3>✅ Как правильно</h3><div class="gr"><figure><img src="/nbn-zerkalo/img/ruki/verno-spokoyno.webp" alt="Обе руки сверху" loading="lazy"><figcaption><b>Обе руки сверху</b><span>Спокойно, плечи расслаблены, взгляд далеко вперёд.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/ruki/verno-sverhu.webp" alt="Положение рук" loading="lazy"><figcaption><b>Положение рук</b><span>Обе руки на верхней половине обода, примерно «без десяти два» или «без пятнадцати три»; большие пальцы лежат на ободе снаружи.</span></figcaption></figure></div><h3>⚠️ Как не надо</h3><div class="gr"><figure><img src="/nbn-zerkalo/img/ruki/odna-ruka.webp" alt="Одна рука и локоть в окне" loading="lazy"><figcaption><b>Одна рука и локоть в окне</b><span>Для резкого манёвра второй руки на руле нет.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/ruki/telefon.webp" alt="Телефон в руке" loading="lazy"><figcaption><b>Телефон в руке</b><span>Одна рука держит руль, другая телефон: взгляд на экране, а не на дороге.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/ruki/snizu.webp" alt="Руки снизу" loading="lazy"><figcaption><b>Руки снизу</b><span>Усталая поза: руки внизу руля хуже держат его, когда нужно быстро повернуть.</span></figcaption></figure></div><h3>🧠 Почему сверху лучше</h3><div class="gr"><figure><img src="/nbn-zerkalo/img/ruki/podushka.webp" alt="Подушка безопасности" loading="lazy"><figcaption><b>Подушка безопасности</b><span>Когда руки сверху, раскрывающаяся подушка отбрасывает их в стороны. Когда руки снизу или внутри обода, они могут полететь к лицу.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/ruki/manevr.webp" alt="Резкий манёвр" loading="lazy"><figcaption><b>Резкий манёвр</b><span>Обе руки сверху: руль можно быстро и точно повернуть в нужную сторону.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/ruki/yama.webp" alt="Яма на дороге" loading="lazy"><figcaption><b>Яма на дороге</b><span>Руль дёргается, и двумя руками его легче удержать, чтобы машина осталась на своей линии.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/ruki/reakciya.webp" alt="Реакция за долю секунды" loading="lazy"><figcaption><b>Реакция за долю секунды</b><span>Слева водитель уже поворачивает, справа не успевает: так выглядит разница в секунду.</span></figcaption></figure></div>
+<p class="lead2">Совет Николы: руки на руле, взгляд далеко вперёд, телефон убран.</p>
+</section>
+<section class="panel" id="distance">
+<h2>📏 Дистанция: сколько метров держать</h2>
+<p>Случай из жизни. Друг ехал со скоростью около 60 км/ч, а перед пешеходным переходом впереди резко остановился автомобиль. Друг успел среагировать и затормозить, но до машины было метров 10. Удар вышел несильным, но бампер и капот помялись. Дело не в плохом вожде: на 10 метрах при 60 км/ч остановиться невозможно.</p>
+<p style="margin-top:10px">За одну секунду, пока водитель только увидел опасность и нажимает на тормоз, машина на 60 км/ч проезжает около 17 метров. Это больше, чем была дистанция. Поэтому дистанция считается не метрами «на глаз», а временем.</p>
+<div style="margin:12px 0;border:2px solid var(--lime);border-radius:16px;padding:12px 14px;background:#ffffff0a"><b>Правило двух секунд.</b> Выбери ориентир на дороге (столб, знак). Когда машина впереди его проехала, начни считать «двадцать один, двадцать два». Если ты проехал ориентир раньше, чем сосчитал до двух, дистанция мала. В дождь, ночью, зимой и на скользкой дороге считай до четырёх.</div>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:520px"><thead><tr style="color:var(--gold);text-align:left"><th style="padding:8px">Скорость, км/ч</th><th>Путь за секунду реакции</th><th>Остановка, сухо</th><th>Остановка, мокро</th><th>2 секунды</th></tr></thead><tbody><tr><td><b>30</b></td><td>8 м</td><td>13 м</td><td>17 м</td><td><b>17 м</b></td></tr><tr><td><b>50</b></td><td>14 м</td><td>28 м</td><td>38 м</td><td><b>28 м</b></td></tr><tr><td><b>60</b></td><td>17 м</td><td>37 м</td><td>52 м</td><td><b>33 м</b></td></tr><tr><td><b>90</b></td><td>25 м</td><td>70 м</td><td>103 м</td><td><b>50 м</b></td></tr><tr><td><b>110</b></td><td>31 м</td><td>98 м</td><td>148 м</td><td><b>61 м</b></td></tr></tbody></table></div>
+<p style="margin-top:10px;color:var(--muted);font-size:.9rem">Цифры для обычного автомобиля, ориентировочные: реакция 1 секунда, сухой асфальт, исправные шины и тормоза. На льду путь торможения вырастает в несколько раз. Это учебная памятка, а не замена правил дорожного движения и курсов вождения.</p>
+<div style="margin:12px 0;border:2px solid var(--gold);border-radius:16px;padding:12px 14px;background:#ffffff0a"><b>🏎 Если впереди спортивная машина.</b> Обычный автомобиль тормозит с замедлением около 7 м/с², а спорткар с хорошими тормозами и шинами около 10 м/с² и больше, то есть останавливается «как вкопанный». Он встаёт в 1,5 раза короче, чем ты. Пример на 60 км/ч, сухо: спорткар останавливается примерно за 14 метров, твоя машина за 20, плюс 17 метров ты проезжаешь, пока реагируешь. Значит, дистанция должна быть не меньше 23 метров, и это без запаса. На мокрой дороге разница ещё заметнее. Поэтому за спорткаром, мощным автомобилем или машиной, которая резко тормозит, держи <b>три секунды</b>, а не две.</div>
+<div style="margin:12px 0;border:2px solid var(--red);border-radius:16px;padding:12px 14px;background:#ffffff0a"><b>🚛 Фура впереди и фура сзади.</b> Спереди фура опасна другим: у неё высокий прицеп, который закрывает дорогу, и ты не видишь, что происходит дальше. Если фура резко затормозит, а ты рядом, легковая машина может въехать под прицеп. Для этого удара у легковушки нет защиты, и шансов почти нет. Поэтому за фурой держи <b>три-четыре секунды</b> и старайся ехать так, чтобы видеть дорогу сбоку. Сзади фура тормозит дольше легковой машины: у большинства тяжёлых грузовиков пневматические тормоза, реакция у них медленнее, а масса огромная. Не перестраивайся перед фурой впритык и не тормози резко перед ней без нужды.</div>
+<p style="margin-top:10px"><b>Запомни:</b> дистанция до переднего автомобиля должна быть не меньше пути, который ты проедешь за две секунды. Тогда и резкая остановка впереди не станет аварией.</p>
+</section>
+<section class="panel" id="krash">
+<h2>💥 Краш-тест: что ремень и подушка делают за секунду</h2>
+<p class="lead2">Картинки к дистанции и ремню: на испытательной площадке манекены в салоне показывают то, чего не видно на дороге. Нажми на картинку, чтобы открыть на весь экран.</p>
+<div class="gr"><figure><img src="/nbn-zerkalo/img/krash/before.webp" alt="Перед ударом" loading="lazy"><figcaption><b>Перед ударом: всё на своих местах</b><span>Манекен пристёгнут, спина прижата к сиденью, руки на руле. Так надо сидеть всегда.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/airbag.webp" alt="Подушка раскрылась" loading="lazy"><figcaption><b>Подушка раскрылась</b><span>Ремень держит корпус, подушка встречает голову. Они работают только вдвоём.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/truck.webp" alt="Малолитражка и фура" loading="lazy"><figcaption><b>Малолитражка и фура</b><span>Лёгкая машина против тяжёлой фуры: чем больше разница в массе, тем сильнее достаётся лёгкой. Поэтому за фурой нужна дистанция в три-четыре секунды.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/steps.webp" alt="Удар о стену по кадрам" loading="lazy"><figcaption><b>Удар о стену по кадрам</b><span>Четыре мгновения: удар, подушка раскрывается, ремень удерживает тело, передняя часть сминается и гасит удар. Ремень и подушка работают только вместе.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/road.webp" alt="А так выглядит спокойная поездка" loading="lazy"><figcaption><b>А так выглядит спокойная поездка</b><span>Ремень пристёгнут, игрушка сидит в детском кресле, впереди открытая дорога. Ради таких поездок и нужны правила.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/head-on.webp" alt="Две одинаковые машины лоб в лоб" loading="lazy"><figcaption><b>Две одинаковые машины лоб в лоб</b><span>Обе передние части сминаются, а салон остаётся целым, подушки раскрылись. Мягкий «капот» гасит удар, чтобы он не дошёл до человека.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/wall-real.webp" alt="После удара: салон цел" loading="lazy"><figcaption><b>После удара: салон цел</b><span>Передок смят, но каркас салона держится, подушки раскрыты, манекен остаётся на сиденье. Ремень не даёт ему вылететь вперёд.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/suv.webp" alt="Малолитражка и внедорожник" loading="lazy"><figcaption><b>Малолитражка и внедорожник</b><span>Высокая тяжёлая машина сминает низкую лёгкую. Держи дистанцию и не рассчитывай, что «меня-то заметят».</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/wall-side.webp" alt="Подушка и ремень держат" loading="lazy"><figcaption><b>Подушка и ремень держат</b><span>Подушка встречает голову и грудь, ремень держит корпус. Без ремня подушка не спасает: человек летит мимо неё.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/side-trolley.webp" alt="Боковой удар" loading="lazy"><figcaption><b>Боковой удар</b><span>Тележка с сотовым барьером бьёт в дверь. Дверь сминается, шторка-подушка раскрылась и закрывает голову манекена.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/pole.webp" alt="Удар о столб" loading="lazy"><figcaption><b>Удар о столб</b><span>Самый опасный боковой удар: столб вдавливается в дверь прямо напротив водителя. Подушка и ремень всё равно держат манекен.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/dummy-sensors.webp" alt="Манекен с датчиками" loading="lazy"><figcaption><b>Манекен с датчиками</b><span>Цветные точки на манекене показывают места датчиков: по ним считают, какая нагрузка пришла на голову и грудь.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/wall-crumple.webp" alt="Удар о стену: передок гасит удар" loading="lazy"><figcaption><b>Удар о стену: передок гасит удар</b><span>Мягкая передняя часть сминается, сотовая стена тоже, а салон остаётся целым.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/wall-crumple2.webp" alt="Тот же удар, другой кадр" loading="lazy"><figcaption><b>Тот же удар, другой кадр</b><span>Видно, как сминаются соты барьера и колесо уходит назад. Вся сила идёт в смятие передка, а не в человека.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/approach.webp" alt="Разгон перед ударом" loading="lazy"><figcaption><b>Разгон перед ударом</b><span>Машина летит по рельсу к стене, манекен пристёгнут. Камеры и инженеры за стеклом следят за каждым мгновением.</span></figcaption></figure><figure><img src="/nbn-zerkalo/img/krash/five-stars.webp" alt="Пять звёзд" loading="lazy"><figcaption><b>Пять звёзд</b><span>После теста инженеры осматривают машину и считают результат. Смятый передок и целый салон дают высшую оценку безопасности.</span></figcaption></figure></div>
+<div style="margin:12px 0;border:2px solid var(--gold);border-radius:16px;padding:12px 14px;background:#ffffff0a"><b>Три вывода Николы.</b> 1) Ремень пристёгивают до того, как завёл машину. 2) Подушка помогает только тому, кто пристёгнут. 3) Дистанция сильнее любой подушки: аварию, которой не было, переживать не надо.</div>
+<small class="note">Картинки созданы ИР по задумкам Шурика (схематичные иллюстрации, не записи настоящих испытаний).</small>
+</section>
+<section class="panel">
+<h2>✅ Мой чек-лист перед выездом</h2>
+<div class="list" id="list"></div>
+<div class="row"><button id="reset">Снять все галочки</button></div>
+<small class="note">Это базовый порядок для большинства европейских стран. Обязательный набор в машине (аптечка, жилет, знак, огнетушитель) в каждой стране свой — уточняй у своей автошколы.</small>
+</section>
+
+<section class="panel">
+<h2>❓ Спроси инструктора</h2>
+<div class="who" id="who">
+<button data-w="Никола" aria-pressed="true">🚗 Мой инструктор</button><button data-w="Шурик" aria-pressed="false">🧑‍🔧 Шурик</button><button data-w="Ляля" aria-pressed="false">💗 Ляля</button>
+</div>
+<div class="chips" id="chips"></div>
+<textarea id="qt" maxlength="700" placeholder="Например: я еду по главной, на перекрёстке хочу повернуть налево, навстречу едет машина — что мне делать и почему?"></textarea>
+<div class="row"><button class="go" id="ask">Спросить</button><button id="aspeak" hidden>🔊 Послушать ответ</button></div>
+<div class="ans" id="ans" hidden></div>
+<small class="note">Бесплатно — 3 ответа в день. Дальше можно подключить свой ключ или семейный код. Это учебная подсказка по европейским правилам, она не заменяет автошколу и экзамен.</small>
+</section>
+</div>
+<script src="/nbn-zerkalo/sf-ownkey.js" defer></script>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+const STEPS=[
+["Сначала — ты","Не садись за руль уставшим, после алкоголя или лекарств, от которых хочется спать. Ты отвечаешь не только за себя.",["Выспался и трезв","Нет сильной боли и сонливости","Очки или линзы — если нужны"],"up"],
+["Обойди машину","Медленно обойди её по кругу. Особенно загляни под колёса и за заднюю часть: там может оказаться ребёнок, собака или кошка.",["Шины: нет порезов и вздутий, давление в норме, протектор не стёрт","Ничего не лежит под колёсами и позади","Номера, стёкла и фары чистые, снег и лёд сняты с крыши и стёкол"],"up"],
+["Открой капот","Как с Крузиком: двигатель выключен и остыл, машина на ровном месте. Посмотри, всё ли на своих местах.",["Масло: вытащи щуп, протри, вставь и вытащи снова — уровень между MIN и MAX (у электромобиля масла двигателя нет, как у меня)","Охлаждающая жидкость и тормозная — уровень между отметками","Бачок омывайки полон","Нет луж и подтёков под машиной"],"frown"],
+["Проверь огни","Попроси помощника встать сзади или смотри в отражение стёкол.",["Габариты и ближний свет","Стоп-сигналы при нажатии на тормоз","Поворотники и аварийка"],"up"],
+["Документы и набор","Всё это должно быть с тобой и в машине.",["Права, документы на машину, страховка","Аптечка, знак аварийной остановки, жилет, огнетушитель — по правилам страны","Топливо или заряд хватит до места, плюс запас"],"up"],
+["Садись и настрой сиденье","Нужно, чтобы ты мог до упора нажать педаль и колено оставалось чуть согнутым.",["Спинка почти прямая, плечи касаются сиденья","Подголовник — верхним краем на уровне макушки","Руль так, чтобы запястья ложились на верх руля при прямых руках"],"up"],
+["Зеркала — обязательно!","Не забудь посмотреть задние зеркала и настроить их до того, как поедешь. Сидя в нормальной позе, а не наклонившись.",["Салонное зеркало — видно всё заднее стекло","Боковые — виден край своей машины и немного дороги, чтобы мёртвая зона была меньше","Потом всё равно повернись и посмотри через плечо"],"up"],
+["Пристегнись","Ремень — до того, как заведёшь машину. Это первое действие, которое должно стать привычкой.",["Ремень лежит на плече и бёдрах, не на шее и не на животе","Все пассажиры пристёгнуты","Дети — в кресле или бустере по росту и весу"],"frown"],
+["Телефон и приборы","Всё, что отвлекает, убирается до начала движения.",["Маршрут включён заранее, телефон в держателе, звук настроен","На панели нет красных ламп, кроме тех, что гаснут после запуска","Стояночный тормоз снят, когда трогаешься"],"up"],
+["Запуск","Нажми педаль тормоза, включи зажигание и выбери нужную передачу.",["Селектор на нужном режиме: вперёд или назад","Подсказка: «P» — это парковка, не едем","Подожди пару секунд, пока загорятся приборы"],"up"],
+["Перед тем как тронуться","Проверь ситуацию вокруг: зеркала, потом через плечо — мёртвые зоны.",["Включи поворотник влево, если выезжаешь с обочины","Пропусти тех, кто уже едет по дороге","Плавно отпусти тормоз и добавь скорость"],"up"],
+["Первые 100 метров","Первые метры — проверка машины на ходу.",["Слегка притормози: тормоза работают ровно?","Руль не уводит в сторону","Нет посторонних звуков и вибрации"],"up"]
+];
+const HER=[
+ {id:"nikola",n:"Никола",img:"/nbn-zerkalo/img/pdd/nikola-base.webp",pers:"Никола, весёлый электромобиль-инструктор"},
+ {id:"mex",n:"Никола в сомбреро",img:"/nbn-zerkalo/img/mir/mashinka-meksika.webp",pers:"Никола-мексиканец в сомбреро и пончо, весёлый инструктор"},
+ {id:"sco",n:"Никола-шотландец",img:"/nbn-zerkalo/img/mir/mashinka-shotlandiya.webp",pers:"Никола-шотландец в клетчатом берете и шарфе, добрый инструктор"},
+ {id:"tkm",n:"Слоник-танк (Мексика)",img:"/nbn-zerkalo/img/mir/slonik-meksika.webp",pers:"Слоник-танк в сомбреро, надёжный внедорожник-инструктор"},
+ {id:"tkc",n:"Слоник-танк (Китай)",img:"/nbn-zerkalo/img/mir/slonik-kitay.webp",pers:"Слоник-танк с красным фонариком, спокойный инструктор"},
+ {id:"tks",n:"Слоник-танк (Шотландия)",img:"/nbn-zerkalo/img/mir/slonik-shotlandiya.webp",pers:"Слоник-танк в шотландском берете, добродушный инструктор"}];
+let hero=HER[0];try{const sv=localStorage.getItem("sf-avto-hero");hero=HER.find(h=>h.id===sv)||HER[0]}catch{}
+const car=$("car"),say=$("say");
+function setHero(h){hero=h;try{localStorage.setItem("sf-avto-hero",h.id)}catch{}
+ const alt=$("alt");if(h.id==="nikola"){car.classList.remove("still");alt.hidden=true}else{car.classList.add("still");alt.src=h.img;alt.alt=h.n;alt.hidden=false}
+ $("pick").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===h.id));
+ $("h2i").textContent="🧭 Перед поездкой — с инструктором: "+h.n;
+ SFSpeak.stop()}
+$("pick").innerHTML=HER.map(h=>`<button type="button" data-id="${h.id}" aria-pressed="false"><img src="${h.img}" alt="" loading="lazy">${h.n}</button>`).join("")+`<button type="button" disabled title="Картинки пока нет">🪶 Индеец<br>скоро</button><button type="button" disabled title="Картинки пока нет">🤠 Ковбой<br>скоро</button>`;
+$("pick").onclick=e=>{const b=e.target.closest("button[data-id]");if(b)setHero(HER.find(h=>h.id===b.dataset.id))};
+let i=0;const done=new Set();
+try{JSON.parse(localStorage.getItem("sf-avto-done")||"[]").forEach(x=>done.add(x))}catch{}
+const save=()=>{try{localStorage.setItem("sf-avto-done",JSON.stringify([...done]))}catch{}};
+function mood(m){car.classList.remove("up","frown");if(m)car.classList.add(m);setTimeout(()=>car.classList.remove("up","frown"),1800)}
+function render(){const s=STEPS[i];
+ say.innerHTML=`<span class="n">Шаг ${i+1} из ${STEPS.length}</span><h3>${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join("")}</ul>`;
+ $("bar").style.width=((i+1)/STEPS.length*100)+"%";
+ $("dots").innerHTML=STEPS.map((_,k)=>`<i data-k="${k}" class="${k===i?"on":done.has(k)?"done":""}" title="Шаг ${k+1}"></i>`).join("");
+ $("prev").disabled=i===0;$("next").textContent=i===STEPS.length-1?"Поехали! 🚗":"Дальше →";
+ mood(s[3]);
+ const li=$("list").children[i];}
+function go(k){SFSpeak.stop();car.classList.remove("talk");i=Math.max(0,Math.min(STEPS.length-1,k));render()}
+$("prev").onclick=()=>go(i-1);
+$("next").onclick=()=>{done.add(i);save();if(i===STEPS.length-1){say.innerHTML=`<span class="n">Готово</span><h3>Всё проверено! 🎉</h3><p>Никола подмигивает: ты готов к поездке. Не забывай — эти двенадцать шагов становятся привычкой, и она бережёт и тебя, и тех, кто рядом.</p>`;mood("up");car.classList.add("blink");setTimeout(()=>car.classList.remove("blink"),300);speakText("Всё проверено! Ты готов к поездке. Счастливого пути!");renderList();return}go(i+1);renderList()};
+$("dots").onclick=e=>{const d=e.target.closest("i");if(d)go(+d.dataset.k)};
+function speakText(t){SFSpeak.say(t,{onstart:()=>car.classList.add("talk"),onend:()=>car.classList.remove("talk")})}
+$("speak").onclick=()=>{const s=STEPS[i];speakText(s[0]+". "+s[1]+" "+s[2].join(". "))};
+// моргание
+(function blinkLoop(){setTimeout(()=>{car.classList.add("blink");setTimeout(()=>{car.classList.remove("blink");if(Math.random()<.25){setTimeout(()=>{car.classList.add("blink");setTimeout(()=>car.classList.remove("blink"),240)},180)}},240);blinkLoop()},2200+Math.random()*3200)})();
+// чек-лист
+const ITEMS=STEPS.map((s,k)=>({k,t:s[0],d:s[2][0]}));
+function renderList(){$("list").innerHTML=ITEMS.map(x=>`<label class="item"><input type="checkbox" data-k="${x.k}" ${done.has(x.k)?"checked":""}><div><b>${x.k+1}. ${x.t}</b><span>${STEPS[x.k][1]}</span></div></label>`).join("");}
+$("list").onchange=e=>{const c=e.target;if(!c.dataset.k)return;c.checked?done.add(+c.dataset.k):done.delete(+c.dataset.k);save();render()};
+$("reset").onclick=()=>{done.clear();save();renderList();render()};
+// вопрос
+let who="Никола",last="";
+$("who").onclick=e=>{const b=e.target.closest("button");if(!b)return;who=b.dataset.w;$("who").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b))};
+const CH=["Поворот налево на перекрёстке со светофором","Перекрёсток равнозначных дорог — кто едет первым?","Круговое движение: как въехать и выехать","Как развернуться на дороге","Пропустить встречную машину на узкой улице","Знак «Въезд запрещён» справа от меня — что это значит?","Как повернуть направо, если рядом велосипедная дорожка","Что делать, если загорелся жёлтый?"];
+$("chips").innerHTML=CH.map(c=>`<button type="button">${c}</button>`).join("");
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("qt").value=b.textContent+". Объясни, что мне делать и почему.";$("qt").focus()};
+$("ask").onclick=async()=>{const q=$("qt").value.trim();if(q.length<5){$("qt").focus();return}
+ $("ask").disabled=true;$("ans").hidden=false;$("ans").textContent="Никола думает… 🤔";car.classList.add("talk");
+ try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({task:"pdd",page:"/nbn-zerkalo/avtoshkola/",messages:[{role:"user",content:`Отвечай как ${who==='Никола'?hero.pers:who}. Вопрос ученика: ${q}`}]})});
+  const d=await r.json().catch(()=>({}));last=d.text||"Не получилось ответить, попробуй чуть позже 🙈";$("ans").textContent=last;$("aspeak").hidden=!d.text;
+ }catch{$("ans").textContent="Нет связи 🙈 Попробуй ещё раз.";}
+ car.classList.remove("talk");$("ask").disabled=false};
+$("aspeak").onclick=()=>speakText(last);
+renderList();render();setHero(hero);
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-faq.js?v=1" defer></script>
+<script>SFSpeak.mount(document.getElementById("vpick"))</script><div id="zb"><img alt=""></div><script>document.querySelectorAll("#ruki figure img,#krash figure img").forEach(i=>i.onclick=()=>{const z=document.getElementById("zb");z.firstChild.src=i.src;z.style.display="flex"});document.getElementById("zb").onclick=e=>e.currentTarget.style.display="none"</script>
+<p style="text-align:center;margin:24px 16px"><a href="/nbn-zerkalo/uhod-za-avto/" style="display:inline-block;border-radius:999px;padding:10px 18px;font:800 15px system-ui,sans-serif;background:#6cc7ff;color:#06202e;text-decoration:none">Никола советует: уход за автомобилем →</a></p>
+</body></html>

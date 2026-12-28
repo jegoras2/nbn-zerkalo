@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Музыка в космосе · Note by Note</title>
+<meta name="description" content="Включи песню и смотри, как на неё отвечают Хаос, созвездия, планеты, вселенные, туманности и чёрная дыра. Можно записать ролик.">
+<meta property="og:title" content="Музыка в космосе"><meta property="og:description" content="Песня оживает в космосе: Хаос, созвездия, планеты, вселенные, туманности, чёрная дыра."><meta property="og:image" content="https://notebynote.world/img/kosmos/muzyka.webp">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--bg:#07060f;--card:#171428;--line:#39325c;--fg:#f3f0ff;--mut:#b9b1d8;--gold:#ffcf70;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1240px;margin:0 auto;padding-block:66px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hrow{display:flex;gap:18px;align-items:center;margin-bottom:16px}.hrow>div{min-width:0}.hava{width:clamp(104px,20vw,170px);height:auto;border-radius:18px;flex:none}
+h1{font-size:clamp(30px,5.6vw,54px);line-height:1.05;margin:0 0 8px;color:var(--gold);text-wrap:balance}h2{font-size:23px;margin:32px 0 8px}.lead{color:var(--mut);margin:0}
+#stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}#stage:fullscreen{border-radius:0;display:grid;place-items:center;aspect-ratio:auto}#cv{display:block;width:100%;aspect-ratio:16/9;max-height:100%;object-fit:contain}#now{position:absolute;left:14px;bottom:10px;font-size:15px;color:#fff;text-shadow:0 1px 6px #000;opacity:.75}#stage:fullscreen #now{display:none}
+#b-fs{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff55;background:#0009;color:#fff;font:22px/1 system-ui;cursor:pointer}
+#sc{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:thin}#sc button{flex:none;font:600 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}#sc [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#231700}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}.btn{font:600 17px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;display:inline-block}.btn.main{background:var(--gold);border-color:var(--gold);color:#231700;font-weight:700;min-width:118px}.btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+select{font:600 18px/1.2 system-ui;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;width:100%;min-width:0}#seek{width:100%;height:36px;margin:4px 0;accent-color:var(--gold)}.dock{display:flex;flex-wrap:wrap;gap:10px}.st{color:var(--mut);min-height:1.5em;margin:12px 0 0}p{margin:0 0 10px}
+:is(button,select,input,label.btn):focus-visible,label.btn:focus-within{outline:3px solid #9fd4ff;outline-offset:2px}
+@media(orientation:landscape){#stage:fullscreen #cv{width:min(100vw,177.78vh)}}
+</style>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+</head><body><main class="w">
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/kosmos/muzyka-ava.webp" alt="Чёрная дыра, чьё кольцо светится в такт песне"><div><h1>Музыка в космосе</h1><p class="lead">Включи песню. На каждый удар и каждую ноту отвечает целый мир.</p></div></div>
+<div id="stage"><canvas id="cv" aria-label="Космос, который движется под музыку"></canvas><span id="now"></span><button type="button" id="b-fs" aria-label="На весь экран">⛶</button></div>
+<div id="sc" role="group" aria-label="Что показывать"></div>
+<div class="pl"><button type="button" class="btn main" id="b-play">Играть</button><select id="pes" aria-label="Песня"></select></div>
+<input type="range" id="seek" min="0" max="1000" value="0" aria-label="Место в песне">
+<div class="dock"><label class="btn">Своя музыка<input type="file" id="f" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" hidden></label><button type="button" class="btn" id="b-mic" aria-pressed="false">Слушать микрофон</button><button type="button" class="btn" id="b-tab" hidden>Звук из другой вкладки</button><button type="button" class="btn" id="b-rec">Записать ролик</button></div>
+<p class="st" id="st" role="status">Нажми «Играть».</p>
+<h2>Как это устроено</h2>
+<p>Песня раскладывается на 64 полосы, от басов до самых тонких звуков. Планеты берут каждая свою полосу, кольцо чёрной дыры светится от центра к краю по нотам, Хаос на сильных долях меняет форму. В режиме «Сам» миры сменяют друг друга под удар.</p>
+<p>Своя музыка остаётся в телефоне и никуда не отправляется. Ролик пишется прямо из окна: 16:9, со звуком, готов для YouTube.</p>
+<audio id="au" preload="metadata" data-sf="off"></audio>
+</main>
+<script type="module" src="/nbn-zerkalo/kosmos/muzyka/muzyka.js?v=1"></script>
+<script src="/nbn-zerkalo/sf-back.js" defer></script><script src="/nbn-zerkalo/sf-share.js" defer></script>
+</body></html>

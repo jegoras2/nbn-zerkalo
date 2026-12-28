@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Жорик для iPhone — Studio Factura</title>
+<meta name="description" content="Жорик для iPhone и любого телефона: говорите голосом, слушайте песни Жоры, делайте задумки для камешков и записывайте идеи. Без установки, прямо с экрана «Домой».">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/nbn-zerkalo/img/zhorik/logo-zhorik-180.png">
+<link rel="manifest" href="/nbn-zerkalo/zhorik.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Жорик">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0a10">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0b0a10;--panel:#16151f;--panel2:#1f1d2b;--ink:#f1efe9;--muted:#b0abbd;--line:#2c2a3a;--gold:#f6cf63;--blue:#5bc0d4;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#2a2350,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:max(60px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.wrap>*{min-width:0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center}.top a{color:var(--gold);font-weight:800;text-decoration:none;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;z-index:5;background:#0b0a10e6;padding:6px 0;backdrop-filter:blur(6px)}
+.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:14px;padding:8px 4px;font:800 13px "Nunito",sans-serif;cursor:pointer;display:grid;gap:2px;justify-items:center}
+.tabs button span{font-size:20px}.tabs button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:var(--panel2)}
+.stage{display:grid;justify-items:center;gap:8px;padding-top:6px}
+.av{width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);object-fit:cover;box-shadow:0 0 0 0 #f6cf6300;transition:box-shadow .3s}
+.talking .av{box-shadow:0 0 0 14px #f6cf6333}.listening .av{box-shadow:0 0 0 14px #5bc0d444;border-color:var(--blue)}
+h1{margin:0;font:800 2rem/1 "Rubik",sans-serif;color:var(--gold)}
+.eq{display:flex;gap:5px;height:24px;align-items:end;opacity:0;transition:opacity .2s}.talking .eq{opacity:1}.eq i{width:6px;border-radius:3px;background:var(--gold);height:6px}
+.log{display:grid;gap:8px;max-height:46vh;overflow:auto;padding:2px}
+.msg{border-radius:18px;padding:10px 14px;white-space:pre-wrap;max-width:92%}
+.msg.me{justify-self:end;background:#2c2a3a;color:var(--muted)}.msg.z{background:var(--panel);border:1px solid var(--line)}
+.msg .cp{display:inline-block;margin-top:6px;border:1px solid #f6cf6366;background:none;color:var(--gold);border-radius:999px;padding:3px 10px;font:800 13px "Nunito",sans-serif;cursor:pointer}
+.ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 17px "Nunito",sans-serif;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f6cf6388}.mic{font-size:19px;padding:15px 26px}.mic.on{background:var(--blue);color:#06222a}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0;border:2px solid var(--line);background:#100f17;color:var(--ink);border-radius:999px;padding:12px 16px;font:600 16px "Nunito",sans-serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px}
+.card h2{margin:0;font:800 1.25rem "Rubik",sans-serif;color:var(--gold)}.card p{margin:0}
+.song{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:10px 12px}
+.song b{font-size:16px}.song small{color:var(--muted)}.song .vs{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.song a{color:#1a1406;background:var(--gold);border-radius:999px;padding:5px 11px;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+.f{display:grid;gap:8px}.f label{display:grid;gap:4px;font-weight:800;font-size:15px}.f input,.f select,textarea{border:2px solid var(--line);background:#100f17;color:var(--ink);border-radius:12px;padding:10px 12px;font:600 16px "Nunito",sans-serif;width:100%}
+pre{white-space:pre-wrap;background:#100f17;border-radius:12px;padding:12px;margin:0;font:14px/1.5 ui-monospace,Menlo,monospace}
+.note{color:var(--muted);font-size:14px;margin:0}
+.idea{display:flex;gap:8px;align-items:start;background:var(--panel2);border-radius:12px;padding:8px 12px}.idea p{flex:1;white-space:pre-wrap}.idea button{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+ol{margin:0;padding-left:22px;display:grid;gap:6px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/zhorik/">← О Жорике</a><a href="#" id="instBtn">📲 На экран «Домой»</a></nav>
+<div class="tabs" id="tabs">
+ <button type="button" data-t="talk" aria-pressed="true"><span>🎙</span>Говорить</button>
+ <button type="button" data-t="songs" aria-pressed="false"><span>🎵</span>Песни</button>
+ <button type="button" data-t="prompt" aria-pressed="false"><span>💎</span>Задумки</button>
+ <button type="button" data-t="ideas" aria-pressed="false"><span>📝</span>Идеи</button>
+</div>
+
+<section id="t-talk">
+ <div class="stage" id="stage"><img class="av" src="/nbn-zerkalo/img/zhorik/logo-zhorik-512.png" alt="Жорик"><h1>Жорик</h1><div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="log" id="log"><div class="msg z">Привет! Я Жорик. Нажми на микрофон и говори — или напиши ниже. Могу поболтать, помочь с текстом, сделать задумку для камешка или записать твою идею.</div></div>
+ <div class="ctrl" style="margin-top:10px"><button type="button" class="btn mic" id="mic">🎤 Нажми и говори</button><button type="button" class="btn l" id="hush">⏹ Тише</button></div>
+ <div class="row" style="margin-top:10px"><input id="txt" maxlength="800" placeholder="Напиши Жорику…"><button type="button" class="btn" id="send">➤</button></div>
+ <p class="note" id="nomic" hidden style="margin-top:8px">Голос в этом браузере недоступен — пишите текстом. На iPhone голос работает в Safari (iOS 14.5 и новее).</p>
+</section>
+
+<section id="t-songs" hidden class="card">
+ <h2>🎵 Песни Жоры</h2>
+ <input id="sq" placeholder="Поиск песни…" style="border:2px solid var(--line);background:#100f17;color:var(--ink);border-radius:999px;padding:10px 14px;font:600 16px Nunito,sans-serif">
+ <div id="sl" style="display:grid;gap:8px"></div>
+ <p class="note">Песня откроется на сайте Suno.</p>
+</section>
+
+<section id="t-prompt" hidden class="card">
+ <h2>💎 Задумка для камешка питомца</h2>
+ <div class="f">
+  <label>Имя<input id="pn" placeholder="Например: Чикита"></label>
+  <label>Кто это — лучше по-английски<input id="pb" placeholder="Например: chihuahua, ginger cat, parrot"></label>
+  <label>Камень<select id="ps"></select></label>
+  <button type="button" class="btn" id="pgo">Сделать задумка</button>
+ </div>
+ <div id="pout" hidden style="display:grid;gap:8px"><pre id="pen"></pre><p class="note" id="pru"></p><button type="button" class="btn l" id="pcp">Скопировать задумку</button></div>
+ <p class="note">Задумка вставьте в генератор картинок, а картинку потом — в <a href="https://www.tripo3d.ai/" target="_blank" rel="noopener" style="color:var(--gold)">Tripo AI ↗</a> для 3D. Подробно — в <a href="/nbn-zerkalo/memory-stones/" style="color:var(--gold)">Камешках памяти</a>.</p>
+</section>
+
+<section id="t-ideas" hidden class="card">
+ <h2>📝 Мои идеи</h2>
+ <textarea id="iq" rows="3" placeholder="Запиши идею…"></textarea>
+ <div class="ctrl" style="justify-content:start"><button type="button" class="btn" id="iadd">Сохранить</button><button type="button" class="btn l" id="imic">🎤 Надиктовать</button></div>
+ <div id="il" style="display:grid;gap:8px"></div>
+ <p class="note">Идеи хранятся только на этом телефоне.</p>
+</section>
+
+<section class="card" id="inst">
+ <h2>📲 Как поставить Жорика на iPhone</h2>
+ <ol><li>Откройте эту страницу в <b>Safari</b>.</li><li>Нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) внизу экрана.</li><li>Прокрутите и выберите <b>«На экран „Домой“»</b> → <b>«Добавить»</b>.</li><li>Готово: на экране появится иконка Жорика, он откроется как приложение.</li></ol>
+ <p class="note">На Android: Chrome → ⋮ → «Добавить на главный экран». А полное приложение для Android с вызовом «Привет, Жорик» и SOS — на странице <a href="/nbn-zerkalo/zhorik/" style="color:var(--gold)">Жорика</a>.</p>
+ <p class="note">Честно: на iPhone Жорик не может слушать «Привет, Жорик» с выключенным экраном и сам отправлять SMS — Apple не разрешает это сайтам. Для этого нужна будет отдельная программа из App Store. А <a href="/nbn-zerkalo/zhorik-web/safe/" style="color:var(--gold,#e0b45c);font-weight:800">Сейф в браузере</a> и <a href="/nbn-zerkalo/zhorik-web/oboi/" style="color:var(--gold,#e0b45c);font-weight:800">Обои</a> для iPhone уже есть.</p>
+</section>
+<p class="note">Жорик — Иной Разум и может ошибаться. Не сообщайте ему пароли, номера карт и адреса.</p>
+</main>
+<script>
+(()=>{const $=i=>document.getElementById(i);
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+// вкладки
+function tab(t){document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));["talk","songs","prompt","ideas"].forEach(x=>$("t-"+x).hidden=x!==t);if(t==="songs")loadSongs()}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(standalone){$("inst").hidden=true;$("instBtn").hidden=true}
+$("instBtn").onclick=e=>{e.preventDefault();$("inst").scrollIntoView({behavior:"smooth"})};
+// голос
+const syn=window.speechSynthesis;let V=[];const lv=()=>{V=syn?syn.getVoices():[]};if(syn){lv();syn.onvoiceschanged=lv}
+const MALE=/(yuri|юрий|pavel|павел|dmitr|дмитр|maxim|макс|male|мужск)/i;
+function voice(){const ru=V.filter(v=>/^ru/i.test(v.lang));return ru.find(v=>MALE.test(v.name))||ru[0]||null}
+const st=$("stage"),eq=[...document.querySelectorAll("#eq i")];
+(function an(){const t=performance.now()/1000,k=st.classList.contains("talking");eq.forEach((e,i)=>e.style.height=(k?6+16*Math.abs(Math.sin(t*9+i*1.3)):6)+"px");requestAnimationFrame(an)})();
+const clean=t=>t.replace(/https?:\/\/\S+/g,"").replace(/[*_#`>]/g,"").replace(/\p{Extended_Pictographic}/gu,"").replace(/\s+/g," ").trim();
+function speak(t){if(!syn)return;syn.cancel();const P=clean(t).match(/[^.!?…]+[.!?…]*/g)||[clean(t)];P.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang="ru-RU";u.pitch=.95;u.rate=1;u.onstart=()=>st.classList.add("talking");u.onend=u.onerror=()=>{if(i===P.length-1)st.classList.remove("talking")};syn.speak(u)})}
+// разговор
+let hist=LS.get("zh-hist",[]),busy=false;const log=$("log");
+function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"me":"z");d.textContent=text;
+ if(role!=="user"&&/[A-Za-z]{4,}.*[A-Za-z]{4,}/.test(text)&&text.length>80){const b=document.createElement("button");b.className="cp";b.type="button";b.textContent="📋 Копировать";b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent="Скопировано ✓"}catch{}};d.append(document.createElement("br"),b)}
+ if(role!=="user"){const s=document.createElement("button");s.className="cp";s.type="button";s.textContent="📝 В идеи";s.style.marginLeft="6px";s.onclick=()=>{saveIdea(text);s.textContent="Сохранено ✓"};d.append(s)}
+ log.append(d);log.scrollTop=log.scrollHeight}
+hist.slice(-6).forEach(m=>add(m.role,m.content));
+async function ask(q){q=q.trim();if(!q||busy)return;busy=true;add("user",q);hist.push({role:"user",content:q});const w=document.createElement("div");w.className="msg z";w.textContent="Думаю…";log.append(w);log.scrollTop=log.scrollHeight;
+ let t="";try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:hist.slice(-10),page:"/nbn-zerkalo/zhorik-web/",who:"zhorik",voice:true})});const d=await r.json().catch(()=>({}));t=d.text||"Не получилось ответить, попробуй ещё раз."}catch{t="Нет связи. Проверь интернет."}
+ w.remove();hist.push({role:"assistant",content:t});hist=hist.slice(-20);LS.set("zh-hist",hist);add("assistant",t);speak(t);busy=false}
+$("send").onclick=()=>{ask($("txt").value);$("txt").value=""};$("txt").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("send").click()}};
+$("hush").onclick=()=>{syn&&syn.cancel();st.classList.remove("talking")};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(btn,label,done){let rec=new SR();rec.lang="ru-RU";rec.interimResults=true;let s="";
+ rec.onstart=()=>{btn.classList.add("on");btn.textContent="👂 Слушаю… нажми, чтобы закончить";st.classList.add("listening")};
+ rec.onresult=e=>{s="";for(const r of e.results)s+=r[0].transcript;$("txt").placeholder=s};
+ rec.onend=()=>{btn.classList.remove("on");btn.textContent=label;st.classList.remove("listening");$("txt").placeholder="Напиши Жорику…";btn._r=null;if(s.trim())done(s)};rec.onerror=()=>{};btn._r=rec;rec.start()}
+if(!SR){$("nomic").hidden=false;$("mic").hidden=true;$("imic").hidden=true}else{
+ $("mic").onclick=()=>{if($("mic")._r){$("mic")._r.stop();return}syn&&syn.cancel();listen($("mic"),"🎤 Нажми и говори",ask)};
+ $("imic").onclick=()=>{if($("imic")._r){$("imic")._r.stop();return}listen($("imic"),"🎤 Надиктовать",s=>{$("iq").value=($("iq").value+" "+s).trim()})}}
+// песни
+let S=null;async function loadSongs(){if(S)return;try{S=await (await fetch("/nbn-zerkalo/data/suno_songs.json")).json()}catch{S=[]}drawSongs()}
+function drawSongs(){const k=$("sq").value.trim().toLowerCase();const L=(S||[]).filter(s=>!k||s.t.toLowerCase().includes(k));
+ const esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);const mm=d=>Math.floor(d/60)+":"+String(Math.round(d%60)).padStart(2,"0");
+ $("sl").innerHTML=L.length?L.map(s=>`<div class="song"><div><b>${esc(s.t)}</b><br><small>${s.v.length>1?s.v.length+" версии":mm(s.v[0].d)}</small></div><div class="vs">${s.v.map((v,i)=>`<a href="https://suno.com/song/${v.id}" target="_blank" rel="noopener">▶ ${s.v.length>1?i+1:"Слушать"}</a>`).join("")}</div></div>`).join(""):'<p class="note">Ничего не нашлось.</p>'}
+$("sq").oninput=drawSongs;
+// задумка
+const ST=[["янтаря","amber","translucent warm honey amber"],["розового кварца","rose quartz","soft pink translucent rose quartz"],["аметиста","amethyst","violet translucent amethyst"],["малахита","malachite","green malachite with natural banded rings"],["нефрита","jade","smooth green nephrite jade"],["лабрадорита","labradorite","grey labradorite with blue and gold flashes"],["полосатого агата","banded agate","grey banded agate with natural stripes"],["тигрового глаза","tiger's eye","golden-brown tiger's eye with silky light bands"],["сердолика","carnelian","orange-red translucent carnelian"],["лунного камня","moonstone","milky moonstone with a soft blue glow"],["родонита","rhodonite","pink rhodonite with black veins"],["цитрина","citrine","honey-yellow translucent citrine"],["рубина","ruby","deep red ruby"]];
+$("ps").innerHTML=ST.map((s,i)=>`<option value="${i}">${s[1][0].toUpperCase()+s[1].slice(1)} — из ${s[0]}</option>`).join("");
+$("pgo").onclick=()=>{const n=$("pn").value.trim()||"питомец",b=$("pb").value.trim()||"питомец",s=ST[$("ps").value];
+ const en=`A small hand-carved figurine of a ${b} (pet name: ${n}), carved from ${s[2]}, natural stone texture and polish, sitting pose, gentle friendly expression, accurate breed features, smooth museum-quality carving, full body, centered, soft studio light, isolated on pure white background, no shadow, no text`;
+ $("pen").textContent=en;$("pru").textContent=`Перевод: небольшая резная фигурка — ${b} по имени ${n} — из ${s[0]}, с природной текстурой и полировкой камня, сидит, добрый взгляд, точные черты породы, музейная работа, в полный рост, по центру, мягкий студийный свет, на чистом белом фоне, без тени и текста.`;$("pout").hidden=false};
+$("pcp").onclick=async()=>{try{await navigator.clipboard.writeText($("pen").textContent);$("pcp").textContent="Скопировано ✓"}catch{$("pcp").textContent="Выделите текст и скопируйте"}setTimeout(()=>$("pcp").textContent="Скопировать задумку",1600)};
+// идеи
+let I=LS.get("zh-ideas",[]);
+function drawIdeas(){$("il").innerHTML=I.length?"":'<p class="note">Пока пусто.</p>';I.forEach((x,i)=>{const d=document.createElement("div");d.className="idea";const p=document.createElement("p");p.textContent=x.t;const sm=document.createElement("small");sm.className="note";sm.textContent=new Date(x.d).toLocaleDateString("ru-RU");const b=document.createElement("button");b.type="button";b.textContent="🗑";b.setAttribute("aria-label","Удалить");b.onclick=()=>{I.splice(i,1);LS.set("zh-ideas",I);drawIdeas()};p.append(document.createElement("br"),sm);d.append(p,b);$("il").append(d)})}
+function saveIdea(t){I.unshift({t,d:Date.now()});LS.set("zh-ideas",I);drawIdeas()}
+$("iadd").onclick=()=>{const t=$("iq").value.trim();if(!t)return;saveIdea(t);$("iq").value=""};drawIdeas();
+})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

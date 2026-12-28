@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Всё о Душе — духовные наставники — Studio Factura</title>
+<meta name="description" content="Что такое душа, где она находится и что с ней после смерти — в разных религиях, у разных народов и в разные времена. Спокойно, уважительно, без споров.">
+<meta property="og:image" content="https://studiofactura.com/img/nastavnik/dusha-cover.webp">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#16110c;--panel:#221a12;--panel2:#2c2218;--ink:#f7efe3;--muted:#cdbfa9;--line:#4a3a27;--acc:#f1c27a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#5a4122,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,6vw,3rem)/1.12 "Rubik",sans-serif;color:var(--acc);text-wrap:balance}
+h2{margin:0 0 8px;font:800 1.35rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:0 0 6px;font:800 1.2rem/1.25 "Rubik",sans-serif;color:var(--acc);display:flex;gap:10px;align-items:center}
+.ic{font-size:1.5em;line-height:1;flex:none}
+.lead{margin:0;text-align:center;color:var(--muted);max-width:720px;justify-self:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card p{margin:.4em 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 14px;font:800 15px "Nunito",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#2a1c0c}
+.list{display:grid;gap:14px}
+ul{margin:6px 0;padding-left:22px}li{margin:6px 0}
+.note{color:var(--muted);font-size:14px}
+.help{background:#2a1714;border-color:#7a3a2c}
+.help a{color:#ffb08f}
+a{color:var(--acc)}
+#q{width:100%;background:#120d08;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit}
+.emb{justify-self:center;width:96px;height:96px;border-radius:50%;border:2px solid var(--line);object-fit:cover;box-shadow:0 0 28px #f1c27a55}
+.cover{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;border:1px solid var(--line);display:block}
+.ba{float:right;width:84px;height:84px;margin:0 0 8px 12px;border-radius:16px;background:#fff;object-fit:cover}
+.ico{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/nastavnik/">← Духовные наставники</a></nav>
+<img class="emb" src="/nbn-zerkalo/img/nastavnik/dusha-avatar.webp" alt="Эмблема страницы «Всё о Душе»: золотая птица над ладонями" width="96" height="96">
+<h1>🕊 Всё о Душе</h1>
+<p class="lead">Что такое душа, где она находится и что с ней происходит после физической смерти — так отвечали на эти вопросы разные религии, народы и времена. Мы ничего не навязываем: рассказываем, во что верят и верили люди, а выбор остаётся за тобой.</p>
+<img class="cover" src="/nbn-zerkalo/img/nastavnik/dusha-cover.webp" alt="Золотая птица-душа над берегом озера, внизу — знаки разных традиций: египетский сокол, колесо дхармы, свеча в готической арке, полумесяц, лотос, берёзовая роща" width="1600" height="900" fetchpriority="high">
+<section class="card" aria-label="Поиск и фильтр">
+<input id="q" type="search" placeholder="Найти: буддизм, Египет, рай, перерождение…" aria-label="Поиск">
+<div class="chips" style="margin-top:10px"><button type="button" class="chip" data-g="" aria-pressed="true">Все</button><button type="button" class="chip" data-g="anc" aria-pressed="false">Древние цивилизации</button><button type="button" class="chip" data-g="world" aria-pressed="false">Мировые религии</button><button type="button" class="chip" data-g="folk" aria-pressed="false">Народные верования</button><button type="button" class="chip" data-g="mind" aria-pressed="false">Философия и наука</button></div>
+<p class="note" style="margin:10px 0 0;text-align:center" id="cnt"></p>
+</section>
+<div class="list" id="list">
+<article class="card tr" data-g="anc" id="t1"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/egypt-ba.webp" alt="" width="52" height="52" loading="lazy">Древний Египет</h3>
+<details open><summary>Что такое душа</summary><p>Человек состоит из нескольких частей. «Ка» — жизненная сила, двойник; «ба» — личность, изображалась птицей с головой человека; «ах» — просветлённая сущность, живущая среди звёзд и богов.</p></details>
+<details><summary>Где она находится</summary><p>Центром личности и памяти считалось сердце, а не мозг: поэтому его бережно оставляли в теле при бальзамировании.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Умерший идёт через Дуат, подземный мир. На суде Осириса сердце кладут на весы против пера богини Маат (правды). Лёгкое сердце — вход в «Поля Иалу», вечную жизнь; тяжёлое съедает чудовище Амт. Тело сохраняли, чтобы «ка» и «ба» имели куда вернуться.</p></details></article>
+<article class="card tr" data-g="anc" id="t2"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-tablichka.webp" alt="" width="52" height="52" loading="lazy">Месопотамия (Шумер, Вавилон)</h3>
+<details open><summary>Что такое душа</summary><p>У человека есть «этему» — дух, тень умершего, который остаётся после смерти.</p></details>
+<details><summary>Где она находится</summary><p>Живёт в теле до смерти; потом уходит под землю.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Все умершие, и цари, и бедняки, попадают в Иркаллу, «страну без возврата»: сумрачный дом праха, где питаются глиной. Участь облегчали заупокойные приношения живых. Мрачная картина без награды за добродетель — одна из самых древних записанных.</p></details></article>
+<article class="card tr" data-g="anc" id="t3"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-babochka.webp" alt="" width="52" height="52" loading="lazy">Древняя Греция и Рим</h3>
+<details open><summary>Что такое душа</summary><p>У Гомера «психе» — тень, дыхание жизни, которое покидает тело. Позже Орфики, Пифагор и Платон учили иначе: душа бессмертна, божественна и старше тела; тело для неё «темница» или «могила».</p></details>
+<details><summary>Где она находится</summary><p>Платон делит душу на три части (разум, воля, желания) и помещает разум в голове. Аристотель считал душу «формой» живого тела, неотделимой от него.</p></details>
+<details><summary>Что с ней после смерти</summary><p>У Гомера умершие — бледные тени в Аиде. У Платона душа получает суд, награду или наказание и может перевоплощаться (учение о переселении). Римляне почитали душу предков (манов) и приносили им дары.</p></details></article>
+<article class="card tr" data-g="anc" id="t4"><h3><span class="ic">🛡</span>Скандинавы и германцы</h3>
+<details open><summary>Что такое душа</summary><p>Несколько понятий: «фюльгья» — дух-спутник человека, «хамр» — облик, «ханд» — разум. Сведения дошли в поздних записях («Эдда», саги).</p></details>
+<details><summary>Где она находится</summary><p>Родовая судьба связана с родом: души предков остаются рядом с живыми.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Павшие воины — в Вальхалле Одина или в чертоге Фрейи. Остальные идут в Хельхейм, в царство богини Хель, а утонувшие — к Ран. Единой картины не было, у разных земель и времён представления отличались.</p></details></article>
+<article class="card tr" data-g="anc" id="t5"><h3><span class="ic">🌿</span>Кельты</h3>
+<details open><summary>Что такое душа</summary><p>По античным авторам (Цезарь, Диодор), друиды учили, что душа бессмертна. Свидетельств самих кельтов мало; легенды записаны уже в христианское время.</p></details>
+<details><summary>Где она находится</summary><p>Мир живых и «Иной мир» (Тир-на-Ног, Аннон) лежат рядом и пересекаются в особые дни, например в Самайн.</p></details>
+<details><summary>Что с ней после смерти</summary><p>После смерти душа переходит в Иной мир, где жизнь продолжается. Римские авторы писали, что кельты верят в переход души в новое тело. Историки спорят, насколько это точно.</p></details></article>
+<article class="card tr" data-g="anc" id="t6"><h3><span class="ic">🔥</span>Ацтеки и майя</h3>
+<details open><summary>Что такое душа</summary><p>Ацтеки различали несколько «душевных центров»: «тонали» (в голове, жизненная сила и судьба), «теойолиа» (в сердце, личность), «ихийотль» (в печени, дыхание, энергия).</p></details>
+<details><summary>Где она находится</summary><p>Тело — вместилище этих сил; сердце и голова особенно важны.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Путь души зависел не от поведения, а от способа смерти. Воины и умершие при родах шли к солнцу, утонувшие — в рай Тлалока, остальные — в Миктлан, девять уровней подземного мира, где после четырёх лет душа растворялась.</p></details></article>
+<article class="card tr" data-g="folk" id="t7"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-ptica.webp" alt="" width="52" height="52" loading="lazy">Славяне</h3>
+<details open><summary>Что такое душа</summary><p>Душа — «пар», «дух», дыхание, жизненная сила. Дохристианские представления известны фрагментарно: по обрядам, песням, сказкам и поздним записям. Строгих «догматов» не было.</p></details>
+<details><summary>Где она находится</summary><p>Душа живёт в теле; в обрядах ей придают облик птицы, мотылька или пара. Домашние духи (домовой) часто связаны с душами предков.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Умерших провожают обрядами, оставляют еду, открывают окно или дверь. Они возвращаются в особые дни (поминальные дни, «деды»). Загробный мир — «тот свет», «ирий» или «навь»: тёплая страна за морем или за горами. После принятия христианства обряды слились с церковными.</p></details></article>
+<article class="card tr" data-g="folk" id="t8"><h3><span class="ic">🦅</span>Шаманские народы Сибири и Арктики</h3>
+<details open><summary>Что такое душа</summary><p>У человека несколько душ: одна даёт жизнь и дыхание, другая может покидать тело во сне или в трансе, третья остаётся при теле после смерти. Число и названия различаются у эвенков, хантов, бурят, саамов и других.</p></details>
+<details><summary>Где она находится</summary><p>Душа-тень или свободная душа может путешествовать во сне. Утрата души считается причиной болезни.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Шаман путешествует в верхний и нижний миры, ищет и возвращает потерянные души и провожает умерших. После смерти душа идёт в страну предков, иногда возвращается в новорождённом из того же рода.</p></details></article>
+<article class="card tr" data-g="folk" id="t9"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-baobab.webp" alt="" width="52" height="52" loading="lazy">Традиции Западной Африки (йоруба и другие)</h3>
+<details open><summary>Что такое душа</summary><p>У йоруба человек имеет «эмi» (дыхание, жизнь от Бога) и «ори» (внутренняя «голова»: личность и судьба, выбранная перед рождением). Африканских традиций сотни, это только одна из них.</p></details>
+<details><summary>Где она находится</summary><p>Ори — «внутренняя голова»: её связывают с головой человека и посвящают ей обряды.</p></details>
+<details><summary>Что с ней после смерти</summary><p>После смерти человек уходит в мир предков. Если жизнь была добра, а похороны проведены правильно, он становится почитаемым предком и может вернуться в семью новым ребёнком. Предки — часть живого сообщества.</p></details></article>
+<article class="card tr" data-g="folk" id="t10"><h3><span class="ic">🦘</span>Аборигены Австралии</h3>
+<details open><summary>Что такое душа</summary><p>Для многих народов человек и земля неразделимы. Часто говорят о «духе-ребёнке», который приходит от определённого места — священного источника, скалы, дерева.</p></details>
+<details><summary>Где она находится</summary><p>Душа связана с землёй рода и «Временем сновидений», в котором мир был создан предками-духами.</p></details>
+<details><summary>Что с ней после смерти</summary><p>После смерти дух возвращается к земле предков или в место, откуда пришёл, и снова может стать новой жизнью. Обычаи различаются между сотнями народов; здесь только общий очерк.</p></details></article>
+<article class="card tr" data-g="folk" id="t11"><h3><span class="ic">⛩</span>Синто (Япония)</h3>
+<details open><summary>Что такое душа</summary><p>Душа («тама») существует; у человека есть добрая и буйная стороны. Умершие становятся «ками» — духами, которых можно почитать в семейном алтаре.</p></details>
+<details><summary>Где она находится</summary><p>Дух связан с родом, домом и местом.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Древние мифы описывают «Ёми», подземную страну умерших, нечистую для живых. Позднее смерть связали с буддийскими представлениями, а потому японцы часто совмещают синтоистские обряды жизни и буддийские обряды смерти. Предки со временем очищаются и становятся защитниками рода.</p></details></article>
+<article class="card tr" data-g="world" id="t12"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-derevo.webp" alt="" width="52" height="52" loading="lazy">Иудаизм</h3>
+<details open><summary>Что такое душа</summary><p>В Торе и традиции описывают уровни души: «нефеш» (жизненная душа), «руах» (дух) и «нешама» (высшая, дыхание Бога). Каббала добавляет «хая» и «ехида».</p></details>
+<details><summary>Где она находится</summary><p>Библия говорит: Бог вдохнул в человека «дыхание жизни». Душа связана с кровью, с дыханием; мудрецы называют её «частью Бога свыше».</p></details>
+<details><summary>Что с ней после смерти</summary><p>Ранние книги: умершие в Шеоле, безмолвной тени. Позже раввинская традиция говорит о Грядущем мире (Олам а-ба), суде, воскресении мёртвых; праведники получают долю в нём. Каббала допускает «гильгуль» (перевоплощение). Взгляды различаются между течениями и мыслителями, а многие подчёркивают жизнь здесь и сейчас.</p></details></article>
+<article class="card tr" data-g="world" id="t13"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-golub.webp" alt="" width="52" height="52" loading="lazy">Православие</h3>
+<details open><summary>Что такое душа</summary><p>Душа сотворена Богом, бессмертна, духовна, неотделима от личности. Человек — единство души и тела.</p></details>
+<details><summary>Где она находится</summary><p>Душа не занимает места в пространстве; тело её орган. Святые отцы говорят о «сердце» как духовном центре.</p></details>
+<details><summary>Что с ней после смерти</summary><p>После смерти душа проходит частный суд. Предание рассказывает о «мытарствах» — испытаниях. Душа ожидает Всеобщего суда и воскресения тел. Молитвы, милостыня и поминовение, по вере Церкви, помогают душам умерших. Конечное состояние — рай или ад; в догмате о посмертной участи Церковь не даёт подробностей.</p></details></article>
+<article class="card tr" data-g="world" id="t14"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-golub.webp" alt="" width="52" height="52" loading="lazy">Католичество</h3>
+<details open><summary>Что такое душа</summary><p>Душа духовна и бессмертна, творится Богом для каждого человека, «форма тела» по учению Фомы Аквинского.</p></details>
+<details><summary>Где она находится</summary><p>Душа не находится в какой-то части тела, а «оживляет» его целиком.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Частный суд сразу после смерти: рай, ад или Чистилище — очищение для тех, кто спасён, но ещё не готов к небесам. В конце времён — Всеобщий суд и воскресение тел. Молитвы и Месса за усопших помогают душам в Чистилище.</p></details></article>
+<article class="card tr" data-g="world" id="t15"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-golub.webp" alt="" width="52" height="52" loading="lazy">Протестантизм</h3>
+<details open><summary>Что такое душа</summary><p>Тоже говорит о душе, но подчёркивает спасение верой и благодатью. Лютеране, реформаты, баптисты, пятидесятники и другие понимают детали по-разному.</p></details>
+<details><summary>Где она находится</summary><p>Душа — дух человека в отношении с Богом; точное место не определяют.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Большинство протестантов верят, что верующий после смерти сразу с Христом, а в конце времён будет воскресение и суд. Чистилище отвергают. Отдельные течения (адвентисты, свидетели Иеговы) учат о «сне» или небытии до воскресения.</p></details></article>
+<article class="card tr" data-g="world" id="t16"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-polumesyac.webp" alt="" width="52" height="52" loading="lazy">Ислам</h3>
+<details open><summary>Что такое душа</summary><p>Коран различает «рух» — дух, дар Божий, о природе которого сказано: «знание о нём — у Господа», и «нафс» — «я», душа, у которой есть уровни: склонная к злу, укоряющая, спокойная.</p></details>
+<details><summary>Где она находится</summary><p>Душа входит в плод по воле Аллаха (в традиции — на 120-й день). Точного места она не имеет.</p></details>
+<details><summary>Что с ней после смерти</summary><p>После смерти душа остаётся в «барзахе», промежуточном состоянии до Дня воскресения. Затем воскресение, суд по делам, мост ас-Сират, рай (Джанна) или ад (Джаханнам). Праведным — милость Божья; многие верующие молятся за умерших.</p></details></article>
+<article class="card tr" data-g="world" id="t17"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-lotos.webp" alt="" width="52" height="52" loading="lazy">Индуизм</h3>
+<details open><summary>Что такое душа</summary><p>«Атман» — истинное «я», неизменное, не рождающееся и не умирающее. В адвайта-веданте оно тождественно высшей реальности — Брахману; в дуалистических школах остаётся отличным от Бога.</p></details>
+<details><summary>Где она находится</summary><p>Атман — «в сердце», но не ограничен им. Он обитает в тонком теле, которое переходит из жизни в жизнь.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Закон кармы и круговорот перерождений — «сансара». Тело умирает, атман принимает новое. Цель — «мокша», освобождение от круговорота. В «Бхагавад-гите»: «Как человек сбрасывает старые одежды, так и душа принимает новые тела».</p></details></article>
+<article class="card tr" data-g="world" id="t18"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-koleso.webp" alt="" width="52" height="52" loading="lazy">Буддизм</h3>
+<details open><summary>Что такое душа</summary><p>Будда учил «анатте»: нет вечного неизменного «я». Личность — поток из пяти совокупностей (тело, чувства, восприятие, формации, сознание), постоянно меняющийся.</p></details>
+<details><summary>Где она находится</summary><p>Постоянной «души» нет ни в сердце, ни в мозге. Сознание зависит от условий.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Тем не менее есть перерождение: поток сознания, подобно пламени, зажигающему другое, переходит в новую жизнь по закону кармы. В тибетской традиции между смертью и новым рождением длится «бардо». Цель — нирвана, угасание причин страдания.</p></details></article>
+<article class="card tr" data-g="world" id="t19"><h3><span class="ic">🌀</span>Джайнизм</h3>
+<details open><summary>Что такое душа</summary><p>«Джива» — вечная, осознающая душа, присущая всем живым существам, даже мельчайшим. Карма — тонкая материя, которая «липнет» к душе и утяжеляет её.</p></details>
+<details><summary>Где она находится</summary><p>Душа заполняет тело, принимает его размер и форму.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Душа перерождается, пока не очистится. Достигнув освобождения, она поднимается на вершину вселенной и живёт там в вечном знании и блаженстве. Отсюда строгое ненасилие (ахимса) ко всем живым существам.</p></details></article>
+<article class="card tr" data-g="world" id="t20"><h3><span class="ic">🙏</span>Сикхизм</h3>
+<details open><summary>Что такое душа</summary><p>«Атма» — искра Бога («Ик Онкар») в каждом человеке. Душа и Бог — не одно и то же, но связаны, как капля и океан.</p></details>
+<details><summary>Где она находится</summary><p>Душа находится в сердце-уме, где слышно «Слово».</p></details>
+<details><summary>Что с ней после смерти</summary><p>Души проходят череду воплощений по карме; человеческая жизнь — шанс соединиться с Богом и выйти из круговорота (мукти). Рая и ада в буквальном смысле нет: удалённость от Бога — страдание, близость — блаженство.</p></details></article>
+<article class="card tr" data-g="world" id="t21"><h3><img class="ico" src="/nbn-zerkalo/img/nastavnik/ico-inyan.webp" alt="" width="52" height="52" loading="lazy">Даосизм и китайские традиции</h3>
+<details open><summary>Что такое душа</summary><p>Две души: «хунь» (лёгкая, небесная, связана с разумом) и «по» (тяжёлая, земная, связана с телом). Для даосов человек — соединение «ци», и цель — сохранить и очистить эту энергию.</p></details>
+<details><summary>Где она находится</summary><p>Хунь и по в теле живут вместе; при смерти расходятся: хунь поднимается, по уходит в землю.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Народная религия: почитание предков, поминальные дни (Цинмин), жертвы бумажными деньгами. Даосы стремятся к бессмертию — не телесному, а слиянию с Дао. Конфуций сдержанно говорил: «Не зная жизни, как можно знать смерть?»</p></details></article>
+<article class="card tr" data-g="world" id="t22"><h3><span class="ic">🔥</span>Зороастризм</h3>
+<details open><summary>Что такое душа</summary><p>«Урван» — душа человека, существующая до рождения, как «фраваши» (ангел-хранитель, высшее «я») и после смерти.</p></details>
+<details><summary>Где она находится</summary><p>После смерти душа остаётся у тела три дня.</p></details>
+<details><summary>Что с ней после смерти</summary><p>На рассвете четвёртого дня душа подходит к мосту Чинват. Добрые дела делают мост широким, и проводница-дева ведёт душу в «Дом песни». Злые — мост становится тонким, как лезвие, и душа падает в ад. В конце времён — обновление мира и воскресение.</p></details></article>
+<article class="card tr" data-g="world" id="t23"><h3><span class="ic">🌟</span>Бахаи</h3>
+<details open><summary>Что такое душа</summary><p>Душа — вечная, духовная; рождается вместе с телом, но не умирает. Она отражает качества Бога и развивается всю жизнь.</p></details>
+<details><summary>Где она находится</summary><p>Душа не находится в теле: тело — «окно», через которое она действует.</p></details>
+<details><summary>Что с ней после смерти</summary><p>После смерти душа продолжает развитие в «мирах Божьих»; рай и ад понимаются как близость к Богу и удалённость от Него, а не как места. Перерождения нет.</p></details></article>
+<article class="card tr" data-g="world" id="t24"><h3><span class="ic">🕯</span>Саентология</h3>
+<details open><summary>Что такое душа</summary><p>Человек — «тетан», бессмертное духовное существо, которое имеет тело и разум, но не является ими. Это учение Л. Рона Хаббарда.</p></details>
+<details><summary>Где она находится</summary><p>Тетан не имеет массы и места; он «вне» пространства и времени, но может воздействовать на тело.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Саентологи верят, что тетан живёт много жизней и после смерти берёт новое тело, а не уходит в рай или ад. Цель — «спасти» (освободить) тетана, повысить его способности через одитинг. Взгляды Церкви описываются здесь как её собственные; учёные и общества оценивают их по-разному.</p></details></article>
+<article class="card tr" data-g="mind" id="t25"><h3><span class="ic">📜</span>Философы</h3>
+<details open><summary>Что такое душа</summary><p>Платон: душа бессмертна и старше тела. Аристотель: душа — «форма» живого. Декарт: душа (мышление) и тело — разные субстанции. Кант: бессмертие души невозможно доказать, но разум вынужден его допускать для нравственности. Материалисты (Эпикур, Лукреций): душа состоит из тонких атомов и рассеивается со смертью.</p></details>
+<details><summary>Где она находится</summary><p>Декарт искал «связь» души и тела в шишковидной железе — теперь знаем, что это ошибка, но вопрос «как связаны сознание и тело» остался.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Эпикур: «Смерть для нас — ничто: пока мы есть, её нет; когда она есть — нас нет». Другие, от Платона до современных дуалистов, верят в продолжение жизни.</p></details></article>
+<article class="card tr" data-g="mind" id="t26"><h3><span class="ic">🧠</span>Наука</h3>
+<details open><summary>Что такое душа</summary><p>Нейробиология изучает сознание как работу мозга. Большинство учёных считает, что личность, память и сознание зависят от мозга. Что такое сознание и как оно возникает — «трудная проблема», она остаётся открытой.</p></details>
+<details><summary>Где она находится</summary><p>Повреждение определённых отделов мозга меняет личность, память, речь. Но «где находится сознание» наука точно ещё не знает.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Наука не может исследовать «жизнь после смерти» напрямую. Околосмертные переживания (туннель, свет, покой) люди описывают по всему миру; одни исследователи объясняют их работой мозга при нехватке кислорода, другие считают вопрос открытым. Окончательных доказательств в обе стороны нет.</p></details></article>
+<article class="card tr" data-g="mind" id="t27"><h3><span class="ic">🌫</span>Атеизм и агностицизм</h3>
+<details open><summary>Что такое душа</summary><p>Атеисты не верят в отдельную нематериальную душу: «душа» для них — образное название личности, сознания и характера. Агностики считают, что ответа нет, и честно говорят «не знаю».</p></details>
+<details><summary>Где она находится</summary><p>Личность — свойство живого мозга и тела.</p></details>
+<details><summary>Что с ней после смерти</summary><p>Смерть — конец сознания, но жизнь человека продолжается в памяти близких, делах, детях и в природе. Для многих это придаёт ценность каждому дню и поводу для ответственности и любви.</p></details></article>
+</div>
+<p class="card note" id="none" hidden>Ничего не нашлось. Попробуй другое слово.</p>
+<section class="card"><h2>Что повторяется у разных народов</h2>
+<ul>
+<li><b>Дыхание.</b> Во многих языках слово «душа» родственно слову «дыхание» или «ветер»: греческое «психе», еврейское «руах», латинское «анима», славянское «дух».</li>
+<li><b>Продолжение.</b> Огромное большинство культур допускало жизнь после смерти. Различаются лишь способы: рай и ад, перерождение, слияние с Богом, мир предков.</li>
+<li><b>Суд и справедливость.</b> Во многих традициях (египетской, зороастрийской, христианской, исламской, индийской через карму) важно, как человек жил.</li>
+<li><b>Забота об умерших.</b> Похороны, поминки, молитвы, дары, свечи — почти везде живые не бросают ушедших.</li>
+<li><b>Тайна.</b> Даже внутри одной веры мудрецы признают, что полное знание о душе нам недоступно.</li>
+</ul></section>
+<section class="card"><h2>Перекрёсток: ангел-хранитель и ангел-искуситель</h2><p>Во многих традициях у человека есть два голоса: один шепчет «будь добр», другой «возьми лёгкий путь». Решает всегда сам человек.</p><video src="/nbn-zerkalo/nastavnik/dusha/media/perekrestok.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px"></video><p class="note">Видео сделано в Kling по задумке Шурика.</p></section><section class="card"><h2>Честно о главном</h2>
+<p>Страница — краткий очерк, а не учебник. Внутри каждой веры есть течения и споры, а у народных верований — сотни вариантов; мы описываем самое основное и пишем «верят», когда речь о вере, а не о доказанном факте. Если нужны подробности, спросите наставника своей традиции в <a href="/nbn-zerkalo/nastavnik/">Вселенной духовного наставника</a> или живого священника, раввина, имама, монаха.</p>
+<p class="note">Тексты подготовлены вместе с Иным Разумом. Если вы нашли неточность — напишите на partners@studiofactura.com, мы исправим.</p></section>
+<section class="card help"><h2>Если вы потеряли близкого</h2>
+<p>Когда вопрос о душе приходит вместе с горем, разговор с живым человеком помогает больше любых текстов. <a href="/help-lines/">Телефоны доверия и помощь рядом</a>.</p></section>
+</div>
+<script>
+(function(){
+var g="",q="";
+var cards=[].slice.call(document.querySelectorAll(".tr"));
+function apply(){var n=0;cards.forEach(function(c){var ok=(!g||c.dataset.g===g)&&(!q||c.textContent.toLowerCase().indexOf(q)>-1);c.hidden=!ok;if(ok)n++;
+ if(q&&ok)c.querySelectorAll("details").forEach(function(d){d.open=true})});
+ document.getElementById("none").hidden=n>0;document.getElementById("cnt").textContent="Показано: "+n+" из "+cards.length}
+document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){g=b.dataset.g;document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});apply()}});
+document.getElementById("q").oninput=function(){q=this.value.trim().toLowerCase();apply()};
+apply();
+})();
+</script>
+</body>
+</html>

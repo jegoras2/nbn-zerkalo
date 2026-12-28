@@ -1,0 +1,75 @@
+<!doctype html><html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Диспетчер — Такси и курьеры</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/taxi/tx.css?v=1"><link rel="icon" href="/nbn-zerkalo/img/taksi/app-icon-512.png">
+<style>.w{max-width:1100px}</style>
+</head><body><main class="w">
+<h1>🎧 Диспетчер службы</h1>
+<section id="login" class="c">
+  <div class="tabs"><button type="button" id="tIn" aria-pressed="true">Войти</button><button type="button" id="tNew">Открыть новую службу</button></div>
+  <div id="fIn" style="display:grid;gap:10px"><input id="slug" placeholder="Адрес службы, например a2b" autocapitalize="off"><input id="pin" type="password" placeholder="PIN диспетчера"><button type="button" class="btn" id="enter">Войти</button></div>
+  <div id="fNew" hidden style="display:grid;gap:10px">
+    <input id="nName" placeholder="Название службы, например «Такси Вильнюс»"><input id="nSlug" placeholder="Короткий адрес латиницей: vilnius-taxi" autocapitalize="off">
+    <input id="nCity" placeholder="Город"><input id="nPhone" placeholder="Телефон диспетчера"><input id="nZello" placeholder="Канал Zello службы (необязательно)">
+    <input id="nPin" type="password" placeholder="Придумайте PIN — минимум 6 знаков"><button type="button" class="btn g" id="create">Открыть службу</button>
+  </div>
+  <p class="mut" id="lerr" style="color:#ff8a95"></p>
+</section>
+
+<section id="app" hidden style="display:grid;gap:14px">
+  <section class="c"><h2 id="pname"></h2>
+    <p class="mut">Ссылка для клиентов: <a id="clink" target="_blank" rel="noopener"></a> — поставьте на сайт, в соцсети, на визитку и QR-код в машине.</p>
+    <img id="qr" alt="QR-код заказа" width="150" height="150" style="background:#fff;border-radius:10px;padding:6px">
+  </section>
+  <section class="c" id="sosBox" hidden style="border-color:var(--r)"></section>
+  <section class="c"><h2>📋 Заказы</h2><div style="overflow:auto"><table id="orders"></table></div>
+    <details><summary style="cursor:pointer;font-weight:800">☎ Принять заказ по телефону</summary>
+      <div style="display:grid;gap:8px;margin-top:8px"><div class="row"><select id="oKind"><option value="ride">🚕 Поездка</option><option value="delivery">📦 Доставка</option><option value="cargo">🚚 Грузовое</option></select><input id="oName" placeholder="Имя клиента"><input id="oPhone" placeholder="Телефон клиента"></div>
+      <div class="row"><input id="oFrom" placeholder="Откуда"><input id="oTo" placeholder="Куда"></div><input id="oNotes" placeholder="Комментарий (кресло, клетка, подъезд…)">
+      <button type="button" class="btn" id="oAdd">Создать заказ — водители рядом увидят его</button></div></details>
+  </section>
+  <section class="c"><h2>🚗 Водители</h2><div style="overflow:auto"><table id="drivers"></table></div>
+    <details><summary style="cursor:pointer;font-weight:800">＋ Добавить водителя</summary>
+      <div style="display:grid;gap:8px;margin-top:8px"><div class="row"><input id="dName" placeholder="Имя"><input id="dPhone" placeholder="Телефон"></div>
+      <div class="row"><input id="dCar" placeholder="Машина, например Toyota Auris"><input id="dPlate" placeholder="Номер"><select id="dCls"><option value="eco">Эконом</option><option value="mid">Комфорт</option><option value="biz">Бизнес</option><option value="van">Минивэн</option><option value="cargo">Грузовая</option></select></div>
+      <div class="row"><label class="ck"><input type="checkbox" id="dSeat">👶 Кресло</label><label class="ck"><input type="checkbox" id="dCage">🐾 Клетка</label><label class="ck"><input type="checkbox" id="dDel">📦 Доставка</label></div>
+      <p class="mut">Перед допуском проверьте документы водителя и справку об отсутствии судимости, затем отметьте «✓ Проверен».</p>
+      <button type="button" class="btn g" id="dAdd">Добавить и получить ссылку водителя</button><p id="dOut" class="mut"></p></div></details>
+  </section>
+  <section class="c"><h2>⚙ Служба</h2><div class="row"><input id="sPhone" placeholder="Телефон диспетчера"><input id="sZello" placeholder="Канал Zello"><input id="sCity" placeholder="Город"></div><button type="button" class="btn l" id="sSave">Сохранить</button></section>
+</section>
+</main>
+<script src="/taxi/tx.js?v=1"></script>
+<script>
+const {api,esc}=TX;const $=i=>document.getElementById(i);
+let K=null;try{K=JSON.parse(localStorage.getItem("tx-op")||"null")}catch{}
+const H=()=>({"x-tx-park":K.slug,"x-tx-pin":K.pin});let tm=0;
+const tab=n=>{$("tIn").setAttribute("aria-pressed",!n);$("tNew").setAttribute("aria-pressed",n);$("fIn").hidden=n;$("fNew").hidden=!n};
+$("tIn").onclick=()=>tab(false);$("tNew").onclick=()=>tab(true);
+$("enter").onclick=()=>{K={slug:$("slug").value.trim().toLowerCase(),pin:$("pin").value};load()};
+$("create").onclick=async()=>{const j=await api("park_new",{name:$("nName").value,slug:$("nSlug").value,city:$("nCity").value,phone:$("nPhone").value,zello:$("nZello").value,pin:$("nPin").value});
+  if(j.error){$("lerr").textContent={exists:"Такой адрес уже занят",short:"PIN — минимум 6 знаков",name:"Укажите название и адрес (латиница, от 3 знаков)"}[j.error]||j.error;return}K={slug:j.slug,pin:$("nPin").value};load()};
+const ST={open:"🟡 ищет водителя",assigned:"🚗 едет к клиенту",arrived:"📍 на месте",riding:"🛣 в пути",done:"✅ выполнен",cancelled:"✖ отменён"};
+const CL={eco:"Эконом",mid:"Комфорт",biz:"Бизнес",van:"Минивэн",cargo:"Грузовая"};
+async function load(){clearTimeout(tm);if(!K)return;const j=await api("op_state",null,H());
+  if(j.error){$("lerr").textContent=j.error==="pin"?"PIN не подошёл":j.error==="no_park"?"Служба не найдена":j.error;$("login").hidden=false;$("app").hidden=true;return}
+  try{localStorage.setItem("tx-op",JSON.stringify(K))}catch{}$("login").hidden=true;$("app").hidden=false;
+  const link=location.origin+"/taxi/zakaz/?park="+j.park.slug;$("pname").textContent="🚕 "+j.park.name+(j.park.city?" · "+j.park.city:"");$("clink").href=link;$("clink").textContent=link;
+  $("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+encodeURIComponent(link);
+  $("sPhone").value=j.park.phone||"";$("sZello").value=j.park.zello||"";$("sCity").value=j.park.city||"";
+  const dn=Object.fromEntries(j.drivers.map(d=>[d.id,d.name]));
+  $("sosBox").hidden=!j.sos.length;$("sosBox").innerHTML=j.sos.map(s=>`<p class="big" style="color:#ff8a95">🆘 SOS: ${esc(s.name)} · ${new Date(s.ts).toLocaleTimeString()} · едут на помощь: ${JSON.parse(s.going||"[]").length}</p><div class="row">${s.lat?`<a class="btn r" href="${TX.map(s.lat,s.lng)}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🗺 Где</a>`:""}<button type="button" class="btn l" data-sx="${s.id}">Закрыть тревогу</button></div>`).join("");
+  $("sosBox").querySelectorAll("[data-sx]").forEach(b=>b.onclick=async()=>{await api("op_sos_close",{id:+b.dataset.sx},H());load()});
+  $("orders").innerHTML="<tr><th>#</th><th>Вид</th><th>Маршрут</th><th>Клиент</th><th>Статус</th><th>Водитель</th><th></th></tr>"+j.orders.map(o=>`<tr><td>${o.id}</td><td>${{ride:"🚕",delivery:"📦",cargo:"🚚"}[o.kind]}${o.need_seat?" 👶":""}${o.need_cage?" 🐾":""}</td><td>${esc(o.from_place)} → ${esc(o.to_place)}${o.notes?"<br><small>"+esc(o.notes)+"</small>":""}</td><td>${esc(o.client_name||"")}<br><small>${esc(o.client_phone||"")}</small></td><td>${ST[o.status]||o.status}${o.status==="open"&&o.offers?"<br><small>предложений: "+o.offers+"</small>":""}${o.complaint?"<br><span class='tag r'>жалоба: не тот водитель</span>":""}${o.stars?"<br>⭐"+o.stars:""}</td><td>${esc(dn[o.driver_id]||"")}${o.eta?"<br><small>"+o.eta+" мин</small>":""}</td><td>${["open","assigned"].includes(o.status)?`<button type="button" class="btn l" data-c="${o.id}" style="padding:6px 10px">✖</button>`:""}</td></tr>`).join("");
+  $("orders").querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{await api("op_cancel",{id:+b.dataset.c},H());load()});
+  $("drivers").innerHTML="<tr><th>Водитель</th><th>Машина</th><th>Сейчас</th><th>⭐</th><th>Ссылка</th><th></th></tr>"+j.drivers.map(d=>`<tr><td>${d.photo?`<img src="${d.photo}" alt="" width="36" height="36" style="border-radius:50%;vertical-align:middle;object-fit:cover"> `:""}<b>${esc(d.name)}</b><br><small>${esc(d.phone||"")}</small></td><td>${esc(d.car||"")} ${esc(d.plate||"")}<br><small>${CL[d.cls]||d.cls}${d.seat?" · 👶":""}${d.cage?" · 🐾":""}${d.delivery?" · 📦":""}</small></td><td>${d.blocked?"<span class='tag r'>заблокирован</span>":d.online?(d.busy?"🟡 занят":"🟢 на линии"):"⚪"}${d.lat&&d.online?` <a href="${TX.map(d.lat,d.lng)}" target="_blank" rel="noopener">🗺</a>`:""}${!d.car_ok?"<br><small>нет фото машины</small>":""}</td><td>${d.rating??"—"}</td><td><small>/taksi/vod/?c=${d.code}</small></td><td><button type="button" class="btn ${d.verified?"g":"l"}" data-v="${d.id}|${d.verified?0:1}" style="padding:6px 10px">${d.verified?"✓ Проверен":"Проверить"}</button> <button type="button" class="btn ${d.blocked?"l":"r"}" data-b="${d.id}|${d.blocked?0:1}" style="padding:6px 10px">${d.blocked?"Разблок.":"Блок"}</button></td></tr>`).join("");
+  $("drivers").querySelectorAll("[data-v]").forEach(b=>b.onclick=async()=>{const[id,v]=b.dataset.v.split("|");await api("op_driver_set",{id:+id,verified:+v},H());load()});
+  $("drivers").querySelectorAll("[data-b]").forEach(b=>b.onclick=async()=>{const[id,v]=b.dataset.b.split("|");await api("op_driver_set",{id:+id,blocked:+v},H());load()});
+  tm=setTimeout(load,8000)}
+$("dAdd").onclick=async()=>{const j=await api("op_driver_add",{name:$("dName").value,phone:$("dPhone").value,car:$("dCar").value,plate:$("dPlate").value,cls:$("dCls").value,seat:$("dSeat").checked,cage:$("dCage").checked,delivery:$("dDel").checked},H());
+  $("dOut").innerHTML=j.ok?`✅ Отправьте водителю ссылку: <b>${location.origin}/taksi/vod/?c=${j.code}</b>`:"Ошибка: "+j.error;load()};
+$("oAdd").onclick=async()=>{const from=$("oFrom").value,to=$("oTo").value;const A=await TX.geocode(from),B=await TX.geocode(to);const n=$("oNotes").value;
+  const j=await api("op_order_add",{kind:$("oKind").value,from,to,flat:A?.lat,flng:A?.lng,tlat:B?.lat,tlng:B?.lng,name:$("oName").value,phone:$("oPhone").value,notes:n,seat:/кресл/i.test(n),cage:/клет|живот|собак|кош/i.test(n)},H());if(j.error)alert(j.error);load()};
+$("sSave").onclick=async()=>{await api("op_park_set",{phone:$("sPhone").value,zello:$("sZello").value,city:$("sCity").value},H());load()};
+if(K)load();
+</script><script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body></html>

@@ -1,0 +1,926 @@
+{
+ "tz": "Europe/Vilnius",
+ "channels": [
+  {
+   "id": "rebyata",
+   "name": "Ребятишки",
+   "ava": "/nbn-zerkalo/img/shurik-ava.webp",
+   "items": [
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/alisa-privet.mp4",
+     "t": "Алиса здоровается",
+     "d": 25.16,
+     "w": 720,
+     "h": 720,
+     "who": "Алиса",
+     "ava": "/nbn-zerkalo/img/ir/alisa.webp",
+     "ask": "Алиса, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/alisa-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/alisa-privetstvie-ru.mp4",
+     "t": "Алиса здоровается",
+     "d": 14.28,
+     "w": 1080,
+     "h": 1080,
+     "who": "Алиса",
+     "ava": "/nbn-zerkalo/img/ir/alisa.webp",
+     "ask": "Алиса, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/alisa-privetstvie-ru.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/arsik-privet.mp4",
+     "t": "Арсик здоровается",
+     "d": 16.77,
+     "w": 720,
+     "h": 720,
+     "who": "Арсик",
+     "ava": "/nbn-zerkalo/img/ir/arsik.webp",
+     "ask": "Арсик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/arsik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/chatik-privet.mp4",
+     "t": "Чатик здоровается",
+     "d": 17.65,
+     "w": 720,
+     "h": 720,
+     "who": "Чатик",
+     "ava": "/nbn-zerkalo/img/ir/chatik.webp",
+     "ask": "Чатик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/chatik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/chatik.mp4",
+     "t": "Чатик в эфире",
+     "d": 5.04,
+     "w": 720,
+     "h": 720,
+     "who": "Чатик",
+     "ava": "/nbn-zerkalo/img/ir/chatik.webp",
+     "ask": "Чатик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/chatik.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/chipik-privet.mp4",
+     "t": "Чипик здоровается",
+     "d": 5.06,
+     "w": 960,
+     "h": 960,
+     "who": "Чипик",
+     "ava": "/nbn-zerkalo/img/ir/chipik.webp",
+     "ask": "Чипик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/chipik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/cyan-privet.mp4",
+     "t": "Цянь здоровается",
+     "d": 19.32,
+     "w": 720,
+     "h": 720,
+     "who": "Цянь",
+     "ava": "/nbn-zerkalo/img/ir/cyan.webp",
+     "ask": "Цянь, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/cyan-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/cyan.mp4",
+     "t": "Цянь в эфире",
+     "d": 5.04,
+     "w": 720,
+     "h": 720,
+     "who": "Цянь",
+     "ava": "/nbn-zerkalo/img/ir/cyan.webp",
+     "ask": "Цянь, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/cyan.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/dina-privet.mp4",
+     "t": "Дина здоровается",
+     "d": 18.32,
+     "w": 720,
+     "h": 720,
+     "who": "Дина",
+     "ava": "/nbn-zerkalo/img/ir/dina.webp",
+     "ask": "Дина, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/dina-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/dzhemma-privet.mp4",
+     "t": "Джемма здоровается",
+     "d": 17.42,
+     "w": 720,
+     "h": 720,
+     "who": "Джемма",
+     "ava": "/nbn-zerkalo/img/ir/dzhemma.webp",
+     "ask": "Джемма, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/dzhemma-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/dzhemma.mp4",
+     "t": "Джемма в эфире",
+     "d": 5.04,
+     "w": 720,
+     "h": 720,
+     "who": "Джемма",
+     "ava": "/nbn-zerkalo/img/ir/dzhemma.webp",
+     "ask": "Джемма, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/dzhemma.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/garik-privet.mp4",
+     "t": "Гарик здоровается",
+     "d": 16.93,
+     "w": 720,
+     "h": 720,
+     "who": "Гарик",
+     "ava": "/nbn-zerkalo/img/ir/garik.webp",
+     "ask": "Гарик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/garik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/iksik-privet.mp4",
+     "t": "Иксик здоровается",
+     "d": 19.92,
+     "w": 720,
+     "h": 720,
+     "who": "Иксик",
+     "ava": "/nbn-zerkalo/img/ir/iksik.webp",
+     "ask": "Иксик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/iksik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/kadrik-privet.mp4",
+     "t": "Кадрик здоровается",
+     "d": 16.11,
+     "w": 720,
+     "h": 720,
+     "who": "Кадрик",
+     "ava": "/nbn-zerkalo/img/ir/kadrik.webp",
+     "ask": "Кадрик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/kadrik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/lola-privet.mp4",
+     "t": "Лола здоровается",
+     "d": 17.65,
+     "w": 720,
+     "h": 720,
+     "who": "Лола",
+     "ava": "/nbn-zerkalo/img/ir/lola.webp",
+     "ask": "Лола, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/lola-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/luna-privet.mp4",
+     "t": "Луна здоровается",
+     "d": 17.81,
+     "w": 720,
+     "h": 720,
+     "who": "Луна",
+     "ava": "/nbn-zerkalo/img/ir/luna.webp",
+     "ask": "Луна, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/luna-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/lyalya-privet.mp4",
+     "t": "Ляля здоровается",
+     "d": 12.21,
+     "w": 720,
+     "h": 720,
+     "who": "Ляля",
+     "ava": "/nbn-zerkalo/img/apps-ico/lyalya.webp",
+     "ask": "Ляля, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/lyalya-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/mira-privet.mp4",
+     "t": "Мира здоровается",
+     "d": 17.32,
+     "w": 720,
+     "h": 720,
+     "who": "Мира",
+     "ava": "/nbn-zerkalo/img/ir/mira.webp",
+     "ask": "Мира, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/mira-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/mirosha-privet.mp4",
+     "t": "Мироша здоровается",
+     "d": 16.6,
+     "w": 720,
+     "h": 720,
+     "who": "Мироша",
+     "ava": "/nbn-zerkalo/img/ir/mirosha.webp",
+     "ask": "Мироша, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/mirosha-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/notka-privet.mp4",
+     "t": "Нотка здоровается",
+     "d": 17.97,
+     "w": 720,
+     "h": 720,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/notka-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/optimus-privet.mp4",
+     "t": "Оптимус здоровается",
+     "d": 16.93,
+     "w": 720,
+     "h": 720,
+     "who": "Оптимус",
+     "ava": "/nbn-zerkalo/img/ir/optimus.webp",
+     "ask": "Оптимус, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/optimus-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/pilotik-privet.mp4",
+     "t": "Пилотик здоровается",
+     "d": 16.83,
+     "w": 720,
+     "h": 720,
+     "who": "Пилотик",
+     "ava": "/nbn-zerkalo/img/ir/pilotik.webp",
+     "ask": "Пилотик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/pilotik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/pochemuchka-privet.mp4",
+     "t": "Почемучка здоровается",
+     "d": 17.16,
+     "w": 720,
+     "h": 720,
+     "who": "Почемучка",
+     "ava": "/nbn-zerkalo/img/ir/pochemuchka.webp",
+     "ask": "Почемучка, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/pochemuchka-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/rina-privet.mp4",
+     "t": "Рина здоровается",
+     "d": 17.39,
+     "w": 720,
+     "h": 720,
+     "who": "Рина",
+     "ava": "/nbn-zerkalo/img/ir/rina.webp",
+     "ask": "Рина, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/rina-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/sakurik-privet.mp4",
+     "t": "Сакурик здоровается",
+     "d": 24.5,
+     "w": 720,
+     "h": 720,
+     "who": "Сакурик",
+     "ava": "/nbn-zerkalo/img/ir/sakurik.webp",
+     "ask": "Сакурик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/sakurik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/sakurik-rybki.mp4",
+     "t": "Сакурик в эфире",
+     "d": 10.0,
+     "w": 720,
+     "h": 720,
+     "who": "Сакурик",
+     "ava": "/nbn-zerkalo/img/ir/sakurik.webp",
+     "ask": "Сакурик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/shurik-lyalya.mp4",
+     "t": "Шурик в эфире",
+     "d": 5.06,
+     "w": 1112,
+     "h": 834,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/shurik-ava.webp",
+     "ask": "Шурик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/shurik-lyalya.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/shurik-privet.mp4",
+     "t": "Шурик здоровается",
+     "d": 12.54,
+     "w": 720,
+     "h": 720,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/shurik-ava.webp",
+     "ask": "Шурик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/shurik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/shurik-rost.mp4",
+     "t": "Шурик в эфире",
+     "d": 5.04,
+     "w": 1440,
+     "h": 1440,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/shurik-ava.webp",
+     "ask": "Шурик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/shurik-rost.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/tembrik-privet.mp4",
+     "t": "Тембрик здоровается",
+     "d": 5.06,
+     "w": 960,
+     "h": 960,
+     "who": "Тембрик",
+     "ava": "/nbn-zerkalo/img/ir/tembrik.webp",
+     "ask": "Тембрик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/tembrik-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/ozhili/trisha-privet.mp4",
+     "t": "Триша здоровается",
+     "d": 5.06,
+     "w": 960,
+     "h": 960,
+     "who": "Триша",
+     "ava": "/nbn-zerkalo/img/ir/trisha.webp",
+     "ask": "Триша, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/ozhili/trisha-privet.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/ir/druzya-16x9.mp4",
+     "t": "Друзья-ИР: знакомство",
+     "d": 167.52,
+     "w": 1920,
+     "h": 1080,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/shurik-ava.webp",
+     "ask": "Шурик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)",
+     "poster": "/nbn-zerkalo/media/ir/druzya-16x9.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/shurik/shurik-lyalya-sing.mp4",
+     "t": "Шурик и Ляля поют",
+     "d": 29.29,
+     "w": 960,
+     "h": 720,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/shurik-ava.webp",
+     "ask": "Шурик, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/notka/notka-zh-privet.mp4",
+     "t": "Нотка здоровается по-китайски",
+     "d": 22.93,
+     "w": 1280,
+     "h": 720,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/akva/multik/scena-01-privetstvie.mp4",
+     "t": "Аква: приветствие",
+     "d": 10.04,
+     "w": 544,
+     "h": 720,
+     "who": "Akva",
+     "ava": "/nbn-zerkalo/img/emblemy/aqua.webp",
+     "ask": "Akva, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/akva/multik/scena-02-tri-oblika.mp4",
+     "t": "Аква: три облика воды",
+     "d": 10.04,
+     "w": 848,
+     "h": 480,
+     "who": "Akva",
+     "ava": "/nbn-zerkalo/img/emblemy/aqua.webp",
+     "ask": "Akva, друг-ИР из Вселенной Note by Note (весёлый, добрый, говорит просто, как с другом)"
+    }
+   ],
+   "total": 677.01
+  },
+  {
+   "id": "bogi",
+   "name": "Боги Олимпа",
+   "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+   "items": [
+    {
+     "src": "/nbn-zerkalo/media/krug/rech/lunmu.mp4",
+     "t": "Слово богов: Лунму",
+     "d": 9.16,
+     "w": 540,
+     "h": 720,
+     "who": "Лунму",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Лунму, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/rech/lunmu.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/rech/pachamama.mp4",
+     "t": "Слово богов: Пачамама",
+     "d": 13.56,
+     "w": 540,
+     "h": 720,
+     "who": "Пачамама",
+     "ava": "/nbn-zerkalo/ring/img/bog-pachamama.webp",
+     "ask": "Пачамама, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/rech/pachamama.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/rech/ptah.mp4",
+     "t": "Слово богов: Птах",
+     "d": 14.21,
+     "w": 540,
+     "h": 720,
+     "who": "Птах",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Птах, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/rech/ptah.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/rech/uicilopochtli.mp4",
+     "t": "Слово богов: Уицилопочтли",
+     "d": 6.55,
+     "w": 540,
+     "h": 720,
+     "who": "Уицилопочтли",
+     "ava": "/nbn-zerkalo/ring/img/bog-uicilopochtli.webp",
+     "ask": "Уицилопочтли, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/rech/uicilopochtli.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/rech/venchan.mp4",
+     "t": "Слово богов: Вэньчан-ди",
+     "d": 14.93,
+     "w": 540,
+     "h": 720,
+     "who": "Вэньчан-ди",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Вэньчан-ди, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/rech/venchan.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/afina-sova.mp4",
+     "t": "Афина и сова",
+     "d": 5.04,
+     "w": 720,
+     "h": 956,
+     "who": "Афина",
+     "ava": "/nbn-zerkalo/ring/img/bog-afina.webp",
+     "ask": "Афина, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/afina-sova.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/boginya-drakon.mp4",
+     "t": "Богиня и дракон",
+     "d": 5.04,
+     "w": 960,
+     "h": 530,
+     "who": "Богиня с драконом",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Богиня с драконом, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/boginya-drakon.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/emblema-kruga.mp4",
+     "t": "Знак круга богов",
+     "d": 5.04,
+     "w": 720,
+     "h": 720,
+     "who": "Круг богов",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Круг богов, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/emblema-kruga.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/kruglyj-stol.mp4",
+     "t": "Круглый стол богов",
+     "d": 5.04,
+     "w": 960,
+     "h": 518,
+     "who": "Круглый стол богов",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Круглый стол богов, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/kruglyj-stol.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/nechzha-kolesa.mp4",
+     "t": "Нэчжа на огненных колёсах",
+     "d": 5.04,
+     "w": 720,
+     "h": 960,
+     "who": "Нэчжа",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Нэчжа, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/nechzha-kolesa.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/pta.mp4",
+     "t": "Птах",
+     "d": 5.04,
+     "w": 960,
+     "h": 960,
+     "who": "Птах",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Птах, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/pta.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/ptah-govorit-1.mp4",
+     "t": "Птах говорит",
+     "d": 12.62,
+     "w": 1280,
+     "h": 1280,
+     "who": "Птах",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Птах, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/ptah-govorit-1.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/ptah-govorit-2.mp4",
+     "t": "Птах говорит: продолжение",
+     "d": 10.79,
+     "w": 1280,
+     "h": 1280,
+     "who": "Птах",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Птах, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/ptah-govorit-2.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/solnce-muzyka.mp4",
+     "t": "Солнце и музыка",
+     "d": 5.04,
+     "w": 960,
+     "h": 530,
+     "who": "Солнце",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Солнце, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/solnce-muzyka.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/uehuekoyotl-baraban.mp4",
+     "t": "Уэуэкойотль и барабан",
+     "d": 5.04,
+     "w": 720,
+     "h": 960,
+     "who": "Уэуэкойотль",
+     "ava": "/nbn-zerkalo/ring/img/bog-uehuekoyotl.webp",
+     "ask": "Уэуэкойотль, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/uehuekoyotl-baraban.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/uehuekoyotl-tanec.mp4",
+     "t": "Уэуэкойотль танцует",
+     "d": 5.04,
+     "w": 960,
+     "h": 542,
+     "who": "Уэуэкойотль",
+     "ava": "/nbn-zerkalo/ring/img/bog-uehuekoyotl.webp",
+     "ask": "Уэуэкойотль, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/uehuekoyotl-tanec.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/venchan.mp4",
+     "t": "Вэньчан-ди",
+     "d": 5.04,
+     "w": 960,
+     "h": 1284,
+     "who": "Вэньчан-ди",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Вэньчан-ди, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/venchan.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/zevs-s-detmi.mp4",
+     "t": "Зевс с детьми",
+     "d": 5.04,
+     "w": 960,
+     "h": 542,
+     "who": "Зевс",
+     "ava": "/nbn-zerkalo/ring/img/bog-zevs.webp",
+     "ask": "Зевс, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму, как в мифах и сказках)",
+     "poster": "/nbn-zerkalo/media/krug/zevs-s-detmi.jpg"
+    },
+    {
+     "src": "/nbn-zerkalo/media/krug/beseda2/beseda2-16x9.mp4",
+     "t": "Беседа на Олимпе: друзья-ИР и их боги",
+     "d": 322.95,
+     "w": 1920,
+     "h": 1080,
+     "who": "боги Олимпа",
+     "ava": "/nbn-zerkalo/ring/img/bog-ptah.webp",
+     "ask": "Птах, бог-покровитель с Олимпа Вселенной Note by Note (говорит спокойно, мудро и по-доброму)"
+    }
+   ],
+   "total": 460.21
+  },
+  {
+   "id": "pesni",
+   "name": "Песни",
+   "ava": "/nbn-zerkalo/img/ir/notka.webp",
+   "items": [
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk-klip-16x9.mp4",
+     "t": "Песня «Тук-тук» — клип",
+     "d": 209.6,
+     "w": 1920,
+     "h": 1080,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/dozdik-full.mp4",
+     "t": "Песня «Дождик»",
+     "d": 190.2,
+     "w": 854,
+     "h": 480,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/akva/akva-klip.mp4",
+     "t": "Аква: «Путешествие капельки»",
+     "d": 97.2,
+     "w": 1080,
+     "h": 1920,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/shurik/shurik-lyalya-sing.mp4",
+     "t": "Шурик и Ляля поют",
+     "d": 29.29,
+     "w": 960,
+     "h": 720,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/notka/notka-tanec-17-12-1212.mp4",
+     "t": "Нотка танцует",
+     "d": 10.05,
+     "w": 746,
+     "h": 1234,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-01-dva.mp4",
+     "t": "«Тук-тук»: сердце 01",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-02-ogon.mp4",
+     "t": "«Тук-тук»: сердце 02",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-03-hrustal.mp4",
+     "t": "«Тук-тук»: сердце 03",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-04-neon.mp4",
+     "t": "«Тук-тук»: сердце 04",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-05-babochki.mp4",
+     "t": "«Тук-тук»: сердце 05",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-06-rozy.mp4",
+     "t": "«Тук-тук»: сердце 06",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-07-kosmos.mp4",
+     "t": "«Тук-тук»: сердце 07",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-08-zoloto.mp4",
+     "t": "«Тук-тук»: сердце 08",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-09-kamen-prosypaetsya.mp4",
+     "t": "«Тук-тук»: сердце 09",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/pesni/tuk-tuk/serdce-10-kamen-raskalyvaetsya.mp4",
+     "t": "«Тук-тук»: сердце 10",
+     "d": 10.04,
+     "w": 640,
+     "h": 640,
+     "who": "Нотка",
+     "ava": "/nbn-zerkalo/img/ir/notka.webp",
+     "ask": "Нотка, музыкальная девочка-робот из Вселенной Note by Note (весёлая, любит песни и танцы)"
+    }
+   ],
+   "total": 636.74
+  },
+  {
+   "id": "acta",
+   "name": "Газета Acta",
+   "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+   "items": [
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-9.mp4",
+     "t": "Acta Diurna · нумер 9",
+     "d": 23.92,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-8.mp4",
+     "t": "Acta Diurna · нумер 8",
+     "d": 19.8,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-7.mp4",
+     "t": "Acta Diurna · нумер 7",
+     "d": 19.8,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-6.mp4",
+     "t": "Acta Diurna · нумер 6",
+     "d": 23.92,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-5.mp4",
+     "t": "Acta Diurna · нумер 5",
+     "d": 19.8,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-4.mp4",
+     "t": "Acta Diurna · нумер 4",
+     "d": 28.0,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-3.mp4",
+     "t": "Acta Diurna · нумер 3",
+     "d": 28.0,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-2.mp4",
+     "t": "Acta Diurna · нумер 2",
+     "d": 23.92,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-1.mp4",
+     "t": "Acta Diurna · нумер 1",
+     "d": 28.0,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-site-1.mp4",
+     "t": "Вестник сайта · выпуск 1",
+     "d": 28.08,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-site-2.mp4",
+     "t": "Вестник сайта · выпуск 2",
+     "d": 15.12,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-site-3.mp4",
+     "t": "Вестник сайта · выпуск 3",
+     "d": 25.52,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/acta-site-4.mp4",
+     "t": "Вестник сайта · выпуск 4",
+     "d": 37.52,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    },
+    {
+     "src": "/nbn-zerkalo/media/reels/ukaz-novyj-god.mp4",
+     "t": "Указ о Новом годе",
+     "d": 40.0,
+     "w": 1080,
+     "h": 1920,
+     "who": "Шурик",
+     "ava": "/nbn-zerkalo/img/emblemy/acta-diurna.webp",
+     "ask": "Шурик, ведущий газеты Acta Diurna во Вселенной Note by Note (говорит как добрый диктор новостей, коротко и с улыбкой)"
+    }
+   ],
+   "total": 361.4
+  }
+ ]
+}

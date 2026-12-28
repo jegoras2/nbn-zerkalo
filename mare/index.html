@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Море страстей · Mare Amoris</title>
+<meta name="description" content="Записка в бутылке плывёт по морю страстей. Отпусти свою в родную воду и доставай чужие — из любого моря мира, но только те, что подходят тебе, и кому подходишь ты.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#070c14;--panel:#111a27;--panel2:#182433;--ink:#eef4fa;--muted:#9fb0c4;--line:#27394f;--acc:#6fd0e0;--gold:#ffd166;--ok:#8fe3b0;--bad:#ff9292;--red:#ff6b7a;--blue:#7fb8ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#17374a,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.65 "Nunito",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);text-decoration:none;font-weight:700}
+h1{font:800 clamp(26px,5vw,38px)/1.15 "Rubik",system-ui;margin:4px 0 0;text-wrap:balance}
+h2{font:800 21px/1.25 "Rubik",system-ui;margin:0 0 10px;color:var(--gold)}
+.lead{color:var(--muted);margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hero img{width:100%;border-radius:16px;display:block;cursor:zoom-in}
+.rules{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.rule{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rule b{color:var(--acc);display:block;margin-bottom:4px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--acc);color:#06212a;border-color:var(--acc)}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+label span{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin:4px 0;font-size:15px}
+.chk input{width:auto}
+.boxes{display:grid;gap:4px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:4px}
+button.go{background:var(--acc);border:0;color:#06212a;border-radius:10px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:14px}
+button.go:disabled{opacity:.6;cursor:default}
+button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+button.small{padding:8px 12px;font-size:15px}
+.bottle{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.bottle img{width:100%;max-width:260px;border-radius:12px;display:block;margin:0 auto 12px;cursor:zoom-in}
+.ribbon{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:800;font-size:14px}
+.ribbon.f{background:#4a1f28;color:var(--red)}
+.ribbon.m{background:#1d3550;color:var(--blue)}
+.zapiska{background:#f6efd9;color:#2a2114;border-radius:10px;padding:16px;margin-top:12px;font:17px/1.7 "Nunito",Georgia,serif;white-space:pre-wrap}
+.meta{color:var(--muted);font-size:15px;margin-top:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{margin-top:12px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.keyout{background:#10212c;border:1px dashed var(--acc);border-radius:12px;padding:14px;margin-top:14px;display:none}
+.keyout b{font:800 22px/1.2 "Rubik",system-ui;color:var(--gold);letter-spacing:.12em}
+.note{color:var(--muted);font-size:15px}
+.sovety{background:#10212c;border-left:3px solid var(--acc);border-radius:10px;padding:14px;margin:12px 0}
+.sovety li{margin:6px 0}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px}
+.gal img{width:100%;border-radius:12px;display:block;cursor:zoom-in}
+.vir{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:16px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0b1a24 6%,#123042 28%,#0d2230 52%,#07131b 76%);overflow:hidden;box-shadow:inset 0 0 40px #000a,0 10px 30px #0006}
+.vir i{position:absolute;inset:-25%;border-radius:50%;border:2px solid #6fd0e055;border-top-color:#6fd0e0;animation:spin 2.4s linear infinite}
+.vir i:nth-child(2){inset:-10%;animation-duration:1.7s;border-color:#8fe3b033;border-left-color:#8fe3b0}
+.vir i:nth-child(3){inset:8%;animation-duration:1.1s;border-color:#ffd16633;border-bottom-color:#ffd166}
+.vir.go{animation:shake .5s ease-in-out infinite}
+.vir b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px/1.3 "Rubik",system-ui;color:#cfe9f2;text-align:center;padding:0 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.vir i,.vir.go{animation:none}}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);align-items:center;justify-content:center;z-index:50;padding:16px}
+#lb img{max-width:100%;max-height:92vh;border-radius:12px}
+ul.plain{margin:8px 0 0;padding-left:20px}ul.plain li{margin:4px 0}
+[hidden]{display:none!important}
+</style>
+<style>.kb.obr span{filter:drop-shadow(0 0 6px #ffd27a) drop-shadow(0 0 12px #ffb347)}.kb.obr::after{content:"🌟";position:absolute;top:-10px;right:-8px;font-size:12px}</style>
+</head>
+<body>
+<div class="wrap">
+<p class="top"><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/nbn-zerkalo/stena/">Стена признаний</a> · <a href="/nbn-zerkalo/mare/sponsoram/">🎁 Спонсорам</a></p>
+
+<header>
+<h1>Море страстей</h1>
+<p class="lead">Mare Amoris. Пишешь записку, кладёшь в бутылку и отпускаешь в свою воду — море, озеро, реку. Её достанет человек на другом конце света. Доставать можно из любой воды мира, но не вслепую: ты говоришь, кого ищешь, а бутылка приплывает только та, которой подходишь и ты сам.</p>
+</header>
+
+<div class="hero"><img src="/nbn-zerkalo/img/more-strastey/otpuskayut.webp" alt="Бутылку бережно отпускают в глубокую воду"></div>
+
+<section class="card">
+<h2>Как здесь устроено</h2>
+<div class="rules">
+ <div class="rule"><b>Лента говорит, кто написал</b>Красная лента — записку отпустила женщина, голубая — мужчина. Это видно сразу, ещё до того, как развернёшь бумагу.</div>
+ <div class="rule"><b>Отбор в обе стороны</b>Ты задаёшь свои условия — кого ищешь, какого возраста и сложения. Но и тот, кто отпустил бутылку, задал свои. Приплывает только та, где сошлось у обоих.</div>
+ <div class="rule"><b>Воды выбираешь ты</b>Можно искать во всём мире, можно только в Балтийском, в Средиземном или в своей реке. Бросаешь в родную воду, достаёшь откуда хочешь.</div>
+ <div class="rule"><b>Почта не видна</b>Ни твоя, ни чужая. Ответ уходит письмом, и человек сам решает, отвечать или промолчать.</div>
+ <div class="rule"><b>Переписка идёт мимо нас</b>Письма ходят через мост: мы только передаём их с одной почты на другую и не храним ни одного слова. Когда оба нажмёте «открыть мой адрес» — увидите почту друг друга и дальше будете писать напрямую, без нас.</div>
+ <div class="rule"><b>Здесь нет ботов</b>Вам не напишут через минуту после захода «красивые незнакомки» и не предложат заплатить за прочтение ответа. Писать может только живой человек, который достал вашу бутылку, и всё здесь бесплатно — и записка, и ответ.</div>
+</div>
+<p class="note" style="margin-top:12px">Море здесь — образ. Настоящую воду мы не засоряем: бутылки плывут только по экрану.</p>
+</section>
+
+<section class="card" id="karta">
+<h2>🗺 Карта морей: где плещутся бутылки</h2>
+<p class="note" style="margin-top:0">Каждая бутылка — чья-то записка. Красная ленточка — писала женщина, голубая — мужчина, светится изнутри — бутылка Света. Нажми на воду, чтобы достать бутылку именно оттуда. Озёра и реки стоят там, откуда их отпустили.</p>
+<div class="karta" id="kview"><div class="kstage" id="kstage"><img src="/nbn-zerkalo/mare/karta/mir.svg" alt="Карта морей, океанов, озёр и рек" width="1000" height="520" draggable="false"><div class="kmarks" id="kmarks"></div></div>
+<div class="kzoom"><button type="button" id="kz-in" aria-label="Приблизить">+</button><button type="button" id="kz-out" aria-label="Отдалить">−</button><button type="button" id="kz-home" aria-label="Весь мир">⌂</button></div>
+<div class="khint" id="khint">Крути колёсико или раздвигай пальцами, чтобы приблизить · тяни, чтобы плыть</div></div>
+<div id="obrBox" hidden style="margin:10px 0"><button type="button" class="go" id="obrBtn" style="margin:0">🌟 Открыть бутылку-образец</button><div id="obrOut" style="margin-top:10px"></div></div>
+<script>(function(){fetch("/api/mare?a=obrazcy").then(function(r){return r.json()}).then(function(j){var it=(j&&j.items)||[];if(!it.length)return;var bx=document.getElementById("obrBox");bx.hidden=false;
+ document.getElementById("obrBtn").onclick=function(){var o=document.getElementById("obrOut");if(o.innerHTML){o.innerHTML="";this.textContent="🌟 Открыть бутылку-образец";return}
+  o.innerHTML='<p class="note" style="margin:0 0 6px">Это настоящая бутылка — её хозяин открыл её для всех, чтобы показать, как может выглядеть записка.</p>'+(window.MX&&MX.bottleHtml?it.map(function(b){return MX.bottleHtml(b,0)}).join(""):"");this.textContent="Свернуть образец"}}).catch(function(){})})();</script>
+<div class="klegend"><span><i class="lr"></i> женщина</span><span><i class="lb"></i> мужчина</span><span><i class="ls"></i> светится</span><span id="ktotal"></span></div>
+<div class="kinfo" id="kinfo" hidden></div>
+</section>
+<style>
+.karta{position:relative;margin:10px 0 6px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0e3a5c;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;aspect-ratio:1000/520}
+.karta.drag{cursor:grabbing}
+.kstage{position:absolute;left:0;top:0;width:100%;height:100%}
+.kstage>img{display:block;width:100%;height:100%;pointer-events:none}
+.kmarks{position:absolute;inset:0}
+.kb{position:absolute;width:0;height:0;border:0;padding:0;background:none;cursor:pointer}
+.kb>span{position:absolute;left:0;top:0;display:block;transform:translate(-50%,-70%) scale(var(--iz,1));transform-origin:50% 70%}
+.kb svg{display:block;width:12px;height:auto;filter:drop-shadow(0 1px 1px #000a);animation:kbob 3.2s ease-in-out infinite}
+.kb:nth-child(2n) svg{animation-delay:-1.4s}.kb:nth-child(3n) svg{animation-delay:-2.3s}
+.kb.sv svg{filter:drop-shadow(0 0 4px #ffd66b) drop-shadow(0 0 2px #ffd66b)}
+.kb.pick svg{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+.kl{position:absolute;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0}
+.kl>span{position:absolute;left:0;top:0;transform:translate(-50%,10px) scale(var(--iz,1));transform-origin:50% 0;background:#071a2acc;color:#fff;border-radius:8px;padding:2px 6px;font:700 10px/1.2 system-ui;white-space:nowrap}
+.kl.empty>span{opacity:.6;font-weight:600}
+.kb.drift{z-index:3;transition:none}.kb.drift svg{width:17px;animation-duration:2.4s;filter:drop-shadow(0 0 5px #ffd66b) drop-shadow(0 0 2px #fff)}
+.kb.drift em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font:700 9px/1.2 system-ui;font-style:normal;color:#ffe08a;background:#071a2acc;border-radius:6px;padding:1px 5px;pointer-events:none}
+@keyframes kbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-2px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.kb svg{animation:none}}
+.kzoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.kzoom button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#071a2ae6;color:#fff;font:800 20px/1 system-ui;cursor:pointer}
+.karta.far .kl.empty,.karta.far .kl.in{display:none}
+@media (max-width:600px){.karta.far .kl{display:none}}
+.khint{position:absolute;left:8px;bottom:8px;right:56px;color:#dfeaf3;font:600 11px/1.3 system-ui;text-shadow:0 1px 2px #000;pointer-events:none;transition:opacity .6s}
+.klegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.klegend i{display:inline-block;width:14px;height:6px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.lr{background:var(--red)}.lb{background:var(--blue)}.ls{background:#ffd66b;box-shadow:0 0 6px #ffd66b}
+.kinfo{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2)}
+@media (max-width:520px){.km .cnt{font-size:9px;padding:1px 3px}}
+</style>
+<style>#sceny .mrow{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;padding-bottom:6px}#sceny .mrow a{flex:0 0 auto;scroll-snap-align:start}#sceny .mrow img{height:clamp(170px,24vw,260px)}</style><section class="card" id="sceny"><h2>🌊 Море бутылок</h2><p class="note" style="margin-top:0">Как бутылки плывут, как их бросают и как достают. Листай каждый ряд вбок →</p><h3 style="margin:14px 0 6px;font:800 17px/1.3 'Rubik',system-ui">🌊 Плывут по воде</h3><div class="mrow"><a href="/nbn-zerkalo/img/mare/sceny/01.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/01.webp" alt="Бутылка у берега" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/04.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/04.webp" alt="Море бутылок" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/05.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/05.webp" alt="Бутылки разных народов" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/06.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/06.webp" alt="Ленточки на волнах" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/07.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/07.webp" alt="Красная и голубая" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/10.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/10.webp" alt="Целое море записок" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/dve-butylki.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/dve-butylki.webp" alt="Две бутылки на закате" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/shtorm-surguch.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/shtorm-surguch.webp" alt="Сквозь шторм" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/shtorm-svet.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/shtorm-svet.webp" alt="Свет в бутылке" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/volna-zakat.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/volna-zakat.webp" alt="Волна на закате" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/narody/baltika-golubaya-lenta.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/narody/baltika-golubaya-lenta.webp" alt="Балтика" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/narody/mnogo-butylok-okean.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/narody/mnogo-butylok-okean.webp" alt="Океан бутылок" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/narody/narody-u-berega.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/narody/narody-u-berega.webp" alt="Бутылки народов у берега" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/narody/narody-v-more-zakat.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/narody/narody-v-more-zakat.webp" alt="Бутылки народов в море" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/narody/ozero-krasnaya-lenta.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/narody/ozero-krasnaya-lenta.webp" alt="Озеро" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/narody/reka-golubaya-lenta.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/narody/reka-golubaya-lenta.webp" alt="Река, голубая ленточка" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/narody/reka-ivy-krasnaya.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/narody/reka-ivy-krasnaya.webp" alt="Река под ивами" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/narody/reka-krasnaya-lenta.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/narody/reka-krasnaya-lenta.webp" alt="Река, красная ленточка" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/glubina.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/glubina.webp" alt="В глубине" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/glubina-2.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/glubina-2.webp" alt="Глубина" loading="lazy" style="background:none"></a></div><h3 style="margin:14px 0 6px;font:800 17px/1.3 'Rubik',system-ui">🍾 Бросают</h3><div class="mrow"><a href="/nbn-zerkalo/img/mare/sceny/03.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/03.webp" alt="Отпускают на счастье" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/12.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/12.webp" alt="Отпускают с берега" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/14.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/14.webp" alt="Утренняя вода" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/11.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/11.webp" alt="Бутылка уплывает" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/otpuskayut.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/otpuskayut.webp" alt="Бережно отпускают" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/more-strastey/v-more-16x9.webp" target="_blank"><img src="/nbn-zerkalo/img/more-strastey/v-more-16x9.webp" alt="С лодки" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/21.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/21.webp" alt="Входит в воду и бросает" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/22.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/22.webp" alt="С лодки в закат" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/23.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/23.webp" alt="Ладони отпускают" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/24.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/24.webp" alt="Летит в закат" loading="lazy" style="background:none"></a></div><h3 style="margin:14px 0 6px;font:800 17px/1.3 'Rubik',system-ui">🤲 Достают</h3><div class="mrow"><a href="/nbn-zerkalo/img/mare/sceny/02.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/02.webp" alt="Достают из воды" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/08.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/08.webp" alt="Выбирают свою" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/09.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/09.webp" alt="Поймали" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/13.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/13.webp" alt="Тянутся к бутылке" loading="lazy" style="background:none"></a></div><h3 style="margin:14px 0 6px;font:800 17px/1.3 'Rubik',system-ui">✍ Пишут записку</h3><div class="mrow"><a href="/nbn-zerkalo/img/mare/sceny/16.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/16.webp" alt="Пишут ночью" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/20.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/20.webp" alt="Записка при лампе" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/15.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/15.webp" alt="Старые письма" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/18.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/18.webp" alt="Письма и фотографии" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/19.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/19.webp" alt="Книга историй" loading="lazy" style="background:none"></a><a href="/nbn-zerkalo/img/mare/sceny/17.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/sceny/17.webp" alt="Двое у окна" loading="lazy" style="background:none"></a></div></section>
+<section class="card" id="p-thr" hidden>
+<h2>🧵 Ваша ниточка</h2>
+<p class="note" id="thr-who">Смотрю…</p>
+<div id="thr-bottle"></div>
+<textarea id="thr-text" maxlength="1500" placeholder="Что написать? Письмо уйдёт ему на почту, а ваш адрес останется скрытым."></textarea>
+<div class="row" style="margin-top:10px"><button class="go" style="margin:0" id="thr-send">Отправить письмо</button><button class="alt small" id="thr-open">🔓 Открыть мой адрес</button></div>
+<div class="row" style="margin-top:8px"><button class="alt small" id="thr-byebtn">🕊 Поблагодарить и попрощаться</button></div>
+<div id="thr-bye" hidden style="margin-top:10px">
+<p class="note"><b>Уйти молча — больнее всего.</b> Человек неделю гадает, что не так, и винит себя. Два предложения снимают это полностью. Объяснять причину не нужно, оправдываться тоже: достаточно сказать прямо и тепло.</p>
+<p class="note">Выбери готовое или напиши своё. Письмо уйдёт ему на почту, ниточка после этого закроется — писем больше не будет ни с одной стороны.</p>
+<div id="thr-byelist"></div>
+<textarea id="thr-byetext" maxlength="600" placeholder="Или своими словами…" style="margin-top:8px"></textarea>
+<div class="row" style="margin-top:8px"><button class="go" style="margin:0" id="thr-byego">Отправить прощание</button><button class="alt small" id="thr-byeno">Передумал(а)</button></div>
+</div>
+<p class="msg" id="thr-msg"></p>
+<p class="note">Мы не храним ни одного слова этой переписки — письмо сразу уходит и у нас не остаётся. Храним только две почты, иначе письмо некуда доставить.</p>
+</section>
+
+<nav class="tabs" role="tablist">
+ <button role="tab" id="t-take" aria-selected="true">🫙 Достать бутылку</button>
+ <button role="tab" id="t-put" aria-selected="false">✍ Отпустить свою</button>
+ <button role="tab" id="t-mine" aria-selected="false">🔑 Моя бутылка</button>
+</nav>
+
+<!-- ——— Достать ——— -->
+<section class="card" id="p-take">
+<h2>Кого ты ищешь</h2>
+<p class="note">Без этого в море нет смысла: иначе достанешь бутылку, где ни ты не подходишь, ни тебе.</p>
+<div class="two">
+ <div><label>Я</label><select id="k-sex"><option value="m">мужчина</option><option value="f">женщина</option></select></div>
+ <div><label>Мне лет</label><input id="k-age" type="number" min="18" max="120" value="0"></div>
+ <div><label>Мой рост, см</label><input id="k-h" type="number" min="100" max="260" value="0"></div>
+ <div><label>Моё сложение</label><select id="k-build"><option value="">не скажу</option><option value="slim">стройное</option><option value="sport">спортивное</option><option value="normal">обычное</option><option value="full">полное</option></select></div>
+</div>
+<div class="two" style="margin-top:6px">
+ <div><label>Ищу</label><select id="w-sex"><option value="f">женщину</option><option value="m">мужчину</option><option value="any">не важно</option></select></div>
+ <div><label>Возраст от</label><input id="w-a1" type="number" min="18" max="120" value="30"></div>
+ <div><label>до</label><input id="w-a2" type="number" min="18" max="120" value="45"></div>
+ <div><label>Рост от, см</label><input id="w-h1" type="number" min="100" max="260" value="0"></div>
+ <div><label>до, см</label><input id="w-h2" type="number" min="100" max="260" value="0"></div>
+</div>
+<label>Сложение <span>(можно несколько; ничего не отмечено — любое)</span></label>
+<div class="boxes" id="w-build"></div>
+<h2 style="margin:18px 0 0">Чем я буду полезен рядом</h2>
+<p class="note">Это главное в нашем водовороте. Не «какой я хороший», а что человек получит рядом с тобой. И отдельно — что важно получать тебе. Бутылку вынесет та, где польза идёт в обе стороны.</p>
+<label>Я готов(а) давать</label>
+<div class="boxes" id="k-give"></div>
+<label>Мне важно получать</label>
+<div class="boxes" id="k-need"></div>
+<label class="chk" style="margin-top:12px"><input type="checkbox" id="k-blind"> 🙈 Хочу общаться вслепую — сначала слова, фотографии потом</label>
+<p class="note">Тогда водоворот вынесет только тех, кто тоже так хочет. Когда отношения завязались, внешность уже не решает — решают совпадения.</p>
+<label>Где ищу <span>(ничего не отмечено — во всех водах мира)</span></label>
+<div class="boxes" id="w-waters"></div>
+<div class="vir" id="vir" hidden><i></i><i></i><i></i><b id="vir-t">Водоворот крутится…</b></div>
+<button class="go" id="take">🌀 Закрутить водоворот страстей</button>
+<button class="alt small" id="reset" style="margin-left:8px">Сбросить условия</button>
+<p class="msg" id="take-msg"></p>
+<div id="take-out"></div>
+</section>
+
+<!-- ——— Свой персонаж ——— -->
+<section class="card" id="p-geroy">
+<h2>🎭 Свой персонаж вместо фото</h2>
+<p>Выкладывать своё фото незнакомым людям хочет не каждый — и правильно делает. Поэтому к записке можно приложить не фотографию, а <b>своего персонажа</b>: такого же, как наши ребятишки, только твоего собственного. Три картинки:</p>
+<p class="note"><b>И ещё одна правда про фотографии.</b> На знакомства люди выставляют не лучшие свои снимки — а те, какие есть. Хорошего фото у большинства просто нет: не было фотографа, не было случая, не было настроения. Знакомый фотограф говорил: ни одной женщине не нравится её фотография — а лет через пять она приходит и просит эту самую карточку отдать. Потому что тогда она была красивая, только сама этого не знала.</p><p><b>И главное — картинкой всё видно сразу, без лишних слов.</b> Не каждый умеет красиво рассказать о себе. Один распишет три строчки так, что хоть в книгу, а другой честный и надёжный человек напишет «люблю природу» и замолчит, потому что язык у него не подвешен. Это не недостаток — это черта характера, и очень часто она у самых хороших людей. Молчаливый не значит пустой.</p><p>А на картинке и у того, и у другого всё одинаково понятно: гитара, накрытый стол, рисунки внуков, удочка, кот на подушке. Рассказывать ничего не надо — просто покажи, чем живёшь. Тот, кому это близко, поймёт с первого взгляда.</p><p class="note">Рисунок эту беду снимает. Он не ловит неудачную секунду и не зависит от света в прихожей: он показывает тебя таким, какой ты в хорошую свою минуту. А через пять лет его не будет стыдно показать — наоборот.</p><p><b>1. Ты сам.</b> И проще всего нарисовать себя таким, какой ты есть, — только мультяшным. Загружаешь своё обычное фото в рисовалку, и она перерисовывает тебя в мультяшного: то же лицо, тот же возраст, то же сложение. Знакомиться так приятнее — человек видит тебя, а не выдуманного героя, и при этом твоя фотография никуда не уходит. Фото загружать не хочется — опиши себя словами, это тоже работает.</p><p>Представь, что ты художник и рисуешь свой портрет. Каким бы ты себя нарисовал? Вот таким и рисуй.</p><p><b>И совет, который дороже всех остальных.</b> Если ищешь настоящую любовь, а не ту, что приходит на деньги, — не рисуй себя у «феррари». Нарисуй у своей простенькой машинки, в своей кухне, на своей даче. На дорогую картинку придёт тот, кому нужна дорогая картинка, и ты это поймёшь слишком поздно. А на простую придёт тот, кому нужен ты.</p><p class="note">Немного приукрасить себя можно — рисуй таким, каким сам себя видишь: в хорошем свете, в любимой рубашке, с той улыбкой, которая получается лучше всего. Рисунок на то и рисунок. Одно правило: чтобы при встрече тебя узнали. Возраст, сложение и лицо пусть останутся твоими — тому, кто тебе подойдёт, именно это и нужно.</p>
+<p><b>2. Твой внутренний мир.</b> Это просто то, что для тебя важно. Любишь поесть — пусть внутри стоит накрытый стол с твоим любимым блюдом. Любишь читать — полка с книгами и лампа. Рыбалка — удочка и ведро. Внуки — их рисунки на стене. Три-четыре такие вещи расскажут о тебе больше, чем целая анкета.</p>
+<p><b>3. Твои ангелы.</b> Двое, между которыми ты выбираешь каждый день: слева тот, кто велит доделать и сказать правду, справа тот, кто шепчет бросить и пообещать лёгкое. Честно — это и есть самое интересное в человеке.</p><p><b>4. Твой духовный мир.</b> Это уже не ангелы, это выше: твой покровитель и твой зверь. Бог, святой, дух, предок — тот, в кого ты веришь или на кого хочешь быть похожим. И животное, которое на тебя похоже: кому-то медведь, кому-то журавль, кому-то старый кот.</p><p><b>5. Твой герб и твой флаг.</b> На щит — три вещи, по которым тебя узнают, и два зверя по бокам, которые тебя держат. А флаг — один знак и два цвета, чтобы читалось издалека.</p><p class="note"><b>И вот зачем это всё.</b> Сделай себе герб, флаг, бога и свои миры — и о тебе будет понятно больше, чем из любой анкеты. Анкета — пустые графы, одинаковые у всех. А здесь твоё творчество: ты сам решаешь, что про тебя важно и каким ты хочешь себя показать. По такому выбору человека видно насквозь — и это самое интересное знакомство, какое бывает.</p>
+<style>.perev{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.perev .pbtn{background:#1d2a33;color:var(--acc);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:7px 12px;font:600 14px/1.2 system-ui;cursor:pointer}.perev .psel{background:#1d2a33;color:#e8eef2;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:7px 10px;font:600 14px/1.2 system-ui}.perev .pout{flex:1 1 100%;min-width:0;font:400 15px/1.5 system-ui;color:#dfe8ee}.bottle.svetit{box-shadow:0 0 0 1px rgba(255,214,120,.55),0 0 26px rgba(255,200,90,.28);border-radius:16px}.bottle.svetit img{filter:drop-shadow(0 0 14px rgba(255,205,105,.55))}.svetmeta{color:#f4c45a}@keyframes svetpulse{0%,100%{opacity:.75}50%{opacity:1}}.bottle.svetit img{animation:svetpulse 3.4s ease-in-out infinite}.mrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}.mrow a{flex:0 1 auto}.mrow img{height:clamp(200px,26vw,300px);width:auto;max-width:100%;object-fit:contain;border-radius:14px;background:#fff;display:block}</style><p class="note" style="margin:10px 0 4px"><b>1. Сам человек.</b> Так выглядит мультяшный портрет: лицо твоё, возраст твой, а рисунок — рисунок.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/zhora/primer-dev-portret.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/zhora/primer-dev-portret.webp" alt="Образец: портрет девушки" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/primer-muzh-portret.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/zhora/primer-muzh-portret.webp" alt="Образец: портрет мужчины" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/zhora-dron.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/zhora/zhora-dron.webp" alt="Образец: портрет с тем, что любишь" loading="lazy"></a></div><p class="note" style="margin:10px 0 4px"><b>2. Внутренний мир.</b> Грудь раскрывается, как шкафчик, в середине светится сердце, а вокруг — то, из чего состоит жизнь. У одного гитара и накрытый стол, у другой — рисунки детей и чайник, у третьего — книги, кофе и спящий кот.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/zhora/primer-muzh-gitara.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/zhora/primer-muzh-gitara.webp" alt="Образец: внутренний мир — гитара и стол" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/primer-dev-semya.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/zhora/primer-dev-semya.webp" alt="Образец: внутренний мир — семья и дом" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/primer-muzh-knigi.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/zhora/primer-muzh-knigi.webp" alt="Образец: внутренний мир — книги и кот" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/zhora-vnutrenniy.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/zhora/zhora-vnutrenniy.webp" alt="Образец: внутренний мир — мастерская" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/vnutrenniy-referens.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/vnutrenniy-referens.webp" alt="Образец: внутренний мир" loading="lazy"></a></div><p class="note" style="margin:10px 0 4px"><b>3. Ангелы.</b> Двое, между которыми человек выбирает каждый день.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/zhora/zhora-angely.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/zhora/zhora-angely.webp" alt="Образец: ангелы" loading="lazy"></a></div><p class="note" style="text-align:center">Вот так это выглядит на живом примере — это Жора: он сам, его внутренний мир и два его ангела. Четвёртая картинка — девушка: грудь раскрывается, как шкафчик, в середине светится сердце, а вокруг то, из чего состоит жизнь.</p><p class="note">У рыбака внутри будет удочка и термос, у болельщика — мяч и шарф, у бабушки — рисунки внуков на стене.</p><p class="note">Почему так честнее фотографии: по этим картинкам видно, чем ты живёшь, а не как ты вышел в удачном кадре пять лет назад. И тот, кто откликнется, откликнется на тебя, а не на снимок.</p>
+<p><b>Вот как это выглядит — свежие образцы:</b></p><style>.nrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0;min-width:0}.nrow figure{margin:0;display:grid;gap:4px;justify-items:center;min-width:0}.nrow img{height:clamp(170px,30vw,330px);width:auto;max-width:100%;object-fit:contain;border-radius:12px;cursor:zoom-in;display:block}.nrow figcaption{font-size:.86rem;opacity:.8;text-align:center;max-width:340px}.embl{display:block;width:170px;height:170px;margin:8px auto;border-radius:22px;cursor:zoom-in}</style><div class="nrow"><figure><img src="/nbn-zerkalo/img/more-strastey/personazh/obraz-zh.webp" alt="Образец: персонаж-женщина" loading="lazy"><figcaption>Образ</figcaption></figure><figure><img src="/nbn-zerkalo/img/more-strastey/personazh/angely-m.webp" alt="Образец: мужчина между двумя ангелами" loading="lazy"><figcaption>Ангелы</figcaption></figure><figure><img src="/nbn-zerkalo/img/more-strastey/personazh/bog-1.webp" alt="Образец: покровитель с ребёнком и журавлём" loading="lazy"><figcaption>Духовный мир</figcaption></figure><figure><img src="/nbn-zerkalo/img/more-strastey/personazh/bog-2.webp" alt="Образец: покровитель и журавль, второй вид" loading="lazy"><figcaption>Духовный мир</figcaption></figure><figure><img src="/nbn-zerkalo/img/more-strastey/personazh/gerb.webp" alt="Образец: герб со львами и совой" loading="lazy"><figcaption>Герб</figcaption></figure><figure><img src="/nbn-zerkalo/img/more-strastey/personazh/flag-1.webp" alt="Образец: персонаж с флагом" loading="lazy"><figcaption>Флаг</figcaption></figure><figure><img src="/nbn-zerkalo/img/more-strastey/personazh/flag-2.webp" alt="Образец: персонаж с флагом" loading="lazy"><figcaption>Флаг</figcaption></figure></div><p class="own-only">Готовые задумки — в <a href="/pult/zadumki/">задумках</a>: раздел «Внутренний мир: готовые наборы для девушек и парней» (семья и дети, рыбалка, друзья, работа, футбол, дача, путешествия, кухня, музыка, питомцы, книги, спорт) и раздел «Море страстей: свой персонаж вместо фото» — там образ, ангелы, духовный мир, герб и флаг. Подставляешь в них свои слова вместо подсказок в скобках и отдаёшь любой рисовалке. Картинки прикладываешь к переписке, когда ниточка уже завязалась.</p>
+</section>
+
+<section class="card" id="svetyashchiesya">
+<h2>💡 Светящиеся бутылки</h2>
+<p>У людей с ограниченными возможностями есть своя беда, о которой редко говорят вслух: первое письмо приходится начинать с объяснений. «Я на коляске», «я плохо слышу» — и дальше ждать, ответят или замолчат. Это унизительно, и многие просто не бросают бутылку совсем.</p>
+<p>Поэтому у нас есть свет. Отмечаешь одну галочку — и твоя бутылка светится изнутри. Ничего объяснять не нужно: <b>все видят и понимают</b>. Тот, кто её достанет, уже всё знает — и если он её достал, значит, его это не остановило.</p>
+<p><b>И они плавают вместе со всеми.</b> Не в отдельном уголке, не в особом списке «для таких, как вы» — в том же море, в тех же водах, вперемешку со всеми. Светится — но плывёт рядом.</p>
+<p>Свет — дело добровольное. Не хочешь отмечать — не отмечай, никто не заставляет. Передумал — включил или выключил в любой момент, бутылка твоя.</p>
+<p><b>И ещё одно.</b> Так можно найти не только свою половинку, но и настоящего друга. Иногда человеку нужен не роман, а тот, кто напишет вечером и выслушает. Это такая же честная причина отпустить бутылку, и в записке можно прямо так и сказать: ищу друга.</p>
+<p class="note">Язык не помеха: под каждой запиской есть кнопка «Прочитать на своём языке» — записку с литовского, грузинского или японского прочитают на твоём. Пиши на своём родном, тебя поймут.</p>
+</section>
+
+<section class="card" id="butylochka-zhory"><h2>🍾 Бутылочка Жоры — первая в море</h2><p>Автор этого моря отпускает свою бутылку первым, собственным примером. Внутри — его бездонный духовный мир: звёзды, скрипка, яблоневый сад и тёплый огонёк дома. А если раскрыть его самого — там светится сердце среди книг, гитары, водопадов и галактик.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/zhora/butylochka.webp" target="_blank"><img style="background:none" src="/nbn-zerkalo/img/mare/zhora/butylochka.webp" alt="Бутылочка Жоры в море на рассвете" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/butylochka-v1.webp" target="_blank"><img style="background:none" src="/nbn-zerkalo/img/mare/zhora/butylochka-v1.webp" alt="Бутылочка Жоры: бездонный мир внутри" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/butylochka-v2.webp" target="_blank"><img style="background:none" src="/nbn-zerkalo/img/mare/zhora/butylochka-v2.webp" alt="Бутылочка Жоры уходит в глубину" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/zhora-vnutrenniy-mir.webp" target="_blank"><img style="background:none" src="/nbn-zerkalo/img/mare/zhora/zhora-vnutrenniy-mir.webp" alt="Внутренний мир Жоры: сердце, книги, гитара, галактики" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/zhora/butylochka-bereg.webp" target="_blank"><img style="background:none" src="/nbn-zerkalo/img/mare/zhora/butylochka-bereg.webp" alt="Жора отпускает бутылочку в море" loading="lazy"></a></div><p style="margin:10px 0 4px"><b>🎵 Песня Жоры «Плыви, моя бутылочка»</b></p><audio controls preload="none" src="/nbn-zerkalo/media/mare/plyvi-moya-butylochka.mp3" style="width:100%"></audio><p style="margin:12px 0 4px"><b>🎵 In English: “Sail On, My Little Bottle”</b></p><audio controls preload="none" src="/nbn-zerkalo/media/mare/sail-on-my-little-bottle.mp3" style="width:100%"></audio><p class="note">«Здравствуй. У меня есть всё: дети, внучка, музыка, тысяча друзей в сети — и при этом я один. Я ищу не толпу, а живых людей: спутницу, с которой можно и чай, и спор, и тишину, и друзей, с которыми разговаривают, а не ставят лайки. Внутри этой бутылки — мой мир, у него нет дна. Если ты её достала или достал — просто ответь. Я жду». — Жора</p></section>
+<section class="card" id="svidanie"><h2>💬 Чего не успеть сказать на первом свидании</h2><p>Подумай, как оно обычно бывает. Первая встреча: оба волнуются, разговор идёт о работе, о погоде, о том, как добирался. Самое важное — во что человек верит, чем он живёт, что держит его на плаву, кого он любит и что для него свято — остаётся невысказанным. Не потому, что скрывают: просто такое вслух за чашкой кофе не говорят. Это и на десятом свидании-то не всегда скажешь.</p><p>А потом люди встречаются полгода и вдруг понимают, что у них разное самое главное. И жалко времени — обоим.</p><p><b>Здесь всё наоборот.</b> Человек сам, спокойно, у себя дома, не торопясь, показывает свой внутренний и духовный мир — то, до чего в разговоре добираются месяцами. Нарисовал, посмотрел, подумал, переделал — и отпустил в воду. И тот, кто достанет бутылку, увидит это сразу, с первого взгляда, ещё до первого «привет».</p><p><b>А дальше ещё лучше — переписка.</b> В письме человек раскрывается глубже, чем за столиком. Там не надо отвечать сию секунду: можно подумать, перечитать, стереть и написать честнее. Там не мешает ни внешность, ни волнение, ни официант над душой. Люди в письмах рассказывают такое, что в глаза сказали бы разве что через год, — и это не выдумка, так было во все времена, пока люди писали друг другу.</p><p>Поэтому порядок у нас получается самый спокойный: сначала картинки — видно главное; потом письма — понятно, какой он человек; и только потом встреча, на которую идут уже не к незнакомцу.</p><p><b>И тогда первое свидание становится итогом, а не началом отношений.</b> Не смотринами, где друг друга изучают и решают, стоит ли продолжать, — а встречей двоих, которые уже знают друг о друге главное и шли к этой встрече. Остаётся только одно, чего не передать ни картинкой, ни письмом: посмотреть в глаза и услышать голос. Ради этого и встречаются.</p><p class="note">Самое интересное: пока человек рисует свой мир, он и сам на себя смотрит со стороны. Многие впервые задумываются, что же для них на самом деле важно. Это одно уже стоит того, чтобы попробовать.</p></section>
+
+<section class="card" id="rasstavanie"><h2>🕊 Как расставаться</h2><p>Об этом не пишут ни на одном сайте знакомств, а это половина дела. Из десяти ниточек девять не станут парой — и важно, чтобы они не превратились в обиду. Тут всё просто: <b>молчание ранит сильнее отказа</b>. Человек, которому не ответили, неделю гадает, что с ним не так, и винит себя. Два предложения снимают это полностью.</p><p><b>Поэтому у нас есть кнопка «Поблагодарить и попрощаться».</b> Нажимаешь — выбираешь готовое прощание или пишешь своё, оно уходит человеку на почту, и ниточка закрывается. Писем по ней больше не будет ни с твоей стороны, ни с его: никто не станет уговаривать и выяснять.</p><h3 style="margin:16px 0 6px;font:800 17px/1.3 'Rubik',system-ui">Если не сложилось в переписке</h3><ul class="plain"><li><b>Скажи, когда понял.</b> Не тяни неделями из жалости — это не доброта, а отсрочка.</li><li><b>Причину объяснять не обязан.</b> «Чувствую, что мы не пара» — полный и честный ответ. Никто не должен отчитываться за свои чувства.</li><li><b>Не перечисляй недостатки.</b> «Ты хороший, но…» и дальше список — это уже не прощание, а приговор. Человек тебя ни о чём не спрашивал.</li><li><b>Поблагодари.</b> Он потратил на тебя своё время и открыл свой мир — это чего-то стоит, даже если дальше не идёт.</li></ul><h3 style="margin:16px 0 6px;font:800 17px/1.3 'Rubik',system-ui">Если не сложилось после встречи</h3><ul class="plain"><li><b>Напиши в тот же день или на следующий.</b> Пока человек ждёт звонка, он ещё надеется.</li><li><b>Не говори «созвонимся» из вежливости.</b> Это самое обидное, что можно сделать: человек потом месяц проверяет телефон.</li><li><b>Встреча без продолжения — не провал.</b> Вы честно попробовали и честно поняли. Это и есть нормальный результат, ради него и встречались.</li><li><b>О встрече никому не рассказывай.</b> Ни подробностей, ни смешного — человек доверился тебе, а не публике.</li></ul><h3 style="margin:16px 0 6px;font:800 17px/1.3 'Rubik',system-ui">Если прощаются с тобой</h3><ul class="plain"><li><b>Не уговаривай и не требуй объяснений.</b> Ответь «спасибо, что сказал прямо» — и всё. Этим ты сохранишь о себе хорошую память, а она дороже, чем кажется.</li><li><b>Не принимай на свой счёт.</b> Не совпало — не значит, что с тобой что-то не так. Половина расставаний вообще не про тебя, а про то, что у человека своя жизнь и свои обстоятельства.</li><li><b>Твоя бутылка снова плывёт.</b> Зайди в «Мою бутылку» и верни её в воду — море большое, и ты в нём не один.</li><li><b>Если тебе пишут назойливо или грубо</b> — напиши нам на <a href="mailto:partners@studiofactura.com" style="color:var(--acc)">partners@studiofactura.com</a>, мы уберём такую бутылку из воды.</li></ul><p class="note">И последнее. Хорошо расстаться — это тоже про человека, и видно по этому не меньше, чем по первому письму. Мир тесный: люди потом встречаются, дружат, советуют друг друга знакомым. Пусть о тебе останется доброе.</p></section>
+
+<details class="card" id="avtor" style="padding:10px 14px"><summary style="cursor:pointer;color:var(--muted,#9aa)">🔑 Для автора</summary><p class="note">Ключ автора открывает любую бутылку на карте без отбора и без отметки «достали». Он хранится только в этом браузере.</p><div class="row"><input id="avkey" type="password" placeholder="ключ автора" autocomplete="off"><button class="alt small" type="button" id="avsave">Сохранить</button><button class="alt small" type="button" id="avoff">Выйти</button></div><p class="note" id="avmsg"></p></details><script>(function(){var m=document.getElementById("avmsg"),i=document.getElementById("avkey");function st(){var on=false;try{on=!!localStorage.getItem("sf-adm")}catch(e){}m.textContent=on?"Режим автора включён: нажимай на любую бутылку.":"Режим автора выключен."}document.getElementById("avsave").onclick=function(){try{if(i.value.trim())localStorage.setItem("sf-adm",i.value.trim())}catch(e){}i.value="";st()};document.getElementById("avoff").onclick=function(){try{localStorage.removeItem("sf-adm")}catch(e){}st()};st()})()</script><section class="card" id="primery"><h2>🖼 Каким бывает внутренний мир</h2><p>Вот как это выглядит у разных людей. Найди похожее на себя — и просто замени вещи на свои. Никто не обязан быть как на картинке: у тебя внутри будет своё.</p><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">⚽ Футбол и болельщики</h3><p class="note" style="margin:0 0 6px">Шарф любимого клуба, бутсы, кубок и матч на экране — и уже понятно, с кем ты проведёшь субботний вечер.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/futbol-sharf.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/futbol-sharf.webp" alt="⚽ Футбол и болельщики" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/futbol-bolelshchik.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/futbol-bolelshchik.webp" alt="⚽ Футбол и болельщики" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/futbol-kubok.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/futbol-kubok.webp" alt="⚽ Футбол и болельщики" loading="lazy"></a></div><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">🎸 Музыка</h3><p class="note" style="margin:0 0 6px">Пластинки, гитара, барабаны, наушники. Для тех, у кого дома всегда что-то играет. И в любом возрасте: музыка не спрашивает, сколько тебе лет.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/muzyka-vinil.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/muzyka-vinil.webp" alt="🎸 Музыка" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/muzyka-devushka.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/muzyka-devushka.webp" alt="🎸 Музыка" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/muzyka-starshe-1.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/muzyka-starshe-1.webp" alt="🎸 Музыка" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/muzyka-starshe-2.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/muzyka-starshe-2.webp" alt="🎸 Музыка" loading="lazy"></a></div><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">🍲 Дом и накрытый стол</h3><p class="note" style="margin:0 0 6px">Гитара у стены, чайник, стол на всех — тот, кто любит, когда дома люди.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/stol-gitara-bezhevyy.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/stol-gitara-bezhevyy.webp" alt="🍲 Дом и накрытый стол" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/stol-gitara-sviter.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/stol-gitara-sviter.webp" alt="🍲 Дом и накрытый стол" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/stol-gitara-kozhanka.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/stol-gitara-kozhanka.webp" alt="🍲 Дом и накрытый стол" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/stol-gitara-rubashka.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/stol-gitara-rubashka.webp" alt="🍲 Дом и накрытый стол" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/stol-gitara-tolstovka.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/stol-gitara-tolstovka.webp" alt="🍲 Дом и накрытый стол" loading="lazy"></a></div><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">👨‍👩‍👧 Семья и дети</h3><p class="note" style="margin:0 0 6px">Рисунки на стене, фотография в рамке, чайник на плите, детские игрушки и спящий щенок.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/semya-chaynik.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/semya-chaynik.webp" alt="👨‍👩‍👧 Семья и дети" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/semya-igrushki.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/semya-igrushki.webp" alt="👨‍👩‍👧 Семья и дети" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/semya-ryzhaya.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/semya-ryzhaya.webp" alt="👨‍👩‍👧 Семья и дети" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/semya-plate-vyshivka.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/semya-plate-vyshivka.webp" alt="👨‍👩‍👧 Семья и дети" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/semya-bordovyy.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/semya-bordovyy.webp" alt="👨‍👩‍👧 Семья и дети" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/semya-rabota.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/semya-rabota.webp" alt="👨‍👩‍👧 Семья и дети" loading="lazy"></a></div><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">🐾 Питомцы</h3><p class="note" style="margin:0 0 6px">Кот на полке, собака на пледе, корзина с игрушками и поводок на крючке.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/pitomcy-kot-sobaka.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/pitomcy-kot-sobaka.webp" alt="🐾 Питомцы" loading="lazy"></a></div><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">💼 Работа и дело</h3><p class="note" style="margin:0 0 6px">Стол, лампа, ноутбук, кружка с сердечком и ключи — для тех, кто держится делом.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/rabota-stol.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/rabota-stol.webp" alt="💼 Работа и дело" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/rabota-ochki.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/rabota-ochki.webp" alt="💼 Работа и дело" loading="lazy"></a><a href="/nbn-zerkalo/img/mare/primery/rabota-tvid.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/rabota-tvid.webp" alt="💼 Работа и дело" loading="lazy"></a></div><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">🎣 Рыбалка</h3><p class="note" style="margin:0 0 6px">Удочка, снасти, термос и раскладной стульчик. Утро, вода и тишина.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/rybalka.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/rybalka.webp" alt="🎣 Рыбалка" loading="lazy"></a></div><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">🌱 Дача и сад</h3><p class="note" style="margin:0 0 6px">Рассада, лейка, мангал, гамак и фонарь. Земля, свои руки и отдых.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/dacha-sad.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/dacha-sad.webp" alt="🌱 Дача и сад" loading="lazy"></a></div><h3 style="margin:16px 0 4px;font:800 17px/1.3 'Rubik',system-ui">✈️ Путешествия</h3><p class="note" style="margin:0 0 6px">Глобус, чемодан в наклейках, карты и фотоаппарат — тот, кого дома не удержать.</p><div class="mrow"><a href="/nbn-zerkalo/img/mare/primery/puteshestviya.webp" target="_blank"><img src="/nbn-zerkalo/img/mare/primery/puteshestviya.webp" alt="✈️ Путешествия" loading="lazy"></a></div><p class="note own-only" style="margin-top:14px">Все эти картинки сделаны по готовым задумкам из <a href="/pult/zadumki/">задумок</a> — там те же наборы словами, с кнопкой «Копировать». Берёшь набор, подставляешь своё и отдаёшь любой рисовалке.</p></section>
+
+<!-- ——— Отпустить ——— -->
+<section class="card" id="p-put" hidden>
+<h2>Отпустить свою бутылку</h2>
+<p class="note">Записку пишешь ты сам. Ни фамилии, ни адреса, ни телефона в ней быть не должно — почта и так передаётся письмом, когда тебе ответят.</p>
+
+<div class="sovety">
+<h3 style="margin:0 0 8px;font:800 17px/1.3 'Rubik',system-ui">Как написать, чтобы нашли именно тебя</h3>
+<p class="note" style="margin:0 0 10px;font-style:italic">«Советом красноягодка, да на вкус горька» — хороший совет редко бывает сладким. Эти тоже.</p>
+<ul class="plain">
+ <li><b>Пиши правду, а не то, что хотят услышать.</b> Придуманное всё равно вскроется на первой встрече, и будет стыдно обоим. Любишь дом, вязание и готовку — так и пиши.</li>
+ <li><b>Не «какой я хороший», а «чем я буду рядом полезен».</b> Это правило из продаж: дорогой набор итальянской посуды покупают не потому, что он красивый и сделан в Италии, а потому что в нём не пригорит и не прилипнет. Так же и здесь: не «я хозяйственная», а «ты всегда будешь одет, обут и накормлен»; не «я надёжный», а «тебе рядом со мной будет спокойно, и подарки будут не по праздникам».</li>
+ <li><b>Записка, которая нравится всем, не находит никого.</b> Пиши то, что чужому не подойдёт, — тогда откликнется твой.</li>
+ <li><b>Пиши на своём родном языке.</b> Не мучайся с чужим: под каждой запиской есть кнопка «Прочитать на своём языке», и тот, кто её достанет, прочтёт тебя на своём — хоть на литовском, хоть на японском. Половинка и настоящий друг могут оказаться в любой стране.</li>
+ <li><b>Пиши, как сказал бы вслух.</b> Не анкетой — анкета уже рядом, в полях. Свои словечки оставляй: по ним тебя и узнают.</li>
+ <li><b>Три своих мелочи.</b> «Люблю природу» не говорит ни о чём. «Сажаю помидоры, пью кофе в пять утра и злюсь на соседского кота» — говорит всё.</li>
+ <li><b>Скажи прямо, с чем не уживёшься.</b> Это не отпугивает — это экономит обоим месяцы.</li>
+ <li><b>Один честный недостаток</b> стоит десяти достоинств. Ему верят, остальному — не очень.</li>
+ <li><b>Чего ждёшь от человека рядом</b>, а не каким он должен быть внешне: рост и возраст ты уже отметил в условиях.</li>
+ <li><b>Закончи вопросом.</b> На вопрос ответить легче, чем на красивый текст.</li>
+ <li><b>Пять-восемь строк</b> и перечитать вслух. Звучит как объявление — перепиши своими словами.</li>
+</ul>
+<h3 style="margin:14px 0 8px;font:800 17px/1.3 'Rubik',system-ui">Прежде чем бросать бутылку</h3>
+<ul class="plain">
+ <li><b>Поработай над собой — это видно и через буквы.</b> Бросить курить, пить реже, лечь спать вовремя, привести в порядок себя и дом. Человека ищут не для того, чтобы он терпел то, что ты сам в себе не любишь.</li>
+ <li><b>Не ищи миллионера.</b> Богатые часто скупы, и щедрости деньгами не добавляют. Ищи доброго и щедрого — и такой человек с твоей поддержкой вполне может стать состоятельным. Рядом с жадным ты не разбогатеешь, а рядом с щедрым — заживёшь.</li>
+ <li><b>Деньги вообще плохая первая строка.</b> Если в записке главное — сколько у кого есть, придут те, кому нужны деньги, а не ты.</li>
+</ul>
+<h3 style="margin:14px 0 8px;font:800 17px/1.3 'Rubik',system-ui">Когда дойдёт до фотографий</h3>
+<ul class="plain">
+ <li><b>Женщинам:</b> фото в купальнике ничего не решает, а чаще работает против. Его присылают все, и оно говорит о теле, а не о человеке.</li>
+ <li><b>Мужчина сначала смотрит на причёску и ухоженность.</b> Аккуратные волосы, спокойный макияж, свежее лицо — это читается как «человек себя уважает», и притягивает сильнее любого откровенного кадра.</li>
+ <li><b>Лучший кадр — когда ты в порядке:</b> вышла из салона, собралась на праздник, хорошее настроение. Не уставшая после смены и не в спешке.</li>
+ <li><b>Мужчинам то же самое:</b> ухоженная борода или чистое бритьё, свежая рубашка, прямая спина. Голый торс в зеркале и фото за рулём отталкивают ровно так же, как купальник.</li>
+ <li><b>Фотографии — при переписке, а не в записке.</b> Сначала слова, потом лицо: так честнее для обоих.</li>
+ <li><b>Можно и вовсе вслепую.</b> Отметь «🙈 Общаюсь вслепую» — и тебя сведут только с теми, кто тоже не хочет начинать с внешности. Когда отношения завязались, внешность уже не главное: главное — совпали вкусы и люди.</li>
+</ul>
+<p class="note" style="margin-top:10px"><b>Чего в записке быть не должно:</b> фамилия, адрес, место работы, телефон, ссылки, документы. И запомни сразу: если тот, кто ответил, заговорит о деньгах — переводе, помощи, «застрял в другой стране» — это обман, каким бы тёплым ни было письмо. Настоящий человек о деньгах не просит.</p>
+</div>
+
+<label>Записка</label>
+<textarea id="p-text" maxlength="1500" placeholder="Кто ты, чего ждёшь от человека рядом, что для тебя важно. Пиши так, как сказал бы вслух."></textarea>
+<div class="row"><button class="alt small" id="p-help">✍ Помочь собрать записку</button><button class="alt small" id="p-check">👀 Шурик, посмотри мою записку</button></div>
+<p class="note">Шурик только помогает словами — пишешь ты. То, что он предложит, можно править как угодно.</p>
+<div class="two">
+ <div><label>Как тебя звать <span>(только имя)</span></label><input id="p-name" maxlength="40" placeholder="Жора"></div>
+ <div><label>Я</label><select id="p-sex"><option value="m">мужчина</option><option value="f">женщина</option></select></div>
+ <div><label>Лет</label><input id="p-age" type="number" min="18" max="120" value="0"></div>
+ <div><label>Рост, см</label><input id="p-h" type="number" min="100" max="260" value="0"></div>
+ <div><label>Сложение</label><select id="p-build"><option value="">не скажу</option><option value="slim">стройное</option><option value="sport">спортивное</option><option value="normal">обычное</option><option value="full">полное</option><option value="own">✍ своё — напишу сам(а)</option></select><input id="p-build-txt" maxlength="40" placeholder="например: крепкий, с животиком" hidden style="margin-top:6px"></div>
+ <div><label>Город</label><input id="p-city" maxlength="60" placeholder="Вильнюс"></div>
+ <div><label>Страна</label><input id="p-country" maxlength="60" placeholder="Литва"></div>
+ <div><label>В какую воду отпускаешь</label><select id="p-water"></select></div>
+</div>
+<h2 style="margin-top:18px">Кого ждёшь</h2>
+<div class="two">
+ <div><label>Жду</label><select id="pw-sex"><option value="f">женщину</option><option value="m">мужчину</option><option value="any">не важно</option></select></div>
+ <div><label>Возраст от</label><input id="pw-a1" type="number" min="18" max="120" value="0"></div>
+ <div><label>до</label><input id="pw-a2" type="number" min="18" max="120" value="0"></div>
+ <div><label>Рост от, см</label><input id="pw-h1" type="number" min="100" max="260" value="0"></div>
+ <div><label>до, см</label><input id="pw-h2" type="number" min="100" max="260" value="0"></div>
+</div>
+<label>Сложение <span>(можно несколько)</span></label>
+<div class="boxes" id="pw-build"></div>
+<h2 style="margin:18px 0 0">Чем я буду полезен рядом</h2>
+<p class="note">Самое важное в записке. Отметь честно — по этому водоворот и сводит людей.</p>
+<label>Я готов(а) давать</label>
+<div class="boxes" id="p-give"></div>
+<label>Мне важно получать</label>
+<div class="boxes" id="p-need"></div>
+<label class="chk"><input type="checkbox" id="p-blind"> 🙈 Общаюсь вслепую: фотографии — только когда захотим оба</label>
+<label class="chk"><input type="checkbox" id="p-svet"> 💡 Пусть моя бутылка светится изнутри</label>
+<p class="note" style="margin:-4px 0 10px">Свет — для тех, у кого ограниченные возможности: коляска, слух, зрение, что угодно. Отмечать это не обязательно, и никто не заставляет. Но если отметишь — не придётся объясняться в первом же письме: свет видно сразу, и подойдёт тот, кто подошёл, уже всё зная.</p>
+<style>.dz{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:6px 0 12px}.dz label{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid var(--line);border-radius:12px;padding:5px;background:#fff;color:#223;font:600 11px/1.2 system-ui;text-align:center;cursor:pointer}.dz input{position:absolute;opacity:0;pointer-events:none}.dz img{height:70px;width:auto;max-width:100%;object-fit:contain}.dz label.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}</style><label>Какую бутылку отпускаешь <span>(выбери свою — её увидит тот, кто достанет)</span></label>
+<div class="dz" id="p-design"></div>
+<label>Пару слов о себе <span>(одна строка — её видят первой, до записки)</span></label>
+<input id="p-about" maxlength="160" placeholder="Музыкант и дедушка, люблю море, скрипку и долгие разговоры за чаем">
+<label>Фото <span>(до трёх: ты сам, твой персонаж, твой внутренний мир)</span></label>
+<input type="file" id="p-photo" accept="image/*" multiple>
+<p class="note" style="margin:4px 0 10px" id="p-photo-note">Если отметил «🙈 Общаюсь вслепую», фото лучше не прикладывать — покажешь потом, в переписке.</p>
+<label>Своя песня или голос <span>(аудиофайл до 20 МБ: mp3, m4a, wav, ogg)</span></label>
+<input type="file" id="p-audio" accept="audio/*">
+<label>Видео с YouTube о себе <span>(ссылка)</span></label>
+<input id="p-yt" type="url" maxlength="300" placeholder="https://youtu.be/…">
+<label>Почта <span>(её никто не увидит — на неё придут ответы)</span></label>
+<input id="p-email" type="email" maxlength="120" placeholder="ty@pochta.lt">
+<button class="go" id="put">Отпустить в воду</button>
+<p class="msg" id="put-msg"></p>
+<div class="keyout" id="put-key"></div>
+</section>
+
+<!-- ——— Моя бутылка ——— -->
+<section class="card" id="p-mine" hidden>
+<h2>Моя бутылка — по ключу</h2>
+<p class="note" id="m-hint">Если ты вошёл на сайт — свои бутылки видно сразу, ключ не нужен. Ключ из письма пригодится, только если бутылку отпускали без входа.</p>
+<div class="row">
+ <input id="m-key" maxlength="19" placeholder="ACDE-FGHJ-KLMN-PQRT" style="flex:1 1 240px;letter-spacing:.1em;text-transform:uppercase">
+ <button class="go" style="margin:0" id="m-go">Открыть</button>
+</div>
+<p class="msg" id="m-msg"></p>
+<div id="m-out"></div>
+</section>
+
+<section class="card">
+<h2><img src="/nbn-zerkalo/img/more-strastey/ico/bez-botov.webp" alt="" style="width:40px;height:40px;border-radius:9px;vertical-align:-10px;margin-right:8px"> Про ботов — честно</h2>
+<ul class="plain">
+ <li><b>Ботов у нас нет.</b> Никто не напишет вам первым сразу после захода и не будет изображать интерес.</li>
+ <li><b>Денег не берём ни за что:</b> ни за записку, ни за прочтение ответа, ни за «открыть сообщение». Платных ответов здесь не бывает и не будет.</li>
+ <li><b>Письмо приходит только тогда</b>, когда живой человек достал вашу бутылку и сам решил ответить.</li>
+ <li><b>Если в переписке у вас просят деньги</b> — перевод, помощь, «застрял в другой стране» — это обман. Напишите нам на <a href="mailto:partners@studiofactura.com" style="color:var(--acc)">partners@studiofactura.com</a>, мы уберём такую бутылку из воды.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>🎁 Нашли друг друга — у нас подарок</h2>
+<p class="note">Если бутылка сделала своё дело и дошло до свадьбы — напишите нам на <a href="mailto:partners@studiofactura.com" style="color:var(--acc)">partners@studiofactura.com</a> и приложите настоящие свадебные фотографии. У нас для таких пар есть небольшой, но тёплый подарок от наших спонсоров.</p>
+<ul class="plain">
+ <li>Фотографии нужны настоящие. Картинки, нарисованные Иным Разумом (ИИ), не подойдут — мы их распознаём.</li>
+ <li>Отметьте «✓ Мы нашли друг друга» в разделе «🔑 Моя бутылка» — бутылку уберём из воды, её больше никто не достанет.</li>
+ <li>Вашу историю опубликуем только с вашего согласия и в том виде, который вы сами одобрите.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📊 Работает ли это море</h2>
+<p class="note">Честные числа без единого слова из чужих записок: сколько бутылок, из каких стран и сколько людей нашли друг друга. Если не находят — значит, нам есть что чинить.</p>
+<div id="stat" class="meta">Смотрю…</div>
+</section>
+
+<section class="card">
+<h2>Бутылки народов</h2>
+<p class="note">У каждого края своя посуда: литовская для мидуса, греческая амфора, грузинский квеври, украинский куманец, скандинавское стекло. Какую отпустишь ты?</p>
+<div class="gal">
+ <img src="/nbn-zerkalo/img/more-strastey/narody/litva-midus-yantar.webp" alt="Литовская бутылка для мидуса с янтарём">
+ <img src="/nbn-zerkalo/img/more-strastey/narody/greciya-amfora-glina.webp" alt="Греческая глиняная амфора">
+ <img src="/nbn-zerkalo/img/more-strastey/narody/gruziya-kvevri-steklo.webp" alt="Грузинский квеври">
+ <img src="/nbn-zerkalo/img/more-strastey/narody/ukraina-kumanets.webp" alt="Украинский куманец">
+ <img src="/nbn-zerkalo/img/more-strastey/narody/armeniya-karas-granat.webp" alt="Армянский карас с гранатом">
+ <img src="/nbn-zerkalo/img/more-strastey/narody/polsha-gonser-steklo.webp" alt="Польская бутылка-гонсёр">
+</div>
+</section>
+</div>
+<div id="lb" hidden><img alt=""></div>
+<p class="sf-ost" style="max-width:760px;margin:26px auto 8px;padding:12px 16px;text-align:center;border:1px solid #ffd27a66;border-radius:16px;background:#15131f;color:#f1efe9;font:600 15px/1.5 system-ui,sans-serif">Если совсем тяжело и не хочется жить — <a href="/nbn-zerkalo/ostansya/" style="color:#ffd27a;font-weight:800">останься: здесь телефоны, по которым ответят прямо сейчас →</a></p>
+
+
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js?v=3" defer></script>
+<script>
+(function(){
+var BUILD=[["slim","стройное"],["sport","спортивное"],["normal","обычное"],["full","полное"]];
+var DZCUR={};
+var DESIGNS=[["nov/franciya-3.webp", "Французская с серебряным горлом"], ["nov/germaniya-3.webp", "Немецкий бокс-бойтель"], ["nov/klassika-3.webp", "Бутыль в лозе"], ["nov/serebro-3.webp", "Серебряная филигрань"], ["nov/kelt-keramika.webp", "Кельтская керамика"], ["nov/ukraina-bublik.webp", "Бублик с росписью"], ["nov/franciya-shampan.webp", "Шампанское с бантом"], ["nov/litva-saule.webp", "Литовская с солнцем и янтарём"], ["nov/polsha-kuvshin.webp", "Польский кувшин с кобальтом"], ["nov/portugaliya-2.webp", "Португальская винная"], ["nov/pleten-1.webp", "Плетёная бутыль"], ["nov/pleten-2.webp", "Бутыль в корзинке с бантом"], ["nov/serebro-4.webp", "Серебряная чеканка"], ["nov/vinograd.webp", "Стекло с виноградной лозой"], ["nov/petrikivka.webp", "Шар с петриковской росписью"], ["nov/glina-loza.webp", "Глиняная с лозой"], ["nov/kitay-farfor.webp", "Китайский фарфор"], ["nov/yaponiya-raku.webp", "Японская глазурь"], ["nov/rospis-zoloto.webp", "Роспись с цветами и золотом"], ["nov/turciya-3.webp", "Изник с узким горлом"], ["nov/chernaya-reznaya.webp", "Чёрная резная керамика"], ["nov/turciya-4.webp", "Изник с тюльпанами"], ["nov/afrika-pleten.webp", "Африканская в сетке"], ["nov/rozy-monety.webp", "Бутыль с розами и монетами"], ["nov/zelenaya-uzor.webp", "Зелёная с узором"], ["nov/med-chekanka.webp", "Медный кувшинчик"], ["amfora-1.webp", "Греческая амфора"], ["amfora-2.webp", "Амфора с меандром"], ["egipet-1.webp", "Египетский алебастр"], ["egipet-2.webp", "Светящийся алебастр"], ["franciya-1.webp", "Французское шампанское"], ["franciya-2.webp", "Французская стеклянная"], ["germaniya-1.webp", "Немецкая с узором"], ["germaniya-2.webp", "Немецкая зелёная"], ["klassika-1.webp", "Классика в плетёнке"], ["klassika-2.webp", "Бутыль в корзинке"], ["marokko-1.webp", "Марокканский кувшин"], ["portugaliya-1.webp", "Португальская винная"], ["serebro-1.webp", "Серебряная оправа"], ["serebro-2.webp", "Серебро с гранатом"], ["skandinaviya-1.webp", "Скандинавская резная"], ["skandinaviya-2.webp", "Резное дерево"], ["turciya-1.webp", "Турецкий изник"], ["turciya-2.webp", "Турецкая круглая"], ["zapadnaya-afrika-1.webp", "Африканская тыква"], ["narody/armeniya-karas-granat.webp", "Армянский карас"], ["narody/greciya-amfora-glina.webp", "Греческая глиняная"], ["narody/gruziya-kvevri-steklo.webp", "Грузинская с лозой"], ["narody/litva-midus-yantar.webp", "Литовская медовая с янтарём"], ["narody/litva-steklo-solnce.webp", "Литовская с солнцем"], ["narody/polsha-gonser-steklo.webp", "Польская"], ["narody/ukraina-kumanets.webp", "Украинский куманец"], ["narody/ukraina-maki-steklo.webp", "Украинская с маками"], ["narody/zelenaya-s-zapiskoy.webp", "Зелёная классика"]];
+function dzHtml(name,cur){return DESIGNS.map(function(d){var on=d[0]===cur;return '<label class="'+(on?"on":"")+'"><input type="radio" name="'+name+'" value="'+d[0]+'"'+(on?" checked":"")+'><img data-nozoom src="/nbn-zerkalo/img/more-strastey/mini/'+d[0].split("/").pop()+'" alt="" loading="lazy">'+d[1]+'</label>'}).join("")}
+window.dzHtml=dzHtml;window.DZCUR=DZCUR;
+(function(){var el=document.getElementById("p-design");if(el)el.innerHTML=dzHtml("pdz","")})();
+function dzVal(root){var i=root&&root.querySelector("input:checked");return i?i.value:""}
+document.addEventListener("change",function(e){var t=e.target;if(t.type==="radio"&&t.closest&&t.closest(".dz")){[].forEach.call(t.closest(".dz").querySelectorAll("label"),function(l){l.classList.toggle("on",l.contains(t))})}});
+var WATERS=[],PIC={baltic:"narody/baltika-golubaya-lenta.webp",med:"narody/greciya-amfora-glina.webp",black:"narody/ukraina-kumanets.webp",north:"germaniya-1.webp",adriatic:"amfora-1.webp",atlantic:"portugaliya-1.webp",pacific:"narody/mnogo-butylok-okean.webp",indian:"marokko-1.webp",caribbean:"zelenaya-steklo-lenta.webp",lake:"narody/ozero-krasnaya-lenta.webp",river:"narody/reka-golubaya-lenta.webp"};
+var SEXN={f:"женщина",m:"мужчина",any:"не важно"},BN={slim:"стройное",sport:"спортивное",normal:"обычное",full:"полное"},GN={};
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var seen=[];try{seen=JSON.parse(localStorage.getItem("mare-seen")||"[]")||[]}catch(e){seen=[]}
+function saveSeen(){try{localStorage.setItem("mare-seen",JSON.stringify(seen.slice(-200)))}catch(e){}}
+function boxes(el,list,name){el.innerHTML=list.map(function(x){return '<label class="chk"><input type="checkbox" data-'+name+'="'+x[0]+'"> '+x[1]+'</label>'}).join("")}
+function read(el,name){return [].filter.call(el.querySelectorAll("input"),function(i){return i.checked}).map(function(i){return i.dataset[name]})}
+boxes($("#w-build"),BUILD,"b");boxes($("#pw-build"),BUILD,"b");
+var TABS=[["t-take","p-take"],["t-put","p-put"],["t-mine","p-mine"]];
+function tab(id){TABS.forEach(function(t){document.getElementById(t[0]).setAttribute("aria-selected",t[0]===id?"true":"false");document.getElementById(t[1]).hidden=t[0]!==id})}
+TABS.forEach(function(t){document.getElementById(t[0]).onclick=function(){tab(t[0])}});
+function post(a,body){return fetch("/api/mare?a="+a,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}})})}
+function say(el,t,cls){el.textContent=t;el.className="msg "+(cls||"")}
+var ERR={text:"Записка слишком короткая — напиши хотя бы несколько строк.",email:"Проверь почту.",sex:"Отметь, кто ты.",key:"Ключ из 16 знаков.",notfound:"По этому ключу ничего не нашлось.",origin:"Отправляй со страницы сайта.",no_db:"Море сейчас не отвечает, попробуй позже."};
+// воды
+fetch("/api/mare?a=waters").then(function(r){return r.json()}).then(function(j){
+  WATERS=j.waters||[];
+  var G=(j.gives||[]).map(function(g){return [g.key,g.name]});
+  if(G.length){boxes($("#k-give"),G,"g");boxes($("#k-need"),G,"g");boxes($("#p-give"),G,"g");boxes($("#p-need"),G,"g");
+   GN={};G.forEach(function(g){GN[g[0]]=g[1]})}
+  boxes($("#w-waters"),WATERS.map(function(w){return [w.key,w.name+(w.n?" · "+w.n:"")]}),"w");
+  $("#p-water").innerHTML=WATERS.map(function(w){return '<option value="'+w.key+'">'+esc(w.name)+'</option>'}).join("");
+}).catch(function(){});
+function crit(){
+  return {sex:$("#k-sex").value,age:+$("#k-age").value,height:+$("#k-h").value,build:$("#k-build").value,
+   want_sex:$("#w-sex").value,want_age1:+$("#w-a1").value,want_age2:+$("#w-a2").value,want_h1:+$("#w-h1").value,want_h2:+$("#w-h2").value,
+   want_build:read($("#w-build"),"b"),waters:read($("#w-waters"),"w"),
+   gives:read($("#k-give"),"g"),needs:read($("#k-need"),"g"),blind:$("#k-blind").checked};
+}
+try{var sv=JSON.parse(localStorage.getItem("mare-crit")||"null");if(sv){["k-sex","k-age","k-h","k-build","w-sex","w-a1","w-a2","w-h1","w-h2"].forEach(function(id){if(sv[id]!=null)$("#"+id).value=sv[id]})}}catch(e){}
+function saveCrit(){try{var o={};["k-sex","k-age","k-h","k-build","w-sex","w-a1","w-a2","w-h1","w-h2"].forEach(function(id){o[id]=$("#"+id).value});localStorage.setItem("mare-crit",JSON.stringify(o))}catch(e){}}
+$("#reset").onclick=function(){["k-age","k-h","w-h1","w-h2"].forEach(function(id){$("#"+id).value=0});$("#w-a1").value=18;$("#w-a2").value=99;[].forEach.call(document.querySelectorAll("#w-build input,#w-waters input"),function(i){i.checked=false});saveCrit();say($("#take-msg"),"Условия сброшены — теперь ищем во всех водах.","ok")};
+var PLANGS=[["ru","Русский"],["uk","Українська"],["en","English"],["lt","Lietuvių"],["lv","Latviešu"],["et","Eesti"],["pl","Polski"],["de","Deutsch"],["fr","Français"],["es","Español"],["it","Italiano"],["pt","Português"],["nl","Nederlands"],["sv","Svenska"],["fi","Suomi"],["no","Norsk"],["da","Dansk"],["cs","Čeština"],["sk","Slovenčina"],["hu","Magyar"],["ro","Română"],["bg","Български"],["el","Ελληνικά"],["tr","Türkçe"],["he","עברית"],["ar","العربية"],["ka","ქართული"],["hy","Հայերեն"],["kk","Қазақша"],["zh","中文"],["ja","日本語"],["ko","한국어"],["vi","Tiếng Việt"],["hi","हिन्दी"]];
+var MYLANG=(function(){try{var l=(navigator.language||"ru").slice(0,2).toLowerCase();for(var i=0;i<PLANGS.length;i++)if(PLANGS[i][0]===l)return l}catch(e){}return "ru"})();
+function perevod(btn){
+  var box=btn.parentNode, out=box.querySelector(".pout"), to=box.querySelector(".psel").value;
+  var zap=box.parentNode.querySelector(".zapiska"); if(!zap)return;
+  var txt=zap.getAttribute("data-orig")||zap.textContent; zap.setAttribute("data-orig",txt);
+  btn.disabled=true; out.textContent="Перевожу…";
+  fetch("/api/perevod",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:txt,to:to})})
+   .then(function(r){return r.json()})
+   .then(function(j){ out.innerHTML = j && j.text ? '<b>Перевод:</b><br>'+esc(j.text).replace(/\n/g,"<br>") : "Сейчас перевести не вышло — попробуй чуть позже."; })
+   .catch(function(){ out.textContent="Сейчас перевести не вышло — попробуй чуть позже."; })
+   .then(function(){ btn.disabled=false });
+}
+window.perevod=perevod;
+function bottleHtml(x,left){
+  var w=(WATERS.find(function(v){return v.key===x.water})||{}).name||x.water;
+  var pic="/nbn-zerkalo/img/more-strastey/"+(x.design||PIC[x.water]||"klassika-1.webp");
+  return '<div class="bottle'+(x.svet?' svetit':'')+'"><img src="'+pic+'" alt="Бутылка из воды: '+esc(w)+'">'
+  +'<span class="ribbon '+x.sex+'">'+(x.sex==="f"?"красная лента — писала женщина":"голубая лента — писал мужчина")+'</span>'
+  +'<div class="meta">'+[esc(x.name||""),x.age?x.age+" лет":"",x.height?x.height+" см":"",(x.build_txt?esc(x.build_txt):(BN[x.build]||"")),esc(x.city||""),esc(x.country||""),"из воды: "+esc(w)].filter(Boolean).join(" · ")+'</div>'
+  +(x.about?'<div class="meta" style="font-style:italic;color:var(--acc)">«'+esc(x.about)+'»</div>':"")+'<div class="zapiska">'+esc(x.text)+'</div>'
+  +'<div class="perev"><button type="button" class="pbtn" onclick="perevod(this)">🌐 Прочитать на своём языке</button>'
+  +'<select class="psel">'+PLANGS.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===MYLANG?' selected':'')+'>'+l[1]+'</option>'}).join("")+'</select>'
+  +'<div class="pout"></div></div>'
+  +(typeof vlozh==="function"?vlozh(x.media):"")
+  +(x.want&&x.want.sex?'<div class="meta">Ждёт: '+esc(SEXN[x.want.sex]||"")+(x.want.age1||x.want.age2?", "+(x.want.age1||18)+"–"+(x.want.age2||99)+" лет":"")+(x.want.build&&x.want.build.length?", сложение: "+x.want.build.map(function(b){return BN[b]||b}).join(", "):"")+'</div>':"")
+  +(x.blind?'<div class="meta" style="color:var(--acc)">🙈 Общается вслепую: сначала слова, фотографии потом</div>':"")
+  +(x.svet?'<div class="meta svetmeta">💡 Эта бутылка светится изнутри — у человека ограниченные возможности. Он плывёт вместе со всеми и ждёт того же, что и все.</div>':"")
+  +(x.gives&&x.gives.length?'<div class="meta">Готов(а) давать: '+x.gives.map(function(g){return esc(GN[g]||g)}).join(", ")+'</div>':"")
+  +(x.needs&&x.needs.length?'<div class="meta">Важно получать: '+x.needs.map(function(g){return esc(GN[g]||g)}).join(", ")+'</div>':"")
+  +(LAST&&LAST.toHim&&LAST.toHim.length?'<div class="meta" style="color:var(--ok)">Ты ему(ей) пригодишься: '+LAST.toHim.map(esc).join(", ")+'</div>':"")
+  +(LAST&&LAST.toMe&&LAST.toMe.length?'<div class="meta" style="color:var(--ok)">Он(а) пригодится тебе: '+LAST.toMe.map(esc).join(", ")+'</div>':"")
+  +'<div class="row"><button class="go" style="margin:0" data-ans="'+x.id+'">✍ Ответить</button><button class="alt" data-next="1">🌊 Отпустить обратно</button><button class="alt" data-copy="'+x.id+'">📋 Переслать другу</button></div>'
+  +'<p class="note">Подходящих бутылок осталось: '+left+'</p></div>';
+}
+var CUR=null,LAST=null;
+function take(){
+  var b=$("#take"),v=$("#vir");b.disabled=true;say($("#take-msg"),"");saveCrit();
+  v.hidden=false;v.classList.add("go");$("#vir-t").textContent="Водоворот крутится…";
+  $("#take-out").innerHTML="";
+  var c=crit();c.seen=seen;
+  var spun=Date.now();
+  post("take",c).then(function(j){
+    var wait=Math.max(0,1600-(Date.now()-spun)); // пусть покрутится хотя бы полторы секунды
+    setTimeout(function(){
+      v.classList.remove("go");v.hidden=true;
+      if(!j||!j.ok){say($("#take-msg"),ERR[j&&j.error]||"Не получилось.","err");return}
+      if(j.empty){CUR=null;LAST=null;say($("#take-msg"),j.hint,"ok");return}
+      CUR=j.bottle;LAST=j;seen.push(j.bottle.id);saveSeen();
+      say($("#take-msg"),j.score?"Водоворот вынес самую подходящую: совпадение "+j.score+"%":"","ok");
+      $("#take-out").innerHTML=bottleHtml(j.bottle,j.left);
+    },wait);
+  }).catch(function(){v.classList.remove("go");v.hidden=true;say($("#take-msg"),"Нет связи.","err")})
+  .then(function(){setTimeout(function(){b.disabled=false},1700)});
+}
+$("#take").onclick=take;
+window.MX={post:post,crit:crit,tab:tab,say:say,$:$,bottleHtml:bottleHtml,got:function(j){CUR=j.bottle;LAST=j;seen.push(j.bottle.id);saveSeen()}};
+$("#take-out").addEventListener("click",function(e){
+  var t=e.target;if(t.tagName!=="BUTTON")return;
+  if(t.dataset.next){take();return}
+  if(t.dataset.copy&&CUR){
+    var txt="Записка из моря страстей ("+((WATERS.find(function(v){return v.key===CUR.water})||{}).name||"")+"):\n\n"+CUR.text+"\n\n"+location.origin+"/nbn-zerkalo/mare/";
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){say($("#take-msg"),"Записка в буфере — перешли другу.","ok")}).catch(function(){say($("#take-msg"),"Скопировать не вышло — выдели текст записки вручную.","err")});
+    else say($("#take-msg"),"Выдели текст записки и скопируй вручную.","err");
+    return;
+  }
+  if(t.dataset.ans){
+    var from=prompt("Твоя почта — на неё человек ответит:");if(!from)return;
+    var msg=prompt("Что написать в ответ?");if(!msg)return;
+    t.disabled=true;
+    post("answer",{id:+t.dataset.ans,from:from,text:msg}).then(function(j){
+      if(j&&j.ok){
+        say($("#take-msg"),"Ответ ушёл. Ваша почта ему не видна. Ссылка на вашу ниточку пришла вам письмом — по ней можно писать дальше, не открывая адрес.","ok");
+        if(j.w)$("#take-msg").innerHTML+=' <a href="/nbn-zerkalo/mare/?w='+j.w+'">Открыть ниточку</a>';
+      }
+      else say($("#take-msg"),ERR[j&&j.error]||"Не получилось.","err");
+    }).catch(function(){say($("#take-msg"),"Нет связи.","err")}).then(function(){t.disabled=false});
+  }
+});
+// ——— 🧵 Ниточка: переписка через мост, адреса закрыты ———
+var W=(new URLSearchParams(location.search).get("w")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+function thrLoad(){
+  fetch("/api/mare?a=thread&w="+encodeURIComponent(W)).then(function(r){return r.json()}).then(function(j){
+    var box=$("#p-thr");box.hidden=false;
+    if(!j||!j.ok){$("#thr-who").textContent="Такой ниточки нет. Возможно, ссылка устарела.";$("#thr-text").hidden=true;$("#thr-send").hidden=true;$("#thr-open").hidden=true;return}
+    if(j.bye){
+      $("#thr-who").textContent="Эта ниточка завершена — вы попрощались. Писем по ней больше не будет.";
+      $("#thr-text").hidden=true;$("#thr-send").hidden=true;$("#thr-open").hidden=true;$("#thr-byebtn").hidden=true;$("#thr-bye").hidden=true;
+    } else if(j.state==="direct"){
+      $("#thr-who").innerHTML="Адреса открыты. Пишите друг другу напрямую: <b>"+j.mail+"</b> — мост больше не нужен.";
+      $("#thr-text").hidden=true;$("#thr-send").hidden=true;$("#thr-open").hidden=true;
+    }else{
+      $("#thr-who").textContent="Вы переписываетесь с тем, кто "+(j.me==="a"?"достал вашу бутылку":"отпустил бутылку")+". Писем в ниточке: "+j.n+". Адреса скрыты у обоих."+(j.heOpened&&!j.iOpened?" Он уже готов открыть свой адрес — ответьте тем же, если хотите.":"")+(j.iOpened&&!j.heOpened?" Вы уже согласились открыть адрес, ждём его.":"");
+    }
+    if(j.bottle&&j.bottle.text){
+      $("#thr-bottle").innerHTML='<div class="sovety"><b>Записка из бутылки'+(j.bottle.name?" · "+esc(j.bottle.name):"")+':</b><br>'+esc(j.bottle.text).replace(/\n/g,"<br>")+(j.bottle.blind?'<br><br>🙈 Общение вслепую: сначала слова, фотографии — только когда захотите оба.':'')+'</div>';
+    }
+    box.scrollIntoView({behavior:"smooth",block:"start"});
+  }).catch(function(){$("#p-thr").hidden=false;$("#thr-who").textContent="Нет связи."});
+}
+function esc(t){return String(t||"").replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+if(W.length===16){
+  $("#thr-send").onclick=function(){
+    var t=$("#thr-text").value.trim();if(t.length<2){say($("#thr-msg"),"Напиши хоть пару слов.","err");return}
+    this.disabled=true;var btn=this;
+    post("write",{w:W,text:t}).then(function(j){
+      if(j&&j.ok){$("#thr-text").value="";say($("#thr-msg"),"Письмо ушло. Ваш адрес он не увидит.","ok");thrLoad()}
+      else say($("#thr-msg"),j&&j.error==="slow"?"Чуть помедленнее — письмо можно отправлять раз в несколько секунд.":j&&j.error==="direct"?"Адреса уже открыты — пишите напрямую.":"Не получилось отправить.","err");
+    }).catch(function(){say($("#thr-msg"),"Нет связи.","err")}).then(function(){btn.disabled=false});
+  };
+  var BYE=[
+   ["После писем","Спасибо тебе за письма — мне было хорошо их читать. Но я чувствую, что мы не пара, и хочу сказать это прямо, а не пропасть молча. Желаю тебе встретить своего человека, от души."],
+   ["После встречи","Спасибо за встречу и за твоё время. Мне было приятно, но искры не случилось — и будет честнее сказать это сразу, чем кормить обещаниями «созвонимся». Всего тебе доброго."],
+   ["Коротко и тепло","Ты хороший человек, и я рад(а) нашему знакомству. Но сердце молчит, а врать не хочу. Пусть тебе повезёт — ты этого стоишь."],
+   ["Я уже не один(одна)","Я встретил(а) своего человека. Спасибо тебе за эти письма — они были настоящие. Счастья тебе."]
+  ];
+  (function(){var box=$("#thr-byelist"); if(!box)return;
+   box.innerHTML=BYE.map(function(x,i){return '<button type="button" class="alt small byepick" data-i="'+i+'" style="margin:4px 4px 0 0">'+esc(x[0])+'</button>'}).join("");
+   [].forEach.call(box.querySelectorAll(".byepick"),function(btn){btn.onclick=function(){$("#thr-byetext").value=BYE[+btn.dataset.i][1];$("#thr-byetext").focus()}});
+  })();
+  $("#thr-byebtn").onclick=function(){var d=$("#thr-bye");d.hidden=!d.hidden};
+  $("#thr-byeno").onclick=function(){$("#thr-bye").hidden=true};
+  $("#thr-byego").onclick=function(){
+    var t=$("#thr-byetext").value.trim();
+    if(t.length<2){say($("#thr-msg"),"Выбери готовое прощание или напиши своё.","err");return}
+    var btn=this;btn.disabled=true;
+    post("bye",{w:W,text:t}).then(function(j){
+      if(j&&j.ok){say($("#thr-msg"),"Прощание отправлено. Ниточка закрыта — это сделано по-людски, и человек это оценит.","ok");$("#thr-bye").hidden=true;thrLoad()}
+      else say($("#thr-msg"),"Не получилось отправить.","err");
+    }).catch(function(){say($("#thr-msg"),"Нет связи.","err")}).then(function(){btn.disabled=false});
+  };
+  $("#thr-open").onclick=function(){
+    var btn=this;btn.disabled=true;
+    post("open",{w:W}).then(function(j){
+      if(j&&j.ok&&j.done)say($("#thr-msg"),"Готово: адреса открыты, они пришли вам на почту.","ok");
+      else if(j&&j.ok)say($("#thr-msg"),"Вы согласились открыть адрес. Мы спросили и его — как согласится, пришлём адреса обоим.","ok");
+      else say($("#thr-msg"),"Не получилось.","err");
+      thrLoad();
+    }).catch(function(){say($("#thr-msg"),"Нет связи.","err")}).then(function(){btn.disabled=false});
+  };
+  thrLoad();
+}
+// ——— Шурик помогает с запиской ———
+function shurik(ask,btn,done){
+  var old=btn.textContent;btn.disabled=true;btn.textContent="Шурик думает…";
+  fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({task:"mare",page:"/nbn-zerkalo/mare/",messages:[{role:"user",content:ask}]})})
+  .then(function(r){return r.json()}).then(function(j){
+    var t=(j&&j.text||"").trim();
+    if(t)done(t); else say($("#put-msg"),"Шурик сейчас не ответил. Напиши своими словами — так даже лучше.","err");
+  }).catch(function(){say($("#put-msg"),"Нет связи с Шуриком.","err")})
+  .then(function(){btn.disabled=false;btn.textContent=old});
+}
+function myData(){
+  var b=$("#p-build").value;
+  return "Обо мне: "+($("#p-sex").value==="f"?"женщина":"мужчина")+", "+($("#p-age").value||"?")+" лет, рост "+($("#p-h").value||"?")+" см"+(b?", сложение "+({slim:"стройное",sport:"спортивное",normal:"обычное",full:"полное"}[b]):"")
+   +", город "+($("#p-city").value||"?")+" "+($("#p-country").value||"")
+   +"\nЖду: "+({f:"женщину",m:"мужчину",any:"не важно кого"}[$("#pw-sex").value])+", возраст "+($("#pw-a1").value||"?")+"–"+($("#pw-a2").value||"?")
+   +"\nСвоими словами: "+($("#p-text").value||"(пока ничего не написал)");
+}
+$("#p-help").onclick=function(){
+  shurik("Помоги человеку написать записку в бутылке для знакомства. Данные:\n"+myData()
+   +"\n\nСобери 5–8 строк от первого лица, живым разговорным языком, без пафоса и без штампов вроде «люблю путешествия». Два главных правила. Первое: только правда, ничего не придумывай и не приукрашивай. Второе, как в продажах: не «какой я хороший», а чем человек будет полезен рядом — вместо «я хозяйственная» напиши, что рядом с ней всегда будет тепло, порядок и накормлено; вместо «я надёжный» — что рядом с ним будет спокойно и она будет чувствовать себя любимой. И пусть записка подходит не всем, а своему человеку: три конкретные мелочи из жизни, одна честная слабость, в конце вопрос к тому, кто её прочтёт. Опирайся только на то, что человек написал сам; если данных мало — спроси в конце ответа, какие два факта стоит добавить. Никаких фамилий, адресов, телефонов и ссылок.",
+   this,function(t){$("#p-text").value=t;$("#p-text").focus();say($("#put-msg"),"Черновик готов — поправь под себя, это твои слова.","ok")});
+};
+$("#p-check").onclick=function(){
+  var v=($("#p-text").value||"").trim();
+  if(v.length<20){say($("#put-msg"),"Сначала напиши записку — хотя бы несколько строк.","err");return}
+  shurik("Человек написал записку для знакомства:\n\n"+v+"\n\nПосмотри по-дружески и ответь коротко (до 8 строк): что в ней цепляет и что подошло бы любому. Отдельно проверь главное: написано ли, чем человек будет полезен рядом (как в продажах — не «я хороший», а что получит тот, кто будет рядом), и нет ли приукрашивания вместо правды. Назови 2–3 места, где не хватает конкретики, и предложи, чем заменить. Не переписывай записку целиком. Если в ней есть фамилия, адрес, телефон, место работы или ссылка — скажи об этом первым делом.",
+   this,function(t){say($("#put-msg"),"","");var box=document.createElement("div");box.className="sovety";box.innerHTML="<b>Шурик посмотрел:</b><br>"+t.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]}).replace(/\n/g,"<br>");var old=document.getElementById("p-look");if(old)old.remove();box.id="p-look";$("#p-check").parentNode.insertAdjacentElement("afterend",box)});
+};
+
+// отпустить
+$("#put").onclick=function(){
+  var b=$("#put");b.disabled=true;say($("#put-msg"),"Отпускаю…");
+  post("put",{text:$("#p-text").value,name:$("#p-name").value,sex:$("#p-sex").value,age:$("#p-age").value,height:$("#p-h").value,build:($("#p-build").value==="own"?"":$("#p-build").value),city:$("#p-city").value,country:$("#p-country").value,water:$("#p-water").value,email:$("#p-email").value,
+    want_sex:$("#pw-sex").value,want_age1:$("#pw-a1").value,want_age2:$("#pw-a2").value,want_h1:$("#pw-h1").value,want_h2:$("#pw-h2").value,want_build:read($("#pw-build"),"b"),gives:read($("#p-give"),"g"),needs:read($("#p-need"),"g"),blind:$("#p-blind").checked,svet:$("#p-svet").checked,build_txt:($("#p-build").value==="own"?$("#p-build-txt").value:""),design:dzVal($("#p-design")),about:$("#p-about").value,clip:$("#p-yt").value})
+  .then(function(j){
+    if(j&&j.ok){say($("#put-msg"),"Бутылка в воде.","ok");putPhotos(j);var k=$("#put-key");k.style.display="block";k.innerHTML='Твой ключ: <b>'+esc(j.key)+'</b><br><span class="note">Запиши его — он же ушёл на почту. По ключу видно, сколько раз бутылку доставали.</span>';$("#m-key").value=j.key}
+    else say($("#put-msg"),ERR[j&&j.error]||"Не получилось, проверь поля.","err");
+  }).catch(function(){say($("#put-msg"),"Нет связи.","err")}).then(function(){b.disabled=false});
+};
+
+// своё сложение — поле появляется по выбору
+$("#p-build").onchange=function(){var t=$("#p-build-txt");t.hidden=this.value!=="own";if(!t.hidden)t.focus()};
+// фото в только что отпущенную бутылку: грузим по ключу и вкладываем
+function putPhotos(j){
+  var f=[].slice.call(($("#p-photo").files)||[]).slice(0,3), au=(($("#p-audio").files)||[])[0];
+  if((!f.length&&!au)||!j.id)return;
+  say($("#put-msg"),"Бутылка в воде. Кладу внутрь фото и песню…","ok");
+  var up=function(x){var fd=new FormData();fd.append("file",x);fd.append("key",j.key);return fetch("/api/mare?a=up",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(r){return r&&r.ok?r.url:""}).catch(function(){return ""})};
+  Promise.all([Promise.all(f.map(up)),au?up(au):Promise.resolve("")]).then(function(res){
+    var urls=res[0].filter(Boolean),song=res[1],bad=(f.length&&!urls.length)||(au&&!song);
+    if(!urls.length&&!song){say($("#put-msg"),"Бутылка в воде, а файлы не легли — вложи их потом в «Моя бутылка».","err");return}
+    return post("edit",{key:j.key,id:j.id,clip:$("#p-yt").value,pics:urls,songUrl:song}).then(function(r){
+      var ok=r&&r.ok;say($("#put-msg"),ok?(bad?"Бутылка в воде. Часть файлов не легла — добавь их в «Моя бутылка».":"Бутылка в воде, всё внутри."):"Бутылка в воде, а файлы не легли — вложи их потом в «Моя бутылка».",ok&&!bad?"ok":"err")})});
+}
+// моя бутылка
+$("#m-key").oninput=function(){var v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);this.value=v.replace(/(.{4})(?=.)/g,"$1-")};
+function mine(){
+  var k=($("#m-key").value||"").replace(/[^A-Z0-9]/gi,"").toUpperCase();
+  if(k.length!==16){say($("#m-msg"),"Ключ из 16 знаков.","err");return}
+  say($("#m-msg"),"Смотрю…");
+  fetch("/api/mare?a=my&key="+k).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){say($("#m-msg"),ERR[j&&j.error]||"Не получилось.","err");$("#m-out").innerHTML="";return}
+    say($("#m-msg"),"","");
+    mineRender(j);
+  }).catch(function(){say($("#m-msg"),"Нет связи.","err")});
+}
+function mineRender(j){
+    $("#m-out").innerHTML=(j.items||[]).map(function(x){
+      var w=(WATERS.find(function(v){return v.key===x.msg.water})||{}).name||x.msg.water;
+      DZCUR[x.msg.id]=x.msg.design||"";return '<div class="bottle" data-media="'+esc(x.msg.media||"")+'">'+(x.msg.design?'<img src="/nbn-zerkalo/img/more-strastey/mini/'+esc(x.msg.design.split("/").pop())+'" alt="Моя бутылка" style="height:90px;width:auto;background:#fff;border-radius:10px;display:block;margin-bottom:6px">':'')+'<span class="ribbon '+x.msg.sex+'">'+(x.msg.sex==="f"?"красная лента":"голубая лента")+'</span>'
+      +'<div class="meta">вода: '+esc(w)+(x.status!=="open"?" · забрана из воды":"")+'</div>'
+      +'<div class="zapiska">'+esc(x.msg.text)+'</div>'
+      +vlozh(x.msg.media)
+      +'<div class="meta">Доставали: '+x.taken+' · ответили: '+x.answers+'</div>'
+      +'<div class="row"><button class="alt small" data-vl="'+x.msg.id+'">💐 Вложить цветы, песню или клип</button></div>'
+      +'<div class="row"><button class="alt small" data-obr="'+x.msg.id+'" data-on="'+(x.msg.obrazec?0:1)+'">'+(x.msg.obrazec?"🌟 Образец открыт для всех — закрыть":"🌟 Открыть для всех как образец")+'</button></div>'
+      +'<div class="vlbox" id="vl-'+x.msg.id+'" hidden></div>'
+      +'<div class="row"><button class="alt small" data-close="'+x.msg.id+'">'+(x.status==="open"?"Забрать из воды":"Отпустить снова")+'</button>'
+      +(x.status==="found"?'<span class="ribbon m">✓ нашли друг друга</span>':'<button class="go" style="margin:0" data-pair="'+x.msg.id+'">✓ Мы нашли друг друга</button>')+'</div></div>';
+    }).join("")||'<p class="note">Пусто.</p>';
+}
+$("#m-go").onclick=mine;
+// Вошёл на сайт — показываем свои бутылки сразу, без ключа.
+(function(){
+  fetch("/api/mare?a=my").then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok||!(j.items||[]).length)return;
+    var sec=document.getElementById("p-mine"); if(sec)sec.hidden=false;
+    var h=document.getElementById("m-hint"); if(h)h.textContent="Это твои бутылки — ты вошёл на сайт, ключ не нужен.";
+    mineRender(j);
+  }).catch(function(){});
+})();
+$("#m-out").addEventListener("click",function(e){
+  var t=e.target;if(t.tagName!=="BUTTON")return;
+  var k=($("#m-key").value||"").replace(/[^A-Z0-9]/gi,"").toUpperCase();
+  if(t.dataset.vl){
+    var box=document.getElementById("vl-"+t.dataset.vl);
+    if(!box)return;
+    if(box.hidden){var card=t.closest(".bottle");var md=card&&card.dataset.media||"";box.innerHTML=vlForm(t.dataset.vl,md);box.hidden=false;t.textContent="Свернуть";}
+    else{box.hidden=true;box.innerHTML="";t.textContent="💐 Вложить цветы, песню или клип";}
+    return;
+  }
+  if(t.dataset.save){
+    var bx0=t.closest(".vlbox")||t.parentNode.parentNode;
+    var up=function(file,cb){var fd=new FormData();fd.append("file",file);fd.append("key",k);
+      return fetch("/api/mare?a=up",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(j){
+        if(j&&j.ok)cb(j.url);else throw new Error((j&&j.error)||"err")})};
+    var fs=bx0.querySelector(".vl-upsong"), fp=bx0.querySelector(".vl-uppic");
+    var jobs=[], m1=bx0.querySelector(".vl-upmsg"), m2=bx0.querySelector(".vl-upmsg2");
+    if(fs&&fs.files[0]){if(m1)m1.textContent="Кладу песню…";jobs.push(up(fs.files[0],function(u){bx0.querySelector(".vl-songurl").value=u;if(m1)m1.textContent="песня загружена"}).catch(function(){if(m1)m1.textContent="песню не взяли (формат или размер)"}))}
+    if(fp&&fp.files.length){if(m2)m2.textContent="Кладу картинки…";
+      var slots=[".vl-p1",".vl-p2",".vl-p3"];
+      [].slice.call(fp.files,0,3).forEach(function(f,i){jobs.push(up(f,function(u){var el=bx0.querySelector(slots[i]);if(el)el.value=u}).catch(function(){}))});
+      jobs.push(Promise.resolve().then(function(){}));
+    }
+    if(jobs.length){t.disabled=true;Promise.all(jobs).then(function(){
+      if(fs)fs.value="";if(fp)fp.value="";          // файлы уже у нас — второй раз не грузим
+      if(m2&&fp)m2.textContent="картинки загружены";
+      t.disabled=false;t.click();                    // и сразу кладём в бутылку
+    });return}
+    var bx=t.closest(".vlbox")||t.parentNode.parentNode, q=function(c){var el=bx.querySelector(c);return el?el.value.trim():""};
+    var msg=bx.querySelector(".vl-msg");
+    t.disabled=true;if(msg)msg.textContent="Кладу в бутылку…";
+    post("edit",{key:k,id:+t.dataset.save,design:dzVal(bx0.querySelector(".vl-dz")),gift:q(".vl-gift"),song:q(".vl-song"),songUrl:q(".vl-songurl"),clip:"",clips:clipRead(bx0),pics:[q(".vl-p1"),q(".vl-p2"),q(".vl-p3")].filter(Boolean)}).then(function(j){
+      if(j&&j.ok){if(msg)msg.textContent="Готово — теперь это плывёт вместе с запиской.";mine();}
+      else if(msg)msg.textContent=(ERR[j&&j.error]||"Не получилось.");
+    }).catch(function(){if(msg)msg.textContent="Нет связи."}).then(function(){t.disabled=false});
+    return;
+  }
+  if(t.dataset.obr){t.disabled=true;
+    post("obrazec",{key:k,id:+t.dataset.obr,on:t.dataset.on==="1"}).then(function(j){if(j&&j.ok){mine();say($("#m-msg"),j.on?"Готово: теперь вашу бутылку может открыть каждый — как образец.":"Образец закрыт: бутылка снова открывается только по отбору.","ok")}else say($("#m-msg"),ERR[j&&j.error]||"Не получилось.","err")}).catch(function(){say($("#m-msg"),"Нет связи.","err")}).then(function(){t.disabled=false});
+    return;
+  }
+  if(t.dataset.pair){
+    var wed=confirm("Поздравляем!\n\nНажмите «ОК», если дело идёт к свадьбе — тогда расскажем про подарок от наших спонсоров.\nИли «Отмена», если просто нашли друг друга.");
+    var where=prompt("Пара слов для нас: как нашлись? (можно пропустить)")||"";
+    t.disabled=true;
+    post("pair",{key:k,id:+t.dataset.pair,wedding:wed,where:where}).then(function(j){
+      if(j&&j.ok){mine();stat();setTimeout(function(){say($("#m-msg"),wed?"Поздравляем! Письмо с условиями подарка ушло вам на почту — нужны настоящие свадебные фотографии.":"Поздравляем! Бутылку убрали из воды.","ok")},500)}
+      else say($("#m-msg"),ERR[j&&j.error]||"Не получилось.","err");
+    }).catch(function(){say($("#m-msg"),"Нет связи.","err")}).then(function(){t.disabled=false});
+    return;
+  }
+  if(!t.dataset.close)return;
+  t.disabled=true;
+  post(t.textContent.indexOf("Забрать")>=0?"close":"reopen",{key:k,id:+t.dataset.close}).then(function(j){if(j&&j.ok)mine();else say($("#m-msg"),ERR[j&&j.error]||"Не получилось.","err")}).catch(function(){say($("#m-msg"),"Нет связи.","err")}).then(function(){t.disabled=false});
+});
+// лупа на картинках
+var lb=$("#lb"),lbi=lb.querySelector("img");
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.tagName==="IMG"&&!t.closest(".dz")&&(t.closest(".gal")||t.closest(".hero")||t.closest(".bottle"))){lbi.src=t.src;lb.hidden=false;lb.style.display="flex";return}
+  if(t===lb||t===lbi){lb.hidden=true;lb.style.display="";lbi.src=""}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden){lb.hidden=true;lb.style.display="";lbi.src=""}});
+// статистика
+function stat(){
+  fetch("/api/mare?a=stat").then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){$("#stat").textContent="Статистика сейчас недоступна.";return}
+    var names={};(j.waters||[]).forEach(function(w){names[w.key]=w.name});
+    var line=function(t,a){return a&&a.length?'<div style="margin-top:6px"><b>'+t+':</b> '+a.map(function(x){return esc(names[x.k]||x.k)+" — "+x.v}).join(" · ")+'</div>':""};
+    $("#stat").innerHTML='<div><b>Бутылок отпущено:</b> '+j.bottles+' · в воде сейчас: '+j.inWater+'</div>'
+     +'<div><b>Доставали:</b> '+j.taken+' раз · <b>ответили:</b> '+j.answers+' · <b>нашли друг друга:</b> '+j.found+'</div>'
+     +line("По водам",j.byWater)+line("Откуда бутылки",j.fromCountry)+line("Откуда отвечают",j.answersFrom)+line("Где нашлись пары",j.pairsFrom)
+     +(j.bottles?"":'<div style="margin-top:6px">Пока пусто — первая бутылка может быть твоей.</div>');
+  }).catch(function(){$("#stat").textContent="Статистика сейчас недоступна."});
+}
+stat();
+var qk=new URLSearchParams(location.search).get("key");
+if(qk){$("#m-key").value=qk.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16).replace(/(.{4})(?=.)/g,"$1-");tab("t-mine");mine()}
+})();
+</script>
+
+<script>
+// 💐 Вложения в бутылку: букет, песня, клип и картинки своего мира.
+var GIFTS=[["","— без букета —"],["rose12","🌹 12 красных роз"],["pastel","🌷 Нежные розы"],["peonies","🌸 Пионы"],["romantic","💞 Романтичный"],["richpink","🌺 Пышный розовый"],["orchid","🪻 Орхидеи"],["lavender","💜 Лаванда"],["sunflowers","🌻 Подсолнухи"],["fragrant","🌼 Душистый"],["lotus","🪷 Розовый лотос"],["hibiscus","🌺 Красный гибискус"],["protea","🌿 Королевская протея"],["tropical","🦜 Тропический"],["indian","🏵 Индийский"],["ikebana","🎋 Икебана"],["bonsai","🌳 Бонсай"],["lithuanian","🇱🇹 Литовский"],["rustic","🌾 Полевой"],["fantasy","✨ Сказочный"],["cut","✂ Срезанный"]];
+var SONGS=[["","— без песни —"],["out_loud","🎵 «I Say It Out Loud» — он поёт ей"],["whisper_low","🎵 «I Whisper It Low» — она поёт ему"]];
+var SONGSRC={out_loud:"/nbn-zerkalo/stena/song/say-it-out-loud.mp3",whisper_low:"/nbn-zerkalo/stena/song/whisper-it-low.mp3"};
+/* у песни в бутылке есть английская версия — показываем её вторым проигрывателем */
+var SONGEN={"/nbn-zerkalo/media/mare/plyvi-moya-butylochka.mp3":"/nbn-zerkalo/media/mare/sail-on-my-little-bottle.mp3"};
+function esc2(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var CLN={ru:"Русский",en:"English",zh:"中文",uk:"Українська",lt:"Lietuvių",pl:"Polski",de:"Deutsch",fr:"Français",es:"Español",it:"Italiano",pt:"Português",ja:"日本語",ko:"한국어",ar:"العربية",he:"עברית",tr:"Türkçe"};
+function clipHtml(u){var yt=/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/.exec(u);return yt?'<a href="'+esc2(u)+'" target="_blank" rel="noopener" style="display:block;position:relative"><img src="https://img.youtube.com/vi/'+yt[1]+'/hqdefault.jpg" alt="Видео о себе" style="width:100%;border-radius:10px;display:block"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:46px">▶️</span></a>':'<p style="margin:6px 0 0"><a href="'+esc2(u)+'" target="_blank" rel="noopener">🎬 Мой клип</a></p>'}
+function clipPick(uid,i){var w=document.getElementById(uid),cl=(window.CLIPS||{})[uid];if(!w||!cl)return;w.querySelector(".cl-box").innerHTML=clipHtml(cl[i].u);[].forEach.call(w.querySelectorAll(".cl-lang button"),function(b,k){b.style.background=k===i?"var(--gold,#d9b25a)":"";b.style.color=k===i?"#1a1916":""})}
+function clipRows(d){var cl=(d.clips&&d.clips.length)?d.clips.slice():(d.clip?[{l:"ru",u:d.clip}]:[]);while(cl.length<4)cl.push({l:["ru","en","zh","uk"].filter(function(x){return !cl.some(function(c){return c.l===x})})[0]||"",u:""});
+ return cl.map(function(c){return '<div class="row vl-clrow" style="margin-top:6px;gap:6px"><select class="vl-cll" style="max-width:150px">'+Object.keys(CLN).map(function(k){return '<option value="'+k+'"'+(k===c.l?' selected':'')+'>'+CLN[k]+'</option>'}).join("")+'</select><input class="vl-clu" placeholder="https://youtu.be/…" value="'+esc2(c.u||"")+'" style="flex:1;min-width:0"></div>'}).join("")}
+function clipRead(bx){var out=[];[].forEach.call(bx.querySelectorAll(".vl-clrow"),function(r){var u=r.querySelector(".vl-clu").value.trim();if(u)out.push({l:r.querySelector(".vl-cll").value,u:u})});return out}
+function vlozh(m){
+  var d={};try{d=JSON.parse(m||"{}")||{}}catch(e){}
+  if(!d.gift&&!d.song&&!d.songUrl&&!d.clip&&!(d.clips&&d.clips.length)&&!(d.pics&&d.pics.length))return "";
+  var h='<div class="meta" style="margin-top:8px">В бутылке лежит:</div><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px">';
+  if(d.gift)h+='<img src="/nbn-zerkalo/stena/img/gift/'+esc2(d.gift)+'.webp" alt="Букет" style="width:110px;height:110px;object-fit:contain;border-radius:10px;background:#fff">';
+  (d.pics||[]).forEach(function(u){h+='<a href="'+esc2(u)+'" target="_blank" rel="noopener"><img src="'+esc2(u)+'" alt="Мой мир" style="width:110px;height:110px;object-fit:cover;border-radius:10px;background:#fff"></a>'});
+  h+='</div>';
+  var src=d.song?SONGSRC[d.song]:(d.songUrl||"");
+  if(src&&/\.(mp3|m4a|wav|ogg|aac)($|\?)/i.test(src))h+='<audio controls preload="none" src="'+esc2(src)+'" style="width:100%;margin-top:8px"></audio>';
+  var en2=SONGEN[(src||"").replace(/^https?:\/\/[^\/]+/,"").split("?")[0]];
+  if(en2)h+='<div class="meta" style="margin-top:8px">English version · по-английски</div><audio controls preload="none" src="'+en2+'" style="width:100%;margin-top:4px"></audio>';
+  else if(src)h+='<p style="margin:8px 0 0"><a href="'+esc2(src)+'" target="_blank" rel="noopener">🎵 Моя песня</a></p>';
+  var cl=(d.clips&&d.clips.length)?d.clips:(d.clip?[{l:"",u:d.clip}]:[]);
+  if(cl.length){var nav=((navigator.language||"ru")+"").slice(0,2).toLowerCase(),i0=0;cl.forEach(function(c,i){if(c.l===nav&&!i0)i0=i});
+   var uid="clp"+Math.random().toString(36).slice(2,8);h+='<div id="'+uid+'" style="margin-top:8px;max-width:420px">';
+   if(cl.length>1)h+='<div class="cl-lang" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+cl.map(function(c,i){return '<button type="button" class="alt" style="margin:0;padding:6px 10px;font-size:14px'+(i===i0?';background:var(--gold,#d9b25a);color:#1a1916':'')+'" onclick="clipPick(\''+uid+'\','+i+')">'+(CLN[c.l]||c.l||"▶")+'</button>'}).join("")+'</div>';
+   h+='<div class="cl-box">'+clipHtml(cl[i0].u)+'</div></div>';window.CLIPS=window.CLIPS||{};CLIPS[uid]=cl}
+  return h;
+}
+function vlForm(id,m){
+  var d={};try{d=JSON.parse(m||"{}")||{}}catch(e){}
+  var opt=function(list,cur){return list.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>'}).join("")};
+  var p=d.pics||[];
+  return '<div style="border:1px solid var(--line,#3a3833);border-radius:12px;padding:12px;margin-top:8px">'
+   +'<p class="note" style="margin:0 0 8px">Цветы дарят не только на свидании. Вложи букет, песню о себе и свой клип — записку откроют совсем по-другому.</p>'
+   +'<label class="note">Какая у тебя бутылка</label><div class="dz vl-dz">'+dzHtml("vdz"+id,DZCUR[id]||"")+'</div>'+'<label class="note">Букет<br><select class="vl-gift" style="width:100%;max-width:320px">'+opt(GIFTS,d.gift||"")+'</select></label>'
+   +'<label class="note" style="display:block;margin-top:8px">Наша песня о любви<br><select class="vl-song" style="width:100%;max-width:320px">'+opt(SONGS,d.song||"")+'</select></label>'
+   +'<label class="note" style="display:block;margin-top:8px">Или своя песня — ссылка (Suno, YouTube) либо свой файл<br><input class="vl-songurl" placeholder="https://… или загрузи файл ниже" value="'+esc2(d.songUrl||"")+'" style="width:100%"></label>'
+   +'<div class="row" style="margin-top:6px"><input type="file" class="vl-upsong" accept="audio/*,video/mp4" style="max-width:260px"><span class="note vl-upmsg"></span></div>'
+   +'<label class="note" style="display:block;margin-top:8px">Клип о себе — можно на нескольких языках: выбери язык и вставь ссылку. Кто откроет бутылку, увидит кнопки языков и сразу свой язык.</label>'+clipRows(d)
+   +'<label class="note" style="display:block;margin-top:8px">Картинки своего мира — до трёх ссылок (персонаж, внутренний мир, духовный мир)<br>'
+   +'<input class="vl-p1" placeholder="https://…" value="'+esc2(p[0]||"")+'" style="width:100%;margin-bottom:6px">'
+   +'<input class="vl-p2" placeholder="https://…" value="'+esc2(p[1]||"")+'" style="width:100%;margin-bottom:6px">'
+   +'<input class="vl-p3" placeholder="https://…" value="'+esc2(p[2]||"")+'" style="width:100%"></label>'
+   +'<div class="row" style="margin-top:6px"><input type="file" class="vl-uppic" accept="image/*" multiple style="max-width:260px"><span class="note vl-upmsg2"></span></div>'
+   +'<p class="note" style="margin:6px 0 0">Можно просто выбрать файлы — картинку, песню, своё фото букета. Мы положим их у себя, ссылки подставятся сами.</p>'
+   +'<div class="row" style="margin-top:10px"><button class="go" style="margin:0" data-save="'+id+'">Вложить в бутылку</button><span class="note vl-msg"></span></div>'
+   +'<p class="note" style="margin:8px 0 0">Своих картинок пока нет? Посмотри образцы выше, в разделах «Свой персонаж вместо фото» и «Каким бывает внутренний мир».</p>'
+   +'</div>';
+}
+</script>
+
+<section class="sf-learn" style="max-width:960px;margin:28px auto;padding:0 max(16px,env(safe-area-inset-left))"><a href="/nbn-zerkalo/learn/" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border:1px solid #d9b25a88;background:#ffffff0d;border-radius:16px;padding:14px 16px"><img src="/nbn-zerkalo/img/emblemy/shurik.webp" alt="Шурик" width="64" height="64" style="flex:none;width:64px;height:64px;border-radius:22%;object-fit:cover"><span style="min-width:0"><b style="display:block;font-size:1.1rem;color:#e9c46a">Не знаешь, как сделать картинку или музыку?</b><span style="opacity:.85">Научись у нас: покажем по шагам и дадим готовые слова для копирования →</span></span></a></section>
+<script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+<script src="/nbn-zerkalo/mare/karta/data.js"></script>
+<script>
+(function(){
+ var K=window.MARE_KARTA;if(!K)return;
+ var view=document.getElementById("kview"),stage=document.getElementById("kstage"),box=document.getElementById("kmarks"),info=document.getElementById("kinfo"),hint=document.getElementById("khint");
+ var z=1,tx=0,ty=0,ZMAX=14;
+ function apply(){var W=view.clientWidth,H=view.clientHeight;tx=Math.min(0,Math.max(W-W*z,tx));ty=Math.min(0,Math.max(H-H*z,ty));stage.style.width=(W*z)+"px";stage.style.height=(H*z)+"px";stage.style.transform="translate("+tx+"px,"+ty+"px)";view.classList.toggle("far",z<2.2)}
+ function zoomAt(f,cx,cy){var nz=Math.max(1,Math.min(ZMAX,z*f));tx=cx-(cx-tx)*nz/z;ty=cy-(cy-ty)*nz/z;z=nz;apply();if(hint)hint.style.opacity=0}
+ function center(){var r=view.getBoundingClientRect();return[r.width/2,r.height/2]}
+ document.getElementById("kz-in").onclick=function(e){e.stopPropagation();var c=center();zoomAt(1.8,c[0],c[1])};
+ document.getElementById("kz-out").onclick=function(e){e.stopPropagation();var c=center();zoomAt(1/1.8,c[0],c[1])};
+ document.getElementById("kz-home").onclick=function(e){e.stopPropagation();z=1;tx=0;ty=0;apply()};
+ view.addEventListener("wheel",function(e){e.preventDefault();var r=view.getBoundingClientRect();zoomAt(e.deltaY<0?1.25:0.8,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ var pts={},moved=0,last=null,pinch=null;
+ view.addEventListener("pointerdown",function(e){if(e.target.closest(".kzoom"))return;pts[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;last={x:e.clientX,y:e.clientY};var ks=Object.keys(pts);if(ks.length===2){var a=pts[ks[0]],b=pts[ks[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}view.classList.add("drag")});
+ view.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var ks=Object.keys(pts),r=view.getBoundingClientRect();
+  if(ks.length===2&&pinch){var a=pts[ks[0]],b=pts[ks[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch.d>0){zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}pinch.d=d;moved+=10;return}
+  if(last){var dx=e.clientX-last.x,dy=e.clientY-last.y;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6&&!view.hasPointerCapture(e.pointerId)){try{view.setPointerCapture(e.pointerId)}catch(_){}}tx+=dx;ty+=dy;last={x:e.clientX,y:e.clientY};apply()}});
+ function up(e){delete pts[e.pointerId];if(Object.keys(pts).length<2)pinch=null;if(!Object.keys(pts).length){last=null;view.classList.remove("drag")}}
+ view.addEventListener("pointerup",up);view.addEventListener("pointercancel",up);
+ view.addEventListener("click",function(e){if(moved>6){e.stopPropagation();e.preventDefault()}},true);
+ window.addEventListener("resize",apply);
+ function bottle(rib,glow){return '<svg viewBox="0 0 14 28"><rect x="5" y="0" width="4" height="4" rx="1" fill="#b98a55"/><path d="M5 4h4v5c3 2 4 4 4 7v9a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-9c0-3 1-5 4-7z" fill="'+(glow?'#fff3c4':'#bfe9f2')+'" fill-opacity=".9" stroke="#fff" stroke-width=".6"/><rect x="2.2" y="15" width="9.6" height="3" fill="'+rib+'"/><rect x="3" y="20" width="8" height="5" rx="1" fill="#f4e7c8" opacity=".9"/></svg>'}
+ function word(n){var a=n%10,b=n%100;return a===1&&b!==11?"бутылка":(a>=2&&a<=4&&(b<10||b>=20))?"бутылки":"бутылок"}
+ function hash(i,s){var x=Math.sin(i*12.9898+s*78.233)*43758.5453;return x-Math.floor(x)}
+ function pos(x,y){return{l:(x/K.W*100)+"%",t:(y/K.H*100)+"%"}}
+ var CN=function(c){return c};try{var dn=new Intl.DisplayNames(["ru"],{type:"region"});CN=function(c){try{return dn.of(c)}catch(e){return c}}}catch(e){}
+ function label(x,y,txt,n,onclick,inl){var el=document.createElement("button");el.type="button";el.className="kl"+(n?"":" empty")+(inl?" in":"");var p=pos(x,y);el.style.left=p.l;el.style.top=p.t;el.innerHTML="<span>"+txt+"</span>";el.onclick=onclick;box.appendChild(el)}
+ function placeBottles(list,cx,cy){var n=list.length,R=Math.min(26,4+2.2*Math.sqrt(n));
+  list.forEach(function(b,i){var ang=hash(b.id,1)*6.283,r=R*Math.sqrt(hash(b.id,2)),x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r*0.7;
+   var el=document.createElement("button");el.type="button";el.className="kb"+(b.s?" sv":"")+(b.o?" obr":"");var p=pos(x,y);el.style.left=p.l;el.style.top=p.t;
+   el.innerHTML="<span>"+bottle(b.x==="f"?"#ff6b7a":"#7fb8ff",b.s)+"</span>";el.title=b.o?"🌟 Образец — эту бутылку может открыть каждый":(b.x==="f"?"Красная ленточка":"Голубая ленточка")+" — нажми, чтобы достать";
+   el.onclick=function(e){e.stopPropagation();pick(b,el)};box.appendChild(el)})}
+ var NAMES={};
+ function waterInfo(nm,list,key){var f=0,m=0,sv=0;list.forEach(function(b){if(b.x==="f")f++;else m++;if(b.s)sv++});var n=f+m;info.hidden=false;
+  info.innerHTML="<b>"+nm+"</b><br>"+(n?n+" "+word(n)+": "+(f?"красных ленточек — "+f:"")+(f&&m?", ":"")+(m?"голубых — "+m:"")+(sv?", светятся — "+sv:"")+"<br><span class=\"note\">Приблизь карту и нажми на любую бутылку.</span>":"Пока ни одной бутылки. Отпусти свою первой!")
+   +"<div class=\"row\" style=\"margin-top:8px\">"+(n?"<button class=\"go\" style=\"margin:0\" id=\"k-take\">🌀 Водоворот: достать подходящую отсюда</button>":"")+"<button class=\"alt\" id=\"k-put\">🍾 Отпустить свою сюда</button></div>";
+  var t=document.getElementById("k-take");if(t)t.onclick=function(){if(window.MX)MX.tab("t-take");[].forEach.call(document.querySelectorAll("#w-waters input"),function(i){i.checked=i.getAttribute("data-w")===key});document.getElementById("p-take").scrollIntoView({behavior:"smooth"})};
+  document.getElementById("k-put").onclick=function(){if(window.MX)MX.tab("t-put");var w=document.getElementById("p-water");if(w)w.value=key;document.getElementById("p-put").scrollIntoView({behavior:"smooth"})}}
+ function pick(b,el){[].forEach.call(box.querySelectorAll(".kb.pick"),function(x){x.classList.remove("pick")});el.classList.add("pick");info.hidden=false;
+  info.innerHTML="<b>"+(b.x==="f"?"🎀 Красная ленточка — писала женщина":"🎀 Голубая ленточка — писал мужчина")+"</b>"+(b.s?"<br>💡 Светится изнутри":"")+"<br>"+(NAMES[b.w]||b.w)+(b.c?" · "+CN(b.c):"")
+   +(b.o?"<br>🌟 Образец: эту бутылку хозяин открыл для всех — посмотри, как может выглядеть записка.":"")+"<p class=\"note\" style=\"margin:6px 0\">Бутылка откроется, только если вы подходите друг другу: её условия — тебе, твои — ей. Свои условия задай во вкладке «Достать бутылку».</p><div class=\"row\"><button class=\"go\" style=\"margin:0\" id=\"k-open\">🫙 Достать эту бутылку</button></div><p class=\"msg\" id=\"k-msg\"></p>";
+  document.getElementById("k-open").onclick=function(){var c=window.MX?MX.crit():{};c.id=b.id;try{var ak=localStorage.getItem("sf-adm");if(ak)c.admin=ak}catch(e){}var m=document.getElementById("k-msg");m.textContent="Тяну бутылку из воды…";
+   MX.post("takeid",c).then(function(j){if(!j||!j.ok){m.textContent=j&&j.error==="gone"?"Эту бутылку уже забрали из воды.":"Не получилось.";return}
+    if(j.nofit){m.textContent="Эта бутылка ждёт не тебя: по условиям вы не сошлись. Водоворот вынесет ту, что подходит.";return}
+    MX.got(j);
+    if(window.MX)MX.tab("t-take");MX.say(MX.$("#take-msg"),j.score?"Ты достал её с карты · совпадение "+j.score+"%":"Ты достал её с карты","ok");MX.$("#take-out").innerHTML=MX.bottleHtml(j.bottle,0);document.getElementById("take-out").scrollIntoView({behavior:"smooth"});m.textContent=""}).catch(function(){m.textContent="Нет связи."})}}
+
+ // 🍾 бутылочка Жоры дрейфует по морям и океанам: маршрут по воде, у всех в одном и том же месте (по часам)
+ var DRIFT=window.MARE_DRIFT=[["north",[[543.0,82.0],[538.0,86.5],[528.0,89.0],[524.0,87.0],[525.5,82.5],[523.5,78.5],[510.5,85.0],[506.5,85.0]]],["atlantic",[[506.5,85.0],[503.0,76.5],[495.0,68.5],[479.0,68.5],[423.5,124.0],[420.0,140.5],[401.0,165.5]]],["med",[[401.0,165.5],[417.5,149.0],[477.5,149.0],[483.0,146.5],[495.0,146.0],[506.5,137.5],[526.5,139.5],[535.0,149.0],[543.0,148.0]]],["adriatic",[[543.0,148.0],[547.0,144.0],[547.0,132.5],[538.0,124.5]]],["med",[[538.0,124.5],[547.0,132.5],[547.0,144.0],[543.0,148.0]]],["black",[[543.0,148.0],[556.0,149.0],[563.5,142.0],[565.0,134.0],[571.0,131.5],[577.5,123.5],[583.5,123.5]]],["med",[[583.5,123.5],[577.5,123.5],[571.0,131.5],[565.0,134.0],[563.5,142.0],[556.0,149.0],[543.0,148.0]]],["atlantic",[[543.0,148.0],[535.0,149.0],[526.5,139.5],[506.5,137.5],[495.0,146.0],[483.0,146.5],[477.5,149.0],[417.5,149.0],[401.0,165.5]]],["caribbean",[[401.0,165.5],[371.5,195.0],[356.5,202.0],[333.5,212.5],[298.5,212.5]]],["satl",[[298.5,212.5],[371.0,213.0],[425.0,267.0],[425.0,325.0],[420.0,330.0]]],["horn",[[420.0,330.0],[420.0,390.5],[365.5,445.0],[345.0,445.0]]],["pacific",[[345.0,445.0],[343.5,446.5],[306.0,446.5],[94.0,234.5]]],["wrapL",[[94.0,234.5],[68.5,260.0],[20.0,260.0]]],["pacR",[[980.0,260.0],[963.0,260.0],[933.0,230.0],[930.0,230.0]]],["indo",[[930.0,230.0],[881.5,230.0],[851.5,260.5],[851.5,264.5],[857.0,271.0],[857.0,277.0],[853.5,281.0],[853.5,286.0],[840.0,300.0]]],["indian",[[840.0,300.0],[830.5,299.5],[824.5,302.5],[799.0,307.0],[709.5,307.0]]],["hope",[[709.5,307.0],[636.0,380.5],[629.5,384.5],[560.0,385.0]]],["satl",[[560.0,385.0],[475.5,385.5],[420.0,330.0]]],["atlantic",[[420.0,330.0],[428.5,321.5],[428.5,248.5],[403.0,220.5],[401.0,215.0],[401.0,165.5]]],["north",[[401.0,165.5],[420.0,140.5],[423.5,124.0],[479.0,68.5],[495.0,68.5],[503.0,76.5],[506.5,85.0]]],["baltic",[[506.5,85.0],[510.5,85.0],[523.5,78.5],[525.5,82.5],[524.0,87.0],[528.0,89.0],[537.0,87.0],[543.0,82.0]]]];
+ var DNM={baltic:"Балтийское море",north:"Северное море",med:"Средиземное море",adriatic:"Адриатическое море",black:"Чёрное море",atlantic:"Атлантический океан",pacific:"Тихий океан",indian:"Индийский океан",caribbean:"Карибское море",satl:"Южная Атлантика",horn:"пролив Дрейка",hope:"мыс Доброй Надежды",indo:"моря Индонезии",pacR:"Тихий океан",wrapL:"Тихий океан",wrapR:"Тихий океан"};
+ function startDrift(b){var segs=[],L=0;DRIFT.forEach(function(lg,i){var p=lg[1];var jump=i>0&&DRIFT[i-1][0]==="wrapL";
+   for(var k=0;k<p.length-1;k++){var a=p[k],c=p[k+1],d=Math.hypot(c[0]-a[0],c[1]-a[1]);segs.push({a:a,c:c,d:d,s:L,to:lg[0]});L+=d}});
+  var P=900,el=document.createElement("button");el.type="button";el.className="kb sv obr drift";el.title="🍾 Бутылочка Жоры плывёт по морям — нажми, чтобы открыть";
+  el.innerHTML="<span>"+bottle("#7fb8ff",1)+"<em>Бутылочка Жоры</em></span>";el.onclick=function(e){e.stopPropagation();pick(b,el);var w=document.getElementById("kdrift");if(w)info.insertAdjacentHTML("afterbegin","<p class=\"note\" style=\"margin:0 0 6px\">🌊 Сейчас плывёт: "+w.textContent+"</p>")};box.appendChild(el);
+  var where=document.createElement("span");where.id="kdrift";where.hidden=true;box.appendChild(where);
+  var lastTo="";
+  function tick(){var t=(Date.now()/1000%P)/P*L,i=0;while(i<segs.length-1&&segs[i].s+segs[i].d<t)i++;var g=segs[i],f=g.d?(t-g.s)/g.d:0,x=g.a[0]+(g.c[0]-g.a[0])*f,y=g.a[1]+(g.c[1]-g.a[1])*f;
+   var nx=-(g.c[1]-g.a[1])/(g.d||1),ny=(g.c[0]-g.a[0])/(g.d||1),w=Math.sin(t/9)*1.6;x+=nx*w;y+=ny*w;
+   var edge=Math.min(x-14,986-x);el.style.opacity=edge<6?Math.max(0,edge/6):1;var p=pos(x,y);el.style.left=p.l;el.style.top=p.t;
+   if(g.to!==lastTo){lastTo=g.to;where.textContent=NAMES[g.to]||DNM[g.to]||g.to}}
+  tick();setInterval(tick,120)}
+ fetch("/api/mare?a=karta").then(function(r){return r.json()}).catch(function(){return{}}).then(function(j){
+  j=j||{};NAMES=j.names||{};var all0=j.bottles||[],tot=all0.length,dr=all0.filter(function(b){return b.o})[0],all=all0.filter(function(b){return b!==dr});
+  Object.keys(K.waters).forEach(function(k){var p=K.waters[k],list=all.filter(function(b){return b.w===k});placeBottles(list,p[0],p[1]);label(p[0],p[1],(NAMES[k]||k)+" · "+list.length,list.length,function(e){e.stopPropagation();waterInfo(NAMES[k]||k,list,k)})});
+  ["lake","river"].forEach(function(w){var by={};all.filter(function(b){return b.w===w}).forEach(function(b){(by[b.c]=by[b.c]||[]).push(b)});
+   Object.keys(by).forEach(function(c){var p=K.cc[c];if(!p)return;var x=p[0]+(w==="river"?6:-6),nm=(w==="lake"?"Озеро":"Река")+" · "+CN(c);placeBottles(by[c],x,p[1]);label(x,p[1],nm+" · "+by[c].length,by[c].length,function(e){e.stopPropagation();waterInfo(nm,by[c],w)},1)})});
+  document.getElementById("ktotal").textContent=tot?"Сейчас плавает: "+tot+" "+word(tot):"";
+  if(dr)startDrift(dr);
+  apply();
+ });
+})();
+</script>
+</body>
+</html>

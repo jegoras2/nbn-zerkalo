@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Выход есть — Studio Factura</title>
+<meta name="description" content="Люди рассказывают, как выбрались из тяжёлого: из-за решётки, из сетей эксплуатации, из зависимости, от насилия. Чтобы другие знали: выход есть.">
+<meta property="og:title" content="Выход есть">
+<meta property="og:description" content="Истории людей, которые вырвались. Напиши или скажи голосом.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0f1218;--panel:#171c26;--panel2:#1f2633;--ink:#f1f0ec;--muted:#aab2c0;--line:#2c3547;--accent:#f2c14e;--green:#7ed6a0;--warm:#ff9a6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#33405a,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:22px}
+a{color:var(--accent)}
+.top a{font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--green);text-transform:uppercase}
+h1{margin:.2em 0 .25em;font:800 clamp(2.2rem,7vw,3.6rem)/1.05 "Rubik",sans-serif}
+h1 em{font-style:normal;color:var(--accent)}
+header p{margin:0 auto;max-width:660px;color:var(--muted)}
+h2{margin:0 0 10px;font:800 1.35rem "Rubik",sans-serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.sos{border-left:5px solid var(--warm)}
+.steps,.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step,.way{background:var(--panel2);border-radius:14px;padding:14px}
+.step b,.way b{display:block;font-size:26px}
+.way a{display:inline-block;margin-top:6px;font-weight:800}
+.story{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:16px;padding:16px 18px}
+.story h3{margin:0 0 6px;font:800 1.15rem "Rubik",sans-serif}
+.story .who{color:var(--muted);font-size:14px;margin-bottom:8px}
+.story p{margin:0 0 8px;white-space:pre-line}
+.note{background:#1b3a2c;border-radius:12px;padding:10px 12px;font-size:15px;color:#d3f1e1}
+.note::before{content:"🌱 Что можно взять себе: ";font-weight:800;color:var(--green)}
+form{display:grid;gap:10px}
+label{font-weight:800;font-size:15px}
+input,select,textarea{width:100%;background:#10151d;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:200px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mic{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:14px 22px;font:800 1.05rem "Nunito",sans-serif;cursor:pointer}
+.go{background:var(--accent);color:#2b1f03}
+.voice{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.voice.on{background:#5a2a14;border-color:var(--warm)}
+.msg{font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 15px "Nunito";cursor:pointer}
+.chip.on{background:var(--green);color:#06221a;border-color:var(--green)}
+.list{display:grid;gap:12px}
+.adm{border:2px dashed var(--accent)}
+.adm .bad{color:#ff9b8a;font-weight:800}
+.adm button{margin:6px 8px 0 0}
+ul.rules{margin:6px 0 0;padding-left:1.2em}ul.rules li{margin:4px 0}
+footer{text-align:center;color:#8791a3;font-size:14px}
+@media(max-width:640px){.steps,.ways,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="w">
+<div class="top"><a href="/nbn-zerkalo/">← На главную</a><a href="/nbn-zerkalo/zhivye-nastavniki/">Живые наставники</a><a href="/nbn-zerkalo/spasli/">Истории, которые спасают</a></div>
+
+<header>
+  <p class="kick">Studio Factura · Живые наставники</p>
+  <h1>Выход <em>есть</em></h1>
+  <p>Бывает, что человек годами носит в себе то, о чём страшно говорить: тюрьму, чужие сети, зависимость, насилие. Но кто-то вырвался, и его рассказ может предупредить другого, дать надежду и показать: из самой тяжёлой ситуации выход всегда есть.</p>
+</header>
+
+<section class="card sos">
+  <h2>🆘 Если тебе тяжело или опасно прямо сейчас</h2>
+  <p>При опасности для жизни звони <b>112</b>. В Литве круглосуточно и бесплатно можно позвонить на <b>116123</b> (линия эмоциональной поддержки). В других странах номера помощи можно найти на <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>. Ты не один и не одна. <a href="/nbn-zerkalo/ostansya/" style="font-weight:800">Все телефоны и что делать, если не хочется жить →</a></p>
+</section>
+
+<section class="card">
+  <h2>Как это работает</h2>
+  <div class="steps">
+    <div class="step"><b>✍️</b>Пишешь или говоришь голосом. Можно на своём языке и можно подписаться любым именем или остаться без имени.</div>
+    <div class="step"><b>🤝</b>Иной Разум Шурик читает бережно: убирает настоящие имена виновных, адреса и тяжёлые подробности, чтобы никому не навредить.</div>
+    <div class="step"><b>🌍</b>После проверки Жоры рассказ появляется здесь, и сайт переводит его на язык читателя.</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Можно рассказать и через наставника</h2>
+  <p>Если сначала хочется поговорить, а не писать, выбери собеседника. Потом можешь вернуться сюда и отправить свой рассказ.</p>
+  <div class="ways">
+    <div class="way"><b>🕯</b>Духовный наставник твоей традиции: выслушает и поддержит в любое время.<br><a href="/nbn-zerkalo/nastavnik/">Поговорить →</a></div>
+    <div class="way"><b>🤲</b>Живые наставники: люди, у которых дух не сломлен. Там можно услышать Виктора.<br><a href="/nbn-zerkalo/zhivye-nastavniki/">Познакомиться →</a></div>
+    <div class="way"><b>🎤</b>Просто сказать голосом прямо здесь, ниже. Телефон запишет слова в текст.<br><a href="#napisat">Рассказать →</a></div>
+  </div>
+</section>
+
+<section class="card" id="napisat">
+  <h2>✍️ Расскажи свою историю</h2>
+  <p><b>Был ли у тебя внутренний голос, который шептал страшное?</b> Что он говорил (без подробностей о способах), когда приходил и что помогло, чтобы он ушёл. Твой рассказ может помочь тому, кто слышит такой голос прямо сейчас и думает, что он один.</p>
+  <ul class="rules">
+    <li>Свои настоящие имена можно скрыть: подпишись «Аноним» или придуманным именем.</li>
+    <li>Имён, прозвищ и адресов других людей, особенно виновных, не пиши.</li>
+    <li>Подробности насилия не нужны. Важнее, что было поворотом и что помогло.</li>
+    <li>Про мысли о том, чтобы причинить себе вред, не описывай способы и места. Расскажи про голос, чувства и то, что помогло.</li>
+  </ul>
+  <form id="f">
+    <div>
+      <label for="cat">Из чего ты вырвался или вырвалась</label>
+      <select id="cat">
+        <option value="prison">Из-за решётки, к людям</option>
+        <option value="nets">Из сетей эксплуатации</option>
+        <option value="addiction">Из зависимости</option>
+        <option value="violence">От насилия</option>
+        <option value="despair">Из отчаяния и потери</option>
+        <option value="other">Другое</option>
+      </select>
+    </div>
+    <div><label for="title">Заголовок</label><input id="title" maxlength="140" placeholder="Например: Я думал, что дороги назад нет" required></div>
+    <div>
+      <label for="story">Что было, что стало поворотом и что помогло</label>
+      <textarea id="story" maxlength="6000" placeholder="Можно по порядку: что было → в какой момент всё изменилось → кто или что помогло → что бы ты сказал тому, кто сейчас там, где ты был." required></textarea>
+    </div>
+    <div class="mic">
+      <select id="vlang" style="width:auto" aria-label="Язык голоса">
+        <option value="ru-RU">Русский</option><option value="uk-UA">Українська</option><option value="lt-LT">Lietuvių</option><option value="en-US">English</option><option value="pl-PL">Polski</option><option value="de-DE">Deutsch</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="it-IT">Italiano</option><option value="pt-PT">Português</option><option value="tr-TR">Türkçe</option><option value="ar-SA">العربية</option>
+      </select>
+      <button type="button" class="btn voice" id="mic">🎤 Рассказать голосом</button><span id="micst" class="msg"></span>
+    </div>
+    <div class="row">
+      <div><label for="name">Как подписать (необязательно)</label><input id="name" maxlength="60" placeholder="Имя или «Аноним»"></div>
+      <div><label for="country">Страна (необязательно)</label><input id="country" maxlength="60"></div>
+    </div>
+    <label style="font-weight:600"><input type="checkbox" id="agree" style="width:auto"> Я согласен(на), чтобы мой рассказ появился на сайте. Настоящие имена других людей и адреса не пишу.</label>
+    <div><button class="btn go" type="submit">Отправить рассказ</button></div>
+    <div id="sent" class="msg"></div>
+  </form>
+</section>
+
+<section aria-labelledby="h-list">
+  <h2 id="h-list">📚 Рассказы людей</h2>
+  <div class="filters" id="filters"></div>
+  <div class="list" id="list" style="margin-top:12px"><p style="color:var(--muted)">Загружаю…</p></div>
+</section>
+
+<section class="card adm" id="adm" hidden>
+  <h2>🔑 Новые рассказы на проверку</h2>
+  <div class="list" id="pend"></div>
+</section>
+
+<footer>© Studio Factura · Выход есть · При опасности для жизни звони 112</footer>
+</main>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script>
+const CATS={"all":"Все","prison":"Из-за решётки","nets":"Из сетей","addiction":"Из зависимости","violence":"От насилия","despair":"Из отчаяния","other":"Другое"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let all=[],cur="all";
+function card(s,admin){
+  const who=[s.name||"Аноним",s.country,CATS[s.cat]||""].filter(Boolean).map(esc).join(" · ");
+  let h=`<article class="story"><h3>${esc(s.title)}</h3><div class="who">${who}</div><p>${esc(s.story)}</p>`;
+  if(s.ai_note) h+=`<div class="note">${esc(s.ai_note)}</div>`;
+  if(admin){
+    h+=`<p class="${s.ai_ok===0?"bad":""}">Шурик: ${s.ai_ok===1?"👍 можно":s.ai_ok===0?"⚠️ сомнительно":"не проверено"} — ${esc(s.ai_reason||"")}</p>
+    <button class="btn go" data-ok="${s.id}">Опубликовать</button><button class="btn voice" data-no="${s.id}">Отклонить</button>`;
+  }
+  return h+"</article>";
+}
+function render(){
+  $("filters").innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="chip${k===cur?" on":""}" data-c="${k}">${v}</button>`).join("");
+  const l=all.filter(s=>cur==="all"||s.cat===cur);
+  $("list").innerHTML=l.length?l.map(s=>card(s)).join(""):`<p style="color:var(--muted)">Пока здесь пусто. Твой рассказ может стать первым.</p>`;
+}
+$("filters").onclick=e=>{const c=e.target.dataset.c;if(c){cur=c;render();}};
+fetch("/api/vyhod").then(r=>r.json()).then(d=>{all=d.stories||[];render();}).catch(()=>{all=[];render();});
+
+let rec=null,via="text";
+$("mic").onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("micst").textContent="Этот браузер не умеет слушать. Напиши текстом.";return;}
+  if(rec){rec.stop();return;}
+  rec=new SR();rec.lang=$("vlang").value;rec.continuous=true;rec.interimResults=true;
+  const base=$("story").value?$("story").value.trim()+" ":"";let fin="";
+  rec.onresult=e=>{let t="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+" ";else t+=e.results[i][0].transcript;}$("story").value=base+fin+t;via="voice";};
+  rec.onend=()=>{rec=null;$("mic").classList.remove("on");$("mic").textContent="🎤 Рассказать голосом";$("micst").textContent="";};
+  rec.start();$("mic").classList.add("on");$("mic").textContent="⏹ Остановить";$("micst").textContent="Слушаю…";
+};
+
+$("f").onsubmit=async e=>{
+  e.preventDefault();
+  if(!$("agree").checked){$("sent").textContent="Поставь галочку, что согласен(на) на публикацию.";return;}
+  $("sent").textContent="Отправляю…";
+  try{
+    const r=await fetch("/api/vyhod",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({cat:$("cat").value,title:$("title").value,story:$("story").value,name:$("name").value,country:$("country").value,lang:$("vlang").value.slice(0,2),via})});
+    const d=await r.json();
+    if(d.ok){$("f").reset();$("sent").innerHTML="Спасибо, что решился(лась) рассказать. Рассказ ушёл на проверку и скоро появится здесь."+(d.danger?`<div class="note" style="margin-top:8px">Если тебе тяжело прямо сейчас, позвони на 112 или найди линию помощи на findahelpline.com. Ты не один и не одна.</div>`:"");}
+    else $("sent").textContent=d.message||"Не получилось отправить, попробуй ещё раз.";
+  }catch{$("sent").textContent="Нет связи. Попробуй ещё раз.";}
+};
+
+const key=new URLSearchParams(location.search).get("admin");
+async function loadPend(){
+  const r=await fetch("/api/vyhod?admin="+encodeURIComponent(key));if(!r.ok)return;
+  const d=await r.json();$("adm").hidden=false;
+  $("pend").innerHTML=(d.pending||[]).length?d.pending.map(s=>card(s,true)).join(""):"<p>Новых рассказов нет.</p>";
+}
+if(key){
+  loadPend();
+  $("pend").onclick=async e=>{
+    const id=e.target.dataset.ok||e.target.dataset.no;if(!id)return;
+    await fetch("/api/vyhod",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({admin:key,id:+id,action:e.target.dataset.ok?"approve":"reject"})});
+    loadPend();fetch("/api/vyhod").then(r=>r.json()).then(d=>{all=d.stories||[];render();});
+  };
+}
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+</body>
+</html>

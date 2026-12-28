@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Найди 5 отличий — Studio Factura</title>
+<meta name="description" content="Детский конкурс Studio Factura: найди пять отличий между двумя картинками с Джинном-Жорой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Ночь из сказки про лампу: синее небо, золото и бирюза джинна; две картинки рядом, панель счёта сверху */
+:root {
+  --sky: #0f1530; --sky-2: #1b2350; --panel: #ffffff; --ink: #1c1d2b; --muted: #636780; --line: #e3e1ec;
+  --gold: #f2b62d; --gold-ink: #2b1d00; --genie: #2ec4d6; --ok: #19a463; --miss: #e5484d; --bg: #f6f3ff;
+  --f-display: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --panel: #1d2142; --ink: #f2f1fb; --muted: #a9acc8; --line: #2f3463; --bg: #0b1026; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --panel: #1d2142; --ink: #f2f1fb; --muted: #a9acc8; --line: #2f3463; --bg: #0b1026; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--f-body); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.hero { background: radial-gradient(120% 90% at 50% 0%, var(--sky-2), var(--sky)); color: #fff; padding-block: 14px 26px; padding-inline: 16px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(1.5px 1.5px at 12% 30%, #fff8 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 22%, #fff9 50%, transparent 51%), radial-gradient(2px 2px at 44% 64%, #ffe7a6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90% 70%, #fff7 50%, transparent 51%), radial-gradient(1.5px 1.5px at 28% 80%, #fff6 50%, transparent 51%); pointer-events: none; }
+.hero-in { max-width: 920px; margin: 0 auto; position: relative; display: grid; gap: 10px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; }
+.top a { color: #ffe39a; text-decoration: none; font-weight: 700; }
+.lang { display: inline-flex; border: 1px solid #ffffff40; border-radius: 999px; overflow: hidden; }
+.lang button { all: unset; cursor: pointer; padding: 4px 11px; font-weight: 800; font-size: .78rem; color: #ffffffb0; }
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--gold-ink); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.02; margin: 6px 0 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 .five { color: var(--gold); }
+.lead { margin: 0; max-width: 56ch; color: #dfe2ff; font-size: 1.02rem; }
+
+.wrap { max-width: 920px; margin: 0 auto; padding-inline: 16px; padding-block: 0 48px; display: grid; gap: 16px; }
+.bar { margin-top: -16px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; box-shadow: 0 8px 24px #0f153022; }
+.stars { display: flex; gap: 4px; }
+.stars span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); border: 2px dashed var(--line); font-size: 1rem; color: var(--muted); font-weight: 800; transition: transform .25s ease; }
+.stars span.on { background: var(--gold); border: 2px solid var(--gold); color: var(--gold-ink); transform: scale(1.08); }
+.meta { display: flex; align-items: center; gap: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.timer { font-size: 1.05rem; min-width: 4ch; text-align: right; }
+.btn { border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 800; cursor: pointer; background: var(--bg); color: var(--ink); border: 2px solid var(--line); }
+.btn.gold { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pic { position: relative; border-radius: 16px; overflow: hidden; background: var(--sky); aspect-ratio: 2 / 3; cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none; box-shadow: 0 6px 18px #0f153030; }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.pic .tag { position: absolute; z-index: 2; left: 8px; top: 8px; background: #0f1530c0; color: #fff; font-weight: 800; font-size: .78rem; padding: 3px 9px; border-radius: 999px; }
+.mark { position: absolute; border: 4px solid var(--ok); border-radius: 50%; box-shadow: 0 0 0 3px #ffffffcc, 0 0 18px #19a46388; pointer-events: none; transform: translate(-50%, -50%) scale(.4); opacity: 0; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+.mark.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.mark.hint { border-color: var(--gold); border-style: dashed; box-shadow: 0 0 0 3px #ffffffaa; animation: pulse 1s ease-in-out 3; }
+.miss { position: absolute; transform: translate(-50%, -50%); color: var(--miss); font: 800 2rem/1 var(--f-display); text-shadow: 0 0 6px #fff; pointer-events: none; animation: miss .7s ease forwards; }
+@keyframes pulse { 50% { transform: translate(-50%, -50%) scale(1.12); } }
+@keyframes miss { from { opacity: 1; transform: translate(-50%, -50%) scale(.6); } to { opacity: 0; transform: translate(-50%, -80%) scale(1.2); } }
+
+.found { display: grid; gap: 8px; }
+.found h2 { margin: 0; font-family: var(--f-display); font-size: 1.15rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: .92rem; color: var(--muted); }
+.chip.on { border-color: var(--ok); color: var(--ink); }
+.chip.on::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+.note { color: var(--muted); font-size: .9rem; margin: 0; max-width: 70ch; }
+
+dialog { border: 0; border-radius: 24px; padding: 0; width: min(440px, calc(100vw - 24px)); background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px #0008; }
+dialog::backdrop { background: #0b1026b0; }
+.win { display: grid; gap: 12px; padding: 22px; text-align: center; }
+.win .big { font-size: 3rem; line-height: 1; letter-spacing: 4px; }
+.win h2 { margin: 0; font-family: var(--f-display); font-size: 1.8rem; }
+.cert { border: 3px dashed var(--gold); border-radius: 16px; padding: 14px; background: color-mix(in srgb, var(--gold) 10%, var(--panel)); display: grid; gap: 4px; }
+.cert .name { font-family: var(--f-display); font-size: 1.4rem; overflow-wrap: anywhere; }
+.cert small { color: var(--muted); }
+.win input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; text-align: center; }
+.win .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+@media (max-width: 520px) { .pics { gap: 6px; } .stars span { width: 26px; height: 26px; } .bar { padding: 8px 10px; } }
+@media (prefers-reduced-motion: reduce) { .mark, .stars span { transition: none; } .mark.hint, .miss { animation: none; } }
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="top">
+      <a href="/nbn-zerkalo/" data-t="back">← Studio Factura</a>
+      <div class="lang" role="group" aria-label="Язык / Language" id="lang"></div>
+    </div>
+    <h1 id="title"></h1>
+    <p class="lead" data-t="lead"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar" role="status" aria-live="polite">
+    <div class="stars" id="stars" aria-label=""></div>
+    <div class="meta">
+      <span aria-hidden="true">⏱</span><span class="timer" id="timer">0:00</span>
+      <button class="btn" type="button" id="hint" data-t="hint"></button>
+    </div>
+  </div>
+
+  <div class="pics">
+    <div class="pic" id="pic-a" data-side="a"><img src="dzhinn-a.jpg" alt="" id="img-a"><span class="tag" data-t="picA"></span></div>
+    <div class="pic" id="pic-b" data-side="b"><img src="dzhinn-b.jpg" alt="" id="img-b"><span class="tag" data-t="picB"></span></div>
+  </div>
+
+  <section class="found">
+    <h2 data-t="foundTitle"></h2>
+    <div class="chips" id="chips"></div>
+    <p class="note" data-t="howto"></p>
+    <div><button class="btn" type="button" id="restart" data-t="restart"></button></div>
+  </section>
+</main>
+
+<dialog id="win" aria-labelledby="win-title">
+  <div class="win">
+    <div class="big" id="win-stars" aria-hidden="true"></div>
+    <h2 id="win-title" data-t="winTitle"></h2>
+    <p style="margin:0" id="win-line"></p>
+    <label for="kid-name" style="font-weight:800" data-t="nameLabel"></label>
+    <input id="kid-name" type="text" maxlength="30" autocomplete="off" data-tp="namePh">
+    <div class="cert" id="cert">
+      <small data-t="certTop"></small>
+      <div class="name" id="cert-name">—</div>
+      <div id="cert-line"></div>
+      <small id="cert-date"></small>
+    </div>
+    <p class="note" style="margin:0 auto" data-t="certHint"></p>
+    <div class="row">
+      <button class="btn gold" type="button" id="again" data-t="again"></button>
+      <a class="btn" href="/peoples-chess/" data-t="moreGames" style="text-decoration:none"></a>
+    </div>
+  </div>
+</dialog>
+
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  // Отличия: центр (x, y в % ширины и высоты картинки) и радиус в % ширины. У лампы и браслетов места на картинках разные.
+  const DIFFS = [
+    { id: "head",  a: [[50, 16, 16]], b: [[50, 16, 16]] },
+    { id: "base",  a: [[52, 87, 19]], b: [[51, 87, 19]] },
+    { id: "neck",  a: [[52, 38, 9]],  b: [[52, 41, 9]] },
+    { id: "lamp",  a: [[83, 40, 13]], b: [[84, 44, 13]] },
+    { id: "cuffs", a: [[33, 54, 8], [75, 51, 8]], b: [[34, 54, 8], [75, 48, 8]] },
+  ];
+  const T = {
+    ru: { back: "← Studio Factura", title: "Найди <span class=\"five\">5</span> отличий", lead: "Джинн-Жора вылетел из лампы и переоделся. Найди, чем отличаются картинки, и нажми на отличие на любой из них!",
+      hint: "💡 Подсказка", picA: "Картинка 1", picB: "Картинка 2", foundTitle: "Найдено", restart: "↺ Начать заново",
+      howto: "Нажимай на места, которые отличаются. Если не получается, нажми «Подсказка» — место засветится.",
+      head: "Шапка-тюрбан", base: "Цвет подставки", neck: "Ожерелье", lamp: "Волшебная лампа", cuffs: "Камни на браслетах",
+      winTitle: "Молодец!", winLine: "Все 5 отличий найдены за {t}!", hintsUsed: " Подсказок: {h}.", nameLabel: "Как тебя зовут?", namePh: "Твоё имя",
+      certTop: "Грамота конкурса «Найди 5 отличий»", certLine: "Все 5 отличий за {t}", certHint: "Сделай скриншот грамоты и отправь её родителям или учителю.",
+      again: "Играть ещё раз", moreGames: "Другие игры", starsLabel: "Найдено {n} из 5", noHints: "Подсказок больше нет" },
+    uk: { back: "← Studio Factura", title: "Знайди <span class=\"five\">5</span> відмінностей", lead: "Джин-Жора вилетів із лампи й перевдягнувся. Знайди, чим відрізняються картинки, і натисни на відмінність на будь-якій із них!",
+      hint: "💡 Підказка", picA: "Картинка 1", picB: "Картинка 2", foundTitle: "Знайдено", restart: "↺ Почати знову",
+      howto: "Натискай на місця, які відрізняються. Якщо не виходить, натисни «Підказка» — місце засвітиться.",
+      head: "Шапка-тюрбан", base: "Колір підставки", neck: "Намисто", lamp: "Чарівна лампа", cuffs: "Камінці на браслетах",
+      winTitle: "Молодець!", winLine: "Усі 5 відмінностей знайдено за {t}!", hintsUsed: " Підказок: {h}.", nameLabel: "Як тебе звати?", namePh: "Твоє ім'я",
+      certTop: "Грамота конкурсу «Знайди 5 відмінностей»", certLine: "Усі 5 відмінностей за {t}", certHint: "Зроби скриншот грамоти й надішли її батькам або вчителеві.",
+      again: "Грати ще раз", moreGames: "Інші ігри", starsLabel: "Знайдено {n} з 5", noHints: "Підказок більше немає" },
+    en: { back: "← Studio Factura", title: "Spot the <span class=\"five\">5</span> differences", lead: "Genie Zhora flew out of his lamp and changed his outfit. Find what is different and tap it on either picture!",
+      hint: "💡 Hint", picA: "Picture 1", picB: "Picture 2", foundTitle: "Found", restart: "↺ Start again",
+      howto: "Tap the places that are different. Stuck? Tap Hint and the spot will light up.",
+      head: "Turban hat", base: "Stand colour", neck: "Necklace", lamp: "Magic lamp", cuffs: "Stones on the bracelets",
+      winTitle: "Well done!", winLine: "You found all 5 differences in {t}!", hintsUsed: " Hints used: {h}.", nameLabel: "What is your name?", namePh: "Your name",
+      certTop: "Spot the 5 Differences certificate", certLine: "All 5 differences in {t}", certHint: "Take a screenshot of your certificate and send it to your parents or teacher.",
+      again: "Play again", moreGames: "More games", starsLabel: "{n} of 5 found", noHints: "No hints left" },
+  };
+  const LANGS = [["en", "EN"], ["uk", "UA"], ["ru", "RU"]];
+  const $ = (id) => document.getElementById(id);
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const pick = () => { const n = (navigator.language || "ru").slice(0, 2); return T[n] ? n : "ru"; };
+  let lang = T[ls.get("otl-lang")] ? ls.get("otl-lang") : pick();
+  const t = (k) => T[lang][k] ?? T.ru[k] ?? k;
+
+  const state = { found: new Set(), hints: 0, start: 0, elapsed: 0, timer: null, done: false };
+
+  function fmt(sec) { const m = Math.floor(sec / 60), s = sec % 60; return `${m}:${String(s).padStart(2, "0")}`; }
+  function fmtLong(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    const w = { ru: ["мин", "сек"], uk: ["хв", "с"], en: ["min", "s"] }[lang];
+    return m ? `${m} ${w[0]} ${s} ${w[1]}` : `${s} ${w[1]}`;
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
+    document.querySelectorAll("[data-tp]").forEach((e) => { e.placeholder = t(e.dataset.tp); });
+    $("title").innerHTML = t("title");
+    document.title = `${$("title").textContent} — Studio Factura`;
+    $("img-a").alt = t("picA"); $("img-b").alt = t("picB");
+    $("lang").replaceChildren(...LANGS.map(([code, label]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", String(code === lang));
+      b.onclick = () => { lang = code; ls.set("otl-lang", code); applyLang(); }; return b;
+    }));
+    render();
+  }
+
+  function render() {
+    const stars = $("stars"); stars.replaceChildren();
+    for (let i = 0; i < DIFFS.length; i++) { const s = document.createElement("span"); s.textContent = i < state.found.size ? "★" : i + 1; if (i < state.found.size) s.className = "on"; stars.append(s); }
+    stars.setAttribute("aria-label", t("starsLabel").replace("{n}", state.found.size));
+    $("chips").replaceChildren(...DIFFS.map((d) => { const c = document.createElement("span"); c.className = `chip${state.found.has(d.id) ? " on" : ""}`; c.textContent = state.found.has(d.id) ? t(d.id) : "?"; return c; }));
+    $("hint").disabled = state.done || state.found.size === DIFFS.length;
+    $("timer").textContent = fmt(state.elapsed);
+  }
+
+  function tick() { state.elapsed = Math.floor((Date.now() - state.start) / 1000); $("timer").textContent = fmt(state.elapsed); }
+  function startTimer() { if (state.timer) return; state.start = Date.now() - state.elapsed * 1000; state.timer = setInterval(tick, 500); }
+  function stopTimer() { clearInterval(state.timer); state.timer = null; tick(); }
+
+  function addMark(side, [x, y, r], cls) {
+    const box = $(`pic-${side}`), m = document.createElement("div");
+    m.className = `mark ${cls || ""}`;
+    m.style.left = `${x}%`; m.style.top = `${y}%`; m.style.width = m.style.height = `${r * 2}%`;
+    m.style.height = `${(r * 2 * box.clientWidth) / box.clientHeight}%`;
+    box.append(m); requestAnimationFrame(() => m.classList.add("show"));
+    return m;
+  }
+
+  function hit(side, px, py, w, hgt) {
+    let best = null;
+    for (const d of DIFFS) {
+      if (state.found.has(d.id)) continue;
+      for (const [x, y, r] of d[side]) {
+        const dist = Math.hypot(px - (x / 100) * w, py - (y / 100) * hgt);
+        if (dist <= (r / 100) * w && (!best || dist < best.dist)) best = { d, dist };
+      }
+    }
+    return best && best.d;
+  }
+
+  function onTap(e) {
+    if (state.done) return;
+    startTimer();
+    const box = e.currentTarget, rect = box.getBoundingClientRect();
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    const d = hit(box.dataset.side, px, py, rect.width, rect.height);
+    if (d) {
+      state.found.add(d.id);
+      box.parentElement.querySelectorAll(".mark.hint").forEach((m) => m.remove());
+      for (const side of ["a", "b"]) d[side].forEach((c) => addMark(side, c));
+      try { navigator.vibrate && navigator.vibrate(40); } catch {}
+      render();
+      if (state.found.size === DIFFS.length) finish();
+    } else {
+      const x = document.createElement("div"); x.className = "miss"; x.textContent = "✕";
+      x.style.left = `${px}px`; x.style.top = `${py}px`; box.append(x); setTimeout(() => x.remove(), 700);
+    }
+  }
+
+  function useHint() {
+    const d = DIFFS.find((x) => !state.found.has(x.id));
+    if (!d) return;
+    startTimer(); state.hints++;
+    document.querySelectorAll(".mark.hint").forEach((m) => m.remove());
+    const m = addMark("b", d.b[0], "hint");
+    setTimeout(() => m.remove(), 3200);
+  }
+
+  function starsFor() { const s = state.elapsed; let n = 3; if (state.hints > 0 || s > 90) n = 2; if (state.hints > 2 || s > 180) n = 1; return n; }
+
+  function finish() {
+    state.done = true; stopTimer(); render();
+    const tt = fmtLong(state.elapsed);
+    $("win-stars").textContent = "★".repeat(starsFor()) + "☆".repeat(3 - starsFor());
+    $("win-line").textContent = t("winLine").replace("{t}", tt) + (state.hints ? t("hintsUsed").replace("{h}", state.hints) : "");
+    $("cert-line").textContent = `${"★".repeat(starsFor())} · ${t("certLine").replace("{t}", tt)}`;
+    $("cert-date").textContent = `Studio Factura · ${new Date().toLocaleDateString(lang === "uk" ? "uk-UA" : lang === "en" ? "en-GB" : "ru-RU")}`;
+    $("kid-name").value = ls.get("otl-name") || ""; $("cert-name").textContent = $("kid-name").value || "—";
+    setTimeout(() => { $("win").showModal(); confetti(); }, 450);
+  }
+
+  function reset() {
+    stopTimer(); state.found.clear(); state.hints = 0; state.elapsed = 0; state.done = false;
+    document.querySelectorAll(".mark, .miss").forEach((m) => m.remove());
+    render();
+  }
+
+  function confetti() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = $("confetti"), g = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+    const colors = ["#f2b62d", "#2ec4d6", "#e5484d", "#19a463", "#ffffff", "#7c5cff"];
+    const P = Array.from({ length: 140 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, s: 4 + Math.random() * 6, a: Math.random() * 6, col: colors[Math.floor(Math.random() * colors.length)] }));
+    let frames = 0;
+    (function step() {
+      g.clearRect(0, 0, c.width, c.height);
+      for (const p of P) { p.x += p.vx; p.y += p.vy; p.a += .1; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.col; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }
+      if (++frames < 220) requestAnimationFrame(step); else g.clearRect(0, 0, c.width, c.height);
+    })();
+  }
+
+  $("pic-a").addEventListener("click", onTap);
+  $("pic-b").addEventListener("click", onTap);
+  $("hint").addEventListener("click", useHint);
+  $("restart").addEventListener("click", reset);
+  $("again").addEventListener("click", () => { $("win").close(); reset(); });
+  $("kid-name").addEventListener("input", (e) => { $("cert-name").textContent = e.target.value.trim() || "—"; ls.set("otl-name", e.target.value.trim()); });
+  $("win").addEventListener("click", (e) => { if (e.target === $("win")) $("win").close(); });
+  applyLang();
+})();
+</script>
+<script>
+// Встроенный режим (на главной странице): без ссылки «назад», высота подстраивается под игру
+(function(){if(window.top===window)return;document.documentElement.classList.add("embed");
+  const st=document.createElement("style");st.textContent='.embed a[data-t="back"]{display:none}';document.head.append(st);
+  const send=()=>{try{parent.postMessage({sfEmbed:"otlichiya",h:document.documentElement.scrollHeight},location.origin)}catch{}};
+  new ResizeObserver(send).observe(document.body);addEventListener("load",send);setTimeout(send,500);
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

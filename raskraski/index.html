@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная раскрасок — Studio Factura</title>
+<meta name="description" content="Раскраски для всей семьи: простые картинки для малышей, бесконечные мандалы, раскраска из любого фото. Заливка одним касанием, кисть, сохранение и печать.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#120d10;--panel:#1d161b;--ink:#f7f1f4;--muted:#bba9b3;--line:#3a2c35;--gold:#f6cb5c;--acc:#ff7aa8;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#4a1f38,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:8px;justify-items:center}
+h1{margin:0;font:800 clamp(2.1rem,7vw,3.6rem)/1.05 var(--f-d);background:linear-gradient(90deg,#ff7aa8,#f6cb5c,#7fd6ff,#9cf09c);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;max-width:64ch;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px;display:grid;gap:12px;min-width:0}
+.panel h2{margin:0;font:800 1.2rem var(--f-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+button,.up{border:2px solid #ff7aa866;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:800 15px var(--f-b);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+button[aria-pressed=true]{background:var(--acc);color:#1a0610;border-color:var(--acc)}
+.go{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.up input{display:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.gal button{padding:4px;border-radius:14px;aspect-ratio:1;background:#fff;border-color:transparent;border-width:3px;justify-content:center}
+.gal button[aria-pressed=true]{border-color:var(--gold);background:#fff}
+.gal img{width:100%;height:100%;object-fit:contain;display:block}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media (max-width:820px){.work{grid-template-columns:1fr}}
+.stage{position:relative;width:100%;max-width:820px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #0008;touch-action:none}
+.stage canvas{display:block;width:100%;height:auto}
+.stage canvas+canvas{position:absolute;inset:0;pointer-events:none}
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pal button{padding:0;aspect-ratio:1;min-height:0;border-radius:50%;border:3px solid #0004}
+.pal button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tools button{justify-content:center;font-size:14px;padding:6px 8px}
+label.sz{display:grid;gap:4px;font-weight:800;font-size:14px;color:var(--muted)}
+input[type=range]{width:100%}
+.lt{display:flex;gap:12px;align-items:stretch}.ltt{position:relative;width:86px;height:150px;flex:none;clip-path:polygon(50% 100%,0 0,100% 0);cursor:ns-resize;touch-action:none}.ltt i{position:absolute;left:0;right:0;height:4px;margin-top:-2px;background:#fff;box-shadow:0 0 0 2px #000;pointer-events:none}.ltl{display:flex;flex-direction:column;justify-content:space-between;font-size:14px;color:var(--muted)}.ltl span{width:40px;height:40px;border-radius:50%;border:2px solid #fff}.ltl button{min-height:36px;padding:4px 10px;font-size:13px}
+input[type=color]{width:100%;height:40px;border:0;background:none;padding:0}
+.hint{color:var(--muted);font-size:14px;margin:0;text-align:center}
+@media print{body{background:#fff}.top,header,.ctl,.side,#sf-next,#sf-reak,.how{display:none!important}.stage{box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/sudoku/">Судоку</a><a href="/crosswords/">Кроссворды</a></nav>
+<header>
+<img src="/nbn-zerkalo/img/univ/raskraski.webp?v=2" alt="" width="140" height="140" style="width:140px;height:140px;border-radius:24px;box-shadow:0 8px 30px #0008">
+<h1>Вселенная раскрасок</h1>
+<p>Выбери картинку — простую для малышей, волшебную мандалу или сделай раскраску из своего фото. Одно касание — и область залита цветом. Готовую работу можно сохранить, распечатать и подарить бабушке.</p>
+</header>
+
+<section class="panel ctl">
+<div class="row" id="tabs" role="group" aria-label="Раздел">
+<button type="button" data-t="gal">🖍 Картинки</button>
+<button type="button" data-t="kids">🐣 Простые</button>
+<button type="button" data-t="mand">🌸 Мандалы</button>
+<button type="button" data-t="foto">📷 Из фото</button>
+<button type="button" data-t="own">🖼 Своя картинка</button>
+<button type="button" data-t="alb">📚 Мой альбом</button>
+</div>
+<div class="gal" id="gal"></div>
+<div class="row" id="mandRow" hidden><button type="button" class="go" id="bMand">🎲 Новая мандала</button></div>
+<div class="row" id="fotoRow" hidden><label class="up go">📷 Выбрать фото<input type="file" accept="image/*" id="fFoto"></label><label class="sz" style="min-width:200px">Сколько линий<input type="range" id="det" min="20" max="90" value="55"></label></div>
+<div class="row" id="albRow" hidden style="flex-direction:column;align-items:stretch">
+<p class="hint" id="albTip" style="margin:0"></p>
+<label class="sz">Название книги<input type="text" id="albTitle" maxlength="60" placeholder="Моя книга раскрасок" style="width:100%"></label>
+<label class="sz">Чья книга (автор)<input type="text" id="albAuthor" maxlength="40" placeholder="Например: Кая" style="width:100%"></label>
+<div class="row"><button type="button" class="go" id="bBook">📖 Собрать книгу (PDF)</button><button type="button" id="bBookSend">💌 Отправить книгу бабушке или дедушке</button></div>
+</div>
+<div class="row" id="ownRow" hidden><label class="up go">🖼 Загрузить чёрно-белую картинку<input type="file" accept="image/*" id="fOwn"></label></div>
+<p class="hint" id="tip">Нажми на картинку — она откроется для раскрашивания.</p>
+</section>
+
+<section class="work">
+<div class="stage" id="stage"><canvas id="cCol" width="1000" height="1000"></canvas><canvas id="cLin" width="1000" height="1000"></canvas></div>
+<aside class="side panel">
+<div class="tools">
+<button type="button" id="tFill" aria-pressed="true">🪣 Заливка</button>
+<button type="button" id="tBrush" aria-pressed="false">🖌 Кисть</button>
+<button type="button" id="tErase" aria-pressed="false">🧽 Ластик</button>
+<button type="button" id="bUndo">↩️ Назад</button>
+</div>
+<label class="sz">Толщина кисти<input type="range" id="bs" min="4" max="60" value="18"></label>
+<div class="pal" id="pal"></div>
+<label class="sz">Свой цвет<input type="color" id="cc" value="#ff7aa8"></label>
+<div class="lt"><div class="ltt" id="lt" role="slider" tabindex="0" aria-label="Светлее или темнее" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><i id="ltm"></i></div><div class="ltl"><b>☀️ Светлее</b><span id="ltc"></span><b>🌑 Темнее</b><button type="button" id="ltr">Как было</button></div></div>
+<div class="tools">
+<button type="button" id="bClear">🧼 Начать заново</button>
+<button type="button" id="bSave">💾 Сохранить</button>
+<button type="button" id="bSend">💌 Отправить бабушке или дедушке</button>
+<button type="button" id="bAlb">⭐ В мой альбом</button>
+<button type="button" id="bPrint">🖨 Печать</button>
+<button type="button" id="bPrintLines">📄 Распечатать A4 — раскрашивать карандашами</button>
+</div>
+</aside>
+</section>
+
+<section class="panel how">
+<h2>Как раскрашивать</h2>
+<p><b>Заливка</b> — нажми внутри области, и она закрасится целиком. <b>Кисть</b> — рисуй пальцем или мышкой, линии картинки не испачкаются. <b>Ластик</b> стирает цвет. «📄 Распечатать A4» — любая картинка печатается чёрно-белым контуром на весь лист A4: раскрашивай карандашами, фломастерами или красками.</p>
+<p class="hint">Раскрашивание успокаивает не только детей: психологи советуют мандалы и взрослым — после работы, вместо телефона перед сном.</p>
+</section>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cCol=$("cCol"),cLin=$("cLin"),xc=cCol.getContext("2d",{willReadFrequently:true}),xl=cLin.getContext("2d",{willReadFrequently:true});
+let W=1000,H=1000,mask=null,tool="fill",color="#ff4d6d",hist=[],cur=null;
+const PAL=["#ff4d6d","#ff8fab","#ff9f1c","#ffd23f","#fff3b0","#a7e163","#2ec4b6","#3a86ff","#8ecae6","#6a4c93","#c77dff","#9d6b53","#e9c46a","#264653","#ffffff","#adb5bd","#6c757d","#111111"];
+PAL.forEach(c=>{const b=document.createElement("button");b.type="button";b.style.background=c;b.dataset.c=c;b.setAttribute("aria-label","Цвет "+c);$("pal").append(b)});
+const markPal=()=>$("pal").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===base));
+let base=color,lv=0;
+const mixc=(c,t,k)=>{const a=hex(c),b=hex(t);return"#"+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,"0")).join("")};
+function applyLv(){color=lv>0?mixc(base,"#ffffff",lv*.85):lv<0?mixc(base,"#000000",-lv*.85):base;const t=$("lt");t.style.background=`linear-gradient(${mixc(base,"#ffffff",.85)},${base},${mixc(base,"#000000",.85)})`;$("ltm").style.top=((1-lv)/2*100)+"%";$("ltc").style.background=color;t.setAttribute("aria-valuenow",Math.round(lv*100))}
+function setBase(c){base=c;lv=0;applyLv();markPal()}
+{const t=$("lt");const mv=e=>{const r=t.getBoundingClientRect();lv=Math.max(-1,Math.min(1,1-2*(e.clientY-r.top)/r.height));applyLv()};t.addEventListener("pointerdown",e=>{t.setPointerCapture(e.pointerId);mv(e);t.onpointermove=mv});t.addEventListener("pointerup",()=>t.onpointermove=null);t.addEventListener("keydown",e=>{if(e.key==="ArrowUp")lv=Math.min(1,lv+.1);else if(e.key==="ArrowDown")lv=Math.max(-1,lv-.1);else return;e.preventDefault();applyLv()});$("ltr").onclick=()=>{lv=0;applyLv()}}
+$("pal").onclick=e=>{const b=e.target.closest("button");if(b){setBase(b.dataset.c);if(tool==="erase")setTool("fill")}};
+$("cc").oninput=e=>setBase(e.target.value);
+function setTool(t){tool=t;[["tFill","fill"],["tBrush","brush"],["tErase","erase"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",t===v))}
+$("tFill").onclick=()=>setTool("fill");$("tBrush").onclick=()=>setTool("brush");$("tErase").onclick=()=>setTool("erase");
+
+/* ---------- картинки для малышей (рисуем сами, линиями) ---------- */
+const S=(b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect width="400" height="400" fill="#fff" stroke="none"/>${b}</svg>`;
+const rays=(cx,cy,r1,r2,n)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return`<line x1="${cx+r1*Math.cos(a)}" y1="${cy+r1*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy+r2*Math.sin(a)}"/>`}).join("");
+const petals=(cx,cy,r,pr,n)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return`<ellipse cx="${cx+r*Math.cos(a)}" cy="${cy+r*Math.sin(a)}" rx="${pr}" ry="${pr*.62}" transform="rotate(${a*180/Math.PI} ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)})"/>`}).join("");
+const KIDS=[
+["Ёлочка",S(`<path d="M200 40 L120 140 L155 140 L90 225 L130 225 L60 320 L340 320 L270 225 L310 225 L245 140 L280 140 Z"/><path d="M170 320 L175 375 L225 375 L230 320"/><path d="M168 340 L232 340 M170 358 L230 358"/>`)],
+["Ёлочка со звездой и шариками",S(`<path d="M200 66 L120 150 L155 150 L90 230 L130 230 L60 320 L340 320 L270 230 L310 230 L245 150 L280 150 Z"/><path d="M170 320 L175 375 L225 375 L230 320"/><path d="M168 340 L232 340 M170 358 L230 358"/><path d="M200 12 L208 32 L230 33 L213 46 L219 67 L200 55 L181 67 L187 46 L170 33 L192 32 Z"/><circle cx="180" cy="120" r="10"/><circle cx="225" cy="160" r="11"/><circle cx="150" cy="200" r="12"/><circle cx="250" cy="215" r="12"/><circle cx="200" cy="250" r="13"/><circle cx="120" cy="290" r="13"/><circle cx="285" cy="292" r="13"/><path d="M130 175 Q200 200 265 168 M100 262 Q200 290 300 258"/>`)],
+["Ёлочка с глазками",S(`<path d="M200 66 L120 150 L155 150 L90 230 L130 230 L60 320 L340 320 L270 230 L310 230 L245 150 L280 150 Z"/><path d="M170 320 L175 375 L225 375 L230 320"/><path d="M168 340 L232 340 M170 358 L230 358"/><path d="M200 12 L208 32 L230 33 L213 46 L219 67 L200 55 L181 67 L187 46 L170 33 L192 32 Z"/><circle cx="172" cy="185" r="20"/><circle cx="228" cy="185" r="20"/><circle cx="176" cy="188" r="7"/><circle cx="224" cy="188" r="7"/><path d="M155 230 Q200 280 245 230 Z"/><path d="M172 238 L228 238"/>`)],
+["Ёлочка с подарками",S(`<path d="M200 66 L135 145 L160 145 L105 215 L135 215 L80 295 L320 295 L265 215 L295 215 L240 145 L265 145 Z"/><path d="M200 12 L208 32 L230 33 L213 46 L219 67 L200 55 L181 67 L187 46 L170 33 L192 32 Z"/><path d="M185 295 L185 320 L215 320 L215 295"/><rect x="60" y="300" width="90" height="70"/><path d="M105 300 L105 370 M60 330 L150 330"/><rect x="250" y="310" width="85" height="60"/><path d="M292 310 L292 370 M250 338 L335 338"/><rect x="165" y="325" width="70" height="45"/><path d="M200 325 L200 370"/>`)],
+["Снеговик",S(`<circle cx="200" cy="280" r="80"/><circle cx="200" cy="165" r="55"/><circle cx="200" cy="85" r="38"/><path d="M165 55 L235 55 L225 20 L175 20 Z M155 58 L245 58"/><circle cx="187" cy="80" r="5"/><circle cx="213" cy="80" r="5"/><path d="M200 90 L230 98 L200 100"/><path d="M185 108 Q200 118 215 108"/><path d="M148 160 L90 120 M252 160 L310 120"/><circle cx="200" cy="150" r="6"/><circle cx="200" cy="175" r="6"/><circle cx="200" cy="250" r="7"/><circle cx="200" cy="285" r="7"/><path d="M152 122 Q200 140 248 122"/>`)],
+["Ёлочный шарик",S(`<circle cx="200" cy="225" r="130"/><rect x="175" y="70" width="50" height="28"/><path d="M200 70 Q180 40 200 30 Q220 40 200 70"/><path d="M78 185 Q200 225 322 185 M78 265 Q200 305 322 265"/><path d="M200 135 L210 160 L237 161 L216 177 L223 203 L200 188 L177 203 L184 177 L163 161 L190 160 Z"/><circle cx="130" cy="225" r="10"/><circle cx="270" cy="225" r="10"/><circle cx="200" cy="330" r="10"/>`)],
+["Солнышко",S(`<circle cx="200" cy="200" r="85"/>${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2,b=a+Math.PI/12,c=a-Math.PI/12;return`<path d="M${200+100*Math.cos(c)} ${200+100*Math.sin(c)} L${200+165*Math.cos(a)} ${200+165*Math.sin(a)} L${200+100*Math.cos(b)} ${200+100*Math.sin(b)}"/>`}).join("")}<circle cx="170" cy="185" r="10"/><circle cx="230" cy="185" r="10"/><path d="M160 225 Q200 260 240 225"/>`)],
+["Цветок",S(`${petals(200,150,62,48,8)}<circle cx="200" cy="150" r="38"/><path d="M200 230 L200 380"/><path d="M200 310 Q140 280 120 320 Q160 345 200 330"/><path d="M200 290 Q260 255 285 290 Q250 320 200 305"/><path d="M60 382 L340 382"/>`)],
+["Домик",S(`<path d="M80 200 L200 85 L320 200"/><rect x="100" y="195" width="200" height="170"/><rect x="175" y="270" width="50" height="95"/><rect x="120" y="225" width="45" height="45"/><path d="M142 225 L142 270 M120 247 L165 247"/><rect x="235" y="225" width="45" height="45"/><path d="M257 225 L257 270 M235 247 L280 247"/><rect x="255" y="105" width="30" height="55"/><path d="M30 365 L370 365"/><circle cx="340" cy="60" r="28"/>`)],
+["Рыбка",S(`<path d="M70 200 Q170 90 280 200 Q170 310 70 200 Z"/><path d="M280 200 L360 140 L345 200 L360 260 Z"/><circle cx="120" cy="185" r="12"/><path d="M160 150 Q190 200 160 250"/><path d="M205 145 Q235 200 205 255"/><path d="M150 120 Q190 80 230 125"/><circle cx="90" cy="90" r="14"/><circle cx="60" cy="60" r="9"/><path d="M30 360 Q70 330 110 360 T190 360 T270 360 T350 360"/>`)],
+["Бабочка",S(`<path d="M200 130 Q120 40 70 110 Q50 190 195 200"/><path d="M200 130 Q280 40 330 110 Q350 190 205 200"/><path d="M195 205 Q90 220 100 300 Q150 340 198 245"/><path d="M205 205 Q310 220 300 300 Q250 340 202 245"/><ellipse cx="200" cy="200" rx="14" ry="80"/><path d="M193 125 Q175 80 150 70 M207 125 Q225 80 250 70"/><circle cx="120" cy="125" r="18"/><circle cx="280" cy="125" r="18"/><circle cx="140" cy="275" r="14"/><circle cx="260" cy="275" r="14"/>`)],
+["Воздушные шары",S(`<ellipse cx="140" cy="130" rx="60" ry="75"/><ellipse cx="260" cy="120" rx="60" ry="75"/><ellipse cx="200" cy="200" rx="55" ry="68"/><path d="M140 205 Q150 280 200 360 M260 195 Q250 280 200 360 M200 268 L200 360"/><path d="M132 205 L148 205 L140 215 Z M252 195 L268 195 L260 205 Z M192 268 L208 268 L200 278 Z"/>`)],
+["Звёздочка",S(`<path d="M200 50 L240 155 L355 160 L265 230 L298 345 L200 280 L102 345 L135 230 L45 160 L160 155 Z"/><circle cx="175" cy="195" r="10"/><circle cx="225" cy="195" r="10"/><path d="M175 235 Q200 255 225 235"/>`)],
+["Сердечко",S(`<path d="M200 345 C60 250 40 160 90 110 C140 60 190 95 200 135 C210 95 260 60 310 110 C360 160 340 250 200 345 Z"/><path d="M200 300 C120 245 110 190 140 160 C165 135 190 155 200 180 C210 155 235 135 260 160 C290 190 280 245 200 300 Z"/>`)],
+["Яблоко",S(`<path d="M200 120 C120 70 60 140 80 230 C100 320 160 360 200 330 C240 360 300 320 320 230 C340 140 280 70 200 120 Z"/><path d="M200 120 Q195 80 215 50"/><path d="M215 75 Q260 40 290 70 Q255 105 215 85"/><path d="M120 170 Q110 210 125 250"/>`)],
+["Радуга",S(`<path d="M40 300 A160 160 0 0 1 360 300"/><path d="M75 300 A125 125 0 0 1 325 300"/><path d="M110 300 A90 90 0 0 1 290 300"/><path d="M145 300 A55 55 0 0 1 255 300"/><path d="M20 300 Q20 260 60 265 Q70 235 100 250 Q130 245 130 280 Q140 300 110 310 L40 310 Q20 310 20 300 Z"/><path d="M270 300 Q270 260 310 265 Q320 235 350 250 Q380 245 380 280 Q390 300 360 310 L290 310 Q270 310 270 300 Z"/>`)],
+["Машинка",S(`<path d="M50 260 L50 215 Q55 195 80 192 L120 190 L155 135 Q165 122 185 122 L270 122 Q290 122 300 140 L325 190 L345 195 Q360 200 360 220 L360 260 Z"/><path d="M165 190 L185 145 L230 145 L230 190 Z"/><path d="M250 145 L285 145 L305 190 L250 190 Z"/><circle cx="120" cy="265" r="38"/><circle cx="120" cy="265" r="14"/><circle cx="290" cy="265" r="38"/><circle cx="290" cy="265" r="14"/><path d="M20 310 L380 310"/>`)],
+["Котик",S(`<circle cx="200" cy="170" r="85"/><path d="M130 120 L125 55 L180 95 M270 120 L275 55 L220 95"/><ellipse cx="170" cy="160" rx="12" ry="18"/><ellipse cx="230" cy="160" rx="12" ry="18"/><path d="M190 195 L210 195 L200 207 Z"/><path d="M200 207 Q185 225 170 215 M200 207 Q215 225 230 215"/><path d="M140 195 L80 185 M140 205 L80 212 M260 195 L320 185 M260 205 L320 212"/><path d="M135 240 Q120 360 200 360 Q280 360 265 240"/><path d="M265 330 Q350 330 330 250"/>`)]];
+const GAL=[["ny-elka-kamin", "Весёлая ёлочка у камина", "🎄 Улыбчивая ёлочка с шариками у камина, за окном снег — раскрась!"], ["ny-yolki-professii", "Ёлочки разных профессий", "🎄 Повар, пожарный, музыкант и космонавт — раскрась ёлочки!"], ["ny-shurik-yolka", "Шурик наряжает ёлочку", "🎄 Шурик вешает шарик на ёлочку — раскрась!"], ["ny-shurik-yolka-2", "Шурик и весёлая ёлочка"], ["ny-horovod", "Хоровод вокруг ёлочки", "🎄 Ребятишки водят хоровод вокруг ёлочки."], ["ny-horovod-2", "Хоровод с подарками"], ["ny-yolka-kamin", "Ёлочка у камина", "🎁 Ёлочка у камина с подарками — для тех, кто любит раскрашивать подробно."], ["ny-pyosik-budka", "Пёсик у будки с ёлочкой", "🐶 Пёсик тоже встречает праздник — у будки своя ёлочка."], ["ny-pyosik-budka-2", "Пёсик и нарядная будка"], ["nikola", "Никола — нарисуй на лобовом стекле свои часики!", "🚗 Никола ждёт тебя! Раскрась машинку, а на лобовом стекле нарисуй кистью свои часики — какое время у тебя сейчас? Можно ещё погоду: солнышко или тучку."], ["kukushka-1", "Кукушка — часы с глазками", "🐦 Часы-кукушка проснулись! Раскрась их, а кистью дорисуй стрелки — который час у тебя сейчас?"], ["kukushka-2", "Кукушка в листьях"], ["kukushka-3", "Кукушка выглядывает из дверки"], ["kukushka-shvarcvald", "Кукушка из Шварцвальда"], ["kukushka-yagody", "Кукушка в ягодах"], ["kukushka-derevo", "Кукушка в дупле дерева"], ["kukushka-derevo-2", "Кукушка-сова в старом дереве"], ["kukushka-domik", "Кукушка — сказочный домик"], ["kukushka-domik-2", "Кукушка — домик в плюще"], ["kukushka-luna", "Кукушка-месяц"], ["kukushka-luna-2", "Кукушка-месяц на полянке"], ["kukushka-kovboj", "Кукушка-ковбой на Диком Западе"], ["kukushka-indejcy", "Кукушка-тотем в прерии"], ["kukushka-pustynya", "Кукушка в пустыне"], ["kukushka-vostok", "Кукушка с Востока"], ["kukushka-oazis", "Кукушка в оазисе"], ["kukushka-samuraj", "Кукушка-самурай"], ["kukushka-kosmonavt", "Кукушка-космонавт"], ["kukushka-kosmos", "Кукушка с инопланетянами"], ["slonenok", "Слонёнок с мячом"], ["utyata", "Утята в пруду"], ["dino", "Динозаврик с цветком"], ["kosmonavt", "Космонавт"], ["more", "Подводный мир"], ["ferma", "Ферма"], ["zamok", "Замок на озере"], ["kibitka1", "Кибитка у костра"], ["kibitka2", "Кибитка и конь"], ["kibitka3", "Кибитка под звёздами"], ["sova", "Сова-мандала"], ["skripka", "Скрипка в розах"], ["vilnius", "Старый Вильнюс"], ["najdi-romy", "Найди 10 предметов и раскрась", "🔎 Сначала найди на картинке все 10 предметов из полоски внизу, а потом раскрась!"], ["nk-baba-1", "Никола — Сказка — избушка (простая)", "🚗 Никола — Сказка — избушка (простая). Простая — для малышей: крупные области."], ["nk-baba-2", "Никола — Сказка — избушка (сложная)", "🚗 Никола — Сказка — избушка (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-china-1", "Никола — Китай (простая)", "🚗 Никола — Китай (простая). Простая — для малышей: крупные области."], ["nk-cosmodrome-1", "Никола — Космодром (простая)", "🚗 Никола — Космодром (простая). Простая — для малышей: крупные области."], ["nk-cosmodrome-2", "Никола — Космодром (сложная)", "🚗 Никола — Космодром (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-cossack-1", "Никола — Запорожская Сечь (простая)", "🚗 Никола — Запорожская Сечь (простая). Простая — для малышей: крупные области."], ["nk-cossack-2", "Никола — Запорожская Сечь (средняя)", "🚗 Никола — Запорожская Сечь (средняя). Средняя — для школьников."], ["nk-cossack-3", "Никола — Запорожская Сечь (сложная)", "🚗 Никола — Запорожская Сечь (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-cuckoo-1", "Никола — Часы-кукушка (простая)", "🚗 Никола — Часы-кукушка (простая). Простая — для малышей: крупные области."], ["nk-cuckoocar-1", "Никола — Кукушка-машинка (простая)", "🚗 Никола — Кукушка-машинка (простая). Простая — для малышей: крупные области."], ["nk-egypt-1", "Никола — Египет (простая)", "🚗 Никола — Египет (простая). Простая — для малышей: крупные области."], ["nk-egypt-2", "Никола — Египет (сложная)", "🚗 Никола — Египет (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-fire-1", "Никола — Пожарная машина (простая)", "🚗 Никола — Пожарная машина (простая). Простая — для малышей: крупные области."], ["nk-firebird-1", "Никола — Жар-птица (простая)", "🚗 Никола — Жар-птица (простая). Простая — для малышей: крупные области."], ["nk-gipsy-1", "Никола — Цыганский табор (простая)", "🚗 Никола — Цыганский табор (простая). Простая — для малышей: крупные области."], ["nk-gipsy-2", "Никола — Цыганский табор (сложная)", "🚗 Никола — Цыганский табор (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-india-1", "Никола — Индия (простая)", "🚗 Никола — Индия (простая). Простая — для малышей: крупные области."], ["nk-kangaroo-1", "Никола — Австралия — кенгуру (простая)", "🚗 Никола — Австралия — кенгуру (простая). Простая — для малышей: крупные области."], ["nk-kangaroo-2", "Никола — Австралия — кенгуру (простая)", "🚗 Никола — Австралия — кенгуру (простая). Простая — для малышей: крупные области."], ["nk-kangaroo-3", "Никола — Австралия — кенгуру (средняя)", "🚗 Никола — Австралия — кенгуру (средняя). Средняя — для школьников."], ["nk-kangaroo-4", "Никола — Австралия — кенгуру (сложная)", "🚗 Никола — Австралия — кенгуру (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-kangaroo-5", "Никола — Австралия — кенгуру (сложная)", "🚗 Никола — Австралия — кенгуру (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-lithuania-1", "Никола — Литва (простая)", "🚗 Никола — Литва (простая). Простая — для малышей: крупные области."], ["nk-mongol-1", "Никола — Монголия (простая)", "🚗 Никола — Монголия (простая). Простая — для малышей: крупные области."], ["nk-newyork-1", "Никола — Нью-Йорк (простая)", "🚗 Никола — Нью-Йорк (простая). Простая — для малышей: крупные области."], ["nk-newyork-2", "Никола — Нью-Йорк (сложная)", "🚗 Никола — Нью-Йорк (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-north-1", "Никола — Север (простая)", "🚗 Никола — Север (простая). Простая — для малышей: крупные области."], ["nk-north-2", "Никола — Север (средняя)", "🚗 Никола — Север (средняя). Средняя — для школьников."], ["nk-north-3", "Никола — Север (сложная)", "🚗 Никола — Север (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-paris-1", "Никола — Париж (простая)", "🚗 Никола — Париж (простая). Простая — для малышей: крупные области."], ["nk-samurai-1", "Никола — Япония — самурай (простая)", "🚗 Никола — Япония — самурай (простая). Простая — для малышей: крупные области."], ["nk-samurai-2", "Никола — Япония — самурай (простая)", "🚗 Никола — Япония — самурай (простая). Простая — для малышей: крупные области."], ["nk-samurai-3", "Никола — Япония — самурай (средняя)", "🚗 Никола — Япония — самурай (средняя). Средняя — для школьников."], ["nk-samurai-4", "Никола — Япония — самурай (сложная)", "🚗 Никола — Япония — самурай (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-samurai-5", "Никола — Япония — самурай (сложная)", "🚗 Никола — Япония — самурай (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-spain-1", "Никола — Испания (простая)", "🚗 Никола — Испания (простая). Простая — для малышей: крупные области."], ["nk-spain-2", "Никола — Испания (сложная)", "🚗 Никола — Испания (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-vatican-1", "Никола — Ватикан (простая)", "🚗 Никола — Ватикан (простая). Простая — для малышей: крупные области."], ["nk-vatican-2", "Никола — Ватикан (сложная)", "🚗 Никола — Ватикан (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-venice-1", "Никола — Венеция (простая)", "🚗 Никола — Венеция (простая). Простая — для малышей: крупные области."], ["nk-venice-2", "Никола — Венеция (сложная)", "🚗 Никола — Венеция (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-nl-1", "Никола — Нидерланды — тюльпаны (сложная)", "🚗 Никола — Нидерланды — тюльпаны (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-nl-2", "Никола — Нидерланды — тюльпаны (средняя)", "🚗 Никола — Нидерланды — тюльпаны (средняя). Средняя — для школьников."], ["nk-de-1", "Никола — Бавария — Октоберфест (средняя)", "🚗 Никола — Бавария — Октоберфест (средняя). Средняя — для школьников."], ["nk-de-2", "Никола — Бавария — Октоберфест (сложная)", "🚗 Никола — Бавария — Октоберфест (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-tr-1", "Никола — Турция — Стамбул (средняя)", "🚗 Никола — Турция — Стамбул (средняя). Средняя — для школьников."], ["nk-tr-2", "Никола — Турция — Стамбул (простая)", "🚗 Никола — Турция — Стамбул (простая). Простая — для малышей: крупные области."], ["nk-ge-1", "Никола — Кавказ — виноградники (сложная)", "🚗 Никола — Кавказ — виноградники (сложная). Сложная — много мелких деталей, для взрослых и терпеливых."], ["nk-ge-2", "Никола — Кавказ — виноградники (средняя)", "🚗 Никола — Кавказ — виноградники (средняя). Средняя — для школьников."]];
+const svgUrl=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+
+/* ---------- мандалы ---------- */
+function mandala(seed){let s=seed||Math.random()*1e9|0;const R=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
+ const n=[8,10,12,16][R()*4|0],c=200;let out="";const rings=4+(R()*3|0);let r=20;
+ out+=`<circle cx="${c}" cy="${c}" r="${12+R()*10}"/>`;
+ for(let k=0;k<rings;k++){const r2=r+18+R()*26,t=R()*5|0,m=k%2?n:n*(1+(R()*2|0));
+  for(let i=0;i<m;i++){const a=i/m*Math.PI*2,a2=(i+.5)/m*Math.PI*2,p=(rr,aa)=>`${(c+rr*Math.cos(aa)).toFixed(1)} ${(c+rr*Math.sin(aa)).toFixed(1)}`;
+   if(t===0)out+=`<path d="M${p(r,a-Math.PI/m)} Q${p(r2*1.08,a)} ${p(r,a+Math.PI/m)}"/>`;
+   else if(t===1)out+=`<path d="M${p(r,a)} L${p(r2,a2)} L${p(r,a+2*Math.PI/m)}"/>`;
+   else if(t===2)out+=`<circle cx="${(c+(r+r2)/2*Math.cos(a)).toFixed(1)}" cy="${(c+(r+r2)/2*Math.sin(a)).toFixed(1)}" r="${Math.min((r2-r)/2.2,(r+r2)/2*Math.PI/m*.9).toFixed(1)}"/>`;
+   else if(t===3)out+=`<path d="M${p(r,a)} Q${p((r+r2)/2,a-Math.PI/m)} ${p(r2,a)} Q${p((r+r2)/2,a+Math.PI/m)} ${p(r,a)}"/>`;
+   else out+=`<path d="M${p(r,a)} L${p(r2,a)}"/><circle cx="${(c+r2*Math.cos(a)).toFixed(1)}" cy="${(c+r2*Math.sin(a)).toFixed(1)}" r="${(4+R()*5).toFixed(1)}"/>`}
+  out+=`<circle cx="${c}" cy="${c}" r="${r2.toFixed(1)}"/>`;r=r2;if(r>175)break}
+ return S(`<g stroke-width="4">${out}</g>`)}
+
+/* ---------- загрузка картинки в линии ---------- */
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function open(src,kind){const img=await loadImg(src);const k=Math.min(1200/img.naturalWidth,1200/img.naturalHeight,kind==="svg"?3:1.5);
+ W=Math.max(300,Math.round((img.naturalWidth||400)*k));H=Math.max(300,Math.round((img.naturalHeight||400)*k));if(kind==="svg"){W=H=1000}
+ cCol.width=cLin.width=W;cCol.height=cLin.height=H;xl.fillStyle="#fff";xl.fillRect(0,0,W,H);xl.drawImage(img,0,0,W,H);
+ const d=xl.getImageData(0,0,W,H),p=d.data;mask=new Uint8Array(W*H);
+ if(kind==="foto")edges(p,+$("det").value);
+ for(let i=0;i<W*H;i++){const l=(p[i*4]*.3+p[i*4+1]*.59+p[i*4+2]*.11);const dark=l<150;mask[i]=dark?1:0;p[i*4]=p[i*4+1]=p[i*4+2]=dark?(l<90?0:40):0;p[i*4+3]=dark?255:0}
+ xl.putImageData(d,0,0);xc.fillStyle="#fff";xc.fillRect(0,0,W,H);hist=[];cur={src,kind};$("stage").scrollIntoView({behavior:"smooth",block:"center"})}
+function edges(p,det){const g=new Float32Array(W*H);for(let i=0;i<W*H;i++)g[i]=p[i*4]*.3+p[i*4+1]*.59+p[i*4+2]*.11;
+ // лёгкое размытие
+ const b=new Float32Array(W*H);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){let s=0;for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++)s+=g[(y+a)*W+x+c];b[y*W+x]=s/9}
+ const th=110-det;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;const gx=b[i+1]-b[i-1]+(b[i-W+1]-b[i-W-1]+b[i+W+1]-b[i+W-1])/2,gy=b[i+W]-b[i-W]+(b[i+W-1]-b[i-W-1]+b[i+W+1]-b[i-W+1])/2;const m=Math.hypot(gx,gy);const v=m>th?0:255;p[i*4]=p[i*4+1]=p[i*4+2]=v}
+ for(let x=0;x<W;x++){[x,(H-1)*W+x].forEach(i=>{p[i*4]=p[i*4+1]=p[i*4+2]=255})}}
+
+/* ---------- заливка и кисть ---------- */
+function snap(){hist.push(xc.getImageData(0,0,W,H));if(hist.length>25)hist.shift()}
+function hex(c){const n=parseInt(c.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
+function fill(x,y){if(!mask||mask[y*W+x])return;snap();const d=xc.getImageData(0,0,W,H),p=d.data,[r,g,b]=tool==="erase"?[255,255,255]:hex(color);
+ const seen=new Uint8Array(W*H),st=[y*W+x];while(st.length){let i=st.pop();let xx=i%W,yy=(i/W)|0;let l=xx;while(l>0&&!mask[yy*W+l-1]&&!seen[yy*W+l-1])l--;let rr=xx;while(rr<W-1&&!mask[yy*W+rr+1]&&!seen[yy*W+rr+1])rr++;
+  for(let k=l;k<=rr;k++){const j=yy*W+k;seen[j]=1;p[j*4]=r;p[j*4+1]=g;p[j*4+2]=b;p[j*4+3]=255;
+   if(yy>0){const u=j-W;if(!mask[u]&&!seen[u])st.push(u)}if(yy<H-1){const v=j+W;if(!mask[v]&&!seen[v])st.push(v)}}}
+ // подкрасить пиксели у самой линии, чтобы не было белой каймы
+ for(let i=0;i<W*H;i++)if(mask[i]&&(seen[i-1]||seen[i+1]||seen[i-W]||seen[i+W])){p[i*4]=r;p[i*4+1]=g;p[i*4+2]=b}
+ xc.putImageData(d,0,0)}
+function pos(e){const r=cCol.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H)]}
+let drawing=false,last=null;
+$("stage").addEventListener("pointerdown",e=>{if(!mask)return;const [x,y]=pos(e);if(x<0||y<0||x>=W||y>=H)return;
+ if(tool==="fill"){fill(x,y);return}snap();drawing=true;last=[x,y];$("stage").setPointerCapture(e.pointerId);dot(x,y,x,y)});
+$("stage").addEventListener("pointermove",e=>{if(!drawing)return;const [x,y]=pos(e);dot(last[0],last[1],x,y);last=[x,y]});
+addEventListener("pointerup",()=>{drawing=false});
+function dot(a,b,x,y){xc.save();xc.lineCap=xc.lineJoin="round";xc.lineWidth=+$("bs").value*W/800;xc.strokeStyle=tool==="erase"?"#fff":color;xc.beginPath();xc.moveTo(a,b);xc.lineTo(x,y);xc.stroke();xc.restore()}
+$("bUndo").onclick=()=>{const h=hist.pop();if(h)xc.putImageData(h,0,0)};
+$("bClear").onclick=()=>{snap();xc.fillStyle="#fff";xc.fillRect(0,0,W,H)};
+function merged(withColor){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);if(withColor)x.drawImage(cCol,0,0);x.drawImage(cLin,0,0);return c}
+const FN="raskraska-studio-factura.png",MSG="Смотри, что я раскрасил(а)! 🎨 Раскраска от Studio Factura: https://studiofactura.com/raskraski/";
+function toast(t){let d=document.getElementById("rkToast");if(!d){d=document.createElement("div");d.id="rkToast";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:14px;z-index:99;max-width:90vw;text-align:center;font:600 15px system-ui";document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,4500)}
+function dl(c){const a=document.createElement("a");a.download=FN;a.href=c.toDataURL("image/png");a.click()}
+$("bSave").onclick=()=>{const c=merged(true);if(window.ZhorikFiles){if(!ZhorikFiles.save(c.toDataURL("image/png"),FN))toast("Не получилось сохранить. Попробуйте «Отправить».")}else dl(c)};
+$("bSend").onclick=()=>{const c=merged(true);
+ if(window.ZhorikFiles){if(!ZhorikFiles.share(c.toDataURL("image/png"),FN,MSG))toast("Не получилось отправить");return}
+ c.toBlob(async b=>{try{const f=new File([b],FN,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:MSG});return}}catch(e){if(e&&e.name==="AbortError")return}
+  dl(c);toast("Картинка сохранена. Отправьте её бабушке или дедушке в мессенджере.")},"image/png")};
+
+// ===== Мой альбом: лучшие раскраски → книга PDF =====
+const AK="sf-rk-album",AM="sf-rk-album-meta";
+function albGet(){try{return JSON.parse(localStorage.getItem(AK)||"[]")}catch(e){return[]}}
+function albSet(a){try{localStorage.setItem(AK,JSON.stringify(a));return true}catch(e){return false}}
+function albMeta(){try{return JSON.parse(localStorage.getItem(AM)||"{}")}catch(e){return{}}}
+function albMetaSet(){try{localStorage.setItem(AM,JSON.stringify({title:$("albTitle").value,author:$("albAuthor").value}))}catch(e){}}
+function small(c,max){const k=Math.min(1,max/Math.max(c.width,c.height)),o=document.createElement("canvas");o.width=Math.round(c.width*k);o.height=Math.round(c.height*k);const x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0,o.width,o.height);return o}
+$("bAlb").onclick=()=>{const a=albGet();if(a.length>=40){toast("В альбоме уже 40 картинок — это целая книга! Соберите её или уберите лишние.");return}
+ a.push({img:small(merged(true),1100).toDataURL("image/jpeg",.82),cap:""});
+ if(albSet(a))toast("⭐ Добавлено в альбом. Всего: "+a.length+". Откройте «📚 Мой альбом».");else{a.pop();toast("В телефоне не хватает места для альбома. Соберите книгу и очистите альбом.")}};
+function renderAlb(){const g=$("gal"),a=albGet(),m=albMeta();$("albTitle").value=m.title||"";$("albAuthor").value=m.author||"";g.innerHTML="";
+ $("tip").textContent="";$("albTip").textContent=a.length?"В альбоме "+a.length+". Подпишите картинки, переставьте стрелками. Потом нажмите «Собрать книгу».":"Альбом пока пустой. Раскрасьте картинку и нажмите «⭐ В мой альбом» — лучшие работы соберутся в книгу.";
+ g.style.gridTemplateColumns="repeat(auto-fill,minmax(150px,1fr))";
+ a.forEach((it,i)=>{const d=document.createElement("div");d.style.cssText="background:#fff;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px";
+  const im=document.createElement("img");im.src=it.img;im.alt="Раскраска "+(i+1);im.style.cssText="width:100%;aspect-ratio:1;object-fit:contain";
+  const t=document.createElement("input");t.type="text";t.maxLength=60;t.placeholder="Подпись";t.value=it.cap||"";t.style.cssText="width:100%;font-size:14px";t.oninput=()=>{const b=albGet();if(b[i]){b[i].cap=t.value;albSet(b)}};
+  const r=document.createElement("div");r.style.cssText="display:flex;gap:4px;justify-content:space-between";
+  const mk=(txt,lab,f)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.setAttribute("aria-label",lab);b.style.cssText="flex:1;padding:6px;aspect-ratio:auto;border-radius:10px";b.onclick=f;return b};
+  r.append(mk("←","Раньше",()=>{if(i>0){const b=albGet();[b[i-1],b[i]]=[b[i],b[i-1]];albSet(b);renderAlb()}}),mk("✕","Убрать из альбома",()=>{const b=albGet();b.splice(i,1);albSet(b);renderAlb()}),mk("→","Позже",()=>{const b=albGet();if(i<b.length-1){[b[i+1],b[i]]=[b[i],b[i+1]];albSet(b);renderAlb()}}));
+  d.append(im,t,r);g.append(d)})}
+$("albTitle").oninput=albMetaSet;$("albAuthor").oninput=albMetaSet;
+function wrapT(x,t,mw){const w=t.split(/\s+/),L=[];let c="";for(const q of w){const n=c?c+" "+q:q;if(x.measureText(n).width>mw&&c){L.push(c);c=q}else c=n}if(c)L.push(c);return L}
+function loadI(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function bookPages(){const a=albGet(),m=albMeta(),W=1240,H=1754,P=[];
+ const page=(f)=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fffdf6";x.fillRect(0,0,W,H);f(x);return c};
+ const title=(m.title||"Моя книга раскрасок").trim(),auth=(m.author||"").trim();
+ const cov=a.length?await loadI(a[0].img):null;
+ P.push(page(x=>{x.fillStyle="#c9962a";x.fillRect(0,0,W,26);x.fillRect(0,H-26,W,26);x.textAlign="center";x.fillStyle="#2a1d08";x.font="800 84px Nunito,Rubik,sans-serif";
+  let y=250;for(const l of wrapT(x,title,W-240)){x.fillText(l,W/2,y);y+=100}
+  if(cov){const k=Math.min(900/cov.width,820/cov.height),w=cov.width*k,h=cov.height*k;x.fillStyle="#fff";x.fillRect(W/2-w/2-14,y+20,w+28,h+28);x.drawImage(cov,W/2-w/2,y+34,w,h);y+=h+110}
+  x.fillStyle="#2a1d08";x.font="700 48px Nunito,Rubik,sans-serif";if(auth)x.fillText("Автор: "+auth,W/2,H-210);
+  x.font="600 32px Nunito,Rubik,sans-serif";x.fillStyle="#7a6a4a";x.fillText(new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}),W/2,H-150);x.fillText("Studio Factura · studiofactura.com/raskraski",W/2,H-100)}));
+ for(let i=0;i<a.length;i++){const im=await loadI(a[i].img);P.push(page(x=>{const k=Math.min((W-200)/im.width,(H-420)/im.height),w=im.width*k,h=im.height*k;x.fillStyle="#fff";x.shadowColor="#0003";x.shadowBlur=24;x.fillRect(W/2-w/2-16,120,w+32,h+32);x.shadowBlur=0;x.drawImage(im,W/2-w/2,136,w,h);
+  x.textAlign="center";x.fillStyle="#2a1d08";x.font="700 50px Nunito,Rubik,sans-serif";let y=136+h+120;for(const l of wrapT(x,a[i].cap||"",W-240)){x.fillText(l,W/2,y);y+=62}
+  x.font="600 30px Nunito,Rubik,sans-serif";x.fillStyle="#9a8a6a";x.fillText(String(i+1),W/2,H-60)}))}
+ return P}
+function jpgPdf(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=d=>{const u=typeof d==="string"?enc.encode(d):d;parts.push(u);len+=u.length};const obj=(n,b)=>{offs[n]=len;push(`${n} 0 obj\n${b}\nendobj\n`)};
+ const N=pages.length;push("%PDF-1.4\n");obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,`<< /Type /Pages /Count ${N} /Kids [${pages.map((_,i)=>`${3+i*3} 0 R`).join(" ")}] >>`);
+ pages.forEach((g,i)=>{const pg=3+i*3,ct=pg+1,im=pg+2,cs="q 595 0 0 842 0 0 cm /Im0 Do Q";obj(pg,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents ${ct} 0 R /Resources << /XObject << /Im0 ${im} 0 R >> >> >>`);obj(ct,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  offs[im]=len;push(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${g.w} /Height ${g.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${g.bytes.length} >>\nstream\n`);push(g.bytes);push("\nendstream\nendobj\n")});
+ const total=3*N+3,xr=len;push(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let n=1;n<total;n++)push(String(offs[n]).padStart(10,"0")+" 00000 n \n");push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:"application/pdf"})}
+async function makeBook(){if(!albGet().length){toast("Сначала добавьте раскраски в альбом: «⭐ В мой альбом».");return null}
+ toast("Собираю книгу…");const cs=await bookPages(),pg=[];
+ for(const c of cs){const u=c.toDataURL("image/jpeg",.88),b=atob(u.split(",")[1]),by=new Uint8Array(b.length);for(let i=0;i<b.length;i++)by[i]=b.charCodeAt(i);pg.push({w:c.width,h:c.height,bytes:by})}
+ return jpgPdf(pg)}
+const BFN="kniga-raskrasok-studio-factura.pdf",BMSG="Смотри, какую книгу раскрасок я сделал(а)! 📖 Раскраски Studio Factura: https://studiofactura.com/raskraski/";
+function b64of(blob){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(blob)})}
+$("bBook").onclick=async()=>{const b=await makeBook();if(!b)return;
+ if(window.ZhorikFiles&&ZhorikFiles.savePdf){const ok=ZhorikFiles.savePdf(await b64of(b),BFN);if(!ok)toast("Не получилось сохранить книгу")}
+ else{const a=document.createElement("a");a.download=BFN;a.href=URL.createObjectURL(b);a.click();toast("Книга сохранена: "+BFN)}};
+$("bBookSend").onclick=async()=>{const b=await makeBook();if(!b)return;
+ if(window.ZhorikFiles&&ZhorikFiles.sharePdf){if(!ZhorikFiles.sharePdf(await b64of(b),BFN,BMSG))toast("Не получилось отправить");return}
+ try{const f=new File([b],BFN,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:BMSG});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.download=BFN;a.href=URL.createObjectURL(b);a.click();toast("Книга сохранена. Отправьте файл бабушке или дедушке в мессенджере.")};
+function printC(c){const w=window.open("","_blank");if(!w)return;w.document.write(`<title>Раскраска — Studio Factura</title><style>@page{size:A4 portrait;margin:10mm}html,body{margin:0;background:#fff}body{display:flex;align-items:center;justify-content:center;min-height:100vh}img{width:190mm;max-width:100%;max-height:277mm;object-fit:contain;display:block}@media print{body{min-height:auto}}</style><img src="${c.toDataURL("image/png")}" onload="setTimeout(()=>print(),300)">`);w.document.close()}
+$("bPrint").onclick=()=>printC(merged(true));$("bPrintLines").onclick=()=>printC(merged(false));
+
+/* ---------- галерея ---------- */
+let tab="gal";
+function gal(){const g=$("gal");g.innerHTML="";$("albRow").hidden=tab!=="alb";if(tab==="alb"){["mandRow","fotoRow","ownRow"].forEach(i=>$(i).hidden=true);g.hidden=false;renderAlb();document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab));return}$("mandRow").hidden=tab!=="mand";$("fotoRow").hidden=tab!=="foto";$("ownRow").hidden=tab!=="own";g.hidden=!(tab==="kids"||tab==="mand"||tab==="gal");
+ if(tab==="gal"){$("tip").textContent="Выбери картинку — от простых для малышей до сложных для взрослых.";GAL.forEach(([k,t,tip])=>{const b=document.createElement("button");b.type="button";b.title=t;b.setAttribute("aria-label",t);b.innerHTML=`<img src="/nbn-zerkalo/img/raskraski/${k}-m.webp" alt="" loading="lazy">`;b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("tip").textContent=tip||t;open(`/nbn-zerkalo/img/raskraski/${k}.webp`,"own")};g.append(b)});document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab));return}
+ $("tip").textContent={kids:"Нажми на картинку — она откроется для раскрашивания.",mand:"Каждая мандала единственная в мире — нажми «Новая мандала», если хочешь другие.",foto:"Выбери фото — Шурик превратит его в контурную раскраску. Лучше всего получаются чёткие фото с крупными предметами.",own:"Загрузи чёрно-белую картинку — например, ту, что сделал в Arena по задумке."}[tab];
+ const list=tab==="kids"?KIDS:Array.from({length:12},()=>["Мандала",mandala()]);
+ list.forEach(([t,s],i)=>{const b=document.createElement("button");b.type="button";b.title=t;b.setAttribute("aria-label",t);b.innerHTML=`<img src="${svgUrl(s)}" alt="">`;b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));open(svgUrl(s),"svg")};g.append(b)});
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab))}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;gal()}};
+$("bMand").onclick=gal;
+const rd=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(f)});
+$("fFoto").onchange=async e=>{const f=e.target.files[0];if(f)open(await rd(f),"foto")};
+$("det").onchange=()=>{if(cur&&cur.kind==="foto")open(cur.src,"foto")};
+$("fOwn").onchange=async e=>{const f=e.target.files[0];if(f)open(await rd(f),"own")};
+applyLv();markPal();gal();{const n=new URLSearchParams(location.search).get("k");const it=GAL.find(x=>x[0]===n)||GAL[0];if(it[2])$("tip").textContent=it[2];open(`/nbn-zerkalo/img/raskraski/${it[0]}.webp`,"own")}
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-reakcii.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

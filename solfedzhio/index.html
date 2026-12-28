@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сольфеджио и первые ноты на инструментах — Studio Factura</title>
+<meta name="description" content="Уроки сольфеджио со звуком и показ нот на пианино, гитаре, укулеле и блокфлейте: какую клавишу, струну и дырочку нажимать.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#121019;--panel:#1c1926;--panel2:#262233;--ink:#f3eff8;--muted:#bab3c9;--line:#3a3448;--acc:#e5c48a;--gold:#ffd27a;--rose:#f2a7b8;--green:#8fe3b0;--blue:#7fc4ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#3b2f52,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,6vw,2.9rem)/1.1 "Rubik",sans-serif;color:var(--acc);text-wrap:balance}
+h2{margin:0 0 8px;font:800 1.35rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}.note{color:var(--muted);font-size:14px}
+a{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:800 15px "Nunito",sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer}
+button.on{background:var(--gold);color:#2a1f05;border-color:var(--gold)}
+button.pri{background:var(--acc);color:#2a1f05;border-color:var(--acc)}
+.tw{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+.piano{display:block;width:100%;max-width:760px;margin:8px auto;touch-action:manipulation;user-select:none}
+.wk{fill:#fff;stroke:#333;stroke-width:1;cursor:pointer}.wk.hl{fill:var(--gold)}
+.bk{fill:#222;cursor:pointer}.bk.hl{fill:#c9972b}
+.big{font:800 2.4rem "Rubik",sans-serif;color:var(--gold);text-align:center;margin:6px 0 0}
+.sub{text-align:center;color:var(--muted);margin:0 0 6px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.how>div{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.how b{display:block;font:800 1.02rem "Rubik",sans-serif;margin-bottom:4px;color:var(--acc)}
+.score{font-weight:800;color:var(--green)}
+.res{min-height:1.6em;font-weight:800;text-align:center}
+.ok{color:var(--green)}.no{color:var(--rose)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}th{background:var(--panel2);color:var(--acc)}
+.top a{font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a href="/nbn-zerkalo/muzyka/">← Вселенная музыки</a></div>
+<h1>Сольфеджио и первые ноты на инструментах</h1>
+<p class="lead">Нажми ноту и увидишь её на нотном стане, на клавишах пианино, на грифе гитары и укулеле и на блокфлейте: какую клавишу, струну, лад и дырочку нажимать. Со звуком.</p>
+
+<section class="card" id="abc">
+<h2>🎼 1. Азбука нот</h2>
+<p>В музыке 7 основных нот: <b>до, ре, ми, фа, соль, ля, си</b>. Дальше они повторяются выше и ниже, это октавы. В других странах их называют буквами: C, D, E, F, G, A, B. Ноты пишут на нотном стане, это пять линеек. Скрипичный ключ 𝄞 для высоких звуков, басовый 𝄢 для низких.</p>
+<div class="row" id="notebtns"></div>
+<div class="big" id="nname">до · C</div>
+<p class="sub" id="nsub">Первая октава. Нажми любую ноту или клавишу.</p>
+<div class="tw"><svg id="staff" viewBox="0 0 360 150" width="360" role="img" aria-label="Нотный стан"></svg></div>
+<div class="row"><button class="pri" id="scale">▶ Сыграть гамму до мажор</button><button id="scaleD">▶ Вниз</button></div>
+<details><summary><b>Длительности, паузы, диезы и бемоли</b></summary>
+<ul style="line-height:1.7;margin-top:8px"><li>Целая нота 4 счёта, половинная 2, четвертная 1, восьмая ½ счёта.</li><li>Пауза это «нота тишины» той же длительности.</li><li>Диез ♯ повышает ноту на полтона (чёрная клавиша справа), бемоль ♭ понижает (чёрная клавиша слева), бекар ♮ отменяет знак.</li><li>Размер 4/4: в такте четыре четвертные доли, «раз-и, два-и, три-и, четыре-и».</li><li>Гамма это ноты по порядку от первой до первой. До мажор: только белые клавиши.</li></ul></details>
+</section>
+
+<section class="card" id="piano">
+<h2>🎹 2. Пианино</h2>
+<p>Играй мышью или пальцем. Белые клавиши это основные ноты. Группа из двух чёрных клавиш стоит перед «ми», из трёх перед «си». Нота <b>до</b> находится слева от двух чёрных.</p>
+<svg class="piano" id="pianosvg" viewBox="0 0 770 190" role="img" aria-label="Клавиатура"></svg>
+<p class="note">Как держать руку: пальцы 1-2-3-4-5, где 1 это большой. До мажор правой рукой: до (1), ре (2), ми (3), фа (1), соль (2), ля (3), си (4), до (5).</p>
+</section>
+
+<section class="card" id="where">
+<h2>🎸 3. Где эта нота на инструментах</h2>
+<p>Выбери ноту в разделе 1 или нажми кнопку, и ниже покажется, куда ставить пальцы.</p>
+<div class="row" id="pickn"></div>
+<div class="how" id="howto"></div>
+<p class="note">Гитара: струны сверху вниз ми-си-соль-ре-ля-ми (6-я самая толстая). «Лад» это промежуток между металлическими порожками, считаем от головки. Укулеле: струны соль-до-ми-ля (стандартный строй, соль звучит выше до). Блокфлейта: барочная (английская) аппликатура, «0» это большой палец сзади.</p>
+</section>
+
+<section class="card" id="chords">
+<h2>🎸 4. Первые аккорды</h2>
+<p>Номер пальца: 1 указательный, 2 средний, 3 безымянный, 4 мизинец. «0» открытая струна, «×» не играть.</p>
+<div class="row"><button class="on" data-i="g">Гитара</button><button data-i="u">Укулеле</button></div>
+<div class="how" id="chordbox"></div>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 5. Угадай ноту</h2>
+<p>Нота показана на нотном стане. Какая это нота?</p>
+<div class="row"><button class="on" id="kT">Скрипичный ключ</button><button id="kB">Басовый ключ</button></div>
+<div class="tw"><svg id="qstaff" viewBox="0 0 360 150" width="360" role="img" aria-label="Нота"></svg></div>
+<div class="row" id="qbtns"></div>
+<div class="res" id="qres"></div>
+<p class="score" id="qscore">Верно: 0 из 0</p>
+</section>
+
+<section class="card" id="ear">
+<h2>👂 6. Тренировка слуха</h2>
+<p>Нажми «Сыграть», прозвучит одна нота. Угадай какая. Сначала подряд до-ми-соль, потом все семь.</p>
+<div class="row"><button class="pri" id="earPlay">▶ Сыграть ноту</button><button id="earAgain">Повторить</button><button id="earMode">Режим: 3 ноты</button></div>
+<div class="row" id="earbtns"></div>
+<div class="res" id="eres"></div>
+<p class="score" id="escore">Верно: 0 из 0</p>
+</section>
+
+<section class="card" id="sing">
+<h2>🎤 7. Поём вместе</h2>
+<p>Включи и пой за звуком: до-ре-ми-фа-соль-ля-си-до вверх и вниз. Каждая нота подсвечивается.</p>
+<div class="row"><button class="pri" id="singBtn">▶ Петь вместе</button></div>
+</section>
+
+<section class="card"><p class="note">Рядом: <a href="/nbn-zerkalo/muzyka/">Вселенная музыки</a> · <a href="/nbn-zerkalo/instrumenty/">Вселенная музыкальных инструментов</a> · <a href="/nbn-zerkalo/zvuk/">Вселенная звука</a> · <a href="/nbn-zerkalo/melodiya/">Повтори мелодию</a></p></section>
+</main>
+
+<script>
+(function(){
+var SOLF=["до","ре","ми","фа","соль","ля","си"],LET=["C","D","E","F","G","A","B"];
+var SEMI=[0,2,4,5,7,9,11];
+var cur=0;
+var AC=null;
+function ctx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function freq(i,oct){var m=12*(oct+1)+SEMI[i];return 440*Math.pow(2,(m-69)/12)}
+function tone(f,dur,at){var c=ctx();if(!c)return;var t=c.currentTime+(at||0);var o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type="triangle";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);o2.connect(g);g.connect(c.destination);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+function playN(i,oct,dur,at){tone(freq(i,oct),dur||.8,at)}
+function later(fn,ms){setTimeout(fn,ms)}
+var NS="http://www.w3.org/2000/svg";
+function E(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function $(id){return document.getElementById(id)}
+
+/* ---------- нотный стан ---------- */
+// позиция ноты: шаг = 0 для E4 (нижняя линейка скрипичного), вверх +1 на каждую ступень
+function drawStaff(svg,i,oct,clef,hideLab){
+  svg.innerHTML="";
+  var top=40,gap=12; // линейки y=top+gap*k, k=0..4 (верх -> низ)
+  for(var k=0;k<5;k++)E("line",{x1:20,x2:340,y1:top+gap*k,y2:top+gap*k,stroke:"#d8d2e6","stroke-width":1.3},svg);
+  var t=E("text",{x:26,y:clef==="b"?top+gap*3.1:top+gap*4.1,fill:"#e5c48a","font-size":clef==="b"?46:66,"font-family":"serif"},svg);t.textContent=clef==="b"?"𝄢":"𝄞";
+  // индекс ступени диатоники: до4=28 (C4 = 4*7+0)
+  var d=oct*7+i;
+  var base=clef==="b"?(2*7+4):(4*7+2); // нижняя линейка: G2 для баса, E4 для скрипичного
+  var steps=d-base; // 0 = нижняя линейка
+  var y=top+gap*4-steps*gap/2;
+  var x=200;
+  // добавочные линейки
+  if(steps<=-2){for(var s=-2;s>=steps;s-=2)E("line",{x1:x-16,x2:x+16,y1:top+gap*4-s*gap/2,y2:top+gap*4-s*gap/2,stroke:"#d8d2e6","stroke-width":1.3},svg)}
+  if(steps>=10){for(var s2=10;s2<=steps;s2+=2)E("line",{x1:x-16,x2:x+16,y1:top+gap*4-s2*gap/2,y2:top+gap*4-s2*gap/2,stroke:"#d8d2e6","stroke-width":1.3},svg)}
+  var h=E("ellipse",{cx:x,cy:y,rx:8.5,ry:6.2,fill:"#ffd27a",transform:"rotate(-18 "+x+" "+y+")"},svg);
+  var up=steps<5;
+  E("line",{x1:up?x+8:x-8,x2:up?x+8:x-8,y1:y,y2:up?y-36:y+36,stroke:"#ffd27a","stroke-width":2},svg);
+  if(!hideLab){var l=E("text",{x:250,y:24,fill:"#bab3c9","font-size":15,"font-family":"Nunito,sans-serif","font-weight":800},svg);l.textContent=SOLF[i]+" · "+LET[i]}
+}
+
+/* ---------- раздел 1: кнопки нот ---------- */
+function mkBtns(box,fn){box.innerHTML="";SOLF.forEach(function(s,i){var b=document.createElement("button");b.textContent=s+" · "+LET[i];b.dataset.i=i;b.onclick=function(){fn(i)};box.appendChild(b)})}
+function setCur(i,play){cur=i;
+  [].forEach.call($("notebtns").children,function(b){b.classList.toggle("on",+b.dataset.i===i)});
+  [].forEach.call($("pickn").children,function(b){b.classList.toggle("on",+b.dataset.i===i)});
+  $("nname").textContent=SOLF[i]+" · "+LET[i];
+  $("nsub").textContent="Это "+(i+1)+"-я ступень гаммы до мажор.";
+  drawStaff($("staff"),i,4,"t");
+  hlKeys(i);howTo(i);
+  if(play!==false)playN(i,4,.9)}
+mkBtns($("notebtns"),function(i){setCur(i)});
+mkBtns($("pickn"),function(i){setCur(i)});
+function scale(dir){var seq=[0,1,2,3,4,5,6,7];if(dir)seq.reverse();seq.forEach(function(n,k){later(function(){var i=n%7,o=n===7?5:4;if(n===7)playN(0,5,1);else playN(i,4,.5);setCur(i,false)},k*480)})}
+$("scale").onclick=function(){scale(0)};$("scaleD").onclick=function(){scale(1)};
+
+/* ---------- пианино ---------- */
+var WK=[],BK={};
+(function(){var svg=$("pianosvg");var w=110,k=0;
+  var whites=[[0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[0,5]];
+  whites.forEach(function(n,idx){var r=E("rect",{x:idx*w+5,y:5,width:w-2,height:180,rx:6,"class":"wk"},svg);r.dataset.i=n[0];r.dataset.o=n[1];WK.push(r);
+    var t=E("text",{x:idx*w+5+(w-2)/2,y:172,"text-anchor":"middle","font-size":15,fill:"#555","font-weight":800,"font-family":"Nunito,sans-serif"},svg);t.textContent=SOLF[n[0]];
+    r.addEventListener("pointerdown",function(ev){ev.preventDefault();playN(n[0],n[1],1);if(n[1]===4)setCur(n[0],false);flash(r)})});
+  [0,1,3,4,5].forEach(function(p){var x=(p+1)*w+5-24;var b=E("rect",{x:x,y:5,width:48,height:110,rx:4,"class":"bk"},svg);
+    b.addEventListener("pointerdown",function(ev){ev.preventDefault();var m=12*5+SEMI[p]+1;tone(440*Math.pow(2,(m-69)/12),1);flash(b)})});
+  function flash(el){el.style.opacity=.7;setTimeout(function(){el.style.opacity=1},140)}
+})();
+function hlKeys(i){WK.forEach(function(r){r.classList.toggle("hl",+r.dataset.i===i&&+r.dataset.o===4)})}
+
+/* ---------- где нота на инструментах ---------- */
+var GU={0:[1,1],1:[1,3],2:[0,0],3:[0,1],4:[0,3],5:[0,5],6:[0,7]}; // [струна 0=высокая e,1=B; лад]
+var GN=["e (1-я, тонкая)","си (2-я)","соль (3-я)","ре (4-я)","ля (5-я)","ми (6-я, толстая)"];
+var UK={0:[1,0],1:[1,2],2:[2,0],3:[2,1],4:[0,0],5:[3,0],6:[3,2]}; // струны: 0=G,1=C,2=E,3=A
+var UN=["соль (4-я, ближняя к полу)","до (3-я)","ми (2-я)","ля (1-я, ближняя к потолку)"];
+var UNo=["соль","до","ми","ля"];
+// блокфлейта: [большой, 1,2,3, 4,5,6,7]
+var RF={0:"0 123 4567",1:"0 123 456-",2:"0 123 45--",3:"0 123 4-67",4:"0 123 ----",5:"0 12- ----",6:"0 1-- ----"};
+function fretSVG(strings,pos,names,nstr,frets){
+  var W=300,H=130,svg=E("svg",{viewBox:"0 0 "+W+" "+H,width:W});
+  var x0=40,fw=(W-60)/frets,sg=(H-30)/(nstr-1);
+  for(var f=0;f<=frets;f++)E("line",{x1:x0+f*fw,x2:x0+f*fw,y1:15,y2:15+sg*(nstr-1),stroke:f===0?"#fff":"#6b6580","stroke-width":f===0?4:1.5},svg);
+  for(var s=0;s<nstr;s++){E("line",{x1:x0,x2:x0+frets*fw,y1:15+s*sg,y2:15+s*sg,stroke:"#d8d2e6","stroke-width":1+(s*(2/ nstr))*(strings==="g"?1:0.3)},svg);
+    var t=E("text",{x:8,y:15+s*sg+4,fill:"#bab3c9","font-size":12,"font-family":"Nunito,sans-serif","font-weight":800},svg);t.textContent=names[s]}
+  for(var f2=1;f2<=frets;f2++){var tt=E("text",{x:x0+(f2-.5)*fw,y:H-3,"text-anchor":"middle",fill:"#8b84a0","font-size":11},svg);tt.textContent=f2}
+  if(pos){var cx=pos[1]===0?x0-14:x0+(pos[1]-.5)*fw;E("circle",{cx:cx,cy:15+pos[0]*sg,r:9,fill:pos[1]===0?"none":"#ffd27a",stroke:"#ffd27a","stroke-width":3},svg)}
+  return svg}
+function recSVG(code){
+  var svg=E("svg",{viewBox:"0 0 120 250",width:100});E("rect",{x:44,y:5,width:32,height:240,rx:14,fill:"#3a3448"},svg);
+  var hs=code.replace(/ /g,"").split(""); // 8 символов
+  hs.forEach(function(c,k){var y=k===0?30:(k<4?60+(k-1)*26:150+(k-4)*24);var x=k===0?92:60;var closed=c!=="-";
+    E("circle",{cx:x,cy:y,r:9,fill:closed?"#ffd27a":"#121019",stroke:"#ffd27a","stroke-width":2},svg);
+    var t=E("text",{x:k===0?106:x-24,y:y+4,fill:"#8b84a0","font-size":10},svg);t.textContent=k===0?"0":String(k)});
+  return svg}
+function box(title,el,txt){var d=document.createElement("div");var b=document.createElement("b");b.textContent=title;d.appendChild(b);d.appendChild(el);var p=document.createElement("p");p.style.margin="6px 0 0";p.textContent=txt;d.appendChild(p);return d}
+function pianoMini(i){var s=E("svg",{viewBox:"0 0 330 70",width:300});for(var k=0;k<8;k++){E("rect",{x:k*40+5,y:4,width:38,height:60,rx:3,fill:k===i?"#ffd27a":"#fff",stroke:"#333"},s)}
+  [0,1,3,4,5].forEach(function(p){E("rect",{x:(p+1)*40+5-9,y:4,width:18,height:36,fill:"#222"},s)});return s}
+function howTo(i){var h=$("howto");h.innerHTML="";
+  h.appendChild(box("🎹 Пианино",pianoMini(i),"Белая клавиша «"+SOLF[i]+"» первой октавы (от «до» слева от двух чёрных)."));
+  var g=GU[i];h.appendChild(box("🎸 Гитара",fretSVG("g",g,["e","B","G","D","A","E"],6,7),(g[1]===0?"Открытая ":"Прижми ")+GN[g[0]]+" струну"+(g[1]===0?", ничего не прижимая.":" на "+g[1]+"-м ладу.")));
+  var u=UK[i];h.appendChild(box("🪕 Укулеле",fretSVG("u",[3-u[0],u[1]],["A","E","C","G"],4,7),(u[1]===0?"Открытая ":"Прижми ")+UN[u[0]]+" струну"+(u[1]===0?", ничего не прижимая.":" на "+u[1]+"-м ладу.")));
+  var sym={0:"до",1:"ре",2:"ми",3:"фа",4:"соль",5:"ля",6:"си"};
+  h.appendChild(box("🪈 Блокфлейта",recSVG(RF[i].replace(/ /g,"")),"Закрой дырочки: "+RF[i]+" (закрыто цифры, открыто «-»). Большой палец сзади «0». Нота «"+sym[i]+"» второй октавы."))}
+
+/* ---------- аккорды ---------- */
+var CH={g:[["C (до мажор)","x32010"],["G (соль мажор)","320003"],["Am (ля минор)","x02210"],["Em (ми минор)","022000"],["D (ре мажор)","xx0232"],["Dm (ре минор)","xx0231"],["E (ми мажор)","022100"],["A (ля мажор)","x02220"]],
+ u:[["C (до мажор)","0003"],["G (соль мажор)","0232"],["Am (ля минор)","2000"],["F (фа мажор)","2010"],["Dm (ре минор)","2210"],["Em (ми минор)","0432"]]};
+// строки укулеле здесь слева направо: G C E A
+var CHF={g:{"x32010":[[1,3],[2,2],[4,1]],"320003":[[0,3],[1,2],[5,3]],"x02210":[[2,2],[3,2],[4,1]],"022000":[[1,2],[2,2]],"xx0232":[[3,2],[4,3],[5,2]],"xx0231":[[3,2],[4,3],[5,1]],"022100":[[1,2],[2,2],[3,1]],"x02220":[[2,2],[3,2],[4,2]]},
+ u:{"0003":[[3,3]],"0232":[[1,2],[2,3],[3,2]],"2000":[[0,2]],"2010":[[0,2],[2,1]],"2210":[[0,2],[1,2],[2,1]],"0432":[[1,4],[2,3],[3,2]]}};
+function chord(kind,c){var d=document.createElement("div");var b=document.createElement("b");b.textContent=c[0];d.appendChild(b);
+  var ns=kind==="g"?6:4,W=200,H=150,svg=E("svg",{viewBox:"0 0 "+W+" "+H,width:180});
+  var x0=30,sg=(W-50)/(ns-1),fh=24;
+  for(var f=0;f<=4;f++)E("line",{x1:x0,x2:x0+sg*(ns-1),y1:30+f*fh,y2:30+f*fh,stroke:f===0?"#fff":"#6b6580","stroke-width":f===0?4:1.5},svg);
+  for(var s=0;s<ns;s++)E("line",{x1:x0+s*sg,x2:x0+s*sg,y1:30,y2:30+4*fh,stroke:"#d8d2e6","stroke-width":1.4},svg);
+  var code=c[1].split("");var pts=CHF[kind][c[1]]||[];
+  var fing=0;
+  for(var s2=0;s2<ns;s2++){var ch=code[s2];if(ch==="x"){var t=E("text",{x:x0+s2*sg,y:22,"text-anchor":"middle",fill:"#f2a7b8","font-size":14,"font-weight":800},svg);t.textContent="×"}
+    else if(ch==="0"){E("circle",{cx:x0+s2*sg,cy:17,r:5,fill:"none",stroke:"#8fe3b0","stroke-width":2},svg)}}
+  pts.forEach(function(p){var fr=p[1];E("circle",{cx:x0+p[0]*sg,cy:30+(fr-.5)*fh,r:9,fill:"#ffd27a"},svg)});
+  d.appendChild(svg);var p=document.createElement("p");p.style.margin="4px 0 0";p.className="note";
+  var tx=pts.map(function(p){var nm=kind==="g"?["ми(6)","ля(5)","ре(4)","соль(3)","си(2)","е(1)"][p[0]]:UNo[p[0]];return nm+", лад "+p[1]});p.textContent="Прижать: "+tx.join(", ")+".";d.appendChild(p);return d}
+var ckind="g";
+function drawChords(){var b=$("chordbox");b.innerHTML="";CH[ckind].forEach(function(c){b.appendChild(chord(ckind,c))})}
+[].forEach.call(document.querySelectorAll("#chords button"),function(bt){bt.onclick=function(){ckind=bt.dataset.i;[].forEach.call(document.querySelectorAll("#chords button"),function(x){x.classList.toggle("on",x===bt)});drawChords()}});
+drawChords();
+
+/* ---------- угадай ноту ---------- */
+var qclef="t",qn=null,qa=0,qb=0;
+mkBtns($("qbtns"),function(i){ if(qn===null)return;qb++;if(i===qn.i){qa++;$("qres").innerHTML='<span class="ok">Верно!</span>';playN(qn.i,qn.o,.6)}else{$("qres").innerHTML='<span class="no">Нет, это «'+SOLF[qn.i]+'»</span>'}
+  $("qscore").textContent="Верно: "+qa+" из "+qb;later(newQ,900)});
+function newQ(){var o=qclef==="t"?(Math.random()<.6?4:5):(Math.random()<.6?3:2);var i=Math.floor(Math.random()*7);if(qclef==="t"&&o===5&&i>3)i=i-3;if(qclef==="b"&&o===2&&i<4)i=i+3;qn={i:i,o:o};drawStaff($("qstaff"),i,o,qclef,true)}
+$("kT").onclick=function(){qclef="t";$("kT").classList.add("on");$("kB").classList.remove("on");newQ()};
+$("kB").onclick=function(){qclef="b";$("kB").classList.add("on");$("kT").classList.remove("on");newQ()};
+newQ();
+
+/* ---------- слух ---------- */
+var emode=3,en=null,ea=0,eb=0;
+mkBtns($("earbtns"),function(i){if(en===null){$("eres").textContent="Сначала нажми «Сыграть ноту»";return}eb++;
+  if(i===en){ea++;$("eres").innerHTML='<span class="ok">Верно!</span>';en=null}else{$("eres").innerHTML='<span class="no">Не то. Послушай ещё раз</span>'}
+  $("escore").textContent="Верно: "+ea+" из "+eb});
+$("earPlay").onclick=function(){var pool=emode===3?[0,2,4]:[0,1,2,3,4,5,6];en=pool[Math.floor(Math.random()*pool.length)];$("eres").textContent="";playN(en,4,1)};
+$("earAgain").onclick=function(){if(en!==null)playN(en,4,1)};
+$("earMode").onclick=function(){emode=emode===3?7:3;$("earMode").textContent="Режим: "+emode+" нот"+(emode===3?"ы":"")};
+
+/* ---------- поём ---------- */
+$("singBtn").onclick=function(){var seq=[0,1,2,3,4,5,6,7,6,5,4,3,2,1,0];seq.forEach(function(n,k){later(function(){var i=n%7;if(n===7)playN(0,5,.7);else playN(i,4,.7);setCur(i,false)},k*650)})};
+setCur(0,false);
+})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})();</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script></body>
+</html>

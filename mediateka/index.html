@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Медиатека — Note by Note</title>
+<meta name="description" content="Вся музыка и клипы Studio Factura в одном месте: слушай, скачивай и делись с друзьями.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#14110c;--panel:#1e1a13;--panel2:#26200f;--ink:#f3ecdc;--muted:#bdb29a;--line:#3a3222;--gold:#e8b44a;--ok:#4cc27f;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a2214,var(--bg) 60%) fixed;color:var(--ink);font:16px/1.5 var(--f-b)}
+.wrap{max-width:1040px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 140px max(16px,env(safe-area-inset-left,0px));display:grid;gap:16px}
+h1{margin:0;text-align:center;font:800 clamp(1.8rem,5.6vw,2.8rem)/1.08 var(--f-d);color:var(--gold);text-wrap:balance}
+.lead{margin:0 auto;max-width:62ch;text-align:center;color:var(--muted);font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+.bar input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font:700 14px var(--f-b);cursor:pointer}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.chip small{opacity:.7;margin-left:4px}
+.btn{border:0;border-radius:999px;padding:10px 16px;font:800 14px var(--f-b);cursor:pointer;background:var(--gold);color:#14110c;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.g{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.s{padding:7px 12px;font-size:13px}
+.own{display:none;gap:10px;flex-wrap:wrap;align-items:center;background:var(--panel2);border:1px solid var(--gold);border-radius:16px;padding:12px}
+.own.on{display:flex}
+.own p{margin:0;flex:1 1 100%;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:120px minmax(0,1fr)}
+.card.hit{border-color:var(--gold);box-shadow:0 0 0 2px #e8b44a55}
+.card.hid{opacity:.45}
+.pic{background:linear-gradient(135deg,#3a2c10,#14110c);display:grid;place-items:center;font-size:40px;cursor:zoom-in;min-height:120px;position:relative}
+.pic img,.pic video{width:100%;height:100%;object-fit:cover;display:block}
+.card.clip{grid-template-columns:1fr}
+.card.clip .pic{aspect-ratio:16/9;min-height:0;cursor:default}
+.card.clip .pic video{object-fit:contain;background:#000}
+.body{padding:12px;display:grid;gap:8px;align-content:start;min-width:0}
+.ds{color:var(--ink);opacity:.9;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.edit textarea{width:100%;background:#0006;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit;font-size:14px;min-height:60px}
+.t{font:800 1.02rem/1.25 var(--f-d);color:var(--gold);overflow-wrap:anywhere}
+.gr{color:var(--muted);font-size:12.5px}
+.v{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:7px}
+.v .n{flex:1 1 auto;color:var(--muted);font-size:13px;min-width:60px}
+.ib{border:1px solid var(--line);background:#0004;color:var(--gold);border-radius:999px;min-width:38px;height:38px;padding:0 10px;font:800 14px var(--f-b);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ib.play{background:var(--gold);color:#14110c}
+.ib.play.on{background:var(--ok)}
+.edit{display:grid;gap:6px;border-top:1px dashed var(--gold);padding-top:8px}
+.edit input,.edit select{width:100%;background:#0006;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit;font-size:14px}
+.edit .row{display:flex;gap:6px;flex-wrap:wrap}
+#np{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#17130b;border-top:2px solid var(--gold);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:none;gap:10px;align-items:center}
+#np.on{display:flex}
+#np .tt{flex:1;min-width:0;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np input[type=range]{flex:2;min-width:80px;accent-color:var(--gold)}
+#lb{position:fixed;inset:0;background:#000d;z-index:40;display:none;place-items:center;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-width:96vw;max-height:92vh;border-radius:12px}
+#msg{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gold);color:#14110c;font-weight:800;border-radius:999px;padding:9px 18px;z-index:50;display:none}
+.empty{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🎧 Медиатека</h1>
+<p class="lead">Вся музыка и клипы Studio Factura. Слушай, скачивай, а кнопкой «Поделиться» отправляй друзьям ссылку на песню.</p>
+<div class="own" id="own">
+<p>Режим хозяина: можно переименовывать, раскладывать по папкам, добавлять картинки и клипы. Всё сохраняется само.</p>
+<label class="btn s">🎵 Загрузить свою музыку<input id="upA" type="file" accept="audio/*" multiple hidden></label>
+<button class="btn s g" id="addLink" type="button">🔗 Добавить по ссылке (YouTube и др.)</button>
+<button class="btn s g" id="addGroup" type="button">📁 Новая папка</button>
+<button class="btn s g" id="addSec" type="button">➕ Новый раздел</button>
+<button class="btn s g" id="showHid" type="button">👁 Показать скрытые</button>
+</div>
+<div class="bar"><input id="q" type="search" placeholder="🔎 Найти песню или клип" aria-label="Поиск"><button class="btn s" id="playAll" type="button">▶ Играть всё показанное</button></div>
+<div class="chips" id="secs" style="margin-bottom:2px"></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>Ничего не найдено.</p>
+</div>
+<div id="np"><button class="ib play on" id="npPlay" type="button">⏸</button><div class="tt" id="npT"></div><input id="npR" type="range" min="0" max="1000" value="0" aria-label="Перемотка"><button class="ib" id="npNext" type="button" aria-label="Дальше">⏭</button></div>
+<div id="lb"><img alt=""></div>
+<div id="msg"></div>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var GRP_SUNO="Песни Suno";
+var SEC0=[{id:"dudoy",t:"📺 DUDOY Production"},{id:"studio",t:"🎬 Studio Factura"},{id:"sport",t:"🏅 Спорт"}];
+var cards=[],meta={songs:{},up:[],groups:[],links:[],secs:[]},owner=false,showHid=false,cur="Все",curSec="",query="";
+var audio=new Audio();audio.preload="none";var playing=null,queue=[],qi=-1;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t){var m=$("#msg");m.textContent=t;m.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){m.style.display="none"},2200)}
+function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function api(body){return fetch("/api/mediateka",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+var st;function save(){clearTimeout(st);st=setTimeout(function(){api({act:"save",songs:meta.songs,groups:meta.groups,up:meta.up.map(function(u){return{id:u.id,title:u.title,del:u.del}}),links:meta.links,secs:meta.secs}).then(function(r){if(!r.ok)toast(r.text||"Не сохранилось")}).catch(function(){toast("Не сохранилось — нет связи")})},700)}
+function M(k){return meta.songs[k]||(meta.songs[k]={})}
+function build(){
+  var out=[];
+  suno.forEach(function(s){var vs=s.v.map(function(v,i){return{id:v.id,src:"https://cdn1.suno.ai/"+v.id+".mp3",dl:"/api/mediateka?dl="+v.id+"&n="+encodeURIComponent(s.t+(s.v.length>1?" "+(i+1):"")),sec:v.d,lab:s.v.length>1?"Вариант "+(i+1):"Песня"}});out.push({key:s.v[0].id,t:s.t,g:GRP_SUNO,k:"a",vers:vs})});
+  cat.forEach(function(c){out.push({key:c.id,t:c.t,g:c.g,k:c.k,poster:c.p,vers:[{id:c.id,src:c.s,dl:c.s,dn:c.t,lab:c.k==="v"?"Клип":"Песня"}]})});
+  meta.up.forEach(function(u){var f="/api/mediateka?f="+encodeURIComponent(u.key);out.push({key:u.id,t:u.title,g:"Моя загруженная музыка",k:"a",up:1,vers:[{id:u.id,src:f,dl:f+"&d=1&n="+encodeURIComponent(u.title),lab:"Файл",size:u.size}]})});
+  meta.links.forEach(function(l){out.push({key:l.id,t:l.t,g:l.g||"Ссылки (YouTube и другие)",k:"v",link:l.u,ld:l.d,ls:l.s,vers:[]})});
+  cards=out;
+}
+function ttl(c){var m=meta.songs[c.key];return m&&m.t?m.t:c.t}
+function grp(c){var m=meta.songs[c.key];return m&&m.g?m.g:c.g}
+function allGroups(){var a=[],seen={};function p(g){if(g&&!seen[g]){seen[g]=1;a.push(g)}}
+  [GRP_SUNO].concat(meta.groups).forEach(p);cards.forEach(function(c){p(grp(c))});return a}
+function imgOf(c){var m=meta.songs[c.key];if(m&&m.img)return"/api/mediateka?f="+encodeURIComponent(m.img);return c.poster||""}
+function clipOf(c){var m=meta.songs[c.key];var v=m&&m.v;return v&&(v[0]==="/"||/^https:\/\//.test(v))?v:""}
+function ytId(u){var m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""}
+function secOf(c){var m=meta.songs[c.key];return m&&m.s?m.s:(c.ls||"")}
+function secs(){return SEC0.concat(meta.secs)}
+function ytOf(c){var m=meta.songs[c.key];return c.link||(m&&m.yt)||""}
+function descOf(c){var m=meta.songs[c.key];return(m&&m.d)||c.ld||""}
+function shown(){var qq=query.toLowerCase();return cards.filter(function(c){var m=meta.songs[c.key]||{};if(m.h&&!showHid)return false;if(curSec&&secOf(c)!==curSec)return false;if(cur!=="Все"&&grp(c)!==cur)return false;return!qq||ttl(c).toLowerCase().indexOf(qq)>-1})}
+function render(){
+  var gs=allGroups(),cnt={};cards.forEach(function(c){var g=grp(c);cnt[g]=(cnt[g]||0)+1});
+  var h='<button class="chip'+(cur==="Все"?" on":"")+'" data-g="Все">Все<small>'+cards.length+'</small></button>';
+  gs.forEach(function(g){h+='<button class="chip'+(cur===g?" on":"")+'" data-g="'+esc(g)+'">'+esc(g)+'<small>'+(cnt[g]||0)+'</small></button>'});
+  $("#chips").innerHTML=h;
+  var sh='<button class="chip'+(curSec===""?" on":"")+'" data-s="">🎧 Вся медиатека</button>';secs().forEach(function(s){var n=cards.filter(function(c){return secOf(c)===s.id}).length;sh+='<button class="chip'+(curSec===s.id?" on":"")+'" data-s="'+esc(s.id)+'">'+esc(s.t)+'<small>'+n+'</small></button>'});$("#secs").innerHTML=sh;
+  var list=shown(),o="";
+  list.forEach(function(c){
+    var m=meta.songs[c.key]||{},img=imgOf(c),clip=clipOf(c),isClip=c.k==="v"||!!clip;
+    var pic;
+    if(clip)pic='<video controls playsinline preload="none"'+(img?' poster="'+esc(img)+'"':'')+' src="'+esc(clip)+'"></video>';
+    else if(c.link){var y=ytId(c.link);var th=y?"https://i.ytimg.com/vi/"+y+"/hqdefault.jpg":"";pic=img?'<img src="'+esc(img)+'" alt="">':'<a class="ib" style="width:100%;height:100%;border:0;border-radius:0;font-size:38px" href="'+esc(c.link)+'" target="_blank" rel="noopener">▶</a>'}
+    else pic=img?'<img loading="lazy" src="'+esc(img)+'" alt="">':(isClip?"🎬":"🎵");
+    var vr="";
+    c.vers.forEach(function(v,i){
+      var isV=/\.(mp4|webm)(\?|$)/i.test(v.src);
+      vr+='<div class="v"><span class="n">'+esc(v.lab)+(v.sec?" · "+fmt(v.sec):"")+(v.size?" · "+(v.size/1048576).toFixed(1)+" МБ":"")+'</span>'+
+        (isV?'<button class="ib play" data-act="vid" data-k="'+esc(c.key)+'" data-i="'+i+'">▶</button>':'<button class="ib play" data-act="play" data-k="'+esc(c.key)+'" data-i="'+i+'">▶</button>')+
+        '<a class="ib" title="Скачать" href="'+esc(v.dl)+'" '+(v.dn?'download="'+esc(v.dn)+'" ':'')+'>⬇</a>'+
+        '<button class="ib" title="Поделиться" data-act="share" data-k="'+esc(c.key)+'">🔗</button></div>';
+    });
+    if(c.link)vr='<div class="v"><span class="n">Ссылка</span><a class="ib play" href="'+esc(c.link)+'" target="_blank" rel="noopener">▶</a><button class="ib" data-act="share" data-k="'+esc(c.key)+'">🔗</button></div>';
+    var ed="";
+    if(owner){
+      var gsel='<select data-act="grp" data-k="'+esc(c.key)+'">'+gs.map(function(g){return'<option'+(g===grp(c)?" selected":"")+'>'+esc(g)+'</option>'}).join("")+'</select>';
+      ed='<div class="edit"><input data-act="ren" data-k="'+esc(c.key)+'" value="'+esc(ttl(c))+'" aria-label="Название">'+gsel+
+        '<select data-act="sec" data-k="'+esc(c.key)+'"><option value="">Раздел: без раздела</option>'+secs().map(function(s){return'<option value="'+esc(s.id)+'"'+(s.id===secOf(c)?" selected":"")+'>'+esc(s.t)+'</option>'}).join("")+'</select>'+(c.link?'':'<input data-act="yt" data-k="'+esc(c.key)+'" value="'+esc(m.yt||"")+'" placeholder="Ссылка на YouTube (вставь сюда)">')+'<textarea data-act="desc" data-k="'+esc(c.key)+'" placeholder="Описание песни (для YouTube и для друзей)">'+esc(m.d||c.ld||"")+'</textarea>'+'<input data-act="note" data-k="'+esc(c.key)+'" value="'+esc(m.n||"")+'" placeholder="Заметка (для себя)">'+
+        '<div class="row"><label class="btn s g">🖼 Картинка<input type="file" accept="image/*" hidden data-act="img" data-k="'+esc(c.key)+'"></label>'+
+        '<label class="btn s g">🎬 Клип<input type="file" accept="video/*" hidden data-act="vup" data-k="'+esc(c.key)+'"></label>'+
+        '<button class="btn s g" data-act="vurl" data-k="'+esc(c.key)+'">🔗 Клип по ссылке</button>'+
+        '<button class="btn s g" data-act="hide" data-k="'+esc(c.key)+'">'+(m.h?"👁 Вернуть":"🙈 Скрыть")+'</button>'+
+        (c.up?'<button class="btn s g" data-act="del" data-k="'+esc(c.key)+'">🗑 Удалить</button>':'')+
+        (c.link?'<button class="btn s g" data-act="dell" data-k="'+esc(c.key)+'">🗑 Убрать</button>':'')+'</div></div>';
+    }
+    o+='<article class="card'+(isClip?" clip":"")+(m.h?" hid":"")+'" id="c-'+esc(c.key)+'"><div class="pic" data-act="zoom" data-k="'+esc(c.key)+'">'+pic+'</div><div class="body"><div class="t">'+esc(ttl(c))+'</div><div class="gr">'+esc(grp(c))+(m.n&&!owner?" · "+esc(m.n):"")+'</div>'+(descOf(c)?'<div class="ds">'+esc(descOf(c))+'</div>':'')+(ytOf(c)&&!c.link?'<a class="btn s" href="'+esc(ytOf(c))+'" target="_blank" rel="noopener">▶ Смотреть на YouTube</a>':'')+vr+ed+'</div></article>';
+  });
+  $("#grid").innerHTML=o;var em=$("#empty");em.hidden=list.length>0;em.textContent=curSec?"В этом разделе пока пусто. Нажми «Добавить по ссылке» (YouTube) или в карточке песни выбери этот раздел.":"Ничего не найдено.";
+  if(playing)mark();
+}
+function byKey(k){for(var i=0;i<cards.length;i++)if(cards[i].key===k)return cards[i]}
+function mark(){document.querySelectorAll(".ib.play").forEach(function(b){b.classList.toggle("on",!!playing&&playing.k===b.dataset.k&&+b.dataset.i===playing.i&&!audio.paused);b.textContent=b.classList.contains("on")?"⏸":"▶"})}
+function play(k,i,fromQueue){
+  var c=byKey(k);if(!c)return;var v=c.vers[i];if(!v)return;
+  if(playing&&playing.k===k&&playing.i===i){if(audio.paused)audio.play();else audio.pause();return}
+  playing={k:k,i:i};audio.src=v.src;audio.play().catch(function(){toast("Не получилось включить")});
+  $("#np").classList.add("on");$("#npT").textContent=ttl(c)+(v.lab&&c.vers.length>1?" · "+v.lab:"");
+  if(!fromQueue){queue=shown().filter(function(x){return x.k==="a"&&x.vers.length}).map(function(x){return{k:x.key,i:0}});qi=queue.findIndex(function(q){return q.k===k});if(qi<0){queue=[{k:k,i:i}];qi=0}}
+  try{if("mediaSession" in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:ttl(c),artist:"Studio Factura"})}catch(e){}
+  mark();
+}
+function next(){if(qi+1<queue.length){qi++;play(queue[qi].k,queue[qi].i,true)}}
+audio.addEventListener("ended",next);audio.addEventListener("play",mark);audio.addEventListener("pause",function(){mark();$("#npPlay").textContent="▶"});audio.addEventListener("play",function(){$("#npPlay").textContent="⏸"});
+audio.addEventListener("timeupdate",function(){if(audio.duration)$("#npR").value=Math.round(audio.currentTime/audio.duration*1000)});
+$("#npR").addEventListener("input",function(){if(audio.duration)audio.currentTime=audio.duration*this.value/1000});
+$("#npPlay").onclick=function(){if(audio.paused)audio.play();else audio.pause()};$("#npNext").onclick=next;
+$("#playAll").onclick=function(){var l=shown().filter(function(x){return x.k==="a"&&x.vers.length});if(!l.length){toast("Тут нет песен");return}queue=l.map(function(x){return{k:x.key,i:0}});qi=0;playing=null;play(queue[0].k,queue[0].i,true)};
+function share(k){var c=byKey(k);var u=location.origin+"/nbn-zerkalo/mediateka/#t="+encodeURIComponent(k);var t=ttl(c)+" — Studio Factura";
+  if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast("Ссылка скопирована")},function(){prompt("Ссылка:",u)})}else toast(u)}
+function up(file,kind,k){var fd=new FormData();fd.append("kind",kind);fd.append("file",file);if(k)fd.append("id",k);return fetch("/api/mediateka",{method:"POST",body:fd}).then(function(r){return r.json()})}
+document.addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(chip){if(chip.dataset.s!==undefined){curSec=chip.dataset.s;render();return}cur=chip.dataset.g;render();return}
+  var b=e.target.closest("[data-act]");if(!b)return;var a=b.dataset.act,k=b.dataset.k;
+  if(a==="play"){play(k,+b.dataset.i)}
+  else if(a==="vid"){var c=byKey(k);var pic=document.querySelector("#c-"+CSS.escape(k)+" .pic");pic.innerHTML='<video controls autoplay playsinline src="'+esc(c.vers[+b.dataset.i].src)+'"></video>';pic.style.cursor="default";document.querySelector("#c-"+CSS.escape(k)).classList.add("clip");audio.pause()}
+  else if(a==="share")share(k);
+  else if(a==="zoom"){var im=b.querySelector("img");if(im&&!e.target.closest("video")){$("#lb img").src=im.src;$("#lb").classList.add("on")}}
+  else if(a==="hide"){var m=M(k);m.h=m.h?0:1;save();render()}
+  else if(a==="vurl"){var u=prompt("Ссылка на клип (файл mp4 или адрес на нашем сайте):","");if(u&&(u[0]==="/"||/^https:\/\//.test(u))){M(k).v=u;save();render()}}
+  else if(a==="del"){if(confirm("Удалить этот файл насовсем?")){var uu=meta.up.find(function(x){return x.id===k});if(uu){uu.del=1;save();meta.up=meta.up.filter(function(x){return x.id!==k});build();render()}}}
+  else if(a==="dell"){meta.links=meta.links.filter(function(x){return x.id!==k});save();build();render()}
+});
+document.addEventListener("change",function(e){
+  var t=e.target,a=t.dataset&&t.dataset.act,k=t.dataset&&t.dataset.k;if(!a)return;
+  if(a==="ren"){var m=M(k);m.t=t.value.trim();var uu=meta.up.find(function(x){return x.id===k});if(uu)uu.title=m.t||uu.title;save()}
+  else if(a==="note"){M(k).n=t.value;save()}
+  else if(a==="sec"){var cc=byKey(k);if(cc&&cc.link){var ll=meta.links.find(function(x){return x.id===k});if(ll)ll.s=t.value}M(k).s=t.value;save();render()}
+  else if(a==="yt"){var u2=t.value.trim();if(!u2||/^https?:\/\//.test(u2)){M(k).yt=u2;save();render()}else toast("Нужна ссылка, начинается с https://")}
+  else if(a==="desc"){M(k).d=t.value;var l2=meta.links.find(function(x){return x.id===k});if(l2)l2.d=t.value;save()}
+  else if(a==="grp"){M(k).g=t.value;save();render()}
+  else if(a==="img"&&t.files[0]){toast("Загружаю картинку…");up(t.files[0],"img",k).then(function(r){if(r.ok){M(k).img=r.key;save();render();toast("Картинка добавлена")}else toast(r.text||"Не вышло")})}
+  else if(a==="vup"&&t.files[0]){toast("Загружаю клип…");up(t.files[0],"video",k).then(function(r){if(r.ok){M(k).v="/api/mediateka?f="+encodeURIComponent(r.key);save();render();toast("Клип добавлен вместо картинки")}else toast(r.text||"Не вышло")}).catch(function(){toast("Не вышло: файл слишком большой")})}
+});
+$("#q").addEventListener("input",function(){query=this.value;render()});
+$("#lb").onclick=function(){this.classList.remove("on")};
+$("#showHid").onclick=function(){showHid=!showHid;this.textContent=showHid?"🙈 Скрыть скрытые":"👁 Показать скрытые";render()};
+$("#addSec").onclick=function(){var n=prompt("Название нового раздела (например, новый канал):","");if(n&&n.trim()){meta.secs.push({id:Math.random().toString(36).slice(2,10),t:n.trim().slice(0,60)});save();curSec=meta.secs[meta.secs.length-1].id;render()}};
+$("#addGroup").onclick=function(){var n=prompt("Название новой папки:","");if(n&&n.trim()){meta.groups.push(n.trim().slice(0,60));save();cur=n.trim();render()}};
+$("#addLink").onclick=function(){var u=prompt("Ссылка на клип или песню (YouTube и др.):","");if(!u||!/^https?:\/\//.test(u))return;var t=prompt("Название:","")||u;var d=prompt("Описание песни (можно пропустить):","")||"";meta.links.push({id:Math.random().toString(36).slice(2,10),t:t,u:u,d:d,s:curSec,g:cur==="Все"?"":cur});save();build();render()};
+$("#upA").onchange=function(){var fs=[].slice.call(this.files);if(!fs.length)return;toast("Загружаю "+fs.length+" файл(ов)…");var p=Promise.resolve();fs.forEach(function(f){p=p.then(function(){return up(f,"audio").then(function(r){if(!r.ok)toast(r.text||"Не вышло: "+f.name)})})});p.then(function(){return fetch("/api/mediateka").then(function(r){return r.json()})}).then(function(m){meta.up=m.up||[];build();render();toast("Готово")})};
+var suno=[],cat=[];
+Promise.all([fetch("/nbn-zerkalo/mediateka/songs.json").then(function(r){return r.json()}),fetch("/nbn-zerkalo/mediateka/catalog.json").then(function(r){return r.json()}),fetch("/api/mediateka").then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})]).then(function(x){
+  suno=x[0];cat=x[1];var m=x[2]||{};owner=!!m.owner;meta={songs:m.songs||{},up:m.up||[],groups:m.groups||[],links:m.links||[],secs:m.secs||[]};
+  if(owner)$("#own").classList.add("on");
+  build();render();
+  var h=location.hash.match(/t=([^&]+)/);if(h){var k=decodeURIComponent(h[1]);var c=byKey(k);if(c){cur="Все";render();var el=document.getElementById("c-"+k);if(el){el.classList.add("hit");el.scrollIntoView({block:"center"})}}}
+});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

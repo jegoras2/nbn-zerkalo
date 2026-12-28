@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Узнай себя · Nosce te ipsum — Studio Factura</title>
+<meta name="description" content="Узнай себя: сова ты или жаворонок, холерик или сангвиник, интроверт или экстраверт, какой ты в ссоре. Что это значит, как с этим жить и что можно подправить, и кто из великих людей был таким же.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--bg:#0f0e0d;--panel:#1b1917;--panel2:#16140f;--ink:#f0eae0;--mut:#9d948a;--acc:#d9b25a;--acc2:#8fb9d9;--line:#322d27;--good:#9fe0ad;--bad:#e8a6a0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:940px;margin:0 auto;padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.w>*{min-width:0}
+.ey{color:var(--acc);font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:.76rem;margin:0}
+h1{margin:4px 0 0;font:900 clamp(2rem,6.4vw,3.3rem)/1.08 Georgia,"Times New Roman",serif;text-wrap:balance}
+h1 small{display:block;margin-top:10px;font:600 clamp(.98rem,2.6vw,1.2rem)/1.45 system-ui,sans-serif;color:var(--mut)}
+h2{margin:0 0 10px;font:800 clamp(1.2rem,3.4vw,1.6rem)/1.2 system-ui,sans-serif;text-wrap:balance}
+h3{margin:0 0 4px;font:800 1.06rem/1.3 system-ui,sans-serif}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+.lead{font-size:clamp(1rem,2.6vw,1.15rem);color:#e5dccf;max-width:64ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.note{color:var(--mut);font-size:.93rem}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.tab{display:grid;gap:2px;text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);font:inherit;cursor:pointer;min-height:44px;text-decoration:none}
+.tab b{font-size:1.05rem}.tab span{color:var(--mut);font-size:.9rem}.tab i{font-style:normal;color:var(--good);font-size:.88rem;font-weight:700}
+.tab[aria-selected="true"]{border-color:var(--acc);background:#211d14}
+.cnt{color:var(--acc);font-weight:800;margin:0}
+.sit{font-size:1.12rem;font-weight:700;margin:0}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:1px solid var(--line);background:#0c0b0a;color:var(--ink);border-radius:12px;padding:12px 14px;font:600 1rem/1.4 system-ui,sans-serif;cursor:pointer;min-height:44px}
+.opts button:hover{border-color:var(--acc)}
+.bar{height:6px;border-radius:3px;background:#2a2620;overflow:hidden}.bar>span{display:block;height:100%;background:var(--acc);transition:width .2s}
+.go{border:0;border-radius:999px;padding:11px 20px;font:800 1rem system-ui,sans-serif;background:var(--acc);color:#1a1406;cursor:pointer;min-height:44px;justify-self:start;text-decoration:none;display:inline-flex}
+.go.o{background:transparent;color:var(--ink);border:2px solid #ffffff2e}
+.res{display:grid;gap:12px}
+.big{font:900 clamp(1.5rem,5vw,2.1rem)/1.15 Georgia,serif;margin:0}
+.lat{font:800 .72rem/1 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.pl{color:var(--good)}.mi{color:var(--bad)}
+.fix{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fix ul,.ppl ul{margin:6px 0 0;padding-left:20px;display:grid;gap:5px}
+.ppl{border-left:4px solid var(--acc2);padding:2px 0 2px 14px}
+.sc{display:grid;gap:6px}.sc div{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:8px;align-items:center}
+.sc .bar{height:12px;border-radius:6px}
+.port{display:flex;flex-wrap:wrap;gap:8px}
+.port span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700}
+.port span.e{color:var(--mut);font-weight:600}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details summary{cursor:pointer;font-weight:800;color:var(--acc)}
+.all{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.all>div{background:#0c0b0a;border:1px solid var(--line);border-radius:12px;padding:12px}
+[hidden]{display:none!important}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left;margin:6px 0 10px}.hrow>div{min-width:0;flex:1 1 0}.hrow h1{margin-top:0}.hrow p{margin-left:0!important;margin-right:0!important;text-align:left}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px)!important;height:auto!important;aspect-ratio:1;border-radius:22%!important;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover;display:block;margin:0!important;border:0!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="w">
+
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/nosce-te-ipsum.webp" alt="Значок STUDIO FACTURA · NOSCE TE IPSUM" width="320" height="320"><div>
+<p class="ey">Nosce te ipsum</p>
+<h1>Узнай себя<small>Сова ты или жаворонок? Холерик или флегматик? Интроверт или душа компании? И какой ты в ссоре? Короткие честные тесты — что это значит, как с этим жить, что можно подправить и кто из великих был таким же.</small></h1>
+<p class="lead">Здесь нет плохих ответов и «правильного» характера. Каждый склад — это и сила, и цена за неё. Знать свой — значит перестать воевать с собой и начать с собой договариваться. Ответы остаются только на твоём телефоне, никуда не отправляются.</p>
+</div></div>
+
+<div class="card">
+<h2>Твой портрет</h2>
+<div class="port" id="port"></div>
+<p class="note" style="margin-top:10px">Пройди тесты — и здесь сложится твой портрет из четырёх слов. Им можно поделиться с друзьями: а у них какой?</p>
+</div>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card" id="test" aria-live="polite"></section>
+
+<div class="card">
+<h2>Характер в картинках</h2>
+<style>.nrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0;min-width:0}.nrow figure{margin:0;display:grid;gap:4px;justify-items:center;min-width:0}.nrow img{height:clamp(170px,30vw,330px);width:auto;max-width:100%;object-fit:contain;border-radius:12px;cursor:zoom-in;display:block}.nrow figcaption{font-size:.86rem;opacity:.8;text-align:center;max-width:340px}.embl{display:block;width:170px;height:170px;margin:8px auto;border-radius:22px;cursor:zoom-in}</style><div class="nrow"><figure><img src="/nbn-zerkalo/img/uznaj-sebya/sova-polnoch.webp" alt="Сова за работой в полночь" loading="lazy"><figcaption>Сова: в полночь голова только включается</figcaption></figure><figure><img src="/nbn-zerkalo/img/uznaj-sebya/dom-utro-1.webp" alt="Дом утром: жаворонок уже на ногах, голубь завтракает, сова спит" loading="lazy"><figcaption>Один дом, одно утро: жаворонок, голубь и сова</figcaption></figure><figure><img src="/nbn-zerkalo/img/uznaj-sebya/dom-utro-2.webp" alt="Тот же дом утром, второй вид" loading="lazy"></figure><figure><img src="/nbn-zerkalo/img/uznaj-sebya/dom-utro-3.webp" alt="Дом утром — ещё один вид" loading="lazy"></figure><figure><img src="/nbn-zerkalo/img/uznaj-sebya/dom-noch.webp" alt="Тот же дом ночью: сова работает, жаворонок спит" loading="lazy"><figcaption>…и ночью: теперь не спит сова</figcaption></figure><figure><img src="/nbn-zerkalo/img/uznaj-sebya/temperamenty.webp" alt="Петух, сова, бегемот и заяц на мосту: ветер унёс шляпу" loading="lazy"><figcaption>Ветер унёс шляпу: четыре темперамента — четыре ответа</figcaption></figure><figure><img src="/nbn-zerkalo/img/uznaj-sebya/batarejki.webp" alt="Интроверт и экстраверт: батарейки заряжаются по-разному" loading="lazy"><figcaption>Интроверт заряжается в тишине, экстраверт — среди людей</figcaption></figure><figure><img src="/nbn-zerkalo/img/uznaj-sebya/ambivert-1.webp" alt="Амбиверт на качелях" loading="lazy"><figcaption>Амбиверт — посередине</figcaption></figure><figure><img src="/nbn-zerkalo/img/uznaj-sebya/ambivert-2.webp" alt="Амбиверт на качелях, второй вид" loading="lazy"></figure></div>
+</div>
+
+<div class="card">
+<h2>Характер — не приговор</h2>
+<p>Часть нашего склада дана от рождения: например, суточный ритм во многом записан в генах, а то, сколько людей нам «по силам», заметно уже в детстве. Но поведение — это навык. Сова может научиться вставать раньше, вспыльчивый — делать паузу, тихий — выступать на сцене. Не надо ломать себя целиком. Достаточно знать, где твоя сила, и подстраховать слабое место.</p>
+<p class="note">Тесты здесь — для знакомства с собой, а не медицинский или психологический диагноз. Если тебе тяжело долгое время — плохой сон, нет сил, тревога, — лучше поговорить с врачом.</p>
+</div>
+
+<div class="card">
+<h2>Рядом</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="go" href="/nbn-zerkalo/harakter/">Вселенная характера</a>
+<a class="go o" href="/nbn-zerkalo/conflicts/">Вселенная конфликтов</a>
+<a class="go o" href="/nbn-zerkalo/compitum/">Компас судьбы</a>
+</div>
+</div>
+<p class="note">Nosce te ipsum (лат.) — «познай самого себя». Эти слова, по преданию, были высечены над входом в храм Аполлона в Дельфах. English: know thyself · Lietuvių: pažink save · Українська: пізнай себе · Deutsch: erkenne dich selbst · Français: connais-toi toi-même · Italiano: conosci te stesso · Español: conócete a ti mismo.</p>
+</div>
+<p class="sf-ost" style="max-width:760px;margin:26px auto 8px;padding:12px 16px;text-align:center;border:1px solid #ffd27a66;border-radius:16px;background:#15131f;color:#f1efe9;font:600 15px/1.5 system-ui,sans-serif">Если совсем тяжело и не хочется жить — <a href="/nbn-zerkalo/ostansya/" style="color:#ffd27a;font-weight:800">останься: здесь телефоны, по которым ответят прямо сейчас →</a></p>
+
+
+<script>
+(function(){
+const T={
+chrono:{name:"🦉 Сова или жаворонок",sub:"Твой суточный ритм",
+ q:[["В свободный день без будильника ты просыпаешься…",[["До 7 утра, само собой","a"],["Около 8–9","b"],["Ближе к обеду, и это счастье","c"]]],
+  ["Когда у тебя лучше всего работает голова?",[["Утром, до обеда","a"],["Днём","b"],["Вечером и ночью","c"]]],
+  ["Первые полчаса после подъёма ты…",[["Бодрый и сразу в деле","a"],["Нормально, после чашки кофе","b"],["Как зомби, не трогайте меня","c"]]],
+  ["Если бы никто не мешал, ты бы ложился спать…",[["В 21–22","a"],["В 23–24","b"],["После часа ночи","c"]]],
+  ["Важный разговор или экзамен ты бы выбрал…",[["В 9 утра","a"],["В 13 дня","b"],["В 18 вечера или позже","c"]]],
+  ["Завтрак сразу после подъёма?",[["Да, есть хочется сразу","a"],["Через час-другой","b"],["Утром кусок в горло не лезет","c"]]]],
+ r:{a:{n:"🐦 Жаворонок",l:"Ранний хронотип",d:"Твой организм просыпается рано и рано устаёт. Утром ты на пике, вечером батарейка садится. Таких людей примерно четверть.",p:"Ты успеваешь главное, пока другие спят. Утром у тебя ясная голова и много сил.",m:"Вечерние встречи и праздники даются тяжело, а поздние решения выходят хуже.",f:["Самое важное делай до обеда — это твоё золотое время.","Не назначай серьёзных разговоров на вечер.","Если устал днём — короткий сон на 15–20 минут, не больше.","Если нужно сдвинуть ритм позже — больше света вечером и ужин чуть позже."],ppl:["Бенджамин Франклин — автор поговорки «рано ложиться и рано вставать».","Эрнест Хемингуэй рассказывал, что пишет с первыми лучами солнца, пока никто не мешает.","Тим Кук, глава Apple, по его словам, встаёт около четырёх утра."]},
+  b:{n:"🕊 Голубь",l:"Средний хронотип",d:"Ты посередине: не жаворонок и не сова. Так устроена примерно половина людей. Ты легко подстраиваешься под обычный рабочий день.",p:"Гибкость: и утром, и вечером ты в порядке, обычный график тебе подходит.",m:"Без режима легко «съехать» в сову — особенно с телефоном до ночи.",f:["Держи одинаковое время подъёма, даже в выходные.","Пик сил у тебя обычно в середине дня — туда и ставь главное.","Убирай экраны за час до сна, чтобы не сдвинуться в ночь."],ppl:["Таких людей больше всего — большинство великих жили по обычному дню: работа днём, отдых вечером."]},
+  c:{n:"🦉 Сова",l:"Поздний хронотип",d:"Твой организм просыпается поздно, а лучшие силы приходят вечером и ночью. Это не лень: суточный ритм во многом записан в генах. Сов примерно четверть, а подростки почти все временно становятся совами.",p:"Вечером и ночью ты собран и полон идей, когда остальные уже устали.",m:"Мир живёт по жаворонкам: ранние подъёмы, школа и работа с утра — и хроническая усталость.",f:["Сдвигай подъём постепенно: по 15 минут раз в несколько дней, не сразу на два часа.","Утром — яркий свет: открой шторы, выйди на улицу в первые полчаса.","Вечером — приглушённый свет, без экранов за час до сна, ужин пораньше, кофе не после обеда.","Вставай в одно время и в выходные — иначе каждый понедельник как перелёт.","А если можно — ставь творческую работу на вечер. Это твоё время."],ppl:["Уинстон Черчилль работал далеко за полночь, а днём обязательно спал.","Марсель Пруст писал свой роман ночами.","Франц Кафка писал по ночам, после дневной службы.","Барак Обама сам называл себя совой: работал допоздна, когда в доме все спали."]}}},
+temper:{name:"🔥 Темперамент",sub:"Холерик, сангвиник, флегматик, меланхолик",
+ q:[["В новой компании ты…",[["Быстро знакомлюсь со всеми","E"],["Сначала присматриваюсь","I"]]],
+  ["Когда что-то идёт не так, ты…",[["Сильно переживаю, долго не отпускает","N"],["Расстраиваюсь, но быстро беру себя в руки","S"]]],
+  ["Твой темп жизни…",[["Быстрый: всё и сразу","E"],["Неторопливый, размеренный","I"]]],
+  ["Резкое слово в твой адрес…",[["Задевает надолго или вызывает взрыв","N"],["Пропускаю мимо, не стоит того","S"]]],
+  ["Решения ты принимаешь…",[["Быстро, по ходу","E"],["Обдумав, не торопясь","I"]]],
+  ["Настроение у тебя…",[["Часто меняется","N"],["Ровное почти всегда","S"]]],
+  ["После долгого шумного дня ты…",[["Хочу ещё — встретиться, поговорить","E"],["Хочу тишины","I"]]],
+  ["Перед важным событием ты…",[["Сильно волнуюсь, не сплю","N"],["Спокоен: будет как будет","S"]]]],
+ r:{chol:{n:"🔥 Холерик",l:"Cholericus — быстрый и горячий",d:"Быстрый, энергичный, решительный. Загораешься первым и первым идёшь вперёд. Чувства сильные и яркие — и радость, и гнев.",p:"Берёшься и делаешь, пока другие обсуждают. Умеешь зажечь людей и вести за собой.",m:"Вспыхиваешь, рубишь сплеча, потом жалеешь. Бросаешь дело, если оно идёт медленно.",f:["Правило десяти секунд: прежде чем ответить в гневе — вдох и счёт до десяти.","Важные письма и сообщения — отправляй утром, не сгоряча.","Сбрасывай пар через тело: спорт, быстрая ходьба.","Дели большое дело на короткие этапы — так интерес не гаснет."]},
+  sang:{n:"☀️ Сангвиник",l:"Sanguineus — лёгкий и живой",d:"Общительный, весёлый, лёгкий на подъём. Легко сходишься с людьми и легко переносишь неудачи.",p:"С тобой всем хорошо. Ты собираешь людей вокруг дела и быстро находишь выход.",m:"Быстро остываешь, бросаешь начатое, берёшься за много дел сразу и не всё доводишь.",f:["Записывай обещания — и проверяй, что выполнил.","Не больше трёх дел одновременно.","Доводи до конца хотя бы одно начатое, прежде чем взять новое.","Иногда слушай дольше, чем говоришь."]},
+  phleg:{n:"🌊 Флегматик",l:"Phlegmaticus — спокойный и надёжный",d:"Спокойный, ровный, неторопливый. Тебя трудно вывести из себя. Чувства есть, но глубоко внутри.",p:"Доводишь до конца и держишь удар, когда все паникуют. На тебя можно положиться.",m:"Долго раскачиваешься, не любишь перемен. Другие могут принять спокойствие за равнодушие.",f:["Ставь себе сроки заранее — и маленькие шаги на сегодня.","Говори вслух, что чувствуешь: близким важно это слышать.","Раз в месяц пробуй что-то новое — маленькое, но новое.","Не откладывай решение «на потом», если от него зависят другие."]},
+  mel:{n:"🌙 Меланхолик",l:"Melancholicus — глубокий и чуткий",d:"Тонкий, чувствительный, всё принимаешь близко к сердцу. Замечаешь то, чего не видят другие.",p:"Глубина, внимание к деталям, чуткость к людям. Часто — художник, музыкант, мастер.",m:"Накручиваешь себя, тяжело переносишь резкость и неудачи, долго сомневаешься.",f:["Записывай тревожные мысли на бумагу — на бумаге они меньше.","Хвали себя за маленькие победы каждый день.","Береги силы: тишина и отдых — не каприз, а заправка.","Окружай себя спокойными, добрыми людьми."]}},
+ ppl:{chol:["В учебниках психологии классический пример холерика — Александр Пушкин: вспыльчивый, порывистый, страстный."],sang:["Классическим сангвиником в учебниках называют Александра Герцена — живого, общительного, лёгкого на подъём."],phleg:["Пример флегматика из учебников — баснописец Иван Крылов, известный своей невозмутимостью.","Часто называют и полководца Михаила Кутузова — спокойного и выжидающего."],mel:["Пример меланхолика в учебниках — Николай Гоголь: тонкий, ранимый, склонный к сомнениям.","Часто называют и композитора Петра Чайковского."]}},
+intro:{name:"🔋 Интроверт или экстраверт",sub:"Откуда ты берёшь силы",
+ q:[["После большого праздника с хорошими людьми тебе хочется…",[["Тишины и одиночества","a"],["Смотря какой был день","b"],["Продолжения!","c"]]],
+  ["Как ты думаешь над важной задачей?",[["Один, в тишине","a"],["И так, и так","b"],["Обсуждаю вслух с людьми","c"]]],
+  ["Целый день один дома — это…",[["Отдых","a"],["Нормально, но к вечеру захочется людей","b"],["Наказание","c"]]],
+  ["Звонит телефон с незнакомого номера…",[["Лучше бы написали","a"],["Отвечу, не проблема","b"],["Отвечаю с интересом","c"]]],
+  ["На встрече ты обычно…",[["Больше слушаю","a"],["Говорю, когда есть что сказать","b"],["Говорю много и с удовольствием","c"]]],
+  ["Друзей у тебя…",[["Несколько, зато близких","a"],["И близкие, и много знакомых","b"],["Очень много","c"]]],
+  ["Новая работа в большом открытом зале с людьми…",[["Тяжело, нужен свой угол","a"],["Привыкну","b"],["Отлично, люблю, когда вокруг движение","c"]]]],
+ r:{a:{n:"🔋 Интроверт",l:"Силы — в тишине",d:"Интроверт — не стеснительный и не нелюдимый. Разница в том, откуда силы: тебе общение их тратит, а тишина возвращает. Ты можешь быть прекрасным собеседником, но потом нужен отдых.",p:"Глубина, сосредоточенность, умение слушать. Ты думаешь, прежде чем сказать, и дружишь надолго.",m:"Шумные компании и открытые офисы выматывают. Тебя могут считать холодным, хотя это не так.",f:["Планируй тишину после больших встреч, как планируют обед.","Предупреждай близких: «мне нужен час побыть одному» — это не обида.","Готовься к выступлениям заранее — подготовка снимает половину волнения.","Тренируй разговоры понемногу: один новый человек в неделю."],ppl:["Билл Гейтс сам называл себя интровертом.","Стив Возняк, сооснователь Apple, писал, что лучше всего работал один.","Джоан Роулинг, автор «Гарри Поттера», рассказывала о себе как об интроверте.","Альберт Эйнштейн писал о себе: «я — лошадь для одиночной упряжки»."]},
+  b:{n:"⚖️ Амбиверт",l:"Посередине — и это норма",d:"Ты и то, и другое: можешь зажечь компанию, а можешь с удовольствием побыть один. Таких людей больше всего. Чистых интровертов и экстравертов почти не бывает.",p:"Гибкость: ты умеешь и говорить, и слушать, подстраиваешься под людей.",m:"Иногда сам не понимаешь, чего хочешь сейчас — людей или тишины — и перегружаешь себя.",f:["Прислушивайся к батарейке: устал — уйди в тишину, заскучал — позови друзей.","Чередуй: день с людьми, вечер для себя.","Используй свою силу в переговорах: ты умеешь и убедить, и услышать."],ppl:["Исследования продаж показывают: лучшие продавцы чаще всего — амбиверты. Они умеют и говорить, и слушать."]},
+  c:{n:"☀️ Экстраверт",l:"Силы — в людях",d:"Люди тебя заряжают. После шумного вечера ты бодр, а долгое одиночество тебя гасит. Ты думаешь вслух и любишь движение вокруг.",p:"Легко знакомишься, вдохновляешь, собираешь команду. С тобой не скучно.",m:"Можешь говорить больше, чем слушать, и браться за всё сразу. Одиночество даётся тяжело.",f:["Учись паузе: дай другому договорить, прежде чем ответить.","Одиночную работу дели на короткие отрезки с перерывами на общение.","Иногда спрашивай тихих — у них часто лучшие идеи.","Не путай шум с делом: проверяй, что начатое доводится до конца."],ppl:["Мухаммед Али — боксёр, который превращал каждую встречу с публикой в шоу.","Опра Уинфри, ведущая, которая годами разговаривала с миллионами зрителей."]}}},
+konf:{name:"⚔️ Какой ты в ссоре",sub:"Боец, миротворец, дипломат…",link:"/nbn-zerkalo/conflicts/#uznaj"}
+};
+const KEYS=Object.keys(T),$=x=>document.getElementById(x);
+function ld(k){try{return localStorage.getItem("nosce_"+k)}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem("nosce_"+k,v)}catch(e){}}
+const KN={t:"🦁 Боец",c:"🤝 Миротворец",k:"⚖️ Дипломат",i:"🐢 Черепаха",u:"🕊 Добряк"};
+function label(k){const v=ld(k);if(!v)return null;if(k==="konf")return KN[v]||null;const r=T[k].r[v];return r?r.n:null}
+function port(){const p=$("port");p.innerHTML="";KEYS.forEach(k=>{const l=label(k),s=document.createElement("span");if(l)s.textContent=l;else{s.className="e";s.textContent=T[k].name.split(" ")[0]+" ещё не пройден"}p.appendChild(s)})}
+let cur="chrono",i=0,sc={};
+function tabs(){const t=$("tabs");t.innerHTML="";KEYS.forEach(k=>{const a=document.createElement(T[k].link?"a":"button");a.className="tab";a.setAttribute("role","tab");a.setAttribute("aria-selected",k===cur?"true":"false");if(T[k].link)a.href=T[k].link;else{a.type="button";a.onclick=()=>{cur=k;start()}}const l=label(k);a.innerHTML="<b>"+T[k].name+"</b><span>"+T[k].sub+"</span>"+(l?"<i>✓ "+l+"</i>":"");t.appendChild(a)})}
+function start(){i=0;sc={};tabs();show()}
+function show(){const t=T[cur],box=$("test");
+ if(i>=t.q.length)return res();
+ box.innerHTML='<div style="display:grid;gap:12px"><h2 style="margin:0">'+t.name+'</h2><div class="bar"><span style="width:'+(i/t.q.length*100)+'%"></span></div><p class="cnt">Вопрос '+(i+1)+' из '+t.q.length+'</p><p class="sit"></p><div class="opts"></div></div>';
+ box.querySelector(".sit").textContent=t.q[i][0];
+ const o=box.querySelector(".opts");t.q[i][1].forEach(a=>{const b=document.createElement("button");b.type="button";b.textContent=a[0];b.onclick=()=>{sc[a[1]]=(sc[a[1]]||0)+1;i++;show()};o.appendChild(b)});
+}
+function li(a){return"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>"}
+function card(r,ppl){return'<div class="res"><span class="lat">'+r.l+'</span><p class="big">'+r.n+'</p><p>'+r.d+'</p><p class="pl">✅ '+r.p+'</p><p class="mi">⚠️ '+r.m+'</p><div class="fix"><h3>💡 Как с этим жить и что подправить</h3>'+li(r.f)+'</div><div class="ppl"><h3>⭐ Кто из известных людей был таким</h3>'+li(ppl)+'</div></div>'}
+function res(){const t=T[cur];let key,extra="";
+ if(cur==="temper"){const E=(sc.E||0)>=(sc.I||0),S=(sc.S||0)>=(sc.N||0);key=E?(S?"sang":"chol"):(S?"phleg":"mel");
+  extra='<p class="note">Как считали: живость (экстраверсия) '+(sc.E||0)+' из 4, спокойствие '+(sc.S||0)+' из 4. Так темпераменты раскладывал психолог Ганс Айзенк: сангвиник — живой и спокойный, холерик — живой и горячий, флегматик — неторопливый и спокойный, меланхолик — неторопливый и чуткий. Чистых типов не бывает, в каждом есть понемногу от всех.</p><p class="note">Примеры великих людей — это то, как их традиционно описывают в учебниках и биографиях: мнение, а не диагноз.</p>'}
+ else{const o=["a","b","c"].sort((x,y)=>(sc[y]||0)-(sc[x]||0));key=o[0];
+  extra='<div class="sc">'+["a","b","c"].map(k=>'<div><span>'+t.r[k].n+'</span><span class="bar"><span style="width:'+((sc[k]||0)/t.q.length*100)+'%"></span></span><b>'+(sc[k]||0)+'</b></div>').join("")+'</div>'}
+ sv(cur,key);const r=t.r[key],ppl=r.ppl||t.ppl[key];
+ const others=Object.keys(t.r).filter(k=>k!==key).map(k=>'<div><b>'+t.r[k].n+'</b><p class="note" style="margin:4px 0 0">'+t.r[k].d+'</p></div>').join("");
+ const nx=KEYS[KEYS.indexOf(cur)+1];
+ $("test").innerHTML=card(r,ppl)+extra+'<details style="margin-top:12px"><summary>Остальные типы</summary><div class="all">'+others+'</div></details><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button class="go o" type="button" id="again">Пройти ещё раз</button>'+(nx?(T[nx].link?'<a class="go" href="'+T[nx].link+'">Дальше: '+T[nx].name+'</a>':'<button class="go" type="button" id="next">Дальше: '+T[nx].name+'</button>'):'')+'</div><p class="note" style="margin-top:10px">А у твоих друзей какой? Поделись страницей — и сравните.</p>';
+ $("again").onclick=start;if($("next"))$("next").onclick=()=>{cur=nx;start();$("tabs").scrollIntoView({behavior:"smooth"})};
+ tabs();port();
+}
+port();start();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+</body>
+</html>

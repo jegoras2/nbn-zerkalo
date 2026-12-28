@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Облако песен</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/nbn-zerkalo/img/taksi/app-icon-512.png">
+<style>
+:root{--bg:#14161d;--panel:#1f2230;--ink:#f3efe4;--muted:#b8bcc8;--gold:#e8a33d;--line:#2e3242;--ok:#8fd694;--err:#ff8a7a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px 16px 80px;display:grid;gap:18px}
+h1{margin:6px 0 0;font-size:clamp(1.7rem,5vw,2.4rem);color:var(--gold)}
+h2{margin:0 0 8px;font-size:1.25rem;color:var(--gold)}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mut{color:var(--muted)}
+input{font:inherit;background:#0d0f15;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1d1606;font:800 16px system-ui;padding:11px 18px;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#drop{border:3px dashed var(--gold);border-radius:18px;padding:28px 16px;text-align:center;cursor:pointer}
+#drop.on{background:#e8a33d22}
+.bar{height:10px;background:#0d0f15;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.song{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}
+.song span{min-width:0;overflow-wrap:anywhere}
+.song button{border:0;background:transparent;color:var(--err);cursor:pointer;font:600 14px system-ui;white-space:nowrap}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<main class="w">
+<a href="/nbn-zerkalo/zhorik/">← Жорик</a>
+<h1>🎵 Облако песен Жорика</h1>
+<p class="mut" style="margin:0">Загрузите сюда с компьютера свои песни — из Suno или любые свои mp3. Жорик в телефоне сам заберёт их к себе и будет играть без интернета. Облако закрытое: песни видны только тому, у кого есть ваш код.</p>
+
+<section class="c" id="login">
+  <h2>🔑 Код облака</h2>
+  <p class="mut" style="margin:0 0 8px">Код есть в Жорике: Настройки → «☁ Моё облако песен». Там же кнопка «Отправить ссылку на компьютер» — откройте её здесь, и код подставится сам.</p>
+  <div class="row"><input id="code" autocomplete="off" placeholder="Код облака" style="flex:1;min-width:200px"><button class="btn" id="go" type="button">Войти</button></div>
+  <p id="lerr" style="color:var(--err);margin:8px 0 0"></p>
+</section>
+
+<section class="c" id="up" hidden>
+  <h2>⬆ Загрузить песни</h2>
+  <div id="drop">📂 Перетащите сюда файлы или целую папку с песнями<br><span class="mut">или нажмите, чтобы выбрать</span></div>
+  <input type="file" id="files" multiple accept="audio/*,.mp3,.m4a,.wav,.flac" hidden>
+  <input type="file" id="folder" webkitdirectory hidden>
+  <div class="row" style="margin-top:10px"><button class="btn l" type="button" id="pickFolder">📁 Выбрать папку</button><span class="mut">Названия файлов не меняйте — по ним Жорик узнаёт песни. Хотите полки — начните имя с названия полки и точки: «Лирика · Песня.mp3».</span></div>
+  <h2 style="margin-top:18px">🎼 Песня из Suno по ссылке</h2>
+  <p class="mut" style="margin:0 0 8px">В Suno нажми «Поделиться», скопируй ссылку (suno.com/song/…) и вставь сюда. Скачивать на компьютер не нужно.</p>
+  <div class="row"><input id="sunoUrl" autocomplete="off" placeholder="https://suno.com/song/…" style="flex:1;min-width:200px"><button class="btn" id="sunoGo" type="button">📲 В Жорик</button></div>
+  <p id="sunoMsg" class="mut" style="margin:6px 0 0"></p>
+  <div id="prog" hidden style="margin-top:12px"><div class="bar"><i id="pbar"></i></div><p id="ptxt" class="mut" style="margin:6px 0 0"></p></div>
+</section>
+
+<section class="c" id="lst" hidden>
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">☁ В облаке: <span id="cnt">0</span></h2><span id="use" class="mut"></span><button class="btn l" type="button" id="out">Выйти</button></div>
+  <div id="songs" style="margin-top:8px"></div>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i);let K="",have=new Map();
+try{K=localStorage.getItem("sf-oblako-key")||""}catch{}
+const H=()=>({"x-sf-family":encodeURIComponent(K),"x-sf-cloud":encodeURIComponent(K)});
+const mb=n=>(n/1048576).toFixed(1)+" МБ";
+async function load(){const r=await fetch("/api/pesni-oblako",{headers:H()});const j=await r.json().catch(()=>({}));if(!r.ok){$("lerr").textContent=j.text||"Не получилось войти";$("login").hidden=false;$("up").hidden=$("lst").hidden=true;return false}
+ have=new Map((j.songs||[]).map(s=>[s.name,s.size]));$("cnt").textContent=have.size;$("use").textContent=j.max?`занято ${mb(j.used||0)} из ${Math.round(j.max/1048576)} МБ`:"";
+ // полки: имя вида «Лирика · Песня.mp3» — песни собираются по полкам, остальные идут в «Разное»
+ const byShelf=new Map();
+ (j.songs||[]).forEach(s=>{const m=s.name.match(/^([^·]{1,40})\s·\s(.+)$/);const sh=m?m[1].trim():"Разное";if(!byShelf.has(sh))byShelf.set(sh,[]);byShelf.get(sh).push({...s,show:m?m[2]:s.name})});
+ const shelves=[...byShelf.keys()].sort((a,b)=>a==="Разное"?1:b==="Разное"?-1:a.localeCompare(b));
+ $("songs").innerHTML=shelves.map(sh=>`<h3 style="margin:14px 0 6px;font-size:16px">📂 ${sh.replace(/[<>&]/g,"")} <span class="mut">· ${byShelf.get(sh).length}</span></h3>`+byShelf.get(sh).map(s=>`<div class="song"><span>🎵 ${s.show.replace(/[<>&]/g,"")} <span class="mut">· ${mb(s.size)}</span></span><button type="button" data-n="${encodeURIComponent(s.name)}">Удалить</button></div>`).join("")).join("")||'<p class="mut">Пока пусто. Загрузите первые песни ⬆</p>';
+ $("songs").querySelectorAll("button").forEach(b=>b.onclick=async()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent="Точно?";setTimeout(()=>{delete b.dataset.s;b.textContent="Удалить"},3000);return}await fetch("/api/pesni-oblako?name="+b.dataset.n,{method:"DELETE",headers:H()});load()});
+ $("login").hidden=true;$("up").hidden=$("lst").hidden=false;return true}
+$("go").onclick=async()=>{K=$("code").value.trim();if(!K)return;if(await load()){try{localStorage.setItem("sf-oblako-key",K)}catch{}}};
+$("out").onclick=()=>{try{localStorage.removeItem("sf-oblako-key")}catch{};location.reload()};
+const ok=f=>/\.(mp3|m4a|wav|flac|ogg|opus|aac)$/i.test(f.name);
+async function send(list){list=[...list].filter(ok);if(!list.length){alertMsg("Звуковых файлов не нашлось (mp3, m4a, wav, flac…).");return}
+ const todo=list.filter(f=>have.get(f.name)!==f.size);const skip=list.length-todo.length;$("prog").hidden=false;let done=0,fail=0;
+ for(const f of todo){$("ptxt").textContent=`Загружаю ${done+1} из ${todo.length}: ${f.name}`+(skip?` · уже в облаке: ${skip}`:"");
+  try{const r=await fetch("/api/pesni-oblako?name="+encodeURIComponent(f.name),{method:"PUT",headers:{...H(),"content-type":f.type||"audio/mpeg"},body:f});if(!r.ok){fail++;const j=await r.json().catch(()=>({}));if(r.status==507||r.status==429){$("ptxt").textContent="⚠ "+(j.text||"Облако заполнено");load();return}}}catch{fail++}
+  done++;$("pbar").style.width=(done*100/todo.length)+"%"}
+ $("ptxt").textContent=`✓ Готово: загружено ${done-fail}`+(skip?`, уже были: ${skip}`:"")+(fail?`, не получилось: ${fail} — попробуйте ещё раз`:"")+". Телефон заберёт их сам.";load()}
+function alertMsg(t){$("prog").hidden=false;$("ptxt").textContent=t}
+$("sunoGo").onclick=async()=>{const u=$("sunoUrl").value.trim(),m=$("sunoMsg");if(!u)return;m.textContent="Забираю песню…";
+ try{const r=await fetch("/api/pesni-oblako?act=import",{method:"POST",headers:{...H(),"content-type":"application/json"},body:JSON.stringify({url:u})}),j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){m.textContent="✓ «"+j.name+"» в облаке: Жорик заберёт сам";$("sunoUrl").value="";load()}else m.textContent="⚠ "+(j.text||"не получилось")}catch{m.textContent="⚠ нет связи"}};
+$("drop").onclick=()=>$("files").click();$("pickFolder").onclick=()=>$("folder").click();
+$("files").onchange=e=>send(e.target.files);$("folder").onchange=e=>send(e.target.files);
+$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("on")};$("drop").ondragleave=()=>$("drop").classList.remove("on");
+async function walk(entry,out){if(entry.isFile)await new Promise(r=>entry.file(f=>{out.push(f);r()},r));else if(entry.isDirectory){const rd=entry.createReader();let batch;do{batch=await new Promise(r=>rd.readEntries(r,()=>r([])));for(const e of batch)await walk(e,out)}while(batch.length)}}
+$("drop").ondrop=async e=>{e.preventDefault();$("drop").classList.remove("on");const out=[];const items=[...(e.dataTransfer.items||[])];if(items.length&&items[0].webkitGetAsEntry){for(const it of items){const en=it.webkitGetAsEntry();if(en)await walk(en,out)}}else out.push(...e.dataTransfer.files);send(out)};
+try{const m=location.hash.match(/k=([^&]+)/);if(m){K=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname);try{localStorage.setItem("sf-oblako-key",K)}catch{}}}catch{}
+if(K){$("code").value=K;load()}
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-ai-note.js?v=2" defer></script></body>
+</html>

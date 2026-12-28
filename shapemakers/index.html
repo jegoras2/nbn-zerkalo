@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="lt">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShapeMakers — Max &amp; Sophie</title>
+<meta name="description" content="ShapeMakers — dizaino studija: Max ir Sophie. Logotipai, spauda, brošiūros, vizualinis stilius.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4f2ee;--ink:#141414;--muted:#6b6660;--line:#d9d4cc;--panel:#ffffff;--acc:#141414;--f-d:"Big Shoulders Display",Impact,sans-serif;--f-b:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111110;--ink:#f1eee8;--muted:#a39d94;--line:#2c2a27;--panel:#1a1918;--acc:#f1eee8}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-b)}
+.w{max-width:1040px;margin:0 auto;padding:16px 16px 90px;display:grid;gap:56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+.lang{display:flex;gap:4px}.lang button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 11px;font:700 13px var(--f-b);cursor:pointer}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero{display:grid;justify-items:center;gap:18px;text-align:center;padding-top:30px}
+.hero svg{width:min(340px,80vw);height:auto;color:var(--ink)}
+.hero h1{margin:0;font:800 clamp(2.4rem,8vw,4.6rem)/1 var(--f-d);letter-spacing:.04em}
+.hero p{margin:0;color:var(--muted);max-width:56ch;font-size:1.1rem}
+h2{margin:0 0 14px;font:800 clamp(1.8rem,5vw,2.6rem)/1 var(--f-d);letter-spacing:.04em;text-transform:uppercase}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card b{display:block;font:800 1.6rem var(--f-d);letter-spacing:.04em;margin-bottom:4px}
+.card span{color:var(--muted)}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.work{border:1px dashed var(--line);border-radius:18px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:var(--muted);padding:18px;background:var(--panel)}
+.work.real{border-style:solid;place-items:end start;text-align:left;background:linear-gradient(160deg,var(--panel),var(--bg))}
+.work.real b{color:var(--ink);font:800 1.4rem var(--f-d);letter-spacing:.03em;display:block}
+.svc{display:flex;flex-wrap:wrap;gap:10px}.svc span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;background:var(--panel)}
+.contact{display:grid;gap:8px;font-size:1.1rem}.contact a{color:var(--ink);font-weight:800}
+.note{color:var(--muted);font-size:.92rem;margin:0}
+footer{color:var(--muted);font-size:.9rem;text-align:center}
+footer a{color:var(--muted)}
+
+/* живой логотип: перо рисует кривую, появляются точки и ручки, выезжают слова; по кривой бежит искорка */
+.sm-play .sm-c{stroke-dasharray:1;stroke-dashoffset:1;animation:smDraw 1.3s cubic-bezier(.6,0,.3,1) .2s forwards}
+.sm-play .sm-h{transform-box:fill-box;transform-origin:center;transform:scaleX(0);animation:smGrow .6s ease-out 1.1s forwards}
+.sm-play .sm-p{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:smPop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.sm-play .sm-p1{animation-delay:.15s}.sm-play .sm-p2{animation-delay:1.45s}.sm-play .sm-p3{animation-delay:1.5s}
+.sm-play .sm-t{opacity:0;animation:smIn .7s ease-out forwards}
+.sm-play .sm-t1{transform:translateX(-24px);animation-delay:1.8s}.sm-play .sm-t2{transform:translateX(24px);animation-delay:2s}
+.sm-spark{opacity:0;animation:smSpark 3.2s linear 2.6s infinite}
+@keyframes smDraw{to{stroke-dashoffset:0}}@keyframes smGrow{to{transform:scaleX(1)}}@keyframes smPop{to{transform:scale(1)}}
+@keyframes smIn{to{opacity:1;transform:none}}@keyframes smSpark{0%{opacity:0}10%,85%{opacity:.85}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sm-play *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.sm-spark{display:none}}
+</style>
+</head>
+<body>
+<main class="w">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><div class="lang" role="group" aria-label="Kalba"><button type="button" data-l="lt" aria-pressed="true">LT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div></nav>
+
+<header class="hero">
+<svg viewBox="0 0 300 360" role="img" aria-label="ShapeMakers logo" id="smlogo" class="sm-play" style="cursor:pointer">
+  <path class="sm-c" pathLength="1" d="M40 30 C40 140 120 185 150 185 C180 185 260 230 260 330" fill="none" stroke="currentColor" stroke-width="4"/>
+  <line class="sm-h" x1="40" y1="185" x2="260" y2="185" stroke="currentColor" stroke-width="4"/>
+  <rect class="sm-p sm-p3" x="32" y="177" width="16" height="16" fill="var(--bg)" stroke="currentColor" stroke-width="4"/>
+  <rect class="sm-p sm-p3" x="252" y="177" width="16" height="16" fill="var(--bg)" stroke="currentColor" stroke-width="4"/>
+  <circle class="sm-p sm-p1" cx="40" cy="24" r="9" fill="var(--bg)" stroke="currentColor" stroke-width="4"/>
+  <circle class="sm-p sm-p2" cx="260" cy="336" r="9" fill="var(--bg)" stroke="currentColor" stroke-width="4"/>
+  <text class="sm-t sm-t1" x="80" y="140" textLength="180" lengthAdjust="spacingAndGlyphs" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="800" font-size="62" letter-spacing="3" fill="currentColor">SHAPE</text>
+  <text class="sm-t sm-t2" x="62" y="268" textLength="186" lengthAdjust="spacingAndGlyphs" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="800" font-size="62" letter-spacing="3" fill="currentColor">MAKERS</text>
+  <circle class="sm-spark" r="5" fill="currentColor"><animateMotion dur="3.2s" begin="2.6s" repeatCount="indefinite" path="M40 30 C40 140 120 185 150 185 C180 185 260 230 260 330"/></circle>
+</svg>
+<h1 data-t="h1"></h1>
+<p data-t="lead"></p>
+</header>
+
+<section><h2 data-t="lzh"></h2><video src="/nbn-zerkalo/media/shapemakers/logo-zhivoy.mp4?v=2" poster="/nbn-zerkalo/img/shapemakers/logo-zhivoy.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="ShapeMakers logo animation" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:18px;background:#000"></video></section>
+
+<section><h2 data-t="who"></h2>
+<div class="duo">
+  <div class="card"><b><a href="https://mbolotin.myportfolio.com/" target="_blank" rel="noopener" style="color:inherit">Max</a></b><span data-t="max"></span></div>
+  <div class="card"><b>Sophie</b><span data-t="sophie"></span></div>
+</div></section>
+
+<section><h2 data-t="workh"></h2>
+<div class="works">
+  <div class="work real" style="aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">🪨</span><b>Vilniaus paminklai</b><span data-t="w1"></span></div></div>
+  <a class="work real" href="https://mbolotin.myportfolio.com/anime-edits" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">🎬</span><b>Motion design and editing</b><span>2026 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/personal2" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">⚽</span><b>Sports video Ads</b><span>2026 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/personal" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">🖥</span><b>Web Ads</b><span>2026 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/nmf-home-brandbook" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">📘</span><b>NMF HOME brandbook</b><span>2025 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/adrena-business-offer" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">🎮</span><b>ADRENA — interactive gaming zones</b><span>2025 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/iqos-unofficial-concept-work" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">💡</span><b>IQOS — unofficial concept</b><span>2025 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/baitukas" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">🧩</span><b>Baitukas</b><span>2024 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/vazgaikiemis-world-cup-2024" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">🏆</span><b>Vazgaikiemis World Cup 2024</b><span>2024 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/fujidream" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">📚</span><b>FujiDream — manga</b><span>2024 ↗</span></div></a><a class="work real" href="https://mbolotin.myportfolio.com/wolves-vs-hapoel-poster" target="_blank" rel="noopener" style="text-decoration:none;aspect-ratio:auto;min-height:130px"><div><span style="font-size:1.8rem">🏀</span><b>Wolves vs Hapoel poster</b><span>2024 ↗</span></div></a>
+</div>
+<p style="margin:14px 0 0"><a href="https://mbolotin.myportfolio.com/" target="_blank" rel="noopener" style="display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:800;color:var(--ink);text-decoration:none" data-t="pf"></a></p></section>
+
+<section><h2 data-t="peth"></h2><p class="note" style="margin:0 0 14px;font-size:1rem" data-t="pet"></p>
+<div class="duo">
+  <figure class="card" style="margin:0;padding:0;overflow:hidden"><div style="display:grid;grid-template-rows:1fr 1fr;gap:2px"><img src="/nbn-zerkalo/img/shapemakers/meile.webp" alt="Meilė" style="width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%;display:block" loading="lazy"><img src="/nbn-zerkalo/img/shapemakers/meile-2.webp" alt="Meilė" style="width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%;display:block" loading="lazy"></div><figcaption style="padding:14px 18px"><b>Meilė</b><span data-t="meile"></span></figcaption></figure>
+  <figure class="card" style="margin:0;padding:0;overflow:hidden"><img src="/nbn-zerkalo/img/shapemakers/lilia.webp" alt="Lilia" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 60%;display:block" loading="lazy" onerror="this.outerHTML='<div class=&quot;work&quot; style=&quot;border:0;border-radius:0&quot;>📷</div>'"><figcaption style="padding:14px 18px"><b>Lilia</b><span data-t="lilia"></span></figcaption></figure>
+</div></section>
+
+<section><h2 data-t="zmh"></h2><div class="duo"><img src="/nbn-zerkalo/img/shapemakers/zmeyka.webp" alt="Gyvatėlė" loading="lazy" style="width:100%;border-radius:18px;display:block;max-height:480px;object-fit:cover"><div class="card" style="display:grid;align-content:center;gap:10px"><img src="/nbn-zerkalo/img/shapemakers/zmeyka-korona.webp" alt="Змейка в короне — хозяйка Каменной скалы" loading="lazy" style="width:150px;justify-self:center;display:block;filter:drop-shadow(0 8px 18px #0008)"><span data-t="zmp" style="color:var(--ink)"></span><b data-t="zma" style="font-size:1.1rem"></b></div></div></section>
+
+<section><h2 data-t="svch"></h2>
+<div class="svc" id="svc"></div></section>
+
+<section class="contact"><h2 data-t="ch"></h2>
+<span>☎ <a href="tel:+37067026383">+370 670 26383</a></span>
+<span>✉ <a href="mailto:max@studiofactura.com">max@studiofactura.com</a></span>
+<p class="note" data-t="cnote"></p>
+</section>
+
+<footer><span data-t="foot"></span> <a href="/nbn-zerkalo/">Studio Factura</a></footer>
+</main>
+<script>
+const T={
+lt:{lzh:"✒️ Logotipas atgyja",pf:"Visas Makso portfolio ↗",zmh:"🐍 Gyvatėlė — nuo ko viskas prasidėjo",zmp:"Prie mūsų namų, visai šalia miško, pamatėme mažą gyvatėlę. Maksas norėjo paimti ją į rankas, bet aš jį sustabdžiau: tai buvo angis — nuodinga nuo pat gimimo. Jos nežudėme: atsargiai uždengėme dėžute su skylutėmis ir paleidome į mišką, o kaimynus perspėjome. O paskui į mūsų gyvenimą atėjo tiek sėkmės ir gerumo — ir Studio Factura idėja. Nuo šios mažos gyvatėlės viskas ir prasidėjo: ji tapo Gyvatėle su karūna — Akmeninės uolos šeimininke. Pamatėte gyvatę — nelieskite, pasitraukite ir pakvieskite suaugusįjį; įkandus skambinkite 112.",zma:"— Žora",peth:"Mylime gyvūnus",pet:"Mūsų studijoje dirba ne tik žmonės — kūrybai įkvėpimo suteikia ir mūsų augintiniai.",meile:"Šuniukas. Jos vardas reiškia „meilė“ — ir tai tiesa.",lilia:"Kanados sfinksė — švelni ir smalsi.",h1:"ShapeMakers",lead:"Dizaino studija. Mes suteikiame idėjoms formą — nuo logotipo iki spaudos.",who:"Mes",max:"Dizaineris. Vaizdai, vaizdo įrašai, vizualinis stilius.",sophie:"Dizainerė. Apie save papasakos pati.",workh:"Darbai",w1:"Brošiūros dizainas",wsoon:"Čia netrukus — naujas darbas",svch:"Ką darome",svc:["Logotipai","Vizualinis stilius","Brošiūros ir spauda","Pakuotės","Vaizdai ir vaizdo įrašai","Svetainių dizainas"],ch:"Kontaktai",cnote:"Svetainė kuriama iš naujo Studio Factura Visatoje.",foot:"ShapeMakers — Studio Factura Visatos dalis ·"},
+en:{lzh:"✒️ The logo comes alive",pf:"Max’s full portfolio ↗",zmh:"🐍 The little snake — where it all began",zmp:"Near our house, right by the forest, we saw a little snake. Max wanted to pick it up, but I stopped him: it turned out to be an adder — venomous from birth. We didn’t kill it: we gently covered it with a box with air holes and released it into the forest, and warned the neighbours. And then so much luck and kindness came into our lives — and the idea of Studio Factura. It all began with this little snake: she became Zmeyka with a crown, the Mistress of the Stone Rock. If you see a snake, don’t touch it — step away and call an adult; if bitten, call 112.",zma:"— Zhora",peth:"We love animals",pet:"Our studio is not only people — our pets give us inspiration too.",meile:"Our little dog. Her name means “love” in Lithuanian — and it is true.",lilia:"A Canadian Sphynx — gentle and curious.",h1:"ShapeMakers",lead:"A design studio. We give ideas their shape — from a logo to print.",who:"Us",max:"Designer. Images, video, visual identity.",sophie:"Designer. She will tell about herself.",workh:"Work",w1:"Brochure design",wsoon:"Coming soon — a new project",svch:"What we do",svc:["Logos","Visual identity","Brochures & print","Packaging","Images & video","Web design"],ch:"Contact",cnote:"The site is being rebuilt inside the Studio Factura Universe.",foot:"ShapeMakers — part of the Studio Factura Universe ·"},
+ru:{lzh:"✒️ Логотип оживает",pf:"Всё портфолио Макса ↗",zmh:"🐍 Змейка — с чего всё началось",zmp:"У нашего дома, прямо у леса, мы увидели маленькую змейку. Макс хотел взять её в руки, но я остановил его: это оказалась гадюка — ядовитая с самого рождения. Мы не стали её убивать: бережно накрыли коробочкой с дырочками и отпустили в лес, а соседей предупредили. А потом в нашу жизнь пришло столько удачи и добра — и идея Studio Factura. С этой маленькой змейки всё и началось: она стала Змейкой в короне — хозяйкой Каменной скалы. Увидели змею — не трогайте, отойдите и позовите взрослого; при укусе звоните 112.",zma:"— Жора",peth:"Мы любим животных",pet:"В нашей студии работают не только люди — вдохновение нам дарят и наши питомцы.",meile:"Наша собачка. Её имя по-литовски значит «любовь» — и это правда.",lilia:"Канадский сфинкс — нежная и любопытная.",h1:"ShapeMakers",lead:"Дизайн-студия. Мы даём идеям форму — от логотипа до печати.",who:"Мы",max:"Дизайнер. Изображения, видео, фирменный стиль.",sophie:"Дизайнер. О себе расскажет сама.",workh:"Работы",w1:"Дизайн брошюры",wsoon:"Скоро здесь — новая работа",svch:"Что мы делаем",svc:["Логотипы","Фирменный стиль","Брошюры и печать","Упаковка","Изображения и видео","Дизайн сайтов"],ch:"Контакты",cnote:"Сайт создаётся заново во Вселенной Studio Factura.",foot:"ShapeMakers — часть Вселенной Studio Factura ·"}};
+function set(l){const d=T[l];document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(e=>{const v=d[e.dataset.t];if(typeof v==="string")e.textContent=v});document.getElementById("svc").innerHTML=d.svc.map(s=>`<span>${s}</span>`).join("");document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));try{localStorage.setItem("sm-l",l)}catch{}}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>set(b.dataset.l));
+let l="lt";try{l=localStorage.getItem("sm-l")||"lt"}catch{}set(l);
+</script>
+<script>(()=>{const l=document.getElementById("smlogo");if(l)l.addEventListener("click",()=>{l.classList.remove("sm-play");void l.getBoundingClientRect();l.classList.add("sm-play")})})();</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

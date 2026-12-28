@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Викторины — Studio Factura</title>
+<meta name="description" content="Свои вопросы превращаются в викторину со ссылкой, которую можно отправить друзьям.">
+<link rel="stylesheet" href="/nbn-zerkalo/lib/office/office.css">
+<link rel="icon" href="favicon.png">
+<meta property="og:image" content="https://notebynote.world/viktoriny/ico.webp">
+</head><body><div class="w">
+<p><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/pult/">Пульт Жоры</a></p>
+<img class="pgico" src="ico.webp" alt="Studio Factura">
+<h1>Викторины</h1>
+<p class="lead">Придумай свои вопросы и получи викторину со ссылкой: отправь её друзьям, и они смогут пройти. Ничего не нужно загружать, вопросы лежат в самой ссылке.</p>
+<div id="ed"><div class="card"><label>Название викторины</label><input type="text" id="tt" value="Моя викторина">
+<div id="qs"></div><div class="row"><button class="chip" id="aq" type="button">＋ Вопрос</button></div></div>
+<div class="row"><button class="go" id="pl" type="button">▶ Играть</button><button class="go" id="lk" type="button">🔗 Ссылка для друзей</button></div>
+<p class="note" id="st"></p></div>
+<div id="pg" hidden><div class="card"><h2 id="ph"></h2><p class="note" id="pn"></p><p style="font-size:19px;font-weight:700" id="pq"></p><div id="po"></div><p id="pf" class="note"></p><div class="row"><button class="go" id="nx" type="button" hidden>Дальше</button><button class="chip" id="bk" type="button">← К редактору</button></div></div></div>
+
+<script src="/nbn-zerkalo/lib/office/office.js"></script>
+<script>
+(function(){
+var $=SFO.$,esc=SFO.esc,Q=[{q:"Столица Литвы?",o:["Вильнюс","Каунас","Рига","Таллин"],c:0},{q:"Сколько нот в октаве?",o:["5","7","9","12"],c:1}],title="Моя викторина",i=0,sc=0,done=false,guest=false;
+var h=location.hash.slice(1);if(h.indexOf("q=")===0){var d=SFO.dec(h.slice(2));if(d&&d.q&&d.q.length){Q=d.q;title=d.t||title;guest=true}}
+$("tt").value=title;
+function ed(){var h="";Q.forEach(function(x,k){h+='<div class="sl"><div class="h"><span class="n">'+(k+1)+'</span><input type="text" data-k="'+k+'" data-f="q" value="'+esc(x.q)+'" placeholder="Вопрос"><button class="xs" data-d="'+k+'" type="button">✕</button></div>';x.o.forEach(function(o,j){h+='<div class="row" style="margin:4px 0"><input type="radio" name="c'+k+'" data-k="'+k+'" data-r="'+j+'"'+(x.c===j?" checked":"")+' title="Верный ответ"><input type="text" data-k="'+k+'" data-o="'+j+'" value="'+esc(o)+'" placeholder="Ответ '+(j+1)+'" style="flex:1"></div>'});h+="</div>"});$("qs").innerHTML=h;
+ [].forEach.call($("qs").querySelectorAll("[data-f]"),function(e){e.oninput=function(){Q[+e.dataset.k].q=e.value}});
+ [].forEach.call($("qs").querySelectorAll("[data-o]"),function(e){e.oninput=function(){Q[+e.dataset.k].o[+e.dataset.o]=e.value}});
+ [].forEach.call($("qs").querySelectorAll("[data-r]"),function(e){e.onchange=function(){Q[+e.dataset.k].c=+e.dataset.r}});
+ [].forEach.call($("qs").querySelectorAll("[data-d]"),function(e){e.onclick=function(){if(Q.length>1)Q.splice(+e.dataset.d,1);ed()}})}
+$("aq").onclick=function(){Q.push({q:"",o:["","","",""],c:0});ed()};
+$("tt").oninput=function(){title=this.value};
+function valid(){var ok=Q.every(function(x){return x.q.trim()&&x.o.filter(function(o){return o.trim()}).length>=2&&x.o[x.c].trim()});if(!ok)$("st").textContent="В каждом вопросе нужен текст, хотя бы два ответа и отмеченный верный.";return ok}
+function start(){i=0;sc=0;done=false;$("ed").hidden=true;$("pg").hidden=false;$("bk").hidden=guest;$("ph").textContent=title;show()}
+function show(){var x=Q[i];$("pn").textContent="Вопрос "+(i+1)+" из "+Q.length;$("pq").textContent=x.q;$("pf").textContent="";$("nx").hidden=true;$("po").innerHTML="";x.o.forEach(function(o,j){if(!o.trim())return;var b=document.createElement("button");b.type="button";b.className="chip";b.style.cssText="display:block;width:100%;text-align:left;margin:6px 0;padding:12px 14px;font-size:16px";b.textContent=o;b.onclick=function(){if(done)return;done=true;var ok=j===x.c;if(ok)sc++;[].forEach.call($("po").children,function(c){c.disabled=true});b.style.background=ok?"#2a8a3a":"#c0392b";b.style.color="#fff";if(!ok){var all=$("po").children;for(var k=0,n=0;k<x.o.length;k++){if(!x.o[k].trim())continue;if(k===x.c){all[n].style.background="#2a8a3a";all[n].style.color="#fff"}n++}}$("pf").textContent=ok?"Верно!":"Не совсем. Верный ответ подсвечен.";$("nx").hidden=false;$("nx").textContent=i+1<Q.length?"Дальше":"Показать результат"};$("po").appendChild(b)})}
+var fin=false;
+$("nx").onclick=function(){if(fin){fin=false;start();return}done=false;if(i+1<Q.length){i++;show()}else{fin=true;$("pn").textContent="";$("pq").textContent="Результат: "+sc+" из "+Q.length;$("po").innerHTML="";$("pf").textContent=sc===Q.length?"Отлично, всё верно!":"Можно пройти ещё раз.";$("nx").hidden=false;$("nx").textContent="Пройти заново"}};
+$("bk").onclick=function(){$("pg").hidden=true;$("ed").hidden=false};
+$("pl").onclick=function(){if(valid())start()};
+$("lk").onclick=function(){if(!valid())return;var u=location.origin+location.pathname+"#q="+SFO.enc({t:title,q:Q});navigator.clipboard&&navigator.clipboard.writeText(u).then(function(){$("st").textContent="Ссылка скопирована. Отправь её друзьям."},function(){$("st").textContent=u});if(!navigator.clipboard)$("st").textContent=u;if(u.length>6000)$("st").textContent="Ссылка получилась длинной ("+u.length+" знаков). Сократи вопросы, если она не откроется в мессенджере."};
+ed();if(guest)start();
+})();
+</script>
+</div>
+<script src="/nbn-zerkalo/sf-face.js"></script><script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script><script src="/nbn-zerkalo/sf-share.js" defer></script><script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Живой календарь 2027, год Огненной Козы</title>
+<meta name="description" content="Календарь 2027 с живыми картинками: животные дышат, пламя и вода движутся, звёзды мерцают. Рамка меняет цвет по сезону. Праздники, новолуния и полнолуния, скачать для печати.">
+<meta property="og:title" content="Живой календарь 2027"><meta property="og:image" content="https://notebynote.world/media/kalendar-2027/og.jpg?v=4"><link rel="stylesheet" href="/nbn-zerkalo/sonnik/stil.css?v=2">
+<style>
+body{--s1:#a9cde6;--s2:#17304a}body[data-s=vesna]{--s1:#a8d68c;--s2:#17351f}body[data-s=leto]{--s1:#f2c258;--s2:#3c270a}body[data-s=osen]{--s1:#e98d50;--s2:#3a160c}
+.list{background:linear-gradient(180deg,var(--s2),#100d22 70%);border:1px solid color-mix(in srgb,var(--s1) 45%,transparent);border-radius:20px;padding:clamp(8px,1.6vw,18px);margin:16px 0}
+#kadr{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:6px;background:#060a18;touch-action:pan-y}#kadr>*{position:absolute;inset:0;width:100%;height:100%;display:block}#jiv{opacity:0;transition:opacity .5s}#ram,#isk{pointer-events:none}
+.niz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(14px,3vw,40px);padding:clamp(12px,2vw,22px) clamp(4px,1.4vw,18px) 6px}
+#mes{font:700 clamp(38px,6.6vw,70px)/1 Georgia,serif;color:var(--s1);margin:0}.god{font:700 20px Georgia,serif;color:var(--fg);letter-spacing:.24em;margin:4px 0 12px}#zver{font:700 21px/1.25 Georgia,serif;color:var(--s1);margin:0 0 2px}
+#dni{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;align-content:start;font-variant-numeric:tabular-nums}.dn7{font:700 14px system-ui;color:var(--mut);text-align:center;padding:4px 0}.dd{position:relative;display:grid;place-items:center;min-height:clamp(40px,5.4vw,56px);border-radius:12px;font-size:clamp(18px,2.4vw,25px)}.dd b{font-weight:600}.dd.v b{color:var(--s1)}.dd.p{background:color-mix(in srgb,var(--s1) 20%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--s1) 60%,transparent)}.dd.t{background:var(--s1)}.dd.t b{color:#14101f}
+.l{display:inline-block;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffe9b0}.l.p{background:#ffe9b0}.dd .l{position:absolute;right:5px;top:5px;width:9px;height:9px}
+#pra{list-style:none;margin:12px 0 0;padding:0}#pra li{padding:3px 0;font-size:16px}#pra b{display:inline-block;min-width:28px;color:var(--s1)}#lun{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;color:var(--mut);font-size:15px}#lun .l{margin-right:6px;vertical-align:-1px}
+.knp{display:flex;flex-wrap:wrap;gap:9px;padding:10px clamp(4px,1.4vw,18px) 6px}.knp a.btn{display:inline-flex;align-items:center;text-decoration:none}.str{min-width:52px;font-size:22px;line-height:1}
+@media(max-width:700px){.niz{grid-template-columns:1fr}.niz>div:first-child{display:contents}.shap{order:0}#dni{order:1}.pod{order:2}}
+</style></head><body data-s="zima"><main class="wrap"><p style="margin:0 0 10px"><a href="/nbn-zerkalo/">← Studio Factura</a></p>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/kalendar-2027/ava.webp?v=5" alt="Коза с факелом, корона на голове чуть набок"><div>
+<h1>Живой календарь 2027</h1><p class="lat" translate="no">CALENDARIUM VIVUM</p>
+<p>На каждый месяц свой зверь. Начинают Лошадь и Коза из нашего мультика: одна передаёт другой огонь года. Присмотрись: они дышат. Рамка меняется вместе с сезоном: зимой серебряная, весной зелёная, летом золотая, осенью медная.</p></div></div>
+<div class="chips" id="mm" aria-label="Месяцы"></div>
+<section class="list"><div id="kadr"><img id="foto" src="/nbn-zerkalo/img/kalendar-2027/ek_peredacha.webp" alt=""><canvas id="jiv" aria-hidden="true"></canvas><canvas id="isk" aria-hidden="true"></canvas><img id="ram" src="/nbn-zerkalo/img/kalendar-2027/ramka-zima.webp" alt=""></div>
+<div class="knp"><button class="btn str" id="naz" type="button" aria-label="Предыдущий месяц">‹</button><button class="btn str" id="vpe" type="button" aria-label="Следующий месяц">›</button><button class="btn" id="dru" type="button">Другая картинка</button><button class="btn" id="sto" type="button">Остановить</button></div>
+<div class="niz"><div><div class="shap"><h2 id="mes" aria-live="polite">Январь</h2><p class="god">2027</p><p id="zver"></p><p id="slo"></p></div><div class="pod"><ul id="pra"></ul><div id="lun"></div></div></div><div id="dni"></div></div>
+</section>
+<section class="card"><h2>На стену</h2><p>Лист А4: картинка в рамке, дни, праздники и луна. Можно распечатать один месяц или весь календарь с обложкой.</p><div class="row knp" style="padding:0"><a class="btn m" href="/nbn-zerkalo/media/kalendar-2027/kalendar-2027.pdf" download>⬇ Скачать все 12, PDF</a><a class="btn" id="skm" href="#" download>⬇ Этот месяц, картинка</a></div></section>
+<section class="card"><h2>Ещё про год Козы</h2><p>Он начинается 6 февраля. Луна и праздники посчитаны по времени Киева и Вильнюса.</p><div class="grid"><a class="tile" href="/nbn-zerkalo/otryvnoj/"><b>Отрывной календарь</b><span>Листок на каждый день: потяни, и он оторвётся</span></a><a class="tile" href="/nbn-zerkalo/fotokartochki/"><b>Найди свой год</b><p>Кто ты по карточке «Японский гороскоп»</p></a><a class="tile" href="/nbn-zerkalo/novyj-god-mira/"><b>Новый год у народов мира</b><p>Кто и когда его встречает</p></a><a class="tile" href="/nbn-zerkalo/kosmos/planetarij/"><b>Планетарий</b><p>Какое небо сегодня над городом</p></a></div></section>
+</main><script src="/nbn-zerkalo/kalendar-2027/kal.js?v=14"></script>
+<script src="/nbn-zerkalo/sf-lang.js"></script><script src="/nbn-zerkalo/sf-share.js"></script><script src="/nbn-zerkalo/sf-back.js?v=3"></script></body></html>

@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мастер-класс с переводчиком — Studio Factura</title>
+<meta name="description" content="Мастер ведёт занятие на своём языке, а каждый зритель смотрит демонстрацию и читает субтитры на своём. Перевод делает Иной Разум.">
+<meta name="robots" content="noindex">
+<script>
+// В комнате язык страницы = язык того, кто её открыл: общий переводчик сайта её не трогает (интерфейс переводим сами).
+(function(){try{var q=new URLSearchParams(location.search),r=q.get("role"),l="";
+if(r==="m")l=(q.get("me")||"ru").toLowerCase();
+if(r==="v"){l=localStorage.getItem("sf-mc-lang")||"";if(!l){var n=String(navigator.language||"en").toLowerCase().split("-")[0];l=/^(ru|uk|lt|en|pl|de|fr|it|es|lv|et|he)$/.test(n)?n:"en";}}
+if(l&&q.get("r")){document.documentElement.lang=l;localStorage.setItem("sf-site-lang",l);}}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0e0f15;--panel:#191b25;--panel2:#222533;--ink:#f3f0e8;--muted:#a9a5b6;--line:#2e3142;--gold:#eaa63b;--gold2:#ffd27a;--red:#dc432c;--ok:#33b463;--blue:#4c8dff;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e0f15;--panel:#191b25;--ink:#f3f0e8}}
+:root[data-theme="dark"]{--bg:#0e0f15;--panel:#191b25;--ink:#f3f0e8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.45 var(--f-b);min-height:100vh;overflow-x:hidden}
+body.inroom .sfl-btn{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
+h1{margin:0;font:800 clamp(1.6rem,4.4vw,2.6rem)/1.1 var(--f-d)}
+h2{margin:0;font:800 1.3rem/1.2 var(--f-d)}
+.sub{margin:6px 0 0;color:var(--muted);font-size:1.05rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:800;font-size:1rem}
+input,select,textarea{width:100%;font:700 1.05rem var(--f-b);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{resize:none;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{border:0;border-radius:999px;padding:12px 20px;font:800 1.05rem var(--f-b);cursor:pointer;background:var(--gold);color:#1a1406;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;border:2px solid var(--gold);color:var(--ink)}
+.btn.dim{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.rec{background:var(--red);color:#fff}
+.btn.on{background:var(--ok);color:#fff}
+.btn.big{font-size:1.25rem;padding:15px 26px}
+.btn.sm{font-size:.95rem;padding:8px 14px}
+.link{word-break:break-all;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-weight:700}
+.link a{color:var(--gold2)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{color:var(--muted);font-size:.92rem;margin:0}
+.hide{display:none!important}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--muted);display:inline-block;flex:none}
+.dot.on{background:var(--ok);animation:p 1.4s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 #33b46388}70%{box-shadow:0 0 0 12px #33b46300}}
+.chk{display:flex;gap:8px;align-items:center;font-weight:800;cursor:pointer;grid-auto-flow:column}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font:inherit}
+
+/* ---- комната ---- */
+.room{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:10px 12px 12px;gap:10px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+.top .ttl{font:800 clamp(1.1rem,2.2vw,1.5rem)/1.15 var(--f-d);margin-right:auto;min-width:0}
+.top .ttl small{display:block;font:700 .9rem var(--f-b);color:var(--muted)}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.95rem;cursor:pointer;color:var(--ink);font-family:var(--f-b)}
+.chip.alert{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel2)}
+.seg button{border:0;background:none;color:var(--ink);font:800 1rem var(--f-b);padding:8px 13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a1406}
+.seg .lb{padding:8px 4px 8px 12px;font-weight:800;color:var(--muted);font-size:.9rem;align-self:center}
+.top select{width:auto;padding:8px 12px;border-radius:999px;font-size:1rem}
+#live,#vLive{min-height:0;color:var(--gold2);font-weight:800;font-size:1.1rem;padding:0 6px}
+#live:empty,#vLive:empty{display:none}
+
+.grid{flex:1;min-height:0;display:grid;gap:10px}
+.grid[data-n="1"]{grid-template-columns:1fr}
+.grid[data-n="2"]{grid-template-columns:1fr 1fr}
+.grid[data-n="3"]{grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr}
+.grid[data-n="3"] .p0{grid-row:1/3}
+.grid[data-n="4"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.panel{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.phead{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.phead select{width:auto;padding:6px 10px;border-radius:10px;font:800 .95rem var(--f-d);background:var(--panel2);border:0;color:var(--gold2)}
+.content{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vbox{position:relative;flex:1;min-height:180px;background:#000;border-radius:14px;overflow:hidden}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font:800 clamp(1rem,2vw,1.4rem)/1.35 var(--f-d)}
+.log{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px;scroll-behavior:smooth}
+.log .empty{color:var(--muted);margin:auto 0;text-align:center;font-size:1.1rem;padding:16px}
+.cap{background:var(--panel2);border-radius:14px;padding:8px 14px;opacity:.72}
+.cap .who{font:800 .8rem var(--f-d);color:var(--gold);letter-spacing:.03em}
+.cap pre{font:800 clamp(1.05rem,1.9vw,1.45rem)/1.35 var(--f-b)}
+.cap.wait pre{color:var(--muted);font-weight:600}
+.cap:last-child{opacity:1;background:#2a2d3f;border:1px solid #3c4058}
+.cap:last-child pre{font-size:clamp(1.5rem,3.3vw,2.7rem);line-height:1.25}
+.cap.tp .who{color:#9fc1ff}.cap.qq .who{color:#ff9f8a}
+.type{display:grid;grid-template-columns:1fr auto;gap:8px}
+.qcard{background:var(--panel2);border-radius:14px;padding:10px 14px;display:grid;gap:6px;border-left:4px solid var(--gold)}
+.qcard.done{opacity:.5;border-left-color:var(--ok)}
+.qcard .who{font:800 .85rem var(--f-d);color:var(--gold)}
+.qcard .tr{font:800 clamp(1.1rem,2vw,1.5rem)/1.3 var(--f-b)}
+.qcard .orig{color:var(--muted);font-size:.95rem}
+/* суфлёр */
+.tpwrap{flex:1;min-height:0;display:flex;gap:10px}
+.tpmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+#tpText{flex:1;min-height:160px;font-size:1.15rem}
+.tpview{flex:1;min-height:160px;position:relative;overflow:auto;background:#07080c;border-radius:14px;scrollbar-width:none}
+.tpview::-webkit-scrollbar{display:none}
+.tpin{padding:30% 22px 70%;font:800 44px/1.3 var(--f-b);color:#fff}
+.tpl{padding:2px 8px;border-radius:10px;cursor:pointer;font:inherit}
+.tpl:hover{background:#ffffff10}
+.tpl.sel{background:#4c8dff33;outline:2px solid var(--blue)}
+.tpl.sent{color:#9fc1ff}
+.tpmark{position:sticky;top:30%;height:0;border-top:3px dashed #eaa63b88;pointer-events:none;z-index:2}
+.tpside{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:flex-start;padding-top:4px}
+/* вертикальные треугольники: снизу точка, вверх шире */
+.tri{display:grid;justify-items:center;gap:4px;user-select:none;-webkit-user-select:none}
+.tri-l{font:800 .8rem var(--f-d);color:var(--muted);text-align:center;max-width:80px}
+.tri-v{font:800 .95rem var(--f-b);color:var(--gold2)}
+.tri-s{width:60px;height:120px;position:relative;cursor:ns-resize;touch-action:none;border-radius:6px}
+.tri-s:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tri-shape{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:#3a3e54}
+.tri-f{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,#c9821f,var(--gold2))}
+.tri-k{position:absolute;left:-6px;right:-6px;height:4px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #0008;pointer-events:none}
+.tri.small .tri-s{width:38px;height:78px}
+.tpside .tri-s{height:100px}
+.tpside{overflow-y:auto;scrollbar-width:thin}
+.vol{position:absolute;right:10px;bottom:10px;background:#000a;border-radius:14px;padding:6px 8px;z-index:3}
+#notes{flex:1;min-height:120px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--gold);color:#1a1406;font-weight:800;padding:10px 18px;border-radius:999px;z-index:50;box-shadow:0 8px 30px #0008;max-width:calc(100% - 32px);text-align:center}
+.askbar{display:grid;grid-template-columns:1fr auto auto;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px}
+.askbar input{font-size:1.1rem}
+@media (max-width:820px){
+  .room{height:auto;min-height:100vh}
+  .grid{grid-template-columns:1fr!important;grid-template-rows:none!important}
+  .grid .p0{grid-row:auto!important}
+  .panel{min-height:62vh}
+  .grid.viewer .panel.k-demo{min-height:34vh}
+  .grid.viewer .panel.k-cap{min-height:46vh}
+  .seg.lay{display:none}
+  .tpin{font-size:30px}
+}
+@media (max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .askbar{grid-template-columns:1fr auto;grid-template-areas:"i s" "v v"}
+  .askbar #askTxt{grid-area:i}.askbar #askSend{grid-area:s}.askbar #askVoice{grid-area:v;justify-content:center}
+  .tpwrap{flex-direction:column}
+  .tpside{flex-direction:row;justify-content:center;flex-wrap:wrap}
+}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+</head>
+<body>
+<div id="app" translate="no"><!-- интерфейс переводим сами, общий переводчик сайта сюда не заходит -->
+
+<!-- ======= создание мастер-класса ======= -->
+<div class="wrap hide" id="setup">
+  <header>
+    <h1 data-t="h1">🎓 Мастер-класс с переводчиком</h1>
+    <p class="sub" data-t="sub">Мастер ведёт занятие на своём языке, а каждый зритель смотрит демонстрацию и читает субтитры на своём. Перевод делает Иной Разум.</p>
+  </header>
+  <section class="card">
+    <label><span data-t="sTitle">Название мастер-класса</span><input id="sTitle" maxlength="80"></label>
+    <div class="grid2">
+      <label><span data-t="sName">Имя мастера</span><input id="sName" maxlength="30"></label>
+      <label><span data-t="sLang">Язык мастера</span><select id="sLang"></select></label>
+    </div>
+    <div class="bar"><button class="btn big" id="mk" data-t="create">✨ Создать мастер-класс</button></div>
+    <div id="links" class="hide" style="display:grid;gap:14px">
+      <div><b data-t="vlink">Ссылка для зрителей — отправьте её участникам:</b><div class="link" id="lV"></div>
+        <div class="bar" style="margin-top:8px"><button class="btn ghost" id="cpV" data-t="copy">📋 Скопировать</button></div></div>
+      <div><b data-t="mlink">Ваша ссылка мастера (сохраните её):</b><div class="link" id="lM"></div>
+        <div class="bar" style="margin-top:8px"><a class="btn" id="goM" href="#" data-t="openM">▶ Открыть экран мастера</a> <button class="btn ghost" id="cpM" data-t="copy">📋 Скопировать</button></div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 data-t="howH">Как это работает</h2>
+    <p class="note" data-t="how1">1. Мастер открывает свою ссылку и выбирает, сколько панелей видеть (1–4) и что в каждой: демонстрация, суфлёр, субтитры, вопросы, заметки.</p>
+    <p class="note" data-t="how2">2. Зрители открывают свою ссылку, пишут имя и выбирают язык — видят демонстрацию и субтитры уже в переводе, могут задать вопрос текстом или голосом.</p>
+    <p class="note" data-t="how3">3. Мастер нажимает «🎙 Говорить» — каждая фраза сразу появляется у всех на их языке. Работает в Chrome и Edge.</p>
+  </section>
+</div>
+
+<!-- ======= вход зрителя ======= -->
+<div class="wrap hide" id="join">
+  <header>
+    <h1 data-t="jH">🎓 Добро пожаловать на мастер-класс</h1>
+    <p class="sub" id="jSub"></p>
+  </header>
+  <section class="card">
+    <div class="grid2">
+      <label><span data-t="jName">Ваше имя</span><input id="jName" maxlength="30" autocomplete="given-name"></label>
+      <label><span data-t="jLang">Ваш язык</span><select id="jLang"></select></label>
+    </div>
+    <div class="bar"><button class="btn big" id="jGo" data-t="jGo">▶ Войти</button></div>
+    <p class="note" data-t="jNote">Субтитры будут на выбранном языке. Перевод делает Иной Разум. Лучше всего — Chrome или Edge.</p>
+  </section>
+</div>
+
+<!-- ======= экран мастера ======= -->
+<div class="room hide" id="mroom">
+  <div class="top">
+    <div class="ttl"><span id="mTitle"></span><small id="mSub"></small></div>
+    <button class="btn big" id="mic">🎙 Говорить</button>
+    <span class="chip" id="mState"><span class="dot" id="dot"></span><span id="stateT"></span></span>
+    <button class="chip" id="cpLink">🔗</button>
+    <span class="chip" id="vCount" title="">👥 0</span>
+    <button class="chip hide" id="qBadge">❓ 0</button>
+    <span class="seg lay" id="mLay"><span class="lb" data-t="panels">Панели</span><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></span>
+    <button class="chip" id="mFull" title="Fullscreen">⛶</button>
+  </div>
+  <div id="live"></div>
+  <div class="grid" id="mGrid"></div>
+</div>
+
+<!-- ======= экран зрителя ======= -->
+<div class="room hide" id="vroom">
+  <div class="top">
+    <div class="ttl"><span id="vTitle"></span><small id="vSub"></small></div>
+    <select id="vLang" aria-label="Language"></select>
+    <label class="chip chk"><input type="checkbox" id="say"> <span data-t="say">🔊 Читать перевод вслух</span></label>
+    <span class="seg lay" id="vLay"><span class="lb" data-t="panels">Панели</span><button data-n="1">1</button><button data-n="2">2</button></span>
+    <button class="chip" id="vFull" title="Fullscreen">⛶</button>
+  </div>
+  <div class="grid viewer" id="vGrid"></div>
+  <div id="vLive"></div>
+  <div class="askbar">
+    <input id="askTxt" maxlength="500">
+    <button class="btn dim" id="askVoice">🎙</button>
+    <button class="btn" id="askSend">➤</button>
+  </div>
+</div>
+
+<!-- содержимое панелей (переставляется по панелям) -->
+<div class="hide" id="hold">
+  <!-- мастер: демонстрация -->
+  <div class="content" id="cDemo">
+    <div class="tools">
+      <button class="btn sm" id="dCam">📷 Камера</button>
+      <button class="btn sm" id="dScr">🖥 Экран</button>
+      <button class="btn sm rec hide" id="dStop">⏹</button>
+      <label class="chk"><input type="checkbox" id="dVoice" checked> <span data-t="voice">🎤 Мой голос</span></label>
+      <span class="note" id="dCount"></span>
+      <button class="btn sm" id="recBtn">⏺ Записать в архив</button><span class="note" id="recSt"></span>
+    </div>
+    <div class="vbox"><video id="mVid" autoplay playsinline muted></video><div class="ph" id="mPh" data-t="demoNone">Включите камеру или экран — зрители увидят демонстрацию.</div></div>
+    <p class="note" data-t="demoNote">Видео идёт напрямую от вас каждому зрителю — примерно до 10 зрителей.</p>
+  </div>
+  <!-- мастер: суфлёр -->
+  <div class="content" id="cTp">
+    <div class="tpwrap">
+      <div class="tpmain">
+        <textarea id="tpText"></textarea>
+        <div class="tpview hide" id="tpView"><div class="tpmark"></div><div class="tpin" id="tpIn"></div></div>
+        <div class="tools">
+          <button class="btn sm" id="tpPlay">▶</button>
+          <button class="btn sm dim hide" id="tpTop">⏮</button>
+          <button class="btn sm dim hide" id="tpEdit">✏</button>
+          <button class="btn sm ghost hide" id="tpShow">📤</button>
+        </div>
+        <p class="note" id="tpHint"></p>
+      </div>
+      <div class="tpside"><div id="tpSpeed"></div><div id="tpSize"></div></div>
+    </div>
+  </div>
+  <!-- мастер: субтитры -->
+  <div class="content" id="cCap">
+    <div class="log" id="mLog"><p class="empty" data-t="capEmptyM">Нажмите «🎙 Говорить» — ваши фразы появятся здесь, а у зрителей — в переводе.</p></div>
+    <div class="type"><input id="mTxt" maxlength="1200"><button class="btn" id="mSend">➤</button></div>
+  </div>
+  <!-- мастер: вопросы -->
+  <div class="content" id="cQ">
+    <div class="log" id="qLog"><p class="empty" data-t="qEmpty">Здесь появятся вопросы зрителей — уже в переводе на ваш язык.</p></div>
+  </div>
+  <!-- мастер: Шурик-суфлёр (наполняет /nbn-zerkalo/masterclass/sufler.js) -->
+  <div class="content" id="cSh"></div>
+  <!-- мастер: заметки -->
+  <div class="content" id="cNotes"><textarea id="notes"></textarea></div>
+
+  <!-- зритель: демонстрация -->
+  <div class="content" id="vDemo">
+    <div class="vbox"><video id="vVid" autoplay playsinline></video><div class="ph" id="vPh"></div><div class="vol"><div id="vVol"></div></div></div>
+  </div>
+  <!-- зритель: субтитры -->
+  <div class="content" id="vCap">
+    <div class="log" id="vLog"><p class="empty" id="vEmpty"></p></div>
+  </div>
+</div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  // ---------- языки ----------
+  const LANGS = { ru:["Русский","ru-RU"], en:["English","en-GB"], lt:["Lietuvių","lt-LT"], pl:["Polski","pl-PL"], uk:["Українська","uk-UA"], de:["Deutsch","de-DE"], fr:["Français","fr-FR"], it:["Italiano","it-IT"], es:["Español","es-ES"], lv:["Latviešu","lv-LV"], et:["Eesti","et-EE"], he:["עברית","he-IL"], be:["Беларуская","be-BY"], tr:["Türkçe","tr-TR"], pt:["Português","pt-PT"], nl:["Nederlands","nl-NL"], ro:["Română","ro-RO"], cs:["Čeština","cs-CZ"], sv:["Svenska","sv-SE"], fi:["Suomi","fi-FI"], el:["Ελληνικά","el-GR"], bg:["Български","bg-BG"], ka:["ქართული","ka-GE"], hy:["Հայերեն","hy-AM"], ar:["العربية","ar-SA"], zh:["中文","zh-CN"], ja:["日本語","ja-JP"], ko:["한국어","ko-KR"], hi:["हिन्दी","hi-IN"] };
+  const MAIN = ["ru","en","lt","pl","uk","de","fr","it","es","lv","et","he"];
+  // ---------- надписи интерфейса: русский, английский, украинский, литовский (остальным — английский) ----------
+  const T = {
+    ru: {
+      h1:"🎓 Мастер-класс с переводчиком", sub:"Мастер ведёт занятие на своём языке, а каждый зритель смотрит демонстрацию и читает субтитры на своём. Перевод делает Иной Разум.",
+      sTitle:"Название мастер-класса", sName:"Имя мастера", sLang:"Язык мастера", create:"✨ Создать мастер-класс", vlink:"Ссылка для зрителей — отправьте её участникам:", mlink:"Ваша ссылка мастера (сохраните её):", openM:"▶ Открыть экран мастера", copy:"📋 Скопировать", copied:"✅ Скопировано", defTitle:"Мастер-класс",
+      howH:"Как это работает", how1:"1. Мастер открывает свою ссылку и выбирает, сколько панелей видеть (1–4) и что в каждой: демонстрация, суфлёр, субтитры, вопросы, заметки.", how2:"2. Зрители открывают свою ссылку, пишут имя и выбирают язык — видят демонстрацию и субтитры уже в переводе, могут задать вопрос текстом или голосом.", how3:"3. Мастер нажимает «🎙 Говорить» — каждая фраза сразу появляется у всех на их языке. Работает в Chrome и Edge.",
+      jH:"🎓 Добро пожаловать на мастер-класс", jName:"Ваше имя", jLang:"Ваш язык", jGo:"▶ Войти", jNote:"Субтитры будут на выбранном языке. Перевод делает Иной Разум. Лучше всего — Chrome или Edge.", guest:"Гость",
+      master:"Мастер", panels:"Панели", start:"🎙 Говорить", stop:"⏸ Пауза", off:"Микрофон выключен", on:"Слушаю", nosr:"Этот браузер не слушает микрофон — откройте в Chrome или Edge. Писать можно.", denied:"Нет доступа к микрофону — разрешите его (значок 🔒 в адресной строке).",
+      pDemo:"📺 Демонстрация", pTp:"📜 Суфлёр", pCap:"💬 Субтитры", pQ:"❓ Вопросы зрителей", pNotes:"🗒 Заметки",
+      cam:"📷 Камера", scr:"🖥 Экран", stopD:"⏹ Остановить", voice:"🎤 Передавать мой голос", demoNone:"Включите камеру или экран — зрители увидят демонстрацию.", demoNote:"Видео идёт напрямую от вас каждому зрителю — рассчитано примерно на 10 зрителей. Если зрителей больше, показывайте через Zoom или YouTube, а субтитры оставьте здесь.", dCount:"Видео у зрителей: {a} из {b}", noCam:"Нет доступа к камере или экрану.",
+      tpPh:"Вставьте или напишите сюда свой текст для суфлёра…\n\nКаждая строка — отдельная фраза. Текст видите только вы.", tpRead:"▶ Читать", tpPlay:"▶ Пуск", tpPause:"⏸ Пауза", tpTop:"⏮ В начало", tpEdit:"✏ Текст", tpShow:"📤 Показать зрителям", tpSpeed:"Скорость", tpSize:"Размер", tpHint:"Нажмите на строку, чтобы выбрать её. Текст суфлёра видите только вы — зрителям уходит только строка, которую вы покажете.", tpHintE:"Текст суфлёра видите только вы.", sent:"✅ Отправлено зрителям",
+      capEmptyM:"Нажмите «🎙 Говорить» — ваши фразы появятся здесь, а у зрителей — в переводе.", type:"Или напишите фразу и нажмите Enter",
+      qEmpty:"Здесь появятся вопросы зрителей — уже в переводе на ваш язык.", qShow:"📢 Показать всем", qDone:"✓ Отвечено", newQ:"❓ Новый вопрос", notesPh:"Ваши заметки (видите только вы)…", linkBtn:"🔗 Ссылка для зрителей", viewers:"Зрители",
+      pDemoV:"📺 Демонстрация", pCapV:"💬 Субтитры", waitV:"Мастер ещё не включил демонстрацию", conn:"Соединяюсь…", full:"Видео сейчас недоступно (много зрителей) — читайте субтитры.", fail:"Видео не соединилось — сеть не пропускает. Субтитры работают.", capEmptyV:"Здесь появятся субтитры на вашем языке.", tr:"перевод…", say:"🔊 Читать перевод вслух", vol:"Звук", askPh:"Ваш вопрос мастеру…", askVoice:"🎙 Спросить голосом", listen:"🎙 Слушаю…", asked:"✅ Вопрос отправлен мастеру", fromScript:"📜 Из текста мастера", question:"❓ Вопрос", noRoom:"Мастер-класс не найден — проверьте ссылку. Если он только что создан, подождите немного.", trFail:"(перевод не удался — показан оригинал)"
+    },
+    en: {
+      h1:"🎓 Master class with live translation", sub:"The master teaches in their own language, and every viewer watches the demonstration and reads captions in theirs. Translation by the Other Mind.",
+      sTitle:"Title of the class", sName:"Master's name", sLang:"Master's language", create:"✨ Create master class", vlink:"Link for viewers — send it to the participants:", mlink:"Your master link (keep it):", openM:"▶ Open the master screen", copy:"📋 Copy", copied:"✅ Copied", defTitle:"Master class",
+      howH:"How it works", how1:"1. The master opens their link and chooses how many panels to see (1–4) and what goes in each: demonstration, teleprompter, captions, questions, notes.", how2:"2. Viewers open their link, enter a name and pick a language — they see the demonstration and translated captions, and can ask questions by text or voice.", how3:"3. The master presses «🎙 Speak» — every sentence appears for everyone in their own language. Works in Chrome and Edge.",
+      jH:"🎓 Welcome to the master class", jName:"Your name", jLang:"Your language", jGo:"▶ Join", jNote:"Captions will be in the language you choose. Translation by the Other Mind. Works best in Chrome or Edge.", guest:"Guest",
+      master:"Master", panels:"Panels", start:"🎙 Speak", stop:"⏸ Pause", off:"Microphone is off", on:"Listening", nosr:"This browser can't listen to the microphone — open it in Chrome or Edge. Typing works.", denied:"No microphone access — please allow it (🔒 icon in the address bar).",
+      pDemo:"📺 Demonstration", pTp:"📜 Teleprompter", pCap:"💬 Captions", pQ:"❓ Viewers' questions", pNotes:"🗒 Notes",
+      cam:"📷 Camera", scr:"🖥 Screen", stopD:"⏹ Stop", voice:"🎤 Send my voice", demoNone:"Turn on the camera or the screen — viewers will see the demonstration.", demoNote:"Video goes directly from you to each viewer — designed for about 10 viewers. For more, show it via Zoom or YouTube and keep the captions here.", dCount:"Video at viewers: {a} of {b}", noCam:"No access to the camera or the screen.",
+      tpPh:"Paste or write your teleprompter script here…\n\nEach line is one sentence. Only you see this text.", tpRead:"▶ Read", tpPlay:"▶ Play", tpPause:"⏸ Pause", tpTop:"⏮ To top", tpEdit:"✏ Text", tpShow:"📤 Show to viewers", tpSpeed:"Speed", tpSize:"Size", tpHint:"Tap a line to select it. Only you see the script — viewers get only the line you show them.", tpHintE:"Only you see the teleprompter text.", sent:"✅ Sent to viewers",
+      capEmptyM:"Press «🎙 Speak» — your sentences appear here, and translated for the viewers.", type:"Or type a sentence and press Enter",
+      qEmpty:"Viewers' questions will appear here, already translated into your language.", qShow:"📢 Show to all", qDone:"✓ Answered", newQ:"❓ New question", notesPh:"Your notes (only you see them)…", linkBtn:"🔗 Viewer link", viewers:"Viewers",
+      pDemoV:"📺 Demonstration", pCapV:"💬 Captions", waitV:"The master hasn't started the demonstration yet", conn:"Connecting…", full:"Video is not available right now (too many viewers) — please follow the captions.", fail:"The video couldn't connect — the network blocks it. Captions still work.", capEmptyV:"Captions in your language will appear here.", tr:"translating…", say:"🔊 Read the translation aloud", vol:"Sound", askPh:"Your question to the master…", askVoice:"🎙 Ask by voice", listen:"🎙 Listening…", asked:"✅ Your question was sent", fromScript:"📜 From the master's script", question:"❓ Question", noRoom:"Master class not found — please check the link. If it was just created, wait a moment.", trFail:"(translation failed — original shown)"
+    },
+    uk: {
+      h1:"🎓 Майстер-клас з перекладачем", sub:"Майстер веде заняття своєю мовою, а кожен глядач дивиться демонстрацію і читає субтитри своєю. Перекладає штучний Розум.",
+      sTitle:"Назва майстер-класу", sName:"Ім'я майстра", sLang:"Мова майстра", create:"✨ Створити майстер-клас", vlink:"Посилання для глядачів — надішліть його учасникам:", mlink:"Ваше посилання майстра (збережіть його):", openM:"▶ Відкрити екран майстра", copy:"📋 Скопіювати", copied:"✅ Скопійовано", defTitle:"Майстер-клас",
+      howH:"Як це працює", how1:"1. Майстер відкриває своє посилання й обирає, скільки панелей бачити (1–4) і що в кожній: демонстрація, суфлер, субтитри, запитання, нотатки.", how2:"2. Глядачі відкривають своє посилання, пишуть ім'я й обирають мову — бачать демонстрацію і субтитри вже в перекладі, можуть поставити запитання текстом або голосом.", how3:"3. Майстер натискає «🎙 Говорити» — кожна фраза одразу з'являється в усіх їхньою мовою. Працює в Chrome і Edge.",
+      jH:"🎓 Ласкаво просимо на майстер-клас", jName:"Ваше ім'я", jLang:"Ваша мова", jGo:"▶ Увійти", jNote:"Субтитри будуть обраною мовою. Перекладає штучний Розум. Найкраще — Chrome або Edge.", guest:"Гість",
+      master:"Майстер", panels:"Панелі", start:"🎙 Говорити", stop:"⏸ Пауза", off:"Мікрофон вимкнено", on:"Слухаю", nosr:"Цей браузер не слухає мікрофон — відкрийте в Chrome або Edge. Писати можна.", denied:"Немає доступу до мікрофона — дозвольте його (значок 🔒 в адресному рядку).",
+      pDemo:"📺 Демонстрація", pTp:"📜 Суфлер", pCap:"💬 Субтитри", pQ:"❓ Запитання глядачів", pNotes:"🗒 Нотатки",
+      cam:"📷 Камера", scr:"🖥 Екран", stopD:"⏹ Зупинити", voice:"🎤 Передавати мій голос", demoNone:"Увімкніть камеру або екран — глядачі побачать демонстрацію.", demoNote:"Відео йде напряму від вас кожному глядачеві — приблизно до 10 глядачів. Якщо глядачів більше, показуйте через Zoom або YouTube, а субтитри залиште тут.", dCount:"Відео в глядачів: {a} з {b}", noCam:"Немає доступу до камери або екрана.",
+      tpPh:"Вставте або напишіть сюди свій текст для суфлера…\n\nКожен рядок — окрема фраза. Текст бачите тільки ви.", tpRead:"▶ Читати", tpPlay:"▶ Пуск", tpPause:"⏸ Пауза", tpTop:"⏮ На початок", tpEdit:"✏ Текст", tpShow:"📤 Показати глядачам", tpSpeed:"Швидкість", tpSize:"Розмір", tpHint:"Натисніть на рядок, щоб вибрати його. Текст суфлера бачите тільки ви — глядачам іде лише рядок, який ви покажете.", tpHintE:"Текст суфлера бачите тільки ви.", sent:"✅ Надіслано глядачам",
+      capEmptyM:"Натисніть «🎙 Говорити» — ваші фрази з'являться тут, а в глядачів — у перекладі.", type:"Або напишіть фразу й натисніть Enter",
+      qEmpty:"Тут з'являться запитання глядачів — уже в перекладі вашою мовою.", qShow:"📢 Показати всім", qDone:"✓ Відповів", newQ:"❓ Нове запитання", notesPh:"Ваші нотатки (бачите тільки ви)…", linkBtn:"🔗 Посилання для глядачів", viewers:"Глядачі",
+      pDemoV:"📺 Демонстрація", pCapV:"💬 Субтитри", waitV:"Майстер ще не ввімкнув демонстрацію", conn:"З'єднуюся…", full:"Відео зараз недоступне (багато глядачів) — читайте субтитри.", fail:"Відео не з'єдналося — мережа не пропускає. Субтитри працюють.", capEmptyV:"Тут з'являться субтитри вашою мовою.", tr:"переклад…", say:"🔊 Читати переклад уголос", vol:"Звук", askPh:"Ваше запитання майстрові…", askVoice:"🎙 Запитати голосом", listen:"🎙 Слухаю…", asked:"✅ Запитання надіслано майстрові", fromScript:"📜 З тексту майстра", question:"❓ Запитання", noRoom:"Майстер-клас не знайдено — перевірте посилання. Якщо його щойно створили, зачекайте трохи.", trFail:"(переклад не вдався — показано оригінал)"
+    },
+    lt: {
+      h1:"🎓 Meistriškumo pamoka su vertėju", sub:"Meistras veda užsiėmimą savo kalba, o kiekvienas žiūrovas mato demonstraciją ir skaito subtitrus savo kalba. Verčia dirbtinis Protas.",
+      sTitle:"Pamokos pavadinimas", sName:"Meistro vardas", sLang:"Meistro kalba", create:"✨ Sukurti pamoką", vlink:"Nuoroda žiūrovams — nusiųskite ją dalyviams:", mlink:"Jūsų meistro nuoroda (išsaugokite ją):", openM:"▶ Atidaryti meistro ekraną", copy:"📋 Kopijuoti", copied:"✅ Nukopijuota", defTitle:"Meistriškumo pamoka",
+      howH:"Kaip tai veikia", how1:"1. Meistras atidaro savo nuorodą ir pasirenka, kiek skydelių matyti (1–4) ir kas kiekviename: demonstracija, sufleris, subtitrai, klausimai, užrašai.", how2:"2. Žiūrovai atidaro savo nuorodą, įrašo vardą ir pasirenka kalbą — mato demonstraciją ir išverstus subtitrus, gali užduoti klausimą raštu arba balsu.", how3:"3. Meistras paspaudžia «🎙 Kalbėti» — kiekviena frazė iškart pasirodo visiems jų kalba. Veikia Chrome ir Edge naršyklėse.",
+      jH:"🎓 Sveiki atvykę į pamoką", jName:"Jūsų vardas", jLang:"Jūsų kalba", jGo:"▶ Prisijungti", jNote:"Subtitrai bus pasirinkta kalba. Verčia dirbtinis Protas. Geriausia — Chrome arba Edge.", guest:"Svečias",
+      master:"Meistras", panels:"Skydeliai", start:"🎙 Kalbėti", stop:"⏸ Pauzė", off:"Mikrofonas išjungtas", on:"Klausausi", nosr:"Ši naršyklė negirdi mikrofono — atidarykite Chrome arba Edge. Rašyti galima.", denied:"Nėra prieigos prie mikrofono — leiskite ją (🔒 adreso juostoje).",
+      pDemo:"📺 Demonstracija", pTp:"📜 Sufleris", pCap:"💬 Subtitrai", pQ:"❓ Žiūrovų klausimai", pNotes:"🗒 Užrašai",
+      cam:"📷 Kamera", scr:"🖥 Ekranas", stopD:"⏹ Sustabdyti", voice:"🎤 Perduoti mano balsą", demoNone:"Įjunkite kamerą arba ekraną — žiūrovai matys demonstraciją.", demoNote:"Vaizdas eina tiesiai iš jūsų kiekvienam žiūrovui — maždaug iki 10 žiūrovų. Jei jų daugiau, rodykite per Zoom ar YouTube, o subtitrus palikite čia.", dCount:"Vaizdas pas žiūrovus: {a} iš {b}", noCam:"Nėra prieigos prie kameros ar ekrano.",
+      tpPh:"Įklijuokite arba parašykite čia savo suflerio tekstą…\n\nKiekviena eilutė — atskira frazė. Tekstą matote tik jūs.", tpRead:"▶ Skaityti", tpPlay:"▶ Pradėti", tpPause:"⏸ Pauzė", tpTop:"⏮ Į pradžią", tpEdit:"✏ Tekstas", tpShow:"📤 Parodyti žiūrovams", tpSpeed:"Greitis", tpSize:"Dydis", tpHint:"Paspauskite eilutę, kad ją pasirinktumėte. Suflerio tekstą matote tik jūs — žiūrovams siunčiama tik parodyta eilutė.", tpHintE:"Suflerio tekstą matote tik jūs.", sent:"✅ Išsiųsta žiūrovams",
+      capEmptyM:"Paspauskite «🎙 Kalbėti» — jūsų frazės pasirodys čia, o žiūrovams — išverstos.", type:"Arba parašykite frazę ir paspauskite Enter",
+      qEmpty:"Čia pasirodys žiūrovų klausimai — jau išversti į jūsų kalbą.", qShow:"📢 Parodyti visiems", qDone:"✓ Atsakyta", newQ:"❓ Naujas klausimas", notesPh:"Jūsų užrašai (matote tik jūs)…", linkBtn:"🔗 Nuoroda žiūrovams", viewers:"Žiūrovai",
+      pDemoV:"📺 Demonstracija", pCapV:"💬 Subtitrai", waitV:"Meistras dar neįjungė demonstracijos", conn:"Jungiamasi…", full:"Vaizdas dabar nepasiekiamas (daug žiūrovų) — skaitykite subtitrus.", fail:"Vaizdo prijungti nepavyko — tinklas neleidžia. Subtitrai veikia.", capEmptyV:"Čia pasirodys subtitrai jūsų kalba.", tr:"verčiama…", say:"🔊 Skaityti vertimą balsu", vol:"Garsas", askPh:"Jūsų klausimas meistrui…", askVoice:"🎙 Klausti balsu", listen:"🎙 Klausausi…", asked:"✅ Klausimas išsiųstas meistrui", fromScript:"📜 Iš meistro teksto", question:"❓ Klausimas", noRoom:"Pamoka nerasta — patikrinkite nuorodą. Jei ji ką tik sukurta, palaukite.", trFail:"(vertimas nepavyko — rodomas originalas)"
+    }
+  };
+  let UI = "en";
+  const t = (k) => (T[UI] && T[UI][k] != null ? T[UI][k] : T.en[k]) || k;
+  const uiOf = (l) => T[l] ? l : (l === "be" ? "ru" : "en");
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  function paintStatic() { document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); }); }
+  function toast(msg) { const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+  function fillLangs(sel, value) { sel.innerHTML = ""; const order = MAIN.concat(Object.keys(LANGS).filter((c) => !MAIN.includes(c))); for (const c of order) sel.add(new Option(LANGS[c][0], c, false, c === value)); }
+  const navLang = (() => { const n = String(navigator.language || "en").toLowerCase().split("-")[0]; return LANGS[n] ? n : "en"; })();
+
+  const q = new URLSearchParams(location.search);
+  const room = (q.get("r") || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 16);
+  const role = q.get("role") === "m" ? "m" : q.get("role") === "v" ? "v" : "";
+  const API = "/api/call";
+  const ICE = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }] };
+  const MAXV = 12; // одному мастеру больше примерно 10 прямых видеопотоков не потянуть
+  const post = (o, keep) => fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ room }, o)), keepalive: !!keep }).then((r) => r.json()).catch(() => ({}));
+
+  // ---------- перевод (через /api/perevod; пачка из одной строки кэшируется в D1 — одна фраза переводится один раз на язык) ----------
+  const trCache = new Map();
+  function translate(text, from, to) {
+    if (!text || from === to) return Promise.resolve(text);
+    const k = from + ">" + to + "|" + text;
+    if (trCache.has(k)) return trCache.get(k);
+    const p = (async () => {
+      const call = async (body) => { const r = await fetch("/api/perevod", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); return r.ok ? r.json() : null; };
+      try { const j = await call({ items: [text], from, to }); if (j && j.items && j.items[0]) return String(j.items[0]); } catch {}
+      try { const j = await call({ text, from, to }); if (j && j.text) return String(j.text); } catch {}
+      return null;
+    })();
+    trCache.set(k, p); p.then((v) => { if (v == null) trCache.delete(k); });
+    return p;
+  }
+
+  // ---------- комната: чтение ----------
+  let last = 0;
+  async function loadTail(n) { try { const r = await fetch(`${API}?room=${room}&tail=${n}`, { cache: "no-store" }); const j = await r.json(); last = j.max || 0; return j.items || []; } catch { return []; } }
+  function pollLoop(handle) {
+    (async function tick() {
+      try {
+        for (let k = 0; k < 6; k++) {
+          const r = await fetch(`${API}?room=${room}&after=${last}`, { cache: "no-store" }); const j = await r.json(); const items = j.items || [];
+          for (const m of items) { last = Math.max(last, m.id); try { handle(m); } catch (e) { console.error(e); } }
+          if (items.length < 100) break;
+        }
+      } catch {}
+      setTimeout(tick, document.hidden ? 1500 : 800);
+    })();
+  }
+  const sigJ = (m) => { try { return JSON.parse(m.src); } catch { return null; } };
+  function gathered(pc) { return new Promise((res) => { if (pc.iceGatheringState === "complete") return res(); const tm = setTimeout(res, 3000); pc.addEventListener("icegatheringstatechange", () => { if (pc.iceGatheringState === "complete") { clearTimeout(tm); res(); } }); }); }
+  function fullBtn(id) { $(id).onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch {} }; }
+
+  // ---------- вертикальный треугольник-регулятор: внизу точка, кверху шире ----------
+  function tri(host, o) {
+    host.classList.add("tri"); if (o.small) host.classList.add("small");
+    host.innerHTML = `<div class="tri-l"></div><div class="tri-s" tabindex="0" role="slider" aria-orientation="vertical" aria-valuemin="${o.min}" aria-valuemax="${o.max}"><div class="tri-shape"><div class="tri-f"></div></div><div class="tri-k"></div></div><div class="tri-v"></div>`;
+    const s = host.querySelector(".tri-s"), f = host.querySelector(".tri-f"), kn = host.querySelector(".tri-k"), v = host.querySelector(".tri-v"), l = host.querySelector(".tri-l");
+    let val = o.val;
+    function set(x, fire) {
+      x = Math.min(o.max, Math.max(o.min, Math.round(x / o.step) * o.step)); val = x;
+      const p = (x - o.min) / (o.max - o.min); f.style.height = (p * 100) + "%"; kn.style.bottom = `calc(${p * 100}% - 2px)`;
+      v.textContent = o.fmt ? o.fmt(x) : String(x); s.setAttribute("aria-valuenow", x);
+      if (fire && o.onChange) o.onChange(x);
+    }
+    const fromY = (y) => { const r = s.getBoundingClientRect(); return o.min + (1 - (y - r.top) / r.height) * (o.max - o.min); };
+    s.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); try { s.setPointerCapture(e.pointerId); } catch {} s.focus(); set(fromY(e.clientY), true);
+      const mv = (ev) => set(fromY(ev.clientY), true);
+      const up = () => { s.removeEventListener("pointermove", mv); s.removeEventListener("pointerup", up); s.removeEventListener("pointercancel", up); };
+      s.addEventListener("pointermove", mv); s.addEventListener("pointerup", up); s.addEventListener("pointercancel", up);
+    });
+    s.addEventListener("keydown", (e) => { if (e.key === "ArrowUp" || e.key === "ArrowRight") { set(val + o.step, true); e.preventDefault(); } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { set(val - o.step, true); e.preventDefault(); } });
+    s.addEventListener("wheel", (e) => { e.preventDefault(); set(val + (e.deltaY < 0 ? o.step : -o.step), true); }, { passive: false });
+    const label = (txt) => { l.textContent = txt; s.setAttribute("aria-label", txt); };
+    label(o.label || ""); set(val, false);
+    return { set, get: () => val, label };
+  }
+
+  // ---------- панели: 1–4, в каждой — выбранное содержимое ----------
+  function panels(grid, contents, store, defN, maxN, defSlots, segId) {
+    let st = { n: defN, slots: defSlots.slice() };
+    try { const j = JSON.parse(ls.get(store) || "null"); if (j && j.n >= 1 && j.n <= maxN && Array.isArray(j.slots)) { const ok = j.slots.filter((k) => contents[k]); for (const k of Object.keys(contents)) if (!ok.includes(k)) ok.push(k); st = { n: j.n, slots: ok }; } } catch {}
+    const hold = $("hold"), seg = $(segId);
+    function render() {
+      Object.values(contents).forEach((c) => hold.appendChild(c.el));
+      grid.innerHTML = ""; grid.dataset.n = st.n;
+      for (let i = 0; i < st.n; i++) {
+        const key = st.slots[i], p = document.createElement("div"); p.className = `panel p${i} k-${key}`;
+        const h = document.createElement("div"); h.className = "phead";
+        const s = document.createElement("select"); for (const [k, c] of Object.entries(contents)) s.add(new Option(c.name(), k, false, k === key));
+        s.onchange = () => { const nk = s.value, j = st.slots.indexOf(nk); st.slots[j] = st.slots[i]; st.slots[i] = nk; save(); render(); };
+        h.appendChild(s); p.appendChild(h); p.appendChild(contents[key].el); grid.appendChild(p);
+      }
+      grid.querySelectorAll("video").forEach((v) => { if (v.srcObject) v.play().catch(() => {}); });
+      grid.querySelectorAll(".log").forEach((l) => { l.scrollTop = l.scrollHeight; });
+      seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === st.n)));
+      api.onRender && api.onRender();
+    }
+    function save() { ls.set(store, JSON.stringify(st)); }
+    seg.querySelectorAll("button").forEach((b) => { b.onclick = () => { st.n = +b.dataset.n; save(); render(); }; });
+    const api = { render, visible: (k) => st.slots.slice(0, st.n).includes(k), show(k) { if (this.visible(k)) return; const j = st.slots.indexOf(k), i = st.n - 1; st.slots[j] = st.slots[i]; st.slots[i] = k; save(); render(); }, onRender: null };
+    return api;
+  }
+
+  // =====================================================================
+  //  1. СОЗДАНИЕ
+  // =====================================================================
+  if (!room || !role) {
+    const siteLang = ls.get("sf-site-lang"), start0 = ls.get("sf-mc-mlang") || (LANGS[siteLang] ? siteLang : LANGS[navLang] ? navLang : "ru");
+    UI = uiOf(start0); paintStatic();
+    $("setup").classList.remove("hide");
+    fillLangs($("sLang"), start0);
+    // интерфейс следует за выбранным языком мастера
+    $("sLang").onchange = () => { const was = t("defTitle"); UI = uiOf($("sLang").value); paintStatic(); if ($("sTitle").value.trim() === was) $("sTitle").value = t("defTitle"); };
+    $("sName").value = ls.get("sf-mc-mname") || (UI === "ru" || UI === "uk" ? "Жора" : "Yehor");
+    $("sTitle").value = ls.get("sf-mc-title") || t("defTitle");
+    const base = location.origin + location.pathname;
+    let vl = "", ml = "";
+    $("mk").onclick = async () => {
+      const r = "mc" + Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
+      const lang = $("sLang").value, name = ($("sName").value.trim() || "Master").replace(/#/g, "").slice(0, 30), title = $("sTitle").value.trim().slice(0, 80) || t("defTitle");
+      ls.set("sf-mc-mlang", lang); ls.set("sf-mc-mname", name); ls.set("sf-mc-title", title);
+      $("mk").disabled = true;
+      await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room: r, who: name, lang: "~info", src: JSON.stringify({ title, name, lang }), tr: "" }) }).catch(() => {});
+      $("mk").disabled = false;
+      vl = `${base}?r=${r}&role=v`; ml = `${base}?r=${r}&role=m&me=${lang}&n=${encodeURIComponent(name)}`;
+      $("lV").innerHTML = `<a href="${esc(vl)}" target="_blank" rel="noopener">${esc(vl)}</a>`;
+      $("lM").innerHTML = `<a href="${esc(ml)}">${esc(ml)}</a>`; $("goM").href = ml;
+      $("links").classList.remove("hide");
+    };
+    const cp = (btn, getText) => async () => { try { await navigator.clipboard.writeText(getText()); btn.textContent = t("copied"); setTimeout(() => (btn.textContent = t("copy")), 2000); } catch {} };
+    $("cpV").onclick = cp($("cpV"), () => vl); $("cpM").onclick = cp($("cpM"), () => ml);
+    return;
+  }
+  document.body.classList.add("inroom");
+
+  // =====================================================================
+  //  2. МАСТЕР
+  // =====================================================================
+  if (role === "m") {
+    const ME = LANGS[q.get("me")] ? q.get("me") : "ru";
+    const myName = (q.get("n") || "Master").replace(/#/g, "").slice(0, 30);
+    UI = uiOf(ME); paintStatic();
+    $("mroom").classList.remove("hide");
+    let title = t("defTitle");
+    const setTitle = () => { $("mTitle").textContent = title; $("mSub").textContent = `${t("master")}: ${myName} · ${LANGS[ME][0]}`; document.title = `${title} — Studio Factura`; };
+    setTitle();
+    $("cpLink").textContent = t("linkBtn");
+    const viewerLink = `${location.origin}${location.pathname}?r=${room}&role=v`;
+    $("cpLink").onclick = async () => { try { await navigator.clipboard.writeText(viewerLink); toast(t("copied") + ": " + viewerLink); } catch { prompt(t("linkBtn"), viewerLink); } };
+    fullBtn("mFull");
+    $("dCam").textContent = t("cam"); $("dScr").textContent = t("scr"); $("dStop").textContent = t("stopD");
+    $("mTxt").placeholder = t("type"); $("notes").placeholder = t("notesPh"); $("tpText").placeholder = t("tpPh");
+
+    const P = panels($("mGrid"), {
+      demo: { el: $("cDemo"), name: () => t("pDemo") }, tp: { el: $("cTp"), name: () => t("pTp") }, cap: { el: $("cCap"), name: () => t("pCap") },
+      q: { el: $("cQ"), name: () => t("pQ") }, notes: { el: $("cNotes"), name: () => t("pNotes") }, sh: { el: $("cSh"), name: () => window.__shName || "🤖 Шурик" }
+    }, "sf-mc-lay-m", 4, 4, ["demo", "tp", "cap", "sh", "q", "notes"], "mLay");
+
+    // ----- субтитры мастера -----
+    const mLog = $("mLog");
+    function logCap(text, kind, who) {
+      const e = mLog.querySelector(".empty"); if (e) e.remove();
+      const d = document.createElement("div"); d.className = "cap" + (kind === "tp" ? " tp" : kind === "q" ? " qq" : "");
+      d.innerHTML = `<div class="who">${esc(kind === "tp" ? t("fromScript") : kind === "q" ? t("question") + " · " + who : myName)}</div><pre dir="auto">${esc(text)}</pre>`;
+      mLog.appendChild(d); while (mLog.children.length > 80) mLog.firstChild.remove(); mLog.scrollTop = mLog.scrollHeight;
+    }
+    async function sendCap(text, kind, who) {
+      text = String(text || "").trim(); if (!text) return;
+      logCap(text, kind, who);
+      if (window.__mcSeg) window.__mcSeg(text, kind);
+      if (!kind && window.__mcHeard) window.__mcHeard(text);
+      await post({ who: kind === "q" ? (who || "?") : myName, lang: ME, src: text.slice(0, 1200), tr: kind || "" });
+    }
+    $("mSend").onclick = () => { sendCap($("mTxt").value); $("mTxt").value = ""; $("mTxt").focus(); };
+    $("mTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("mSend").click(); } });
+
+    // ----- распознавание речи (логика из «Звонка с переводчиком») -----
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec = null, on = false;
+    function setOn(v) { on = v; $("mic").textContent = v ? t("stop") : t("start"); $("mic").classList.toggle("rec", v); $("dot").classList.toggle("on", v); $("stateT").textContent = v ? t("on") : t("off"); if (!v) $("live").textContent = ""; }
+    // телефоны (Android) присылают одну фразу несколько раз, каждый раз длиннее: «привет» → «привет, мой» → «привет, мой друг».
+    // Поэтому собираем фразу и отправляем её целиком после короткой паузы.
+    const MOBILE = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+    let buf = "", flushT = 0;
+    const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
+    function addFinal(s) {
+      s = s.trim(); if (!s) return;
+      const a = norm(buf), b = norm(s);
+      if (!a || b.startsWith(a)) buf = s;              // та же фраза, только длиннее — заменяем
+      else if (a.startsWith(b) || a.endsWith(b)) {}     // повтор уже услышанного — пропускаем
+      else buf = buf + " " + s;                         // продолжение — дописываем
+    }
+    function flush() { const s = buf.trim(); buf = ""; $("live").textContent = ""; if (s) sendCap(s); }
+    function startRec() {
+      if (!SR) return;
+      rec = new SR(); rec.lang = LANGS[ME][1]; rec.continuous = !MOBILE; rec.interimResults = true;
+      rec.onresult = (e) => {
+        let interim = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) addFinal(r[0].transcript); else interim += r[0].transcript; }
+        $("live").textContent = (buf || interim) ? "🎙 " + [buf, interim].filter(Boolean).join(" ") : "";
+        clearTimeout(flushT); flushT = setTimeout(flush, interim ? 2200 : 1100);
+      };
+      rec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { setOn(false); $("stateT").textContent = t("denied"); } };
+      rec.onend = () => { if (on) setTimeout(startRec, 120); };
+      try { rec.start(); } catch {}
+    }
+    setOn(false);
+    if (!SR) { $("mic").disabled = true; $("stateT").textContent = t("nosr"); }
+    $("mic").onclick = () => { if (on) { setOn(false); try { rec && rec.stop(); } catch {} flush(); } else { setOn(true); startRec(); } };
+
+    // ----- суфлёр (текст виден только мастеру) -----
+    const tpKey = "sf-mc-tp-" + room, tpText = $("tpText"), tpView = $("tpView"), tpIn = $("tpIn");
+    tpText.value = ls.get(tpKey) || "";
+    tpText.addEventListener("input", () => ls.set(tpKey, tpText.value));
+    let tpMode = "edit", tpRun = false, tpSel = -1, tpPx = 0, tpT = 0;
+    const spd = tri($("tpSpeed"), { label: t("tpSpeed"), min: 0, max: 100, step: 2, val: +(ls.get("sf-mc-tps") || 30), onChange: (v) => ls.set("sf-mc-tps", v) });
+    const siz = tri($("tpSize"), { label: t("tpSize"), min: 20, max: 110, step: 2, val: +(ls.get("sf-mc-tpz") || 44), onChange: (v) => { ls.set("sf-mc-tpz", v); tpIn.style.fontSize = v + "px"; } });
+    tpIn.style.fontSize = siz.get() + "px";
+    function tpButtons() {
+      const view = tpMode === "view";
+      tpText.classList.toggle("hide", view); tpView.classList.toggle("hide", !view);
+      ["tpTop", "tpEdit", "tpShow"].forEach((id) => $(id).classList.toggle("hide", !view));
+      $("tpPlay").textContent = !view ? t("tpRead") : tpRun ? t("tpPause") : t("tpPlay");
+      $("tpTop").textContent = t("tpTop"); $("tpEdit").textContent = t("tpEdit"); $("tpShow").textContent = t("tpShow");
+      $("tpHint").textContent = view ? t("tpHint") : t("tpHintE");
+    }
+    function tpRender() {
+      tpIn.innerHTML = tpText.value.split("\n").map((l, i) => `<pre class="tpl${i === tpSel ? " sel" : ""}" data-i="${i}" dir="auto">${esc(l) || "&nbsp;"}</pre>`).join("");
+    }
+    function tpSelect(i) { tpSel = i; tpIn.querySelectorAll(".tpl").forEach((e) => e.classList.toggle("sel", +e.dataset.i === i)); }
+    tpIn.addEventListener("click", (e) => { const l = e.target.closest(".tpl"); if (l) tpSelect(+l.dataset.i); });
+    function tick(ts) {
+      if (!tpRun) return;
+      const dt = tpT ? Math.min(0.1, (ts - tpT) / 1000) : 0; tpT = ts;
+      tpPx += spd.get() * 1.1 * dt; const whole = Math.floor(tpPx); if (whole) { tpView.scrollTop += whole; tpPx -= whole; }
+      if (tpView.scrollTop + tpView.clientHeight >= tpView.scrollHeight - 1) { tpRun = false; tpButtons(); return; }
+      requestAnimationFrame(tick);
+    }
+    $("tpPlay").onclick = () => {
+      if (tpMode === "edit") { tpMode = "view"; tpRender(); tpRun = false; tpButtons(); tpView.scrollTop = 0; return; }
+      tpRun = !tpRun; tpT = 0; tpButtons(); if (tpRun) requestAnimationFrame(tick);
+    };
+    $("tpTop").onclick = () => { tpView.scrollTop = 0; };
+    $("tpEdit").onclick = () => { tpMode = "edit"; tpRun = false; tpButtons(); tpText.focus(); };
+    $("tpShow").onclick = () => {
+      let i = tpSel; const lines = [...tpIn.querySelectorAll(".tpl")];
+      if (i < 0) { const mark = tpView.getBoundingClientRect().top + tpView.clientHeight * 0.3; let best = -1, bd = 1e9; lines.forEach((e, j) => { if (!tpText.value.split("\n")[j].trim()) return; const d = Math.abs(e.getBoundingClientRect().top - mark); if (d < bd) { bd = d; best = j; } }); i = best; }
+      const text = (tpText.value.split("\n")[i] || "").trim(); if (!text) return;
+      sendCap(text, "tp"); lines[i] && lines[i].classList.add("sent"); toast(t("sent"));
+      const arr = tpText.value.split("\n"); let n = i + 1; while (n < arr.length && !arr[n].trim()) n++;
+      if (n < arr.length) { tpSelect(n); const el = lines[n]; if (el) tpView.scrollTop += el.getBoundingClientRect().top - (tpView.getBoundingClientRect().top + tpView.clientHeight * 0.3); }
+    };
+    tpButtons();
+
+    // ----- заметки -----
+    const nKey = "sf-mc-notes-" + room; $("notes").value = ls.get(nKey) || ""; $("notes").addEventListener("input", () => ls.set(nKey, $("notes").value));
+
+    // ----- вопросы зрителей -----
+    const qLog = $("qLog"); let qNew = 0;
+    function badge() { $("qBadge").classList.toggle("hide", !qNew); $("qBadge").classList.toggle("alert", !!qNew); $("qBadge").textContent = `❓ ${qNew}`; }
+    $("qBadge").onclick = () => { P.show("q"); qNew = 0; badge(); };
+    P.onRender = () => { if (P.visible("q")) { qNew = 0; badge(); } };
+    function addQ(m, quiet) {
+      const lang = m.lang.slice(3), name = m.who.split("#")[0], ln = LANGS[lang] ? LANGS[lang][0] : lang;
+      const e = qLog.querySelector(".empty"); if (e) e.remove();
+      const d = document.createElement("div"); d.className = "qcard";
+      d.innerHTML = `<div class="who">${esc(name)} · ${esc(ln)}</div><pre class="tr" dir="auto">${esc(lang === ME ? m.src : "…")}</pre>${lang === ME ? "" : `<pre class="orig" dir="auto">${esc(m.src)}</pre>`}<div class="tools"><button class="btn sm ghost" data-a="show">${esc(t("qShow"))}</button><button class="btn sm dim" data-a="done">${esc(t("qDone"))}</button></div>`;
+      qLog.appendChild(d); qLog.scrollTop = qLog.scrollHeight;
+      let text = m.src;
+      if (lang !== ME) translate(m.src, LANGS[lang] ? lang : "en", ME).then((x) => { text = x || m.src; d.querySelector(".tr").textContent = text; });
+      d.querySelector('[data-a="show"]').onclick = () => { sendCap(text, "q", name); d.classList.add("done"); };
+      d.querySelector('[data-a="done"]').onclick = () => d.classList.toggle("done");
+      if (!quiet) { if (!P.visible("q")) { qNew++; badge(); } toast(`${t("newQ")} — ${name}`); }
+    }
+
+    // ----- демонстрация: один мастер → много зрителей, по RTCPeerConnection на каждого -----
+    let demo = null; const viewers = new Map(), pcs = new Map();
+    const sig = (o, keep) => post({ who: myName, lang: "~sig", src: JSON.stringify(o), tr: "" }, keep);
+    function counts() {
+      let live = 0; pcs.forEach((e) => { if (e.pc.connectionState === "connected") live++; });
+      $("dCount").textContent = demo ? t("dCount").replace("{a}", live).replace("{b}", viewers.size) : "";
+      const list = [...viewers.values()]; const langs = [...new Set(list.map((v) => v.lang))];
+      $("vCount").textContent = `👥 ${list.length}` + (langs.length ? " · " + langs.join(", ") : "");
+      $("vCount").title = `${t("viewers")}: ` + list.map((v) => `${v.name} (${LANGS[v.lang] ? LANGS[v.lang][0] : v.lang})`).join(", ");
+    }
+    async function connect(id) {
+      if (!demo) return;
+      const old = pcs.get(id); if (old) { try { old.pc.close(); } catch {} }
+      if (!old && pcs.size >= MAXV) { sig({ t: "full", to: id }); return; }
+      const ent = { pc: new RTCPeerConnection(ICE), n: (old ? old.n : 0) + 1 }, pc = ent.pc; pcs.set(id, ent);
+      demo.getTracks().forEach((tr) => pc.addTrack(tr, demo));
+      pc.onconnectionstatechange = () => { if ((pc.connectionState === "failed" || pc.connectionState === "closed") && pcs.get(id) === ent) pcs.delete(id); counts(); };
+      const of = await pc.createOffer(); await pc.setLocalDescription(of); await gathered(pc);
+      if (pcs.get(id) !== ent || !demo) return;
+      sig({ t: "offer", to: id, n: ent.n, sdp: pc.localDescription }); counts();
+    }
+    function closeAll() { pcs.forEach((e) => { try { e.pc.close(); } catch {} }); pcs.clear(); }
+    async function startDemo(kind) {
+      let s;
+      try {
+        const wantVoice = $("dVoice").checked, aud = { echoCancellation: true, noiseSuppression: true };
+        if (kind === "board") {
+          s = window.__mcBoard();
+          if (wantVoice) { try { const a = await navigator.mediaDevices.getUserMedia({ audio: aud }); a.getAudioTracks().forEach((x) => s.addTrack(x)); } catch {} }
+        } else if (kind === "screen") {
+          s = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false });
+          if (wantVoice) { try { const a = await navigator.mediaDevices.getUserMedia({ audio: aud }); a.getAudioTracks().forEach((x) => s.addTrack(x)); } catch {} }
+        } else {
+          s = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: wantVoice ? aud : false });
+        }
+      } catch { toast(t("noCam")); return; }
+      if (demo) demo.getTracks().forEach((x) => x.stop());
+      demo = s; $("mVid").srcObject = s; $("mVid").play().catch(() => {}); $("mPh").classList.add("hide"); $("dStop").classList.remove("hide");
+      $("dCam").classList.toggle("on", kind === "cam"); $("dScr").classList.toggle("on", kind === "screen");
+      const v = s.getVideoTracks()[0]; if (v) v.addEventListener("ended", () => { if (demo === s) stopDemo(); });
+      closeAll(); viewers.forEach((_, id) => connect(id)); sig({ t: "live" }); counts();
+    }
+    function stopDemo() {
+      if (demo) demo.getTracks().forEach((x) => x.stop()); demo = null; closeAll();
+      $("mVid").srcObject = null; $("mPh").classList.remove("hide"); $("dStop").classList.add("hide"); $("dCam").classList.remove("on"); $("dScr").classList.remove("on");
+      sig({ t: "bye" }); counts();
+    }
+    $("dCam").onclick = () => startDemo("cam");
+    $("dScr").onclick = () => startDemo("screen");
+    $("dStop").onclick = stopDemo;
+    window.__mcAPI = { ME, title: () => title, pcs: () => pcs, demo: () => demo, startBoard: () => startDemo("board"), toast, P };
+    window.dispatchEvent(new Event("mc-master"));
+
+    // ----- запись эфира в архив: видео + оригинальный голос; тексты фраз с переводами на английский, литовский и русский -----
+    (() => {
+      const R = {
+        ru: { rec: "⏺ Записать в архив", stop: "⏹ Закончить запись", code: "Личный код кабинета мастера (его даёт Жора):", noCode: "Без кода запись не включить", on: "Идёт запись", tr: "Перевожу", save: "Сохраняю запись", done: "Запись сохранена. После проверки она появится в архиве.", fail: "Запись не удалось сохранить", leave: "Идёт запись. Закройте её кнопкой «Закончить запись»." },
+        en: { rec: "⏺ Record to archive", stop: "⏹ Stop recording", code: "Your personal master code (Zhora gives it):", noCode: "Recording needs the code", on: "Recording", tr: "Translating", save: "Saving the recording", done: "Saved. It will appear in the archive after review.", fail: "Could not save the recording", leave: "Recording is on. Stop it with the button first." },
+        uk: { rec: "⏺ Записати в архів", stop: "⏹ Закінчити запис", code: "Особистий код кабінету майстра (його дає Жора):", noCode: "Без коду запис не ввімкнути", on: "Іде запис", tr: "Перекладаю", save: "Зберігаю запис", done: "Запис збережено. Після перевірки він з'явиться в архіві.", fail: "Запис не вдалося зберегти", leave: "Іде запис. Закрийте його кнопкою «Закінчити запис»." }
+      };
+      const L = R[ME] || R.ru, btn = $("recBtn"), st = $("recSt");
+      if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { btn.classList.add("hide"); return; }
+      btn.textContent = L.rec;
+      const PART = 6 * 1024 * 1024; // части одного размера (требование хранилища), последняя — любая
+      let S = null;
+      const say = (s) => { st.textContent = s || ""; };
+      window.__mcSeg = (text, kind) => { if (S && kind !== "q") S.segs.push({ t: Date.now() - S.t0, src: String(text).slice(0, 1200) }); };
+      addEventListener("beforeunload", (e) => { if (S) { e.preventDefault(); e.returnValue = L.leave; } });
+      function upload(blob) {
+        const n = ++S.n, s = S;
+        s.chain = s.chain.then(async () => {
+          for (let k = 0; k < 3; k++) {
+            try { const r = await fetch(`/api/mc-arch?act=part&id=${s.id}&n=${n}`, { method: "POST", headers: { "x-km-code": s.code }, body: blob }); const j = await r.json(); if (j.ok) { s.parts.push({ partNumber: j.partNumber, etag: j.etag }); return; } } catch {}
+            await new Promise((z) => setTimeout(z, 1500 * (k + 1)));
+          }
+          s.fail = true;
+        });
+      }
+      async function begin() {
+        let code = ""; try { code = localStorage.getItem("km-code") || ""; } catch {}
+        if (!code) { code = (prompt(L.code) || "").trim().toLowerCase(); if (!code) { toast(L.noCode); return; } }
+        const r = await fetch("/api/mc-arch?act=start", { method: "POST", headers: { "content-type": "application/json", "x-km-code": code }, body: JSON.stringify({ title, lang: ME }) }).then((x) => x.json()).catch(() => ({}));
+        if (!r.id) { toast(r.text || L.fail); try { localStorage.removeItem("km-code"); } catch {} return; }
+        try { localStorage.setItem("km-code", code); } catch {}
+        let mic = null; try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch {}
+        const cv = document.createElement("canvas"); cv.width = 1280; cv.height = 720; const cx = cv.getContext("2d"), v = $("mVid");
+        const draw = () => { if (window.__mcDraw && window.__mcDraw(cx, 1280, 720)) return; cx.fillStyle = "#000"; cx.fillRect(0, 0, 1280, 720); if (v.videoWidth) { const k = Math.min(1280 / v.videoWidth, 720 / v.videoHeight), w = v.videoWidth * k, h = v.videoHeight * k; cx.drawImage(v, (1280 - w) / 2, (720 - h) / 2, w, h); } };
+        draw(); const timer = setInterval(draw, 66);
+        const vs = cv.captureStream(15); if (mic) mic.getAudioTracks().forEach((x) => vs.addTrack(x));
+        const mime = ["video/webm;codecs=vp8,opus", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m));
+        const mr = new MediaRecorder(vs, { mimeType: mime, videoBitsPerSecond: 900000, audioBitsPerSecond: 64000 });
+        S = { id: r.id, code, mr, mic, timer, t0: Date.now(), segs: [], parts: [], pend: new Blob([]), n: 0, chain: Promise.resolve(), fail: false };
+        mr.ondataavailable = (e) => {
+          if (!e.data || !e.data.size || !S) return;
+          S.pend = new Blob([S.pend, e.data]);
+          while (S.pend.size >= PART) { const b = S.pend.slice(0, PART); S.pend = S.pend.slice(PART); upload(b); }
+        };
+        mr.start(5000);
+        btn.textContent = L.stop; btn.classList.add("rec");
+        const tick = setInterval(() => { if (!S) { clearInterval(tick); return; } const m = Math.floor((Date.now() - S.t0) / 60000); say(`● ${L.on} ${m} min`); if (Date.now() - S.t0 > 90 * 60000) btn.click(); }, 5000); say(`● ${L.on}`);
+      }
+      async function finish() {
+        const s = S; btn.disabled = true; say(L.save + "…");
+        await new Promise((res) => { s.mr.onstop = res; try { s.mr.stop(); } catch { res(); } });
+        clearInterval(s.timer); if (s.mic) s.mic.getTracks().forEach((x) => x.stop());
+        if (s.pend.size) { const b = s.pend; s.pend = new Blob([]); upload(b); }
+        await s.chain;
+        const dur = (Date.now() - s.t0) / 1000;
+        const bad = async () => { S = null; try { await fetch(`/api/mc-arch?act=abort&id=${s.id}`, { method: "POST", headers: { "x-km-code": s.code } }); } catch {} btn.disabled = false; btn.classList.remove("rec"); btn.textContent = L.rec; say(L.fail); toast(L.fail); };
+        if (s.fail || !s.parts.length) return bad();
+        const targets = ["en", "lt", "ru"].filter((l) => l !== ME), tr = {};
+        for (const l of targets) {
+          tr[l] = new Array(s.segs.length).fill(null); let i = 0, n = 0;
+          await Promise.all([0, 1, 2].map(async () => { while (i < s.segs.length) { const k = i++; tr[l][k] = await translate(s.segs[k].src, ME, l); say(`${L.tr} ${l.toUpperCase()} ${++n}/${s.segs.length}`); } }));
+        }
+        const r = await fetch(`/api/mc-arch?act=done&id=${s.id}`, { method: "POST", headers: { "content-type": "application/json", "x-km-code": s.code }, body: JSON.stringify({ parts: s.parts, segs: s.segs, tr, dur, title, lang: ME }) }).then((x) => x.json()).catch(() => ({}));
+        if (!r.ok) return bad();
+        S = null; btn.disabled = false; btn.classList.remove("rec"); btn.textContent = L.rec; say(""); toast(L.done);
+      }
+      btn.onclick = () => { if (btn.disabled) return; S ? finish() : begin(); };
+    })();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) $("dScr").classList.add("hide");
+    if (!window.RTCPeerConnection) { $("dCam").disabled = $("dScr").disabled = true; }
+    addEventListener("pagehide", () => { if (demo) sig({ t: "bye" }, true); });
+
+    async function onSig(m) {
+      if (m.who === myName) return; const o = sigJ(m); if (!o) return;
+      if (o.t === "hello") { viewers.set(m.who, { name: String(o.name || m.who.split("#")[0]).slice(0, 30), lang: String(o.lang || "?").slice(0, 5) }); counts(); if (demo) await connect(m.who); }
+      else if (o.t === "answer" && o.to === myName) { const e = pcs.get(m.who); if (e && e.n === o.n && e.pc.signalingState === "have-local-offer") await e.pc.setRemoteDescription(o.sdp).catch(() => {}); }
+      else if (o.t === "leave") { const e = pcs.get(m.who); if (e) { try { e.pc.close(); } catch {} pcs.delete(m.who); } viewers.delete(m.who); counts(); }
+    }
+    let sigChain = Promise.resolve();
+    function handle(m, quiet) {
+      if (m.lang === "~sig") { if (!quiet) sigChain = sigChain.then(() => onSig(m)).catch(() => {}); return; }
+      if (m.lang === "~info") { const o = sigJ(m); if (o && o.title) { title = String(o.title).slice(0, 80); setTitle(); } return; }
+      if (m.lang.startsWith("~q:")) { addQ(m, quiet); return; }
+      if (m.lang.startsWith("~")) return;
+      if (quiet) logCap(m.src, m.tr, m.who); // свои фразы при новом входе; новые уже показаны при отправке
+    }
+    P.render(); counts();
+    (async () => {
+      const items = await loadTail(60); items.forEach((m) => handle(m, true));
+      if (!items.some((m) => m.lang === "~info")) post({ who: myName, lang: "~info", src: JSON.stringify({ title, name: myName, lang: ME }), tr: "" });
+      sig({ t: "who" }); // зрители, которые уже здесь, отзовутся
+      pollLoop((m) => handle(m, false));
+    })();
+    return;
+  }
+
+  // =====================================================================
+  //  3. ЗРИТЕЛЬ
+  // =====================================================================
+  let VL = ls.get("sf-mc-lang"); if (!LANGS[VL]) VL = LANGS[navLang] ? navLang : "en";
+  UI = uiOf(VL); paintStatic();
+  $("join").classList.remove("hide");
+  fillLangs($("jLang"), VL);
+  $("jName").value = ls.get("sf-mc-name") || "";
+  $("jLang").onchange = () => { UI = uiOf($("jLang").value); paintStatic(); $("jName").placeholder = t("guest"); };
+  $("jName").placeholder = t("guest");
+  let info = null;
+  loadTail(1).then((items) => { const m = items.find((x) => x.lang === "~info"); if (m) { info = sigJ(m); if (info) $("jSub").textContent = `${info.title || ""} · ${t("master")}: ${info.name || ""}`; } else $("jSub").textContent = t("noRoom"); });
+  $("jName").addEventListener("keydown", (e) => { if (e.key === "Enter") $("jGo").click(); });
+
+  $("jGo").onclick = () => {
+    VL = $("jLang").value; const name = ($("jName").value.trim() || t("guest")).replace(/#/g, "").slice(0, 30);
+    ls.set("sf-mc-lang", VL); ls.set("sf-mc-name", name);
+    try { localStorage.setItem("sf-site-lang", VL); } catch {} document.documentElement.lang = VL;
+    let sid = ""; try { sid = sessionStorage.getItem("sf-mc-id-" + room) || ""; } catch {}
+    if (!sid) { sid = Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join(""); try { sessionStorage.setItem("sf-mc-id-" + room, sid); } catch {} }
+    // разблокировать озвучку на iPhone/Android: первый (пустой) текст — по нажатию
+    try { if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch {}
+    viewer(name, `${name}#${sid}`);
+  };
+
+  function viewer(myName, myId) {
+    $("join").classList.add("hide"); $("vroom").classList.remove("hide");
+    UI = uiOf(VL); paintStatic();
+    fillLangs($("vLang"), VL);
+    fullBtn("vFull");
+    const setHead = () => {
+      $("vTitle").textContent = (info && info.title) || t("defTitle");
+      $("vSub").textContent = info ? `${t("master")}: ${info.name || ""} · ${LANGS[info.lang] ? LANGS[info.lang][0] : ""} → ${LANGS[VL][0]}` : t("noRoom");
+      document.title = `${(info && info.title) || t("defTitle")} — Studio Factura`;
+      $("askTxt").placeholder = t("askPh"); $("askVoice").textContent = t("askVoice"); $("vEmpty").textContent = t("capEmptyV");
+      $("vPh").textContent = vState || t("waitV");
+    };
+    let vState = "";
+    const P = panels($("vGrid"), { demo: { el: $("vDemo"), name: () => t("pDemoV") }, cap: { el: $("vCap"), name: () => t("pCapV") } }, "sf-mc-lay-v", 2, 2, ["demo", "cap"], "vLay");
+    const vol = tri($("vVol"), { small: true, label: t("vol"), min: 0, max: 100, step: 5, val: +(ls.get("sf-mc-vol") || 100), fmt: (v) => v + "%", onChange: (v) => { ls.set("sf-mc-vol", v); $("vVid").volume = v / 100; } });
+    $("vVid").volume = vol.get() / 100;
+    setHead(); P.render();
+
+    // ----- субтитры -----
+    const vLog = $("vLog"); let speakChain = Promise.resolve();
+    try { $("say").checked = ls.get("sf-mc-say") === "1"; } catch {}
+    $("say").onchange = () => { ls.set("sf-mc-say", $("say").checked ? "1" : "0"); if (!$("say").checked) try { speechSynthesis.cancel(); } catch {} };
+    if (!("speechSynthesis" in window)) $("say").closest("label").classList.add("hide");
+    function speak(text) {
+      return new Promise((res) => {
+        try {
+          const u = new SpeechSynthesisUtterance(text); u.lang = LANGS[VL][1];
+          const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(VL)); if (v) u.voice = v;
+          u.onend = u.onerror = () => res(); speechSynthesis.speak(u); setTimeout(res, 20000);
+        } catch { res(); }
+      });
+    }
+    function capWho(m) { return m.tr === "tp" ? t("fromScript") : m.tr === "q" ? `${t("question")} · ${m.who.split("#")[0]}` : ((info && info.name) || m.who); }
+    function fillCap(d, quiet) {
+      const m = d._m, pre = d.querySelector("pre");
+      d.classList.add("wait"); pre.textContent = m.lang === VL ? m.src : t("tr");
+      const want = VL, p = translate(m.src, LANGS[m.lang] ? m.lang : "ru", VL);
+      p.then((x) => { if (want !== VL) return; d.classList.remove("wait"); pre.textContent = x || m.src; if (!x) pre.title = t("trFail"); d.querySelector(".who").textContent = capWho(m); });
+      if (!quiet) speakChain = speakChain.then(() => p).then((x) => { if (x && $("say").checked && want === VL) return speak(x); });
+    }
+    function addCap(m, quiet) {
+      const e = vLog.querySelector(".empty"); if (e) e.remove();
+      const d = document.createElement("div"); d.className = "cap" + (m.tr === "tp" ? " tp" : m.tr === "q" ? " qq" : ""); d._m = m;
+      d.innerHTML = `<div class="who">${esc(capWho(m))}</div><pre dir="auto"></pre>`;
+      vLog.appendChild(d); while (vLog.children.length > 60) vLog.firstChild.remove();
+      fillCap(d, quiet); vLog.scrollTop = vLog.scrollHeight;
+    }
+    $("vLang").onchange = () => {
+      VL = $("vLang").value; ls.set("sf-mc-lang", VL); try { localStorage.setItem("sf-site-lang", VL); } catch {} document.documentElement.lang = VL;
+      UI = uiOf(VL); paintStatic(); vol.label(t("vol")); setHead(); P.render();
+      [...vLog.querySelectorAll(".cap")].slice(-12).forEach((d) => fillCap(d, true));
+      hello(); // мастер увидит новый язык
+    };
+
+    // ----- вопросы -----
+    async function ask() {
+      const text = $("askTxt").value.trim(); if (!text) return;
+      $("askTxt").value = ""; $("askSend").disabled = true;
+      const r = await post({ who: myId, lang: "~q:" + VL, src: text.slice(0, 500), tr: "" });
+      $("askSend").disabled = false; toast(r && r.id ? t("asked") : "⚠");
+    }
+    $("askSend").onclick = ask;
+    $("askTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); ask(); } });
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let arec = null;
+    if (!SR) $("askVoice").classList.add("hide");
+    $("askVoice").onclick = () => {
+      if (arec) { try { arec.stop(); } catch {} return; }
+      arec = new SR(); arec.lang = LANGS[VL][1]; arec.continuous = false; arec.interimResults = true;
+      const before = $("askTxt").value.trim();
+      $("askVoice").textContent = t("listen"); $("askVoice").classList.add("rec");
+      arec.onresult = (e) => { let s = ""; for (let i = 0; i < e.results.length; i++) s += e.results[i][0].transcript; $("askTxt").value = (before ? before + " " : "") + s.trim(); };
+      arec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast(t("denied")); };
+      arec.onend = () => { arec = null; $("askVoice").textContent = t("askVoice"); $("askVoice").classList.remove("rec"); if ($("askTxt").value.trim()) { $("askTxt").focus(); $("askSend").classList.add("on"); setTimeout(() => $("askSend").classList.remove("on"), 4000); } };
+      try { arec.start(); } catch { arec = null; }
+    };
+
+    // ----- видео от мастера -----
+    let pc = null, helloT = 0, retryT = 0;
+    const sig = (o, keep) => post({ who: myId, lang: "~sig", src: JSON.stringify(o), tr: "" }, keep);
+    function hello() { clearTimeout(helloT); helloT = setTimeout(() => sig({ t: "hello", name: myName, lang: VL }), 200 + Math.random() * 1200); }
+    function vs(txt) { vState = txt; $("vPh").textContent = txt || t("waitV"); }
+    function noVideo(txt) { try { pc && pc.close(); } catch {} pc = null; $("vVid").srcObject = null; $("vPh").classList.remove("hide"); vs(txt); }
+    async function onOffer(m, o) {
+      clearTimeout(retryT);
+      try { pc && pc.close(); } catch {}
+      const me = new RTCPeerConnection(ICE); pc = me; vs(t("conn"));
+      me.ontrack = (e) => { if (pc !== me) return; const v = $("vVid"); if (v.srcObject !== e.streams[0]) v.srcObject = e.streams[0]; v.volume = vol.get() / 100; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); };
+      me.onconnectionstatechange = () => {
+        if (pc !== me) return; const s = me.connectionState;
+        if (s === "connected") { $("vPh").classList.add("hide"); vs(""); }
+        if (s === "failed") { noVideo(t("fail")); retryT = setTimeout(hello, 8000); }
+      };
+      await me.setRemoteDescription(o.sdp); const an = await me.createAnswer(); await me.setLocalDescription(an); await gathered(me);
+      if (pc !== me) return;
+      sig({ t: "answer", to: m.who, n: o.n, sdp: me.localDescription });
+    }
+    let sigChain = Promise.resolve();
+    function onSig(m) {
+      if (m.who.includes("#")) return; // сигналы других зрителей
+      const o = sigJ(m); if (!o) return;
+      if (o.t === "offer" && o.to === myId) sigChain = sigChain.then(() => onOffer(m, o)).catch(() => {});
+      else if (o.t === "live" || o.t === "who") hello();
+      else if (o.t === "bye") noVideo("");
+      else if (o.t === "full" && o.to === myId) noVideo(t("full"));
+    }
+    function handle(m, quiet) {
+      if (m.lang === "~sig") { if (!quiet) onSig(m); return; }
+      if (m.lang === "~info") { info = sigJ(m) || info; setHead(); return; }
+      if (m.lang.startsWith("~")) return;
+      addCap(m, quiet);
+    }
+    addEventListener("pagehide", () => sig({ t: "leave" }, true));
+    (async () => {
+      const items = await loadTail(12); items.forEach((m) => handle(m, true));
+      hello();
+      pollLoop((m) => handle(m, false));
+    })();
+  }
+})();
+</script>
+<script src="/nbn-zerkalo/masterclass/sufler.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

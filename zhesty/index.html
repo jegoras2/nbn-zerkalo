@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная жестов — Studio Factura</title>
+<meta name="description" content="Один и тот же жест в разных странах значит разное: где «класс», а где обида. Перед поездкой — что не показывать. И языки жестов глухих: их сотни, у каждого народа свой.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#15100c;--panel:#2a1f17;--ink:#f6ede2;--muted:#cdb9a4;--line:#463426;--gold:#ffb46b;--ok:#7fd08a;--bad:#ff8a7a;--mid:#f2cf63;--f-d:"Playfair Display",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a1f17,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 var(--f-b)}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 90px;display:grid;gap:18px}
+.top{display:flex;gap:8px;flex-wrap:wrap}.top a{color:var(--gold);font-weight:800;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}.top a.home{border:0;padding-left:0}
+h1{margin:0;text-align:center;font:700 clamp(2.1rem,7vw,3.4rem)/1.05 var(--f-d);color:var(--gold)}
+h2{margin:0 0 6px;font:700 1.5rem var(--f-d);color:var(--gold)}
+.lead{margin:0;text-align:center;color:var(--muted);max-width:62ch;justify-self:center}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tabs button{border:2px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;font:800 16px var(--f-b);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1d1206}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.g{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.g .e{font-size:2.6rem;line-height:1}.g b.n{font-size:1.15rem}
+.m{border-left:4px solid var(--mid);padding:2px 0 2px 10px}.m.ok{border-color:var(--ok)}.m.bad{border-color:var(--bad)}
+.m small{display:block;color:var(--muted);font-weight:700}
+.leg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:.92rem}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+select,input{width:100%;font:700 16px var(--f-b);background:#1c140e;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.tip{color:var(--muted);font-size:.95rem;margin:0}
+a{color:var(--gold)}
+.facts{display:grid;gap:10px}.facts .f{border-left:4px solid var(--gold);padding-left:12px}
+.q{display:grid;gap:10px}.q .opts{display:flex;gap:8px;flex-wrap:wrap}
+.q .opts button{border:2px solid var(--gold);background:transparent;color:var(--ink);border-radius:14px;padding:9px 14px;font:800 15px var(--f-b);cursor:pointer}
+.q .opts button.r{background:var(--ok);border-color:var(--ok);color:#10200f}.q .opts button.w{background:var(--bad);border-color:var(--bad);color:#2a0d08}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a class="home" href="/nbn-zerkalo/">← На главную</a><a href="/proverbs/">🗝 Пословицы</a><a href="/sayings/">💬 Поговорки</a><a href="/jokes/">😄 Анекдоты</a><a href="/spiritual-mentors/">🕊 Наставники</a></nav>
+<h1>Вселенная жестов</h1>
+<p class="lead">Руки говорят на всех языках, но не везде одинаково. Один и тот же жест в одной стране значит «класс», а в другой — обиду. А у глухих людей руки — это целый язык, и таких языков в мире сотни.</p>
+<div class="tabs" role="group" aria-label="Разделы"><button type="button" data-t="w" aria-pressed="true">🌍 Жесты народов</button><button type="button" data-t="d" aria-pressed="false">🤟 Языки жестов глухих</button></div>
+
+<section id="w" style="display:grid;gap:14px">
+  <div class="panel" id="gesty" style="display:grid;gap:10px"><h2>🖐 Что значит жест в разных странах</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px"><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>👍 Большой палец вверх</b>Во многих странах «хорошо, согласен». В ряде стран Ближнего Востока и Западной Африки жест может быть грубым, в Греции и на Сардинии его раньше считали оскорбительным. В Германии и Японии так могут показывать цифру (1 или 5), а не одобрение.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>👌 «ОК»</b>США, Канада, большая часть Европы: «всё хорошо». Франция: «ноль, ничего не стоит». Бразилия, Турция, Венесуэла, часть Средиземноморья: грубый жест. Япония: «деньги, монета».</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>✌ Виктори и мир</b>Ладонью наружу: победа или мир. Ладонью к себе: в Великобритании, Ирландии, Австралии и Новой Зеландии оскорбление.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>✋ Открытая ладонь, «мунтза»</b>Рука с растопыренными пальцами, выставленная к лицу: в Греции и на Ближнем Востоке сильное оскорбление. Простое «стоп» или «привет» лучше показывать ладонью вбок.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🤟 «Рога»</b>Рок-н-ролл в США. В Италии, Испании, Португалии «рога» значат «тебя обманывают» (рогоносец). В Техасе знак команды университета.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🫰 «Кукиш», большой палец между пальцами</b>Бразилия: оберег и удача. Россия, Украина: «ничего не получишь». В Японии, Турции и некоторых других странах двусмысленный и грубый.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🤞 Скрещённые пальцы</b>Европа и США: «желаю удачи». Во Вьетнаме жест неприличный.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>☝ Показывать пальцем</b>Во многих азиатских странах (Китай, Япония, Корея, Индонезия) показывать пальцем на человека невежливо; показывают раскрытой ладонью. На Филиппинах показывают губами.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🤙 Подзывание пальцем</b>Ладонью вверх и сгибать палец принято в США. На Филиппинах так зовут собак, и жест оскорбителен. В Китае, Японии и Корее подзывают ладонью вниз.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🙏 Намасте, вай и поклон</b>Индия: намасте, ладони вместе у груди. Таиланд: вай, высота рук зависит от уважения. Япония: поклон, глубина зависит от статуса. Это приветствие, а не молитва.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🧠 Дотрагиваться до головы</b>В Таиланде, Лаосе, Камбодже и других буддийских странах голова считается священной: гладить по голове, даже ребёнка, неуместно.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🦶 Подошвы ног</b>В Таиланде, арабских странах и Индии показывать подошвы или указывать ногой невежливо: нога считается нечистой.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🙆 Кивок и покачивание головой</b>Болгария, часть Греции, Албании: кивок может значить «нет», а покачивание «да». Индия: покачивание головой из стороны в сторону чаще значит «понял, хорошо».</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>😮 «Нет» бровями</b>Греция, Турция, Ближний Восток: поднять брови и цокнуть языком значит «нет». На Филиппинах быстрое поднятие бровей приветствие.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>👅 Показывать язык</b>Тибет: старое приветствие. Новая Зеландия: часть танца маори (хака) с боевым смыслом. В других местах насмешка.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🤏 «Что ты хочешь?»</b>Италия: пальцы, собранные щепотью, вверх и вниз: «что ты говоришь? что тебе надо?». Не путать с мексиканским «немного».</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>👋 Рукопожатие и поцелуи в щёку</b>Европа: рукопожатие. Франция: 2–4 поцелуя, зависит от региона. Нидерланды и Россия: обычно 3. Япония: поклон. Многие мусульманские страны: рукопожатие только с человеком своего пола, если не протянули руку первыми.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>🔢 Счёт на пальцах</b>Китай: цифры 6–10 показывают одной рукой. Германия: «один» это большой палец, «два» большой и указательный. В Японии счёт часто начинают с открытой ладони и загибают пальцы.</div><div class="panel" style="background:rgba(255,255,255,.05);padding:10px 12px;border-radius:12px"><b>👁 Взгляд в глаза</b>США и Европа: прямой взгляд значит честность. В Японии, Корее, у некоторых народов Африки долгий взгляд может быть вызовом или неуважением.</div></div>
+<p class="note">Значение зависит от региона, возраста и ситуации. Это общая картина, а не правило для каждого человека.</p></div>
+<div class="panel" id="bezopasno" style="display:grid;gap:10px"><h2>🤝 Безопасные жесты в любой стране</h2><ul><li>Улыбка и приветливое лицо</li><li>Рука на груди как знак благодарности</li><li>Открытая ладонь вбок и лёгкий кивок</li><li>Слегка наклонить корпус вперёд (небольшой поклон)</li><li>Показывать на себя и рисовать форму руками, если не хватает слов</li><li>Если сомневаешься, спросить: «А как у вас здесь принято?»</li></ul></div>
+<div class="panel" style="display:grid;gap:8px"><h2>🧳 Еду в страну — что нельзя показывать?</h2>
+    <select id="cty" aria-label="Страна"><option value="">— выберите страну —</option></select>
+    <div id="cout" class="facts"></div></div>
+  <div class="leg"><span><i style="background:var(--ok)"></i>хорошо, по-доброму</span><span><i style="background:var(--mid)"></i>другой смысл</span><span><i style="background:var(--bad)"></i>обидно, лучше не показывать</span></div>
+  <input type="search" id="s" placeholder="Поиск: жест или страна, например «Греция» или «палец»">
+  <div class="grid" id="list"></div>
+  <div class="panel q" id="quiz"><h2>🎲 Угадай, где этот жест обидит</h2><div id="qq"></div><div class="opts" id="qo"></div><p class="tip" id="qa"></p><button type="button" class="tabs" style="all:unset;color:var(--gold);font-weight:800;cursor:pointer" id="qn">🔀 Следующий вопрос</button></div>
+  <p class="tip">Главное правило путешественника: если не уверены — улыбнитесь и скажите словами. Улыбку понимают везде.</p>
+</section>
+
+<section id="d" hidden style="display:grid;gap:14px">
+  <div class="panel facts"><h2>🤟 Языки жестов — настоящие языки</h2>
+    <div class="f"><b>Язык жестов не один на весь мир.</b> Их больше трёхсот. У каждого народа свой, со своей грамматикой, шутками и диалектами — как у звучащих языков.</div>
+    <div class="f"><b>Англия и США говорят по-английски, но жесты у них разные.</b> Американский язык жестов (ASL) родом из французского (LSF): в XIX веке его привёз в Америку глухой учитель-француз Лоран Клерк. Британский (BSL) — совсем другой язык, американец и британец друг друга сразу не поймут.</div>
+    <div class="f"><b>Литовский язык жестов (lietuvių gestų kalba)</b> признан в Литве родным языком глухих в 1995 году — одной из первых стран мира.</div>
+    <div class="f"><b>Русский жестовый язык</b> официально признан в России в 2012 году, <b>украинский жестовый язык</b> — свой, отдельный, у него свои жесты и история.</div>
+    <div class="f"><b>Дактиль — пальцевая азбука.</b> Каждой букве соответствует положение пальцев: так показывают имена и редкие слова. В ASL и русском дактиле буквы показывают одной рукой, в британском — двумя.</div>
+    <div class="f"><b>Международный жест (International Sign)</b> — упрощённый язык для встреч глухих из разных стран: на конгрессах и Дефлимпийских играх.</div>
+    <div class="f"><b>Язык, который придумали дети.</b> В 1980-х в Никарагуа глухие дети, собравшись в школах, сами создали новый язык жестов — учёные впервые увидели, как язык рождается с нуля.</div>
+    <div class="f"><b>Лицо — тоже часть языка.</b> Брови, губы, наклон головы меняют смысл: поднятые брови — это вопрос, как наш знак «?».</div>
+  </div>
+  <div class="panel facts"><h2>🤲 Когда человек не слышит и не видит</h2>
+    <div class="f"><b>Тактильный язык жестов.</b> Слепоглухой человек кладёт ладони на руки собеседника и «читает» жесты на ощупь.</div>
+    <div class="f"><b>Пальцы в ладони.</b> Можно «писать» буквы дактилем прямо в ладонь, а в немецкоязычных странах есть азбука Лорма: каждая буква — прикосновение к определённому месту ладони.</div>
+    <div class="f"><b>Правдивая история.</b> Пожилая тётя, глухая от рождения, потеряла зрение — и всё равно разговаривает с племянницей: та складывает слова пальцами прямо в её руках. Жизнь — дар, и руки умеют говорить, даже когда всё остальное молчит.</div>
+  </div>
+  <div class="panel facts"><h2>🙌 Как вести себя с глухим человеком</h2>
+    <div class="f">Чтобы привлечь внимание — легко коснитесь плеча или помашите рукой в поле зрения. Не кричите: это не помогает.</div>
+    <div class="f">Смотрите на человека, а не на переводчика. Говорите спокойно, не закрывайте рот рукой — многие читают по губам.</div>
+    <div class="f">Не стесняйтесь писать: телефон с текстом — отличный помощник.</div>
+    <div class="f">23 сентября — Международный день языков жестов. Последняя неделя сентября — Международная неделя глухих.</div>
+  </div>
+  <div class="panel facts"><h2>📚 Выучить первые жесты</h2>
+    <div class="f"><a href="https://www.spreadthesign.com" target="_blank" rel="noopener">↗ Spreadthesign</a> — бесплатный видеословарь жестов многих стран, есть литовский, русский и украинский: выбираете страну — видите, как показывают слово.</div>
+    <div class="f"><a href="https://www.handspeak.com" target="_blank" rel="noopener">↗ HandSpeak</a> — американский язык жестов (ASL) с видео и азбукой.</div>
+    <p class="tip">Хороший первый шаг: выучите дактилем своё имя и жесты «привет», «спасибо», «пожалуйста». Глухой человек это обязательно оценит.</p>
+  </div>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i);const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// [emoji, name, [[kind, where, meaning]]]  kind: ok | mid | bad
+const G=[
+["👍","Большой палец вверх",[["ok","Россия, Украина, Литва, Европа, США","«класс», «всё хорошо»"],["mid","Германия, Венгрия","при счёте — «один»"],["bad","Иран, Ирак, часть Западной Африки, Сардиния","грубый, неприличный жест"]]],
+["👌","Колечко «окей»",[["ok","США, Литва, Россия","«всё в порядке»"],["mid","Франция, Бельгия","«ноль», «ничего не стоит»"],["mid","Япония","«деньги»"],["bad","Бразилия, Турция, Венесуэла","грубое оскорбление"]]],
+["✌️","Два пальца «виктория»",[["ok","ладонью к другим — почти везде","«мир» или «победа»"],["ok","Япония, Китай, Корея","весёлый жест на фото"],["bad","ладонью к себе — Великобритания, Ирландия, Австралия, Новая Зеландия","грубое оскорбление"]]],
+["🤘","«Коза» — указательный и мизинец",[["ok","США, весь мир на рок-концертах","«рок!»"],["mid","Техас, США","символ спортивной команды «Лонгхорнс»"],["bad","Италия, Испания, Португалия, Бразилия","«рогоносец» — намёк, что жена изменяет"]]],
+["🤞","Скрещённые пальцы",[["ok","Европа, США, Литва","«на удачу», «держу кулаки»"],["mid","дети во многих странах, за спиной","«это я не всерьёз пообещал»"],["bad","Вьетнам","неприличный жест"]]],
+["🖐","Открытая ладонь к лицу",[["ok","почти везде","«стоп», «привет», «пять»"],["bad","Греция","«мундза» — древнее оскорбление, ладонь в лицо"]]],
+["☝️","Указать пальцем на человека",[["mid","Европа, США","обычный жест, но невежливо"],["bad","Китай, Япония, Индонезия, Малайзия, многие страны Африки","грубо; показывают всей ладонью или большим пальцем"],["mid","Филиппины, некоторые народы Америки","показывают губами, вытянув их в сторону"]]],
+["🫴","Подзывать пальцем «иди сюда»",[["ok","Европа, США","«подойди»"],["bad","Филиппины, Япония, Корея, Китай","так подзывают собак; людей зовут ладонью вниз, «загребая» к себе"]]],
+["🙂‍↕️","Кивок головой",[["ok","почти везде","«да»"],["mid","Болгария, Албания, часть Греции","кивок вверх-вниз — «нет», а покачивание — «да»"],["mid","Индия","покачивание головой из стороны в сторону — «да», «понял», «хорошо»"]]],
+["✊","Кукиш (дуля, фига) — большой палец между пальцами",[["mid","Россия, Украина, Литва","«ничего не получишь», «вот тебе!»"],["ok","Бразилия, Португалия","«фига» — талисман на удачу, её дарят как оберег"],["bad","Турция","очень неприличный жест"]]],
+["🤌","Щепотка — пальцы собраны вверх",[["mid","Италия","«ну чего ты хочешь?», «что ты говоришь?»"],["mid","Египет, Израиль","«подожди минутку»"]]],
+["🫲","Левая рука",[["ok","Европа, США","без особого смысла"],["bad","арабские страны, Индия, часть Африки","левая рука «нечистая»: еду и подарки дают и берут правой"]]],
+["🦶","Показать подошву обуви",[["ok","Европа, США","ничего не значит"],["bad","арабские страны, Таиланд","оскорбление: не садитесь так, чтобы подошва смотрела на человека"]]],
+["🤚","Погладить ребёнка по голове",[["ok","Европа, Литва, Россия","ласковый жест"],["bad","Таиланд, Лаос, часть Азии","голова священна — чужую голову не трогают"]]],
+["🙏","Ладони вместе у груди",[["ok","Индия, Непал","«намасте» — приветствие и уважение"],["ok","Таиланд","«вай» — приветствие и благодарность; чем выше руки, тем больше уважения"],["mid","Европа, США","«пожалуйста», «спасибо» или молитва"]]],
+["🙇","Поклон",[["ok","Япония, Корея","приветствие и уважение; чем ниже, тем больше почтения"],["mid","Европа","редко, на сцене или в торжественных случаях"]]],
+["🤏","Щелчок по шее",[["mid","Россия, Украина, Беларусь","«выпить», намёк на спиртное"],["mid","другие страны","не поймут или поймут иначе"]]],
+["👆","Постучать пальцем по виску",[["mid","Россия, Литва, Европа","«ты что, с ума сошёл?» — грубовато"]]],
+["🤚","Ладонью от подбородка вперёд",[["mid","Италия, Франция","«мне всё равно», «не интересует» — пренебрежительно"]]],
+["🔢","Счёт на пальцах",[["mid","Россия, Литва","загибают пальцы, начиная с мизинца или большого"],["mid","США, Великобритания","разгибают пальцы из кулака, начиная с указательного"],["mid","Китай","числа от 6 до 10 показывают одной рукой особыми знаками"]]],
+];
+const cls={ok:"ok",mid:"",bad:"bad"};
+function card(g){return `<article class="g"><span class="e" aria-hidden="true">${g[0]}</span><b class="n">${esc(g[1])}</b>${g[2].map(([k,w,m])=>`<div class="m ${cls[k]}"><small>${esc(w)}</small>${esc(m)}</div>`).join("")}</article>`}
+function draw(){const q=$("s").value.trim().toLowerCase();const L=G.filter(g=>!q||(g[1]+" "+g[2].map(x=>x.join(" ")).join(" ")).toLowerCase().includes(q));$("list").innerHTML=L.map(card).join("")||'<p class="tip">Ничего не нашлось.</p>'}
+$("s").oninput=draw;draw();
+// country picker
+const C=["Великобритания","Ирландия","Австралия","Греция","Италия","Испания","Португалия","Франция","Германия","Турция","Бразилия","Иран","Ирак","Египет","Израиль","Индия","Таиланд","Япония","Китай","Корея","Вьетнам","Филиппины","Малайзия","Индонезия","Болгария","Албания","арабские страны","Африк","США","Литва","Россия","Украина"];
+C.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c==="Африк"?"страны Африки":c;$("cty").append(o)});
+$("cty").onchange=()=>{const c=$("cty").value;if(!c){$("cout").innerHTML="";return}const out=[];G.forEach(g=>g[2].forEach(([k,w,m])=>{if(w.includes(c))out.push([k,g,m])}));
+ const bad=out.filter(x=>x[0]==="bad"),oth=out.filter(x=>x[0]!=="bad");
+ $("cout").innerHTML=(bad.length?`<b style="color:var(--bad)">⛔ Лучше не показывать:</b>`+bad.map(([k,g,m])=>`<div class="m bad">${g[0]} <b>${esc(g[1])}</b> — ${esc(m)}</div>`).join(""):`<p class="tip">Из нашего списка опасных жестов нет — но вежливость всё равно важна.</p>`)+(oth.length?`<b style="color:var(--mid);margin-top:6px">💡 Полезно знать:</b>`+oth.map(([k,g,m])=>`<div class="m ${cls[k]}">${g[0]} <b>${esc(g[1])}</b> — ${esc(m)}</div>`).join(""):"")};
+// quiz
+const QB=[];G.forEach(g=>g[2].forEach(([k,w])=>{if(k==="bad")QB.push([g,w])}));
+const AREAS=["Литва","Германия","США","Япония","Греция","Бразилия","Таиланд","Великобритания","Турция","Иран","Италия","Китай"];
+function quiz(){const [g,w]=QB[Math.floor(Math.random()*QB.length)];const right=w.split(/[,—]/)[0].trim();
+const pool=AREAS.filter(a=>!g[2].some(x=>x[0]==="bad"&&x[1].includes(a)));
+ const opts=[right,...pool.sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+ $("qq").innerHTML=`<span style="font-size:2.4rem">${g[0]}</span> <b>${esc(g[1])}</b> — где он обидит?`;$("qa").textContent="";
+ $("qo").innerHTML=opts.map(o=>`<button type="button">${esc(o)}</button>`).join("");
+ $("qo").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("qo").querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add("r")});if(b.textContent!==right)b.classList.add("w");$("qa").textContent=(b.textContent===right?"✅ Верно! ":"Почти! ")+w+": "+g[2].find(x=>x[0]==="bad")[2]+"."})}
+$("qn").onclick=quiz;quiz();
+document.querySelectorAll(".tabs [data-t]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs [data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("w").hidden=b.dataset.t!=="w";$("d").hidden=b.dataset.t!=="d"});
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

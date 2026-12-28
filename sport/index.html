@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная спорта — Studio Factura</title>
+<meta name="description" content="Как выбрать спорт и кружок, правила честной игры, советы для болельщиков и тест «Какой спорт тебе подходит?». Сильный слабого не обидит.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--paper:#fbf8f1;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:20px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.masya{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;color:var(--gold);font-weight:700}
+.masya img{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.st{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px;align-content:start}
+.st .em{font-size:2.2rem}.em3d{width:64px;height:64px;border-radius:14px;display:block;margin-bottom:10px;box-shadow:0 4px 14px #0007}.st h2{margin:0;font:800 1.25rem/1.25 var(--f-d);color:var(--gold)}
+.st p{margin:0;color:var(--ink)}.st .tag{justify-self:start;font:800 .78rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#1a1406;background:var(--gold);border-radius:999px;padding:4px 10px}
+.st .tag.soon{background:#2a2c3d;color:var(--muted)}
+.truth{border:1px solid var(--gold);border-radius:18px;padding:14px 16px;text-align:center;font-weight:800;color:var(--gold);background:#1a1508}
+.invite{border:1px dashed var(--line);border-radius:20px;padding:18px;text-align:center;color:var(--muted)}.invite a{color:var(--gold);font-weight:800}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.w{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px;text-align:center}.w b{display:block;font:800 1.15rem var(--f-d);color:var(--gold)}.w small{color:var(--muted);font-weight:700}
+.big{border:1px solid var(--gold);border-radius:20px;background:#1a1508;padding:18px;display:grid;gap:8px;text-align:center}
+.big h2{margin:0;font:800 1.6rem var(--f-d);color:var(--gold)}
+.rules{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px}.rules h2{margin:0 0 8px;font:800 1.3rem var(--f-d);color:var(--gold)}.rules ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.game{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px}.game h2{margin:0;font:800 1.3rem var(--f-d);color:var(--gold)}
+.sit{font-size:1.1rem;font-weight:700}.opts{display:grid;gap:8px}.opts button{text-align:left;border:1px solid var(--line);background:#0c0d16;color:var(--ink);border-radius:12px;padding:12px 14px;font:700 1rem var(--f-b);cursor:pointer;min-height:44px}
+.opts button.ok{border-color:#7fd18b;background:#11241a}.opts button.no{border-color:#c0563f;background:#24120f}
+.fb{min-height:1.5em;font-weight:800}.go{border:0;border-radius:999px;padding:10px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px;justify-self:start}
+.res{font:800 1.15rem var(--f-d);color:var(--gold)}</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/risk/">⛰ Риск</a></nav>
+<section class="big"><h2>🏅 Всё о спорте</h2><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><a href="/nbn-zerkalo/sport/olympics/" style="color:var(--gold);font-weight:800">🏛 Олимпиады: от Эллады до 2028</a><a href="/nbn-zerkalo/sport/cups/" style="color:var(--gold);font-weight:800">🏆 Кубки, ФИФА, награды</a><a href="/nbn-zerkalo/sport/adaptive/" style="color:var(--gold);font-weight:800">♿ Спорт для людей с ограниченными возможностями</a><a href="/nbn-zerkalo/sport/all/" style="color:var(--gold);font-weight:800">📚 Все виды со значками</a><a href="/nbn-zerkalo/sport/unusual/" style="color:var(--gold);font-weight:800">🤹 Необычные виды</a><a href="/smoking/" style="color:var(--gold);font-weight:800">🚭 Спорт вместо сигарет</a></div></section>
+<header>
+<h1>Вселенная спорта</h1>
+<p>Спорт — это тоже борьба. Но борьба не только за то, чтобы доказать, что я лучший, а за то, чтобы <b>быть лучшим</b> — и не делать больно другим.</p>
+<div class="masya"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Кошка Масяня"><span>🐾 Мур! Настоящий чемпион сначала протягивает руку сопернику.</span></div>
+</header>
+<section class="big" aria-label="Девиз"><h2>💪 Сильный слабого не обидит</h2><p>Сила дана, чтобы защищать, а не обижать. Победа без уважения — не победа.</p></section>
+<section class="card" style="border-color:var(--gold)"><h2>📜 Виды спорта и Олимпиады</h2><p>Когда появился каждый вид, когда стал олимпийским, когда допустили женщин и какие виды сняли и почему. <a href="/nbn-zerkalo/sport/vidy/" style="color:var(--gold);font-weight:800">Открыть таблицы →</a></p></section>
+<section aria-label="Виды спорта"><h2 style="margin:0 0 10px;font:800 1.3rem var(--f-d);color:var(--gold)">🏅 Какой бывает спорт</h2><div class="grid">
+<article class="st"><img class="em3d" src="/nbn-zerkalo/img/sport/ico/komandnye.webp" alt="" width="256" height="256" loading="lazy"><h2>Командные</h2><p>Футбол, баскетбол, волейбол, хоккей, гандбол. Учат дружбе, пасу и победе вместе.</p></article><article class="st"><img class="em3d" src="/nbn-zerkalo/img/sport/ico/individualnye.webp" alt="" width="256" height="256" loading="lazy"><h2>Индивидуальные</h2><p>Теннис, лёгкая атлетика, гимнастика, плавание. Учат характеру и ответственности за себя.</p></article><article class="st"><img class="em3d" src="/nbn-zerkalo/img/sport/ico/edinoborstva.webp" alt="" width="256" height="256" loading="lazy"><h2>Единоборства</h2><p>Дзюдо, карате, борьба, бокс. Учат уважению, дисциплине и защите слабых — не нападению.</p></article><article class="st"><img class="em3d" src="/nbn-zerkalo/img/sport/ico/vodnye.webp" alt="" width="256" height="256" loading="lazy"><h2>Водные</h2><p>Плавание, гребля, водное поло. Укрепляют здоровье и дыхание.</p></article><article class="st"><img class="em3d" src="/nbn-zerkalo/img/sport/ico/um.webp" alt="" width="256" height="256" loading="lazy"><h2>Спорт ума</h2><p>Шахматы, шашки, го. Учат думать на несколько ходов вперёд.</p></article><article class="st"><img class="em3d" src="/nbn-zerkalo/img/sport/ico/semya.webp" alt="" width="256" height="256" loading="lazy"><h2>Для всей семьи</h2><p>Велосипед, лыжи, туризм, бег. Можно заниматься вместе с мамой, папой и бабушкой.</p></article></div></section>
+<section aria-label="Пляжный волейбол"><h2 style="margin:0 0 10px;font:800 1.3rem var(--f-d);color:var(--gold)">🏐 Пляжный волейбол — фигурки чемпионов</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px"><figure style="margin:0;border-radius:14px;overflow:hidden;background:#222"><img src="/nbn-zerkalo/img/sport/voleybol-1.webp" alt="Чемпионка с мячом" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><figcaption style="padding:6px 10px;font-weight:700">Чемпионка с мячом</figcaption></figure><figure style="margin:0;border-radius:14px;overflow:hidden;background:#222"><img src="/nbn-zerkalo/img/sport/voleybol-2.webp" alt="С золотой медалью" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><figcaption style="padding:6px 10px;font-weight:700">С золотой медалью</figcaption></figure><figure style="margin:0;border-radius:14px;overflow:hidden;background:#222"><img src="/nbn-zerkalo/img/sport/voleybol-3.webp" alt="Подача в прыжке" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><figcaption style="padding:6px 10px;font-weight:700">Подача в прыжке</figcaption></figure></div><p style="font-size:14px;opacity:.8">Песок, солнце и командная игра. Фигурки созданы ИР.</p></section>
+<section aria-label="Единоборства"><h2 style="margin:0 0 10px;font:800 1.3rem var(--f-d);color:var(--gold)">🥋 Единоборства — путь силы и уважения</h2><p>Единоборства начинаются с поклона. Ты кланяешься тренеру, залу и сопернику — потому что без соперника не станешь сильнее. Здесь учат <b>не нападать, а владеть собой</b>.</p><div class="grid"><article class="st"><h2>🥋 Дзюдо</h2><p>Японское «мягкий путь». Учит падать без страха, держать равновесие и использовать силу соперника. Хорошо с 5–6 лет.</p></article><article class="st"><h2>🥋 Карате</h2><p>«Пустая рука». Чёткая техника ударов и блоков, дисциплина и концентрация. Есть поединки и показательные ката.</p></article><article class="st"><h2>🤼 Борьба</h2><p>Вольная, греко-римская, самбо. Сила, ловкость и выносливость; один из древнейших видов спорта.</p></article><article class="st"><h2>🥊 Бокс</h2><p>Работа ног, реакция и техника. Начинают с лап, груши и лёгкого спарринга под присмотром тренера.</p></article><article class="st"><h2>🦵 Тхэквондо</h2><p>Корейское «путь ноги и руки»: высокие красивые удары ногой, гибкость и быстрота.</p></article><article class="st"><h2>🥷 Айкидо</h2><p>Не нападение, а защита: мягкие приёмы, которые останавливают соперника, не причиняя вреда.</p></article><article class="st"><h2>🧘 Кунг-фу и ушу</h2><p>Китайские школы: пластика, баланс, скорость. Часть программы — красивые формы-таолу.</p></article><article class="st"><h2>🤺 Фехтование</h2><p>Дуэль на шпагах, рапирах и саблях. Тоже единоборство: быстрая мысль и точное движение.</p></article><article class="st"><h2>🥋 Бразильское джиу-джитсу и тайский бокс</h2><p>Для подростков и взрослых: борьба в партере и удары. Только в проверенной секции с хорошим тренером.</p></article></div></section>
+<section class="rules"><h2>🥋 Правила татами</h2><ul>
+<li>Приёмы из зала нельзя применять на улице и в школе — только в защите, когда нет другого выхода.</li>
+<li>Уважай тренера, партнёра по паре и тех, кто слабее. Помогай новичку — когда-то и ты им был.</li>
+<li>Не торопись: цветные пояса идут по ступеням, и каждая ступень — это труд и характер.</li>
+<li>Перед занятиями — разминка, а после — растяжка. Защита (капа, перчатки, шлем) — обязательна там, где её требует тренер.</li>
+<li>Выбирай секцию, где сначала учат падать и уважать, а уже потом бить и бросать.</li>
+<li>Проигрыш — тоже урок. Поздравь победителя и спроси, чему у него поучиться.</li>
+</ul></section>
+<section class="game" aria-label="Тест">
+<h2>🎯 Тест «Какой спорт тебе подходит?»</h2>
+<p class="cnt" id="gc"></p><p class="sit" id="gs"></p><div class="opts" id="go"></div><p class="res" id="gr" role="status"></p>
+</section>
+<section class="rules"><h2>📝 Как выбрать кружок</h2><ul>
+<li>Попробуй 2–3 разных вида — на первые пробные занятия часто можно прийти бесплатно.</li>
+<li>Спроси в школе и в спортивных школах своего города, какие есть секции рядом с домом.</li>
+<li>Посмотри, как тренер говорит с детьми: хороший тренер хвалит, объясняет и никогда не унижает.</li>
+<li>Важно, чтобы тебе было интересно. Медали придут потом.</li>
+<li>Перед началом занятий покажись врачу.</li>
+</ul></section>
+<section class="rules"><h2>🤝 Правила честной игры</h2><ul>
+<li>Пожми руку сопернику — до и после игры.</li>
+<li>Уважай судью, даже если не согласен.</li>
+<li>Не делай больно намеренно. Упал соперник — помоги подняться.</li>
+<li>Проиграл — поздравь победителя. Выиграл — не унижай проигравшего.</li>
+<li>Без допинга и обмана: честная победа дороже любой медали.</li>
+</ul></section>
+<section class="rules"><h2>📣 Для болельщиков</h2><ul>
+<li>Болей за свою команду громко — но без оскорблений.</li>
+<li>Уважай болельщиков соперника: они любят свою команду так же, как ты свою.</li>
+<li>Никакого насилия — ни на стадионе, ни в интернете.</li>
+<li>Приходи на матч с семьёй: спорт — это праздник.</li>
+</ul></section>
+<section class="rules"><h2>🛡 Безопасность</h2><ul>
+<li>Всегда делай разминку.</li>
+<li>Шлем — на велосипеде, роликах, самокате и лыжах.</li>
+<li>Пей воду и отдыхай. Если болит — остановись и скажи тренеру.</li>
+</ul></section>
+<p class="invite">Тренер, спортивная школа или клуб? Хотите рассказать детям о своём спорте?<br>Напишите нам: <a href="mailto:partners@studiofactura.com">partners@studiofactura.com</a></p>
+</div>
+<script>
+(() => {
+  const Q = [["Тебе больше нравится…", [["играть вместе с друзьями", "team"], ["добиваться всего самому", "solo"], ["думать и придумывать", "mind"]]], ["После школы у тебя много энергии?", [["Очень! Хочется бегать", "team"], ["Средне — люблю спокойно и точно", "solo"], ["Больше хочется посидеть и подумать", "mind"]]], ["Что тебе важнее?", [["Победить командой", "team"], ["Стать сильнее и смелее", "fight"], ["Красиво и точно двигаться", "solo"]]], ["Как ты относишься к воде?", [["Обожаю плавать!", "water"], ["Нормально", "solo"], ["Лучше на суше", "team"]]]], R = {"team": "⚽ Тебе подойдут командные виды: футбол, баскетбол, волейбол.", "solo": "🎾 Тебе подойдут индивидуальные виды: теннис, лёгкая атлетика, гимнастика.", "mind": "♟ Попробуй шахматы — спорт ума! А для тела — плавание или велосипед.", "fight": "🥋 Попробуй единоборства: дзюдо, карате или борьбу. Помни: сильный слабого не обидит.", "water": "🏊 Тебе подойдут водные виды: плавание, водное поло, гребля."};
+  let i = 0, sc = {};
+  const $ = (id) => document.getElementById(id);
+  function show() {
+    $("go").replaceChildren();
+    if (i >= Q.length) {
+      const best = Object.entries(sc).sort((a, b) => b[1] - a[1])[0][0];
+      $("gc").textContent = ""; $("gs").textContent = "Мур! Вот что тебе может подойти:"; $("gr").textContent = R[best] + " Попробуй — и выбери то, что понравится больше всего!";
+      const b = document.createElement("button"); b.type = "button"; b.textContent = "Пройти ещё раз"; b.onclick = () => { i = 0; sc = {}; $("gr").textContent = ""; show(); }; $("go").append(b); return;
+    }
+    $("gc").textContent = `Вопрос ${i + 1} из ${Q.length}`; $("gs").textContent = Q[i][0];
+    Q[i][1].forEach(([t, k]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { sc[k] = (sc[k] || 0) + 1; i++; show(); }; $("go").append(b); });
+  }
+  show();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

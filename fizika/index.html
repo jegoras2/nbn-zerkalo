@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная физики: загадки, которые можно потрогать — Studio Factura</title>
+<meta name="description" content="Парадокс Аристотеля, дышащая Вселенная и другие загадки физики простыми словами, с анимациями.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1d2b50,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:16px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.2rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#6bd0ff,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px}
+.card h2{margin:0;font:800 1.4rem/1.2 var(--f-d);color:var(--gold)}
+.card p{margin:0}.card .k{color:var(--gold);font-weight:800}
+canvas{width:100%;height:auto;border-radius:14px;background:#0b0c16;border:1px solid var(--line);display:block}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{border:0;border-radius:999px;padding:10px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px}
+.note{border:1px dashed var(--line);border-radius:16px;padding:12px 16px;color:var(--muted);font-size:.95rem}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:.95rem}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/kosmos/">🪐 Космос</a></nav>
+<header><h1>Вселенная физики</h1><p>Загадки, над которыми люди думают тысячи лет. Нажми, посмотри, подумай. Мы объясняем простыми словами и честно говорим, где учёные ещё спорят.</p></header>
+
+<section class="card" id="aristotle" aria-labelledby="ar-h">
+<h2 id="ar-h">🎡 Парадокс колеса Аристотеля</h2>
+<p>Возьми два колеса разного размера, жёстко скреплённых одной осью, как колесо с большой ступицей. Большое катится по земле, а малое по выступу, приподнятому над землёй. Они делают оборот вместе, и ось проезжает ровно длину окружности большого колеса.</p>
+<p>Но малое колесо тоже сделало один оборот, а его окружность короче. Как оно проехало столько же, сколько большое? Это называют парадоксом Аристотеля, хотя описан он в сборнике «Механические проблемы», который приписывают его школе. Над ним думал и Галилей.</p>
+<canvas id="cv" width="760" height="300" aria-label="Анимация: два скреплённых колеса катятся по двум дорожкам"></canvas>
+<div class="lg"><span><i style="background:#f6cf63"></i>след большого колеса: отпечатки без пропусков</span><span><i style="background:#6bd0ff"></i>след малого колеса: отпечатки с пропусками</span></div>
+<div class="btns"><button type="button" id="pl">⏸ Пауза</button><button type="button" id="rs">↺ Сначала</button></div>
+<p><span class="k">Разгадка.</span> Оба колеса не могут одновременно катиться без проскальзывания. Если большое катится честно по земле (так мы видим на картинке), то малое по своему выступу на самом деле проскальзывает: на каждом обороте оно «пропускает» кусочки дорожки. Видно по синим отпечаткам: между ними пустые промежутки. Если бы мы заставили малое катиться без проскальзывания, то проскальзывало бы большое.</p>
+<p><span class="k">Где это нужно.</span> Тот же принцип в автомобиле. На повороте внешнее колесо проходит больший путь, чем внутреннее, и дифференциал позволяет им крутиться с разной скоростью, чтобы ни одно не буксовало.</p>
+<p class="note">Чистое качение значит, что точка касания колеса с дорогой в этот миг стоит на месте. Для двух поверхностей сразу у жёстко скреплённых колёс так сделать нельзя.</p>
+</section>
+</div>
+<script>
+(()=>{const c=document.getElementById("cv"),g=c.getContext("2d"),W=c.width,R=64,r=36,cy=170,base=cy+R,rail=cy+r,x0=70,step=Math.PI/10;let th=0,run=true,last=0;
+function line(y,a,b,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a,y);g.lineTo(b,y);g.stroke()}
+function draw(){g.clearRect(0,0,W,c.height);
+line(base+3,20,W-20,"#555",3);
+g.fillStyle="#2a2c3d";g.fillRect(x0-30,rail+2,W-x0-10,base-rail-2+1);
+line(rail+1,x0-30,W-20,"#888",3);
+const n=Math.floor(th/step);
+for(let k=0;k<=n;k++){const a=Math.min(th,(k+1)*step)-k*step;if(a<=0)continue;const xs=x0+R*k*step;
+line(base+9,xs,xs+R*a-1,"#f6cf63",5);
+line(rail+7,xs,xs+r*a-1,"#6bd0ff",5)}
+const x=x0+R*th;
+g.save();g.translate(x,cy);g.rotate(th);
+g.fillStyle="#0e1630";g.strokeStyle="#f6cf63";g.lineWidth=3;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.stroke();
+g.strokeStyle="#6bd0ff";g.lineWidth=3;g.beginPath();g.arc(0,0,r,0,7);g.stroke();
+g.strokeStyle="#ffffff55";g.lineWidth=2;for(let i=0;i<6;i++){g.beginPath();g.moveTo(0,0);g.lineTo(R*Math.cos(i*Math.PI/3),R*Math.sin(i*Math.PI/3));g.stroke()}
+g.fillStyle="#fff";g.beginPath();g.arc(R-8,0,5,0,7);g.fill();g.restore();
+g.fillStyle="#f1efe9";g.font="700 14px Nunito,sans-serif";g.fillText("оборотов: "+(th/(2*Math.PI)).toFixed(1),20,24)}
+function loop(t){if(run){const dt=Math.min(40,t-last);th+=dt*0.0018;if(R*th>W-x0-R-20)th=0}last=t;draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+document.getElementById("pl").onclick=e=>{run=!run;e.target.textContent=run?"⏸ Пауза":"▶ Дальше"};
+document.getElementById("rs").onclick=()=>{th=0}})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body></html>

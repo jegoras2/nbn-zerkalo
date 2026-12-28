@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проведи свой мастер-класс — Studio Factura</title>
+<meta name="description" content="Любой человек может провести мастер-класс на нашем проекте: с переводчиком на языки учеников. Студии достаётся 5,5% от прибыли.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#14110c;--panel:#1e1a13;--ink:#f3ecdc;--muted:#bdb29a;--line:#3a3222;--gold:#e8b44a;--ok:#4cc27f;--bad:#ff8a73;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a2214,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 var(--f-b)}
+.wrap{max-width:860px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 80px;display:grid;gap:22px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,5.6vw,3rem)/1.08 var(--f-d);color:var(--gold);text-wrap:balance}
+.lead{margin:0 auto;max-width:60ch;text-align:center;color:var(--muted);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:12px}
+h2{margin:0;font:800 1.4rem/1.2 var(--f-d);color:var(--gold)}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+.big{padding:14px 18px;border-radius:16px;background:linear-gradient(90deg,#e8b44a22,transparent);border-left:4px solid var(--gold);font-weight:800;color:#fff4d6}
+.note{margin:0;color:var(--muted);font-size:.95rem}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-weight:800}
+input,select,textarea{width:100%;font:700 1.02rem var(--f-b);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0f0d09;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--gold);flex:none}
+.btn{border:0;border-radius:999px;padding:13px 22px;font:800 1.05rem var(--f-b);cursor:pointer;background:var(--gold);color:#14110c;justify-self:start}
+.btn:disabled{opacity:.5;cursor:default}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+#msg{font-weight:800;min-height:1.4em}
+#msg.ok{color:var(--ok)}#msg.bad{color:var(--bad)}
+.own .z{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:4px}
+.own .z b{color:var(--gold)}
+.own button{justify-self:start;border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:6px 12px;font:800 .85rem var(--f-b);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/nbn-zerkalo/mastera/">← Вселенная мастеров</a></div>
+  <h1>Проведи свой мастер-класс</h1>
+  <p class="lead">Ты умеешь что-то красивое, полезное или необычное? Расскажи об этом людям. На нашем проекте мастер говорит на своём языке, а каждый ученик слушает и читает на своём: перевод делает Иной Разум.</p>
+
+  <section class="card">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li>Присылаешь заявку: тема, о чём мастер-класс, на каком языке ты говоришь.</li>
+      <li>Мы смотрим заявку и отвечаем тебе на почту. Вместе выбираем дату и формат.</li>
+      <li>Проводишь занятие в нашей <a href="/nbn-zerkalo/masterclass/" style="color:var(--gold)">комнате с переводчиком</a>: ученики из разных стран видят демонстрацию и субтитры на своём языке.</li>
+      <li>Мастер-класс может быть бесплатным или платным: цену назначаешь ты. Свои занятия мастера добавляют в <a href="/nbn-zerkalo/mastera/raspisanie/" style="color:var(--gold)">расписании</a>, зрители записываются там же.</li>
+      <li>Эфир записывается: после занятия запись попадает в <a href="/nbn-zerkalo/masterclass/arhiv/" style="color:var(--gold)">архив</a>. Её можно смотреть с оригинальным голосом или с переводом на английский, литовский и русский.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Условия</h2>
+    <div class="big">Студии Factura достаётся 5,5% от прибыли с твоего мастер-класса. Остальное — твоё.</div>
+    <p style="margin:0">Прибылью считаем оплаты учеников за вычетом комиссии платёжной системы. Если мастер-класс бесплатный, студии ты ничего не должен. Мы даём площадку, переводчика и показ мастер-класса людям со всего мира.</p>
+    <p class="note">Занятия должны быть добрыми и безопасными, особенно с детьми. Права на показываемые работы и музыку должны быть твоими. Мы оставляем за собой право не принять заявку.</p>
+  </section>
+
+  <section class="card">
+    <h2>Заявка</h2>
+    <form id="f" novalidate>
+      <div class="g2">
+        <label>Как тебя зовут<input name="name" maxlength="80" autocomplete="name" required></label>
+        <label>Почта для ответа<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
+      </div>
+      <div class="g2">
+        <label>На каком языке ты ведёшь занятие<input name="lang" maxlength="40" placeholder="например: русский"></label>
+        <label>Когда удобно<input name="when" maxlength="80" placeholder="например: по выходным вечером"></label>
+      </div>
+      <label>Тема мастер-класса<input name="topic" maxlength="120" required></label>
+      <label>О чём мастер-класс и кому он подойдёт<textarea name="about" maxlength="1500" required></textarea></label>
+      <label>Бесплатный или платный (цена по желанию)<input name="price" maxlength="40" placeholder="например: бесплатно / 15 €"></label>
+      <div class="hp" aria-hidden="true"><input name="hp" tabindex="-1" autocomplete="off"></div>
+      <label class="chk"><input type="checkbox" name="terms"><span>Согласен с условиями: студии Factura достаётся 5,5% от прибыли с моего мастер-класса.</span></label>
+      <button class="btn" id="go" type="submit">Отправить заявку</button>
+      <div id="msg" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card own" id="own" hidden><h2>Заявки (видит только хозяин)</h2><div id="list"></div></section>
+</div>
+<script>
+(function(){
+  var f=document.getElementById("f"),msg=document.getElementById("msg"),go=document.getElementById("go");
+  function say(t,c){msg.textContent=t;msg.className=c||"";}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d={};new FormData(f).forEach(function(v,k){d[k]=v;});d.terms=f.terms.checked;
+    go.disabled=true;say("Отправляю…");
+    fetch("/api/mk-zayavki",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)})
+      .then(function(r){return r.json().catch(function(){return {};});})
+      .then(function(j){
+        if(j.ok){say("Спасибо! Заявка получена. Мы ответим тебе на почту.","ok");f.reset();}
+        else say(j.text||"Не получилось отправить. Попробуй ещё раз.","bad");
+      })
+      .catch(function(){say("Нет связи. Попробуй ещё раз.","bad");})
+      .then(function(){go.disabled=false;});
+  });
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function load(){
+    fetch("/api/mk-zayavki").then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.items)return;
+      var box=document.getElementById("list");document.getElementById("own").hidden=false;
+      box.innerHTML=j.items.length?"":"<p class='note'>Пока заявок нет.</p>";
+      j.items.forEach(function(z){
+        var d=document.createElement("div");d.className="z";
+        d.innerHTML="<b>"+esc(z.topic)+"</b><div>"+esc(z.name)+" · "+esc(z.email)+(z.lang?" · "+esc(z.lang):"")+"</div><div>"+esc(z.about)+"</div><div class='note'>Цена: "+esc(z.price||"не указана")+(z.when?" · Когда: "+esc(z.when):"")+" · "+new Date(z.ts).toLocaleDateString("ru")+"</div>";
+        var b=document.createElement("button");b.textContent="Удалить";
+        b.onclick=function(){fetch("/api/mk-zayavki",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({act:"del",id:z.id})}).then(load);};
+        d.appendChild(b);box.appendChild(d);
+      });
+    }).catch(function(){});
+  }
+  load();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body>
+</html>

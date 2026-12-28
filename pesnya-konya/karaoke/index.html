@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Караоке · «Верный конь»</title>
+<meta name="description" content="Караоке «Верный конь»: слова бегут вместе с песней, голос можно убавить и петь самому.">
+<style>
+:root{--bg:#120b1a;--ink:#f3ecf7;--mut:#c3b2d4;--gold:#e9c46a;--accent:#b07bd6;--line:#2c1f3d;--card:#1a1026;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#2a1740 0%,var(--bg) 55%) fixed,var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1{font:600 clamp(2rem,6vw,3rem)/1.1 Georgia,serif;margin:6px 0 4px;background:linear-gradient(94deg,#e9c46a,#f3ecf7 50%,#b07bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0 0 16px}
+a{color:var(--gold)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 16px system-ui;border:0;border-radius:999px;padding:12px 20px;color:#160c22;background:linear-gradient(94deg,#b07bd6,#e9c46a);cursor:pointer}
+button.alt{background:#2c1f3d;color:var(--ink)}
+button:disabled{opacity:.5}
+.row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.row label{min-width:120px;color:var(--mut);font-size:15px}
+input[type=range]{flex:1;min-width:140px;accent-color:#e9c46a}
+#bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;cursor:pointer}
+#bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px}
+#lyr{height:min(52vh,420px);overflow-y:auto;scroll-behavior:smooth;padding:30vh 6px;text-align:center}
+.l{font:600 1.35rem/1.45 Georgia,serif;color:#7d6b92;margin:4px 0;transition:.25s}
+.l.cur{color:#fff;font-size:1.7rem;text-shadow:0 0 18px #e9c46a99}
+.l.past{color:#9b88b3}
+.s{font:600 12px/1 system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+.note{color:var(--mut);font-size:14px;margin:6px 0 0}
+#tap{display:none;width:100%;padding:22px;font-size:20px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="/nbn-zerkalo/pesnya-konya/">← Песня коня</a>
+  <h1>🎤 Караоке · «Верный конь»</h1>
+  <p class="sub">Слова бегут вместе с песней. Убавь голос — и пой сам.</p>
+
+  <div class="box">
+    <div class="ctl">
+      <button id="play">▶ Играть</button>
+      <button class="alt" id="stop">⏹ С начала</button>
+      <button class="alt" id="minus">🎼 Минус (без голоса)</button>
+      <span id="time" style="color:var(--mut)">0:00</span>
+    </div>
+    <div id="bar"><i></i></div>
+    <div class="row"><label>Голос певца</label><input type="range" id="vox" min="0" max="100" value="100"><span id="voxv" style="width:44px">100%</span></div>
+    <div class="row"><label>Слова: раньше/позже</label><button class="alt" id="m">−0,5 с</button><button class="alt" id="p">+0,5 с</button><span id="off" style="color:var(--mut)">0 с</span></div>
+    <p class="note">«Голос певца» убирает то, что звучит по центру (так обычно стоит голос). Это <b>примерный минус</b>: полностью голос не пропадает, и бас становится тише. Для чистого минуса нужен отдельный трек без голоса.</p>
+  </div>
+
+  <div class="box" id="lyr"></div>
+
+  <div class="box">
+    <div class="ctl"><button class="alt" id="sync">🖐 Разметить слова под песню</button><button class="alt" id="reset">Сбросить разметку</button></div>
+    <button id="tap">СЛЕДУЮЩАЯ СТРОКА ▶</button>
+    <p class="note" id="syncnote">Слова выставлены по голосу певца, но могут чуть расходиться. Хочешь точно: нажми «Разметить», слушай песню и жми большую кнопку в тот момент, когда певец начинает каждую строку. Разметка сохранится на этом устройстве.</p>
+  </div>
+</div>
+<audio id="au" src="/nbn-zerkalo/media/cygane/vernyj-kon-ru.mp3" preload="auto" crossorigin="anonymous"></audio>
+<script>
+const TXT=`#Куплет 1
+Помнишь, как жеребёнком я к тебе пришёл,
+Ты гриву мне гладил и хлеб приносил.
+По пыльным дорогам, сквозь ветер и дождь,
+Я кибитку твою с песнями вёз.
+#Перед припевом
+Ты мне был братом, я тебе — крылом,
+Мы с тобой были одним табором.
+#Припев
+Не плачь, мой друг, не грусти обо мне,
+Я был тебе верным — и в счастье, и в беде.
+Спасибо за ласку, за тёплую руку,
+За то, что меня ты любил как друга.
+Я ушёл навсегда за последний закат,
+Но топот мой слышишь — я рядом, мой брат.
+#Куплет 2
+Сколько костров мы с тобой обошли,
+Сколько дорог от земли до земли.
+Ты пел мне под звёздами старый напев,
+А я засыпал, твою песню согрев.
+#Перед припевом
+Годы прошли, побелела грива,
+Но сердце моё тебе было верно.
+#Припев
+Не плачь, мой друг, не грусти обо мне,
+Я был тебе верным — и в счастье, и в беде.
+Спасибо за ласку, за тёплую руку,
+За то, что меня ты любил как друга.
+Я ушёл навсегда за последний закат,
+Но топот мой слышишь — я рядом, мой брат.
+#Бридж
+Когда над полем ветер запоёт,
+Знай — это я пролетел вперёд.
+Я пасусь на лугах, где трава до небес,
+И жду, когда снова ты сядешь мне в седло.
+#Последний припев
+Не плачь, мой друг, не грусти обо мне,
+Я был тебе верным — и в счастье, и в беде.
+Спасибо за ласку, за нежность твою…
+Я верный твой конь. Я всегда тебя жду.`;
+const au=document.getElementById('au'),lyr=document.getElementById('lyr'),$=id=>document.getElementById(id);
+const items=[];TXT.split('\n').forEach(t=>t[0]==='#'?items.push({s:t.slice(1)}):items.push({t}));
+const lines=items.filter(x=>x.t);
+let els=[];
+items.forEach(x=>{const d=document.createElement('div');if(x.s){d.className='s';d.textContent=x.s}else{d.className='l';d.textContent=x.t;els.push(d)}lyr.appendChild(d)});
+const KEY='konj-karaoke-v1';let times=null,off=0;
+try{times=JSON.parse(localStorage.getItem(KEY)||'null');if(times&&times.length!==lines.length)times=null}catch(e){}
+function estimate(){const D=au.duration||272,a=14,b=D-10;let w=lines.map((x,i)=>x.t.length+(i&&items[items.indexOf(x)-1].s?18:0));const tot=w.reduce((p,c)=>p+c,0);let acc=0;return w.map(v=>{const t=a+(b-a)*acc/tot;acc+=v;return t})}
+const AUTO=[16.9, 26.4, 34.8, 43.2, 52.1, 59.4, 65.7, 72.2, 81.2, 86.2, 95.3, 104.7, 116.3, 125.1, 130.9, 136.9, 144.5, 152.6, 157.9, 165.7, 172.9, 182.3, 191.4, 198.7, 208.8, 213.3, 217.6, 223.1, 229.1, 237.0, 244.2, 251.7];
+let T=()=>times||AUTO;
+function fmt(s){s=Math.max(0,s|0);return(s/60|0)+':'+String(s%60).padStart(2,'0')}
+let cur=-1;
+function tick(){const t=au.currentTime-off,tt=T();let i=-1;for(let k=0;k<tt.length;k++)if(t>=tt[k])i=k;
+ if(i!==cur){cur=i;els.forEach((e,k)=>{e.className='l'+(k===i?' cur':k<i?' past':'')});if(i>=0){const e=els[i];lyr.scrollTop=e.offsetTop-lyr.clientHeight/2+e.clientHeight/2}}
+ $('time').textContent=fmt(au.currentTime)+' / '+fmt(au.duration||0);$('bar').firstElementChild.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+$('play').onclick=()=>{initAudio();if(au.paused){au.play();$('play').textContent='⏸ Пауза'}else{au.pause();$('play').textContent='▶ Играть'}};
+const FULL='/nbn-zerkalo/media/cygane/vernyj-kon-ru.mp3',MINUS='/nbn-zerkalo/media/songs/kon-minus-ru.mp3';let isMinus=false;
+$('minus').onclick=()=>{const t=au.currentTime,pl=!au.paused;isMinus=!isMinus;au.src=isMinus?MINUS:FULL;au.onloadedmetadata=()=>{au.currentTime=t;if(pl)au.play()};
+ $('minus').textContent=isMinus?'🎤 Вернуть голос певца':'🎼 Минус (без голоса)';$('vox').disabled=isMinus;$('voxv').textContent=isMinus?'минус':'100%';if(!isMinus){$('vox').value=100;setVox()}else{if(dry)dry.gain.value=1;if(side)side.gain.value=0}};
+au.onpause=()=>{$('play').textContent='▶ Играть'};au.onplay=()=>{$('play').textContent='⏸ Пауза'};
+$('stop').onclick=()=>{au.currentTime=0;cur=-1};
+$('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*(au.duration||0)};
+$('m').onclick=()=>{off-=.5;$('off').textContent=off.toFixed(1).replace('.',',')+' с'};$('p').onclick=()=>{off+=.5;$('off').textContent=off.toFixed(1).replace('.',',')+' с'};
+// минус: убираем центр (L−R)
+let ac,dry,side;
+function initAudio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(au),sp=ac.createChannelSplitter(2);
+ dry=ac.createGain();side=ac.createGain();const gl=ac.createGain(),gr=ac.createGain(),sum=ac.createGain();gr.gain.value=-1;
+ src.connect(dry);dry.connect(ac.destination);src.connect(sp);sp.connect(gl,0);sp.connect(gr,1);gl.connect(sum);gr.connect(sum);sum.connect(side);side.connect(ac.destination);setVox()}catch(e){}}
+function setVox(){const v=$('vox').value/100;$('voxv').textContent=Math.round(v*100)+'%';if(!ac)return;dry.gain.value=v;side.gain.value=(1-v)*1.2}
+$('vox').oninput=()=>{initAudio();setVox()};
+// разметка
+let syncing=false,st=[];
+$('sync').onclick=()=>{syncing=true;st=[];au.currentTime=0;initAudio();au.play();$('tap').style.display='block';$('tap').textContent='СТРОКА 1 НАЧИНАЕТСЯ ▶';$('syncnote').textContent='Жми кнопку (или пробел) в начале каждой строки.'};
+function tap(){if(!syncing)return;st.push(au.currentTime);els.forEach((e,k)=>e.className='l'+(k===st.length?' cur':k<st.length?' past':''));
+ if(st.length>=lines.length){syncing=false;times=st.slice();try{localStorage.setItem(KEY,JSON.stringify(times))}catch(e){}$('tap').style.display='none';$('syncnote').textContent='Готово! Разметка сохранена на этом устройстве.';cur=-1;au.currentTime=0}else{$('tap').textContent='СТРОКА '+(st.length+1)+' НАЧИНАЕТСЯ ▶';const e=els[st.length];lyr.scrollTop=e.offsetTop-lyr.clientHeight/2}}
+$('tap').onclick=tap;document.addEventListener('keydown',e=>{if(e.code==='Space'&&syncing){e.preventDefault();tap()}});
+$('reset').onclick=()=>{times=null;try{localStorage.removeItem(KEY)}catch(e){}cur=-1;$('syncnote').textContent='Разметка сброшена — слова снова выставлены примерно.'};
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body></html>

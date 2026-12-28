@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Стихотворный ринг — Studio Factura</title>
+<meta name="description" content="Стихотворный ринг: человек против ИР. Одна тема, два стиха без подписи. Угадай, где писал человек, а где Иной Разум, и проголосуй за лучший.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#120d0b;--panel:#1d1613;--ink:#f3ebe3;--muted:#b9a99c;--line:#3a2c25;--red:#e0503c;--blue:#4f8cff;--gold:#f2c35b;--f-d:"Cormorant Garamond",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(90% 55% at 50% 0%,#3a1d16,var(--bg) 70%) fixed;color:var(--ink);font:17px/1.6 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;display:grid;gap:10px;justify-items:center;padding-top:14px}
+.eb{font:800 12px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font:700 clamp(2.4rem,7vw,4.2rem)/1 var(--f-d);text-wrap:balance}
+h1 .vs{display:block;font:800 clamp(1rem,3vw,1.3rem)/1.4 var(--f-b);letter-spacing:.08em;margin-top:8px}
+h1 .vs i{font-style:normal;color:var(--red)}h1 .vs em{font-style:normal;color:var(--blue)}
+header p{margin:0;max-width:62ch;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.rules{grid-template-columns:1fr}}
+.rules div{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;min-width:0}
+.rules b{display:block;font-weight:800}
+.round{border:2px solid var(--line);border-radius:22px;background:var(--panel);padding:20px;display:grid;gap:16px}
+.round h2{margin:0;font:700 2rem/1.1 var(--f-d)}
+.round .th{color:var(--gold);font-weight:800}
+.corners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.corners{grid-template-columns:1fr}}
+.poem{border-radius:16px;padding:18px;background:#0f0b09;border:2px solid var(--line);display:grid;gap:10px;min-width:0}
+.poem.a{border-color:#e0503c88}.poem.b{border-color:#4f8cff88}
+.poem h3{margin:0;font:800 1rem var(--f-b);letter-spacing:.1em;text-transform:uppercase}
+.poem.a h3{color:var(--red)}.poem.b h3{color:var(--blue)}
+.poem pre{margin:0;white-space:pre-wrap;font:600 italic 1.3rem/1.45 var(--f-d);color:var(--ink)}
+.who{font-weight:800;color:var(--gold)}
+.q{display:grid;gap:10px;justify-items:center;text-align:center}
+.q b{font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btns button{border:2px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;padding:11px 20px;font:800 16px var(--f-b);cursor:pointer}
+.btns button[aria-pressed=true]{background:var(--gold);color:#1a1006}
+.res{width:100%;max-width:440px;display:grid;gap:8px;text-align:left}
+.pr{display:grid;grid-template-columns:max-content 1fr 40px;gap:8px;align-items:center;font-weight:700}
+.pr i{display:block;height:14px;border-radius:9px;background:var(--line);overflow:hidden}.pr i b{display:block;height:100%;background:var(--gold);transition:width .5s}
+.wait{border:1px dashed #f2c35b88;border-radius:16px;padding:18px;text-align:center;display:grid;gap:6px;background:#f2c35b0a}
+.wait .bell{font-size:40px;line-height:1}
+.mine{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px}
+.mine h2{margin:0;font:700 1.8rem var(--f-d)}
+.mine code{user-select:all;background:#0f0b09;border:1px dashed var(--gold);border-radius:8px;padding:2px 8px;color:var(--gold);font:800 16px var(--f-b)}
+footer{color:var(--muted);text-align:center;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></nav>
+<header>
+<span class="eb">Studio Factura · Ринг</span>
+<h1>Стихотворный ринг<span class="vs"><i>🥊 Человек</i> против <em>ИР 🤖</em></span></h1>
+<p>Одна тема — два стиха без подписи. В одном углу ринга пишет человек, в другом — Иной Разум. Сможешь угадать, кто где? А какой стих тронул тебя сильнее?</p>
+</header>
+<section class="rules">
+<div><b>🔔 1. Тема раунда</b>Оба соперника пишут на одну тему и не видят стих друг друга.</div>
+<div><b>🕵️ 2. Угадай</b>Прочитай оба стиха и угадай, какой написал ИР. После ответа откроем авторов.</div>
+<div><b>🏆 3. Голосуй</b>Отдай голос за стих, который понравился больше, — неважно, чей он.</div>
+</section>
+<div id="rounds"></div>
+<section class="mine">
+<h2>✍️ Выйди на ринг сам</h2>
+<p>Хочешь сразиться с ИР? Пришли нам свой стих на тему ближайшего раунда (или предложи новую тему). Самые смелые выйдут на ринг под своим именем или псевдонимом — как захочешь.</p>
+<p>Пиши: <code>partners@studiofactura.com</code></p>
+</section>
+<footer>© 2026 Studio Factura · Стихотворный ринг. Стих ИР пишет Шурик — помощник Studio Factura на базе Claude.</footer>
+</div>
+<script>
+(()=>{const box=document.getElementById("rounds");
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+async function api(P,choice){try{const r=await fetch("/api/golos?poll="+P,choice?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({choice})}:{});if(!r.ok)throw 0;return await r.json()}catch{return null}}
+function round(R){const s=document.createElement("section");s.className="round";
+ if(!R.a||!R.b){s.innerHTML=`<h2>Раунд ${R.n}</h2><p class="th">Тема: «${esc(R.theme)}»</p><div class="wait"><span class="bell">🔔</span><b>Раунд скоро начнётся</b><p style="margin:0;color:var(--muted)">${esc(R.note||"")}</p></div>`;return s}
+ const P="ring-"+R.n,G="sf-ring-guess-"+R.n;
+ s.innerHTML=`<h2>Раунд ${R.n}</h2><p class="th">Тема: «${esc(R.theme)}»</p><div class="corners"><article class="poem a"><h3>🔴 Красный угол</h3><pre>${esc(R.a.text)}</pre><span class="who" hidden></span></article><article class="poem b"><h3>🔵 Синий угол</h3><pre>${esc(R.b.text)}</pre><span class="who" hidden></span></article></div>
+ <div class="q guess"><b>🕵️ Где писал ИР?</b><div class="btns"><button type="button" data-c="a">🔴 Красный угол</button><button type="button" data-c="b">🔵 Синий угол</button></div><p class="gr" hidden></p></div>
+ <div class="q vote"><b>🏆 Какой стих лучше?</b><div class="btns"><button type="button" data-c="a">🔴 Красный</button><button type="button" data-c="b">🔵 Синий</button></div><div class="res"></div></div>`;
+ const who=s.querySelectorAll(".who"),gr=s.querySelector(".gr");
+ function reveal(g){who[0].textContent="✍️ "+R.a.author;who[1].textContent="✍️ "+R.b.author;who.forEach(w=>w.hidden=false);
+  s.querySelectorAll(".guess button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===g));
+  gr.hidden=false;gr.innerHTML=g===R.ai?"🎉 Угадал! Глаз-алмаз.":"😮 Не угадал — ИР тебя перехитрил!"}
+ const g0=ls(G);if(g0)reveal(g0);
+ s.querySelectorAll(".guess button").forEach(b=>b.onclick=()=>{if(ls(G))return;ls(G,b.dataset.c);reveal(b.dataset.c)});
+ const vb=[...s.querySelectorAll(".vote button")],res=s.querySelector(".res"),N={a:"🔴 Красный",b:"🔵 Синий"};
+ function draw(c,mine){vb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===mine));if(!c){res.innerHTML=mine?"<p>Спасибо за голос!</p>":"";return}const t=(c.a+c.b)||1;res.innerHTML=["a","b"].map(k=>`<div class="pr"><span>${N[k]}</span><i><b style="width:${Math.round(c[k]/t*100)}%"></b></i><span>${c[k]}</span></div>`).join("")}
+ api(P).then(d=>draw(d&&d.counts,(d&&d.mine)||ls("sf-poll-"+P)));
+ vb.forEach(b=>b.onclick=async()=>{ls("sf-poll-"+P,b.dataset.c);draw(null,b.dataset.c);const d=await api(P,b.dataset.c);draw(d&&d.counts,b.dataset.c)});
+ return s}
+fetch("/nbn-zerkalo/data/ring.json?v=1").then(r=>r.json()).then(j=>{j.rounds.slice().reverse().forEach(R=>box.append(round(R)))});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

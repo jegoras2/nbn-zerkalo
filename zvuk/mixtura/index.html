@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mixtura — пульт сведения — Studio Factura</title>
+<meta name="description" content="Настоящий пульт звукорежиссёра сведения: двигай ползунки, крути панораму, жми «тихо» и «соло» и слушай, как меняется трек.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#20305a,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;font:800 clamp(1.8rem,6vw,3rem)/1.05 var(--f-d);background:linear-gradient(90deg,#6fb7ff,#9db8ff,#f6cf63);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:8px 0 0;color:var(--muted);max-width:68ch}
+.cab{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.cab img{width:100%;display:block;cursor:zoom-in}
+.cab figcaption{padding:8px 14px;font-size:14px;color:var(--muted);background:var(--panel)}
+.desk{border:2px solid #b8923a;border-radius:20px;background:linear-gradient(180deg,#26210f,#14110a);padding:16px;display:grid;gap:14px;box-shadow:0 10px 30px #000a}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:800 15px var(--f-b);border:1px solid #b8923a;background:#1d1809;color:var(--gold);border-radius:12px;padding:10px 16px;cursor:pointer}
+.btn:hover{background:#2c2410}.btn.on{background:var(--gold);color:#201807}
+.bpm{color:var(--muted);font-weight:700}
+.chs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.ch{flex:1 0 108px;max-width:150px;border:1px solid #4a3d1c;border-radius:14px;background:#0f0d07;padding:10px 6px;display:grid;gap:8px;justify-items:center}
+.ch h3{margin:0;font:800 13px/1.2 var(--f-d);text-align:center;color:var(--gold);min-height:32px;display:flex;align-items:center}
+.ms{display:flex;gap:6px;min-height:30px}
+.ms button{width:34px;height:30px;border-radius:8px;border:1px solid #4a3d1c;background:#1a160b;color:var(--muted);font:800 14px var(--f-b);cursor:pointer}
+.ms .m.on{background:#d94b3d;color:#fff;border-color:#d94b3d}.ms .s.on{background:#f6cf63;color:#201807;border-color:#f6cf63}
+.pan{width:84px}
+.lab{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.fm{display:flex;gap:8px;align-items:stretch;height:190px}
+.fw{position:relative;width:46px;height:190px}
+.tri{position:absolute;inset:0;background:linear-gradient(0deg,#6a5420,#f6cf63);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);opacity:.55}
+.fw input{position:absolute;inset:0;width:46px;height:190px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;writing-mode:vertical-lr;direction:rtl;cursor:ns-resize;touch-action:none}
+.fw input::-webkit-slider-runnable-track{background:transparent;width:46px;height:190px}
+.fw input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:20px;border-radius:5px;background:linear-gradient(180deg,#ffe9a6,#c99a2e);border:1px solid #6b4f10;box-shadow:0 2px 6px #000a}
+.fw input::-moz-range-track{background:transparent}
+.fw input::-moz-range-thumb{width:44px;height:20px;border-radius:5px;background:linear-gradient(180deg,#ffe9a6,#c99a2e);border:1px solid #6b4f10}
+canvas.mt{width:14px;height:190px;border-radius:4px;background:#050505}
+.val{font:800 12px var(--f-b);color:var(--ink)}
+.master{border-color:#b8923a;background:#1b1608}
+.tips{display:grid;gap:8px}
+.tips div{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 14px}
+.tips b{color:var(--gold)}
+.box{border:1px solid #6fb7ff;border-radius:18px;padding:14px 16px;background:#0d1a2b;color:#bfe0ff}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/zvuk/">← Вселенная звука</a><a href="/nbn-zerkalo/zvuk/#professii">Профессии звука</a></nav>
+<header>
+<h1>Mixtura · пульт сведения</h1>
+<p>Звукорежиссёр сведения собирает все дорожки в один трек: что-то делает громче, что-то тише, одно уводит влево, другое вправо, чтобы ничто не заглушало главное. Здесь пульт настоящий: двигай ползунки, крути панораму, жми M («тихо») и S («соло») и слушай, как меняется музыка.</p>
+</header>
+<figure class="cab"><img src="/nbn-zerkalo/img/zvuk/kabinet/mixtura.webp" alt="Кабинет сведения Mixtura: выдра в наушниках за золотым пультом"><figcaption>Кабинет сведения Mixtura: пульт, мониторы и стойки приборов. Картинку нарисовал Иной Разум (ИР, ИИ) по идее Шурика.</figcaption></figure>
+
+<section class="desk" aria-label="Пульт">
+<div class="bar">
+<button class="btn" id="play" type="button">▶ Играть</button>
+<button class="btn" id="reset" type="button">↺ Всё поровну</button>
+<button class="btn" id="demo1" type="button">Только бас и барабаны</button>
+<button class="btn" id="demo2" type="button">Убрать всё, кроме мелодии</button>
+<span class="bpm">96 ударов в минуту · Am–F–C–G</span>
+</div>
+<div class="chs" id="chs"></div>
+</section>
+
+<div class="tips">
+<div><b>Ползунок</b> это громкость дорожки. Он сделан треугольником: узкий низ тихий, широкий верх громкий.</div>
+<div><b>Панорама</b> (ползунок вверху канала) уводит звук влево или вправо. Надень наушники: услышишь, как дорожки расходятся по сторонам.</div>
+<div><b>M</b> выключает дорожку, <b>S</b> оставляет только её (можно нажать S у нескольких). Так мастер находит, кто мешает.</div>
+<div><b>Прибор рядом с ползунком</b> показывает силу звука. Если загорается красное, звук слишком громкий: сведи ползунки ниже.</div>
+</div>
+<div class="box">Это первый рабочий пульт Вселенной звука. Дальше у каждой профессии будет свой кабинет с её приборами: <a href="/nbn-zerkalo/zvuk/#professii">все профессии звука →</a> · <a href="/nbn-zerkalo/clavis/">Clavis, клавиши →</a></div>
+</div>
+
+<script>
+(function(){
+var AC=window.AudioContext||window.webkitAudioContext,ctx,master,chs=[],playing=false,step=0,nextT=0,timer=null,BPM=96;
+var NAMES=["Барабаны","Хэт","Бас","Аккорды","Мелодия","Пэд"];
+var el=document.getElementById("chs");
+function mk(i,name,master){
+ var d=document.createElement("div");d.className="ch"+(master?" master":"");
+ d.innerHTML='<h3>'+name+'</h3><label class="lab">панорама<input class="pan" type="range" min="-100" max="100" value="'+(master?0:[0,40,0,-35,30,-60][i])+'"'+(master?' disabled style="visibility:hidden"':'')+'></label><div class="ms">'+(master?'':'<button class="m" type="button" title="Тихо">M</button><button class="s" type="button" title="Соло">S</button>')+'</div><div class="fm"><div class="fw"><div class="tri"></div><input class="vol" type="range" min="0" max="100" value="'+(master?80:70)+'" aria-label="Громкость: '+name+'"></div><canvas class="mt" width="14" height="190"></canvas></div><div class="val">70</div>';
+ el.appendChild(d);return d;
+}
+function init(){
+ if(ctx)return;ctx=new AC();
+ master=ctx.createGain();var mAn=ctx.createAnalyser();mAn.fftSize=512;
+ var comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(mAn);mAn.connect(ctx.destination);
+ chs.forEach(function(c){c.gain=ctx.createGain();c.pan=ctx.createStereoPanner?ctx.createStereoPanner():null;c.an=ctx.createAnalyser();c.an.fftSize=512;
+  c.gain.connect(c.pan||c.an);if(c.pan){c.pan.connect(c.an)}c.an.connect(master);c.apply();});
+ chs.master={an:mAn};applyAll();
+ var nb=ctx.sampleRate*1,buf=ctx.createBuffer(1,nb,ctx.sampleRate),dt=buf.getChannelData(0);for(var k=0;k<nb;k++)dt[k]=Math.random()*2-1;noise=buf;
+}
+var noise;
+function level(v){return Math.pow(v/100,2)*1.1}
+function applyAll(){
+ var anyS=chs.some(function(c){return c.s});
+ chs.forEach(function(c){var audible=!c.m&&(!anyS||c.s);if(c.gain){c.gain.gain.setTargetAtTime(audible?level(c.v):0,ctx.currentTime,.02);if(c.pan)c.pan.pan.setTargetAtTime(c.p/100,ctx.currentTime,.02)}});
+ if(master)master.gain.setTargetAtTime(level(chs.mv),ctx.currentTime,.02);
+}
+NAMES.forEach(function(n,i){
+ var d=mk(i,n,false),c={i:i,v:70,p:[0,40,0,-35,30,-60][i],m:false,s:false,d:d,mt:d.querySelector(".mt"),val:d.querySelector(".val")};
+ c.apply=function(){applyAll()};
+ d.querySelector(".vol").oninput=function(e){c.v=+e.target.value;c.val.textContent=c.v;if(ctx)applyAll()};
+ d.querySelector(".pan").oninput=function(e){c.p=+e.target.value;if(ctx)applyAll()};
+ d.querySelector(".m").onclick=function(e){c.m=!c.m;e.target.classList.toggle("on",c.m);if(ctx)applyAll()};
+ d.querySelector(".s").onclick=function(e){c.s=!c.s;e.target.classList.toggle("on",c.s);if(ctx)applyAll()};
+ chs.push(c);
+});
+var md=mk(6,"Общий выход",true);chs.mv=80;var mvc=md.querySelector(".mt");md.querySelector(".val").textContent="80";
+md.querySelector(".vol").oninput=function(e){chs.mv=+e.target.value;md.querySelector(".val").textContent=chs.mv;if(ctx)applyAll()};
+var mmeter=mvc;
+// --- sounds
+function env(g,t,a,d,pk){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
+function kick(t,out){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);env(g,t,.003,.28,1);o.connect(g);g.connect(out);o.start(t);o.stop(t+.35)}
+function snare(t,out){var n=ctx.createBufferSource();n.buffer=noise;var f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=1500;var g=ctx.createGain();env(g,t,.002,.16,.7);n.connect(f);f.connect(g);g.connect(out);n.start(t);n.stop(t+.2);
+ var o=ctx.createOscillator(),g2=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(200,t);env(g2,t,.002,.1,.5);o.connect(g2);g2.connect(out);o.start(t);o.stop(t+.15)}
+function hat(t,out,open){var n=ctx.createBufferSource();n.buffer=noise;var f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=7500;var g=ctx.createGain();env(g,t,.001,open?.18:.04,.35);n.connect(f);f.connect(g);g.connect(out);n.start(t);n.stop(t+.25)}
+function tone(type,fr,t,dur,pk,out,lp){var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=type;o.frequency.value=fr;f.type="lowpass";f.frequency.value=lp||1800;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05)}
+var ROOT=[57,53,48,55],CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],MEL=[[72,0,76,0,79,0,76,0,74,0,72,0,0,0,69,0],[72,0,77,0,81,0,77,0,76,0,72,0,0,0,69,0],[76,0,79,0,84,0,79,0,76,0,72,0,67,0,0,0],[74,0,79,0,83,0,79,0,74,0,71,0,0,0,67,0]];
+function f(m){return 440*Math.pow(2,(m-69)/12)}
+function sched(st,t){
+ var bar=Math.floor(st/16)%4,s=st%16,sd=60/BPM/4;
+ if(s%4===0)kick(t,chs[0].gain);
+ if(s===4||s===12)snare(t,chs[0].gain);
+ if(s%2===0)hat(t,chs[1].gain,s===14);
+ if(s%2===1&&s%4===3)hat(t,chs[1].gain,false);
+ if(s===0||s===6||s===10)tone("sawtooth",f(ROOT[bar]-24),t,sd*(s===6?3:5),.55,chs[2].gain,420);
+ if(s===0)CH[bar].forEach(function(m,k){tone("sawtooth",f(m)*(k?1.004:.996),t,sd*15,.14,chs[3].gain,1300);tone("triangle",f(m+12),t,sd*15,.1,chs[3].gain,1500)});
+ var mm=MEL[bar][s];if(mm)tone("square",f(mm),t,sd*3,.12,chs[4].gain,2400);
+ if(s===0)CH[bar].forEach(function(m){tone("sine",f(m-12),t,sd*16,.18,chs[5].gain,600)});
+ if(s===0){var n=ctx.createBufferSource();n.buffer=noise;n.loop=true;var fl=ctx.createBiquadFilter();fl.type="bandpass";fl.frequency.value=700;fl.Q.value=.6;var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.05,t+sd*8);g.gain.linearRampToValueAtTime(0.0001,t+sd*16);n.connect(fl);fl.connect(g);g.connect(chs[5].gain);n.start(t);n.stop(t+sd*16)}
+}
+function tick(){while(nextT<ctx.currentTime+.15){sched(step,nextT);nextT+=60/BPM/4;step++}}
+var btn=document.getElementById("play");
+btn.onclick=function(){
+ init();if(ctx.state==="suspended")ctx.resume();
+ if(!playing){playing=true;step=0;nextT=ctx.currentTime+.08;timer=setInterval(tick,40);btn.textContent="■ Стоп";btn.classList.add("on")}
+ else{playing=false;clearInterval(timer);btn.textContent="▶ Играть";btn.classList.remove("on")}
+};
+function setAll(v,p){chs.forEach(function(c,i){c.v=v[i];c.m=false;c.s=false;c.d.querySelector(".vol").value=c.v;c.val.textContent=c.v;c.d.querySelector(".m").classList.remove("on");c.d.querySelector(".s").classList.remove("on");if(p){c.p=p[i];c.d.querySelector(".pan").value=c.p}});if(ctx)applyAll()}
+document.getElementById("reset").onclick=function(){setAll([70,70,70,70,70,70],[0,40,0,-35,30,-60])};
+document.getElementById("demo1").onclick=function(){setAll([85,60,85,0,0,0])};
+document.getElementById("demo2").onclick=function(){setAll([0,0,0,0,85,0])};
+// meters
+function draw(c,an){var cv=c.mt||c,g=cv.getContext("2d"),a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);var s=0;for(var i=0;i<a.length;i++){var x=(a[i]-128)/128;s+=x*x}var r=Math.min(1,Math.sqrt(s/a.length)*3.2);
+ g.clearRect(0,0,14,190);var n=18;for(var k=0;k<n;k++){var on=k/n<r;g.fillStyle=on?(k>n*.8?"#e5483a":k>n*.55?"#f0c63a":"#3ddc6a"):"#1c1c1c";g.fillRect(1,190-(k+1)*10.4,12,8.4)}}
+function loop(){if(ctx){chs.forEach(function(c){if(c.an)draw(c,c.an)});if(chs.master)draw(mmeter,chs.master.an)}requestAnimationFrame(loop)}
+loop();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

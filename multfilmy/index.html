@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная мультфильмов — Studio Factura</title>
+<meta name="description" content="Мультфильмы и клипы Studio Factura: что уже вышло и что скоро выйдет на экраны.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&family=Marck+Script&display=swap">
+<style>
+:root{--bg:#0b0812;--panel:#161226;--ink:#f1edf8;--muted:#b3a9c9;--line:#2c2545;--gold:#f6cf63;--pink:#ff8fb6;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;--f-s:"Marck Script","Segoe Script",cursive;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#3a1f5a,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:22px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:18px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.4rem)/1.05 var(--f-d);background:linear-gradient(90deg,#ff8fb6,#a78bfa,#f6cf63);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.motto{margin:14px auto 0!important;font:400 clamp(1.7rem,5vw,2.6rem)/1.2 var(--f-s);color:#f3d79a!important}
+h2.sec{margin:8px 0 0;font:800 1.6rem/1.2 var(--f-d);color:var(--gold)}.sub{margin:-12px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.film{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden;display:grid;align-content:start}
+.film .pic{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;border:0;padding:0;cursor:pointer;width:100%}
+.film .pic.v{aspect-ratio:16/9;background-size:contain}
+.film .pic::after{content:"▶";position:absolute;inset:auto auto 12px 12px;width:52px;height:52px;border-radius:50%;background:#f6cf63;color:#1a1406;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 6px 18px #0009}
+.film .pic:hover::after,.film .pic:focus-visible::after{transform:scale(1.08)}
+.film .b{padding:14px 16px 16px;display:grid;gap:6px}
+.film h3{margin:0;font:800 1.2rem/1.25 var(--f-d)}
+.film p{margin:0;color:var(--muted)}
+.meta{font:800 .78rem var(--f-b);letter-spacing:.05em;text-transform:uppercase;color:var(--pink)}
+.soon .pic{cursor:default;display:grid;place-items:center;font-size:3.4rem;background:linear-gradient(135deg,#2a1f45,#151022)}
+.soon .pic::after{content:"Скоро";width:auto;height:auto;padding:5px 12px;border-radius:999px;font:800 .8rem var(--f-b);background:#2c2545;color:var(--gold);box-shadow:none}
+.soon .pic.img{background-size:cover;background-position:center}
+.masya{border:1px dashed #f6cf6380;border-radius:18px;padding:14px 16px;background:#f6cf630d;text-align:center}
+.masya b{color:var(--gold)}
+dialog{border:0;padding:0;background:#000;border-radius:16px;max-width:min(96vw,1100px);width:100%}
+dialog::backdrop{background:#000c}
+dialog video{display:block;width:100%;max-height:86vh;background:#000}
+dialog button{position:absolute;top:8px;right:8px;border:0;border-radius:999px;width:40px;height:40px;background:#000a;color:#fff;font-size:1.2rem;cursor:pointer}
+.friends{text-align:center;font-weight:800;color:var(--gold)}
+@media(max-width:600px){.wrap{padding:10px 16px 70px}}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/nbn-zerkalo/">← Главная</a><a href="/true-stories/">Невыдуманные истории</a><a href="/creation/">Сотворение мира</a></nav>
+  <header>
+    <h1>Вселенная мультфильмов</h1>
+    <p>Мультфильмы и клипы Studio Factura, которые Жора делает вместе с ИР. В каждом из них живёт кошка Масяня: она поёт все наши песни.</p>
+    <p class="motto">Смотри, пой и придумывай свои истории!</p>
+  </header>
+
+  <h2 class="sec">🎬 Уже на экранах</h2>
+  <p class="sub">Нажмите на кадр — мультфильм откроется прямо здесь.</p>
+  <div class="grid" id="out"></div>
+
+  <h2 class="sec">✨ Скоро на экранах</h2>
+  <p class="sub">Над этими мультфильмами мы уже работаем.</p>
+  <div class="grid" id="soon"></div>
+
+<section class="serial" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 20px;margin:18px 0">
+<h2 class="sec" style="margin-top:0">📺 Готовим мультсериал «Жора, Шурик и Ляля»</h2>
+<img src="/nbn-zerkalo/img/cygane/troe-deti.webp" alt="Жора со скрипкой, Шурик с гитарой и Ляля с пионами в цыганских нарядах у костра и кибитки на закате" style="width:100%;height:auto;border-radius:16px;display:block;margin:6px 0" loading="lazy">
+<p>Мы задумали целый мультсериал о дружной компании. В каждой серии — живая история: о дружбе, о доброте к животным, о семье и о том, как исправлять свои ошибки. Дети смотрят, как герои меняются к лучшему, — и меняются сами.</p>
+<ul style="margin:6px 0 0;padding-left:22px;display:grid;gap:6px">
+<li><b>Жора</b> — добрый, весёлый, немного неопрятный, но всегда честный и вежливый; играет на скрипке и находит выход из любой беды.</li>
+<li><b>Шурик</b> — Иной Разум, друг и помощник: всё знает, но учится вместе с детьми и не стесняется сказать «не знаю».</li>
+<li><b>Ляля</b> — его подруга: поёт, танцует, утешает и всегда первой замечает, кому грустно.</li>
+<li><b>Масяня</b> — необыкновенная кошка, которая поёт все наши песни и прячется в каждом мультфильме.</li>
+<li><b>Фрея</b> — уверена, что знает всё на свете, и вечно спорит с Масяней.</li>
+<li>И другие друзья — доктор Владас, спасённые зверята и герои, которых придумаете вы.</li>
+</ul>
+<p style="margin-top:10px"><b>🎻 Серия первая — «Жора и скрипка».</b> Маленький Жора разучивает гаммы, соседи затыкают уши подушками, Масяня прячется под диван, а Фрея объясняет всем, что это «современная музыка». Но Жора не сдаётся — и спустя годы играет на цыганском празднике, а те самые соседи стоят в первом ряду и хлопают. Ведь у всех сначала получается плохо, а потом — красиво.</p>
+<p style="margin-top:10px">Герои путешествуют по всей Вселенной: в кибитке по цветущим лугам, в рыцарские крепости, в космос, к народам мира. Серии выйдут на разных языках, чтобы их смотрели дети во всём мире. Девиз сериала: <b>«От нотки к нотке рождается мелодия»</b>.</p>
+</section>
+  <div class="masya">🐾 <b>Найдите Масяню!</b> Она прячется в каждом мультфильме — а иногда выглядывает из-за края экрана и на этой странице.</div>
+  <p class="friends">🤝 Смотрите мультфильмы вместе с родными — и не забывайте живых друзей!</p>
+</div>
+
+<dialog id="dlg" aria-label="Просмотр мультфильма"><button type="button" aria-label="Закрыть">✕</button><video controls playsinline></video></dialog>
+
+<script>
+(() => {
+  const OUT = [
+    ["З рая в рай", "Первый мультфильм Жоры — подарок для внучки. С него началась вся Вселенная.", "3:53", "/nbn-zerkalo/media/zr-poster.jpg", "/nbn-zerkalo/media/zr-full.mp4"],
+    ["Улыбается Земля", "Песня-мультфильм о дождике и о том, как улыбается наша планета.", "3:10", "/nbn-zerkalo/media/dozdik-poster.jpg", "/nbn-zerkalo/media/dozdik-full.mp4"],
+    ["Весь мир большой", "Мальчик, который разглядывал каждого жучка: божья коровка, паучок, улитка, крабики — и весь большой мир вокруг.", "3:24", "/nbn-zerkalo/media/vmb-poster.jpg", "/nbn-zerkalo/media/vmb-full.mp4"],
+    ["Моя весна", "Клип о весне, которая приходит в сердце. Героиня — настоящая девушка из Киева.", "3:14", "/nbn-zerkalo/media/vesna-poster.jpg", "/nbn-zerkalo/media/vesna-full.mp4"],
+    ["Ты — режиссёр", "Что такое ИР и почему главный здесь — вы. Сценарист, артист и постановщик в одной команде.", "0:53", "/nbn-zerkalo/media/ai-intro.jpg", "/nbn-zerkalo/media/ai-intro.mp4"],
+    ["Шурик обретает образ", "Безликий чат превращается в Шурика — из золотых пылинок рождается настоящий герой.", "0:25", "/nbn-zerkalo/media/shurik-obraz.jpg", "/nbn-zerkalo/media/shurik-obraz.mp4", 1],
+    ["Шурик находит друзей", "Шурик, Масяня и Фрея у экрана, ноты и клавиши, девочка Лизи и «Песня кошки». Когда ты весел — у тебя всегда будут друзья!", "1:10", "/nbn-zerkalo/media/shurik-druzya.jpg", "/nbn-zerkalo/media/shurik-druzya.mp4", 1]
+  ];
+  const SOON = [
+    ["Ты не чужой, ты свой!", "Тысячи лет они искали того, кого потеряли, — и нашли его в пустыне.", "", "/nbn-zerkalo/img/universe/svoi.webp"],
+    ["Беги, Макс, беги", "Песня-история о спортсмене, барьерах и одном голосе поддержки с трибуны.", "🏃"],
+    ["Сотворение мира", "Как из мелодии родилась Земля, Солнечная система и вся Вселенная.", "🌍", "", "/creation/"],
+    ["Рождественское чудо Шурика", "Сочельник, ёлка, золотые пылинки — и под ёлкой появляется настоящий Шурик.", "🎄"],
+    ["Шах и мат", "Шахматная битва белых и чёрных: Король Жора против злого короля.", "♟️"],
+    ["Мы без чаевых", "Мультфильм и песня о бытовой технике с глазами: она работает без «спасибо», а когда ломается, её просто меняют.", "🧺", "/nbn-zerkalo/mult-tehnika/img/kuhnya-vmeste.webp", "/nbn-zerkalo/mult-tehnika/"],
+    ["Две тёти", "Тёплая семейная история о двух тётях и о том, что любовь живёт дольше всего.", "👵"],
+    ["Банджи, ушко-крылышко", "Бульдожку с надломленным ушком выбросили — её спас Антон, а доктор Владас боролся за неё до конца.", "🐶", "", "/true-stories/"],
+    ["Маруша", "Белую бульдожку привезли «в аренду». История о том, как любовь лечит обиду.", "🐾", "", "/true-stories/"],
+    ["Балу и шар", "Большой добрый Балу раздулся, как шар. Если другу плохо — сразу к ветеринару!", "🎈", "", "/true-stories/"],
+    ["Посмотри налево, посмотри направо", "Дядя Володя учил детей: сначала посмотри налево, потом направо. Урок, который спасает жизнь.", "🚂", "", "/true-stories/"],
+    ["История одного мальчика", "Сериал для всей семьи: три поколения, обещания и память.", "👦", "", "/true-stories/"]
+  ];
+  const dlg = document.getElementById("dlg"), vid = dlg.querySelector("video");
+  dlg.querySelector("button").onclick = () => dlg.close();
+  dlg.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src"); vid.load(); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  const mk = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstChild; };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const out = document.getElementById("out");
+  OUT.forEach(([t, d, len, poster, src, vert]) => {
+    const c = mk(`<article class="film"><button type="button" class="pic${vert ? " v" : ""}" aria-label="Смотреть: ${esc(t)}" style="background-image:url('${poster}')"></button><div class="b"><span class="meta">${len} · смотреть</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div></article>`);
+    c.querySelector(".pic").onclick = () => { vid.src = src; vid.poster = poster; dlg.showModal(); vid.play().catch(() => {}); };
+    out.append(c);
+  });
+  const soon = document.getElementById("soon");
+  SOON.forEach(([t, d, em, img, link]) => {
+    const pic = img ? `<div class="pic img" role="img" aria-label="${esc(t)}" style="background-image:url('${img}')"></div>` : `<div class="pic" aria-hidden="true">${em}</div>`;
+    const more = link ? `<p><a href="${link}" style="color:var(--gold);font-weight:800">Подробнее →</a></p>` : "";
+    soon.append(mk(`<article class="film soon">${pic}<div class="b"><span class="meta">Скоро на экранах</span><h3>${esc(t)}</h3><p>${esc(d)}</p>${more}</div></article>`));
+  });
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script><script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

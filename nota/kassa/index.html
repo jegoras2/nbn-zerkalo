@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Касса Nota — Studio Factura</title>
+<meta name="description" content="Пополнение баланса в нотах: заранее вносишь свои деньги и тратишь их на платные возможности Studio Factura. Без долгов и кредитов.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#090b10;--panel:#131824;--panel2:#1b2232;--ink:#eef2f8;--muted:#a7b1c4;--line:#2a3448;--acc:#5fd0ff;--gold:#ffd166;--ok:#8fe3b0;--warn:#ff9f7a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#1d2740,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.65 "Nunito",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);text-decoration:none;font-weight:700}
+h1{font:800 clamp(26px,5vw,38px)/1.15 "Rubik",system-ui;margin:4px 0 0;text-wrap:balance}
+h2{font:800 20px/1.2 "Rubik",system-ui;margin:0 0 8px;color:var(--gold)}
+.lead{color:var(--muted);margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.pack{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;text-align:center}
+.pack[hidden]{display:none}.pack b{font:800 30px/1 "Rubik",system-ui;color:var(--gold)}
+.pack .eur{color:var(--muted);font-size:15px}
+.pack .bonus{color:var(--ok);font-size:14px;min-height:20px}
+.pack a{display:block;margin-top:6px;background:var(--gold);color:#17202e;border-radius:10px;padding:11px;text-decoration:none;font-weight:800}
+.pack a:hover{filter:brightness(1.07)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{flex:1 1 220px;min-width:0;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;font:inherit;letter-spacing:.08em;text-transform:uppercase}
+button{background:var(--acc);border:0;color:#09131c;border-radius:10px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.note{color:var(--muted);font-size:15px}
+.big{font:800 40px/1 "Rubik",system-ui;color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+td{border-top:1px solid var(--line);padding:8px 4px}
+td:last-child{text-align:right;font-weight:700}
+.plus{color:var(--ok)}.minus{color:var(--warn)}
+ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="top"><a href="/nbn-zerkalo/nota/">← Nota</a> · <a href="/nbn-zerkalo/">Studio Factura</a></p>
+
+<header>
+<h1>Касса Nota</h1>
+<p class="lead">Ноты — внутренняя валюта студии. Вносишь заранее, тратишь своё, в минус баланс не уходит. Деньги принимает UAB Studio Factura через Stripe: карта вводится на странице самой платёжной системы, у нас она не появляется.</p>
+</header>
+
+<section class="card">
+<h2>Пополнить баланс</h2>
+<p class="note">Курс: 1 € = 10 нот. У больших пакетов добавка — чем больше вносишь, тем выгоднее. Ноты не сгорают: внёс один раз и пользуешься, пока не закончатся.</p>
+<div class="packs">
+ <div class="pack"><b>50</b><span class="eur">5 €</span><span class="bonus"></span><a href="/api/nota-go?pack=5">Пополнить</a></div>
+ <div class="pack"><b>110</b><span class="eur">10 €</span><span class="bonus">+10 в подарок</span><a href="/api/nota-go?pack=10">Пополнить</a></div>
+ <div class="pack"><b>300</b><span class="eur">25 €</span><span class="bonus">+50 в подарок</span><a href="/api/nota-go?pack=25">Пополнить</a></div>
+ <div class="pack"><b>650</b><span class="eur">50 €</span><span class="bonus">+150 в подарок</span><a href="/api/nota-go?pack=50">Пополнить</a></div>
+  <div class="pack"><b>1300</b><span class="eur">100 €</span><span class="bonus">+300 в подарок</span><a href="/api/nota-go?pack=100">Пополнить</a></div>
+  <div class="pack"><b>?</b><span class="eur">своя сумма, от 5 €</span><span class="bonus">от 50 € всегда +30%</span><a href="/api/nota-go?pack=any">Выбрать сумму</a></div>
+</div>
+<p class="note" style="margin-top:14px">После оплаты на вашу почту придёт письмо: сколько нот зачислено и ключ кошелька. По этому ключу вы смотрите баланс здесь же. Снять деньги по ключу нельзя — только видеть баланс и платить им за наши услуги.</p>
+</section>
+
+<section class="card">
+<h2>Мой баланс</h2>
+<div class="row">
+ <input id="key" placeholder="ключ из письма" autocomplete="off" spellcheck="false" maxlength="19">
+ <button id="go" type="button">Показать</button>
+</div>
+<p class="note" id="msg" style="margin-top:10px">Введите ключ кошелька — покажу, сколько нот осталось и на что они ушли.</p>
+<div id="res" hidden>
+ <p class="big" id="sum"></p>
+ <p class="note" id="who"></p>
+ <table id="log"></table>
+</div>
+</section>
+
+<section class="card">
+<h2>На что тратятся ноты</h2>
+<ul>
+ <li>Помощники в программах, когда они отвечают на нашем ключе.</li>
+ <li>Живой голос духовного наставника: 3 ноты (30 центов) за один ответ. Кончились ноты — он отвечает текстом, пополнили — снова говорит.</li>
+ <li>Оценка проекта Советом ИР.</li>
+ <li>Оживление картинок и другие платные возможности, которые появятся.</li>
+</ul>
+<p class="note" style="margin-top:10px">Каждая трата видна строчкой в истории: когда, на что и сколько. Молча не списывается ничего.</p>
+</section>
+
+<section class="card">
+<h2>Честно о кассе</h2>
+<p class="note">Ноты — это предоплата за наши услуги, а не деньги и не вложение: их нельзя обменять обратно, подарить другому человеку или вывести. Пока касса настраивается, кнопки пополнения могут отвечать, что пакет ещё не включён — это не ошибка. Вопросы и возврат: <a style="color:var(--acc)" href="mailto:partners@studiofactura.com">partners@studiofactura.com</a>.</p>
+</section>
+</div>
+
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var k=$("key"), go=$("go"), msg=$("msg"), res=$("res");
+ try{var saved=localStorage.getItem("nota-key"); if(saved)k.value=saved}catch(e){}
+ k.addEventListener("input",function(){
+  var v=k.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16);
+  k.value=v.replace(/(.{4})(?=.)/g,"$1-");
+ });
+ k.addEventListener("keydown",function(e){if(e.key==="Enter")go.click()});
+ function when(ts){var d=new Date(ts);return d.toLocaleDateString("ru-RU")+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}
+ // показываем только включённые пакеты: неработающих кнопок быть не должно
+ fetch("/api/nota-go?list=1").then(function(r){return r.json()}).then(function(d){document.querySelectorAll(".pack a").forEach(function(a){var p=new URL(a.href).searchParams.get("pack");if(d.on.indexOf(p)<0)a.closest(".pack").hidden=true})}).catch(function(){});
+ // пополняем этот же кошелёк, даже если платят с другой почты
+ function ref(v){fetch("/api/nota",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key:v})}).then(function(r){return r.json()}).then(function(d){if(d.ref)document.querySelectorAll('a[href*="/api/nota-go"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set("ref",d.ref);a.href=u.pathname+u.search})}).catch(function(){})}
+ if(k.value.replace(/[^A-Za-z0-9]/g,"").length===16)ref(k.value);
+ go.onclick=function(){
+  var v=k.value.replace(/[^A-Za-z0-9]/g,"");
+  if(v.length!==16){msg.textContent="Ключ из письма — 16 знаков, четыре группы по четыре.";res.hidden=true;return}
+  go.disabled=true; var t=go.textContent; go.textContent="Смотрю…"; msg.textContent="";
+  fetch("/api/nota?key="+encodeURIComponent(v)).then(function(r){return r.json()}).then(function(d){
+   if(!d.ok){msg.textContent=d.message||"Не получилось.";res.hidden=true;return}
+   try{localStorage.setItem("nota-key",k.value)}catch(e){} ref(v);
+   $("sum").textContent=d.notes+" нот";
+   $("who").textContent="Кошелёк "+d.email+", открыт "+when(d.created);
+   var rows=(d.log||[]).map(function(x){
+    var cl=x.delta>0?"plus":"minus", sign=x.delta>0?"+":"";
+    return "<tr><td>"+when(x.ts)+"</td><td>"+(x.reason||"")+"</td><td class=\""+cl+"\">"+sign+x.delta+"</td></tr>";
+   }).join("");
+   $("log").innerHTML=rows||"<tr><td colspan=\"3\" class=\"note\">Трат пока не было.</td></tr>";
+   res.hidden=false; msg.textContent="";
+  }).catch(function(){msg.textContent="Не получилось связаться с кассой. Попробуйте позже.";res.hidden=true;})
+  .then(function(){go.disabled=false;go.textContent=t});
+ };
+})();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js?v=3" defer></script>
+</body></html>

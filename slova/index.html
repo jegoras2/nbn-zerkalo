@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Меткие слова — Studio Factura</title>
+<meta name="description" content="Игра «Меткие слова»: учим иностранные слова и стреляем в мишень. Английский, литовский, итальянский, украинский, немецкий, французский, испанский, польский.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.5 "Nunito",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:12px 16px 60px;display:grid;gap:16px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center}
+h1{margin:6px 0 0;font:800 clamp(2rem,6vw,3.2rem)/1.05 "Rubik",system-ui,sans-serif;background:linear-gradient(90deg,#f6cf63,#ff9a6b,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:6px auto 0;max-width:58ch;color:var(--muted)}
+.masya{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--gold);font-weight:700;margin-top:8px}
+.masya img{width:46px;height:46px;border-radius:50%;border:3px solid var(--gold)}
+.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.langs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;font:800 .95rem "Nunito";cursor:pointer;min-height:44px}
+.langs button[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:720px){.game{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:22px;padding:18px;background:var(--panel);display:grid;gap:12px}
+.hud{display:flex;justify-content:space-between;font-weight:800;color:var(--muted)}.hud b{color:var(--gold)}
+.word{text-align:center;font:800 clamp(2rem,7vw,3rem)/1.1 "Rubik",sans-serif}
+.ask{text-align:center;color:var(--muted);margin-top:-6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{border:2px solid var(--line);background:#0c0d16;color:var(--ink);border-radius:14px;padding:14px 10px;font:800 1.1rem "Nunito";cursor:pointer;min-height:56px}
+.opts button:hover:not(:disabled){border-color:var(--gold)}
+.opts button.ok{border-color:#3fbf6a;background:#143a22}.opts button.bad{border-color:#e05555;background:#3a1414}
+.timer{height:8px;border-radius:99px;background:#0c0d16;overflow:hidden}.timer i{display:block;height:100%;background:linear-gradient(90deg,#3fbf6a,#f6cf63,#e05555);width:100%}
+.msg{text-align:center;font-weight:800;min-height:1.5em}
+.tgt svg{width:100%;height:auto;display:block}
+.start{border:0;border-radius:999px;padding:14px 22px;font:800 1.1rem "Nunito";background:var(--gold);color:#1a1406;cursor:pointer;justify-self:center;min-height:48px}
+.res{text-align:center;display:grid;gap:6px}.res .big{font:800 3rem "Rubik"}.res .stars{font-size:2rem;letter-spacing:4px}
+.fine{font-size:.85rem;color:var(--muted);text-align:center}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/translator/">🗣 Переводчик</a></nav>
+<header>
+<h1>Меткие слова</h1>
+<p>Учим иностранные слова и стреляем в мишень! Чем быстрее и вернее ответ — тем ближе стрела к центру. 10 слов — 10 выстрелов, максимум 100 очков.</p>
+<div class="masya"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Кошка Масяня"><span>🐾 Мур! Я, Масяня, считаю очки. Целься в золотую серединку!</span></div>
+</header>
+<div class="langs" id="langs" role="group" aria-label="Язык для изучения"></div>
+<div class="game">
+<section class="panel" id="play" aria-live="polite"></section>
+<section class="panel tgt" aria-label="Мишень"><svg id="tgt" viewBox="0 0 300 300" role="img" aria-label="Мишень с попаданиями"></svg><div class="hud"><span>Очки: <b id="sc">0</b></span><span>Рекорд: <b id="best">0</b></span></div></section>
+</div>
+<p class="fine">Все слова — простые и детские. Языки: английский, литовский, итальянский, украинский, немецкий, французский, испанский, польский.</p>
+</div>
+<script>
+(() => {
+  const W = [["кошка", "cat", "katė", "gatto", "кішка", "Katze", "chat", "gato", "kot"], ["собака", "dog", "šuo", "cane", "пес", "Hund", "chien", "perro", "pies"], ["дом", "house", "namas", "casa", "дім", "Haus", "maison", "casa", "dom"], ["солнце", "sun", "saulė", "sole", "сонце", "Sonne", "soleil", "sol", "słońce"], ["вода", "water", "vanduo", "acqua", "вода", "Wasser", "eau", "agua", "woda"], ["хлеб", "bread", "duona", "pane", "хліб", "Brot", "pain", "pan", "chleb"], ["яблоко", "apple", "obuolys", "mela", "яблуко", "Apfel", "pomme", "manzana", "jabłko"], ["мама", "mother", "mama", "mamma", "мама", "Mutter", "mère", "madre", "mama"], ["папа", "father", "tėtis", "papà", "тато", "Vater", "père", "padre", "tata"], ["друг", "friend", "draugas", "amico", "друг", "Freund", "ami", "amigo", "przyjaciel"], ["книга", "book", "knyga", "libro", "книга", "Buch", "livre", "libro", "książka"], ["море", "sea", "jūra", "mare", "море", "Meer", "mer", "mar", "morze"], ["звезда", "star", "žvaigždė", "stella", "зірка", "Stern", "étoile", "estrella", "gwiazda"], ["луна", "moon", "mėnulis", "luna", "місяць", "Mond", "lune", "luna", "księżyc"], ["цветок", "flower", "gėlė", "fiore", "квітка", "Blume", "fleur", "flor", "kwiat"], ["дерево", "tree", "medis", "albero", "дерево", "Baum", "arbre", "árbol", "drzewo"], ["птица", "bird", "paukštis", "uccello", "птах", "Vogel", "oiseau", "pájaro", "ptak"], ["рыба", "fish", "žuvis", "pesce", "риба", "Fisch", "poisson", "pez", "ryba"], ["молоко", "milk", "pienas", "latte", "молоко", "Milch", "lait", "leche", "mleko"], ["мороженое", "ice cream", "ledai", "gelato", "морозиво", "Eis", "glace", "helado", "lody"], ["музыка", "music", "muzika", "musica", "музика", "Musik", "musique", "música", "muzyka"], ["песня", "song", "daina", "canzone", "пісня", "Lied", "chanson", "canción", "piosenka"], ["спасибо", "thank you", "ačiū", "grazie", "дякую", "danke", "merci", "gracias", "dziękuję"], ["привет", "hello", "labas", "ciao", "привіт", "hallo", "salut", "hola", "cześć"], ["любовь", "love", "meilė", "amore", "любов", "Liebe", "amour", "amor", "miłość"], ["школа", "school", "mokykla", "scuola", "школа", "Schule", "école", "escuela", "szkoła"], ["окно", "window", "langas", "finestra", "вікно", "Fenster", "fenêtre", "ventana", "okno"], ["город", "city", "miestas", "città", "місто", "Stadt", "ville", "ciudad", "miasto"], ["день", "day", "diena", "giorno", "день", "Tag", "jour", "día", "dzień"], ["ночь", "night", "naktis", "notte", "ніч", "Nacht", "nuit", "noche", "noc"], ["красный", "red", "raudonas", "rosso", "червоний", "rot", "rouge", "rojo", "czerwony"], ["зелёный", "green", "žalias", "verde", "зелений", "grün", "vert", "verde", "zielony"], ["большой", "big", "didelis", "grande", "великий", "groß", "grand", "grande", "duży"], ["маленький", "small", "mažas", "piccolo", "маленький", "klein", "petit", "pequeño", "mały"], ["сердце", "heart", "širdis", "cuore", "серце", "Herz", "cœur", "corazón", "serce"], ["король", "king", "karalius", "re", "король", "König", "roi", "rey", "król"], ["королева", "queen", "karalienė", "regina", "королева", "Königin", "reine", "reina", "królowa"], ["снег", "snow", "sniegas", "neve", "сніг", "Schnee", "neige", "nieve", "śnieg"], ["дождь", "rain", "lietus", "pioggia", "дощ", "Regen", "pluie", "lluvia", "deszcz"], ["лето", "summer", "vasara", "estate", "літо", "Sommer", "été", "verano", "lato"]];
+  const L = [["en","🇬🇧 Английский"],["lt","🇱🇹 Литовский"],["it","🇮🇹 Итальянский"],["uk","🇺🇦 Украинский"],["de","🇩🇪 Немецкий"],["fr","🇫🇷 Французский"],["es","🇪🇸 Испанский"],["pl","🇵🇱 Польский"]];
+  const $ = (id) => document.getElementById(id), ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  let li = Math.max(0, L.findIndex((l) => l[0] === ls.get("slova-lang"))), round = 0, score = 0, cur = null, t0 = 0, tm = 0, hits = [], deck = [];
+  const TIME = 10;
+  const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function langs() { const box = $("langs"); box.replaceChildren(); L.forEach(([k, t], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", String(i === li)); b.onclick = () => { li = i; ls.set("slova-lang", k); langs(); intro(); }; box.append(b); }); }
+  function best() { return +(ls.get("slova-best-" + L[li][0]) || 0); }
+  function target() {
+    const s = $("tgt"), R = [["#fbf8f1",140],["#fbf8f1",126],["#1b1820",112],["#1b1820",98],["#3a7bd5",84],["#3a7bd5",70],["#d9412b",56],["#d9412b",42],["#f6cf63",28],["#f6cf63",14]];
+    let h = `<rect width="300" height="300" rx="20" fill="#0c0d16"/>`;
+    R.forEach(([c, r], i) => { h += `<circle cx="150" cy="150" r="${r}" fill="${c}" stroke="${i < 2 ? "#1b1820" : "#ffffff55"}" stroke-width="1"/>`; });
+    for (let n = 1; n <= 9; n++) h += `<text x="${150 + (154 - n * 14) - 7}" y="154" font-size="9" font-weight="800" fill="${n < 3 ? "#1b1820" : "#fff"}" font-family="system-ui">${n}</text>`;
+    hits.forEach(([x, y, p], i) => { h += `<g><line x1="${x}" y1="${y}" x2="${x + 18}" y2="${y - 18}" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><path d="M${x + 16} ${y - 22} l8 -2 -2 8 z" fill="#e05555"/><circle cx="${x}" cy="${y}" r="3.5" fill="#111" stroke="#fff" stroke-width="1.2"/>${i === hits.length - 1 ? `<text x="${x + 6}" y="${y + 16}" font-size="14" font-weight="800" fill="#f6cf63" font-family="system-ui">+${p}</text>` : ""}</g>`; });
+    s.innerHTML = h; $("sc").textContent = score; $("best").textContent = best();
+  }
+  function intro() {
+    clearInterval(tm); round = 0; score = 0; hits = []; target();
+    const p = $("play"); p.innerHTML = `<div class="word">🎯</div><p class="ask">Язык: <b>${L[li][1]}</b>. Вы увидите слово по-русски — выберите правильный перевод. На каждый ответ ${TIME} секунд.</p><button class="start" type="button">Начать игру</button>`;
+    p.querySelector(".start").onclick = start;
+  }
+  function start() { deck = shuf(W).slice(0, 10); round = 0; score = 0; hits = []; target(); next(); }
+  function next() {
+    if (round >= 10) return finish();
+    cur = deck[round]; const ci = li + 1, right = cur[ci];
+    const wrong = shuf(W.filter((w) => w[ci] !== right)).slice(0, 3).map((w) => w[ci]);
+    const opts = shuf([right, ...wrong]);
+    const p = $("play");
+    p.innerHTML = `<div class="hud"><span>Слово <b>${round + 1}</b> из 10</span><span>Очки: <b>${score}</b></span></div><div class="timer"><i id="bar"></i></div><div class="word"></div><p class="ask">Как это будет — ${L[li][1].split(" ")[1].toLowerCase()}?</p><div class="opts"></div><div class="msg" id="msg"></div>`;
+    p.querySelector(".word").textContent = cur[0];
+    const box = p.querySelector(".opts");
+    opts.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o; b.onclick = () => answer(b, o === right, right); box.append(b); });
+    t0 = performance.now(); clearInterval(tm);
+    tm = setInterval(() => { const e = (performance.now() - t0) / 1000; const bar = $("bar"); if (bar) bar.style.width = Math.max(0, 100 - e / TIME * 100) + "%"; if (e >= TIME) answer(null, false, right); }, 100);
+  }
+  function answer(btn, ok, right) {
+    clearInterval(tm);
+    const e = (performance.now() - t0) / 1000, all = [...document.querySelectorAll(".opts button")];
+    all.forEach((b) => { b.disabled = true; if (b.textContent === right) b.classList.add("ok"); });
+    let pts = 0;
+    if (ok) pts = Math.max(5, 10 - Math.floor(e / 1.2));
+    else if (btn) btn.classList.add("bad");
+    if (pts) { const ring = (10 - pts) * 14 + 7, a = Math.random() * Math.PI * 2; hits.push([150 + Math.cos(a) * ring * (0.6 + Math.random() * 0.4), 150 + Math.sin(a) * ring * (0.6 + Math.random() * 0.4), pts]); }
+    score += pts; target();
+    $("msg").textContent = ok ? (pts === 10 ? "🎯 В яблочко! +10" : `Попадание! +${pts}`) : (btn ? `Мимо… Правильно: ${right}` : `Время вышло! Правильно: ${right}`);
+    round++; setTimeout(next, 1500);
+  }
+  function finish() {
+    const b = best(); if (score > b) ls.set("slova-best-" + L[li][0], String(score));
+    const stars = score >= 90 ? 5 : score >= 75 ? 4 : score >= 55 ? 3 : score >= 35 ? 2 : 1;
+    const title = ["Новичок", "Ученик", "Стрелок", "Меткий стрелок", "Снайпер слов"][stars - 1];
+    const p = $("play");
+    p.innerHTML = `<div class="res"><div>Ваша оценка</div><div class="big">${score} / 100</div><div class="stars" aria-label="${stars} из 5 звёзд">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div><b>${title}</b><p class="ask">${score > b ? "🏆 Новый рекорд! " : ""}🐾 Масяня говорит: «Мур! ${stars >= 4 ? "Блестяще!" : "Ещё разок — и будет в яблочко!"}»</p><button class="start" type="button">Играть ещё</button></div>`;
+    p.querySelector(".start").onclick = start; target();
+  }
+  langs(); intro();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

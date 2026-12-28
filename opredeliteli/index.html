@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Разложение определителей (детерминантов) — научная статья · Studio Factura</title>
+<meta name="description" content="Разложение определителя пятого порядка D5 на 120 слагаемых: рукопись Дмитрия Николаевича Болотина, отца Yehor Bolotin, приём транспозиции вторых индексов и полная проверенная таблица.">
+<meta property="og:title" content="Разложение определителей (детерминантов) — Note by Note">
+<meta property="og:description" content="Рукопись Дмитрия Николаевича Болотина: определитель 5-го порядка, 120 слагаемых и приём, который вдвое сокращает работу.">
+<meta property="og:image" content="https://notebynote.world/img/opredeliteli/avatar-d5.webp">
+<link rel="canonical" href="https://notebynote.world/opredeliteli/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--bg:#10120f;--panel:#181b17;--panel2:#21251f;--ink:#f1efe6;--muted:#b3b2a6;--line:#30352c;--gold:#e9b44c;--plus:#7cc6ff;--minus:#ff9a6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2c2a1a,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.65 "Nunito",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:24px}
+.w>*{min-width:0}
+a{color:var(--gold)}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--gold);text-transform:uppercase}
+h1{margin:.2em 0 .3em;font:800 clamp(1.9rem,6vw,3.1rem)/1.1 "Rubik",sans-serif;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){h1{font-size:1.45rem}}
+h2{margin:0 0 12px;font:800 1.5rem/1.2 "Rubik",sans-serif;text-wrap:balance}
+h3{margin:26px 0 10px;font:800 1.12rem/1.3 "Rubik",sans-serif;color:var(--gold)}
+.lat{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.lat b{color:var(--gold)}
+.by{margin:10px 0 0;font-weight:800}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card>p{margin:0 0 12px}
+.card>p:last-child{margin-bottom:0}
+.m,.dt td,.f{font-family:"PT Serif",Georgia,serif}
+.f{display:block;text-align:center;font-size:clamp(17px,2.6vw,22px);background:var(--panel2);border-radius:14px;padding:14px 10px;margin:8px 0 14px;overflow-x:auto;white-space:nowrap}
+sub{font-size:.68em}
+.quote{border-left:4px solid var(--gold);background:var(--panel2);border-radius:0 14px 14px 0;padding:14px 18px;margin:6px 0 14px;font-style:italic}
+.pic{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);cursor:zoom-in}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:6px 0 0}
+.facts div{background:var(--panel2);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:800 1.6rem/1.1 "Rubik",sans-serif;color:var(--gold)}
+.facts span{font-size:14.5px;color:var(--muted)}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+nav.jump a{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:800;color:var(--ink);min-height:40px}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table.dt{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:17px}
+table.dt th,table.dt td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.dt thead th{background:var(--panel2);font:800 14px "Nunito",sans-serif;color:var(--muted)}
+table.dt tbody th{color:var(--muted);font:700 14px "Nunito",sans-serif}
+table.dt td.pl{color:var(--plus)}
+table.dt td.mn{color:var(--minus)}
+table.dt td.ix{font:700 14px/1.4 ui-monospace,Menlo,monospace;color:var(--muted)}
+table.dt tbody tr:last-child th,table.dt tbody tr:last-child td{border-bottom:0}
+table.dt tbody tr:nth-child(even){background:#ffffff06}
+.ok{color:#8fdc9a;font-weight:800}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left}.hrow>div{min-width:0}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:10px 18px;font:800 15px "Nunito",sans-serif;background:var(--gold);color:#1d1606}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<header>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/opredeliteli/avatar-d5.webp" alt="Фрагмент рукописи: начало разложения определителя D5" width="640" height="640"><div>
+<p class="kick">Научная статья · Вселенная исследователей</p>
+<h1>Разложение определителей (детерминантов)</h1>
+<p class="lat"><b>Determinans</b> (лат.) — определяющий · <i>determinant</i> · <i>determinantas</i> · <i>визначник</i> · <i>Determinante</i> · <i>determinante</i></p>
+<p class="by">Автор рукописи — <a href="/nbn-zerkalo/issledovateli/dmitrij-bolotin/">Болотин Дмитрий Николаевич</a>, кандидат технических наук, доцент (отец Yehor Bolotin)</p>
+<p style="margin:8px 0 0">Полное разложение определителя пятого порядка на все 120 слагаемых, написанное от руки на миллиметровке, и простой приём, который сокращает эту работу вдвое.</p>
+</div></div>
+<nav class="jump"><a href="#rukopis">Рукопись</a><a href="#chto">Что такое определитель</a><a href="#priem">Приём автора</a><a href="#perestanovki">24 перестановки D₄</a><a href="#kontury">Метод контуров</a><a href="#tablica">Таблица 120 слагаемых</a><a href="#proverka">Проверка</a><a href="/nbn-zerkalo/opredeliteli/d6/">D₆: 720 слагаемых</a></nav>
+</header>
+
+<section class="card" id="rukopis">
+<h2>Рукопись</h2>
+<img class="pic" src="/nbn-zerkalo/img/opredeliteli/rukopis-d5.webp" alt="Лист миллиметровки с полным разложением определителя D5 на 120 слагаемых, двумя скобками со знаками плюс и минус" width="2576" height="1162" loading="lazy">
+<p class="cap">Оригинальный лист. Нажмите на картинку, чтобы рассмотреть её крупно. Красные и зелёные уголки отделяют группы слагаемых, стрелочки в первой строке показывают перестановку индексов.</p>
+</section>
+
+<section class="card" id="chto">
+<h2>Что такое определитель</h2>
+<p>Определитель (детерминант) — это число, которое ставится в соответствие квадратной таблице чисел (матрице). Он показывает, имеет ли система линейных уравнений единственное решение, во сколько раз преобразование меняет площадь или объём, и используется во всех разделах высшей математики, физики и техники.</p>
+<p>Для таблицы размером <span class="m">n × n</span> с элементами <span class="m"><i>a</i><sub>ij</sub></span> (где <span class="m"><i>i</i></span> — номер строки, <span class="m"><i>j</i></span> — номер столбца) определитель равен сумме всех произведений, в которые из каждой строки и каждого столбца входит ровно по одному элементу:</p>
+<span class="f"><i>D</i><sub>n</sub> = Σ (−1)<sup><i>t</i>(σ)</sup> · <i>a</i><sub>1σ(1)</sub> · <i>a</i><sub>2σ(2)</sub> · … · <i>a</i><sub>nσ(n)</sub></span>
+<p>Первые индексы стоят по порядку (1, 2, … n), вторые образуют перестановку σ. Знак слагаемого зависит от числа инверсий <span class="m"><i>t</i>(σ)</span> — сколько раз в перестановке большее число стоит раньше меньшего: при чётном числе знак «+», при нечётном «−».</p>
+<p>Для второго порядка это всего два слагаемых:</p>
+<span class="f"><i>D</i><sub>2</sub> = <i>a</i><sub>11</sub><i>a</i><sub>22</sub> − <i>a</i><sub>12</sub><i>a</i><sub>21</sub></span>
+<p>Для третьего — шесть, для четвёртого — 24, а для пятого порядка уже <b>5! = 120</b> слагаемых: 60 со знаком «+» и 60 со знаком «−». Выписать их все без ошибок — большая и кропотливая работа.</p>
+</section>
+
+<section class="card" id="priem">
+<h2>Приём автора: транспозиция вторых индексов</h2>
+<p>Внизу листа автор записал правило, по которому вторую половину разложения не нужно искать заново:</p>
+<p class="quote">«…можно записать по первой половине, совершив в ней перестановку (транспозицию) вторых индексов (j) в D<sub>n</sub>, как на записи вверху в D<sub>5</sub>».</p>
+<p>Смысл приёма: если в любом слагаемом поменять местами два вторых индекса, перестановка меняет чётность, а значит и знак. Автор берёт каждое слагаемое со знаком «+» и меняет местами вторые индексы у двух последних множителей. Так из 60 «плюсов» сразу получаются все 60 «минусов», и ни одно слагаемое не повторяется и не теряется.</p>
+<span class="f"><i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>4<b style="color:var(--plus)">4</b></sub><i>a</i><sub>5<b style="color:var(--plus)">5</b></sub> &nbsp;→&nbsp; <i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>4<b style="color:var(--minus)">5</b></sub><i>a</i><sub>5<b style="color:var(--minus)">4</b></sub></span>
+<p>Слагаемые «+» в рукописи упорядочены по первому множителю: сначала 12 слагаемых с <span class="m"><i>a</i><sub>11</sub></span>, затем 12 с <span class="m"><i>a</i><sub>12</sub></span>, и так до <span class="m"><i>a</i><sub>15</sub></span>. Вторая скобка идёт в том же порядке, поэтому каждое «−» стоит на том же месте, что и его пара «+». Этот приём работает для определителя любого порядка <span class="m"><i>D</i><sub>n</sub></span>.</p>
+</section>
+
+<section class="card" id="perestanovki">
+<h2>Второй лист: все 24 перестановки для <i>D</i><sub>4</sub> со стрелочками</h2>
+<img class="pic" src="/nbn-zerkalo/img/opredeliteli/perestanovki-d4.webp" alt="Лист с 24 перестановками чисел 1 2 3 4 в четыре столбца, над цифрами дугами-стрелочками показано, какие числа поменять местами" width="2062" height="920" loading="lazy">
+<p class="cap">Рукопись автора. Нажмите на картинку, чтобы рассмотреть её крупно.</p>
+<p>Это тот самый способ находить знак слагаемого без вычислений. Автор выписывает все перестановки вторых индексов для определителя четвёртого порядка: четыре столбца по шесть строк, в каждом столбце своя первая цифра (1, 2, 3, 4). Ни одна перестановка не пропущена и не повторяется — их ровно 4! = 24.</p>
+<p>Дуги-стрелочки над цифрами показывают, какие числа поменять местами, чтобы получить следующую строку. Каждая такая перестановка двух чисел меняет знак слагаемого. Поэтому считать инверсии не нужно: <b>одна стрелочка — знак меняется, две стрелочки — знак остаётся прежним</b>. Над каждым столбцом от исходной строки 1 2 3 4 стрелочками показано, как получить первую строку этого столбца.</p>
+<p>Например: из 1 2 3 4 (+) одной перестановкой 3↔4 получается 1 2 4 3 (−); из 1 2 4 3 двумя перестановками — 1 3 2 4, знак тот же (−); из 1 3 2 4 одной перестановкой — 1 3 4 2, знак снова «+».</p>
+<p>В таблице ниже все 24 строки листа, знак каждого слагаемого и сколько перестановок (стрелочек) нужно до следующей строки. Мы проверили лист: все 24 перестановки на месте, 12 со знаком «+» и 12 со знаком «−».</p>
+<div class="tw"><table class="dt"><thead><tr><th scope="col">№</th><th scope="col">Перестановка</th><th scope="col">Знак</th><th scope="col">Слагаемое</th><th scope="col">Стрелочек до следующей</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td class="ix">1234</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>44</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">2</th><td class="ix">1243</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>34</sub><i>a</i><sub>43</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">3</th><td class="ix">1324</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>11</sub><i>a</i><sub>23</sub><i>a</i><sub>32</sub><i>a</i><sub>44</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">4</th><td class="ix">1342</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>11</sub><i>a</i><sub>23</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">5</th><td class="ix">1423</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>11</sub><i>a</i><sub>24</sub><i>a</i><sub>32</sub><i>a</i><sub>43</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">6</th><td class="ix">1432</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>11</sub><i>a</i><sub>24</sub><i>a</i><sub>33</sub><i>a</i><sub>42</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">7</th><td class="ix">2134</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>12</sub><i>a</i><sub>21</sub><i>a</i><sub>33</sub><i>a</i><sub>44</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">8</th><td class="ix">2143</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>12</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>43</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">9</th><td class="ix">2314</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>12</sub><i>a</i><sub>23</sub><i>a</i><sub>31</sub><i>a</i><sub>44</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">10</th><td class="ix">2341</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>12</sub><i>a</i><sub>23</sub><i>a</i><sub>34</sub><i>a</i><sub>41</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">11</th><td class="ix">2413</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">12</th><td class="ix">2431</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>33</sub><i>a</i><sub>41</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">13</th><td class="ix">3124</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>32</sub><i>a</i><sub>44</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">14</th><td class="ix">3142</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">15</th><td class="ix">3214</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>13</sub><i>a</i><sub>22</sub><i>a</i><sub>31</sub><i>a</i><sub>44</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">16</th><td class="ix">3241</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>13</sub><i>a</i><sub>22</sub><i>a</i><sub>34</sub><i>a</i><sub>41</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">17</th><td class="ix">3412</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>13</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>42</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">18</th><td class="ix">3421</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>13</sub><i>a</i><sub>24</sub><i>a</i><sub>32</sub><i>a</i><sub>41</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">19</th><td class="ix">4123</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>14</sub><i>a</i><sub>21</sub><i>a</i><sub>32</sub><i>a</i><sub>43</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">20</th><td class="ix">4132</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>14</sub><i>a</i><sub>21</sub><i>a</i><sub>33</sub><i>a</i><sub>42</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">21</th><td class="ix">4213</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>14</sub><i>a</i><sub>22</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">22</th><td class="ix">4231</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>14</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>41</sub></td><td class="ix">2</td></tr>
+<tr><th scope="row">23</th><td class="ix">4312</td><td class="mn">−</td><td class="mn">− <i>a</i><sub>14</sub><i>a</i><sub>23</sub><i>a</i><sub>31</sub><i>a</i><sub>42</sub></td><td class="ix">1</td></tr>
+<tr><th scope="row">24</th><td class="ix">4321</td><td class="pl">+</td><td class="pl">+ <i>a</i><sub>14</sub><i>a</i><sub>23</sub><i>a</i><sub>32</sub><i>a</i><sub>41</sub></td><td class="ix">—</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card" id="kontury">
+<h2>Метод транспозиционных контуров: для 5, 6, 7 и любого порядка</h2>
+<p>Так автор назвал свой метод. Название взято из теории графов: если стрелочками соединить, какая цифра на чьё место перешла от одной строки к следующей, стрелочки замыкаются в <b>контуры</b> (циклы). Контур из двух цифр — это одна транспозиция (перестановка двух чисел), из трёх цифр — две, из <span class="m">k</span> цифр — <span class="m">k − 1</span>.</p>
+<p class="quote">Правило знака: если на шаге нечётное число транспозиций — знак слагаемого меняется, если чётное — остаётся прежним.</p>
+<p>Поэтому считать инверсии не нужно ни для одного слагаемого: знак первой строки всегда «+», а дальше он передаётся от строки к строке по контурам. Метод работает для определителя любого порядка. Мы проверили его программой на всех перестановках до седьмого порядка включительно (5040 слагаемых) — ни одного расхождения.</p>
+<h3>Сколько транспозиций бывает между соседними строками</h3>
+<div class="tw"><table class="dt"><thead><tr><th scope="col">Порядок</th><th scope="col">Слагаемых</th><th scope="col">Переходы между строками</th><th scope="col">Наибольшее число транспозиций</th></tr></thead><tbody>
+<tr><th scope="row">3</th><td>6</td><td>3 раз по 1, 2 раз по 2</td><td>2</td></tr>
+<tr><th scope="row">4</th><td>24</td><td>12 раз по 1, 11 раз по 2</td><td>2</td></tr>
+<tr><th scope="row">5</th><td>120</td><td>60 раз по 1, 55 раз по 2, 4 раз по 3</td><td>3</td></tr>
+<tr><th scope="row">6</th><td>720</td><td>360 раз по 1, 330 раз по 2, 29 раз по 3</td><td>3</td></tr>
+<tr><th scope="row">7</th><td>5 040</td><td>2520 раз по 1, 2310 раз по 2, 203 раз по 3, 6 раз по 4</td><td>4</td></tr>
+</tbody></table></div>
+<p>Большие контуры появляются только при переходе к новому блоку (когда меняется первая цифра). Внутри блоков почти всегда одна или две транспозиции, как на листе для <i>D</i><sub>4</sub>.</p>
+<h3>Пример: начало таблицы для <i>D</i><sub>5</sub></h3>
+<p>Первые 30 строк из 120. В последнем столбце — контуры, по которым из этой строки получается следующая (в скобках цифры, которые переходят по кругу).</p>
+<div class="tw"><table class="dt"><thead><tr><th scope="col">№</th><th scope="col">Перестановка</th><th scope="col">Знак</th><th scope="col">Контуры до следующей строки</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td class="ix">1 2 3 4 5</td><td class="pl">+</td><td>(4 5) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">2</th><td class="ix">1 2 3 5 4</td><td class="mn">−</td><td>(3 5 4) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">3</th><td class="ix">1 2 4 3 5</td><td class="mn">−</td><td>(3 5) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">4</th><td class="ix">1 2 4 5 3</td><td class="pl">+</td><td>(4 3 5) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">5</th><td class="ix">1 2 5 3 4</td><td class="pl">+</td><td>(3 4) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">6</th><td class="ix">1 2 5 4 3</td><td class="mn">−</td><td>(2 5 3) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">7</th><td class="ix">1 3 2 4 5</td><td class="mn">−</td><td>(4 5) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">8</th><td class="ix">1 3 2 5 4</td><td class="pl">+</td><td>(2 5 4) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">9</th><td class="ix">1 3 4 2 5</td><td class="pl">+</td><td>(2 5) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">10</th><td class="ix">1 3 4 5 2</td><td class="mn">−</td><td>(4 2 5) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">11</th><td class="ix">1 3 5 2 4</td><td class="mn">−</td><td>(2 4) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">12</th><td class="ix">1 3 5 4 2</td><td class="pl">+</td><td>(3 4), (5 2) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">13</th><td class="ix">1 4 2 3 5</td><td class="pl">+</td><td>(3 5) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">14</th><td class="ix">1 4 2 5 3</td><td class="mn">−</td><td>(2 5 3) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">15</th><td class="ix">1 4 3 2 5</td><td class="mn">−</td><td>(2 5) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">16</th><td class="ix">1 4 3 5 2</td><td class="pl">+</td><td>(3 2 5) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">17</th><td class="ix">1 4 5 2 3</td><td class="pl">+</td><td>(2 3) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">18</th><td class="ix">1 4 5 3 2</td><td class="mn">−</td><td>(4 2 5) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">19</th><td class="ix">1 5 2 3 4</td><td class="mn">−</td><td>(3 4) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">20</th><td class="ix">1 5 2 4 3</td><td class="pl">+</td><td>(2 4 3) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">21</th><td class="ix">1 5 3 2 4</td><td class="pl">+</td><td>(2 4) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">22</th><td class="ix">1 5 3 4 2</td><td class="mn">−</td><td>(3 2 4) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">23</th><td class="ix">1 5 4 2 3</td><td class="mn">−</td><td>(2 3) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">24</th><td class="ix">1 5 4 3 2</td><td class="pl">+</td><td>(1 5 2), (4 3) → 3 перестановки, знак меняется</td></tr>
+<tr><th scope="row">25</th><td class="ix">2 1 3 4 5</td><td class="mn">−</td><td>(4 5) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">26</th><td class="ix">2 1 3 5 4</td><td class="pl">+</td><td>(3 5 4) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">27</th><td class="ix">2 1 4 3 5</td><td class="pl">+</td><td>(3 5) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">28</th><td class="ix">2 1 4 5 3</td><td class="mn">−</td><td>(4 3 5) → 2 перестановки, знак остаётся</td></tr>
+<tr><th scope="row">29</th><td class="ix">2 1 5 3 4</td><td class="mn">−</td><td>(3 4) → 1 перестановка, знак меняется</td></tr>
+<tr><th scope="row">30</th><td class="ix">2 1 5 4 3</td><td class="pl">+</td><td>…</td></tr>
+</tbody></table></div>
+<h3>Чем метод отличается от других способов</h3>
+<div class="tw"><table class="dt"><thead><tr><th scope="col">Способ</th><th scope="col">Что даёт</th><th scope="col">Как находят знак</th><th scope="col">Сильная и слабая сторона</th></tr></thead><tbody>
+<tr><th scope="row">По определению (инверсии)</th><td>Все n! слагаемых</td><td>Для каждого слагаемого считают инверсии</td><td style="white-space:normal">Просто объяснить, но много счёта и легко ошибиться</td></tr>
+<tr><th scope="row">Разложение по строке (Лаплас)</th><td>Все n! слагаемых во вложенных скобках</td><td>Знаки миноров (−1)<sup>i+j</sup> на каждом уровне</td><td style="white-space:normal">Удобно для 3–4 порядка, дальше скобки и знаки путаются</td></tr>
+<tr><th scope="row">Метод Гаусса</th><td>Только число</td><td>Знак не нужен</td><td style="white-space:normal">Самый быстрый для чисел (для 10×10 около тысячи действий), но не даёт формулы</td></tr>
+<tr><th scope="row">Транспозиционные контуры (Д. Н. Болотин)</th><td>Все n! слагаемых одной таблицей по блокам</td><td>Передаётся от строки к строке по контурам, без счёта</td><td style="white-space:normal">Ничего не теряется и не повторяется, знак виден сразу; как у всех полных разложений, слагаемых n!: для 7-го порядка 5040, для 10-го — 3,6 миллиона</td></tr>
+</tbody></table></div>
+<p>Метод особенно полезен там, где нужна формула, а не число: в символьных выражениях, топологических формулах электрических цепей, в обучении и проверке. Ближайший известный родственник — алгоритм Штейнгауза–Джонсона–Троттера (1960-е годы), где перестановки идут в особом порядке и соседние строки всегда отличаются одной транспозицией. У автора — обычный порядок по возрастанию, удобный для таблиц, а знак определяется через контуры: это его собственный подход.</p>
+<p><b>Продолжение:</b> полное разложение определителя шестого порядка этим методом — <a href="/nbn-zerkalo/opredeliteli/d6/">все 720 слагаемых <i>D</i><sub>6</sub></a>.</p>
+</section>
+
+<section class="card" id="tablica">
+<h2>Полная таблица: 120 слагаемых <i>D</i><sub>5</sub></h2>
+<p>Слева — слагаемое со знаком «+», справа — его пара со знаком «−», полученная перестановкой двух последних вторых индексов. В последнем столбце записаны сами вторые индексы, чтобы было видно, что поменялось. Таблица переписана с рукописи в том же порядке.</p>
+<span class="f"><i>D</i><sub>5</sub> = (сумма столбца «+») − (сумма столбца «−»)</span>
+<nav class="jump"><a href="#g1">a₁₁</a><a href="#g2">a₁₂</a><a href="#g3">a₁₃</a><a href="#g4">a₁₄</a><a href="#g5">a₁₅</a></nav>
+<h3 id="g1">Группа 1: слагаемые с <i>a</i><sub>11</sub></h3>
+<div class="tw"><table class="dt"><thead><tr><th scope="col" style="width:8%">№</th><th scope="col" style="width:34%">Со знаком «+»</th><th scope="col" style="width:34%">Со знаком «−»</th><th scope="col" style="width:24%">Вторые индексы</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>44</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>45</sub><i>a</i><sub>54</sub></td><td class="ix">12345 → 12354</td></tr>
+<tr><th scope="row">2</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>34</sub><i>a</i><sub>45</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>34</sub><i>a</i><sub>43</sub><i>a</i><sub>55</sub></td><td class="ix">12453 → 12435</td></tr>
+<tr><th scope="row">3</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>35</sub><i>a</i><sub>43</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>22</sub><i>a</i><sub>35</sub><i>a</i><sub>44</sub><i>a</i><sub>53</sub></td><td class="ix">12534 → 12543</td></tr>
+<tr><th scope="row">4</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>23</sub><i>a</i><sub>32</sub><i>a</i><sub>45</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>23</sub><i>a</i><sub>32</sub><i>a</i><sub>44</sub><i>a</i><sub>55</sub></td><td class="ix">13254 → 13245</td></tr>
+<tr><th scope="row">5</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>23</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>23</sub><i>a</i><sub>34</sub><i>a</i><sub>45</sub><i>a</i><sub>52</sub></td><td class="ix">13425 → 13452</td></tr>
+<tr><th scope="row">6</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>23</sub><i>a</i><sub>35</sub><i>a</i><sub>44</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>23</sub><i>a</i><sub>35</sub><i>a</i><sub>42</sub><i>a</i><sub>54</sub></td><td class="ix">13542 → 13524</td></tr>
+<tr><th scope="row">7</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>24</sub><i>a</i><sub>32</sub><i>a</i><sub>43</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>24</sub><i>a</i><sub>32</sub><i>a</i><sub>45</sub><i>a</i><sub>53</sub></td><td class="ix">14235 → 14253</td></tr>
+<tr><th scope="row">8</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>24</sub><i>a</i><sub>33</sub><i>a</i><sub>45</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>24</sub><i>a</i><sub>33</sub><i>a</i><sub>42</sub><i>a</i><sub>55</sub></td><td class="ix">14352 → 14325</td></tr>
+<tr><th scope="row">9</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>24</sub><i>a</i><sub>35</sub><i>a</i><sub>42</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>24</sub><i>a</i><sub>35</sub><i>a</i><sub>43</sub><i>a</i><sub>52</sub></td><td class="ix">14523 → 14532</td></tr>
+<tr><th scope="row">10</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>25</sub><i>a</i><sub>32</sub><i>a</i><sub>44</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>25</sub><i>a</i><sub>32</sub><i>a</i><sub>43</sub><i>a</i><sub>54</sub></td><td class="ix">15243 → 15234</td></tr>
+<tr><th scope="row">11</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>25</sub><i>a</i><sub>33</sub><i>a</i><sub>42</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>25</sub><i>a</i><sub>33</sub><i>a</i><sub>44</sub><i>a</i><sub>52</sub></td><td class="ix">15324 → 15342</td></tr>
+<tr><th scope="row">12</th><td class="pl"><i>a</i><sub>11</sub><i>a</i><sub>25</sub><i>a</i><sub>34</sub><i>a</i><sub>43</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>11</sub><i>a</i><sub>25</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub><i>a</i><sub>53</sub></td><td class="ix">15432 → 15423</td></tr>
+</tbody></table></div>
+<h3 id="g2">Группа 2: слагаемые с <i>a</i><sub>12</sub></h3>
+<div class="tw"><table class="dt"><thead><tr><th scope="col" style="width:8%">№</th><th scope="col" style="width:34%">Со знаком «+»</th><th scope="col" style="width:34%">Со знаком «−»</th><th scope="col" style="width:24%">Вторые индексы</th></tr></thead>
+<tbody>
+<tr><th scope="row">13</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>21</sub><i>a</i><sub>33</sub><i>a</i><sub>45</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>21</sub><i>a</i><sub>33</sub><i>a</i><sub>44</sub><i>a</i><sub>55</sub></td><td class="ix">21354 → 21345</td></tr>
+<tr><th scope="row">14</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>43</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>45</sub><i>a</i><sub>53</sub></td><td class="ix">21435 → 21453</td></tr>
+<tr><th scope="row">15</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>21</sub><i>a</i><sub>35</sub><i>a</i><sub>44</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>21</sub><i>a</i><sub>35</sub><i>a</i><sub>43</sub><i>a</i><sub>54</sub></td><td class="ix">21543 → 21534</td></tr>
+<tr><th scope="row">16</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>23</sub><i>a</i><sub>31</sub><i>a</i><sub>44</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>23</sub><i>a</i><sub>31</sub><i>a</i><sub>45</sub><i>a</i><sub>54</sub></td><td class="ix">23145 → 23154</td></tr>
+<tr><th scope="row">17</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>23</sub><i>a</i><sub>34</sub><i>a</i><sub>45</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>23</sub><i>a</i><sub>34</sub><i>a</i><sub>41</sub><i>a</i><sub>55</sub></td><td class="ix">23451 → 23415</td></tr>
+<tr><th scope="row">18</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>23</sub><i>a</i><sub>35</sub><i>a</i><sub>41</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>23</sub><i>a</i><sub>35</sub><i>a</i><sub>44</sub><i>a</i><sub>51</sub></td><td class="ix">23514 → 23541</td></tr>
+<tr><th scope="row">19</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>45</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub><i>a</i><sub>55</sub></td><td class="ix">24153 → 24135</td></tr>
+<tr><th scope="row">20</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>33</sub><i>a</i><sub>41</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>33</sub><i>a</i><sub>45</sub><i>a</i><sub>51</sub></td><td class="ix">24315 → 24351</td></tr>
+<tr><th scope="row">21</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>35</sub><i>a</i><sub>43</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>35</sub><i>a</i><sub>41</sub><i>a</i><sub>53</sub></td><td class="ix">24531 → 24513</td></tr>
+<tr><th scope="row">22</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>25</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>25</sub><i>a</i><sub>31</sub><i>a</i><sub>44</sub><i>a</i><sub>53</sub></td><td class="ix">25134 → 25143</td></tr>
+<tr><th scope="row">23</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>25</sub><i>a</i><sub>33</sub><i>a</i><sub>44</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>25</sub><i>a</i><sub>33</sub><i>a</i><sub>41</sub><i>a</i><sub>54</sub></td><td class="ix">25341 → 25314</td></tr>
+<tr><th scope="row">24</th><td class="pl"><i>a</i><sub>12</sub><i>a</i><sub>25</sub><i>a</i><sub>34</sub><i>a</i><sub>41</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>12</sub><i>a</i><sub>25</sub><i>a</i><sub>34</sub><i>a</i><sub>43</sub><i>a</i><sub>51</sub></td><td class="ix">25413 → 25431</td></tr>
+</tbody></table></div>
+<h3 id="g3">Группа 3: слагаемые с <i>a</i><sub>13</sub></h3>
+<div class="tw"><table class="dt"><thead><tr><th scope="col" style="width:8%">№</th><th scope="col" style="width:34%">Со знаком «+»</th><th scope="col" style="width:34%">Со знаком «−»</th><th scope="col" style="width:24%">Вторые индексы</th></tr></thead>
+<tbody>
+<tr><th scope="row">25</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>32</sub><i>a</i><sub>44</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>32</sub><i>a</i><sub>45</sub><i>a</i><sub>54</sub></td><td class="ix">31245 → 31254</td></tr>
+<tr><th scope="row">26</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>45</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub><i>a</i><sub>55</sub></td><td class="ix">31452 → 31425</td></tr>
+<tr><th scope="row">27</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>35</sub><i>a</i><sub>42</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>35</sub><i>a</i><sub>44</sub><i>a</i><sub>52</sub></td><td class="ix">31524 → 31542</td></tr>
+<tr><th scope="row">28</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>22</sub><i>a</i><sub>31</sub><i>a</i><sub>45</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>22</sub><i>a</i><sub>31</sub><i>a</i><sub>44</sub><i>a</i><sub>55</sub></td><td class="ix">32154 → 32145</td></tr>
+<tr><th scope="row">29</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>22</sub><i>a</i><sub>34</sub><i>a</i><sub>41</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>22</sub><i>a</i><sub>34</sub><i>a</i><sub>45</sub><i>a</i><sub>51</sub></td><td class="ix">32415 → 32451</td></tr>
+<tr><th scope="row">30</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>22</sub><i>a</i><sub>35</sub><i>a</i><sub>44</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>22</sub><i>a</i><sub>35</sub><i>a</i><sub>41</sub><i>a</i><sub>54</sub></td><td class="ix">32541 → 32514</td></tr>
+<tr><th scope="row">31</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>42</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>45</sub><i>a</i><sub>52</sub></td><td class="ix">34125 → 34152</td></tr>
+<tr><th scope="row">32</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>24</sub><i>a</i><sub>32</sub><i>a</i><sub>45</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>24</sub><i>a</i><sub>32</sub><i>a</i><sub>41</sub><i>a</i><sub>55</sub></td><td class="ix">34251 → 34215</td></tr>
+<tr><th scope="row">33</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>24</sub><i>a</i><sub>35</sub><i>a</i><sub>41</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>24</sub><i>a</i><sub>35</sub><i>a</i><sub>42</sub><i>a</i><sub>51</sub></td><td class="ix">34512 → 34521</td></tr>
+<tr><th scope="row">34</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>25</sub><i>a</i><sub>31</sub><i>a</i><sub>44</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>25</sub><i>a</i><sub>31</sub><i>a</i><sub>42</sub><i>a</i><sub>54</sub></td><td class="ix">35142 → 35124</td></tr>
+<tr><th scope="row">35</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>25</sub><i>a</i><sub>32</sub><i>a</i><sub>41</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>25</sub><i>a</i><sub>32</sub><i>a</i><sub>44</sub><i>a</i><sub>51</sub></td><td class="ix">35214 → 35241</td></tr>
+<tr><th scope="row">36</th><td class="pl"><i>a</i><sub>13</sub><i>a</i><sub>25</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>13</sub><i>a</i><sub>25</sub><i>a</i><sub>34</sub><i>a</i><sub>41</sub><i>a</i><sub>52</sub></td><td class="ix">35421 → 35412</td></tr>
+</tbody></table></div>
+<h3 id="g4">Группа 4: слагаемые с <i>a</i><sub>14</sub></h3>
+<div class="tw"><table class="dt"><thead><tr><th scope="col" style="width:8%">№</th><th scope="col" style="width:34%">Со знаком «+»</th><th scope="col" style="width:34%">Со знаком «−»</th><th scope="col" style="width:24%">Вторые индексы</th></tr></thead>
+<tbody>
+<tr><th scope="row">37</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>21</sub><i>a</i><sub>32</sub><i>a</i><sub>45</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>21</sub><i>a</i><sub>32</sub><i>a</i><sub>43</sub><i>a</i><sub>55</sub></td><td class="ix">41253 → 41235</td></tr>
+<tr><th scope="row">38</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>21</sub><i>a</i><sub>33</sub><i>a</i><sub>42</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>21</sub><i>a</i><sub>33</sub><i>a</i><sub>45</sub><i>a</i><sub>52</sub></td><td class="ix">41325 → 41352</td></tr>
+<tr><th scope="row">39</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>21</sub><i>a</i><sub>35</sub><i>a</i><sub>43</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>21</sub><i>a</i><sub>35</sub><i>a</i><sub>42</sub><i>a</i><sub>53</sub></td><td class="ix">41532 → 41523</td></tr>
+<tr><th scope="row">40</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>22</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>22</sub><i>a</i><sub>31</sub><i>a</i><sub>45</sub><i>a</i><sub>53</sub></td><td class="ix">42135 → 42153</td></tr>
+<tr><th scope="row">41</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>45</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>41</sub><i>a</i><sub>55</sub></td><td class="ix">42351 → 42315</td></tr>
+<tr><th scope="row">42</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>22</sub><i>a</i><sub>35</sub><i>a</i><sub>41</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>22</sub><i>a</i><sub>35</sub><i>a</i><sub>43</sub><i>a</i><sub>51</sub></td><td class="ix">42513 → 42531</td></tr>
+<tr><th scope="row">43</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>23</sub><i>a</i><sub>31</sub><i>a</i><sub>45</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>23</sub><i>a</i><sub>31</sub><i>a</i><sub>42</sub><i>a</i><sub>55</sub></td><td class="ix">43152 → 43125</td></tr>
+<tr><th scope="row">44</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>23</sub><i>a</i><sub>32</sub><i>a</i><sub>41</sub><i>a</i><sub>55</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>23</sub><i>a</i><sub>32</sub><i>a</i><sub>45</sub><i>a</i><sub>51</sub></td><td class="ix">43215 → 43251</td></tr>
+<tr><th scope="row">45</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>23</sub><i>a</i><sub>35</sub><i>a</i><sub>42</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>23</sub><i>a</i><sub>35</sub><i>a</i><sub>41</sub><i>a</i><sub>52</sub></td><td class="ix">43521 → 43512</td></tr>
+<tr><th scope="row">46</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>25</sub><i>a</i><sub>31</sub><i>a</i><sub>42</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>25</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub><i>a</i><sub>52</sub></td><td class="ix">45123 → 45132</td></tr>
+<tr><th scope="row">47</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>25</sub><i>a</i><sub>32</sub><i>a</i><sub>43</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>25</sub><i>a</i><sub>32</sub><i>a</i><sub>41</sub><i>a</i><sub>53</sub></td><td class="ix">45231 → 45213</td></tr>
+<tr><th scope="row">48</th><td class="pl"><i>a</i><sub>14</sub><i>a</i><sub>25</sub><i>a</i><sub>33</sub><i>a</i><sub>41</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>14</sub><i>a</i><sub>25</sub><i>a</i><sub>33</sub><i>a</i><sub>42</sub><i>a</i><sub>51</sub></td><td class="ix">45312 → 45321</td></tr>
+</tbody></table></div>
+<h3 id="g5">Группа 5: слагаемые с <i>a</i><sub>15</sub></h3>
+<div class="tw"><table class="dt"><thead><tr><th scope="col" style="width:8%">№</th><th scope="col" style="width:34%">Со знаком «+»</th><th scope="col" style="width:34%">Со знаком «−»</th><th scope="col" style="width:24%">Вторые индексы</th></tr></thead>
+<tbody>
+<tr><th scope="row">49</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>21</sub><i>a</i><sub>32</sub><i>a</i><sub>43</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>21</sub><i>a</i><sub>32</sub><i>a</i><sub>44</sub><i>a</i><sub>53</sub></td><td class="ix">51234 → 51243</td></tr>
+<tr><th scope="row">50</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>21</sub><i>a</i><sub>33</sub><i>a</i><sub>44</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>21</sub><i>a</i><sub>33</sub><i>a</i><sub>42</sub><i>a</i><sub>54</sub></td><td class="ix">51342 → 51324</td></tr>
+<tr><th scope="row">51</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>43</sub><i>a</i><sub>52</sub></td><td class="ix">51423 → 51432</td></tr>
+<tr><th scope="row">52</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>22</sub><i>a</i><sub>31</sub><i>a</i><sub>44</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>22</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub><i>a</i><sub>54</sub></td><td class="ix">52143 → 52134</td></tr>
+<tr><th scope="row">53</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>41</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>22</sub><i>a</i><sub>33</sub><i>a</i><sub>44</sub><i>a</i><sub>51</sub></td><td class="ix">52314 → 52341</td></tr>
+<tr><th scope="row">54</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>22</sub><i>a</i><sub>34</sub><i>a</i><sub>43</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>22</sub><i>a</i><sub>34</sub><i>a</i><sub>41</sub><i>a</i><sub>53</sub></td><td class="ix">52431 → 52413</td></tr>
+<tr><th scope="row">55</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>23</sub><i>a</i><sub>31</sub><i>a</i><sub>42</sub><i>a</i><sub>54</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>23</sub><i>a</i><sub>31</sub><i>a</i><sub>44</sub><i>a</i><sub>52</sub></td><td class="ix">53124 → 53142</td></tr>
+<tr><th scope="row">56</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>23</sub><i>a</i><sub>32</sub><i>a</i><sub>44</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>23</sub><i>a</i><sub>32</sub><i>a</i><sub>41</sub><i>a</i><sub>54</sub></td><td class="ix">53241 → 53214</td></tr>
+<tr><th scope="row">57</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>23</sub><i>a</i><sub>34</sub><i>a</i><sub>41</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>23</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub><i>a</i><sub>51</sub></td><td class="ix">53412 → 53421</td></tr>
+<tr><th scope="row">58</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub><i>a</i><sub>52</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>42</sub><i>a</i><sub>53</sub></td><td class="ix">54132 → 54123</td></tr>
+<tr><th scope="row">59</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>24</sub><i>a</i><sub>32</sub><i>a</i><sub>41</sub><i>a</i><sub>53</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>24</sub><i>a</i><sub>32</sub><i>a</i><sub>43</sub><i>a</i><sub>51</sub></td><td class="ix">54213 → 54231</td></tr>
+<tr><th scope="row">60</th><td class="pl"><i>a</i><sub>15</sub><i>a</i><sub>24</sub><i>a</i><sub>33</sub><i>a</i><sub>42</sub><i>a</i><sub>51</sub></td><td class="mn"><i>a</i><sub>15</sub><i>a</i><sub>24</sub><i>a</i><sub>33</sub><i>a</i><sub>41</sub><i>a</i><sub>52</sub></td><td class="ix">54321 → 54312</td></tr>
+</tbody></table></div>
+
+</section>
+
+<section class="card" id="proverka">
+<h2>Проверка</h2>
+<p>Все 120 слагаемых переписаны с листа и проверены программой. <span class="ok">Ошибок не найдено.</span></p>
+<div class="facts">
+<div><b>120 из 120</b><span>все перестановки на месте, без пропусков и повторов</span></div>
+<div><b>60 + 60</b><span>все «плюсы» — чётные перестановки, все «минусы» — нечётные</span></div>
+<div><b>60 пар</b><span>каждое «−» получено из «+» на том же месте транспозицией двух последних индексов</span></div>
+</div>
+<p style="margin-top:12px">В каждом слагаемом из каждой строки и каждого столбца взято ровно по одному элементу. Два места в рукописи читаются с трудом (подправленная цифра у <span class="m"><i>a</i><sub>32</sub></span> и неразборчивый последний множитель <span class="m"><i>a</i><sub>51</sub></span> во второй скобке), но и там записано верно.</p>
+</section>
+
+<section class="card">
+<h2>А как у вас?</h2>
+<p>Вы когда-нибудь раскладывали определитель вручную? А как вы считаете, нужно ли сегодня учить такие вещи руками, когда есть компьютеры? Лучший ответ, который нам понравится, опубликуем главным на нашем ресурсе.</p>
+<div class="acts"><a class="btn" href="/nbn-zerkalo/issledovateli/">Вселенная исследователей</a><a class="btn o" href="/nbn-zerkalo/obrazovanie/">Вселенная образования</a><a class="btn o" href="/nbn-zerkalo/">Главная</a></div>
+</section>
+</div>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Праздник с душой · Studio Factura</title>
+<meta name="description" content="Праздник без скуки и без громкой вечеринки: конкурсы, которые сближают, подарок, подготовленный от души (текст, песня, коллаж, клип), и альбом с твёрдой обложкой на память.">
+<style>
+:root{--bg:#15110d;--panel:#201a13;--line:#3d3426;--ink:#f3ecdf;--mut:#b9ad97;--acc:#f0b85a;--ok:#8fd18a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 70px max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:30px;margin:8px 0 6px;text-wrap:balance}h2{font-size:21px;color:var(--acc);margin:34px 0 8px}h3{font-size:16px;margin:0}
+p{margin:8px 0}.mut{color:var(--mut)}a{color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+label{display:block;color:var(--mut);font-size:13px;margin:6px 0 3px}
+input[type=text],input[type=number],select,textarea{width:100%;background:#120e0a;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--ink);font:inherit}
+.btn{border:1px solid var(--line);background:#2d2518;color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.gold{background:var(--acc);color:#2a1c05;border-color:var(--acc)}.btn:disabled{opacity:.6}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+details.c{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#1a150f}
+details.c>summary{cursor:pointer;padding:11px 13px;font-weight:700;list-style:none}
+details.c>summary span{display:block;color:var(--mut);font-weight:400;font-size:13.5px}
+details.c .b{padding:4px 14px 12px;border-top:1px solid var(--line)}
+.tag{display:inline-block;background:#2d2518;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0;color:var(--mut)}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.out{white-space:pre-wrap;background:#120e0a;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;font-family:Georgia,serif;font-size:16.5px}
+.vc{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:10px 12px;background:#1a150f}
+.vh{display:flex;align-items:center;gap:8px}
+.vn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:#3a2f1e;font-weight:800;font-size:12px}
+.vt{flex:1;font-weight:700}
+.vb{border:0;background:#d9b25a;color:#241a05;font-weight:800;border-radius:8px;padding:6px 10px;cursor:pointer}
+.vp{background:#0f0b07;border-radius:8px;padding:8px 10px;margin:8px 0 4px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#eadfca;word-break:break-word}
+.vru{margin:4px 0;color:var(--mut);font-size:13.5px}
+.plan li{margin:6px 0}
+.warn{border:1px solid #6a4a2a;background:#2a2014;border-radius:10px;padding:9px 12px;margin:10px 0;color:#f2d9b0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="mut"><a href="/nbn-zerkalo/">← Studio Factura</a></p>
+<h1>Праздник с душой</h1>
+<p class="mut" style="font-size:17px">Праздник, после которого вспоминают не стол, а людей. Конкурсы, где все играют вместе. Подарок, который человек готовил от души: свой текст, песня, коллаж, ролик. И альбом с твёрдой обложкой, который остаётся на всю жизнь.</p>
+<p class="mut">Идея родилась на дне рождения восемнадцатилетнего Дани: хозяйка вечера придумывала конкурсы, за столом было человек двадцать близких и друзей, посидели до глубокой ночи, шутили, играли, и крёстный прочёл имениннику свой текст, и это было смешнее и теплее любых «желаю тебе всего-всего».</p>
+
+<h2>1. Конкурсы, которые сближают</h2>
+<div class="card">
+<div class="row">
+<div><label>Сколько гостей</label><select id="gn"><option value="8">до 10</option><option value="15" selected>10–20</option><option value="30">больше 20</option></select></div>
+<div><label>Сколько времени на игры</label><select id="gt"><option value="60">1 час</option><option value="120" selected>2 часа</option><option value="180">3 часа и больше</option></select></div>
+<div><label>Кто гости</label><select id="ga"><option value="all" selected>разные возраста</option><option value="teen">подростки и молодёжь</option><option value="adult">взрослые</option><option value="kids">дети</option></select></div>
+</div>
+<div class="btns"><button class="btn gold" id="mk">Собрать программу вечера</button></div>
+<div id="plan"></div>
+</div>
+<div id="cl"></div>
+
+<h2>2. Подарок от души</h2>
+<p class="mut">Расскажите о человеке пару историй и черт, и получите готовый текст, который можно прочесть вслух, или задумки для песни, картинки и ролика. Можно править и дополнять: главное, чтобы звучало ваше.</p>
+<div class="card">
+<div class="row">
+<div><label>Для кого (имя)</label><input type="text" id="who" placeholder="например: Даня"></div>
+<div><label>Повод</label><input type="text" id="occ" placeholder="например: 18 лет"></div>
+<div><label>От кого</label><input type="text" id="from" placeholder="например: от крёстного"></div>
+</div>
+<label>Что вы знаете о нём: истории, случаи, фразы, увлечения</label>
+<textarea id="facts" rows="5" placeholder="Например: в 5 лет он решил, что собаки понимают по-русски, и читал нашему псу лекции. Любит футбол и всегда опаздывает. Однажды сам починил соседский велосипед..."></textarea>
+<label>Черты характера, привычки</label>
+<input type="text" id="traits" placeholder="добрый, упрямый, любит поспорить, обожает блины">
+<div class="row">
+<div><label>Что подготовить</label><select id="kind"><option value="speech">Монолог 5 минут (читать вслух)</option><option value="toast">Короткий тост 1–2 минуты</option><option value="song">Текст песни</option><option value="clip">Сценарий ролика</option></select></div>
+<div><label>Стиль</label><select id="style"><option value="soft">Мягкий юмор</option><option value="ironic">Ироничный, остроумный</option><option value="lyric">Лирика, тепло</option></select></div>
+<div><label>Язык</label><select id="lang"><option value="ru">Русский</option><option value="uk">Украинский</option><option value="en">Английский</option><option value="lt">Литовский</option></select></div>
+</div>
+<div class="btns"><button class="btn gold" id="go">✨ Написать от души</button><button class="btn" id="cp" hidden>Скопировать</button><button class="btn" id="ideas">Задумки для картинки, коллажа, музыки, мультика</button></div>
+<p class="mut" id="st"></p>
+<div class="out" id="res" hidden></div>
+<div id="ip"></div>
+<p class="mut" style="font-size:13px">Тексты пишет Иной Разум по тому, что вы рассказали. Он ничего не знает о человеке сверх этого, поэтому чем больше живых историй вы дадите, тем точнее и теплее получится. Перед чтением вслух обязательно прочтите сами и поправьте.</p>
+</div>
+
+<h2 id="dvor">Королевский праздник: как может выглядеть ролик-подарок</h2>
+<p>Юбиляра можно сделать королём или королевой на один день: герольды, рыцарский турнир, пир и бал — а под всё это звучит песня от друзей или коллег. Вот кадры из такого ролика. Нажмите на картинку, чтобы рассмотреть.</p>
+<style>.dvr{display:flex;gap:10px;margin:10px 0}.dvr figure{margin:0;flex:1;min-width:0}.dvr img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}.dvr figcaption{font-size:13px;color:var(--mut);margin-top:4px;text-align:center}@media(max-width:560px){.dvr{gap:6px}.dvr figcaption{font-size:11px}}#dvz{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:99;cursor:zoom-out}#dvz img{max-width:96vw;max-height:92vh;border-radius:10px}</style>
+<div class="dvr"><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/shchit-drakon.webp"><img src="/nbn-zerkalo/img/prazdnik/dvor/shchit-drakon.webp" alt="Щит с драконом: шест рассыпается в щепки и конфетти" loading="lazy" width="1280" height="720"></a><figcaption>Щит с драконом: шест рассыпается в щепки и конфетти</figcaption></figure><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/ubranstvo.webp"><img src="/nbn-zerkalo/img/prazdnik/dvor/ubranstvo.webp" alt="Слуги украшают зал цветами и свечами" loading="lazy" width="1280" height="720"></a><figcaption>Слуги украшают зал цветами и свечами</figcaption></figure><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/lakei.webp"><img src="/nbn-zerkalo/img/prazdnik/dvor/lakei.webp" alt="Лакеи несут угощение" loading="lazy" width="1280" height="720"></a><figcaption>Лакеи несут угощение</figcaption></figure></div>
+<div class="dvr"><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/stol.webp"><img src="/nbn-zerkalo/img/prazdnik/dvor/stol.webp" alt="Накрытый стол в зеркальной галерее" loading="lazy" width="1280" height="720"></a><figcaption>Накрытый стол в зеркальной галерее</figcaption></figure><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/shuty.webp"><img src="/nbn-zerkalo/img/prazdnik/dvor/shuty.webp" alt="Шуты и музыканты веселят гостей" loading="lazy" width="1280" height="720"></a><figcaption>Шуты и музыканты веселят гостей</figcaption></figure><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/trubachi.webp"><img src="/nbn-zerkalo/img/prazdnik/dvor/trubachi.webp" alt="Трубачи открывают турнир" loading="lazy" width="1280" height="720"></a><figcaption>Трубачи открывают турнир</figcaption></figure></div>
+<div class="dvr"><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/rycari-na-konyah.webp?v=2"><img src="/nbn-zerkalo/img/prazdnik/dvor/rycari-na-konyah.webp?v=2" alt="Рыцари несутся навстречу друг другу" loading="lazy" width="1280" height="720"></a><figcaption>Рыцари несутся навстречу друг другу</figcaption></figure><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/shchit.webp?v=3"><img src="/nbn-zerkalo/img/prazdnik/dvor/shchit.webp?v=3" alt="Турнирный шест рассыпается о щит" loading="lazy" width="1280" height="720"></a><figcaption>Турнирный шест рассыпается о щит</figcaption></figure><figure><a href="/nbn-zerkalo/img/prazdnik/dvor/rycar.webp"><img src="/nbn-zerkalo/img/prazdnik/dvor/rycar.webp" alt="Рыцарь-победитель перед трибунами" loading="lazy" width="1280" height="720"></a><figcaption>Рыцарь-победитель перед трибунами</figcaption></figure></div>
+<script>document.querySelectorAll(".dvr a").forEach(a=>a.onclick=e=>{e.preventDefault();const z=document.createElement("div");z.id="dvz";z.innerHTML='<img src="'+a.href+'" alt="">';z.onclick=()=>z.remove();document.body.appendChild(z)});</script>
+
+<h2>3. Альбомы на память</h2>
+<div class="card">
+<p><b>Семейный фотоальбом.</b> Загружаете фотографии, программа расставляет их по страницам, вы подписываете, сохраняете в PDF и отдаёте в печать с твёрдой обложкой.</p>
+<p><b>Книга пожеланий.</b> На каждого друга разворот: слева место под приклеенное фото человека или совместное фото с именинником, справа анкета: имя, фамилия, дата рождения, чем может помочь. Через годы это настоящая записная книга добрых рук.</p>
+<div class="btns"><a class="btn gold" href="/nbn-zerkalo/albom/" style="text-decoration:none">Открыть «Альбом с душой»</a></div>
+</div>
+
+<p class="mut" style="font-size:13px;margin-top:30px"><a href="/nbn-zerkalo/">все проекты Studio Factura</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C=[
+{n:'Вопрос, ответ и угадай автора',m:30,g:6,a:['all','teen','adult'],p:'карточки и ручки',d:'Раздайте карточки с вопросами, например: «Что бы вы сделали, если бы выиграли отпуск на месяц?». Гость пишет ответ на обратной стороне, не подписываясь. Карточки складывают в коробку и перемешивают. Именинник (или ведущий) читает вопрос и ответ вслух и угадывает, кто написал. Получаются тёплые и смешные открытия о людях.',t:['тихая','о людях']},
+{n:'Покажи слово (парни против девушек)',m:30,g:8,a:['all','teen','adult','kids'],p:'бумажки со словами',d:'Девушки загадывают слово и сообщают одному парню. Он показывает его жестами остальным парням, без слов и звуков, а те угадывают. Потом меняются командами. Считают очки: сколько слов угадано за минуту.',t:['активная','команды']},
+{n:'Числа ногой',m:20,g:8,a:['all','teen','kids'],p:'10–12 листов А4 с примерами, пол свободный',d:'Разложите на полу листы с примерами: 2+5, 24:2 и так далее. Слева стоят парни, справа девушки. Ведущий называет результат, а команды ищут лист с этим результатом и быстро подвигают его ногой в свою сторону. У кого больше листов, тот победил. Сразу определите зону, чтобы никто не толкался, и уберите острые предметы с пола.',t:['активная','весёлая']},
+{n:'Верёвочка с подарками',m:20,g:6,a:['all','kids','teen'],p:'верёвка, небольшие подарки, детские безопасные ножницы, повязка на глаза',d:'Натяните верёвку и подвесьте на неё подарки. Игроку завязывают глаза, дают детские ножницы с закруглёнными концами и отправляют к верёвке. Что отрежет, то и его подарок. Повесьте верёвку на уровне груди, остальные стоят на безопасном расстоянии и подсказывают голосом. Для маленьких детей рядом всегда взрослый.',t:['подарки','осторожно']},
+{n:'Волшебный пакет с призами',m:15,g:6,a:['all','kids','teen','adult'],p:'большой бумажный пакет и маленькие подарки',d:'За участие в конкурсах гость сам выбирает себе приз: опускает руку в большой бумажный пакет и достаёт то, что нащупал. Подарки небольшие и недорогие, главное — радость выбора. Заранее положите в пакет нужное число подарков, чтобы хватило каждому.',t:['подарки','для всех']},
+{n:'Тёплое слово от души',m:20,g:5,a:['all','teen','adult'],p:'подготовленный текст',d:'Кто-то из близких заранее готовит для именинника текст в своём стиле: смешной, ироничный или трогательный, минут на 5–7, и читает его на празднике. Такой монолог запоминается сильнее любого стандартного поздравления. Подготовить его поможет раздел 2 ниже.',t:['тихая','подарок словами']},
+{n:'Угадай по детскому фото',m:25,g:8,a:['all','adult','teen'],p:'детские фото гостей, пронумерованные',d:'Заранее соберите детские фотографии гостей и пронумеруйте. Каждый гость записывает, кто на каком фото. Побеждает тот, кто узнал больше всего. Часто это самый тёплый момент вечера.',t:['тихая','о людях']},
+{n:'История одного предмета',m:25,g:6,a:['all','adult','teen'],p:'принесённые гостями небольшие предметы',d:'Каждый приносит предмет, связанный с именинником: игрушка, билет, фото, ракушка. Показывает и рассказывает короткую историю, почему он выбрал именно его. Получается живая выставка воспоминаний.',t:['тихая','тёплая']},
+{n:'Письмо в будущее',m:20,g:5,a:['all','teen','adult'],p:'конверты, бумага, ручки',d:'Каждый гость пишет именнику письмо, которое надо открыть через год или в день следующего юбилея. Конверты складывают в красивую коробку. Хорошо сочетается с книгой пожеланий.',t:['тихая','на память']}
+];
+const AGE={all:'разные возраста',teen:'подростки',adult:'взрослые',kids:'дети'};
+$('cl').innerHTML=C.map(c=>`<details class="c"><summary>${esc(c.n)}<span>${c.m} минут · от ${c.g} человек · ${esc(c.p)}</span></summary><div class="b"><p>${esc(c.d)}</p><p>${c.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${c.a.map(a=>`<span class="tag">${esc(AGE[a])}</span>`).join('')}</p></div></details>`).join('');
+$('mk').onclick=()=>{
+ const n=+$('gn').value,t=+$('gt').value,a=$('ga').value;
+ let ok=C.filter(c=>c.g<=n&&c.a.includes(a));
+ // чередуем активные и тихие
+ const act=ok.filter(c=>c.t.includes('активная')),qu=ok.filter(c=>!c.t.includes('активная'));
+ const seq=[];while(act.length||qu.length){if(qu.length)seq.push(qu.shift());if(act.length)seq.push(act.shift())}
+ let left=t,plan=[];for(const c of seq){if(c.m<=left){plan.push(c);left-=c.m}}
+ if(!plan.length){$('plan').innerHTML='<p class="mut">Подходящих конкурсов не нашлось: увеличьте время или смените гостей.</p>';return}
+ $('plan').innerHTML='<h3 style="margin-top:12px">Программа</h3><ol class="plan">'+plan.map(c=>`<li><b>${esc(c.n)}</b> · ${c.m} мин<br><span class="mut" style="font-size:14px">Понадобится: ${esc(c.p)}</span></li>`).join('')+`</ol><p class="mut" style="font-size:13px">Между играми делайте паузы на чай и разговоры. Свободных минут: ${left}.</p>`;
+};
+$('go').onclick=async()=>{
+ const body={who:$('who').value,occasion:$('occ').value,from:$('from').value,facts:$('facts').value,traits:$('traits').value,kind:$('kind').value,style:$('style').value,lang:$('lang').value};
+ if(!body.who.trim()||!body.facts.trim()){$('st').textContent='Напишите, для кого текст, и хотя бы пару историй о человеке.';return}
+ $('st').textContent='Пишу… обычно 20–60 секунд.';$('go').disabled=true;
+ try{const r=await fetch('/api/prazdnik',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
+  if(r.status===451){$('st').textContent=d.error||'Эта функция недоступна в вашем регионе.';return}
+  if(!r.ok||!d.text){$('st').textContent=d.text||'Не получилось. Попробуйте ещё раз.';return}
+  $('st').textContent='Готово. Прочтите, поправьте и сделайте своим.';$('res').textContent=d.text;$('res').hidden=false;$('cp').hidden=false;
+ }catch(e){$('st').textContent='Нет связи. Попробуйте ещё раз.'}finally{$('go').disabled=false}};
+$('cp').onclick=async()=>{const t=$('res').textContent;try{await navigator.clipboard.writeText(t)}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(__){}ta.remove()}$('cp').textContent='Скопировано ✓';setTimeout(()=>$('cp').textContent='Скопировать',1500)};
+function ideas(){
+ const w=$('who').value.trim()||'the birthday person',o=$('occ').value.trim()||'birthday',f=$('facts').value.trim().slice(0,400),tr=$('traits').value.trim();
+ const hint=(f||tr)?`${f}${tr?'; '+tr:''}`:'';
+ return [
+ {t:'Картинка-открытка',en:`warm illustrated greeting card for ${w}, ${o}, cozy colors, hand-drawn style, joyful scene inspired by: ${hint||'family and friends celebrating'}, empty space for a greeting, no brand names, no logos, no text`,ru:`тёплая нарисованная открытка для ${w} к поводу «${$('occ').value||'день рождения'}», уютные цвета, радостная сцена по мотивам рассказа, место под надпись, без названий марок`},
+ {t:'Коллаж из фотографий',en:`photo collage layout for ${w}, ${o}: a warm paper-scrapbook style board with several empty photo frames, ribbons, small hand-drawn doodles about: ${hint||'favorite hobbies'}, soft light, no text`,ru:`коллаж-доска для ${w}: тёплый скрапбукинг с пустыми рамками под фото, ленточками и маленькими рисунками по мотивам рассказа, мягкий свет, без текста`},
+ {t:'Мультфильм-поздравление (идея кадров)',en:`storyboard frame of a short animated birthday cartoon: a friendly cartoon version of ${w} in a funny situation from this story: ${hint||'a day full of small adventures'}, bright colors, simple shapes, 16:9, no text, no logos`,ru:`кадр раскадровки короткого мультфильма-поздравления: добрая мультяшная версия ${w} в смешной ситуации из рассказа, яркие цвета, простые формы, 16:9, без текста`},
+ {t:'Музыка для поздравления (стиль для Suno)',en:`cheerful warm acoustic pop birthday song, live guitar, light drums, handclaps, friendly male or female vocal, singalong chorus, ${$('style').value==='lyric'?'tender and touching':'playful and funny'} mood, about 2:30 minutes`,ru:`весёлая тёплая акустическая поп-песня-поздравление: живая гитара, лёгкие барабаны, хлопки, дружелюбный голос, припев, который легко подпевать, ${$('style').value==='lyric'?'нежное и трогательное':'игривое и смешное'} настроение, около 2:30`}
+ ];
+}
+$('ideas').onclick=()=>{
+ $('ip').innerHTML=ideas().map((r,i)=>`<div class="vc"><div class="vh"><span class="vn">${i+1}</span><span class="vt">${esc(r.t)}</span><button class="vb" type="button">Копировать</button></div><div class="vp">${esc(r.en)}</div><p class="vru">${esc(r.ru)}</p></div>`).join('')};
+$('ip').onclick=async e=>{const b=e.target.closest('.vb');if(!b)return;const t=b.closest('.vc').querySelector('.vp').textContent;try{await navigator.clipboard.writeText(t)}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(__){}ta.remove()}b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Копировать',1500)};
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

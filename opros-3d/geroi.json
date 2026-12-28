@@ -1,0 +1,353 @@
+[
+{
+"s": "avirik",
+"n": "Авирик",
+"str": true,
+"o": true
+},
+{
+"s": "akva",
+"n": "Аква",
+"str": false,
+"u": "/nbn-zerkalo/akva/",
+"o": true
+},
+{
+"s": "aleksik",
+"n": "Алексик",
+"str": true,
+"o": true
+},
+{
+"s": "alisa",
+"n": "Алиса",
+"str": true,
+"o": true
+},
+{
+"s": "arsik",
+"n": "Арсик",
+"str": true,
+"o": true
+},
+{
+"s": "aurik",
+"n": "Аурик",
+"str": false,
+"u": "/nbn-zerkalo/veshchestva/zoloto/",
+"o": true
+},
+{
+"s": "aerik",
+"n": "Аэрик",
+"str": false,
+"u": "/nbn-zerkalo/veshchestva/aerogel/",
+"o": true
+},
+{
+"s": "bingik",
+"n": "Бингик",
+"str": true,
+"o": true
+},
+{
+"s": "bitik",
+"n": "Битик",
+"str": true,
+"o": true
+},
+{
+"s": "vikilipik",
+"n": "Викилипик",
+"str": true,
+"o": true
+},
+{
+"s": "vindik",
+"n": "Виндик",
+"str": true,
+"o": true
+},
+{
+"s": "gallik",
+"n": "Галлик",
+"str": false,
+"u": "/nbn-zerkalo/veshchestva/gallij/",
+"o": true
+},
+{
+"s": "garik",
+"n": "Гарик",
+"str": true,
+"o": true
+},
+{
+"s": "gelik",
+"n": "Гелик",
+"str": false,
+"u": "/nbn-zerkalo/veshchestva/gelij/",
+"o": true
+},
+{
+"s": "gramik",
+"n": "Грамик",
+"str": true,
+"o": true
+},
+{
+"s": "guglik",
+"n": "Гуглик",
+"str": true,
+"o": true
+},
+{
+"s": "defendik",
+"n": "Дефендик",
+"str": true,
+"o": true
+},
+{
+"s": "dzhemma",
+"n": "Джемма",
+"str": true,
+"o": true
+},
+{
+"s": "dina",
+"n": "Дина",
+"str": true,
+"o": true
+},
+{
+"s": "droidik",
+"n": "Дроидик",
+"str": true,
+"o": true
+},
+{
+"s": "duksik",
+"n": "Дуксик",
+"str": true,
+"o": true
+},
+{
+"s": "dymok",
+"n": "Дымок",
+"str": false,
+"u": "/nbn-zerkalo/veshchestva/suhoj-led/",
+"o": true
+},
+{
+"s": "iksik",
+"n": "Иксик",
+"str": true,
+"o": true
+},
+{
+"s": "kadrik",
+"n": "Кадрик",
+"str": true,
+"o": true
+},
+{
+"s": "karbosha",
+"n": "Карбоша",
+"str": false,
+"u": "/nbn-zerkalo/veshchestva/uglerod/",
+"o": true
+},
+{
+"s": "kasperik",
+"n": "Касперик",
+"str": true,
+"o": true
+},
+{
+"s": "linkik",
+"n": "Линкик",
+"str": true,
+"o": true
+},
+{
+"s": "lovablik",
+"n": "Ловаблик",
+"str": false,
+"o": true
+},
+{
+"s": "lola",
+"n": "Лола",
+"str": true,
+"o": true
+},
+{
+"s": "luna",
+"n": "Луна",
+"str": true,
+"o": true
+},
+{
+"s": "lyalya",
+"n": "Ляля",
+"str": true,
+"o": true
+},
+{
+"s": "makafik",
+"n": "Макафик",
+"str": true,
+"o": true
+},
+{
+"s": "malvarik",
+"n": "Малварик",
+"str": true,
+"o": true
+},
+{
+"s": "maskik",
+"n": "Маскик",
+"str": true,
+"o": true
+},
+{
+"s": "mira",
+"n": "Мира",
+"str": true,
+"o": true
+},
+{
+"s": "mirosha",
+"n": "Мироша",
+"str": true,
+"o": true
+},
+{
+"s": "nortik",
+"n": "Нортик",
+"str": true,
+"o": true
+},
+{
+"s": "notka",
+"n": "Нотка",
+"str": true,
+"o": true
+},
+{
+"s": "nuksik",
+"n": "Нуксик",
+"str": true,
+"o": true
+},
+{
+"s": "ooblik",
+"n": "Ооблик",
+"str": false,
+"u": "/nbn-zerkalo/veshchestva/ooblek/",
+"o": true
+},
+{
+"s": "optimus",
+"n": "Оптимус",
+"str": true,
+"o": true
+},
+{
+"s": "pilotik",
+"n": "Пилотик",
+"str": true,
+"o": true
+},
+{
+"s": "pochemuchka",
+"n": "Почемучка",
+"str": true,
+"o": true
+},
+{
+"s": "rina",
+"n": "Рина",
+"str": true,
+"o": true
+},
+{
+"s": "rtutinka",
+"n": "Ртутинка",
+"str": false,
+"u": "/nbn-zerkalo/veshchestva/rtut/",
+"o": true
+},
+{
+"s": "safarik",
+"n": "Сафарик",
+"str": true,
+"o": true
+},
+{
+"s": "tembrik",
+"n": "Тембрик",
+"str": true,
+"o": true
+},
+{
+"s": "tokik",
+"n": "Токик",
+"str": true,
+"o": true
+},
+{
+"s": "trampik",
+"n": "Трампик",
+"str": true,
+"o": true
+},
+{
+"s": "trisha",
+"n": "Триша",
+"str": true,
+"o": true
+},
+{
+"s": "falik",
+"n": "Фалик",
+"str": false,
+"o": true
+},
+{
+"s": "feysik",
+"n": "Фейсик",
+"str": true,
+"o": true
+},
+{
+"s": "hromik",
+"n": "Хромик",
+"str": true,
+"o": true
+},
+{
+"s": "cyan",
+"n": "Цянь",
+"str": true,
+"o": true
+},
+{
+"s": "chatik",
+"n": "Чатик",
+"str": true,
+"o": true
+},
+{
+"s": "chipik",
+"n": "Чипик",
+"str": true,
+"o": true
+},
+{
+"s": "shurik",
+"n": "Шурик",
+"str": true,
+"o": true
+}
+]

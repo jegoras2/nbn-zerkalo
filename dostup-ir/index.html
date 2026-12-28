@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Помощники ИР на слух — доступ · Studio Factura</title>
+<meta name="description" content="Шурик-суфлёр на мастер-классе и юрист-ИР Vindex на встрече: слушают, подсказывают по ходу и подбирают материалы. Подписка €49 в месяц или одно занятие €15.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--bg:#14110f;--card:#1f1a16;--fg:#f3ece1;--mut:#c9b896;--gold:#f6cb5c;--line:#3a3128}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:760px;margin:0 auto}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:.2em 0 .4em;line-height:1.2}
+h2{font-size:1.2rem;margin:0 0 .5em}
+p{color:var(--mut)}a{color:var(--gold)}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left}.hrow>div{min-width:0}@media(max-width:600px){.hrow{align-items:flex-start}}
+.hava{flex:none;width:clamp(120px,26vw,220px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.two{grid-template-columns:1fr}}
+.price{font:800 2rem/1 system-ui;color:var(--gold);margin:.2em 0}
+.b{display:inline-block;background:var(--gold);color:#241c10;font-weight:800;border-radius:12px;padding:13px 20px;text-decoration:none;margin-top:6px}
+.b[aria-disabled=true]{opacity:.45;pointer-events:none}
+.ok{color:#7fd69a;font-weight:700}
+.gal{display:flex;gap:10px;flex-wrap:wrap}.gal img{height:150px;width:auto;max-width:100%;border-radius:12px;cursor:zoom-in}
+ol{padding-left:1.2em}
+</style></head><body><main>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/monitor-et-interpres.webp" alt="Шурик" width="320" height="320"><div>
+<h1>🎧 Помощники ИР на слух</h1>
+<p>Два помощника, которые слушают вместе с вами и подсказывают по ходу. Один доступ открывает обоих.</p>
+</div></div>
+
+<div class="two">
+<div class="c"><h2>🤖 Шурик-суфлёр</h2><p>На вашем <a href="/nbn-zerkalo/masterclass/">мастер-классе</a> Шурик слушает всю презентацию: подсказывает, что сказать дальше, даёт факты по теме, подбирает картинки из ваших заготовок, с нашего сайта и из Википедии. Материал перетаскиваете на главный экран, и зрители видят его.</p></div>
+<div class="c"><h2>⚖️ Юрист-ИР Vindex</h2><p>На встрече или переговорах <a href="/nbn-zerkalo/vindex/na-sluh/">Vindex</a> слушает разговор и тихо подсказывает: что зафиксировать письменно, где давят и торопят, о чём переспросить. После встречи даёт разбор. Он не заменяет адвоката.</p>
+<div class="gal"><img src="/nbn-zerkalo/img/emblemy/vindex.webp?v=2" alt="Vindex" loading="lazy"></div></div>
+</div>
+
+<div class="two">
+<div class="c"><h2>Подписка на месяц</h2><div class="price">€49</div><p>Оба помощника без ограничения по дням в течение месяца. Продлевается сама, отменить можно в любой момент.</p><a id="payM" class="b" aria-disabled="true" href="#">Оформить — скоро</a></div>
+<div class="c"><h2>Одно занятие</h2><div class="price">€15</div><p>Сутки доступа: хватит на мастер-класс или одну встречу с юристом.</p><a id="payO" class="b" aria-disabled="true" href="#">Оплатить — скоро</a></div>
+</div>
+
+<div class="c"><h2>Как подключить</h2>
+<ol><li><a href="/nbn-zerkalo/profil/">Войдите или зарегистрируйтесь</a> на сайте — доступ закрепится за вашей почтой.</li>
+<li>Оплатите подписку или занятие, при оплате укажите ту же почту.</li>
+<li>Откройте экран мастера в мастер-классе или Vindex — помощник заработает.</li></ol>
+<p id="st"></p></div>
+<p>Оплата проходит через Studio Factura. Вопросы: partners@studiofactura.com</p>
+</main>
+<script>
+// Ссылки Stripe Payment Link вписываются, когда Жора создаст их в Stripe (подписка €49/мес и разовая оплата €15).
+const PAY_MONTH = "https://buy.stripe.com/9B69ASaxH4XLe4n6MfeUU0c", PAY_ONE = "https://buy.stripe.com/6oU5kC9tDduhd0j7QjeUU0d";
+const on = (id, url, txt) => { if (!url) return; const a = document.getElementById(id); a.href = url; a.textContent = txt; a.removeAttribute("aria-disabled"); };
+on("payM", PAY_MONTH, "Оформить подписку"); on("payO", PAY_ONE, "Оплатить занятие");
+if(/[?&](thankyou|spasibo|oplacheno)\b/.test(location.search)){const t=document.createElement('div');t.className='c';t.style.cssText='border:2px solid #d9b25a;text-align:center';t.innerHTML='<h2>💛 Спасибо! Thank you!</h2><p>Оплата получена. Доступ откроется для почты, которую вы указали при оплате, обычно в течение минуты — войдите на сайт с этой почтой.</p>';const m=document.querySelector('main');m.insertBefore(t,m.children[1]||null);}
+fetch("/api/pomosh-stripe").then((r) => r.json()).then((d) => { if (d.active) { const s = document.getElementById("st"); s.className = "ok"; s.textContent = "✅ Доступ у вас подключён до " + new Date(d.until).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + "."; } }).catch(() => {});
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+</body></html>

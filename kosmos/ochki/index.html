@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Панорамы для очков VR · Note by Note</title>
+<meta name="description" content="Садись в среднее кресло космолёта NAVIS и смотри вокруг: Солнце, планеты, Луна, Сатурн, чёрная дыра — панорамы 360° и очки VR. Планеты вращаются, диск чёрной дыры течёт, звёзды мерцают.">
+<meta property="og:image" content="https://notebynote.world/img/kosmos/vr/kabina-kosmos.webp">
+<style>
+:root{--bg:#070a14;--card:#121a2c;--line:#24314f;--fg:#eef2fa;--mut:#9fb0cc;--gold:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin:8px 0 16px}
+.hava{flex:none;width:clamp(110px,24vw,240px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0008;object-fit:cover;cursor:zoom-in}
+h1{font:700 clamp(26px,5vw,44px)/1.1 Georgia,serif;margin:0 0 8px;color:var(--gold)}
+.lead{color:var(--mut);margin:0}
+#stage{position:relative;width:100%;aspect-ratio:16/9;min-height:360px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 10px 30px #000a;touch-action:none;cursor:grab}
+#stage canvas{display:block;width:100%;height:100%}
+#stage .hint{position:absolute;left:12px;top:10px;background:#0009;color:#dfe6f2;font-size:13px;padding:4px 10px;border-radius:999px;pointer-events:none}
+#stage .fs{position:absolute;right:10px;top:10px;background:#0009;color:#fff;border:0;border-radius:10px;padding:6px 10px;font:700 14px system-ui;cursor:pointer}
+h2{font:700 19px Georgia,serif;color:var(--gold);margin:20px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:6px;font:600 13px system-ui;cursor:pointer;display:grid;gap:4px;justify-items:center;width:132px}
+.row button img{width:120px;height:60px;object-fit:cover;border-radius:8px;display:block}
+.row button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.seg button{width:auto;padding:9px 14px}
+.note{color:var(--mut);font-size:14px}
+#stage .rul{position:absolute;top:27%;transform:translateY(-50%);width:clamp(48px,6vw,68px);height:clamp(74px,10vw,112px);padding:0;border:1px solid #7fe9ff88;border-radius:18px;background:#04102299;color:#7fe9ff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+#stage .rul.l{left:10px}#stage .rul.r{right:10px}#stage .rul svg{width:58%;height:auto;pointer-events:none}
+#stage .rul.on,#stage .rev.on{background:#0b3a5acc;color:#ffd98a;border-color:#ffd98a;box-shadow:0 0 18px #ffd98a66}
+#stage .rev{position:absolute;left:10px;bottom:12px;min-height:44px;padding:8px 14px;border:1px solid #7fe9ff88;border-radius:14px;background:#04102299;color:#7fe9ff;font:700 14px system-ui;letter-spacing:.06em;cursor:pointer;touch-action:manipulation}
+#stage .rul:focus-visible,#stage .rev:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+#VRButton{position:absolute!important;bottom:12px!important}
+</style>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js","three/addons/":"/nbn-zerkalo/lib/three/addons/"}}</script>
+</head><body><div class="wrap">
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/kosmos/vr/ava.webp" alt="Кабина космолёта NAVIS STELLARIS"><div>
+<h1>Космос 360° из кресла NAVIS</h1>
+<p class="lead">Ты сидишь в среднем кресле космолёта NAVIS STELLARIS. Крути вокруг пальцем или мышкой, приближай колёсиком или двумя пальцами. Держи стрелку сбоку, и корабль медленно развернётся; кнопка «Реверс» включает задний ход. Приборы работают по-настоящему: на карте слева планеты стоят там, где они сейчас, а справа идут расстояние, скорость и время. Нажми на планету на карте или выбери внизу, куда лететь: за стёклами кабины откроется Солнце, планета, Луна или чёрная дыра. В очках виртуальной реальности нажми «ENTER VR».</p>
+<p style="margin:14px 0 0"><a href="/nbn-zerkalo/kosmos/polet/" style="display:inline-block;background:#ffd27a;color:#1c1405;font:700 17px system-ui;padding:12px 20px;border-radius:14px;text-decoration:none">Полететь по-настоящему: разгон, облёт и посадка</a></p>
+</div></div>
+<div id="stage"><span class="hint">крути · приближай · стрелки: разворот</span><button type="button" class="rul l" id="rl" aria-label="Повернуть корабль влево"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4 5 20l14 16"/></svg></button><button type="button" class="rul r" id="rr" aria-label="Повернуть корабль вправо"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 16L5 36"/></svg></button><button type="button" class="rev" id="rev" aria-pressed="false">⇅ РЕВЕРС</button><button type="button" class="fs" id="fs">⛶</button></div>
+<h2>Кабина</h2>
+<div class="row seg" id="cab"></div>
+<h2>Куда летим</h2>
+<div class="row" id="pl"></div>
+<p class="note">Совет: на телефоне поверни его боком и нажми ⛶ — будет на весь экран. Панорамы можно открыть в любом VR-плеере: нажми на картинку в списке и удерживай, чтобы сохранить.</p>
+</div>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {VRButton} from "three/addons/webxr/VRButton.js";
+import {pribory} from "/nbn-zerkalo/kosmos/vr/pribory.js?v=6";
+import {zhivoj} from "/nbn-zerkalo/kosmos/vr/zhivoj.js?v=2";
+const P=[["solnce","Солнце"],["solnce-2","Солнце вблизи"],["merkurij","Меркурий"],["merkurij-2","Меркурий у Солнца"],["venera","Венера"],["zemlya-2","Земля и Луна"],["zemlya","Земля"],["luna","Луна"],["mars","Марс"],["yupiter","Юпитер"],["saturn","Кольца Сатурна"],["uran","Уран"],["poyas-asteroidov","Пояс астероидов"],["neptun","Нептун"],["solnechnaya-sistema","Солнечная система"],["solnechnaya-sistema-2","Солнечная система сверху"],["chernaya-dyra","Чёрная дыра"],["chernaya-dyra-kosmonavt","Чёрная дыра и космонавт"],["tumannost","Туманность"]];
+const CAB=[["green","Кабина NAVIS",'/nbn-zerkalo/img/kosmos/vr/kabina-navis-live.webp?v=2'],["none","Без кабины, открытый космос",null],["tum","Кабина NAVIS в туманности",'/nbn-zerkalo/img/kosmos/vr/kabina-navis-live.webp']];
+const st=document.getElementById("stage");
+const R=new THREE.WebGLRenderer({antialias:true});const SLOW=/Android|iPhone|iPad/.test(navigator.userAgent);R.setPixelRatio(Math.min(SLOW?1.5:2,devicePixelRatio));R.outputColorSpace=THREE.SRGBColorSpace;R.xr.enabled=true;st.appendChild(R.domElement);
+if(navigator.xr&&navigator.xr.isSessionSupported)navigator.xr.isSessionSupported("immersive-vr").then(ok=>{if(ok)st.appendChild(VRButton.createButton(R))}).catch(()=>{});
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(75,1,.1,200);C.position.set(0,0,.01);
+const O=new OrbitControls(C,R.domElement);O.enableZoom=false;O.enablePan=false;O.rotateSpeed=-.35;O.enableDamping=true;O.target.set(0,0,0);
+const TL=new THREE.TextureLoader();
+function sph(r){const g=new THREE.SphereGeometry(r,96,64);g.scale(-1,1,1);return g}
+const space=new THREE.Mesh(sph(60),new THREE.MeshBasicMaterial({color:0x000000}));S.add(space);
+const cab=new THREE.Mesh(sph(10),new THREE.MeshBasicMaterial({transparent:true,alphaTest:.02}));S.add(cab);space.rotation.y=cab.rotation.y=-Math.PI/2;
+/* смотрим вперёд на пульт: центр панорамы — это направление -Z */
+function tex(u,cb){TL.load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;cb(t)})}
+let curP=null,curC=null,revOn=false;
+const NAV=pribory(S,C,{name:k=>(P.find(x=>x[0]===k)||[,""])[1],slow:SLOW});
+const ZH=zhivoj(S,{slow:SLOW});
+window.__setP=k=>setP(k);
+async function setP(k){curP=k;mark();try{const m=await ZH.get(k);if(curP!==k)return;space.material=m;ZH.set(k)}catch(e){console.error(e);tex(`/nbn-zerkalo/img/kosmos/vr/${k}.webp`,t=>{space.material=new THREE.MeshBasicMaterial({map:t})})}}
+function setC(k){const c=CAB.find(x=>x[0]===k);curC=k;NAV.mesh.visible=!!c[2];cab.visible=!!c[2];if(c[2]&&!cab.material.map)tex(c[2],t=>{cab.material.map=t;cab.material.needsUpdate=true});mark();if(k==="tum"&&curP!=="tumannost")letim("tumannost")}
+function mark(){document.querySelectorAll("#pl button").forEach(b=>b.classList.toggle("on",b.dataset.k===curP));document.querySelectorAll("#cab button").forEach(b=>b.classList.toggle("on",b.dataset.k===curC));}
+// полёт: разгон, звёзды навстречу, на середине пути за стёклами открывается цель
+function letim(k){if(k===curP)return;if(revOn)setRev(false);if(k!=="tumannost"&&curC==="tum"){curC="green";mark()}st.scrollIntoView({behavior:"smooth",block:"center"});NAV.go(k,()=>setP(k));document.querySelectorAll("#pl button").forEach(b=>b.classList.toggle("on",b.dataset.k===k))}
+// нажал на планету на живой карте — летим к ней
+{const rc=new THREE.Raycaster(),v=new THREE.Vector2();let dn=null;const uv=e=>{const r=R.domElement.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);rc.setFromCamera(v,C);const h=NAV.mesh.visible&&rc.intersectObject(NAV.mesh)[0];return h?NAV.hit(h.uv):null};
+R.domElement.addEventListener("pointerdown",e=>dn=[e.clientX,e.clientY]);R.domElement.addEventListener("pointerup",e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<7){const k=uv(e);if(k)letim(k==="zemlya"?"zemlya-2":k)}dn=null});R.domElement.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&!e.buttons)st.style.cursor=uv(e)?"pointer":"grab"})}
+const pl=document.getElementById("pl");P.forEach(([k,n])=>{const b=document.createElement("button");b.type="button";b.dataset.k=k;b.innerHTML=`<img src="/nbn-zerkalo/img/kosmos/vr/${k}.webp" alt="${n}" loading="lazy">${n}`;b.onclick=()=>letim(k);pl.append(b)});
+const cb=document.getElementById("cab");CAB.forEach(([k,n])=>{const b=document.createElement("button");b.type="button";b.dataset.k=k;b.textContent=n;b.onclick=()=>{if(k==="green"&&curC==="tum"&&curP==="tumannost"){setC(k);letim("zemlya-2");return}setC(k)};cb.append(b)});
+NAV.state.k="zemlya-2";setP("zemlya-2");setC("green");
+// руль: пока стрелка нажата, корабль плавно разворачивается; реверс — задний ход
+let yaw=0,om=0,rv=0,lastT=0;space.rotation.order="ZYX";const DER={l:0,r:0};
+function setRev(v){revOn=v;const b=document.getElementById("rev");b.classList.toggle("on",v);b.setAttribute("aria-pressed",v)}
+for(const [id,k] of [["rl","l"],["rr","r"]]){const b=document.getElementById(id),off=()=>{DER[k]=0;b.classList.remove("on")};b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}DER[k]=1;b.classList.add("on")});["pointerup","pointercancel","lostpointercapture","blur"].forEach(n=>b.addEventListener(n,off));b.addEventListener("contextmenu",e=>e.preventDefault());
+b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();DER[k]=1;b.classList.add("on")}});b.addEventListener("keyup",off)}
+document.getElementById("rev").onclick=()=>setRev(!revOn);
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k={ArrowLeft:"l",ArrowRight:"r"}[e.key];if(k){const r=st.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){DER[k]=1;document.getElementById("r"+k).classList.add("on");e.preventDefault()}}});
+addEventListener("keyup",e=>{const k={ArrowLeft:"l",ArrowRight:"r"}[e.key];if(k){DER[k]=0;document.getElementById("r"+k).classList.remove("on")}});addEventListener("blur",()=>{DER.l=DER.r=0;document.querySelectorAll(".rul").forEach(b=>b.classList.remove("on"))});
+function rul(now){const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;let w=DER.r-DER.l;const ss=R.xr.isPresenting&&R.xr.getSession();if(ss)for(const q of ss.inputSources){const a=q.gamepad&&q.gamepad.axes,x=a&&(a[2]||a[0]);if(x&&Math.abs(x)>.25)w=x}
+ om+=(w*.17-om)*Math.min(1,dt*1.6);if(Math.abs(om)<1e-5)om=0;const d=om*dt;yaw+=d;rv+=((revOn?1:0)-rv)*Math.min(1,dt*.55);
+ space.rotation.y=-Math.PI/2+yaw+Math.sin(now*.00005)*.07;space.rotation.z=om*.5;space.position.z=-34*rv;NAV.state.yaw=yaw;NAV.state.rev=rv;NAV.state.om=om;ZH.rul(d,yaw,rv)}
+// приближение
+R.domElement.addEventListener("wheel",e=>{e.preventDefault();C.fov=Math.max(30,Math.min(100,C.fov+e.deltaY*.04));C.updateProjectionMatrix()},{passive:false});
+let pd=0;R.domElement.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd){C.fov=Math.max(30,Math.min(100,C.fov-(d-pd)*.15));C.updateProjectionMatrix()}pd=d}},{passive:true});R.domElement.addEventListener("touchend",()=>pd=0);
+document.getElementById("fs").onclick=()=>{const f=st.requestFullscreen||st.webkitRequestFullscreen;if(document.fullscreenElement)document.exitFullscreen();else if(f)f.call(st).catch(()=>{})};
+function size(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}addEventListener("resize",size);document.addEventListener("fullscreenchange",()=>setTimeout(size,100));size();
+R.setAnimationLoop(now=>{O.update();rul(now);NAV.tick(performance.now());ZH.tick(now);R.render(S,C)});
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+</body></html>

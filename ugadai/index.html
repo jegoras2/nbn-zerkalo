@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Угадай! — Studio Factura</title>
+<meta name="description" content="Интерактивные игры-угадайки: страна по флагу, столица, народ по костюму, башня, машина и мотоцикл, марка часов без логотипа, крепости и храмы.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0c0f1a;--panel:#151a2b;--ink:#eef1fa;--muted:#a9b0c8;--line:#283050;--gold:#f6cb5c;--ok:#4cd28a;--bad:#ff6b6b;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#23305a,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:14px;display:grid;gap:8px;justify-items:center}
+h1{margin:0;font:800 clamp(2.4rem,8vw,4rem)/1 var(--f-d);background:linear-gradient(90deg,#f6cb5c,#ff8f6b,#8fb8ff,#4cd28a);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;max-width:56ch;color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.mode{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px;text-align:left;color:inherit;font:inherit;cursor:pointer;display:grid;gap:4px}
+.mode:hover{border-color:var(--gold)}
+.mode .i{font-size:34px;line-height:1}.mode b{font:800 1.1rem var(--f-d)}.mode small{color:var(--muted)}.mode em{font-style:normal;color:var(--gold);font-weight:800;font-size:14px}
+.game{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:18px;display:grid;gap:14px}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.q{font:800 1.25rem/1.3 var(--f-d);margin:0}
+.clue{background:#0b0e18;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;font-size:16px;line-height:1.6}
+.flag{width:min(100%,320px);aspect-ratio:4/3;object-fit:cover;justify-self:center;border-radius:10px;box-shadow:0 0 0 1px #fff3,0 12px 24px #0008}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opts button{border:2px solid var(--line);background:#1b2136;color:var(--ink);border-radius:14px;padding:12px 14px;font:800 16px var(--f-b);cursor:pointer;text-align:left;min-height:52px}
+.opts button:hover:not(:disabled){border-color:var(--gold)}
+.opts button.ok{background:#4cd28a33;border-color:var(--ok)}.opts button.bad{background:#ff6b6b2a;border-color:var(--bad)}
+.fb{margin:0;font-weight:800;min-height:1.5em}
+.opts:has(.pb){grid-template-columns:repeat(2,minmax(0,1fr))}.opts button.pb{padding:4px;min-height:0;background:#fff;aspect-ratio:1}.opts button.pb img{width:100%;height:100%;object-fit:contain;display:block;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.go{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 17px var(--f-b);padding:12px 24px;cursor:pointer}
+.ghost{border:2px solid #f6cb5c77;background:transparent;color:var(--ink);border-radius:999px;padding:10px 20px;font:800 15px var(--f-b);cursor:pointer}
+.res{text-align:center;display:grid;gap:8px}.res .st{font-size:44px;letter-spacing:6px}.res b{font:800 1.8rem var(--f-d)}
+footer{color:var(--muted);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/puzzles/">🧩 Пазлы</a></nav>
+<header><h1>🎯 Угадай!</h1><p>Игры-угадайки для всей семьи: 10 вопросов, 4 ответа, звёзды за знания. Выбирай игру!</p></header>
+<section class="modes" id="modes"></section>
+<section class="game" id="game" hidden>
+<div class="bar"><span id="gt"></span><span id="sc"></span></div>
+<div class="prog"><i id="pg" style="width:0"></i></div>
+<div id="qbox" style="display:grid;gap:12px"></div>
+<div class="opts" id="opts"></div>
+<p class="fb" id="fb" aria-live="polite"></p>
+<div class="row"><button type="button" class="go" id="next" hidden>Дальше →</button><button type="button" class="ghost" id="quit">↩ Все игры</button></div>
+</section>
+<section class="game res" id="res" hidden></section>
+<footer>© 2026 Studio Factura · Угадай! Скоро — угадайки по картинкам и 3D-моделям.</footer>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);const N=10;
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const short=t=>String(t).split(",")[0].replace(/\s*\(.*?\)\s*/g," ").trim();
+function mask(text,names){let s=String(text||"");const ws=new Set();names.forEach(n=>String(n||"").split(/[\s,«»"().\-–—]+/).forEach(w=>{if(w.length>=4)ws.add(w.slice(0,Math.max(4,w.length-2)))}));
+ ws.forEach(w=>{s=s.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[\\p{L}\\d-]*","giu"),"…")});return s}
+const PIC=[
+ {q:"Как на самом деле выглядит атомный ледокол «Ленин»?",pics:[["/nbn-zerkalo/img/tehnika/lenin.webp",1],["/nbn-zerkalo/img/ugadai/ledokol-fantasy.webp",0]],ok:"Верно! У ледокола нет пушек и парусов — он колет лёд мощным стальным корпусом.",no:"Ледокол не носит пушек и парусов — он колет лёд стальным корпусом."},
+ {q:"Как на самом деле выглядела ракета Гагарина «Восток»?",pics:[["/nbn-zerkalo/img/ugadai/raketa-fantasy.webp",0],["/nbn-zerkalo/img/tehnika/vostok.webp",1]],ok:"Верно! Ракета стоит на стартовом столе, а вокруг — четыре боковых блока.",no:"Ракета не плавает на деревянном корабле — она стартует со стартового стола."},
+ {q:"Угадай, где здесь самолёт?",pics:[["/nbn-zerkalo/img/tehnika/vostok.webp",0],["/nbn-zerkalo/img/tehnika/victory.webp",0],["/nbn-zerkalo/img/tehnika/titanic.webp",0],["/nbn-zerkalo/img/ugadai/an225-wood.webp",1]],ok:"Верно! Это самолёт Ан-225 «Мрия» — только художник-ИР сделал его деревянным, как парусник. Настоящий был из металла!",no:"Самолёт — тот, у которого крылья и шесть моторов. А дерево и канаты ему придумал ИР!"},
+ {q:"Где корабль, который ходил под парусами?",pics:[["/nbn-zerkalo/img/tehnika/titanic.webp",0],["/nbn-zerkalo/img/tehnika/victory.webp",1],["/nbn-zerkalo/img/tehnika/lenin.webp",0]],ok:"Верно! Это HMS Victory — у него три мачты и много парусов.",no:"Под парусами ходил HMS Victory — тот, у которого три мачты."},
+ {q:"Где «Титаник»?",pics:[["/nbn-zerkalo/img/tehnika/lenin.webp",0],["/nbn-zerkalo/img/tehnika/titanic.webp",1],["/nbn-zerkalo/img/tehnika/victory.webp",0]],ok:"Верно! У «Титаника» четыре большие трубы.",no:"«Титаник» — с четырьмя трубами, жёлтыми с чёрным верхом."},
+];
+let DATA={};const get=u=>DATA[u]||(DATA[u]=fetch(u).then(r=>r.json()));
+const M=[
+ {k:"pic",i:"🖼",n:"Где настоящий?",d:"Картинки: что настоящее, а что выдумка",load:async()=>PIC,q:x=>x.q},
+ {k:"flag",i:"🏳",n:"Угадай страну по флагу",d:"195 флагов мира",load:async()=>(await get("/nbn-zerkalo/data/narody-mira.json?v=3")).countries.map(c=>({a:c.ru,flag:"/nbn-zerkalo/img/flags/"+c.k+".svg"})),q:"Чей это флаг?"},
+ {k:"cap",i:"🏙",n:"Угадай столицу",d:"Страна → её столица",load:async()=>(await get("/nbn-zerkalo/data/narody-mira.json?v=3")).countries.filter(c=>c.cap&&!/нет/.test(c.cap)).map(c=>({a:c.cap.split("(")[0].split(";")[0].trim(),flag:"/nbn-zerkalo/img/flags/"+c.k+".svg",ask:c.ru})),q:x=>`Какая столица у страны «${x.ask}»?`},
+ {k:"nat",i:"👘",n:"Угадай народ по костюму",d:"Национальные костюмы мира",load:async()=>(await get("/nbn-zerkalo/data/narody-mira.json?v=3")).countries.filter(c=>c.costume).map(c=>({a:c.ru,clue:mask(c.costume,[c.ru])})),q:"В какой стране носят такой национальный костюм?"},
+ {k:"tribe",i:"🪶",n:"Угадай индейский народ",d:"50 народов Америки",load:async()=>(await get("/nbn-zerkalo/data/narody-mira.json?v=3")).tribes.map(t=>({a:t.ru,clue:mask(t.about,[t.ru,t.self])})),q:"О каком народе этот рассказ?"},
+ {k:"car",i:"🚗",n:"Угадай машину",d:"Первые автомобили и мотоциклы",load:async()=>{const d=await get("/nbn-zerkalo/data/tehnika.json?v=5");return[...(d.cars||[]),...(d.moto||[])].map(x=>({a:short(x.t),clue:x.clue||mask(x.s,[x.t])}))},q:"Что это за машина?"},
+ {k:"watch",i:"⌚",n:"Угадай марку часов",d:"Без логотипа — только по истории",load:async()=>(await get("/nbn-zerkalo/data/chasy.json?v=15")).w.filter(x=>!/Урок/.test(x.g)).map(x=>({a:short(x.t),clue:x.clue||mask(x.h||x.s,[x.t])})),q:"Какая это марка часов?"},
+ {k:"tower",i:"🗼",n:"Угадай башню",d:"Пизанская, Эйфелева и другие",load:async()=>(await get("/nbn-zerkalo/data/kreposti.json?v=3")).towers.map(x=>({a:short(x.t),clue:x.clue||mask(x.s,[x.t])})),q:"Что это за башня?"},
+ {k:"fort",i:"🏰",n:"Угадай крепость или храм",d:"Замки и храмы мира",load:async()=>{const d=await get("/nbn-zerkalo/data/kreposti.json?v=3");return[...d.forts,...d.temples].map(x=>({a:short(x.t),clue:x.clue||mask(x.s,[x.t])}))},q:"Что это за место?"},
+ {k:"ship",i:"⛵",n:"Угадай корабль, самолёт, ракету",d:"От ладьи до «Сатурна-5»",load:async()=>{const d=await get("/nbn-zerkalo/data/tehnika.json?v=5");return[...(d.ships||[]),...(d.planes||[]),...(d.rockets||[])].map(x=>({a:short(x.t),clue:x.clue||mask(x.s,[x.t])}))},q:"О чём этот рассказ?"},
+ {k:"drev",i:"🔺",n:"Угадай древнее чудо",d:"Пирамиды, полигональная кладка, древние города",load:async()=>(d=>[...d.p,...d.k,...d.o])(await get("/nbn-zerkalo/data/drevnie.json?v=1")).map(x=>({a:short(x.t),clue:x.clue||mask(x.s,[x.t])})),q:"Что это за место?"},
+ {k:"zv",i:"🐾",n:"Угадай животное",d:"Насекомые, птицы, звери, морские жители",load:async()=>(d=>[...d.ins,...d.birds,...d.mam,...d.sea,...d.rep])(await get("/nbn-zerkalo/data/zhivotnye.json?v=1")).map(x=>({a:short(x.t),clue:x.clue||mask(x.s,[x.t])})),q:"Кто это?"},
+];
+$("modes").innerHTML=M.map(m=>{const b=ls("sf-ugadai-"+m.k);return`<button type="button" class="mode" data-k="${m.k}"><span class="i">${m.i}</span><b>${m.n}</b><small>${m.d}</small>${b?`<em>🏆 Рекорд: ${b}</em>`:""}</button>`}).join("");
+let mode,pool,qs,qi,score;
+$("modes").querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(M.find(m=>m.k===b.dataset.k)));
+async function start(m){mode=m;if(m.k==="pic"){pool=PIC;qs=sh(PIC);qi=0;score=0;$("modes").hidden=true;$("res").hidden=true;$("game").hidden=false;$("gt").textContent=m.i+" "+m.n;ask();return}pool=(await m.load()).filter(x=>x.a);const uniq=[...new Map(pool.map(x=>[x.a,x])).values()];pool=uniq;qs=sh(pool).slice(0,N);qi=0;score=0;
+ $("modes").hidden=true;$("res").hidden=true;$("game").hidden=false;$("gt").textContent=m.i+" "+m.n;ask();$("game").scrollIntoView({block:"start"})}
+function ask(){const x=qs[qi];$("sc").textContent=`⭐ ${score}  ·  ${qi+1}/${qs.length}`;$("pg").style.width=(qi/qs.length*100)+"%";
+ $("qbox").innerHTML=`<p class="q">${esc(typeof mode.q==="function"?mode.q(x):mode.q)}</p>${x.flag&&mode.k==="flag"?`<img class="flag" src="${x.flag}" alt="Флаг">`:""}${x.clue?`<p class="clue">${esc(x.clue)}</p>`:""}`;
+ if(x.pics){$("opts").innerHTML=x.pics.map(([u,r],i)=>`<button type="button" class="pb" data-r="${r}"><img src="${u}" alt="Картинка ${i+1}"></button>`).join("");$("fb").textContent="";$("next").hidden=true;$("opts").querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=b.dataset.r==="1";$("opts").querySelectorAll("button").forEach(c=>{c.disabled=true;if(c.dataset.r==="1")c.classList.add("ok")});if(ok)score++;else b.classList.add("bad");$("fb").textContent=(ok?"🎉 ":"😊 ")+(ok?x.ok:x.no);$("sc").textContent=`⭐ ${score}  ·  ${qi+1}/${qs.length}`;$("next").hidden=false;$("next").textContent=qi+1<qs.length?"Дальше →":"Итог 🏁"});return}
+ const wrong=sh(pool.filter(y=>y.a!==x.a)).slice(0,3).map(y=>y.a);const o=sh([x.a,...wrong]);
+ $("opts").innerHTML=o.map(a=>`<button type="button">${esc(a)}</button>`).join("");$("fb").textContent="";$("next").hidden=true;
+ $("opts").querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=b.textContent===x.a;$("opts").querySelectorAll("button").forEach(c=>{c.disabled=true;if(c.textContent===x.a)c.classList.add("ok")});
+  if(ok){score++;$("fb").textContent=["🎉 Верно!","👏 Молодец!","🌟 Точно!","💪 Знаток!"][Math.random()*4|0]}else{b.classList.add("bad");$("fb").textContent="😊 Почти! Правильно: "+x.a}
+  $("sc").textContent=`⭐ ${score}  ·  ${qi+1}/${qs.length}`;$("next").hidden=false;$("next").textContent=qi+1<qs.length?"Дальше →":"Итог 🏁";$("next").focus()})}
+$("next").onclick=()=>{qi++;if(qi<qs.length)ask();else finish()};
+function finish(){$("game").hidden=true;const k="sf-ugadai-"+mode.k,b=+(ls(k)||0);if(score>b)ls(k,score);const r=score/qs.length,st=r>=.9?3:r>=.6?2:r>=.3?1:0;
+ $("res").hidden=false;$("res").innerHTML=`<div class="st">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div><b>${score} из ${qs.length}</b><p>${["Ничего страшного — играй ещё, и всё запомнится!","Хорошее начало! Ещё раунд?","Отлично! Ты много знаешь!","Великолепно! Настоящий эксперт!"][st]}${score>b?" 🏆 Новый рекорд!":""}</p><div class="row"><button type="button" class="go" id="again">Ещё раз</button><button type="button" class="ghost" id="all">Все игры</button></div>`;
+ $("again").onclick=()=>start(mode);$("all").onclick=()=>location.reload()}
+$("quit").onclick=()=>location.reload();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

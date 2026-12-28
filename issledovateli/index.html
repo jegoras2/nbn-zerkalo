@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная исследователей — Studio Factura</title>
+<meta name="description" content="Вселенная исследователей: восстанавливаем историю по ноткам. Руины и то, какими они могли быть: как работают археологи и реставраторы, что известно точно, а что — догадка. Первый случай — храм Абу-Симбел.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#120f0a;--panel:#231c12;--panel2:#30261a;--ink:#fbf3e4;--muted:#cfbf9f;--line:#4d3d27;--acc:#f0b85a;--gold:#ffd27a;--teal:#7fd6c8;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#5a3f17,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.hero-sky{font-size:clamp(2.2rem,9vw,3.4rem);text-align:center;margin:0;letter-spacing:.2em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.note{color:var(--muted);font-size:14px}
+a{color:var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;background:var(--panel2);border-radius:14px;padding:10px 12px 10px 50px;position:relative}.steps li::before{content:"♪";position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1d1406;font-weight:800;display:grid;place-items:center}
+.cmp{display:grid;gap:10px}
+.cmp .sw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cmp .sw button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 16px;font:800 15px "Nunito",sans-serif;cursor:pointer;min-height:44px}
+.cmp .sw button.on{background:var(--acc);color:#1d1406;border-color:var(--acc)}
+.stage{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;max-width:620px;width:100%;margin:0 auto}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
+.stage .lbl{position:absolute;left:10px;top:10px;background:#000a;color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duo figure{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.duo img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.duo figcaption{padding:8px 12px;font-weight:800;font-size:14px}
+@media (max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv>div{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kv .ok{border-color:#5fae6e}.kv .ok h3{color:#8fe3a0}.kv .gs{border-color:#c9a24a}.kv .gs h3{color:var(--gold)}
+@media (max-width:620px){.kv{grid-template-columns:minmax(0,1fr)}}
+.time{list-style:none;padding:0;display:grid;gap:8px}
+.time li{background:var(--panel2);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
+.time b.y{font:800 1rem "Rubik",sans-serif;color:var(--gold)}
+@media (max-width:480px){.time li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.sun{background:linear-gradient(135deg,#4a2a00,#231c12);border:2px solid var(--gold);border-radius:22px;padding:20px}.sun h2{color:var(--gold)}
+.pc{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.pc .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pc .n{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#1d1406;font-weight:800;display:grid;place-items:center;flex:none}
+.pc .t{font-weight:800;flex:1 1 200px;min-width:0}
+.pc button{border:0;border-radius:10px;background:var(--acc);color:#1d1406;font:800 15px "Nunito",sans-serif;padding:8px 14px;cursor:pointer;min-height:40px}
+.pc pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#16120c;border-radius:10px;padding:10px 12px;font:13.5px/1.55 ui-monospace,Consolas,monospace}
+.pc .ru{margin:0;color:var(--muted);font-size:14.5px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.list div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.list b{display:block;font:800 1rem "Rubik",sans-serif}.list span{font-size:14px;color:var(--muted)}
+.stance{background:linear-gradient(135deg,#0f3a35,#231c12);border:2px solid var(--teal);border-radius:22px;padding:20px}.stance h2{color:var(--teal)}
+.etap .stage{aspect-ratio:1/1}
+.etap input[type=range]{width:100%;max-width:620px;display:block;margin:12px auto 0;accent-color:var(--acc);height:32px}
+.etap .nav{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px}
+.etap .nav button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;width:46px;height:46px;font-size:20px;cursor:pointer}
+.etap .nav b{font:800 1.05rem "Rubik",sans-serif;min-width:120px;text-align:center}
+.etap .cap{max-width:620px;margin:8px auto 0;background:var(--panel2);border-radius:14px;padding:10px 14px}
+.etap .cap h3{margin:0 0 2px;color:var(--gold)}.etap .cap p{margin:0}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.dots button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:800;cursor:pointer}.dots button.on{background:var(--acc);color:#1d1406}
+video.v{width:100%;max-width:720px;display:block;margin:10px auto 0;border-radius:16px;border:1px solid var(--line);background:#000}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a> · <a href="/fortresses/">🏰 Крепости, храмы и башни</a> · <a href="/ancient-civilizations/">🔺 Древние цивилизации</a></nav>
+<p class="hero-sky" aria-hidden="true">🔍🏛️♪</p>
+<h1>Вселенная исследователей</h1>
+<p class="lead">Восстанавливаем историю по ноткам. От древнего здания часто остаются одни руины. Исследователь собирает обломки, надписи, старые рисунки и описания — нотку за ноткой — и постепенно слышит всю мелодию: каким это место было на самом деле.</p>
+<div class="tabs"><a href="#abu-simbel">Абу-Симбел</a><a href="#etapy">7 ноток реставрации</a><a href="#faros">Фаросский маяк</a><a href="#notki">Как работают исследователи</a><a href="#pravda">Правда и догадка</a><a href="#masterskaya">Мастерская: свои руины</a><a href="#uchenye">Учёные и их работы</a><a href="#dalee">Что восстановим дальше</a></div>
+
+<section class="card" style="padding:14px">
+<h2 style="text-align:center">🎬 Камни собираются, как нотки в мелодию</h2>
+<video class="v" src="/nbn-zerkalo/media/issledovateli/abu-simbel-sborka.mp4?v=3" poster="/nbn-zerkalo/img/issledovateli/abu-sborka-poster.webp" controls playsinline loop preload="metadata" style="margin-top:4px"></video>
+<p class="note" style="text-align:center;margin:8px 0 0">Абу-Симбел: из руин — в целый храм и в древние краски. Видео создано ИР по задумке 4 из «Мастерской исследователя».</p>
+</section>
+<section class="card" id="abu-simbel">
+<h2>🏛️ Абу-Симбел: руины и как могло быть</h2>
+<p>Великий храм Рамзеса II на юге Египта, у границы с Суданом. Его вырубили прямо в скале около 3200 лет назад. Вход охраняют четыре сидящие статуи фараона высотой около 20 метров — с пятиэтажный дом.</p>
+<div class="cmp">
+<div class="sw" role="group" aria-label="Что показать"><button type="button" class="on" data-v="r">🏚 Руины</button><button type="button" data-v="k">✨ Как могло быть</button></div>
+<div class="stage"><img id="iR" src="/nbn-zerkalo/img/issledovateli/abu-simbel-ruiny.webp" alt="Абу-Симбел: часть фасада с разрушенной статуей и обломками" ><img id="iK" src="/nbn-zerkalo/img/issledovateli/abu-simbel-kak-bylo.webp" alt="Абу-Симбел: реконструкция, все четыре статуи целые" style="opacity:0"><span class="lbl" id="lbl">🏚 Руины</span></div>
+<p class="note" style="text-align:center">Нажимай на кнопки — картинки плавно сменяют друг друга. Обе картинки нарисованы Иным Разумом, это не фотографии.</p>
+</div>
+<h3>Что мы видим</h3>
+<ul>
+<li><b>Четыре колосса</b> — это один и тот же фараон Рамзес II в двойной короне Верхнего и Нижнего Египта.</li>
+<li><b>Вторая статуя слева от входа разрушена.</b> Это правда: ещё в древности, при землетрясении, её верхняя часть рухнула, и голова с плечами до сих пор лежат у ног статуи.</li>
+<li><b>Над входом в нише</b> — бог солнца Ра-Хорахти с головой сокола.</li>
+<li><b>Маленькие фигуры у ног</b> — царица Нефертари, мать фараона и его дети.</li>
+<li><b>По верху фасада</b> идёт ряд сидящих павианов: древние египтяне верили, что они приветствуют восходящее солнце.</li>
+</ul>
+<div class="duo" style="margin-top:12px">
+<figure><img src="/nbn-zerkalo/img/issledovateli/abu-simbel-ruiny.webp" alt="Руины" loading="lazy"><figcaption>🏚 Что осталось</figcaption></figure>
+<figure><img src="/nbn-zerkalo/img/issledovateli/abu-simbel-kak-bylo.webp" alt="Как могло быть" loading="lazy"><figcaption>✨ Как могло быть</figcaption></figure>
+</div>
+</section>
+
+<section class="card etap" id="etapy">
+<h2>🎼 Нотки реставрации: из руин — в краски</h2>
+<p>Семь шагов, семь ноток. Двигай ползунок или нажимай кнопки ◀ ▶ — и смотри, как исследователь шаг за шагом приближается к тому, каким храм мог быть в день открытия.</p>
+<div class="stage"><img id="eImg" src="/nbn-zerkalo/img/issledovateli/abu-etap-1.webp" alt="Этап реставрации Абу-Симбела" style="opacity:1"></div>
+<input type="range" id="eR" min="1" max="7" value="1" aria-label="Этап реставрации">
+<div class="nav"><button type="button" id="eP" aria-label="Назад">◀</button><b id="eN">Нотка 1 из 7</b><button type="button" id="eX" aria-label="Вперёд">▶</button></div>
+<div class="dots" id="eD"></div>
+<div class="cap"><h3 id="eH"></h3><p id="eT"></p></div>
+<p class="note" style="text-align:center">Все картинки и видео созданы ИР по задумкам Жоры — это наглядная игра «как могло быть», а не научная реконструкция.</p>
+</section>
+
+<section class="sun">
+<h2>☀️ Солнечное чудо — 22 октября</h2>
+<p>Храм построен так, что два раза в год, примерно <b>22 февраля и 22 октября</b>, утреннее солнце проходит через вход и весь храм — около 60 метров в глубину скалы — и освещает статуи в самом дальнем святилище. В темноте остаётся только бог Птах, повелитель подземного мира. Древние строители рассчитали это больше трёх тысяч лет назад.</p>
+<p>В эти дни у храма собираются тысячи людей. Ближайший раз — уже 22 октября.</p>
+</section>
+
+<section class="card">
+<h2>📜 История храма по ноткам</h2>
+<ul class="time">
+<li><b class="y">XIII в. до н. э.</b><span>Рамзес II приказывает вырубить в скале два храма: Великий — для себя и богов, Малый — для любимой жены Нефертари.</span></li>
+<li><b class="y">В древности</b><span>Землетрясение. У одного колосса падает верхняя часть.</span></li>
+<li><b class="y">Века забвения</b><span>Пески пустыни засыпают храм почти до голов статуй, о нём забывают.</span></li>
+<li><b class="y">1813</b><span>Швейцарский путешественник Иоганн Людвиг Буркхардт видит над песком верх фасада.</span></li>
+<li><b class="y">1817</b><span>Итальянец Джованни Бельцони расчищает вход и первым из европейцев входит внутрь.</span></li>
+<li><b class="y">1964–1968</b><span>Строится Асуанская плотина, вода должна была затопить храм. По призыву ЮНЕСКО его разрезали на сотни огромных блоков, подняли на 65 метров выше и собрали заново. Это одна из самых больших спасательных работ в истории.</span></li>
+<li><b class="y">1979</b><span>Храмы Нубии от Абу-Симбела до Филе внесены в список Всемирного наследия ЮНЕСКО.</span></li>
+</ul>
+<p class="note">При переносе разрушенный колосс специально <b>не стали чинить</b>: его собрали ровно таким, каким нашли, а упавшая голова так и лежит на песке. Почему — читай ниже, в «Правде и догадке».</p>
+</section>
+
+<section class="card" id="notki">
+<h2>🎼 Как исследователи восстанавливают историю</h2>
+<p>Это как собрать мелодию, от которой остались отдельные нотки. Каждая нотка — маленькая находка. Чем больше ноток, тем точнее мелодия.</p>
+<ol class="steps">
+<li><b>Обломки и следы.</b> Археологи записывают и фотографируют каждый камень там, где он лежит. Даже место, куда упал обломок, многое рассказывает.</li>
+<li><b>Надписи и рисунки.</b> Иероглифы, рельефы, древние монеты с изображением здания, фрески.</li>
+<li><b>Старые описания и зарисовки.</b> Путешественники прошлых веков рисовали то, чего сегодня уже нет.</li>
+<li><b>Сравнение.</b> Похожие здания той же эпохи подсказывают, как выглядели пропавшие части.</li>
+<li><b>Приборы.</b> 3D-сканирование, снимки с дрона, георадар, который видит стены под землёй, анализ краски: так узнают, какого цвета были статуи.</li>
+<li><b>Гипотеза.</b> Из всех ноток исследователь собирает версию — «как могло быть» — и честно отмечает, что известно точно, а что додумано.</li>
+<li><b>Проверка.</b> Новые находки подтверждают версию или заставляют её поправить. Мелодия уточняется годами.</li>
+</ol>
+</section>
+
+<section class="card" id="pravda">
+<h2>⚖️ Правда и догадка</h2>
+<p>Главное правило настоящего исследователя: <b>никогда не выдавать догадку за правду</b>.</p>
+<div class="kv">
+<div class="ok"><h3>✅ Известно точно (Абу-Симбел)</h3><ul><li>Четыре колосса Рамзеса II, около 20 м.</li><li>Один колосс разрушен, голова лежит у ног.</li><li>Ра-Хорахти в нише над входом.</li><li>Солнце освещает святилище дважды в год.</li><li>Храм перенесли в 1964–1968 годах.</li></ul></div>
+<div class="gs"><h3>🤔 Догадка (картинка «Как могло быть»)</h3><ul><li>Точные черты лица разрушенной статуи.</li><li>Мелкие детали фигур и надписей — их дорисовал ИР, они не настоящие.</li><li>Цвет: в древности статуи и рельефы были ярко раскрашены, а на картинке храм песочного цвета.</li></ul></div>
+</div>
+<p>Поэтому реставраторы по всему миру придерживаются правила, записанного ещё в 1964 году в Венецианской хартии: <b>подлинное не переделывать</b>, а там, где приходится достраивать, делать это так, чтобы новое отличалось от старого. Реконструкции «как могло быть» показывают отдельно — на рисунках, в макетах, в 3D и в виртуальной реальности. Так поступим и мы.</p>
+</section>
+
+<section class="card" id="masterskaya">
+<h2>🛠 Мастерская исследователя: восстанови свои руины</h2>
+<p>Сфотографируй руины замка, старую стену, развалины церкви или найди снимок в книге. Прикрепи его в Arena AI (Image edit) и вставь задумку. Задумка на английском — генераторы так понимают лучше, под ним перевод.</p>
+<div class="pc"><div class="h"><span class="n">1</span><span class="t">Восстановить руины «как могло быть»</span><button type="button" data-c>Копировать</button></div>
+<pre>Use the attached photo of ruins as the exact reference. Keep the same place, camera angle, perspective, proportions and surrounding landscape. Reconstruct the building as it most likely looked when it was newly finished: rebuild the missing and broken parts in the same architectural style and materials as the surviving parts, restore fallen statues, roofs, towers and walls, clean but historically accurate stone, no modern objects, no people, soft natural daylight, photorealistic, highly detailed, 1:1</pre>
+<p class="ru">Прикрепи фото руин. Место, ракурс, пропорции и пейзаж — те же. Восстанови здание таким, каким оно, скорее всего, было сразу после постройки: дострой пропавшие и разрушенные части в том же стиле и из тех же материалов, верни на место статуи, крыши, башни и стены. Камень чистый, но исторически верный, без современных вещей и людей, мягкий дневной свет, фотореализм, 1:1.</p></div>
+<div class="pc"><div class="h"><span class="n">2</span><span class="t">Вернуть древние краски</span><button type="button" data-c>Копировать</button></div>
+<pre>Use the attached image as the exact reference, keep the composition and every shape the same. Show how it looked in ancient times with its original painted colors: statues and reliefs painted in bright mineral pigments — ochre red, yellow, Egyptian blue, green and white, with black outlines, as researchers reconstruct from traces of paint. No modern objects, soft warm daylight, photorealistic, 1:1</pre>
+<p class="ru">Всё как на картинке, но в древних красках: статуи и рельефы расписаны яркими минеральными красками — охрой, жёлтым, египетским синим, зелёным и белым, с чёрным контуром, как учёные восстанавливают по следам краски. Без современных предметов, тёплый дневной свет, 1:1.</p></div>
+<div class="pc"><div class="h"><span class="n">3</span><span class="t">Обратный путь: как здание станет руинами</span><button type="button" data-c>Копировать</button></div>
+<pre>Use the attached image of the intact building as the exact reference, same camera angle and composition. Show the same place after many centuries: partly collapsed walls and statues, fallen blocks lying on the ground, weathered and cracked stone, sand and plants covering the base, but the main shapes still recognizable. Realistic archaeology site look, no people, no modern objects, soft daylight, 1:1</pre>
+<p class="ru">То же здание через много веков: часть стен и статуй обрушилась, на земле лежат блоки, камень выветрен и в трещинах, основание засыпано песком и заросло, но главные формы узнаются. Как настоящий раскоп, без людей и современных вещей, 1:1.</p></div>
+<div class="pc"><div class="h"><span class="n">4</span><span class="t">Оживить: из руин в целый храм (видео)</span><button type="button" data-c>Копировать</button></div>
+<pre>Animate a smooth 6-second time-lapse transformation of the attached ruins into the fully restored building: fallen stones float up and click back into place one by one like notes forming a melody, broken statues rebuild from the bottom up, sand blows away, warm sunrise light grows brighter, the camera stays still with a very slow push-in, ending on the complete building, realistic, no text, no people</pre>
+<p class="ru">Видео 6 секунд: руины сами собираются в целое здание. Камни поднимаются и становятся на место по одному, как нотки складываются в мелодию; статуи вырастают снизу вверх, песок сдувает ветром, восходит солнце. Камера почти неподвижна, в конце — целое здание. Без текста и людей.</p></div>
+<p class="note">Помни правило исследователя: под своей картинкой пиши «реконструкция, как могло быть», а не «так было».</p>
+</section>
+
+<section class="card" id="faros">
+<h2>🗼 Александрийский маяк: две версии одного чуда</h2>
+<p>Одно из семи чудес света. Маяк построили около 280 года до н. э. на острове Фарос у Александрии в Египте. Высота — больше 100 метров: долгое время это было одно из самых высоких зданий на Земле. Ночью наверху горел огонь, который моряки видели издалека. Землетрясения разрушали маяк много веков, а в XV веке из его камней построили крепость Кайт-Бей, которая стоит на том месте и сегодня.</p>
+<div class="duo" style="margin-top:12px">
+<figure><img src="/nbn-zerkalo/img/issledovateli/faros-1.webp" alt="Фаросский маяк: версия 1 — квадратная башня, восьмигранный ярус и статуя наверху" loading="lazy"><figcaption>Версия 1 — по ноткам учёных</figcaption></figure>
+<figure><img src="/nbn-zerkalo/img/issledovateli/faros-2.webp" alt="Фаросский маяк: версия 2 — круглые ярусы, стрельчатые окна, черепичная крыша" loading="lazy"><figcaption>Версия 2 — свободная фантазия</figcaption></figure>
+</div>
+<h3>Какая ближе к правде?</h3>
+<p>Ни одной картины маяка, нарисованной при его жизни во всех подробностях, не сохранилось. Учёные собирают нотки из древних монет Александрии с изображением маяка, описаний арабских путешественников и находок водолазов, которые подняли со дна гавани огромные блоки и статуи.</p>
+<ul>
+<li><b>Версия 1 ближе к ноткам.</b> По описаниям маяк был в три яруса: внизу квадратная башня, посередине восьмигранная, наверху круглая, с огнём и статуей. Так и на картинке.</li>
+<li><b>Версия 2 — красивая, но больше выдумки.</b> Стрельчатые окна появились в архитектуре только в Средние века, а черепичная крыша над огнём — догадка художника.</li>
+<li><b>Чья статуя наверху</b> — до сих пор спорят: Зевс, Посейдон или кто-то из царей. Поэтому у двух версий фигуры разные, и обе — догадки.</li>
+</ul>
+<p class="note">Урок исследователя: по одним и тем же ноткам разные люди могут собрать разные мелодии. Важно честно показывать, на что опирается каждая версия.</p>
+</section>
+
+<section class="card" id="uchenye">
+<h2>Учёные и их работы</h2>
+<p><a href="/nbn-zerkalo/issledovateli/dmitrij-bolotin/"><b>Болотин Дмитрий Николаевич</b></a> — кандидат технических наук, доцент, теория графов, кафедра ТОЭ Львовского политехнического института, преподавал в Алжире и Гвинее.</p>
+<p>Статья: <a href="/nbn-zerkalo/opredeliteli/"><b>Разложение определителей (детерминантов)</b></a> — рукопись с полным разложением определителя пятого порядка на 120 слагаемых и проверенной таблицей.</p>
+</section>
+
+<section class="card" id="dalee">
+<h2>🗺 Что восстановим дальше</h2>
+<p>Каждое место — новая мелодия из ноток. Присылай свои руины и идеи.</p>
+<div class="list">
+<div><b>Парфенон, Афины</b><span>Каким он был раскрашенным, со статуей Афины внутри.</span></div>
+<div><b>Колизей, Рим</b><span>Полная арена с навесом от солнца.</span></div>
+<div><b>Помпеи</b><span>Улицы и дома до извержения Везувия.</span></div>
+<div><b>Нижний замок, Вильнюс</b><span>Дворец правителей Великого княжества Литовского — его уже отстроили заново по ноткам.</span></div>
+<div><b>Высокий Замок, Львов</b><span>От крепости остался кусок стены на холме.</span></div>
+<div><b>Ворота Иштар, Вавилон</b><span>Синие изразцы со львами и драконами.</span></div>
+<div><b>Маяк Александрии ✓</b><span>Уже здесь — <a href="#faros">две версии</a>.</span></div>
+<div><b>Мачу-Пикчу, Перу</b><span>Город инков с соломенными крышами.</span></div>
+</div>
+</section>
+
+<section class="stance">
+<h2>💡 Совет Жоры</h2>
+<p>История — это не скучные даты. Это детектив, где разгадка спрятана в мелочах: в упавшем камне, в капельке старой краски, в рисунке путешественника. Стань исследователем: собирай нотки, задавай вопросы «а как было на самом деле?» — и однажды ты услышишь мелодию, которую до тебя никто не слышал.</p>
+</section>
+
+<section class="card">
+<h2>📚 Источники</h2>
+<ul class="note">
+<li><a href="https://whc.unesco.org/en/list/88/">ЮНЕСКО: Нубийские памятники от Абу-Симбела до Филе</a></li>
+<li><a href="https://www.unesco.org/en/articles/nubia-campaign">ЮНЕСКО: кампания по спасению памятников Нубии</a></li>
+<li><a href="https://www.icomos.org/images/DOCUMENTS/Charters/venice_e.pdf">ICOMOS: Венецианская хартия (1964)</a></li>
+<li><a href="https://www.britannica.com/topic/lighthouse-of-Alexandria">Britannica: Александрийский маяк</a></li>
+<li><a href="https://www.britannica.com/place/Abu-Simbel">Britannica: Абу-Симбел</a></li>
+</ul>
+<p class="note">Картинки на этой странице созданы Иным Разумом и показывают версию «как могло быть», а не фотографию.</p>
+</section>
+</main>
+<script>
+(()=>{const R=document.getElementById("iR"),K=document.getElementById("iK"),L=document.getElementById("lbl");
+document.querySelectorAll(".sw button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".sw button").forEach(x=>x.classList.toggle("on",x===b));const k=b.dataset.v==="k";K.style.opacity=k?1:0;R.style.opacity=k?0:1;L.textContent=b.textContent;});
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const t=b.closest(".pc").querySelector("pre").textContent;const ok=()=>{b.textContent="✓ Скопировано";setTimeout(()=>b.textContent="Копировать",2000)};try{navigator.clipboard.writeText(t).then(ok,()=>{})}catch(e){}});})();
+(()=>{const E=[
+["Нотка 1. Первая догадка","Почти ничего не понятно: груда камней, трещины, песок. Первая версия получается грубой и даже страшноватой — лица статуй вышли неправильными. Так бывает и у настоящих исследователей: первая догадка редко бывает верной."],
+["Нотка 2. Читаем руины","Проступает главное: четыре сидящие фигуры, вход посередине, ниша над дверью. Одна статуя слева почти исчезла."],
+["Нотка 3. Уточняем","Видны короны, бороды фараона и маленькие фигурки у ног. Становится ясно: это один и тот же царь, повторённый четыре раза."],
+["Нотка 4. Каменный каркас","Ставим на место то, в чём уверены: стены, ступени, лестница, ряды иероглифов. Разрушенная статуя пока остаётся грудой камня — о ней мы знаем меньше всего."],
+["Нотка 5. Следы краски","Учёные находят в трещинах крошечные остатки красок. Появляются первые бледные цвета: красноватое тело, полоски на платке, жёлтые и синие пятна."],
+["Нотка 6. Краски возвращаются","По следам пигментов восстанавливаем узор: полосатый платок-немес, двойная корона — белая и красная, яркие рельефы по бокам. Часть статуй ещё повреждена."],
+["Нотка 7. Мелодия целиком","Храм в день открытия — каким он мог быть 3200 лет назад: все четыре колосса целы, яркие краски, росписи на стенах. Это самая смелая догадка, поэтому её проверяют больше всего."]];
+const im=document.getElementById("eImg"),r=document.getElementById("eR"),n=document.getElementById("eN"),h=document.getElementById("eH"),t=document.getElementById("eT"),d=document.getElementById("eD");
+E.forEach((_,i)=>{const b=document.createElement("button");b.type="button";b.textContent=i+1;b.onclick=()=>go(i+1);d.append(b);new Image().src="/nbn-zerkalo/img/issledovateli/abu-etap-"+(i+1)+".webp?v=3"});
+function go(k){k=Math.max(1,Math.min(7,k));r.value=k;im.style.opacity=.3;setTimeout(()=>{im.src="/nbn-zerkalo/img/issledovateli/abu-etap-"+k+".webp?v=3";im.style.opacity=1},150);n.textContent="Нотка "+k+" из 7";h.textContent=E[k-1][0];t.textContent=E[k-1][1];[...d.children].forEach((b,i)=>b.classList.toggle("on",i===k-1))}
+r.oninput=()=>go(+r.value);document.getElementById("eP").onclick=()=>go(+r.value-1);document.getElementById("eX").onclick=()=>go(+r.value+1);go(1);})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

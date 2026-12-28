@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Звёздное небо · Caelum Stellatum — Studio Factura</title>
+<meta name="description" content="Астрономическая карта звёздного неба: какие звёзды и созвездия сейчас над тобой — для любого города, даты и часа. Названия по-русски, нажми на звезду — узнаешь её имя.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<style>
+:root{--bg:#05070f;--panel:#0d1222;--ink:#e9ecf6;--mut:#9aa3bd;--line:#1f2846;--gold:#ffd27a;--blue:#8fb9ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#141c3a,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:980px;margin:0 auto;padding-block:16px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.w>*{min-width:0}
+.ey{color:var(--gold);font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:.76rem;margin:0}
+h1{margin:4px 0 0;font:900 clamp(2rem,6.4vw,3.2rem)/1.08 Georgia,"Times New Roman",serif;text-wrap:balance}
+h1 small{display:block;margin-top:10px;font:600 clamp(.98rem,2.6vw,1.15rem)/1.45 system-ui,sans-serif;color:var(--mut)}
+h2{margin:0 0 10px;font:800 clamp(1.15rem,3.2vw,1.5rem)/1.2 system-ui,sans-serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctl label{display:grid;gap:4px;font-size:.88rem;color:var(--mut)}
+.ctl select,.ctl input{background:#070a16;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;min-height:44px;max-width:100%}
+.btn{background:var(--gold);color:#1a1406;border:0;border-radius:999px;padding:10px 16px;font:800 .95rem system-ui,sans-serif;cursor:pointer;min-height:44px}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #ffffff33}
+.tg{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:.92rem;color:var(--mut)}
+.tg input{accent-color:var(--gold);width:18px;height:18px;vertical-align:-3px}
+.sky{position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:1}
+canvas{width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}
+#info{min-height:2.6em;text-align:center;color:var(--gold);font-weight:700}
+.note{color:var(--mut);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#070a16;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.92rem}
+ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="ey">Caelum Stellatum</p>
+<h1>Звёздное небо<small>Астрономическая карта: какие звёзды и созвездия сейчас над тобой. Выбери город, дату и час — карта покажет небо так, как оно видно, если лечь на спину и смотреть вверх.</small></h1>
+
+<div class="card">
+<div class="ctl">
+<label>Где<select id="city">
+<option value="54.687,25.280">Вильнюс</option><option value="50.450,30.523">Киев</option><option value="49.839,24.030">Львов</option><option value="52.230,21.011">Варшава</option><option value="52.520,13.405">Берлин</option><option value="51.507,-0.128">Лондон</option><option value="41.902,12.496">Рим</option><option value="40.713,-74.006">Нью-Йорк</option><option value="35.676,139.650">Токио</option><option value="-33.869,151.209">Сидней</option><option value="9.509,-13.712">Конакри (Гвинея)</option><option value="36.754,3.059">Алжир</option><option value="69.0,32.5">Кольский полуостров</option>
+</select></label>
+<label>Дата и время<input type="datetime-local" id="dt"></label>
+<button class="btn" type="button" id="now">Сейчас</button>
+<button class="btn o" type="button" id="geo">📍 Где я</button>
+</div>
+<div class="tg">
+<label><input type="checkbox" id="tLines" checked> линии созвездий</label>
+<label><input type="checkbox" id="tCons" checked> названия созвездий</label>
+<label><input type="checkbox" id="tStars" checked> имена ярких звёзд</label>
+<label><input type="checkbox" id="tRed"> ночной режим (красный)</label>
+</div>
+</div>
+
+<div class="sky"><canvas id="c" aria-label="Карта звёздного неба"></canvas></div>
+<p id="day" class="note" style="text-align:center;margin:0"></p>
+<p id="info">Нажми на звезду — узнаешь её имя.</p>
+
+<div class="card">
+<h2>Сейчас над горизонтом</h2>
+<div class="chips" id="vis"></div>
+<p class="note" style="margin-top:10px">Список меняется вместе с часом и городом. Лучше всего видны те созвездия, что ближе к центру карты — к зениту.</p>
+</div>
+
+<div class="card">
+<h2>Как читать карту</h2>
+<ul>
+<li><b>Круг — это весь видимый горизонт</b>, центр — точка прямо над головой (зенит).</li>
+<li><b>Север сверху, а восток — слева.</b> Это не ошибка: так небо выглядит, если лечь на спину головой на юг и смотреть вверх. Подними карту над собой — и всё совпадёт.</li>
+<li><b>Чем крупнее точка, тем ярче звезда.</b> Цвет — настоящий оттенок звезды: голубоватые горячее Солнца, оранжевые — холоднее.</li>
+<li><b>На карте около 3200 звёзд</b> — примерно столько видно глазом за городом в ясную ночь. В городе из-за света фонарей видно в несколько раз меньше.</li>
+<li>Планет и Луны на этой карте пока нет: они движутся по небу иначе, чем звёзды, — добавим их следующим шагом.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Рядом</h2>
+<p><a href="/nbn-zerkalo/kosmos-3d/">🚀 Космос в 3D</a> · <a href="/nbn-zerkalo/galaktika/">Галактика и Хаос</a> · <a href="/nbn-zerkalo/kosmos/">Космос</a> · <a href="/pult/">Пульт</a></p>
+<p class="note">Caelum Stellatum (лат.) — «звёздное небо». English: starry sky · Lietuvių: žvaigždėtas dangus · Українська: зоряне небо · Deutsch: Sternenhimmel · Français: ciel étoilé · Italiano: cielo stellato · Español: cielo estrellado.</p>
+<p class="note">Данные звёзд и линий созвездий — каталог Hipparcos в обработке проекта d3-celestial (Olaf Frohn, лицензия BSD-3).</p>
+</div>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), cv=$("c"), ctx=cv.getContext("2d");
+let D=null, lat=54.687, lon=25.280, when=new Date(), pts=[];
+const rad=Math.PI/180;
+function pad(n){return String(n).padStart(2,"0")}
+function setDT(d){$("dt").value=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())}
+function lst(d){const jd=d.getTime()/86400000+2440587.5,T=(jd-2451545)/36525;let g=280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T-T*T*T/38710000;return ((g+lon)%360+360)%360}
+function altaz(ra,de,L){const H=(L-ra)*rad,d=de*rad,p=lat*rad;const sa=Math.sin(d)*Math.sin(p)+Math.cos(d)*Math.cos(p)*Math.cos(H);const alt=Math.asin(sa);const y=-Math.sin(H)*Math.cos(d),x=Math.sin(d)*Math.cos(p)-Math.cos(d)*Math.cos(H)*Math.sin(p);let az=Math.atan2(y,x);return [alt/rad,(az/rad+360)%360]}
+function proj(alt,az,R,c){const r=R*Math.tan((90-alt)*rad/2);return [c-r*Math.sin(az*rad),c-r*Math.cos(az*rad)]}
+function sun(d){const n=d.getTime()/86400000+2440587.5-2451545;const L=(280.46+0.9856474*n)%360,g=(357.528+0.9856003*n)%360*rad;const lam=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*rad,eps=23.439*rad;return [((Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam))/rad)+360)%360,Math.asin(Math.sin(eps)*Math.sin(lam))/rad]}
+function col(bv,red){if(red)return "#ff6b5e";if(bv<0)return "#a9c8ff";if(bv<0.3)return "#dfe9ff";if(bv<0.6)return "#fff8ec";if(bv<1)return "#ffe2b3";if(bv<1.4)return "#ffc58a";return "#ff9f6b"}
+function draw(){
+ if(!D)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2),S=cv.clientWidth;cv.width=S*dpr;cv.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const c=S/2,R=S/2-26,red=$("tRed").checked,L=lst(when);pts=[];
+ ctx.clearRect(0,0,S,S);
+ const g=ctx.createRadialGradient(c,c,0,c,c,R);g.addColorStop(0,red?"#1a0606":"#0b1530");g.addColorStop(1,red?"#0a0202":"#03050c");
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.clip();
+ ctx.strokeStyle=red?"#4a1210":"#1c2a52";ctx.lineWidth=1;
+ [30,60].forEach(a=>{ctx.beginPath();ctx.arc(c,c,R*Math.tan((90-a)*rad/2),0,7);ctx.stroke()});
+ if($("tLines").checked){ctx.strokeStyle=red?"#7a2a24":"rgba(143,185,255,.45)";ctx.lineWidth=1;
+  for(const k in D.lines){for(const seg of D.lines[k]){ctx.beginPath();let pen=false;for(const p of seg){const [al,az]=altaz((p[0]+360)%360,p[1],L);if(al<-5){pen=false;continue}const [x,y]=proj(al,az,R,c);if(!pen){ctx.moveTo(x,y);pen=true}else ctx.lineTo(x,y)}ctx.stroke()}}}
+ for(const s of D.stars){const [al,az]=altaz((s[0]+360)%360,s[1],L);if(al<0)continue;const [x,y]=proj(al,az,R,c);const r=Math.max(0.6,(6.2-s[2])*0.62);ctx.fillStyle=col(s[3],red);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();if(s[2]<2.2){ctx.globalAlpha=.25;ctx.beginPath();ctx.arc(x,y,r*2.2,0,7);ctx.fill();ctx.globalAlpha=1}pts.push([x,y,s,al])}
+ ctx.font="600 12px system-ui,sans-serif";
+ if($("tStars").checked){ctx.fillStyle=red?"#ff8a7a":"#ffe6a8";for(const p of pts){if(p[2][4]&&p[2][2]<2.0)ctx.fillText(p[2][4],p[0]+5,p[1]-5)}}
+ const vis=[];
+ for(const k of D.cons){const [al,az]=altaz((k[3]+360)%360,k[4],L);if(al>5){vis.push([k[1],al]);if($("tCons").checked&&k[5]<=2){const [x,y]=proj(al,az,R,c);ctx.fillStyle=red?"#c0453a":"rgba(160,190,255,.85)";ctx.font="700 "+(k[5]==1?13:11)+"px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText(k[1].toUpperCase(),x,y);ctx.textAlign="left"}}}
+ ctx.restore();
+ ctx.strokeStyle=red?"#7a2a24":"#3b4c86";ctx.lineWidth=2;ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.stroke();
+ ctx.fillStyle=red?"#ff7a6a":"#ffd27a";ctx.font="800 15px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.fillText("С",c,13);ctx.fillText("Ю",c,S-13);ctx.fillText("В",13,c);ctx.fillText("З",S-13,c);ctx.textAlign="left";ctx.textBaseline="alphabetic";
+ const sn=sun(when),sa=altaz(sn[0],sn[1],L)[0];$("day").textContent=sa>0?"☀️ Сейчас в этом месте день (Солнце над горизонтом) — звёзды на небе есть, но глазом их не видно. Поставь вечерний час, чтобы увидеть их.":(sa>-12?"🌆 Сумерки: видны только самые яркие звёзды.":"");
+ vis.sort((a,b)=>b[1]-a[1]);$("vis").innerHTML=vis.slice(0,40).map(v=>"<span>"+v[0]+"</span>").join("");
+}
+function pick(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=400;for(const p of pts){const d=(p[0]-x)**2+(p[1]-y)**2-(6-p[2][2])*8;if(d<bd){bd=d;best=p}}
+ if(!best){$("info").textContent="Здесь ярких звёзд нет — попробуй нажать ближе к точке.";return}
+ const s=best[2],con=(D.cons.find(k=>k[0]===s[5])||[])[1]||"";
+ $("info").textContent=(s[4]?s[4]+" — ":"Звезда ")+(con?"созвездие "+con+", ":"")+"яркость "+s[2].toFixed(1)+"m, высота над горизонтом "+Math.round(best[3])+"°";}
+function readUI(){const v=$("city").value.split(",");lat=+v[0];lon=+v[1];const t=$("dt").value;if(t)when=new Date(t);draw()}
+$("city").onchange=readUI;$("dt").onchange=readUI;["tLines","tCons","tStars","tRed"].forEach(i=>$(i).onchange=draw);
+$("now").onclick=()=>{when=new Date();setDT(when);draw()};
+$("geo").onclick=()=>{if(!navigator.geolocation){$("info").textContent="Браузер не даёт узнать место — выбери город из списка.";return}navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;$("info").textContent="Небо над тобой: "+lat.toFixed(2)+"°, "+lon.toFixed(2)+"°";draw()},()=>{$("info").textContent="Место не определилось — выбери город из списка."})};
+cv.addEventListener("click",pick);
+window.addEventListener("resize",draw);
+setDT(when);
+fetch("/nbn-zerkalo/zvyozdnoe-nebo/nebo.json").then(r=>r.json()).then(d=>{D=d;draw()}).catch(()=>{$("info").textContent="Не удалось загрузить звёзды — обнови страницу."});
+setInterval(()=>{if(Math.abs(new Date()-when)<120000){when=new Date();draw()}},60000);
+})();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+</body>
+</html>

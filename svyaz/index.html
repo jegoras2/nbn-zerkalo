@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная связи: радиоприёмники — Studio Factura</title>
+<meta name="description" content="Вселенная связи в память о друге-коллекционере: история радиоприёмников от детекторных до цифровых, автомагнитолы от Motorola 1930 года до Android, советы мастера и безопасность со старыми лампами.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0d1408;--panel:#17220f;--panel2:#223117;--ink:#f1f6e8;--muted:#b9c9a4;--line:#3b5226;--acc:#ffc46b;--gold:#ffd166;--green:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#4b5e1c,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.myth{border-left:4px solid var(--gold);padding-left:12px}
+.note{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+a{color:var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--panel2);color:var(--acc)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;background:var(--panel2);border-radius:14px;padding:10px 12px 10px 48px;position:relative}.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#06122a;font-weight:800;display:grid;place-items:center;font-size:14px}
+.ladder{display:grid;gap:10px;list-style:none;padding:0}
+.ladder li{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;align-items:start}
+.ladder .k{font:800 1.25rem "Rubik",sans-serif;color:var(--gold)}
+.ladder .k small{display:block;font:700 12px "Nunito",sans-serif;color:var(--muted);letter-spacing:.02em}
+.ladder p{margin:0}
+@media (max-width:520px){.ladder li{grid-template-columns:minmax(0,1fr)}}
+.planes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.plane{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.plane b{font:800 1.05rem "Rubik",sans-serif}
+.plane .tag{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.plane .num{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hero-sky{font-size:clamp(2.2rem,9vw,3.4rem);text-align:center;margin:0;letter-spacing:.2em}
+
+.ph{display:inline-block;background:#3a2a00;color:var(--gold);border:1px dashed var(--gold);border-radius:8px;padding:0 6px;font-size:14px;font-weight:800}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line)}.zimg{float:right;width:min(42%,260px);margin:0 0 12px 16px;border-radius:14px;border:1px solid var(--line)}.photo{background:var(--panel2);border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.time{list-style:none;padding:0;display:grid;gap:8px}
+.time li{background:var(--panel2);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}
+.time b.y{font:800 1.1rem "Rubik",sans-serif;color:var(--gold)}
+
+.stance{background:linear-gradient(135deg,#123d2a,#0c1d3d);border:2px solid var(--green);border-radius:22px;padding:20px}.stance h2{color:var(--green)}
+.warn{border-left:4px solid #ff8a7a;padding-left:12px}
+.time li span{display:block}
+.ded{background:linear-gradient(135deg,#2b3a12,#17220f);border:2px solid var(--gold);border-radius:22px;padding:20px;text-align:center}.ded h2{color:var(--gold)}
+.master{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:start}@media(max-width:560px){.master{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a> · <a href="/phones/">📱 Мобильные телефоны</a> · <a href="/nbn-zerkalo/tv/">📺 ТВ и радио бесплатно</a></nav>
+<p class="hero-sky" aria-hidden="true">📻🎙📡</p>
+<h1>Вселенная связи</h1>
+<p class="lead">Радиоприёмники всех времён — от детекторных с «кошачьим усом» до Android-магнитол. Как они появились, чем знамениты, на какие машины ставились, что в них ломается и как с ними обращаться.</p>
+<div class="tabs"><a href="#pamyat">В память о друге</a><a href="#doma">Домашние приёмники</a><a href="#ve301">«Народный приёмник»</a><a href="#sssr">Советские</a><a href="#avto">Автомагнитолы</a><a href="#montazh">DIN, ISO, Android</a><a href="#marki">Штатные магнитолы</a><a href="#sovety">Советы мастера</a><a href="#lampy">Старые лампы: осторожно</a><a href="#master">Мастер Виктор</a><a href="#istochniki">Источники</a></div>
+
+<section class="ded" id="pamyat">
+<h2>🕯 В память о друге</h2>
+<p>Эта вселенная посвящена другу Жоры — <span class="ph">[имя друга — Жора дополнит]</span>. У него была огромная коллекция радиоприёмников, которой он очень гордился. Среди них были даже приёмники 1933 года с немецкими лампами внутри — он с любовью показывал их друзьям. Пусть его увлечение живёт здесь.</p>
+<p class="note">Жора и сам радиолюбитель: в армии он был радиотелеграфистом (азбука Морзе), а сегодня у него рации, антенны и шлюз, который соединяет обычные рации с Zello.</p>
+</section>
+
+<section class="card" id="doma">
+<h2>🏠 Домашние радиоприёмники: хронология</h2>
+<ul class="time"><li><b class="y">1895</b><span>А. С. Попов показывает работающий приёмник с антенной — «грозоотметчик».</span></li><li><b class="y">1901–1906</b><span>Детекторные приёмники с кристаллом и «кошачьим усом» (Бос, Пикард). Работают без батарей: энергию даёт сам радиосигнал.</span></li><li><b class="y">1918–1924</b><span>Леви и Армстронг изобретают супергетеродин, в 1924 году RCA начинает его продавать. Эта схема служила весь XX век.</span></li><li><b class="y">1923</b><span>Telefunken в Германии выпускает первые вещательные приёмники.</span></li><li><b class="y">1930–1931</b><span>Philco Model 20 и знаменитый «собор» Philco Model 90 — мечта коллекционеров. Чуть позже — высокие корпуса-«надгробия» (tombstone).</span></li><li><b class="y">1933</b><span>Немецкий «народный приёмник» VE 301 (подробнее ниже).</span></li><li><b class="y">1954</b><span>Regency TR-1 (США) — первый серийный транзисторный приёмник, четыре транзистора Texas Instruments. Экземпляр хранится в Смитсоновском музее.</span></li><li><b class="y">1955–1958</b><span>Sony TR-55 — первый японский транзисторный, TR-63 «карманный», TR-610 — около 437 тысяч штук.</span></li><li><b class="y">1956</b><span>Braun SK 4 Дитера Рамса и Ханса Гугелота — «Белоснежкин гроб», икона дизайна.</span></li><li><b class="y">1960–1965</b><span>Рижская ВЭФ «Спидола» — первый массовый советский транзисторный приёмник с короткими волнами.</span></li><li><b class="y">1964</b><span>Grundig Satellit — легенда дальнего приёма; Рижская радиола «Ригонда-моно».</span></li><li><b class="y">1970-е</b><span>«Война ресиверов» в hi-fi: Pioneer SX-1980, Marantz, Technics. У нас — «Океан», «Россия», «Альпинист».</span></li><li><b class="y">1980</b><span>Sony ICF-2001 — цифровая шкала, клавиатура частоты, память станций.</span></li><li><b class="y">1995</b><span>В Лондоне начинается постоянное цифровое вещание DAB. Позже приходит DAB+.</span></li><li><b class="y">1993–2000-е</b><span>Интернет-радио: от первых станций в сети до настольных интернет-приёмников и приложений.</span></li></ul>
+</section>
+
+<section class="card" id="ve301">
+<h2>🇩🇪 «Народный приёмник» VE 301 (1933)</h2>
+<p>Тот самый приёмник 1933 года, какие были в коллекции. Его показали 18 августа 1933 года на радиовыставке в Берлине. Разработчик — инженер Отто Грисинг, заказчик — министерство пропаганды нацистской Германии. Цифры 301 означают 30 января 1933 года, день прихода Гитлера к власти.</p>
+<ul>
+<li><b>Лампы:</b> REN 904 (детектор), RES 164 (усилитель), в сетевой версии ещё выпрямитель RGN 354.</li>
+<li><b>Цена:</b> 76 рейхсмарок — около двух недельных зарплат. Дешёвый DKE 38 стоил 35 марок.</li>
+<li><b>Диапазоны:</b> только длинные и средние волны, коротких не было — чтобы слушали свои станции.</li>
+<li><b>История:</b> приёмник стал инструментом пропаганды. Во время войны слушать иностранные станции в Германии было уголовным преступлением.</li>
+</ul>
+<p class="note">Сегодня VE 301 — экспонат и свидетель истории. Коллекционеры ценят его именно как память о том, к чему приводит пропаганда.</p>
+</section>
+
+<section class="card" id="sssr">
+<h2>☭ Советские приёмники</h2>
+<div class="tw"><table><tr><th>Модель</th><th>Годы</th><th>Где делали</th><th>Чем знаменит</th></tr>
+<tr><td>ЭКЛ-34</td><td>1934</td><td>Ленинград, завод им. Козицкого</td><td>Ранний массовый сетевой ламповый приёмник</td></tr>
+<tr><td>«Рекорд»</td><td>1945–1947</td><td>Александровский радиозавод</td><td>Простой послевоенный массовый приёмник</td></tr>
+<tr><td>«Родина»</td><td>1945, «Родина-47», «Родина-52»</td><td>Воронеж, «Электросигнал»</td><td>Батарейный — для сёл без электричества</td></tr>
+<tr><td>ВЭФ «Спидола»</td><td>1960–1965, дальше ВЭФ-12, 202, 206</td><td>Рига, ВЭФ</td><td>Первый массовый транзисторный с КВ. Назван в честь ведьмы Спидолы из эпоса «Лачплесис»</td></tr>
+<tr><td>«Ригонда-моно»</td><td>1964–1972</td><td>Рижский радиозавод им. Попова</td><td>Ламповая радиола с проигрывателем; название — вымышленный остров из романа В. Лациса</td></tr>
+<tr><td>«Альпинист»</td><td>с 1966</td><td>Грозненский радиозавод</td><td>Недорогой карманный, выпускался десятилетиями</td></tr>
+<tr><td>«Россия-301/303»</td><td>1970–1982</td><td>Челябинск, «Полёт»</td><td>Популярные переносные</td></tr>
+<tr><td>«Океан»</td><td>1970-е – 1980-е</td><td>Гродно, «Радиоприбор»</td><td>ДВ/СВ/КВ/УКВ, сеть и батареи; на экспорт — Selena</td></tr>
+</table></div>
+</section>
+
+<section class="card" id="avto">
+<h2>🚗 Автомагнитолы: от Motorola до Android</h2>
+<ul class="time"><li><b class="y">1922–1927</b><span>Первые приёмники в автомобилях: единичная установка в Ford T, затем серийный Transitone.</span></li><li><b class="y">1930</b><span>Motorola 5T71. Пол Галвин приехал на выставку на машине с приёмником. Название он придумал сам: motor + -ola — «звук в движении».</span></li><li><b class="y">1932</b><span>Blaupunkt Autosuper AS 5 — первый автоприёмник в Европе. «Синяя точка» — знак проверенных наушников с 1924 года.</span></li><li><b class="y">1936</b><span>Первый советский автоприёмник АИ-656 для лимузина ЗИС-101.</span></li><li><b class="y">1952–1953</b><span>Первые автоприёмники с УКВ (Blaupunkt) и Becker Mexico — первый с автопоиском станций, штатный для Mercedes.</span></li><li><b class="y">1956</b><span>Philco делает полностью транзисторный автоприёмник для Chrysler Imperial.</span></li><li><b class="y">1965–1966</b><span>Восьмидорожечные кассеты 8-track Билла Лира в машинах Ford.</span></li><li><b class="y">1969</b><span>Советский А-370 для ВАЗ-2101 и «Урал-авто», который можно было вынуть и носить как переносной.</span></li><li><b class="y">1974</b><span>Blaupunkt ARI — первые дорожные сообщения в эфире. В 1988 году его сменяет RDS с названием станции и альтернативными частотами.</span></li><li><b class="y">1977</b><span>Кассетная эра: Pioneer KP-500, потом Alpine, Kenwood, Clarion, Sony.</span></li><li><b class="y">1984</b><span>Pioneer выпускает первый в мире автомобильный CD-проигрыватель. В том же году ISO принимает стандарт размера DIN.</span></li><li><b class="y">1989</b><span>Pioneer — полностью съёмная панель против воров.</span></li><li><b class="y">около 2000</b><span>CD-магнитолы с MP3, затем USB и SD.</span></li><li><b class="y">2010-е</b><span>Bluetooth, Apple CarPlay (2014), Android Auto, большие сенсорные Android-магнитолы.</span></li></ul>
+<h3>Защита от кражи</h3>
+<p>Сначала магнитолы вынимали из машины целиком, потом появились съёмные панели (Pioneer, 1989) и коды. Штатная магнитола после отключения аккумулятора просит код — он указан на карточке в документах машины, а дилер может восстановить его по серийному номеру, если вы докажете, что машина ваша.</p>
+</section>
+
+<section class="card" id="montazh">
+<h2>🔧 DIN, ISO и Android-магнитолы</h2>
+<ul>
+<li><b>Размер 1-DIN</b> — 180 × 50 мм, <b>2-DIN</b> — 180 × 100 мм (стандарт DIN 75490 / ISO 7736).</li>
+<li><b>ISO-разъём (ISO 10487):</b> блок A — питание (A4 — постоянные +12 В «память», A7 — +12 В от замка зажигания, A8 — масса, A5 — питание антенны или усилителя, A6 — подсветка), блок B — динамики, блок C — дополнительные функции. В VW, Audi, Škoda и Ford разных лет распиновка бывает другой — проверяйте, иначе можно сжечь технику.</li>
+<li><b>Android-магнитола</b> — по сути планшет с экраном 9–10″, радио и усилителем. Ставится в <b>рамку</b> под конкретную модель машины.</li>
+<li><b>CAN-bus адаптер</b> переводит сигналы машины для магнитолы: кнопки на руле, задний ход, парктроники, климат. Подбирается под модель и год.</li>
+<li><b>Переходник антенны</b> (DIN ↔ Fakra и др.), часто с питанием активной антенны.</li>
+<li><b>На что смотреть:</b> память от 4 ГБ, хороший экран, CarPlay/Android Auto, качество микрофона. «4 × 50 Вт» на коробке — пиковая мощность, честная обычно 20–25 Вт на канал.</li>
+</ul>
+</section>
+
+<section class="card" id="marki">
+<h2>🏭 Кто делал штатные магнитолы</h2>
+<p>Общая картина — поставщики менялись по годам и рынкам, поэтому для конкретной машины всегда уточняйте.</p>
+<ul>
+<li><b>Volkswagen, Audi, Škoda</b> — много лет Blaupunkt (Gamma, Beta, ранние RNS), позже Delphi, Continental и Panasonic (RCD 310, RNS 510).</li>
+<li><b>Mercedes-Benz</b> — исторически Becker (Mexico, Europa, Audio 10/30).</li>
+<li><b>BMW</b> — штатные линии Business и Professional от нескольких поставщиков.</li>
+<li><b>Toyota</b> — Fujitsu Ten (сегодня Denso Ten, бренд Eclipse) и Panasonic.</li>
+<li><b>Ford</b> — долго собственное подразделение Visteon.</li>
+<li><b>Советские машины</b> — А-370 на «Жигули» и «Москвич-412», «Урал-авто», А-18 на «Волгу» ГАЗ-21.</li>
+</ul>
+</section>
+
+<section class="card" id="sovety">
+<h2>🛠 Советы мастера</h2>
+<h3>Как выбрать автомагнитолу</h3>
+<ol class="steps">
+<li>Узнайте размер: 1-DIN или 2-DIN, нужна ли рамка под вашу машину.</li>
+<li>Проверьте совместимость: кнопки на руле, штатный усилитель, камера — для этого нужен правильный CAN-bus адаптер.</li>
+<li>Источники звука: Bluetooth, USB, CarPlay/Android Auto, а в Европе — DAB+.</li>
+<li>Звук: выходы на внешний усилитель и эквалайзер.</li>
+<li>Экран: чтобы был читаемым на солнце и быстро загружался.</li>
+<li>Марка: у Pioneer, Kenwood, Alpine, Sony, JVC есть поддержка и обновления; у дешёвых безымянных — как повезёт.</li>
+</ol>
+<h3>Что чаще всего ломается</h3>
+<ul>
+<li><b>CD-привод:</b> грязная лазерная головка, ремешки и шестерни — «не берёт» или «выплёвывает» диск.</li>
+<li><b>Дисплей:</b> гаснет подсветка, пропадают сегменты, рвётся шлейф или токопроводящая резинка.</li>
+<li><b>Регулятор громкости:</b> громкость «прыгает» — меняют энкодер.</li>
+<li><b>Микросхема усилителя:</b> сгорает от замыкания провода динамика на массу — пропадает звук.</li>
+<li><b>Код:</b> после отключения аккумулятора просит CODE/SAFE — код из документов или у дилера.</li>
+<li><b>Контакты и предохранители:</b> окисление, обрыв шлейфа съёмной панели.</li>
+</ul>
+</section>
+
+<section class="card warn" id="lampy">
+<h2>⚠️ Старый ламповый приёмник: не включайте сразу</h2>
+<ul>
+<li>Старые конденсаторы за десятилетия высыхают. Если включить приёмник «как есть», может сгореть трансформатор, а в худшем случае начаться пожар.</li>
+<li>Сначала осмотр: целый шнур, нет сгоревших деталей, все лампы на месте. Не включайте вне корпуса.</li>
+<li>Реставраторы до первого включения меняют фильтрующие и бумажные конденсаторы и включают плавно — через ЛАТР или через «лампу-ограничитель».</li>
+<li>Дым, искры, запах горелого — сразу выключить. Сильный гул — признак высохших конденсаторов.</li>
+<li>У некоторых приёмников корпус шасси может быть под напряжением сети — это опасно для жизни.</li>
+<li>Не оставляйте неотреставрированный приёмник включённым без присмотра. Нет опыта — отдайте мастеру.</li>
+</ul>
+</section>
+
+<section class="card" id="master">
+<h2>👨‍🔧 Мастер вселенной — Виктор</h2>
+<div class="master"><div class="photo">📷<br>фото и фигурка<br>скоро</div>
+<div><p>Виктор много лет устанавливает и чинит автомагнитолы — на вопрос «вы всё знаете про автомобильные приёмники?» он скромно ответил: «практически да». Работает вместе с женой Леной. Профессионал, честный и порядочный человек.</p>
+<p>Виктор подскажет, какая магнитола подойдёт к вашей машине, починит старую и поможет со штатной. С современными Android-магнитолами ему помогает Жора.</p>
+<p class="note">Связаться с мастером можно через Жору — <a href="/contacts/">контакты студии</a>.</p></div></div>
+</section>
+
+<section class="card" id="istochniki">
+<h2>📚 Источники</h2>
+<ul class="note">
+<li><a href="https://www.motorolasolutions.com/pt_xl/about/history/explore-motorola-heritage/sound-motion.html">Motorola Solutions: Sound in Motion — история 5T71</a></li>
+<li><a href="https://www.si.edu/object/nmah_713528">Смитсоновский музей: Regency TR-1</a></li>
+<li><a href="https://ethw.org/Superheterodyne_Receiver">IEEE / ETHW: супергетеродин</a></li>
+<li><a href="https://ethw.org/First-Hand:Early_Development_and_Implementation_of_Transistor_Radios_in_Automobiles">IEEE / ETHW: первые транзисторные автоприёмники</a></li>
+<li><a href="https://www.computerhistory.org/siliconengine/semiconductor-rectifiers-patented-as-cats-whisker-detectors/">Computer History Museum: детекторы «кошачий ус»</a></li>
+<li><a href="https://bigenc.ru/c/radiopriiomnik-5de386">Большая российская энциклопедия: радиоприёмник</a></li>
+<li><a href="https://global.pioneer/en/info/history/chronology/">Pioneer: официальная хронология</a></li>
+<li><a href="https://old-prod.blaupunkt.com/company/success-story-2/">Blaupunkt: история компании</a></li>
+<li><a href="https://www.grundig.co.uk/stories/max-grundig">Grundig: Макс Грундиг</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Volksempf%C3%A4nger">Volksempfänger</a> · <a href="https://en.wikipedia.org/wiki/VEF_Spidola">VEF Spidola</a> · <a href="https://en.wikipedia.org/wiki/ISO_7736">ISO 7736</a></li>
+<li><a href="https://www.radiomuseum.org/r/braun_phonosuper_sk4.html">Radiomuseum: Braun SK 4</a> · <a href="https://www.radiomuseum.org/r/sony_tr610_tr_610_tr_610.html">Sony TR-610</a> · <a href="https://radiomuseum.org/r/sony_icf_2001.html">Sony ICF-2001</a> · <a href="https://radiomuseum.org/r/murom_r_a_370.html">А-370</a> · <a href="https://www.radiomuseum.org/m/sarapoul_su_en_1.html">«Урал-авто»</a></li>
+<li><a href="https://www.antiqueradio.org/philco90.htm">Antique Radio: Philco 90</a> · <a href="https://antiqueradio.org/powerup.htm">Когда можно включать старый приёмник</a></li>
+<li><a href="https://rds.org.uk/pages/rds-history.html">RDS Forum: история RDS</a></li>
+<li><a href="https://www.vokrugsveta.ru/articles/lampovyi-zvuk-60-kh-istoriya-pervoi-sovetskoi-radioly-rigonda-mono-id900061/">«Вокруг света»: «Ригонда-моно»</a> · <a href="https://habr.com/ru/post/411875">Habr: советские автомагнитолы</a></li>
+<li><a href="https://www.zwischengas.com/en/blog/2023/04/06/Radio-Ga-Ga-Eine-kurze-Geschichte-des-Autoradios.html">Zwischengas: краткая история автомагнитолы</a></li>
+</ul>
+<p class="note">Страница познавательная. Картинки приёмников добавит Жора. Работы с сетевым напряжением доверяйте специалисту.</p>
+</section>
+</main>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

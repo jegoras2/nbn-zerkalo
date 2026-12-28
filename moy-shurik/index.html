@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Придумай своих друзей — Studio Factura</title>
+<meta name="description" content="Какой Шурик у тебя в голове? Большой или маленький, с гитарой или с кисточкой? Ответь на вопросы — и получи картинку своего собственного друга.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0f1420;--panel:#182133;--ink:#f3efe7;--muted:#b6bfd0;--line:#2b3850;--gold:#f6cf63;--amber:#f2a541;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 70% at 50% 0%,#2b3a5c,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:6px 0 0;text-align:center;font:800 clamp(2rem,7vw,3.2rem)/1.08 "Rubik",sans-serif;color:var(--gold)}
+.lead{margin:0 auto;max-width:56ch;text-align:center;color:var(--muted)}
+.say{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px}
+.say .av{font-size:2.2rem;line-height:1}
+.say p{margin:0}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 14px 16px}
+.q h2{margin:0 0 10px;font:800 1.15rem "Rubik",sans-serif}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{border:1px solid var(--line);background:#0f1420;color:var(--ink);border-radius:999px;padding:9px 14px;font:700 1rem "Nunito",sans-serif;cursor:pointer}
+.ch button[aria-pressed="true"]{background:var(--gold);color:#1b1708;border-color:var(--gold)}
+.tabs{justify-content:center}
+.ch button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input{width:100%;border:1px solid var(--line);background:#0f1420;color:var(--ink);border-radius:14px;padding:11px 12px;font:inherit}
+.res{border:1px dashed #f6cf6399;border-radius:20px;padding:16px;display:grid;gap:12px;background:#f6cf630a}
+.res h2{margin:0;font:800 1.2rem "Rubik",sans-serif;color:var(--gold)}
+.pr{background:#0007;border-radius:14px;padding:12px;font-size:.92rem;line-height:1.5}
+.ru{color:var(--muted);font-size:.9rem;margin:0}
+.btn{justify-self:start;border:0;border-radius:999px;background:var(--gold);color:#1b1708;padding:11px 18px;font:800 1rem "Nunito",sans-serif;cursor:pointer}
+.note{color:var(--muted);font-size:.88rem;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/lyalya/">🌸 Шурик и Ляля</a></nav>
+<h1>Придумай своих друзей</h1>
+<p class="lead">Шурик и Ляля у каждого свои. Один друг — хорошо, а двое — уже команда: один помогает в одном, другой в другом. Какими ты их видишь?</p>
+<figure style="margin:16px 0 0"><video src="/nbn-zerkalo/media/shurik/shurik-igra-2.mp4" poster="/nbn-zerkalo/img/shurik/shurik-igra.webp" controls loop playsinline preload="none" style="width:100%;height:auto;max-width:720px;display:block;margin:0 auto;border-radius:16px;box-shadow:0 14px 40px #0008"></video><figcaption style="text-align:center;color:#8a8a8a;font-size:14px;padding:8px 4px">Вот живой Шурик играет с другом — такими живыми получаются придуманные друзья ✨</figcaption></figure>
+<div class="ch tabs" role="group" aria-label="Кого придумываем"><button type="button" data-f="0" aria-pressed="true">🤖 Первый друг</button><button type="button" data-f="1" aria-pressed="false">🌸 Второй друг</button><button type="button" data-f="2" aria-pressed="false">🤝 Наша команда</button></div>
+
+<div class="say"><span class="av" id="sav">🤖</span><p id="ssay"></p></div>
+
+<div id="qs"></div>
+
+<div class="q" id="nmq"><h2>Как ты меня назовёшь?</h2><input id="nm" maxlength="30" aria-label="Имя друга" placeholder="Придумай мне имя"><p class="note" style="margin-top:6px">Можно оставить «Шурик» и «Ляля», а можно придумать своё — это будет только твой друг.</p></div>
+
+<div class="res" id="res" aria-live="polite">
+<h2 id="rt">Твой Шурик</h2>
+<p id="rd"></p>
+<div class="pr" id="pr"></div>
+<p class="ru" id="pru"></p>
+<button class="btn" id="cp" type="button">📋 Копировать задумку</button>
+<p class="note">Вставь задумка в Arena или Kling — и получится картинка твоего друга. Покажи её своим друзьям и расскажи, почему они такие. Взрослым: посмотрите, каким ребёнок видит друга — это многое говорит о том, каким он видит себя.</p>
+</div>
+</div>
+<script>
+const Q=[
+ {k:"size",q:"Я большой или маленький?",o:[["Маленький, как котёнок","tiny, kitten-sized","маленький, размером с котёнка"],["Как ты","the same height as a child","ростом как ребёнок"],["Большой и сильный","big and strong, taller than an adult","большой и сильный, выше взрослого"]]},
+ {k:"body",q:"Я худенький или кругленький?",o:[["Худенький","slim and light","худенький"],["Кругленький","round and chubby","кругленький"],["Как мячик","perfectly round like a ball","круглый, как мячик"]]},
+ {k:"color",q:"Какого я цвета?",o:[["Бежевый","warm beige","бежевый"],["Голубой","sky blue","голубой"],["Зелёный","mint green","зелёный"],["Оранжевый","bright orange","оранжевый"],["Розовый","soft pink","розовый"],["Золотой","shiny gold","золотой"]]},
+ {k:"eyes",q:"Какие у меня глаза?",o:[["Карие","big warm amber eyes","большие тёплые карие глаза"],["Зелёные","big green eyes","большие зелёные глаза"],["Голубые","big blue eyes","большие голубые глаза"],["Как звёздочки","eyes shining like little stars","глаза сияют, как звёздочки"]]},
+ {k:"head",q:"Что у меня на голове?",o:[["Наушники","headphones with a microphone","наушники с микрофоном"],["Кепка","a baseball cap","кепка"],["Бантики","two little bows","два бантика"],["Антенна со звёздочкой","a little antenna with a star","антенна со звёздочкой"],["Корона","a small golden crown","маленькая золотая корона"],["Ничего","nothing on the head","ничего"]]},
+ {k:"hands",q:"Что у меня в руках?",o:[["Карандаш","a big yellow pencil","большой жёлтый карандаш"],["Кисточка","a paintbrush with rainbow paint","кисточка с радужной краской"],["Гитара","a small guitar","маленькая гитара"],["Мяч","a football","футбольный мяч"],["Книжка","a book","книжка"],["Скрипка","a violin","скрипка"],["Машинка","a toy car","игрушечная машинка"]]},
+ {k:"like",q:"На кого я похож?",o:[["На меня","looks a little like the child who imagined this friend","немножко похож на меня"],["На моего друга","looks like the child's best friend","похож на моего лучшего друга"],["На моего питомца","has features of the child's pet","похож на моего питомца"],["Ни на кого — я особенный","completely unique","ни на кого, особенный"]]},
+ {k:"mood",q:"Какое у меня настроение?",o:[["Весёлый","laughing happily","весёлый, смеётся"],["Добрый и спокойный","kind and calm, gentle smile","добрый и спокойный"],["Озорной","mischievous, winking","озорной, подмигивает"],["Задумчивый","thoughtful, dreamy","задумчивый"]]},
+ {k:"where",q:"Где мы с тобой гуляем?",o:[["На лугу","in a sunny flower meadow","на солнечном лугу"],["В космосе","among stars and planets","среди звёзд и планет"],["У моря","on a sunny beach","у моря"],["Дома","in a cosy kids room","дома в уютной детской"],["В лесу","in a magical forest","в волшебном лесу"]]}
+];
+Q.splice(Q.length-1,0,{k:"job",q:"Чем я тебе помогаю?",o:[["Придумывать и писать","helps the child write and invent stories","помогает придумывать и писать"],["Рисовать","helps the child draw and paint","помогает рисовать"],["Учить уроки","helps the child learn and understand lessons","помогает понимать уроки"],["Играть и петь","plays music and sings with the child","играет и поёт"],["Заботиться о питомце","helps take care of the pet","помогает заботиться о питомце"]]});
+const F=[{name:"Шурик",av:"🤖",p:{}},{name:"Ляля",av:"🌸",p:{head:2,hands:1,color:4,eyes:1,job:1}}];
+Q.forEach(x=>F.forEach(f=>{if(!(x.k in f.p))f.p[x.k]=0}));
+let cur=0;const $=id=>document.getElementById(id);
+const opt=(f,k)=>Q.find(x=>x.k===k).o[F[f].p[k]];
+function drawQ(){if(cur===2){$("qs").innerHTML="";$("nmq").hidden=true;$("sav").textContent="🤝";$("ssay").innerHTML=`<b>${F[0].name} и ${F[1].name}:</b> Вот мы и команда! ${F[0].name} ${opt(0,"job")[2]}, а ${F[1].name} ${opt(1,"job")[2]}. Вместе мы поможем тебе во всём.`;upd();return}
+ const f=F[cur];$("nmq").hidden=false;$("nm").value=f.custom?f.name:"";$("sav").textContent=f.av;
+ $("ssay").innerHTML=`<b>${f.name}:</b> Привет! Интересно, каким ты меня видишь? Я ведь могу быть каким угодно — расскажи мне, какой я.`;
+ $("qs").innerHTML=Q.map(x=>`<div class="q"><h2>${x.q}</h2><div class="ch" role="group" aria-label="${x.q}">${x.o.map((o,i)=>`<button type="button" data-k="${x.k}" data-i="${i}" aria-pressed="${i===f.p[x.k]}">${o[0]}</button>`).join("")}</div></div>`).join("");upd()}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.f;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawQ()});
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F[cur].p[b.dataset.k]=+b.dataset.i;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));upd()});
+$("nm").addEventListener("input",()=>{const v=$("nm").value.trim();F[cur].custom=!!v;F[cur].name=v||(cur?"Ляля":"Шурик");upd()});
+function enOf(f){const o=k=>opt(f,k)[1];return `${F[f].name}: ${o("size")}, ${o("body")}, smooth ${o("color")} body with soft round shapes, ${o("eyes")}, ${o("head")}, holding ${o("hands")}, ${o("like")}, ${o("mood")}, ${o("job")}`}
+function ruOf(f){const o=k=>opt(f,k)[2];return `${F[f].name}: ${o("size")}, ${o("body")}, ${o("color")}, ${o("eyes")}, на голове — ${o("head")}, в руках — ${o("hands")}, ${o("like")}, ${o("mood")}, ${o("job")}`}
+function upd(){let en,ru,t,d;
+ if(cur===2){t=`Команда: ${F[0].name} и ${F[1].name}`;d=`Двое друзей рядом, каждый со своим делом.`;
+  en=`Two cute friendly cartoon robot friends for a child standing side by side as a team, ${opt(0,"where")[1]}. First — ${enOf(0)}. Second — ${enOf(1)}. They hold hands and smile at the viewer. Warm soft light, 3D cartoon style like a family animated film, full body, no text, horizontal 16:9`;
+  ru=`Двое милых мультяшных роботов-друзей стоят рядом, как команда, ${opt(0,"where")[2]}. Первый — ${ruOf(0)}. Второй — ${ruOf(1)}. Держатся за руки и улыбаются. 3D-мультфильм, в полный рост, без надписей, 16:9.`}
+ else{const f=cur,o=k=>opt(f,k);t="Твой друг "+F[f].name;d=`${F[f].name} — ${o("size")[0].toLowerCase()}, ${o("body")[0].toLowerCase()}, ${o("color")[0].toLowerCase()}, в руках — ${o("hands")[0].toLowerCase()}. ${o("mood")[0]}.`;
+  en=`A cute friendly cartoon robot friend for a child, named ${enOf(f)}, standing ${o("where")[1]}. Warm soft light, 3D cartoon style like a family animated film, full body, no text, square 1:1`;
+  ru=`Милый добрый мультяшный робот-друг для ребёнка по имени ${ruOf(f)}, гуляет: ${o("where")[2]}. Тёплый свет, 3D-мультфильм, в полный рост, без надписей, квадрат.`}
+ $("rt").textContent=t;$("rd").textContent=d;$("pr").textContent=en;$("pru").textContent=ru}
+$("cp").onclick=async e=>{const b=e.currentTarget,t=$("pr").textContent;try{await navigator.clipboard.writeText(t);b.textContent="Скопировано ✓"}catch(_){const r=document.createRange();r.selectNodeContents($("pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Выделено — скопируй"}setTimeout(()=>b.textContent="📋 Копировать задумку",2500)};
+drawQ();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

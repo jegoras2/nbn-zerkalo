@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дорожная игра для детей: знаки, светофор, осторожность · Ludus Viarum — Studio Factura</title>
+<meta name="description" content="Игра для детей: узнай дорожный знак, пойми, где опасно, реши, что делать в ситуации, и перейди дорогу по светофору. Объяснение, почему это опасно, и звёздочки за успехи.">
+<meta property="og:title" content="Дорожная игра для детей — Note by Note">
+<meta property="og:description" content="Знаки, светофор, переход дороги и ситуации: ребёнок играет и понимает, где опасно и как быть осторожным.">
+<meta property="og:image" content="https://notebynote.world/img/emblemy/ludus-viarum.webp?v=2">
+<link rel="canonical" href="https://notebynote.world/igra-dorogi/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0f1210;--panel:#171c18;--panel2:#202721;--ink:#eef3ee;--muted:#a7b5a9;--line:#2e3a30;--green:#f2c14e;--ok:#5fd38a;--gold:#e9b44c;--red:#ef6b5b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1b3322,var(--bg) 62%) fixed;color:var(--ink);font:18px/1.55 "Nunito",system-ui,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:20px}
+.w>*{min-width:0}
+a{color:var(--green)}
+nav.top{display:flex;gap:14px;flex-wrap:wrap;font-weight:800}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left}.hrow>div{min-width:0}.hrow p{margin-left:0!important;margin-right:0!important}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(110px,24vw,240px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--green);text-transform:uppercase}
+h1{margin:.2em 0 .3em;font:800 clamp(1.9rem,6vw,3rem)/1.08 "Rubik",sans-serif;text-wrap:balance}
+h2{margin:0 0 10px;font:800 1.5rem/1.2 "Rubik",sans-serif}
+.lead{margin:0;color:var(--muted)}
+.lat{font-size:14px;color:var(--muted);margin:8px 0 0}.lat b{color:var(--gold)}
+.stars{display:inline-flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:800;color:var(--green)}
+.stars svg{width:22px;height:22px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.mbtn{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:12px;color:var(--ink);font:inherit;cursor:pointer;min-height:104px}
+.mbtn:hover,.mbtn:focus-visible{border-color:var(--green);outline:none}
+.mbtn b{display:block;font:800 1.2rem/1.2 "Rubik",sans-serif;color:var(--gold)}
+.mbtn span{color:var(--muted);font-size:15px}
+.mbtn .ic{width:78px;height:78px;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.mbtn .ic img,.mbtn .ic svg{width:88%;height:88%;object-fit:contain}
+.mbtn small{display:block;color:var(--green);font-weight:800;margin-top:2px}
+.mbtn small svg,.gh .pr svg{width:18px;height:18px;vertical-align:-3px}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:14px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gh .pr{font-weight:800;color:var(--green)}
+.btn{border:0;border-radius:999px;padding:12px 22px;font:800 17px "Nunito",sans-serif;background:var(--green);color:#0b1d10;cursor:pointer;min-height:48px}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:start}
+@media(max-width:520px){.q{grid-template-columns:1fr}.q .mate{justify-self:center;order:-1}}
+.qt{font:800 1.3rem/1.3 "Rubik",sans-serif;margin:0}
+.big{width:min(100%,220px);aspect-ratio:1;background:#fff;border-radius:18px;display:grid;place-items:center;margin:4px auto 0}
+.big img{width:86%;height:86%;object-fit:contain;cursor:default}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.opts.three{grid-template-columns:1fr 1fr 1fr}}
+.opt{background:var(--panel2);border:3px solid var(--line);border-radius:16px;padding:12px;color:var(--ink);font:800 1.05rem/1.3 "Nunito",sans-serif;cursor:pointer;text-align:left;min-height:60px}
+.opt.pic{background:#fff;display:grid;place-items:center;padding:8px;aspect-ratio:1}
+.opt.pic img{width:90%;height:90%;object-fit:contain}
+.opt.cat{text-align:center;font-size:1.15rem}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--green);outline:none}
+.opt.good{border-color:var(--ok);background:#173a27}.opt.pic.good{background:#d8f6e3}
+.opt.bad{border-color:var(--red);background:#3a1f1f}.opt.pic.bad{background:#fbdad5}
+.fb{border-radius:16px;padding:12px 14px;background:var(--panel2);border-left:6px solid var(--gold);display:none}
+.fb.show{display:block}.fb.ok{border-left-color:var(--ok)}.fb.no{border-left-color:var(--red)}
+.fb b{display:block;font:800 1.1rem "Rubik",sans-serif;margin-bottom:2px}
+.fb .dg{color:var(--gold);font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.mate{width:120px;flex:none}
+.tile{position:relative;width:120px;height:120px;background:#fff;border-radius:16px;overflow:hidden;isolation:isolate}
+.tile svg.tri{position:absolute;inset:7%;width:86%;height:86%;opacity:.5}
+.tile .fc{position:absolute;aspect-ratio:251/127.5;pointer-events:none;left:19%;top:46%;width:62%}
+.tile img{position:absolute;display:block;height:auto;max-width:none}
+.tile .e{left:0;top:0;width:100%;height:100%;opacity:0}
+.tile[data-e="0"] .e0,.tile[data-e="1"] .e1,.tile[data-e="2"] .e2,.tile[data-e="3"] .e3{opacity:1}
+.tile .bl{left:0;top:0;width:44.6%;transform-origin:96% 40%}
+.tile .br{left:51%;top:1.6%;width:49%;transform-origin:2.4% 37%}
+.tile.yes .bl{animation:zwl 1.6s ease-in-out}.tile.yes .br{animation:zwr 1.6s ease-in-out}
+.tile.no .bl{transform:rotate(14deg)}.tile.no .br{transform:rotate(-14deg)}
+@keyframes zwl{0%,100%{transform:rotate(0)}17%,50%,83%{transform:rotate(-40deg)}33%,67%{transform:rotate(4deg)}}
+@keyframes zwr{0%,100%{transform:rotate(0)}17%,50%,83%{transform:rotate(40deg)}33%,67%{transform:rotate(-4deg)}}
+.mate small{display:block;text-align:center;color:var(--muted);font-size:12px;margin-top:4px}
+.sc{position:relative;border-radius:16px;overflow:hidden;background:#27302a;border:1px solid var(--line)}
+.sc svg{display:block;width:100%;height:auto;max-height:62vh}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:520px){.ctl{grid-template-columns:1fr}}
+.ctl .btn.look.done{background:#173a27;color:var(--ok);border:2px solid var(--ok)}
+.end{text-align:center;display:grid;gap:12px;justify-items:center}
+.end .big2{font:800 2rem "Rubik",sans-serif;color:var(--green)}
+.end .st svg{width:44px;height:44px}
+.note{border-left:4px solid var(--gold);background:var(--panel);border-radius:12px;padding:12px 16px;color:var(--muted);font-size:16px}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duel .side{background:var(--panel2);border:3px solid var(--line);border-radius:18px;padding:10px;display:grid;gap:8px;justify-items:center;cursor:pointer;color:var(--ink);font:inherit}
+.duel .side:hover:not(:disabled),.duel .side:focus-visible{border-color:var(--green);outline:none}
+.duel .side.good{border-color:var(--ok);background:#173a27}.duel .side.bad{border-color:var(--red);background:#3a1f1f}
+.duel .tile{width:min(100%,130px);height:auto;aspect-ratio:1}
+.duel .tile .zs{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain;opacity:.55}
+.duel .tile .fc{top:38%}
+.duel .say{background:#fff;color:#16201a;border-radius:14px;padding:8px 10px;font-weight:800;font-size:15.5px;line-height:1.3;position:relative;text-align:center}
+.duel .say::before{content:"";position:absolute;left:50%;top:-8px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+.duel .nm{color:var(--muted);font-size:13px;text-align:center}
+.sr{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:reduce){.tile.yes .bl,.tile.yes .br{animation:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/znaki/">Знаки Европы</a><a href="/nbn-zerkalo/pdd/">Вселенная ПДД</a><a href="/nbn-zerkalo/avtoshkola/">Автошкола Николы</a><a href="/nbn-zerkalo/securitas/">Вселенная безопасности</a></nav>
+
+<header>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/ludus-viarum.webp?v=2" alt="Studio Factura · Ludus Viarum: знак со светофором и тремя звёздочками" width="640" height="640"><div>
+<p class="kick">Ludus Viarum</p>
+<h1>Дорожная игра</h1>
+<p class="lead">Узнавай знаки, понимай, где опасно, и учись переходить дорогу так, чтобы всегда вернуться домой целым. За каждый верный ответ — звёздочка. Знак с глазками подсказывает и радуется вместе с тобой.</p>
+<p class="lat"><b>Ludus Viarum</b> — латынь: «игра дорог». Для детей от 5 лет; малышам удобно играть вместе со взрослым и нажимать «Озвучить».</p>
+</div></div>
+<p style="margin:14px 0 0"><span class="stars" id="tot"></span></p>
+</header>
+
+<section id="home">
+<div class="menu" id="menu"></div>
+</section>
+
+<section id="stage" hidden></section>
+
+<p class="note">Игра учит главному: у дороги всегда сначала остановись, посмотри и только потом иди. Правила движения в разных странах немного отличаются, но светофор, зебра, знаки «осторожно» и «нельзя» понятны везде. Это учебная игра, а не замена занятий со взрослыми у настоящей дороги.</p>
+</div>
+
+<script>
+(function(){
+const G='/nbn-zerkalo/img/znaki/glaz/',V='?v=5',S='/nbn-zerkalo/img/znaki/';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.7 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#f2c14e" stroke="#b58516" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const STAR0=STAR.replace('#f2c14e','#3a4238').replace('#b58516','#56604f');
+const $=id=>document.getElementById(id);
+/* ===== знаки: [файл, название, группа (w осторожно, p нельзя, m надо, i подсказка, r правило), что значит для ребёнка, чем опасно и как быть] ===== */
+const SG=[
+["warning-children","Осторожно, дети","w","Рядом школа или детская площадка.","Дети могут выбежать на дорогу, а машина сразу не остановится. Водитель едет медленно, а ты не бегай у края дороги."],
+["warning-pedestrians-crossing","Пешеходный переход впереди","w","Впереди «зебра», где люди переходят дорогу.","Водитель должен притормозить, но он может не заметить тебя. Сначала посмотри сам и только потом иди."],
+["warning-traffic-signals","Впереди светофор","w","Скоро будет светофор.","Машины могут резко остановиться. Не подходи к краю дороги."],
+["warning-slippery-road-surface","Скользкая дорога","w","Дорога мокрая или покрыта льдом.","Машина по льду тормозит долго, поэтому не перебегай дорогу, даже если машина ещё далеко."],
+["warning-bicycles-crossing","Выезд велосипедистов","w","Здесь дорогу пересекает велодорожка.","Велосипедист едет быстро и тихо. Посмотри по сторонам и пропусти его."],
+["warning-wild-animals","Дикие животные","w","В этом месте на дорогу могут выйти лоси, косули, кабаны.","Животное выскакивает внезапно, особенно в темноте. Водитель едет медленно, а вечером из машины смотрят по сторонам."],
+["warning-roadworks","Дорожные работы","w","Здесь ремонтируют дорогу.","Рядом рабочие и техника, и дорога узкая. Держись подальше и слушай взрослых."],
+["warning-railroad-crossing-with-barriers","Железнодорожный переезд со шлагбаумом","w","Дорога пересекает рельсы, есть шлагбаум.","Поезд нельзя остановить быстро. Если шлагбаум опущен или мигает красный, стой и жди. Под шлагбаум не лезь никогда."],
+["warning-railroad-crossing-without-barriers","Железнодорожный переезд без шлагбаума","w","Дорога пересекает рельсы, шлагбаума нет.","Поезд едет быстро и тихо. Остановись, посмотри в обе стороны, послушай и только потом переходи."],
+["warning-curve-right","Опасный поворот","w","Впереди дорога круто поворачивает.","Из-за поворота машина может выехать неожиданно. Рядом с таким поворотом по дороге не ходи."],
+["warning-steep-descent","Крутой спуск","w","Дорога идёт круто вниз.","Машина и велосипед на спуске разгоняются сами. Катайся медленно и держи тормоз."],
+["warning-trams-crossing","Пересечение с трамвайной линией","w","Дорога пересекает рельсы трамвая.","Трамвай тяжёлый и быстро не остановится. Пропусти его и не стой на рельсах."],
+["warning-road-bump","Искусственная неровность","w","Горка на дороге, чтобы машины замедлялись.","Такие горки ставят там, где ходят люди. Но не надейся на неё: всё равно смотри сам."],
+["warning-falling-rocks-or-debris-right","Падение камней","w","С горы могут упасть камни.","Не останавливайся и не гуляй под таким склоном."],
+["warning-domestic-animals","Перегон скота","w","На дорогу могут выйти коровы или овцы.","Не пугай животных и не сигналь. Подожди, пока они пройдут."],
+["warning-roundabout","Круговое движение впереди","w","Впереди круг, по которому машины едут друг за другом.","На круге много машин с разных сторон. Переходи только по «зебре» и смотри на каждую машину."],
+["regulatory-no-entry","Въезд запрещён («кирпич»)","p","Сюда ехать на машине нельзя.","Если поехать, можно столкнуться с машинами, которые едут навстречу. Знак защищает всех."],
+["regulatory-road-closed-to-vehicles","Движение запрещено","p","Никакому транспорту сюда нельзя.","Дорога закрыта, там может быть опасно. Пешком обычно можно, но осторожно."],
+["regulatory-no-pedestrians","Пешеходам нельзя","p","Здесь пешком идти нельзя.","Дорога слишком быстрая или опасная для людей. Найди безопасный путь с тротуаром."],
+["regulatory-no-bicycles","Велосипедам нельзя","p","Здесь нельзя ездить на велосипеде.","Дорога для машин, и велосипедисту на ней опасно. Катайся там, где есть велодорожка."],
+["regulatory-no-stopping","Остановка запрещена","p","Здесь нельзя ни стоять, ни ждать.","Остановившаяся машина закрывает обзор. Из-за неё ребёнок может выбежать на дорогу, а водители её не заметят."],
+["regulatory-no-parking","Стоянка запрещена","p","Здесь нельзя оставлять машину надолго.","Припаркованная машина закрывает вид на дорогу. Переходи не из-за неё, а там, где всё видно."],
+["regulatory-no-overtaking","Обгон запрещён","p","Здесь нельзя обгонять другие машины.","При обгоне можно столкнуться со встречной машиной. Знак стоит на опасных местах."],
+["regulatory-maximum-speed-limit-30","Скорость не больше 30","p","Нельзя ехать быстрее 30 километров в час.","Чем быстрее машина, тем дольше она тормозит и тем больнее удар. Поэтому у школ скорость малая."],
+["regulatory-no-u-turn","Разворот запрещён","p","Здесь нельзя разворачиваться.","Машина, которая разворачивается, перекрывает дорогу, и в неё могут врезаться."],
+["regulatory-pedestrians-only","Пешеходная дорожка","m","Здесь ходят только пешеходы.","Это твоя безопасная дорожка. Машины сюда заезжать не должны."],
+["regulatory-bicycles-only","Велосипедная дорожка","m","Здесь ездят только велосипедисты.","Пешком по ней не гуляй: велосипедисты едут быстро."],
+["regulatory-go-straight","Движение прямо","m","Надо ехать только прямо.","Знак показывает, куда можно ехать. Не ехать туда, где ждёт опасность."],
+["regulatory-turn-right","Движение направо","m","Надо ехать только направо.","Такой знак держит поток машин в нужном направлении."],
+["regulatory-roundabout","Круговое движение","m","Надо ехать по кругу.","Ехать по кругу надо в одну сторону, чтобы машины не сталкивались."],
+["information-pedestrians-crossing","Пешеходный переход","i","Здесь можно переходить дорогу.","Это самое безопасное место, где ходят люди. Всё равно посмотри налево и направо."],
+["information-hospital","Больница","i","Рядом больница.","Здесь могут ехать машины скорой помощи. Освободи дорогу, если слышишь сирену."],
+["information-bus-stop","Остановка автобуса","i","Здесь останавливается автобус.","Не выходи на дорогу, пока автобус не уедет и дорога не станет хорошо видна."],
+["information-parking","Парковка","i","Здесь можно оставить машину.","На парковке машины сдают назад и могут не заметить маленького человека. Держись за руку взрослого."],
+["information-living-street","Жилая зона","i","Двор, где можно гулять, но ездят и машины.","Машины едут очень медленно, но всё равно они здесь есть. Не играй на проезжей части."],
+["information-stairs","Подземный или надземный переход","i","Здесь можно перейти дорогу не по дороге, а по лестнице.","Самое безопасное место: машин нет совсем. Пользуйся им, если он рядом."],
+["regulatory-stop","СТОП","r","Остановись полностью.","Водитель должен остановиться и пропустить тех, кто едет по главной дороге. А ты пересекай дорогу только по «зебре»."],
+["regulatory-yield","Уступи дорогу","r","Пропусти тех, кто едет по главной дороге.","Если водитель не уступит, случится авария. Ты тоже всегда пропускай машины, если они едут слишком быстро."]
+];
+const CAT={w:["Осторожно!","Красная кайма и треугольник: впереди опасность."],p:["Нельзя!","Красный круг: это запрет."],m:["Надо!","Синий круг: это обязательное правило."],i:["Подсказка","Синий квадрат: полезная подсказка."]};
+const SIT=[
+["Мячик выкатился на дорогу. Что ты сделаешь?",null,["Побегу за мячиком","Не выйду на дорогу и позову взрослого","Подожду, пока уедут машины, и сбегаю"],1,"Мячик можно купить новый, а тебя — нет. Водитель не успеет остановиться: машина тормозит долго."],
+["Красный свет у перехода, машин не видно. Что делать?","warning-traffic-signals",["Перебегу быстро","Подожду зелёный свет","Пойду, если рядом никого нет"],1,"Машина может выехать из-за поворота очень быстро. Зелёный свет — это единственный сигнал, что можно идти."],
+["Загорелся зелёный. Что делаешь?",null,["Сразу бегу","Смотрю налево, потом направо и иду шагом","Иду и смотрю в телефон"],1,"Бывает, что водитель спешит и едет на красный. Поэтому даже на зелёный посмотри в обе стороны и не бегай."],
+["Ты приехал на машине и хочешь выйти. С какой стороны?",null,["Со стороны дороги","Со стороны тротуара","С любой"],1,"Со стороны дороги по ней едут другие машины и велосипеды. Они могут задеть дверь и тебя."],
+["Ты едешь в машине сзади. Нужен ли ремень?",null,["Нужен всегда","Только если едем далеко","Сзади не нужен"],0,"При резком торможении без ремня ребёнка бросает вперёд. Ремень и детское кресло спасают жизнь, даже в коротких поездках."],
+["Ты едешь на самокате или велосипеде. Что надеть?",null,["Шлем","Шлем нужен только на скорости","Шлем мешает, без него лучше"],0,"Самое главное защищать голову: падение может быть опасным даже на тихом ходу."],
+["Шлагбаум на переезде опускается, поезда пока не видно. Успеешь проскочить?","warning-railroad-crossing-with-barriers",["Проскочу","Остановлюсь и подожду","Нырну под шлагбаум"],1,"Поезд едет очень быстро и не может остановиться. Шлагбаум опускается заранее. Ждать нужно всегда."],
+["Автобус стоит на остановке, тебе надо перейти дорогу. Как?","information-bus-stop",["Выйду из-за автобуса","Подожду, пока автобус уедет, и дорога будет видна","Перебегу прямо перед автобусом"],1,"Автобус закрывает обзор. Машина, которую ты не видишь, тоже не видит тебя."],
+["Нет ни светофора, ни «зебры». Где переходить?",null,["Где удобно","Дойду до места, где дорога хорошо видна и есть переход","У самого поворота"],1,"Лучше пройти дальше, но выбрать безопасное место. На повороте водитель тебя поздно заметит."],
+["На улице темно. Что поможет водителю тебя заметить?",null,["Тёмная одежда","Светоотражатель или фонарик на одежде","Ничего не нужно"],1,"В темноте человека в тёмной одежде не видно. Светоотражатель блестит в свете фар издалека."],
+["Ты возле школы, где висит знак «Осторожно, дети».","warning-children",["Бегаю вдоль дороги","Иду спокойно по тротуару","Играю у края дороги"],1,"Знак предупреждает водителей, что дети могут выбежать. Но лучше, если ты не создаёшь такую опасность."],
+["Во время перехода тебе позвонили по телефону.",null,["Отвечу на ходу","Доду до тротуара и только тогда отвечу","Остановлюсь на середине дороги"],1,"Телефон отвлекает, и ты можешь не заметить машину. Звонок подождёт, а дорога нет."],
+["Зимой скользко, ты спешишь к автобусу на другой стороне.","warning-slippery-road-surface",["Бегу по льду","Не спешу и жду, пока машины остановятся","Перехожу не глядя"],1,"На льду человек падает, а машина тормозит гораздо дольше. Лучше опоздать, чем попасть в беду."]
+];
+SIT[11][2][1]="Дойду до тротуара и только тогда отвечу";
+SIT[10][0]="Ты возле школы, где висит знак «Осторожно, дети». Как себя вести?";
+const SAFE=["Ты знаешь, что на дороге главное: остановиться, посмотреть и подумать.","Молодец! Ты всегда выбираешь осторожность."];
+/* ===== прогресс ===== */
+let P={};try{P=JSON.parse(localStorage.getItem("sf-igra-dorogi")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("sf-igra-dorogi",JSON.stringify(P))}catch(e){}}
+function total(){return (P.znak||0)+(P.opas||0)+(P.sit||0)+(P.pereh||0)+(P.spor||0)}
+function showTot(){$("tot").innerHTML=STAR+' Звёздочек: '+total()}
+/* ===== вспомогательное ===== */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const FACE='<div class="fc">'+[0,1,2,3].map(i=>'<img class="e e'+i+'" src="'+G+'face-'+i+'.webp'+V+'" alt="">').join('')+'<img class="bl" src="'+G+'brow-l.webp'+V+'" alt=""><img class="br" src="'+G+'brow-r.webp'+V+'" alt=""></div>';
+const TRI='<svg class="tri" viewBox="0 0 100 100"><path d="M50 8 L94 88 L6 88Z" fill="#fff" stroke="#e11" stroke-width="9" stroke-linejoin="round"/></svg>';
+function mateHTML(){return '<div class="mate"><div class="tile" data-e="0">'+TRI+FACE+'</div><small>Знак подскажет</small></div>'}
+let mateTimer=0;
+function mateReact(ok){const t=document.querySelector(".tile");if(!t)return;t.classList.remove("yes","no");void t.offsetWidth;t.classList.add(ok?"yes":"no");t.dataset.e=ok?"1":"2";setTimeout(()=>{if(t.isConnected){t.dataset.e="0";if(ok)t.classList.remove("yes")}},900)}
+function mateIdle(){clearInterval(mateTimer);mateTimer=setInterval(()=>{const t=document.querySelector(".tile");if(!t){clearInterval(mateTimer);return}if(t.classList.contains("no")||t.classList.contains("yes"))return;t.dataset.e="1";setTimeout(()=>{t.dataset.e="0"},140)},3500)}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function say(btn,t){btn.onclick=()=>speak(t())}
+function back(){clearInterval(mateTimer);stopCross();try{speechSynthesis.cancel()}catch(e){}$("stage").hidden=true;$("home").hidden=false;buildMenu();scrollTo({top:0,behavior:"smooth"})}
+function stageOpen(html){$("home").hidden=true;$("stage").hidden=false;$("stage").innerHTML=html;scrollTo({top:$("stage").offsetTop-10,behavior:"smooth"})}
+function endScreen(key,stars,max,title){
+ P[key]=Math.max(P[key]||0,stars);save();showTot();
+ const st=Array.from({length:max},(_,i)=>i<stars?STAR:STAR0).join("");
+ const msg=stars>=max?"Ни одной ошибки! Ты настоящий знаток дороги.":stars>=max*.6?"Очень хорошо! Но давай поиграем ещё и запомним то, что было сложным.":"Ничего страшного: на дороге главное учиться осторожности. Попробуй ещё раз!";
+ $("stage").innerHTML='<div class="game end"><h2>'+title+'</h2><div class="st">'+st+'</div><div class="big2">'+stars+' из '+max+'</div><p>'+msg+'</p><div class="row"><button class="btn" id="again">Играть ещё</button><button class="btn o" id="home2">В меню</button></div></div>';
+ $("home2").onclick=back;return $("again");
+}
+/* ===== 1. какой это знак ===== */
+function gameNames(){
+ const ROUNDS=8,qs=shuf(SG).slice(0,ROUNDS);let i=0,stars=0;
+ function ask(){
+  if(i>=ROUNDS){endScreen("znak",stars,ROUNDS,"Какой это знак?").onclick=gameNames;return}
+  const s=qs[i],wrong=shuf(SG.filter(x=>x[0]!==s[0]&&x[2]===s[2]||x[0]!==s[0]).filter(x=>x[0]!==s[0])).slice(0,2);
+  const opts=shuf([s,...wrong]);let mistaken=false;
+  const asName=i%2===0;
+  $("stage").innerHTML='<div class="game"><div class="gh"><button class="btn o" id="bk">← В меню</button><span class="pr">Вопрос '+(i+1)+' из '+ROUNDS+' · '+STAR+' '+stars+'</span></div>'+
+   '<div class="q"><div>'+(asName?'<p class="qt">Как называется этот знак?</p><div class="big"><img src="'+S+s[0]+'.svg?v=1" alt="Знак"></div><div class="opts" style="margin-top:12px" id="op">'+opts.map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o[1])+'</button>').join('')+'</div>':
+   '<p class="qt">Где знак «'+esc(s[1])+'»?</p><div class="opts three" style="margin-top:10px" id="op">'+opts.map((o,k)=>'<button class="opt pic" data-k="'+k+'" aria-label="знак"><img src="'+S+o[0]+'.svg?v=1" alt=""></button>').join('')+'</div>')+
+   '</div>'+mateHTML()+'</div><div class="row"><button class="btn o" id="spk">Озвучить</button></div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Дальше</button></div></div>';
+  mateIdle();$("bk").onclick=back;
+  say($("spk"),()=>asName?"Как называется этот знак? "+opts.map(o=>o[1]).join(". "):"Где знак: "+s[1]+"?");
+  $("op").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   const o=opts[+b.dataset.k];
+   if(o[0]===s[0]){
+    b.classList.add("good");if(!mistaken)stars++;mateReact(true);
+    $("op").querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    const fb=$("fb");fb.className="fb show ok";fb.innerHTML='<b>Верно!</b>'+esc(s[1])+': '+esc(s[3])+'<br><span class="dg">Помни:</span> '+esc(s[4]);
+    $("nx").hidden=false;$("nx").onclick=()=>{i++;ask()};
+    $("nx").scrollIntoView({block:"nearest",behavior:"smooth"})
+   }else{b.classList.add("bad");b.disabled=true;mistaken=true;mateReact(false);const fb=$("fb");fb.className="fb show no";fb.innerHTML='<b>Почти! Попробуй ещё раз.</b>Подумай: форма и цвет знака подсказывают, о чём он.'}
+  });
+ }
+ stageOpen("");ask();
+}
+/* ===== 2. опасно, нельзя или надо ===== */
+function gameSort(){
+ const pool=SG.filter(s=>s[2]!=="r"),ROUNDS=10,qs=shuf(pool).slice(0,ROUNDS);let i=0,stars=0;
+ function ask(){
+  if(i>=ROUNDS){endScreen("opas",stars,ROUNDS,"Опасно, нельзя или надо?").onclick=gameSort;return}
+  const s=qs[i];let mistaken=false;
+  $("stage").innerHTML='<div class="game"><div class="gh"><button class="btn o" id="bk">← В меню</button><span class="pr">Знак '+(i+1)+' из '+ROUNDS+' · '+STAR+' '+stars+'</span></div>'+
+   '<div class="q"><div><p class="qt">Что говорит этот знак?</p><div class="big"><img src="'+S+s[0]+'.svg?v=1" alt="Знак"></div><div class="opts two" style="margin-top:12px" id="op">'+
+   Object.keys(CAT).map(k=>'<button class="opt cat" data-k="'+k+'">'+CAT[k][0]+'</button>').join('')+'</div></div>'+mateHTML()+'</div>'+
+   '<div class="row"><button class="btn o" id="spk">Озвучить</button></div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Дальше</button></div></div>';
+  mateIdle();$("bk").onclick=back;say($("spk"),()=>"Что говорит этот знак? Осторожно, нельзя, надо или подсказка?");
+  $("op").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   if(b.dataset.k===s[2]){b.classList.add("good");if(!mistaken)stars++;mateReact(true);$("op").querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    const fb=$("fb");fb.className="fb show ok";fb.innerHTML='<b>Верно: '+CAT[s[2]][0]+'</b>'+esc(s[1])+'. '+esc(s[3])+'<br><span class="dg">'+CAT[s[2]][1]+'</span> '+esc(s[4]);
+    $("nx").hidden=false;$("nx").onclick=()=>{i++;ask()};$("nx").scrollIntoView({block:"nearest",behavior:"smooth"})
+   }else{b.classList.add("bad");b.disabled=true;mistaken=true;mateReact(false);const fb=$("fb");fb.className="fb show no";fb.innerHTML='<b>Не совсем.</b>Посмотри на форму и цвет знака: красный треугольник предупреждает, красный круг запрещает, синий круг велит, синий квадрат подсказывает.'}
+  });
+ }
+ stageOpen("");ask();
+}
+/* ===== 3. что делать ===== */
+function gameSit(){
+ const ROUNDS=8,qs=shuf(SIT).slice(0,ROUNDS);let i=0,stars=0;
+ function ask(){
+  if(i>=ROUNDS){endScreen("sit",stars,ROUNDS,"Что делать?").onclick=gameSit;return}
+  const s=qs[i];let mistaken=false;
+  const order=shuf(s[2].map((t,k)=>[t,k]));
+  $("stage").innerHTML='<div class="game"><div class="gh"><button class="btn o" id="bk">← В меню</button><span class="pr">Ситуация '+(i+1)+' из '+ROUNDS+' · '+STAR+' '+stars+'</span></div>'+
+   '<div class="q"><div><p class="qt">'+esc(s[0])+'</p>'+(s[1]?'<div class="big" style="width:140px"><img src="'+S+s[1]+'.svg?v=1" alt="Знак"></div>':'')+'<div class="opts" style="margin-top:12px" id="op">'+order.map(o=>'<button class="opt" data-k="'+o[1]+'">'+esc(o[0])+'</button>').join('')+'</div></div>'+mateHTML()+'</div>'+
+   '<div class="row"><button class="btn o" id="spk">Озвучить</button></div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Дальше</button></div></div>';
+  mateIdle();$("bk").onclick=back;say($("spk"),()=>s[0]+" "+order.map(o=>o[0]).join(". "));
+  $("op").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   if(+b.dataset.k===s[3]){b.classList.add("good");if(!mistaken)stars++;mateReact(true);$("op").querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    const fb=$("fb");fb.className="fb show ok";fb.innerHTML='<b>Правильно, это безопасно!</b><span class="dg">Почему опасно иначе:</span> '+esc(s[4]);
+    $("nx").hidden=false;$("nx").onclick=()=>{i++;ask()};$("nx").scrollIntoView({block:"nearest",behavior:"smooth"})
+   }else{b.classList.add("bad");b.disabled=true;mistaken=true;mateReact(false);const fb=$("fb");fb.className="fb show no";fb.innerHTML='<b>Это опасно.</b>Подумай ещё: что сделал бы осторожный человек?'}
+  });
+ }
+ stageOpen("");ask();
+}
+/* ===== 4. переходим дорогу ===== */
+let raf=0;function stopCross(){cancelAnimationFrame(raf);raf=0}
+function gameCross(){
+ const ROUNDS=5;let r=0,stars=0;
+ function level(){
+  if(r>=ROUNDS){endScreen("pereh",stars,ROUNDS,"Переходим дорогу").onclick=gameCross;return}
+  stopCross();
+  const W=360,H=400,ZX=140,ZW=80,ROAD0=90,ROAD1=290;
+  const rogue=r>=2;let phase="red",t=0,greenAt=0,rogueSpawned=false,seen={l:false,r:false},kid={y:352,walking:false,done:false,hit:false},msg="";
+  const cars=[{x:-90,y:130,v:0,vmax:95,dir:1,c:"#4aa3e8"},{x:-260,y:130,v:0,vmax:80,dir:1,c:"#e8a14a"},{x:W+70,y:238,v:0,vmax:90,dir:-1,c:"#e85a6a"},{x:W+260,y:238,v:0,vmax:100,dir:-1,c:"#8e6ae8"}];
+  cars.forEach(c=>c.v=c.vmax);
+  $("stage").innerHTML='<div class="game"><div class="gh"><button class="btn o" id="bk">← В меню</button><span class="pr">Переход '+(r+1)+' из '+ROUNDS+' · '+STAR+' '+stars+'</span></div>'+
+   '<p class="qt">Перейди дорогу так, чтобы остаться целым.</p><div class="q" style="grid-template-columns:1fr"><div class="sc"><svg id="svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Улица с пешеходным переходом и светофором"></svg></div></div>'+
+   '<div class="ctl"><button class="btn o look" id="lk1">Посмотреть налево</button><button class="btn o look" id="lk2">Посмотреть направо</button><button class="btn" id="go">Иду!</button></div>'+
+   '<div class="fb" id="fb"></div><div class="row"><button class="btn o" id="spk">Озвучить правила</button><button class="btn" id="nx" hidden>Дальше</button></div></div>';
+  $("bk").onclick=back;say($("spk"),()=>"Правило перехода. Первое: остановись у края и жди зелёный человечек. Второе: посмотри налево и направо. Третье: иди шагом, не бегай и не смотри в телефон.");
+  const svg=$("svg");
+  const car=c=>'<g transform="translate('+c.x.toFixed(1)+','+c.y+') scale('+(c.dir)+',1)"><rect x="-34" y="-12" width="68" height="24" rx="8" fill="'+c.c+'"/><rect x="-14" y="-20" width="30" height="12" rx="5" fill="'+c.c+'"/><rect x="-10" y="-18" width="10" height="8" rx="2" fill="#cfe9ff"/><rect x="4" y="-18" width="10" height="8" rx="2" fill="#cfe9ff"/><circle cx="-18" cy="12" r="6" fill="#222"/><circle cx="18" cy="12" r="6" fill="#222"/><rect x="30" y="-6" width="5" height="6" fill="#ffe27a"/></g>';
+  function draw(){
+   let s='<rect width="'+W+'" height="'+H+'" fill="#3c6a45"/><rect y="'+ROAD0+'" width="'+W+'" height="'+(ROAD1-ROAD0)+'" fill="#4a4f55"/><rect y="0" width="'+W+'" height="'+ROAD0+'" fill="#9aa39c"/><rect y="'+ROAD1+'" width="'+W+'" height="'+(H-ROAD1)+'" fill="#9aa39c"/>';
+   s+='<line x1="0" y1="190" x2="'+W+'" y2="190" stroke="#ddd" stroke-width="3" stroke-dasharray="18 14"/>';
+   for(let y=ROAD0+8;y<ROAD1-8;y+=22)s+='<rect x="'+ZX+'" y="'+y+'" width="'+ZW+'" height="12" fill="#f5f5f5"/>';
+   s+='<rect x="268" y="296" width="30" height="62" rx="6" fill="#222" stroke="#555"/><circle cx="283" cy="312" r="9" fill="'+(phase==="red"?"#ff4d4d":"#4a1c1c")+'"/><circle cx="283" cy="340" r="9" fill="'+(phase==="green"?"#46e07a":"#14301f")+'"/><rect x="281" y="358" width="4" height="36" fill="#666"/>';
+   cars.forEach(c=>s+=car(c));
+   if(rogue&&rogueSpawned&&rg.alive)s+=car(rg);
+   const ky=kid.y;
+   s+='<g transform="translate(180,'+ky.toFixed(1)+')"><circle cx="0" cy="-22" r="9" fill="#f3c9a0"/><rect x="-9" y="-13" width="18" height="22" rx="6" fill="#e0482f"/><rect x="-8" y="9" width="6" height="12" fill="#2a4f9c"/><rect x="2" y="9" width="6" height="12" fill="#2a4f9c"/></g>';
+   svg.innerHTML=s;
+  }
+  const rg={x:-80,y:238,dir:1,v:0,vmax:210,c:"#c0392b",alive:false};
+  /* «злая» машина едет по ближней полосе поверх зелёного: видно только тем, кто посмотрел */
+  let last=performance.now(),cycle=0;
+  function step(now){
+   const dt=Math.min(.05,(now-last)/1e3);last=now;t+=dt;
+   if(!kid.walking&&!kid.done&&!kid.hit){cycle+=dt;
+    if(phase==="red"&&cycle>5){phase="green";cycle=0;greenAt=t}
+    else if(phase==="green"&&cycle>14){phase="red";cycle=0;seen={l:false,r:false};document.querySelectorAll(".look").forEach(b=>b.classList.remove("done"))}}
+   cars.forEach(c=>{
+    const front=c.dir>0?c.x+34:c.x-34;
+    const stopLine=c.dir>0?ZX-14:ZX+ZW+14;
+    const dist=c.dir>0?stopLine-front:front-stopLine;
+    let tv=c.vmax;
+    if(phase==="green"&&dist>-2&&dist<130)tv=Math.max(0,c.vmax*Math.min(1,dist/110));
+    if(phase==="green"&&dist>=-2&&dist<2)tv=0;
+    c.v+= (tv-c.v)*Math.min(1,dt*3);
+    if(c.v<1)c.v=0;
+    c.x+=c.dir*c.v*dt;
+    if(c.dir>0&&c.x>W+60)c.x=-80-Math.random()*120;if(c.dir<0&&c.x<-60)c.x=W+80+Math.random()*120});
+   if(rogue&&phase==="green"&&!rogueSpawned&&!kid.walking&&t-greenAt>2.4&&Math.random()<.5){rogueSpawned=true;rg.alive=true;rg.x=-60;rg.v=rg.vmax}
+   if(rg.alive){rg.x+=rg.v*dt;if(rg.x>W+80){rg.alive=false}}
+   if(kid.walking){kid.y-=34*dt;if(rg.alive&&rg.x>ZX-26&&rg.x<ZX+ZW+26&&kid.y<ROAD1-8&&kid.y>ROAD0+18&&(kid.y>238-30&&kid.y<238+30)){kid.walking=false;kid.hit=true;rg.alive=false;fail("Машина не успела остановиться! Хорошо, что это игра. Вот почему даже на зелёный надо сначала посмотреть налево и направо.")}
+    else if(kid.y<46){kid.walking=false;kid.done=true;win()}}
+   draw();raf=requestAnimationFrame(step)}
+  function warn(t,kind){const fb=$("fb");fb.className="fb show "+(kind||"no");fb.innerHTML=t}
+  function fail(t){mateReactNone();warn("<b>Стоп!</b>"+t);$("go").disabled=true;$("nx").hidden=false;$("nx").textContent="Попробовать ещё раз";$("nx").onclick=()=>level()}
+  function mateReactNone(){}
+  function win(){stars++;warn("<b>Молодец!</b>Ты дождался зелёного, посмотрел в обе стороны и перешёл шагом. Так и надо: остановись, посмотри, иди.","ok");$("go").disabled=true;$("nx").hidden=false;$("nx").textContent="Дальше";$("nx").onclick=()=>{r++;level()}}
+  const lk=(k,b)=>{
+   seen[k]=true;b.classList.add("done");
+   const dir=k==="l"?1:-1;let near=false;
+   if(rogue&&rg.alive&&dir>0)near=true;
+   if(rogue&&rogueSpawned&&!rg.alive)near=false;
+   const moving=cars.some(c=>c.v>8&&(k==="l"?c.dir>0:c.dir<0)&&c.x>-30&&c.x<W+30);
+   warn("<b>"+(k==="l"?"Налево":"Направо")+":</b> "+(near?"едет машина и не тормозит! Не иди, подожди.":moving?"машины ещё едут. Подожди зелёный свет.":"все машины стоят. Можно идти, если горит зелёный."),near||moving?"no":"ok")};
+  $("lk1").onclick=e=>lk("l",e.currentTarget);$("lk2").onclick=e=>lk("r",e.currentTarget);
+  $("go").onclick=()=>{
+   if(kid.walking||kid.done||kid.hit)return;
+   if(phase!=="green"){warn("<b>Красный свет!</b>Пока горит красный, машины едут. Подожди зелёного человечка и нажми снова.");return}
+   if(!(seen.l&&seen.r)){warn("<b>Сначала посмотри!</b>Нажми «Посмотреть налево» и «Посмотреть направо». Бывает, что водитель не остановился.");return}
+   if(rg.alive&&rg.x<ZX){warn("<b>Подожди!</b>Слева едет машина, которая не тормозит. Пусть проедет.");return}
+   kid.walking=true;warn("Идём шагом, не бежим.","ok")};
+  warn("Подожди у края дороги, пока загорится зелёный человечек. Потом посмотри налево и направо и только тогда иди.","ok");
+  last=performance.now();raf=requestAnimationFrame(step);
+ }
+ stageOpen("");level();
+}
+/* ===== 5. спор знаков: запрещающий знак спорит с другим, ребёнок решает, кого слушать ===== */
+const DUEL=[
+["Мальчик на велосипеде подъехал к большой дороге. Куда ему ехать?",["regulatory-no-bicycles","Велосипедам нельзя","На эту дорогу на велосипеде нельзя!"],["regulatory-bicycles-only","Велосипедная дорожка","А по моей дорожке можно и нужно!"],"ab","Спорить не о чем: один знак закрывает опасную дорогу, другой показывает безопасную. На большую дорогу нельзя, а по велодорожке можно."],
+["Девочка хочет перейти широкую быструю дорогу прямо здесь. Кого слушать?",["regulatory-no-pedestrians","Пешеходам нельзя","Здесь идти нельзя! Машины летят."],["information-stairs","Подземный переход","Иди ко мне, по лестнице, там машин нет!"],"ab","Оба знака заботятся о тебе: один говорит, где опасно, а другой, где безопасно. Переходи только по подземному переходу."],
+["Водитель едет мимо школы по главной дороге и спешит. Кто прав?",["regulatory-maximum-speed-limit-30","Скорость не больше 30","Быстрее тридцати нельзя!"],["regulatory-priority-road","Главная дорога","Ты на главной, тебя все пропускают. Жми!"],"a","Главная дорога значит только то, что тебя пропускают на перекрёстках. Скорость она не отменяет. Рядом дети, и на большой скорости машина не успеет остановиться."],
+["Водитель подъехал к перекрёстку. Дорога кажется пустой. Кто прав?",["regulatory-stop","СТОП","Остановись полностью!"],["regulatory-go-straight","Движение прямо","Да езжай прямо, никого же нет!"],"a","Сначала надо остановиться и посмотреть: машина может появиться из-за дома или поворота. Только потом ехать прямо. Знак СТОП спорить не любит, и он прав."],
+["Папа хочет обогнать трактор перед крутым поворотом. Кого слушать?",["regulatory-no-overtaking","Обгон запрещён","Обгонять нельзя!"],["warning-curve-right","Опасный поворот","Осторожно, впереди поворот, ничего не видно!"],"ab","Тут знаки заодно: за поворотом не видно встречную машину, поэтому обгонять нельзя. Подождём прямую дорогу."],
+["Мама хочет остановить машину прямо у «зебры», чтобы высадить тебя. Кто прав?",["regulatory-no-stopping","Остановка запрещена","Здесь стоять нельзя!"],["information-parking","Парковка","Встань у меня, тут безопасно выходить."],"ab","Машина у «зебры» закрывает пешеходов от других водителей. Оба знака говорят одно: высаживаться лучше на парковке, со стороны тротуара."],
+["Шлагбаум на переезде поднят, но мигает красный свет. Кого слушать?",["warning-railroad-crossing-with-barriers","Железнодорожный переезд","Стой! Красный мигает, идёт поезд."],["regulatory-go-straight","Движение прямо","Шлагбаум же открыт, езжай прямо!"],"a","Красный мигающий свет важнее поднятого шлагбаума: шлагбаум мог сломаться. Поезд остановиться не может, поэтому ждём."],
+["Дети хотят покататься на самокатах по дорожке в парке, а там ходят люди. Кто прав?",["regulatory-pedestrians-only","Пешеходная дорожка","Тут только пешком! Быстро ехать нельзя."],["regulatory-bicycles-only","Велосипедная дорожка","Катайтесь у меня, тут можно быстро."],"ab","Оба правы: среди пешеходов быстро кататься опасно, можно кого-то сбить. Для колёс есть своя дорожка."]
+];
+function gameDuel(){
+ const ROUNDS=6,qs=shuf(DUEL).slice(0,ROUNDS);let i=0,stars=0;
+ const side=(d,k)=>'<button class="side" data-k="'+k+'"><div class="tile" data-e="0"><img class="zs" src="'+S+d[0]+'.svg?v=1" alt="">'+FACE+'</div><div class="say">'+esc(d[2])+'</div><div class="nm">'+esc(d[1])+'</div></button>';
+ function ask(){
+  if(i>=ROUNDS){endScreen("spor",stars,ROUNDS,"Спор знаков").onclick=gameDuel;return}
+  const s=qs[i];let mistaken=false;
+  $("stage").innerHTML='<div class="game"><div class="gh"><button class="btn o" id="bk">← В меню</button><span class="pr">Спор '+(i+1)+' из '+ROUNDS+' · '+STAR+' '+stars+'</span></div>'+
+   '<p class="qt">'+esc(s[0])+'</p><div class="duel" id="op">'+side(s[1],"a")+side(s[2],"b")+'</div><div class="row"><button class="btn o" id="both" data-k="ab">Оба правы</button><button class="btn o" id="spk">Озвучить</button></div>'+
+   '<div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Дальше</button></div></div>';
+  $("bk").onclick=back;say($("spk"),()=>s[0]+" Первый знак говорит: "+s[1][2]+" Второй знак говорит: "+s[2][2]+" Кто прав: первый, второй или оба?");
+  const tiles=[...document.querySelectorAll(".duel .tile")];
+  clearInterval(mateTimer);mateTimer=setInterval(()=>{if(!tiles[0].isConnected){clearInterval(mateTimer);return}const t=rnd(tiles);t.dataset.e="1";setTimeout(()=>{t.dataset.e="0"},140)},1800);
+  tiles[0].dataset.e="3";tiles[1].dataset.e="2";setTimeout(()=>tiles.forEach(t=>{if(t.isConnected)t.dataset.e="0"}),1500);
+  const all=[...document.querySelectorAll("#op .side"),$("both")];
+  all.forEach(b=>b.onclick=()=>{
+   if(b.dataset.k===s[3]){b.classList.add("good");if(b.id==="both"){b.style.borderColor="var(--ok)";b.style.color="var(--ok)"}if(!mistaken)stars++;all.forEach(x=>x.disabled=true);
+    tiles.forEach(t=>{t.classList.add("yes")});
+    const fb=$("fb");fb.className="fb show ok";fb.innerHTML='<b>Верно!</b>'+esc(s[4]);
+    $("nx").hidden=false;$("nx").onclick=()=>{i++;ask()};$("nx").scrollIntoView({block:"nearest",behavior:"smooth"})
+   }else{b.classList.add("bad");b.disabled=true;mistaken=true;const fb=$("fb");fb.className="fb show no";fb.innerHTML='<b>Подумай ещё.</b>Спроси себя: что безопаснее для людей?'}
+  });
+ }
+ stageOpen("");ask();
+}
+/* ===== меню ===== */
+const ICONS={znak:'<img src="'+S+'regulatory-yield.svg" alt="">',opas:'<img src="'+S+'warning-children.svg" alt="">',sit:'<img src="'+S+'warning-pedestrians-crossing.svg" alt="">',pereh:'<img src="'+S+'warning-traffic-signals.svg" alt="">',spor:'<img src="'+S+'regulatory-no-entry.svg" alt="">'};
+function buildMenu(){
+ const M=[["znak","Какой это знак?","Узнай знак по картинке и по названию. Пойми, чем он помогает.",gameNames],["opas","Опасно, нельзя или надо?","По цвету и форме скажи, что хочет знак.",gameSort],["sit","Что делать?","Мяч на дороге, красный свет, ремень, шлем. Выбери безопасно.",gameSit],["spor","Спор знаков","Знак «нельзя» спорит с другим знаком. Реши, кто прав, или оба.",gameDuel],["pereh","Переходим дорогу","Светофор и машины: дождись зелёного, посмотри в обе стороны и иди шагом.",gameCross]];
+ $("menu").innerHTML=M.map(m=>'<button class="mbtn" data-k="'+m[0]+'"><span class="ic">'+ICONS[m[0]]+'</span><span><b>'+m[1]+'</b><span>'+m[2]+'</span><small>'+STAR+' лучший результат: '+(P[m[0]]||0)+'</small></span></button>').join("");
+ $("menu").querySelectorAll(".mbtn").forEach((b,i)=>b.onclick=M[i][3]);
+}
+showTot();buildMenu();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

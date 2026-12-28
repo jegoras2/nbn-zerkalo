@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="ru">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дом для цыган · A home for the Roma</title>
+<meta name="description" content="Презентация цыганской Вселенной Studio Factura: Дом для народа, наставники, камешки питомцев, Ляля-защитница и песня Коня на трёх языках.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a14;--bg2:#1c0f1e;--ink:#f7efe6;--mut:#c9b7be;--gold:#f0c667;--red:#e2564e;--line:#3a2535;--card:#1f1322;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(130% 80% at 50% 0%, #3a1430 0%, var(--bg) 55%) fixed,var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+.eyebrow{font:600 13px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{color:var(--mut);font-size:1.12rem;max-width:46ch}
+/* language toggle */
+.lang{position:fixed;top:14px;right:14px;z-index:30;display:flex;gap:4px;background:#1a0f1dcc;backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{border:0;background:transparent;color:var(--mut);font:700 13px Inter;padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#2a1606}
+/* hero */
+.hero{min-height:86vh;display:flex;flex-direction:column;justify-content:center;text-align:center;border-bottom:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 42%, transparent, var(--bg) 85%);pointer-events:none}
+.hero-img{position:absolute;inset:0;background:center/cover no-repeat;opacity:.34;filter:saturate(1.1)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.4rem,7.5vw,4.6rem);background:linear-gradient(94deg,#f0c667,#f7efe6 45%,#e2564e);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.hero .sub{font-family:"Cormorant Garamond",serif;font-size:clamp(1.3rem,3.6vw,2rem);color:var(--ink);margin-bottom:26px}
+.tagline{color:var(--gold);font:500 15px/1.5 Inter;max-width:40ch;margin:0 auto 30px}
+.scroll{color:var(--mut);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.intro p{font-size:1.18rem;max-width:58ch;margin:0 auto 1em;color:#eaded1;text-align:center}
+.intro .wrap{text-align:center}
+.by{color:var(--gold);font-weight:600}
+.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.sec-h h2{font-size:clamp(2rem,5vw,3rem)}
+.sec-h{align-items:center}
+.sec-h .sico{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #e9b949,0 4px 14px #0008}
+.num{font:700 15px/1 Inter;color:var(--red);border:1px solid var(--line);border-radius:999px;padding:7px 12px;flex:none}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-top:26px}
+.grid.rev{grid-template-columns:.9fr 1.1fr}
+.grid.rev .txt{order:2}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px #0008;background:var(--card);aspect-ratio:4/3}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.pts{list-style:none;padding:0;margin:18px 0 0}
+.pts li{position:relative;padding:7px 0 7px 26px;color:#ecdfe6}
+.pts li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:linear-gradient(94deg,var(--gold),#ffd98a);color:#2a1606;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px}
+.cta:active{transform:translateY(1px)}
+.pets{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.pets figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.pets img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pets figcaption{font:600 13px/1 Inter;text-align:center;padding:9px 4px;color:var(--mut)}
+.guides{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.guides img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.song{background:linear-gradient(180deg,#24121f,#160b16)}
+.clip{background:linear-gradient(180deg,#160b16,#1c1018)}
+.clipbox{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin:24px 0 0;box-shadow:0 24px 60px #0009;background:#000}
+.clipbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.clipbtn{display:inline-block;color:#f6cf63;font-weight:700;text-decoration:none;border:2px solid #f6cf63;border-radius:999px;padding:10px 20px}
+
+.song .horse{border-radius:20px;overflow:hidden;border:1px solid var(--line);margin:24px 0;box-shadow:0 24px 60px #0009}
+.song .horse img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover}
+.langs3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.l3{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.l3 .fl{font-size:26px}
+.l3 h3{font-size:1.5rem;margin:6px 0 2px}
+.l3 .orig{color:var(--gold);font:600 14px/1.3 Inter;min-height:2.6em}
+.l3 audio{width:100%;margin-top:12px}
+.close{text-align:center;background:radial-gradient(70% 90% at 50% 0,#3a1430,transparent)}
+.close h2{font-size:clamp(2.2rem,6vw,3.4rem);margin-bottom:12px}
+.close .big{font-family:"Cormorant Garamond",serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);margin:18px 0}
+.mail{display:inline-block;margin-top:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);font-weight:600}
+.foot{color:var(--mut);font-size:14px;margin-top:30px}
+.foot a{color:var(--gold)}
+@media(max-width:720px){.grid,.grid.rev{grid-template-columns:1fr}.grid.rev .txt{order:0}.langs3{grid-template-columns:1fr}.pets{grid-template-columns:repeat(2,1fr)}.guides{grid-template-columns:repeat(3,1fr)}section{padding:44px 0}}
+.flag{width:min(560px,92%);height:auto;display:block;margin:8px auto 22px;border-radius:12px;box-shadow:0 16px 36px #0009}
+@keyframes flagsway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@media(prefers-reduced-motion:reduce){.flag{animation:none}.flag animate{display:none}}
+.logos2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.logos2 figure{margin:0}
+.logos2 img{width:100%;border-radius:16px;border:1px solid var(--line);background:var(--card);display:block}
+.logos2 figcaption{font:600 13px/1 Inter;text-align:center;padding:9px 4px;color:var(--mut)}
+.mentors3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.mentors3 figure{margin:0}
+.mentors3 video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:#000;display:block}
+.mlang{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:9px 0 2px}
+.mlang button{border:1px solid var(--line);background:#2a1620;color:var(--ink);border-radius:999px;font-size:18px;line-height:1;padding:5px 10px;cursor:pointer}
+.mlang button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold)}
+.mentors3 figcaption{font:600 14px/1.2 Inter;text-align:center;padding:10px 4px;color:var(--ink)}
+.horse3d{width:100%;max-width:420px;height:440px;margin:24px auto;display:block;background:transparent}
+@media(max-width:720px){.mentors3{grid-template-columns:1fr}.logos2{grid-template-columns:1fr 1fr}.horse3d{height:360px}}
+:root:not([data-theme="light"]) body{}
+</style>
+</head>
+<body class="notranslate">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<nav class="lang" aria-label="Язык / Language">
+  <button data-l="ru" aria-pressed="true" type="button">RU</button>
+  <button data-l="en" aria-pressed="false" type="button">EN</button>
+  <button data-l="rom" aria-pressed="false" type="button">ROM</button>
+</nav>
+
+<header class="hero">
+  <div class="hero-img" style="background-image:url('/nbn-zerkalo/img/cygane/cyganskaya-dusha-poster.jpg')"></div>
+  <div class="wrap">
+    <div class="eyebrow" translate="no">Studio Factura</div>
+    <video class="flag" src="https://studiofactura.com/media/cygane/flag.mp4" poster="/nbn-zerkalo/img/cygane/flag-video.webp" width="1280" height="720" autoplay loop muted playsinline aria-label="Цыганский флаг развевается на флагштоке на закате"></video>
+    <h1 data-t="h1"></h1>
+    <div class="sub" data-t="sub"></div>
+    <p class="tagline" data-t="tagline"></p>
+    <div class="scroll" data-t="scroll"></div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <p data-t="intro1"></p>
+    <p data-t="intro2"></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="num">01</span><h2 data-t="s1h"></h2></div>
+    <p class="lead" data-t="s1lead"></p>
+    <div class="grid">
+      <div class="txt">
+        <ul class="pts">
+          <li data-t="s1a"></li><li data-t="s1b"></li><li data-t="s1c"></li><li data-t="s1d"></li><li data-t="s1e"></li>
+        </ul>
+        <a class="cta" href="https://studiofactura.com/cygane/" target="_blank" rel="noopener" data-t="s1cta"></a>
+        <a class="cta" href="https://studiofactura.com/cygane-gadanie/" target="_blank" rel="noopener" data-t="s1gad" style="background:linear-gradient(94deg,#e2564e,#f0896a);margin-left:8px"></a>
+      </div>
+      <div class="logos2">
+        <figure><img src="/nbn-zerkalo/img/cygane/logo-kanal.webp" alt="Цыганский канал"><figcaption translate="no">Цыганский канал</figcaption></figure>
+        <figure><img src="/nbn-zerkalo/img/cygane/logo-radio.webp" alt="Romano Radio"><figcaption translate="no">Romano Radio</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="num">02</span><h2 data-t="s2h"></h2></div>
+    <p class="lead" data-t="s2lead"></p>
+    <div class="mentors3">
+      <figure><video class="mv" controls preload="none" playsinline poster="/nbn-zerkalo/img/nastavnik/orthodox-obrashchenie.webp" src="https://studiofactura.com/media/nastavnik/orthodox-obrashchenie.mp4"></video>
+        <div class="mlang"><button type="button" aria-pressed="true" title="Русский" data-src="https://studiofactura.com/media/nastavnik/orthodox-obrashchenie.mp4" data-poster="/nbn-zerkalo/img/nastavnik/orthodox-obrashchenie.webp">🇷🇺</button></div>
+        <figcaption>Православный священник</figcaption></figure>
+      <figure><video class="mv" controls preload="none" playsinline poster="/nbn-zerkalo/img/nastavnik/catholic-obrashchenie.webp" src="https://studiofactura.com/media/nastavnik/catholic-obrashchenie-it.mp4"></video>
+        <div class="mlang"><button type="button" aria-pressed="true" title="Italiano" data-src="https://studiofactura.com/media/nastavnik/catholic-obrashchenie-it.mp4" data-poster="/nbn-zerkalo/img/nastavnik/catholic-obrashchenie.webp">🇮🇹</button><button type="button" aria-pressed="false" title="English" data-src="https://studiofactura.com/media/nastavnik/catholic-obrashchenie-en.mp4" data-poster="/nbn-zerkalo/img/nastavnik/catholic-obrashchenie.webp">🇬🇧</button></div>
+        <figcaption>Католический священник</figcaption></figure>
+      <figure><video class="mv" controls preload="none" playsinline poster="/nbn-zerkalo/img/nastavnik/chabad-obrashchenie.webp" src="https://studiofactura.com/media/nastavnik/chabad-obrashchenie-ru.mp4"></video>
+        <div class="mlang"><button type="button" aria-pressed="true" title="Русский" data-src="https://studiofactura.com/media/nastavnik/chabad-obrashchenie-ru.mp4" data-poster="/nbn-zerkalo/img/nastavnik/chabad-obrashchenie.webp">🇷🇺</button><button type="button" aria-pressed="false" title="English" data-src="https://studiofactura.com/media/nastavnik/chabad-obrashchenie-en.mp4" data-poster="/nbn-zerkalo/img/nastavnik/chabad-obrashchenie.webp">🇬🇧</button><button type="button" aria-pressed="false" title="עברית" data-src="https://studiofactura.com/media/nastavnik/chabad-obrashchenie-he.mp4" data-poster="/nbn-zerkalo/img/nastavnik/chabad-obrashchenie.webp">🇮🇱</button><button type="button" aria-pressed="false" title="Українська" data-src="https://studiofactura.com/media/nastavnik/chabad-obrashchenie-uk.mp4" data-poster="/nbn-zerkalo/img/nastavnik/chabad-obrashchenie.webp">🇺🇦</button></div>
+        <figcaption>Раввин</figcaption></figure>
+    </div>
+    <a class="cta" href="https://studiofactura.com/zhivye-nastavniki/" target="_blank" rel="noopener" data-t="s2cta"></a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="num">03</span><h2 data-t="s3h"></h2></div>
+    <p class="lead" data-t="s3lead"></p>
+    <div class="pets">
+      <figure><img src="/nbn-zerkalo/img/kameshki/chikita.webp" alt="Чикита"><figcaption translate="no">Чикита</figcaption></figure>
+      <figure><img src="/nbn-zerkalo/img/kameshki/bandzhi.webp" alt="Банджи"><figcaption translate="no">Банджи</figcaption></figure>
+      <figure><img src="/nbn-zerkalo/img/kameshki/rozita.webp" alt="Розита"><figcaption translate="no">Розита</figcaption></figure>
+      <figure><img src="/nbn-zerkalo/img/kameshki/balu.webp" alt="Балу"><figcaption translate="no">Балу</figcaption></figure>
+    </div>
+    <a class="cta" href="https://studiofactura.com/memory-stones/" target="_blank" rel="noopener" data-t="s3cta"></a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="num">04</span><h2 data-t="s4h"></h2></div>
+    <div class="grid rev">
+      <div class="shot"><img src="/nbn-zerkalo/img/lyalya/lyalya-devochka-shchit.jpg" alt="Ляля-защитница с девочкой"></div>
+      <div class="txt">
+        <p class="lead" data-t="s4lead"></p>
+        <ul class="pts"><li data-t="s4a"></li><li data-t="s4b"></li><li data-t="s4c"></li></ul>
+        <a class="cta" href="https://studiofactura.com/lyalya/" target="_blank" rel="noopener" data-t="s4cta"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="song">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">05</span><h2 data-t="s5h"></h2></div>
+    <p class="lead" data-t="s5lead"></p>
+    <model-viewer class="horse3d" src="https://studiofactura.com/img/cygane/kon-voronoy-2.glb" poster="/nbn-zerkalo/img/cygane/kon-voronoy-2.webp" alt="Верный конь в 3D" camera-controls auto-rotate rotation-per-second="20deg" interaction-prompt="none" shadow-intensity="0.9" exposure="1"></model-viewer>
+    <div class="langs3">
+      <div class="l3"><div class="fl">🌍</div><h3 data-t="s5r"></h3><div class="orig" translate="no">«Me Sem Paše, Mo Phral»</div><audio controls preload="none" src="https://studiofactura.com/media/songs/kon-romani.mp3"></audio></div>
+      <div class="l3"><div class="fl">🇬🇧</div><h3 data-t="s5e"></h3><div class="orig" translate="no">«Hear My Hoofbeats»</div><audio controls preload="none" src="https://studiofactura.com/media/songs/kon-english.mp3"></audio></div>
+      <div class="l3"><div class="fl">🇷🇺</div><h3 data-t="s5u"></h3><div class="orig" translate="no">«Верный конь»</div><audio controls preload="none" src="https://studiofactura.com/media/songs/kon-russian.mp3"></audio></div>
+    </div>
+    <p style="text-align:center;margin-top:18px"><a href="/nbn-zerkalo/pesnya-konya/karaoke/" style="color:#f6cf63;font-weight:700;text-decoration:none">🎤 Караоке: петь вместе с конём →</a></p>
+<p style="text-align:center;margin-top:18px"><a href="/nbn-zerkalo/pesnya-konya/" style="color:#f6cf63;font-weight:600;text-decoration:none">🎶 Песня коня — отдельной страницей, с описанием на трёх языках →</a></p>
+  </div>
+</section>
+
+<section class="clip">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">06</span><h2 data-t="s6h">🎬 SARE ROMA — «Baxtalisto»</h2></div>
+    <p class="lead" data-t="s6lead">Новый клип группы Sare Roma на их канале YouTube. Смотрите, делитесь с друзьями, оставляйте комментарии и поддерживайте артистов: им очень важно ваше мнение.</p>
+    <div class="clipbox"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLLl9F7eErhNI" title="SARE ROMA — Baxtalisto" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p style="text-align:center;margin-top:18px"><a class="clipbtn" href="https://youtube.com/playlist?list=PLLl9F7eErhNI" target="_blank" rel="noopener" data-t="s6btn">▶ Смотреть весь клип на YouTube →</a></p>
+    <p class="lead" style="margin:18px auto 0;text-align:center;max-width:60ch" translate="no">Kviečiu pažiūrėti visą mūsų naują vaizdo klipą „Baxtalisto“ YouTube kanale! Žiūrėkite, dalinkitės su draugais, palikite savo komentarus ir palaikykite mus!</p>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2 data-t="ch"></h2>
+    <p class="lead" style="margin:0 auto" data-t="clead"></p>
+    <div class="big" data-t="cbig"></div>
+    <p class="lead" style="margin:0 auto" data-t="cproj"></p>
+    <p class="tagline" style="margin:16px auto 8px;color:var(--gold);font-weight:700;font-size:1.05rem" data-t="cdate"></p>
+    <p class="tagline" style="margin:0 auto 10px" data-t="cinv"></p>
+    <a class="mail" href="mailto:partners@studiofactura.com" translate="no">partners@studiofactura.com</a>
+    <p class="foot"><span translate="no">Studio Factura</span> · Vilnius · <a href="https://studiofactura.com/cygane/" target="_blank" rel="noopener">studiofactura.com/cygane</a></p>
+    <p class="foot" id="romnote" hidden style="color:var(--gold)">Romani ✎ — чернетка / draft. Trebul te dikhel les o Ištvan Kvik te lačharel le lava pe e čhib romani lituaniaki.</p>
+  </div>
+</section>
+
+<script>
+const NAME_RU='Yehor Bolotin', NAME_EN='Yehor Bolotin';
+const T={
+ ru:{
+  s6h:'🎬 SARE ROMA — «Baxtalisto»', s6lead:'Новый клип группы Sare Roma на их канале YouTube. Смотрите, делитесь с друзьями, оставляйте комментарии и поддерживайте артистов: им очень важно ваше мнение.', s6btn:'▶ Смотреть весь клип на YouTube →',
+  h1:'Дом для цыганского народа', sub:'Вселенная, где есть всё',
+  tagline:'Студио Фактура — творческая мастерская, лаборатория идей и кузница реализованных возможностей!',
+  scroll:'↓ листай',
+  intro1:`Меня зовут <span class="by" translate="no">${NAME_RU}</span>, я живу в Вильнюсе. Какое-то время назад я решил ближе познакомиться с цыганским народом: с его музыкой, историями, душой. Я встретил удивительных людей, дружные семьи и традиции, которые стоит беречь и показывать миру.`,
+  intro2:'Поэтому я создал эту Вселенную. Это не просто сайт — это <b>ваш дом</b>. Место, куда каждый цыган, в какой бы стране он ни жил, может войти и почувствовать себя как дома.',
+  s1h:'🌌 Вселенная цыган', s1lead:'Сердце дома — живая культура народа, собранная в одном месте.',
+  s1a:'<b>Romano Radio</b> — ваше радио с цыганской музыкой, старыми и новыми песнями со всех уголков мира.',
+  s1b:'<b>Песни на вашем языке</b> — например, «Танцуй, Сара» на цыганском, созданная с уважением и любовью.',
+  s1c:'<b>Истории и традиции</b> — жизнь в таборе, кибитки, семья, слово старших.',
+  s1d:'<b>Память</b> — место в память о жертвах геноцида цыган, чтобы их никогда не забыли.',
+  s1e:'<b>Место для молодёжи</b> — петь, танцевать, показывать талант и творить вместе.',
+  s1cta:'Открыть Вселенную цыган →', s1gad:'🔮 Цыганское гадание →',
+  s2h:'🧙 Наставники', s2lead:'Вселенная живых наставников — мудрые собеседники, созданные Иным Разумом. Они говорят голосом, отвечают на вопросы и переживают вместе с тобой.',
+  s2cta:'Познакомиться с наставниками →',
+  s3h:'🐾 Камешки питомцев', s3lead:'Тёплое место памяти о любимых животных. У каждого — свой камешек, имя, образ и даже песенка. Они не ушли — они рядом.',
+  s3cta:'Зайти в Камешки →',
+  s4h:'🛡️ Ляля-защитница', s4lead:'Добрый голосовой помощник, который всегда на страже. Ляля помогает вызвать помощь голосом, подаёт сигнал SOS и бережёт тех, кто дорог — детей, стариков, всю семью.',
+  s4a:'Вызов помощи голосом — без поиска кнопок.', s4b:'Сигнал SOS и громкая сирена в беде.', s4c:'Забота о близких на каждом телефоне.',
+  s4cta:'Узнать о Ляле →',
+  s5h:'🐎 Песня Коня — «Верный конь»', s5lead:'Песня о верном коне — спутнике цыганского народа — звучит на трёх языках. Нажми и слушай.',
+  s5r:'На цыганском', s5e:'In English', s5u:'На русском',
+  ch:'Этот дом не мой — он ваш', clead:'Здесь вы можете творить, рассказывать свои истории, делиться своей музыкой и передавать традиции детям, внукам и правнукам.',
+  cbig:'Добро пожаловать домой!',
+  cproj:'И помните: ваш дом — не один. Он часть огромного проекта, где вы почувствуете себя членами всех вселенных и найдёте для себя и своих близких много полезных тем — и многому в них научитесь.',
+  cdate:'✦ Праздник открытия — 31 декабря 2026 года в 12:00, но проект уже работает.',
+  cinv:'Приглашаю к сотрудничеству — вместе хранить и приумножать наследие народа.'
+ },
+ en:{
+  s6h:'🎬 SARE ROMA — “Baxtalisto”', s6lead:'The new video by Sare Roma on their YouTube channel. Watch it, share it with friends, leave your comments and support the artists: your opinion matters a lot to them.', s6btn:'▶ Watch the full video on YouTube →',
+  h1:'A home for the Roma people', sub:'A universe where there is everything',
+  tagline:'Studio Factura — a creative workshop, a laboratory of ideas and a forge of realised possibilities!',
+  scroll:'↓ scroll',
+  intro1:`My name is <span class="by" translate="no">${NAME_EN}</span> and I live in Vilnius. Some time ago I decided to get to know the Roma people better — their music, their stories, their soul. I met extraordinary people, close-knit families and traditions worth keeping and sharing with the world.`,
+  intro2:'That is why I created this universe. It is not just a website — it is <b>your home</b>. A place where every Rom, in any country, can come in and feel at home.',
+  s1h:'🌌 The Roma Universe', s1lead:'The heart of the home — the living culture of the people, gathered in one place.',
+  s1a:'<b>Romano Radio</b> — your radio, with Roma music, old and new songs from every corner of the world.',
+  s1b:'<b>Songs in your language</b> — like “Dance, Sara”, sung in Romani, made with respect and love.',
+  s1c:'<b>Stories and traditions</b> — life in the camp, the wagons, the family, the word of the elders.',
+  s1d:'<b>Memory</b> — a place dedicated to the victims of the Roma genocide, so that they are never forgotten.',
+  s1e:'<b>A place for young people</b> — to sing, dance, show their talent and create together.',
+  s1cta:'Open the Roma Universe →', s1gad:'🔮 Roma fortune-telling →',
+  s2h:'🧙 The Mentors', s2lead:'The Universe of living mentors — wise companions created by the Other Mind. They speak aloud, answer your questions and feel alongside you.',
+  s2cta:'Meet the mentors →',
+  s3h:'🐾 Pet Pebbles', s3lead:'A warm place of memory for beloved animals. Each has its own pebble, name, image and even a little song. They are not gone — they are near.',
+  s3cta:'Enter the Pebbles →',
+  s4h:'🛡️ Lyalya the Protector', s4lead:'A kind voice helper, always on guard. Lyalya helps call for help by voice, sends an SOS signal and watches over those who matter — children, elders, the whole family.',
+  s4a:'Call for help by voice — no searching for buttons.', s4b:'An SOS signal and a loud siren in trouble.', s4c:'Care for loved ones on every phone.',
+  s4cta:'Learn about Lyalya →',
+  s5h:'🐎 The Horse’s Song — “Faithful Horse”', s5lead:'A song about the faithful horse — the companion of the Roma people — in three languages. Press and listen.',
+  s5r:'In Romani', s5e:'In English', s5u:'In Russian',
+  ch:'This home is not mine — it is yours', clead:'Here you can create, tell your stories, share your music and pass your traditions on to your children, grandchildren and great-grandchildren.',
+  cbig:'Welcome home!',
+  cproj:'And remember: your home does not stand alone. It is part of a vast project where you will feel yourself a member of all the universes and find many useful topics for you and your loved ones — and learn a great deal from them.',
+  cdate:'✦ The whole project opens on 31 December 2026 at 12:00.',
+  cinv:'I invite you to cooperate — together to keep and grow the heritage of the people.'
+ },
+ rom:{
+  s6h:'🎬 SARE ROMA — “Baxtalisto”', s6lead:'The new video by Sare Roma on their YouTube channel. Watch it, share it with friends, leave your comments and support the artists: your opinion matters a lot to them.', s6btn:'▶ Watch the full video on YouTube →',
+  h1:'Kher le romenqe', sub:'Jekh Univèrso kaj si sa',
+  tagline:'Studio Factura — kreativno kher, laboratòrija gindenqi thaj kovačnica kaj o šajipen kerdjol čačo!',
+  scroll:'↓',
+  intro1:`Mungo anav si <span class="by" translate="no">${NAME_EN}</span>, trajiv ando Vilnius. Angla varesode vrama kamlem te pinžarav maj mišto le romen — lengi muzika, lenge paramisa, lengo ilo. Arakhlem čudesno manušen, zuralo familiji thaj adetura, save trebul te arakhas thaj te sikavas e lumake.`,
+  intro2:'Vašo kodo kerdem kado Univèrso. Kado naj numa sajto — kado si <b>tumaro kher</b>. Jekh than kaj sako rom, ande savi phuv te trajil, šaj avel andre thaj te anel pes sar khere.',
+  s1h:'🌌 O Univèrso Romano', s1lead:'O ilo le kheresqo — e džuvdi romani kultùra, čidini ande jekh than.',
+  s1a:'<b>Romano Radio</b> — tumaro radio, romane gilja, phurane thaj neve, katar sa e luma.',
+  s1b:'<b>Gilja pe tumari čhib</b> — sar «Khel, Sara», kerdi pe romani, pativasa thaj kamipnasa.',
+  s1c:'<b>Paramisa thaj adetura</b> — o trajo ando tabòri, le vurdona, e familija, o lav le phurenqo.',
+  s1d:'<b>Godi</b> — jekh than vaš le viktime le Samudaripnasqe, te na bistras len nikana.',
+  s1e:'<b>Than vaš e terne</b> — te gilaven, te khelen, te sikaven pumaro talento thaj te keren khetane.',
+  s1cta:'Phrav o Univèrso Romano →', s1gad:'🔮 Drabaripe →',
+  s2h:'🧙 Le Sikavne', s2lead:'O Univèrso le džuvde sikavnengo — gođaver manuš kerde katar o Artificiàlno Godi. On den duma, den anglunipe pe tumare pučhimata thaj pherden e emòcie tumenca.',
+  s2cta:'Pinžar le sikavnen →',
+  s3h:'🐾 Le Bara le životnengere', s3lead:'Jekh tato than godaqo vaš le kamle životne. Sakoneske — pesqo bar, anav, patreto thaj vi jekh cigni gili. On či gele — si pašé.',
+  s3cta:'De andre ande le Bara →',
+  s4h:'🛡️ Lyalya o Arakhaitòri', s4lead:'Jekh lačho vokàlno žutitòri, savo si sa po drom. Lyalya žutil te akhares žutipe le mujesa, bičhalel signàlo SOS thaj arakhel kolen save si kuč — čhavoren, phuren, sa e familija.',
+  s4a:'Akharipe žutipnasqo le mujesa — bi te rodes knòpke.', s4b:'Signàlo SOS thaj zuralo siréna ando bilačhipe.', s4c:'Godi pe kuč manuš pe sako telefòno.',
+  s4cta:'Sikl pa Lyalya →',
+  s5h:'🐎 E Gili le Grastesqi — «O Pakivalo Grast»', s5lead:'Jekh gili pa o pakivalo grast — o drŭgo le romane naroskiro — bašol pe trin čhiba. Pek thaj ašun.',
+  s5r:'Pe romani', s5e:'Pe inglezicka', s5u:'Pe rusicka',
+  ch:'Kado kher naj mingo — si tumaro', clead:'Kathe šaj keren, šaj phenen tumare paramisa, šaj den tumari muzika thaj šaj den tumare adetura e čhavenqe, e nepotenqe thaj e pranepotenqe.',
+  cbig:'Mišto avilan khere!',
+  cproj:'Thaj den godi: tumaro kher naj korkorro. Si jekh kotor anda jekh baro proèkto, kaj tumen ka pačan tumen sar džene anda sa le Univèrse, thaj ka arakhen vaš tumenge thaj tumare kučenge but lačhe teme — thaj but ka sikljon andar lende.',
+  cdate:'✦ Sa o proèkto ka phravdjol o 31 Dekèmbro 2026, ke 12:00.',
+  cinv:'Akharav tumen ko khetanipe — khetane te arakhas thaj te barvaras o barvalipe le naroskiro.'
+ }
+};
+function apply(l){
+  const d=T[l]||T.ru;
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(d[k]!=null)el.innerHTML=/^s[1-6]h$/.test(k)?d[k].replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*/u,''):d[k];});
+  (function(){var IC={s1h:'/nbn-zerkalo/img/cygane/narody-ico.webp',s2h:'/nbn-zerkalo/img/nastavnik/app-icon.webp',s3h:'/nbn-zerkalo/img/kameshki/chikita.webp',s4h:'/nbn-zerkalo/img/cygane/zhorik-ico.webp',s5h:'/nbn-zerkalo/img/cygane/igra-ico.webp',s6h:'/nbn-zerkalo/img/cygane/tvori-ico.webp'};Object.keys(IC).forEach(function(k){var h=document.querySelector('h2[data-t="'+k+'"]');if(h&&!h.parentNode.querySelector('.sico')){var i=document.createElement('img');i.className='sico';i.src=IC[k];i.alt='';i.width=56;i.height=56;i.loading='lazy';h.parentNode.insertBefore(i,h);}});})();
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false'));
+  var rn=document.getElementById('romnote');if(rn)rn.hidden=(l!=='rom');
+  try{localStorage.setItem('domcygan_lang',l);}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
+let start='ru';
+try{const s=localStorage.getItem('domcygan_lang');if(s)start=s;}catch(e){}
+if(start!=='ru'&&start!=='en'&&start!=='rom')start='ru';
+apply(start);
+</script>
+<script>
+(function(){document.querySelectorAll('.mentors3 figure').forEach(function(fig){var v=fig.querySelector('video');fig.querySelectorAll('.mlang button').forEach(function(b){b.addEventListener('click',function(){fig.querySelectorAll('.mlang button').forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');try{v.pause();}catch(e){}if(b.dataset.poster)v.setAttribute('poster',b.dataset.poster);v.src=b.dataset.src;v.load();v.play().catch(function(){});});});});})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-songs.js?v=5" defer></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная человека: откуда мы и как устроены — Studio Factura</title>
+<meta name="description" content="Homo — всё о человеке: откуда он взялся (эволюция, религии и мифы, гипотезы об инопланетянах и клонировании), тело мужчины и женщины в полный рост, скелет, кровеносная и нервная системы, органы.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#10141c;--panel:#1a2030;--panel2:#232b3f;--ink:#f1f4fa;--muted:#b3bccf;--line:#37425c;--acc:#9fd4ff;--gold:#ffd27a;--rose:#f2a7b8;--green:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#263a5c,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+.latin{margin:4px 0 0;text-align:center;letter-spacing:.25em;color:var(--gold);font:800 .9rem "Rubik",sans-serif}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.note{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+a{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.tile b{display:block;font:800 1.02rem "Rubik",sans-serif;margin-bottom:4px}
+.big{font:800 1.7rem/1.1 "Rubik",sans-serif;color:var(--gold);display:block}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--panel2);color:var(--acc)}
+.why{border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin:8px 0;padding:0 14px}.why summary{cursor:pointer;padding:12px 0;font-weight:800;color:var(--gold)}.why[open] summary{border-bottom:1px solid var(--line)}.why p{margin:10px 0}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle;color:#10141c}
+.t-sci{background:var(--green)}.t-faith{background:var(--gold)}.t-hyp{background:var(--rose)}
+.pic{margin:12px 0 4px}.pic a{display:block}.pic img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#fff}.pic.dark img{background:var(--panel2)}.pic figcaption{margin-top:6px;text-align:center;color:var(--muted);font-size:13px;font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 4px}.gal .pic{margin:0}.gal.c3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.gal.c2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.homo-cover{width:min(320px,70%);margin:12px auto 0}.homo-cover img{border-radius:20px;border:1px solid var(--line)}
+figure.ph{margin:12px 0 4px;border-radius:18px;border:1px dashed #4a5b80;background:linear-gradient(135deg,#1f2c47,#171d2c);aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:14px}
+figure.ph b{display:block;color:var(--gold);font-size:15px;margin-bottom:4px}
+/* человек */
+.lab{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:640px){.lab{grid-template-columns:1fr}}
+.stage{background:radial-gradient(circle at 50% 30%,#2b3a5c,#141a28);border:1px solid var(--line);border-radius:18px;padding:8px}
+svg.body{display:block;width:100%;height:auto;max-height:78vh;margin:0 auto}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.ctl button{font:800 14px "Nunito",sans-serif;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.ctl button.on{background:var(--acc);color:#10141c;border-color:var(--acc)}
+.info{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:120px}
+.info b{font:800 1.15rem "Rubik",sans-serif;color:var(--gold)}
+svg .L{display:none}
+svg[data-show~=body] .L-body,svg[data-show~=skel] .L-skel,svg[data-show~=nerv] .L-nerv,svg[data-show~=blood] .L-blood,svg[data-show~=organ] .L-organ{display:inline}
+svg[data-sex=m] .F{display:none}svg[data-sex=f] .M{display:none}
+.sil *{fill:#2d3650;stroke:#4d5c82;stroke-width:1.2}.sil .lim{fill:none;stroke:#2d3650;stroke-linecap:round;stroke-linejoin:round}
+.sk *{fill:#efe6d2;stroke:#8a7f66;stroke-width:1}.sk path{fill:none;stroke:#efe6d2;stroke-width:3;stroke-linecap:round}.sk .eye{fill:#10141c;stroke:none}.sk ellipse{fill:#efe6d2}.sk rect{fill:#efe6d2}
+.sk path.M,.sk path.F{fill:#efe6d2;stroke:#8a7f66;stroke-width:1.5}
+.nv path{fill:none;stroke:#ffd45a;stroke-width:1.6;stroke-linecap:round}.nv .cord{stroke-width:3.4}.nv .thin{stroke-width:.9;opacity:.85}
+.brain ellipse{fill:#f6b8c8;stroke:#c97a92}.brain .cb{fill:#e59ab0}.brain .gyr{fill:none;stroke:#c97a92;stroke-width:1}
+.bl path{fill:none;stroke-linecap:round;stroke-width:2.2}.bl .art{stroke:#ff5a6a}.bl .vein{stroke:#5aa7ff}
+.og .org{stroke:#10141c;stroke-width:.8;cursor:pointer;transition:filter .15s}.og .org:hover,.org.sel{filter:brightness(1.35) drop-shadow(0 0 3px #fff)}
+.nv .brain.org,.og .brain.org{cursor:pointer}.og .brain ellipse{fill:#f6b8c8;stroke:#c97a92}.og .brain .cb{fill:#e59ab0}.og .brain .gyr{fill:none;stroke:#c97a92;stroke-width:1}
+.og .lung{fill:#ffb0b8}.og .heart{fill:#e0344d}.og .liver{fill:#9b4b2c}.og .stom{fill:#e8a2a8}.og .panc{fill:#f1d27a}.og .kid{fill:#a8483a}.og .blad{fill:#9ad0f5}
+.og .large{stroke:#d98a6a;stroke-width:7;stroke-linejoin:round}.og .small{stroke:#f0b59a;stroke-width:3.4;stroke-linejoin:round}
+.og .uter{fill:#e68ab0}.og .ovar{fill:#f6d3e2}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.mini figure{margin:0;text-align:center;font-weight:800;font-size:14px}.mini svg{max-height:340px}
+.mini .stage{padding:4px}
+
+.stage{position:relative}.figpic{display:none;width:100%;height:auto;border-radius:12px;max-height:620px;object-fit:contain}
+.picmode .figpic{display:block}.picmode svg.body{display:none}
+.orgchips{display:none;flex-wrap:wrap;gap:6px;margin:8px 0}.picmode~* .orgchips,.orgchips.on{display:flex}
+.orgchips button{font:inherit;font-size:.85rem;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#141a28;color:inherit;cursor:pointer}
+
+.figwrap{display:none;position:relative;width:fit-content;max-width:100%;margin:0 auto}.picmode .figwrap{display:block}
+.stage .figpic{display:block;width:auto;max-width:100%;max-height:620px;height:auto;margin:0 auto;border-radius:12px}.mini .figpic{width:100%;max-height:none}
+.hs{position:absolute;inset:0;pointer-events:none}.hs button{position:absolute;pointer-events:auto;background:transparent;border:2px dashed rgba(246,207,99,.55);border-radius:12px;padding:0;cursor:pointer;min-width:26px;min-height:26px}
+.hs button:hover,.hs button.sel{border:2px solid #f6cf63;background:rgba(246,207,99,.18);box-shadow:0 0 14px #f6cf6399}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<header>
+<h1>Вселенная человека</h1>
+<p class="latin">HOMO · ОТКУДА МЫ И КАК УСТРОЕНЫ</p>
+<figure class="pic homo-cover"><img src="/nbn-zerkalo/img/chelovek/homo.webp" alt="Studio Factura · HOMO"></figure>
+<p class="lead">Всё о человеке в одном месте: откуда он взялся — с точки зрения науки, религий и смелых гипотез — и как устроено его тело: мужчина и женщина в полный рост, скелет, кровь, нервы и органы по отдельности и вместе.</p>
+</header>
+
+<nav class="tabs" aria-label="Разделы">
+<a href="#otkuda">Откуда мы</a><a href="#evolyuciya">Эволюция</a><a href="#religii">Религии и мифы</a><a href="#gipotezy">Гипотезы</a><a href="#telo">Тело в полный рост</a><a href="#sistemy">Системы по отдельности</a><a href="#organy">Органы</a><a href="#fakty">Цифры</a><a href="#dalshe">Что дальше</a>
+</nav>
+
+<section class="card" id="otkuda">
+<h2>🌍 Откуда взялся человек</h2>
+<p>На этот вопрос люди отвечали по-разному во все времена. Мы показываем <b>все главные ответы</b> и честно подписываем, что это такое:</p>
+<p><span class="tag t-sci">наука</span> — подтверждено множеством независимых данных (находки, ДНК, датировки).<br>
+<span class="tag t-faith">вера и предание</span> — ответ религий и мифов; это вопрос смысла и убеждений, его не проверяют лабораторией, и его надо уважать.<br>
+<span class="tag t-hyp">гипотеза</span> — смелая идея, которую пока нечем подтвердить или научное сообщество её не принимает.</p>
+<figure class="pic"><a href="/nbn-zerkalo/img/chelovek/evolyuciya.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/evolyuciya.webp" alt="От обезьяноподобного предка до человека разумного — иллюстрация Studio Factura" loading="lazy"></a><figcaption>От обезьяноподобного предка до человека разумного — иллюстрация Studio Factura</figcaption></figure>
+</section>
+
+<section class="card" id="evolyuciya">
+<h2>🦴 Научная картина: эволюция человека <span class="tag t-sci">наука</span></h2>
+<p>Люди — это приматы. Наша ветвь отделилась от линии шимпанзе и бонобо примерно <b>6–7 млн лет назад</b>. Человек не «произошёл от обезьяны»: у нас и современных обезьян был <b>общий предок</b>, а дальше ветви пошли своими путями.</p>
+<div class="tw"><table>
+<tr><th>Когда (примерно)</th><th>Кто / что</th><th>Что важно</th></tr>
+<tr><td>6–7 млн лет назад</td><td>Сахелантроп и другие первые гоминины</td><td>Признаки хождения на двух ногах; общий предок с шимпанзе остался ещё раньше.</td></tr>
+<tr><td>4,4 млн</td><td>Ардипитек</td><td>Жил на деревьях и ходил по земле.</td></tr>
+<tr><td>3,2 млн</td><td>Австралопитек «Люси» (Эфиопия, найдена в 1974)</td><td>Уверенно ходила на двух ногах, мозг ещё как у шимпанзе.</td></tr>
+<tr><td>2,8–2,3 млн</td><td>Первые представители рода <i>Homo</i>, «человек умелый»</td><td>Каменные орудия.</td></tr>
+<tr><td>1,9 млн</td><td>Человек прямоходящий (<i>Homo erectus</i>)</td><td>Расселился из Африки в Азию; позже стал использовать огонь.</td></tr>
+<tr><td>~800–400 тыс.</td><td>Огонь, жилища, охота, предки неандертальцев и денисовцев</td><td>Готовая пища помогла расти мозгу.</td></tr>
+<tr><td>~300 тыс.</td><td>Человек разумный (<i>Homo sapiens</i>)</td><td>Древнейшие находки — Джебель-Ирхуд в Марокко.</td></tr>
+<tr><td>~70–50 тыс.</td><td>Большое расселение из Африки</td><td>Встреча с неандертальцами и денисовцами: у людей вне Африки ~1–2 % их ДНК.</td></tr>
+<tr><td>~40 тыс.</td><td>Наскальная живопись, украшения, музыкальные инструменты</td><td>Символическое мышление.</td></tr>
+<tr><td>~12 тыс.</td><td>Земледелие и первые поселения</td><td>Начало цивилизации.</td></tr>
+</table></div>
+<h3>Чем это подтверждается</h3>
+<ul>
+<li><b>Ископаемые находки</b> — сотни скелетов и тысячи фрагментов разных видов и возрастов.</li>
+<li><b>ДНК.</b> С шимпанзе мы похожи примерно на 98–99 % по сравнимым участкам генома.</li>
+<li><b>Слитая хромосома.</b> У обезьян 24 пары хромосом, у людей 23: наша вторая хромосома образовалась слиянием двух обезьяньих, и следы «шва» видны до сих пор.</li>
+<li><b>Общие «вирусные шрамы».</b> Следы древних вирусов в ДНК стоят у людей и у шимпанзе в тех же местах.</li>
+</ul>
+<p class="note">Наука продолжает уточнять детали: новые находки (например, в Африке и Азии) регулярно сдвигают даты. Споры идут о подробностях — не о самом факте эволюции.</p>
+</section>
+
+<section class="card" id="religii">
+<h2>🕯 Религии и мифы: откуда человек в предании <span class="tag t-faith">вера и предание</span></h2>
+<p>Почти у каждого народа есть рассказ о том, как появился первый человек. Это не научные объяснения, а ответы на вопросы «зачем мы здесь» и «кто мы». Вот главные из них — коротко и без оценок.</p>
+<details class="why"><summary>Иудаизм и христианство: Адам и Ева</summary><p>Книга Бытия: Бог создаёт человека «по образу Своему» из праха земного и вдыхает в него жизнь; Ева создана как спутница Адама. Христиане и иудеи читают этот рассказ по-разному — буквально или как притчу о смысле. Католическая церковь принимает эволюцию как научную теорию: в 1996 году папа Иоанн Павел II сказал, что она «больше чем гипотеза», добавив, что душа — дар Бога.</p></details>
+<details class="why"><summary>Ислам: Адам</summary><p>Коран: Аллах создаёт человека из глины и вдыхает в него дух; ангелам велено поклониться Адаму. Среди мусульман есть и те, кто читает рассказ буквально, и те, кто допускает эволюцию тела при особом творении человека как духовного существа.</p></details>
+<details class="why"><summary>Индуизм: Пуруша и Ману</summary><p>Ригведа: из частей тела исполинского Пуруши возникают миры и сословия. В другом предании первый человек — Ману, переживший великий потоп, от него происходит человечество.</p></details>
+<details class="why"><summary>Древний Египет, Шумер и Вавилон</summary><p>В Египте бог Хнум лепит людей на гончарном круге. В шумеро-вавилонских текстах («Энума элиш», «Атрахасис») боги создают людей из глины и крови, чтобы те взяли на себя труд богов.</p></details>
+<details class="why"><summary>Древняя Греция</summary><p>Титан Прометей лепит людей из глины, а Афина вдыхает в них жизнь; Прометей дарит им огонь. По Гесиоду, люди проходят «века»: золотой, серебряный, медный, героев, железный.</p></details>
+<details class="why"><summary>Китай: Нюйва</summary><p>Богиня Нюйва лепит первых людей из жёлтой глины — знатных вручную, остальных — стряхивая глину с верёвки. Она же, по преданию, починила небо.</p></details>
+<details class="why"><summary>Народы Америки: «Пополь-Вух» майя</summary><p>Боги пробуют создать человека из глины и дерева, и только люди из кукурузы получаются настоящими — способными говорить и благодарить богов.</p></details>
+<details class="why"><summary>Скандинавы: Ask и Embla</summary><p>Боги Один, Вили и Ве находят на берегу два дерева — ясень и вяз — и дают им дыхание, разум и тепло. Так появляются первые мужчина и женщина.</p></details>
+<details class="why"><summary>Австралия: время сновидений</summary><p>Аборигены рассказывают, что предки-духи в «Сновидении» создали землю, животных и людей, и этот мир продолжается до сегодняшнего дня.</p></details>
+<details class="why"><summary>Африка: йоруба и другие</summary><p>У йоруба бог Обатала лепит людей из глины, а Олодумаре вдыхает в них жизнь. У разных народов Африки — сотни собственных преданий о первом человеке.</p></details>
+<details class="why"><summary>Буддизм</summary><p>Буддизм не говорит о Творце. В «Агганья-сутте» рассказывается, как существа постепенно «опустились» в мир плотности, а привычки и желания сформировали общество. Главный вопрос здесь не «откуда», а «как освободиться от страдания».</p></details>
+<p class="note">Многие верующие видят в этих рассказах глубокий смысл, не споря с наукой: наука отвечает на вопрос «как», предание — на вопрос «зачем».</p>
+<figure class="pic"><a href="/nbn-zerkalo/img/chelovek/mify.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/mify.webp" alt="Сотворение человека в преданиях народов: из глины, из кукурузы, из дерева, из Времени Сновидений — иллюстрация Studio Factura" loading="lazy"></a><figcaption>Сотворение человека в преданиях народов: из глины, из кукурузы, из дерева, из Времени Сновидений — иллюстрация Studio Factura</figcaption></figure>
+</section>
+
+<section class="card" id="gipotezy">
+<h2>👽 Смелые гипотезы: пришельцы, клонирование, симуляция <span class="tag t-hyp">гипотеза</span></h2>
+<p>Эти идеи популярны в фильмах и книгах. Мы рассказываем о них, но честно говорим: <b>убедительных доказательств нет</b>.</p>
+<figure class="pic"><a href="/nbn-zerkalo/img/chelovek/ufo.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/ufo.webp" alt="Гипотеза о «древних астронавтах»: наши предки смотрят на корабль в небе (художественный образ, не факт)" loading="lazy"></a><figcaption>Гипотеза о «древних астронавтах»: наши предки смотрят на корабль в небе (художественный образ, не факт)</figcaption></figure>
+<details class="why"><summary>Люди созданы пришельцами (древние астронавты)</summary><p>Захария Ситчин в 1970-х предположил, что шумерские боги <i>аннунаки</i> — пришельцы с планеты Нибиру, генетически «улучшившие» обезьяно-людей. Эрих фон Дэникен утверждал, что пирамиды и древние рисунки — следы визитов космонавтов. <b>Почему этому не верит наука:</b> шумерские тексты переведены неверно, никакой планеты Нибиру нет; древние постройки объясняются работой самих людей; ДНК показывает, что мы родственники земных существ, а не инопланетных.</p></details>
+<details class="why"><summary>Клонирование и «инопланетный проект»</summary><p>Секта раэлитов (с 1970-х) утверждает, что людей создали клонированием «Элохим» из космоса, и что человечество само скоро будет клонировать себя. <b>Критика:</b> идея не имеет доказательств; все данные генетики говорят об общем происхождении с другими земными видами; а вопрос «а кто создал самих создателей?» только отодвигает загадку.</p></details>
+<details class="why"><summary>Панспермия: жизнь прилетела из космоса</summary><p>Это ближе к науке: возможно, <b>органические молекулы</b> или даже простейшие микробы попали на Землю с метеоритами. Но это про начало жизни, а не про человека: от микроба до человека — те же 3,5–4 млрд лет земной эволюции.</p></details>
+<details class="why"><summary>«Мы живём в симуляции»</summary><p>Философ Ник Бостром (2003) рассуждал: если цивилизации способны создавать очень реалистичные симуляции, то вероятно, что мы живём в одной из них. Это философский аргумент, а не открытие; проверить его пока нечем.</p></details>
+<details class="why"><summary>Разумный замысел (креационизм нового вида)</summary><p>Сторонники считают, что устройство живого слишком сложно для случайности. В 2005 году американский суд (дело «Китцмиллер против Довера») признал, что «разумный замысел» — не научная теория и не может преподаваться вместо эволюции на уроках биологии. Религиозные люди при этом могут верить в замысел как вопрос веры.</p></details>
+<details class="why"><summary>Водная обезьяна</summary><p>Гипотеза 1960-х: предки людей долго жили у воды. Большинство учёных её не поддерживает: находки показывают сушу, саванну и лес.</p></details>
+<details class="why"><summary>Мультирегиональная и «из Африки»</summary><p>Спор внутри науки: все ли современные люди вышли из Африки (почти единодушная точка зрения, подтверждённая ДНК) или разные группы развивались на разных континентах (ныне в основном отвергнуто, хотя скрещивание с неандертальцами и денисовцами показывает, что всё было сложнее, чем казалось).</p></details>
+<h3>Как отличить гипотезу от мифа и от доказанного?</h3>
+<ul>
+<li>Можно ли её <b>проверить</b>? Что покажет, что она неверна?</li>
+<li>Есть ли <b>независимые доказательства</b> (находки, ДНК, датировки), а не только красивая история?</li>
+<li>Объясняет ли она <b>больше</b> фактов, чем конкурентные идеи?</li>
+<li>Отличайте вопрос «как» (наука) от вопроса «зачем» (смысл, вера, философия).</li>
+</ul>
+</section>
+
+<section class="card" id="telo">
+<h2>🧍 Человек в полный рост: мужчина и женщина</h2>
+<p>Переключайте систему и пол. Нажмите на орган прямо на картинке — расскажем, что он делает. Иллюстрации учебные.</p>
+<div class="lab">
+ <div class="stage picmode" id="stage"><span class="figwrap"><img class="figpic" id="figPic" src="/nbn-zerkalo/img/chelovek/sklo-muzhchina.webp" alt="Человек: органы под прозрачной кожей"><span class="hs" id="hs"></span></span></div>
+ <div>
+  <div class="ctl" id="sexctl"><button data-sex="m" class="on">♂ Мужчина</button><button data-sex="f">♀ Женщина</button></div>
+  <div class="ctl" id="viewctl">
+   <button data-v="body">Только тело</button><button data-v="body skel">Скелет</button><button data-v="body blood">Кровеносная</button><button data-v="body nerv">Нервная</button><button data-v="body organ" class="on">Органы</button><button data-v="body skel blood nerv organ">Всё вместе</button>
+  </div>
+  <div class="ctl" id="layerctl"><span class="note" style="align-self:center">Слои:</span><button data-l="skel">Скелет</button><button data-l="blood">Сосуды</button><button data-l="nerv">Нервы</button><button data-l="organ" class="on">Органы</button></div>
+  <div class="orgchips on" id="orgchips"><button data-k="brain">Мозг</button><button data-k="heart">Сердце</button><button data-k="lungs">Лёгкие</button><button data-k="liver">Печень</button><button data-k="stomach">Желудок</button><button data-k="pancreas">Поджелудочная</button><button data-k="intestine">Кишечник</button><button data-k="kidney">Почки</button><button data-k="bladder">Мочевой пузырь</button><span id="femchips" style="display:none"><button data-k="uterus">Матка</button> <button data-k="ovary">Яичники</button></span></div>
+  <div class="info" id="info"><b>Нажмите на орган</b><p>Сердце, лёгкие, печень, желудок, кишечник, почки, мозг… Подпись и короткий рассказ появятся здесь.</p></div>
+  <p class="note" style="margin-top:10px">У женщины добавляются матка и яичники; остальные органы у обоих полов одинаковы.</p>
+ </div>
+</div>
+
+<h3>Тело в полный рост и «насквозь»</h3>
+<div class="gal "><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/muzhchina.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/muzhchina.webp" alt="Мужчина" loading="lazy"></a><figcaption>Мужчина</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/sklo-muzhchina.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/sklo-muzhchina.webp" alt="Мужчина: органы под прозрачной кожей" loading="lazy"></a><figcaption>Мужчина: органы под прозрачной кожей</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/zhenshchina.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/zhenshchina.webp" alt="Женщина" loading="lazy"></a><figcaption>Женщина</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/sklo-zhenshchina.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/sklo-zhenshchina.webp" alt="Женщина: органы под прозрачной кожей" loading="lazy"></a><figcaption>Женщина: органы под прозрачной кожей</figcaption></figure></div>
+</section>
+
+<section class="card" id="sistemy">
+<h2>🧩 Системы по отдельности</h2>
+<p>Одно и то же тело — разные «слои». Вот они порознь (выбранный выше пол сохраняется).</p>
+<div class="mini" id="mini"></div>
+<h3>Скелет</h3>
+<div class="gal "><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/skelet-m-1.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/skelet-m-1.webp" alt="Мужской скелет" loading="lazy"></a><figcaption>Мужской скелет</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/skelet-m-2.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/skelet-m-2.webp" alt="Мужской скелет, объёмная модель" loading="lazy"></a><figcaption>Мужской скелет, объёмная модель</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/skelet-zh-1.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/skelet-zh-1.webp" alt="Женский скелет" loading="lazy"></a><figcaption>Женский скелет</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/skelet-zh-2.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/skelet-zh-2.webp" alt="Женский скелет, с хрящами (серое)" loading="lazy"></a><figcaption>Женский скелет, с хрящами (серое)</figcaption></figure></div>
+<h3>Кровеносная и нервная системы</h3>
+<div class="gal c3"><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/krov-1.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/krov-1.webp" alt="Кровеносная: сердце, артерии (красные) и вены (синие)" loading="lazy"></a><figcaption>Кровеносная: сердце, артерии (красные) и вены (синие)</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/krov-2.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/krov-2.webp" alt="Кровеносная: сеть капилляров" loading="lazy"></a><figcaption>Кровеносная: сеть капилляров</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/nervy.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/nervy.webp" alt="Нервная: мозг, спинной мозг, нервы" loading="lazy"></a><figcaption>Нервная: мозг, спинной мозг, нервы</figcaption></figure></div>
+<h3>Мозг, сердце, лёгкие</h3>
+<div class="gal c3"><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/mozg.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/mozg.webp" alt="Головной мозг, вид сбоку" loading="lazy"></a><figcaption>Головной мозг, вид сбоку</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/serdce.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/serdce.webp" alt="Сердце" loading="lazy"></a><figcaption>Сердце</figcaption></figure><figure class="pic"><a href="/nbn-zerkalo/img/chelovek/dykhanie.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/dykhanie.webp" alt="Дыхательная система: нос, гортань, трахея, лёгкие" loading="lazy"></a><figcaption>Дыхательная система: нос, гортань, трахея, лёгкие</figcaption></figure></div>
+<h3>Основные органы по отдельности</h3>
+<figure class="pic"><a href="/nbn-zerkalo/img/chelovek/organy-nabor.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/chelovek/organy-nabor.webp" alt="Мозг, сердце, лёгкие, печень, желудок, поджелудочная, почки, селезёнка, кишечник, мочевой пузырь" loading="lazy"></a><figcaption>Мозг, сердце, лёгкие, печень, желудок, поджелудочная, почки, селезёнка, кишечник, мочевой пузырь</figcaption></figure>
+
+</section>
+
+<section class="card" id="organy">
+<h2>🫀 Одиннадцать систем органов</h2>
+<div class="tw"><table>
+<tr><th>Система</th><th>Из чего состоит</th><th>Что делает</th></tr>
+<tr><td><b>Опорно-двигательная</b></td><td>Скелет (206 костей у взрослого), суставы, около 600+ мышц</td><td>Держит форму, защищает органы, двигает тело.</td></tr>
+<tr><td><b>Кровеносная</b></td><td>Сердце, артерии, вены, капилляры, кровь (4–6 л)</td><td>Разносит кислород, питательные вещества и гормоны, уносит отходы.</td></tr>
+<tr><td><b>Дыхательная</b></td><td>Нос, глотка, гортань, трахея, бронхи, лёгкие</td><td>Берёт кислород, выводит углекислый газ.</td></tr>
+<tr><td><b>Нервная</b></td><td>Головной и спинной мозг, нервы</td><td>Управляет телом, мыслит, чувствует, помнит.</td></tr>
+<tr><td><b>Пищеварительная</b></td><td>Рот, пищевод, желудок, кишечник, печень, поджелудочная</td><td>Превращает еду в питательные вещества.</td></tr>
+<tr><td><b>Выделительная</b></td><td>Почки, мочеточники, мочевой пузырь</td><td>Очищает кровь, выводит лишнее.</td></tr>
+<tr><td><b>Эндокринная</b></td><td>Гипофиз, щитовидная, надпочечники, поджелудочная, половые железы</td><td>Гормоны: рост, обмен веществ, настроение, сахар в крови.</td></tr>
+<tr><td><b>Иммунная и лимфатическая</b></td><td>Лимфоузлы, селезёнка, вилочковая железа, костный мозг</td><td>Защита от микробов и чужеродных клеток.</td></tr>
+<tr><td><b>Репродуктивная</b></td><td>Мужская: яички, семявыносящие пути, предстательная железа. Женская: яичники, трубы, матка</td><td>Продолжение рода, половые гормоны.</td></tr>
+<tr><td><b>Покровная</b></td><td>Кожа, волосы, ногти, потовые железы</td><td>Защита, терморегуляция, осязание; самый большой орган.</td></tr>
+<tr><td><b>Органы чувств</b></td><td>Глаза, уши, нос, язык, кожа</td><td>Зрение, слух, обоняние, вкус, осязание, равновесие.</td></tr>
+</table></div>
+</section>
+
+<section class="card" id="fakty">
+<h2>🔢 Человек в цифрах</h2>
+<div class="grid">
+<div class="tile"><span class="big">~37 трлн</span>клеток в теле (оценка 2013 года)</div>
+<div class="tile"><span class="big">206</span>костей у взрослого (у новорождённого около 270–300)</div>
+<div class="tile"><span class="big">~86 млрд</span>нейронов в мозге</div>
+<div class="tile"><span class="big">~2 % / ~20 %</span>доля мозга в массе тела и в расходе энергии</div>
+<div class="tile"><span class="big">~100 000</span>ударов сердца в сутки</div>
+<div class="tile"><span class="big">4–6 л</span>крови в теле взрослого</div>
+<div class="tile"><span class="big">1,5–2 м²</span>площадь кожи</div>
+<div class="tile"><span class="big">~99,9 %</span>одинаковой ДНК у двух любых людей</div>
+<div class="tile"><span class="big">50–60 %</span>массы тела — вода</div>
+</div>
+<p class="note">Цифры — средние оценки; у каждого человека они немного отличаются.</p>
+</section>
+
+<section class="card" id="dalshe">
+<h2>🚧 Что будем делать дальше</h2>
+<ul>
+<li><b>Картинки и 3D:</b> мужчина и женщина в полный рост, скелет, кровеносная и нервная системы, каждый орган отдельно, человек с органами. Появятся вместо серых заглушек на этой странице.</li>
+<li><b>Аватар вселенной «HOMO»</b> — как у других вселенных Studio Factura.</li>
+<li><b>Иллюстрации к происхождению:</b> эволюция от общего предка до человека, сотворение по преданиям народов мира.</li>
+<li><b>3D-модель человека</b> с кликабельными органами (как шахматы и модельки на сайте).</li>
+<li><b>Отдельные страницы:</b> мозг и память, сердце, иммунитет, сон, питание, детство и старение.</li>
+</ul>
+<p>Хотите добавить своё предание или исправить неточность? Напишите на <a href="mailto:partners@studiofactura.com">partners@studiofactura.com</a>.</p>
+<p class="note"><b>Важно.</b> Страница образовательная и не заменяет врача. Если у вас что-то болит или тревожит — обратитесь к специалисту. Религиозные рассказы приведены уважительно как предания разных народов, без оценки веры.</p>
+<h3>Источники</h3>
+<ul class="note">
+<li>Bianconi E. et al., «An estimation of the number of cells in the human body», Annals of Human Biology, 2013.</li>
+<li>Azevedo F. et al., «Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain», J. Comp. Neurol., 2009.</li>
+<li>Hublin J.-J. et al., «New fossils from Jebel Irhoud, Morocco», Nature, 2017.</li>
+<li>Smithsonian National Museum of Natural History — Human Origins (humanorigins.si.edu).</li>
+<li>Иоанн Павел II, Послание Папской академии наук об эволюции, 1996.</li>
+</ul>
+</section>
+<section class="card" id="galereya"><h2>🖼 Галерея (44)</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px"><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-01.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-01.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-02.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-02.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-03.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-03.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-04.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-04.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-05.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-05.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-06.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-06.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-07.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-07.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-08.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-08.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-09.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-09.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-10.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-10.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-11.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-11.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-12.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-12.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-13.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-13.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-14.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-14.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-15.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-15.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-16.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-16.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-17.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-17.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-18.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-18.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-19.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-19.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-20.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-20.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-21.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-21.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-22.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-22.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-23.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-23.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-24.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-24.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-25.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-25.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-26.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-26.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-27.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-27.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-28.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-28.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-29.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-29.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-30.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-30.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-31.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-31.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-32.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-32.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-33.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-33.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-34.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-34.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-35.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-35.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-36.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-36.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-37.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-37.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-38.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-38.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-39.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-39.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-40.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-40.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-41.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-41.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-42.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-42.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-43.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-43.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a><a href="/nbn-zerkalo/img/gal/chelovek/chelovek-44.webp"><img src="/nbn-zerkalo/img/gal/chelovek/chelovek-44.webp" loading="lazy" alt="Человек" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block"></a></div></section><script>(function(){var g=document.getElementById("galereya");if(!g)return;g.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out";var i=document.createElement("img");i.src=a.href;i.style.cssText="max-width:96vw;max-height:96vh";o.appendChild(i);o.onclick=function(){o.remove()};document.body.appendChild(o)})})();</script><section class="card" id="formy-figur"><h2>🧍 Формы фигур: женщины и мужчины</h2><p>Все фигуры разные, и все нормальные. Главное — здоровье, уверенность и комфорт в своём теле. Выбери язык надписей:</p><p><select id="ff-lang" style="font:inherit;padding:8px 12px;border-radius:10px;background:#1b2438;color:inherit;border:1px solid #4a5b80"><option value="ru">Русский</option><option value="en">English</option><option value="uk">Українська</option><option value="be">Беларуская</option><option value="bg">Български</option><option value="sr">Српски</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="pl">Polski</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="da">Dansk</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="fi">Suomi</option><option value="et">Eesti</option><option value="lt">Lietuvių</option><option value="hu">Magyar</option><option value="ro">Română</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="kk">Қазақша</option><option value="uz">Oʻzbekcha</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="id">Indonesia</option><option value="ms">Melayu</option><option value="sw">Kiswahili</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ar">العربية</option><option value="fa">فارسی</option><option value="ur">اردو</option></select></p><div id="ff-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px"><a id="ff-w" href="#"><img alt="Формы женских фигур" style="width:100%;border-radius:14px;display:block"></a><a id="ff-m" href="#"><img alt="Формы мужских фигур" style="width:100%;border-radius:14px;display:block"></a></div></section><script>(function(){var s=document.getElementById("ff-lang");if(!s)return;var l="ru";try{l=localStorage.getItem("sf-site-lang")||(navigator.language||"ru").slice(0,2)}catch(e){}if(!s.querySelector("option[value="+l+"]"))l="ru";s.value=l;function set(){["w","m"].forEach(function(k){var a=document.getElementById("ff-"+k),i=a.firstChild,u="/nbn-zerkalo/img/figury/"+k+"-"+s.value+".webp";i.onerror=function(){i.onerror=null;i.src="/nbn-zerkalo/img/figury/"+k+"-ru.webp"};i.src=u;a.href=u})}s.onchange=set;set();var g=document.getElementById("ff-grid");g.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out";var i=document.createElement("img");i.src=a.href;i.style.cssText="max-width:96vw;max-height:96vh";o.appendChild(i);o.onclick=function(){o.remove()};document.body.appendChild(o)})})();</script></main>
+<script>
+(()=>{
+const INFO={
+brain:["Головной мозг","Центр управления: мышление, речь, память, эмоции, движения. Весит около 1,3–1,4 кг, содержит порядка 86 млрд нейронов. Потребляет примерно пятую часть энергии тела."],
+heart:["Сердце","Мышечный насос размером примерно с кулак. Бьётся около 100 000 раз в сутки и гонит кровь по всему телу."],
+lungs:["Лёгкие","Через них проходит воздух; в мельчайших пузырьках (альвеолах — сотни миллионов) кислород переходит в кровь, а углекислый газ выходит наружу."],
+liver:["Печень","Самая крупная железа: около 1,5 кг. Обезвреживает вредные вещества, вырабатывает желчь, хранит запасы энергии, делает многие белки крови."],
+stomach:["Желудок","Мешок-смеситель: вмещает около 1–1,5 л. Желудочный сок и движения стенок превращают пищу в кашицу."],
+pancreas:["Поджелудочная железа","Делает пищеварительные соки и гормоны инсулин и глюкагон, которые держат сахар в крови в норме."],
+intestine:["Кишечник","Тонкая кишка (несколько метров) всасывает питательные вещества, толстая (около 1,5 м) — воду. В кишечнике живут триллионы полезных бактерий."],
+kidney:["Почки","Фильтруют кровь: за сутки пропускают через себя около 150–180 л жидкости и выводят лишнее с мочой, следят за водой и солями."],
+bladder:["Мочевой пузырь","Накапливает мочу; вмещает в среднем около 400–600 мл."],
+uterus:["Матка","Мышечный орган, где развивается плод во время беременности. Размером с грушу, при беременности растёт во много раз."],
+ovary:["Яичники","Парные железы: в них созревают яйцеклетки и вырабатываются женские гормоны — эстроген и прогестерон."]};
+const svg={_a:{'data-sex':'m','data-show':'body organ'},getAttribute(k){return this._a[k]},setAttribute(k,v){this._a[k]=v},removeAttribute(){}},info=document.getElementById('info');
+let sel=null;
+function showInfo(k){const d=INFO[k];if(!d)return;info.innerHTML='<b>'+d[0]+'</b><p>'+d[1]+'</p>'}
+let setView=function(v){svg.setAttribute('data-show',v);
+ document.querySelectorAll('#viewctl button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ document.querySelectorAll('#layerctl button').forEach(b=>b.classList.toggle('on',v.split(' ').includes(b.dataset.l)))}
+document.getElementById('viewctl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
+document.getElementById('layerctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const s=new Set(svg.getAttribute('data-show').split(' '));s.add('body');s.has(b.dataset.l)?s.delete(b.dataset.l):s.add(b.dataset.l);setView([...s].join(' '))});
+const mini=document.getElementById('mini');
+function buildMini(){mini.innerHTML='';const sx=svg.getAttribute('data-sex')||'m';[['Скелет','skel'],['Кровеносная','blood'],['Нервная','nerv'],['Органы','organ']].forEach(([n,k])=>{
+ const f=document.createElement('figure'),st=document.createElement('div');st.className='stage';const im=document.createElement('img');im.className='figpic';im.style.display='block';im.loading='lazy';im.dataset.k=k;im.alt=n;im.src='/nbn-zerkalo/img/chelovek/'+PICS[sx][k]+'.webp';
+ st.appendChild(im);f.appendChild(st);f.appendChild(document.createTextNode(n));mini.appendChild(f)})}
+document.getElementById('sexctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#sexctl button').forEach(x=>x.classList.toggle('on',x===b));svg.setAttribute('data-sex',b.dataset.sex);
+ mini.querySelectorAll('img').forEach(im=>{im.src='/nbn-zerkalo/img/chelovek/'+PICS[b.dataset.sex][im.dataset.k]+'.webp'})});
+
+const fem=document.getElementById('femchips'),stage=document.getElementById('stage'),figPic=document.getElementById('figPic'),chips=document.getElementById('orgchips');
+const PICS={m:{body:'muzhchina',skel:'skelet-m-1',blood:'krov-1',nerv:'nervy',organ:'sklo-muzhchina'},f:{body:'zhenshchina',skel:'skelet-zh-1',blood:'krov-1',nerv:'nervy',organ:'sklo-zhenshchina'}};
+function updPic(){const sx=svg.getAttribute('data-sex')||'m',v=(svg.getAttribute('data-show')||'').split(' ');
+ const k=v.includes('organ')?'organ':v.includes('skel')?'skel':v.includes('blood')?'blood':v.includes('nerv')?'nerv':'body';
+ figPic.src='/nbn-zerkalo/img/chelovek/'+PICS[sx][k]+'.webp';buildHs(sx,k);fem.style.display=sx==='f'?'inline':'none';chips.classList.toggle('on',stage.classList.contains('picmode'))}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){showInfo(b.dataset.k);selHs(b.dataset.k)}});
+
+const HS={m:{brain:[[43.8,4.6,12.7,7]],lungs:[[39,21.5,10,11],[52,21.5,10,11.5]],heart:[[48,26.5,8.5,6]],liver:[[39.2,32.7,11.5,6.5]],stomach:[[47,33.8,11.5,7]],pancreas:[[47.3,38.9,7,2.3]],intestine:[[39.8,40.8,20.7,10]],bladder:[[46.7,49.2,7,5.4]]},
+f:{brain:[[43.8,3.5,12.7,7.3]],lungs:[[39,20.4,10,11],[52,20.4,9,11]],heart:[[48.2,24.6,8.3,5.4]],liver:[[40.4,30.4,10.4,5.8]],stomach:[[48.4,31.5,11.5,5.4]],pancreas:[[46.7,36.3,7.5,1.8]],intestine:[[41,38.2,18.5,7.3]],uterus:[[47.3,45.8,5.2,5.8]],ovary:[[43.2,45.8,4,2.6],[53.6,45.8,4,2.6]]}};
+const hs=document.getElementById('hs');
+function buildHs(sx,k){hs.innerHTML='';if(k!=='organ')return;const d=HS[sx];
+ for(const key in d)d[key].forEach(r=>{const b=document.createElement('button');b.type='button';b.dataset.k=key;b.setAttribute('aria-label',INFO[key][0]);
+  b.style.cssText='left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'%;height:'+r[3]+'%';hs.appendChild(b)})}
+function selHs(k){hs.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.k===k))}
+hs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showInfo(b.dataset.k);selHs(b.dataset.k);info.scrollIntoView({block:'nearest',behavior:'smooth'})});
+const _sv=setView;setView=function(v){_sv(v);updPic()};
+document.getElementById('sexctl').addEventListener('click',()=>setTimeout(updPic,0));
+buildMini();setView('body organ');
+})();
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

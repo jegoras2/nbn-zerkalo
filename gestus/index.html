@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestus Universum — переводчик жестов · Studio Factura</title>
+<meta name="description" content="Разговор слышащего человека и глухого: программа читает жесты и пальцевую азбуку с камеры и переводит их в текст и голос, а речь собеседника показывает крупными буквами. Разные жестовые языки и языки перевода.">
+<link rel="icon" href="/nbn-zerkalo/gestus/icon-180.png"><link rel="apple-touch-icon" href="/nbn-zerkalo/gestus/icon-180.png"><meta property="og:image" content="https://studiofactura.com/gestus/logo.webp">
+<script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
+<style>
+:root{--bg:#0e1424;--panel:#161e33;--line:#2a3554;--ink:#ecebe6;--mut:#9aa3bd;--gold:#e0b45c;--ok:#6fcf8c;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:50px}
+header{padding:16px max(16px,env(safe-area-inset-left,0px)) 6px;max-width:1200px;margin:0 auto}
+.lg{display:block;width:96px;height:96px;border-radius:22px;margin:0 0 10px;box-shadow:0 0 0 1px var(--line)}
+h1{margin:0;font-size:22px;letter-spacing:.4px}h1 b{color:var(--gold)}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px;max-width:780px}
+main{max-width:1200px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+h2{margin:0 0 8px;font-size:15px;color:var(--gold)}
+label{display:block;color:var(--mut);font-size:12.5px;margin:9px 0 3px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input[type=text],select,textarea{width:100%;background:#0f1730;border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+textarea{resize:vertical;min-height:70px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btn{border:1px solid var(--line);background:#1d2848;border-radius:12px;padding:11px 14px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--gold)}.btn.gold{background:var(--gold);color:#1b1405;border-color:var(--gold)}.btn[disabled]{opacity:.5;cursor:default}.btn.on{border-color:var(--gold);color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+video{width:100%;max-height:52vh;background:#000;border-radius:10px;display:block;transform:scaleX(-1)}
+.big{font-size:clamp(26px,5vw,44px);line-height:1.2;font-weight:700;min-height:60px;overflow-wrap:anywhere}
+.out{background:#0f1730;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;min-height:90px}
+.out .cf{font-size:12.5px;color:var(--mut);margin-top:6px}
+.note{color:var(--mut);font-size:13px;margin:6px 0}
+.warn{background:#2a1e1e;border:1px solid #5a3535;color:#ffc9c4;border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+.alert{background:#3a1717;border:2px solid #ff6b6b;border-radius:10px;padding:8px 12px;font-weight:700;margin:8px 0}
+.log{max-height:300px;overflow:auto;margin-top:8px}
+.msg{border-radius:10px;padding:7px 11px;margin:6px 0;max-width:92%;font-size:15px;overflow-wrap:anywhere}
+.msg.s{background:#1d2b52;margin-right:auto}.msg.h{background:#2b2a1a;margin-left:auto;border:1px solid #4a4425}
+.msg small{display:block;color:var(--mut);font-size:11.5px}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d4d;margin-right:6px;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
+.syms{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sy{background:#0f1730;border:2px solid var(--line);border-radius:14px;min-width:84px;max-width:150px;padding:8px 6px;text-align:center}.sy i{display:block;font-style:normal;font-size:calc(46px * var(--z,1));line-height:1.15}.sy span{display:block;font-size:calc(15px * var(--z,1));font-weight:700;margin-top:2px;overflow-wrap:anywhere}.sy.u i{font-size:calc(26px * var(--z,1));color:var(--gold)}.sy.u{border-style:dashed}
+.full{grid-column:1/-1}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img class="lg" src="/nbn-zerkalo/gestus/icon-512.png" alt="Gestus" width="96" height="96">
+ <h1><b>GESTUS</b> UNIVERSUM</h1>
+ <p>Переводчик общения между слышащим и глухим человеком: читает жесты и пальцевую азбуку с камеры, переводит в текст и голос, а речь собеседника показывает крупными буквами. Всё работает в браузере телефона или компьютера.</p>
+</header>
+<main>
+ <div class="box">
+  <h2>1 · Глухой человек показывает</h2>
+  <div class="row2">
+   <div><label for="sl">Жестовый язык</label><select id="sl">
+    <option>русский жестовый язык (РЖЯ)</option><option>украинский жестовый язык (УЖЯ)</option><option>американский (ASL)</option><option>британский (BSL)</option><option>французский (LSF)</option><option>китайский жестовый язык (CSL)</option><option>немецкий (DGS)</option><option>польский (PJM)</option><option>литовский жестовый язык</option><option>международные жесты</option><option>бытовые жесты и мимика</option></select></div>
+   <div><label for="md">Что показывает</label><select id="md"><option value="жесты">Жесты: слова и фразы</option><option value="дактиль">Пальцевая азбука (по буквам)</option></select></div>
+  </div>
+  <label for="ol">Перевести на язык</label>
+  <select id="ol"><option value="ru-RU|русский">русский</option><option value="uk-UA|украинский">украинский</option><option value="en-US|английский">английский</option><option value="lt-LT|литовский">литовский</option><option value="pl-PL|польский">польский</option><option value="de-DE|немецкий">немецкий</option><option value="fr-FR|французский">французский</option><option value="zh-CN|китайский">китайский</option></select>
+  <div style="margin-top:10px;position:relative"><video id="vid" playsinline muted></video><canvas id="ov" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:scaleX(-1);border-radius:10px"></canvas></div>
+  <div class="btns"><button class="btn" id="flip" hidden>🔄 Основная камера</button><button class="btn" id="cam">📷 Включить камеру</button><button class="btn gold" id="go" disabled>Перевести жест</button><button class="btn" id="auto" disabled>Следить постоянно</button></div>
+  <p class="note" id="st">Включите камеру: программа сама найдёт руки и нарисует на них точки. Покажите жест на 3–4 секунды: руки и лицо в кадре, свет спереди, фон простой. Нажмите «Перевести жест».</p>
+  <div class="out"><div class="big" id="tx"></div><div class="cf" id="cf"></div></div>
+  <div id="al"></div>
+  <div class="btns"><button class="btn" id="sp" disabled>🔊 Озвучить</button><label style="margin:0;display:flex;align-items:center;gap:6px"><input type="checkbox" id="vo" checked> озвучивать сразу</label></div>
+ </div>
+ <div class="box">
+  <h2>2 · Слышащий человек отвечает</h2>
+  <div class="row2">
+   <div><label for="hl">Язык речи</label><select id="hl"><option value="ru-RU">русский</option><option value="uk-UA">украинский</option><option value="en-US">английский</option><option value="lt-LT">литовский</option><option value="pl-PL">польский</option><option value="de-DE">немецкий</option><option value="fr-FR">французский</option><option value="zh-CN">китайский</option></select></div>
+   <div><label>Размер букв</label><select id="fs"><option value="1">обычный</option><option value="1.4" selected>крупный</option><option value="1.9">очень крупный</option></select></div>
+  </div>
+  <div class="btns"><button class="btn gold" id="mic">🎙 Слушать речь</button></div>
+  <div class="out"><div class="big" id="hr"></div></div>
+  <label for="wt">Или напишите, что хотите сказать</label>
+  <textarea id="wt" placeholder="напишите здесь, текст покажется крупно и его можно озвучить"></textarea>
+  <div class="btns"><button class="btn" id="wb">Показать крупно</button><button class="btn" id="ws">🔊 Озвучить</button></div>
+  <p class="note" id="hs"></p>
+  <h2 style="margin-top:14px">Ответ символами для глухого</h2>
+  <div class="syms" id="sy"><p class="note">Всё, что скажет собеседник или что вы напишете, здесь покажется картинками и простыми словами.</p></div>
+  <p class="note" id="sm" style="font-size:15px"></p>
+  <div class="btns"><button class="btn" id="sb">✨ Упростить и улучшить (Шурик)</button></div>
+ </div>
+ <div class="box full">
+  <h2>Разговор</h2>
+  <div class="log" id="log"><p class="note">Здесь будет вся беседа: что показал глухой человек и что ответил собеседник.</p></div>
+  <div class="box" style="margin-top:12px"><h2 style="margin-top:0">📱 Приложение Gestus для Android</h2>
+   <p class="note" style="margin:6px 0 10px">Отдельное приложение: камера, микрофон и голос телефона работают быстрее, чем в браузере. Не требует Жорика.</p>
+   <div class="btns"><a class="btn gold" href="/nbn-zerkalo/gestus/Gestus.apk" id="apk" download>⬇️ Скачать Gestus.apk</a></div>
+   <p class="note" id="iosn" hidden>На iPhone откройте эту страницу в Safari: «Поделиться» → «На экран „Домой“». Тогда она запускается как приложение.</p></div>
+  <div class="warn">Это помощник, а не профессиональный сурдопереводчик. Программа смотрит отдельные кадры, поэтому надёжнее всего читает пальцевую азбуку и простые частые жесты, а сложные фразы, мимику и скорость пока передаёт неточно. Всегда проверяйте важное: переспросите, покажите ещё раз, а в серьёзных делах (врач, суд, документы) приглашайте живого переводчика. В опасности звоните 112.</div>
+ </div>
+</main>
+<canvas id="cv" hidden></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.addEventListener('DOMContentLoaded',()=>{$('iosn').hidden=false;$('apk').style.display='none'})}
+let stream=null,busy=false,autoT=null,lastText='';
+const vid=$('vid'),cv=$('cv');
+function say(t,bad){const e=$('st');e.textContent=t;e.style.color=bad?'var(--bad)':'var(--mut)'}
+function logAdd(k,text,sub){
+ const L=$('log');if(!L.querySelector('.msg'))L.innerHTML='';
+ L.insertAdjacentHTML('beforeend',`<div class="msg ${k}"><small>${k==='s'?'Жесты':'Речь'}${sub?' · '+esc(sub):''}</small>${esc(text)}</div>`);L.scrollTop=L.scrollHeight;
+}
+function speak(text,lang){
+ try{if(!window.speechSynthesis||!text)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;speechSynthesis.speak(u)}catch(e){}
+}
+let facing='user';
+function mirror(){const m=facing==='user'?'scaleX(-1)':'none';vid.style.transform=m;const o=$('ov');if(o)o.style.transform=m}
+function stopCam(){stopTracking();if(stream){stream.getTracks().forEach(t=>t.stop())}stream=null;vid.srcObject=null}
+async function openCam(){
+ const base={width:{ideal:1280}};
+ try{return await navigator.mediaDevices.getUserMedia({video:{...base,facingMode:{exact:facing}},audio:false})}
+ catch(e1){
+  try{return await navigator.mediaDevices.getUserMedia({video:{...base,facingMode:{ideal:facing}},audio:false})}
+  catch(e2){
+   const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+   if(ds.length>1){const d=facing==='environment'?ds[ds.length-1]:ds[0];return await navigator.mediaDevices.getUserMedia({video:{...base,deviceId:{exact:d.deviceId}},audio:false})}
+   throw e2}}
+}
+async function startCam(){
+ stopCam();
+ try{stream=await openCam();mirror();vid.srcObject=stream;await vid.play();
+  $('cam').textContent='Выключить камеру';$('flip').hidden=false;$('go').disabled=$('auto').disabled=false;
+  $('flip').textContent=facing==='user'?'🔄 Основная камера':'🔄 Фронтальная камера';
+  say('Камера включена ('+(facing==='user'?'фронтальная':'основная')+'). Покажите жест и нажмите «Перевести жест».');startTracking()}
+ catch(e){say('Нет доступа к камере. Разрешите её в браузере и попробуйте снова.',1)}
+}
+$('cam').onclick=async()=>{
+ if(stream){stopCam();$('cam').textContent='📷 Включить камеру';$('flip').hidden=true;$('go').disabled=$('auto').disabled=true;stopAuto();return}
+ startCam();
+};
+$('flip').onclick=()=>{const was=stopAutoSafe();facing=facing==='user'?'environment':'user';startCam()};
+function stopAutoSafe(){try{stopAuto()}catch(e){}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function grab(){
+ const k=Math.min(1,704/Math.max(vid.videoWidth,1));cv.width=Math.round(vid.videoWidth*k);cv.height=Math.round(vid.videoHeight*k);
+ cv.getContext('2d').drawImage(vid,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.66).split(',')[1];
+}
+async function translate(pre){
+ if(busy||!stream||!vid.videoWidth)return;busy=true;$('go').disabled=true;
+ const [olang,oname]=$('ol').value.split('|'),sl=$('sl').value,md=$('md').value;
+ try{
+  let frames=[],extra='';
+  if(pre&&pre.frames){frames=pre.frames;extra=pre.extra||''}
+  else{say('Смотрю на жест… держите руки в кадре.');for(let i=0;i<5;i++){frames.push(grab());if(i<4)await sleep(700)}}
+  say('Перевожу…');
+  const msg=`Жестовый язык: ${sl}. Режим: ${md}. Перевести на: ${oname}. Кадров: ${frames.length}`+(pre&&pre.frames?'':', между ними 0,7 секунды')+'.'+(extra?'\n'+extra:'');
+  const r=await fetch('/api/shurik',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:'sign',page:'/nbn-zerkalo/gestus/',messages:[{role:'user',content:msg}],images:frames})});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok){say(d.text||'Не получилось. Попробуйте ещё раз чуть позже.',1);busy=false;$('go').disabled=false;return}
+  let a=null;try{const t=(d.text||'').trim(),m=t.match(/\{[\s\S]*\}/);a=JSON.parse(m?m[0]:t)}catch(e){}
+  if(!a){say('Не удалось разобрать ответ. Попробуйте ещё раз, чуть медленнее.',1);busy=false;$('go').disabled=false;return}
+  const text=String(a.text||'').trim(),letters=String(a.letters||'').trim(),cf=Math.max(0,Math.min(100,+a.confidence||0));
+  const shown=md==='дактиль'&&letters?(text?text+' ('+letters+')':letters):text;
+  $('tx').textContent=shown||'Не разобрал';
+  $('cf').innerHTML=(shown?'Уверенность '+cf+'%':'')+(a.alternatives&&a.alternatives.length?' · возможно также: '+a.alternatives.map(esc).join(', '):'')+(a.note?'<br>'+esc(a.note):'');
+  $('al').innerHTML=a.urgent?'<div class="alert">Похоже, нужна помощь. Позовите людей рядом или звоните 112.</div>':'';
+  lastText=shown;$('sp').disabled=!shown;
+  if(shown&&cf>=30){logAdd('s',shown,sl.split(' (')[0]+' · '+cf+'%');if($('vo').checked)speak(shown,olang)}
+  say(shown?'Готово. Если неверно, покажите жест ещё раз, медленнее и ближе.':'Не получилось разобрать. Покажите ещё раз, медленнее.');
+ }catch(e){say('Что-то пошло не так. Попробуйте ещё раз.',1)}
+ busy=false;$('go').disabled=!stream;
+}
+$('go').onclick=()=>{if(trackOn){forceUntil=performance.now()+4000;say('Показывайте жест, смотрю 4 секунды…')}else translate()};
+function stopAuto(){if(autoT){clearInterval(autoT);autoT=null}smart=false;if(seg&&!busy)seg=null;$('auto').classList.remove('on');$('auto').textContent='Следить постоянно'}
+$('auto').onclick=async()=>{
+ if($('auto').classList.contains('on')){stopAuto();return}
+ $('auto').classList.add('on');$('auto').innerHTML='<span class="live"></span>Следит · остановить';
+ if(trackOn){smart=true;say('Следит за руками: покажите жест, он переведётся сам, когда вы опустите руки.');return}
+ translate();autoT=setInterval(translate,12000);
+};
+
+/* ---------- распознавание рук (MediaPipe) ---------- */
+const MPV='0.10.14',MPB='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV;
+const MPMODEL='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+const CONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const ov=$('ov'),octx=ov.getContext('2d');
+let HL=null,HLtried=false,trackOn=false,smart=false,raf=0,lastVT=-1,seg=null,lastSeen=0,forceUntil=0,hist=[],latch=false,poseSig='';
+const FN=['указательный','средний','безымянный','мизинец'],TIP=[8,12,16,20],PIP=[6,10,14,18];
+const d2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+async function loadHands(){
+ if(HL||HLtried)return HL;HLtried=true;
+ try{
+  say('Загружаю распознавание рук (один раз, пара секунд)…');
+  const m=await import(MPB+'/vision_bundle.mjs');
+  const fs=await m.FilesetResolver.forVisionTasks(MPB+'/wasm');
+  const mk=d=>m.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MPMODEL,delegate:d},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.5,minTrackingConfidence:.5});
+  try{HL=await mk('GPU')}catch(e){HL=await mk('CPU')}
+ }catch(e){HL=null}
+ return HL;
+}
+function describeHand(h){
+ const lm=h.lm,sz=d2(lm[0],lm[9])||1;
+ const ext=[],bent=[];
+ FN.forEach((n,i)=>{(d2(lm[TIP[i]],lm[0])>d2(lm[PIP[i]],lm[0])*1.08?ext:bent).push(n)});
+ const th=d2(lm[4],lm[17])>d2(lm[3],lm[17])*1.05&&d2(lm[4],lm[5])>sz*.45;
+ const vx=lm[9].x-lm[0].x,vy=lm[9].y-lm[0].y,dir=Math.abs(vy)>Math.abs(vx)?(vy<0?'вверх':'вниз'):'в сторону';
+ const touch=[];FN.forEach((n,i)=>{if(d2(lm[4],lm[TIP[i]])<sz*.42)touch.push(n)});
+ const spread=d2(lm[8],lm[20])>sz*1.15?'пальцы растопырены':(d2(lm[8],lm[20])<sz*.55?'пальцы сомкнуты':'');
+ const y=lm[0].y,pos=y<.4?'в верхней части кадра (у лица)':(y<.68?'в средней части кадра (у груди)':'в нижней части кадра (у пояса)');
+ return h.side+' рука: выпрямлены '+(ext.join(', ')||'ни один палец')+'; согнуты '+(bent.join(', ')||'нет')+'; большой '+(th?'отведён':'прижат')+'; пальцы направлены '+dir+(touch.length?'; большой касается: '+touch.join(', '):'')+(spread?'; '+spread:'')+'; '+pos;
+}
+function sigOf(hands){return hands.map(h=>{const lm=h.lm;return h.side[0]+FN.map((n,i)=>d2(lm[TIP[i]],lm[0])>d2(lm[PIP[i]],lm[0])*1.08?1:0).join('')+(d2(lm[4],lm[17])>d2(lm[3],lm[17])*1.05?1:0)}).join('|')}
+function motionOf(samples){
+ const out=[];
+ ['правая','левая'].forEach(side=>{
+  const pts=samples.map(s=>{const h=s.hands.find(x=>x.side===side);return h?{x:h.lm[0].x,y:h.lm[0].y,sz:d2(h.lm[0],h.lm[9])||.1,t:s.t}:null}).filter(Boolean);
+  if(pts.length<4)return;
+  const sz=pts.reduce((a,p)=>a+p.sz,0)/pts.length;
+  let path=0,rx=0,ry=0,px=0,py=0;
+  for(let i=1;i<pts.length;i++){const dx=pts[i].x-pts[i-1].x,dy=pts[i].y-pts[i-1].y;path+=Math.hypot(dx,dy);
+   if(Math.abs(dx)>sz*.04){const s=Math.sign(dx);if(px&&s!==px)rx++;px=s}
+   if(Math.abs(dy)>sz*.04){const s=Math.sign(dy);if(py&&s!==py)ry++;py=s}}
+  const nx=pts[pts.length-1].x-pts[0].x,ny=pts[pts.length-1].y-pts[0].y,net=Math.hypot(nx,ny);
+  let t=[];
+  if(path<sz*.6)t.push('почти неподвижна');
+  else{
+   if(net>sz*.8)t.push('смещается '+(Math.abs(ny)>Math.abs(nx)?(ny<0?'вверх':'вниз'):(nx>0?'вправо в кадре':'влево в кадре')));
+   if(rx>=2&&ry>=2)t.push('круговое или волнообразное движение');
+   else if(rx>=2)t.push('повторяющееся движение из стороны в сторону');
+   else if(ry>=2)t.push('повторяющееся движение вверх-вниз (как кивок или постукивание)');
+   if(!t.length)t.push('небольшое движение');
+  }
+  out.push(side+' рука: '+t.join(', ')+' (путь '+(path/sz).toFixed(1)+' размеров ладони)');
+ });
+ return out;
+}
+function pickFrames(snaps,n){
+ if(snaps.length<=n)return snaps;const r=[];for(let i=0;i<n;i++)r.push(snaps[Math.round(i*(snaps.length-1)/(n-1))]);return r;
+}
+function drawHands(hands){
+ const w=vid.videoWidth,h=vid.videoHeight;if(!w)return;if(ov.width!==w||ov.height!==h){ov.width=w;ov.height=h}
+ octx.clearRect(0,0,w,h);
+ hands.forEach(hd=>{
+  octx.lineWidth=Math.max(2,w/320);octx.strokeStyle='#ffd45a';
+  CONN.forEach(([a,b])=>{octx.beginPath();octx.moveTo(hd.lm[a].x*w,hd.lm[a].y*h);octx.lineTo(hd.lm[b].x*w,hd.lm[b].y*h);octx.stroke()});
+  octx.fillStyle='#fff';hd.lm.forEach(p=>{octx.beginPath();octx.arc(p.x*w,p.y*h,Math.max(2.5,w/260),0,7);octx.fill()});
+ });
+}
+function endSeg(reason){
+ if(!seg)return;const s=seg;seg=null;
+ const dur=(s.last-s.t0)/1000;
+ if(dur<.8&&!s.poses.length){say('Показ слишком короткий. Покажите жест чуть дольше.');return}
+ const md=$('md').value;let frames,extra;
+ if(md==='дактиль'&&s.poses.length){
+  frames=s.poses.map(p=>p.img);
+  extra='Режим дактиля. Каждый кадр — отдельная буква по порядку (одна поза руки — одна буква). Данные точек рук по кадрам:\n'+s.poses.map((p,i)=>(i+1)+') '+p.desc).join('\n');
+ }else{
+  const sn=pickFrames(s.snaps,5);frames=sn.map(x=>x.img);
+  const key=pickFrames(s.samples.filter(x=>x.hands.length),Math.min(4,s.samples.length)).map((x,i)=>'момент '+(i+1)+': '+x.hands.map(describeHand).join(' | '));
+  extra='Данные точек рук (MediaPipe), длительность '+dur.toFixed(1)+' с.\nФорма рук:\n'+key.join('\n')+'\nДвижение:\n'+(motionOf(s.samples).join('\n')||'нет данных');
+ }
+ translate({frames,extra});
+}
+function trackLoop(){
+ raf=requestAnimationFrame(trackLoop);
+ if(!HL||!vid.videoWidth||vid.currentTime===lastVT)return;lastVT=vid.currentTime;
+ let res;try{res=HL.detectForVideo(vid,performance.now())}catch(e){return}
+ const now=performance.now();
+ const hands=(res.landmarks||[]).map((lm,i)=>{const lb=(res.handednesses&&res.handednesses[i]&&res.handednesses[i][0]&&res.handednesses[i][0].categoryName)||'Right';return{lm,side:lb==='Left'?'правая':'левая'}});
+ drawHands(hands);
+ const active=smart||now<forceUntil;
+ if(!active){if(seg&&!busy)endSeg('window');return}
+ if(busy)return;
+ if(hands.length){
+  lastSeen=now;
+  if(!seg){seg={t0:now,last:now,samples:[],snaps:[],poses:[],lastSnap:0,sig:''};say('Вижу руки. Показывайте жест…')}
+  seg.last=now;seg.samples.push({t:now,hands});
+  if(now-seg.lastSnap>380){seg.lastSnap=now;seg.snaps.push({t:now,img:grab()});if(seg.snaps.length>14)seg.snaps.splice(1,1)}
+  if($('md').value==='дактиль'){
+   const w=seg.samples.filter(s=>now-s.t<800&&s.hands.length);
+   if(w.length>6&&now-w[0].t>650){
+    const a=w[0].hands[0],b=w[w.length-1].hands[0];const sz=d2(b.lm[0],b.lm[9])||.1;
+    const moved=d2(a.lm[0],b.lm[0])>sz*.5,sig=sigOf(w[w.length-1].hands);
+    if(!moved&&(!latch||sig!==poseSig)){latch=true;poseSig=sig;seg.poses.push({img:grab(),desc:w[w.length-1].hands.map(describeHand).join(' | ')});say('Поза '+seg.poses.length+' запомнена. Показывайте следующую букву или опустите руки.');if(seg.poses.length>=6)endSeg('full')}
+    else if(moved)latch=false;
+   }
+  }
+  if(now-seg.t0>6000)endSeg('long');
+ }else if(seg&&now-lastSeen>900){latch=false;endSeg('lost')}
+ else if(!seg){/* ждём руки */}
+}
+async function startTracking(){
+ const h=await loadHands();
+ if(!h){say('Распознавание рук не загрузилось (нужен интернет). Работаю по кадрам, как раньше.',1);return false}
+ trackOn=true;if(!raf)trackLoop();say('Распознавание рук включено: на экране видны точки на ладонях.');return true;
+}
+function stopTracking(){trackOn=false;cancelAnimationFrame(raf);raf=0;seg=null;smart=false;octx.clearRect(0,0,ov.width,ov.height)}
+
+$('sp').onclick=()=>speak(lastText,$('ol').value.split('|')[0]);
+
+/* речь собеседника */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function fsz(){$('hr').style.fontSize='calc(clamp(26px,5vw,44px) * '+$('fs').value+' / 1.4)'}
+$('fs').onchange=fsz;fsz();
+$('mic').onclick=()=>{
+ if(!SR){$('hs').textContent='Этот браузер не умеет слушать речь. Откройте страницу в Chrome или Safari, либо пишите текст ниже.';return}
+ if(rec){rec.stop();return}
+ rec=new SR();rec.lang=$('hl').value;rec.continuous=true;rec.interimResults=true;
+ let fin='';
+ rec.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal){fin+=t+' ';logAdd('h',t.trim(),$('hl').selectedOptions[0].textContent);showSymbols(t.trim())}else tmp+=t}
+  $('hr').textContent=(fin+tmp).split(' ').slice(-30).join(' ')};
+ rec.onerror=e=>{$('hs').textContent=e.error==='not-allowed'?'Нет доступа к микрофону. Разрешите его в браузере.':'Не получилось слушать: '+e.error};
+ rec.onend=()=>{if(rec&&rec._on){try{rec.start();return}catch(x){}}$('mic').textContent='🎙 Слушать речь';$('mic').classList.remove('on');rec=null};
+ rec._on=true;
+ try{rec.start();$('mic').innerHTML='<span class="live"></span>Слушаю · остановить';$('mic').classList.add('on');$('hs').textContent='Говорите. Слова появляются крупными буквами.';
+  const stopped=rec.stop.bind(rec);rec.stop=()=>{rec._on=false;stopped()}}catch(e){rec=null}
+};
+$('wb').onclick=()=>{const t=$('wt').value.trim();if(!t)return;$('hr').textContent=t;logAdd('h',t,'написано');showSymbols(t)};
+$('ws').onclick=()=>{const t=$('wt').value.trim();if(t){speak(t,$('hl').value);showSymbols(t)}};
+
+/* ---------- символы для глухого ---------- */
+const DICT=[
+['👋',['привет','здравств','здрав','добрый','добрий','вітаю','hello','hi','hey','labas','sveik'],'привет'],
+['🙏',['спасиб','пожалуйст','благодар','дякую','будь ласка','thank','please','ačiū','prašau'],'спасибо'],
+['😊',['хорош','отличн','нормальн','добре','good','great','fine','gerai'],'хорошо'],
+['😢',['плох','грустн','погано','bad','sad'],'плохо'],
+['❤️',['люб','кохаю','love','myl'],'любовь'],
+['❓',['как','что','где','когда','почему','зачем','кто','какой','сколько','чем','куда','откуда','how','what','where','when','why','who','kaip','kas','kur'],'вопрос'],
+['✅',['да','ладно','ок','ok','yes','так','taip'],'да'],
+['❌',['нет','не','ні','no','not','ne'],'нет'],
+['🙋',['я','мне','меня','мной','i','me','aš'],'я'],
+['👉',['ты','вы','вам','вас','тебе','тебя','you','tu','jūs'],'вы'],
+['👨‍👩‍👧',['семь','сім','family','šeim'],'семья'],
+['👩',['мама','мам','mother','mom'],'мама'],
+['👨',['папа','пап','father','dad'],'папа'],
+['👶',['ребен','ребён','дет','дитин','child','kid','vaik'],'ребёнок'],
+['🧑‍⚕️',['врач','доктор','лікар','doctor','gydytoj'],'врач'],
+['👮',['полиц','міліц','police','policij'],'полиция'],
+['💧',['вод','пить','пей','пью','пити','water','drink','vanden','gerti'],'вода'],
+['🍽',['еда','еду','есть','ешь','еда','куша','обед','ужин','завтрак','їжа','їсти','food','eat','dinner','lunch','valgyti','maist'],'еда'],
+['🚻',['туалет','wc','tualet'],'туалет'],
+['😴',['спат','сон','спи','спокойн','спати','sleep','miegot'],'спать'],
+['🏠',['дом','домой','дома','home','house','namo','namai'],'дом'],
+['🚗',['машин','авто','car','automobil'],'машина'],
+['🚌',['автобус','bus'],'автобус'],
+['🚆',['поезд','потяг','train','traukin'],'поезд'],
+['✈️',['самолет','самолёт','літак','plane','lėktuv'],'самолёт'],
+['💊',['лекарств','таблетк','ліки','medicine','pill','vaist'],'лекарство'],
+['🏥',['больниц','лікарн','hospital','ligonin'],'больница'],
+['🤕',['больно','боль','болит','болить','pain','hurt','skauda'],'больно'],
+['🤒',['температур','болен','болею','заболе','хвор','fever','sick','serg'],'болен'],
+['🆘',['помощ','помоги','допомог','help','pagalb'],'помощь'],
+['🔥',['пожар','горит','fire','gaisr'],'пожар'],
+['💰',['деньг','плат','стоит','цен','гроші','money','pay','price','pinig','kain'],'деньги'],
+['🛒',['магазин','купи','купл','shop','buy','parduotuv'],'магазин'],
+['📱',['телефон','phone','telefon'],'телефон'],
+['📄',['документ','паспорт','document','passport','dokument'],'документ'],
+['✍️',['подпис','sign','pasirašy'],'подпись'],
+['⏰',['время','час','часов','времени','годин','time','hour','laik','valand'],'время'],
+['📅',['сегодня','завтра','вчера','сьогодні','today','tomorrow','yesterday','šiandien','rytoj','vakar'],'день'],
+['🚪',['дверь','выход','вход','двері','exit','door','durys'],'дверь'],
+['➡️',['идти','иди','пойд','идём','идем','go','eiti'],'идти'],
+['⏳',['жди','подожд','чекай','wait','palauk'],'ждать'],
+['🪑',['сесть','сяд','садись','sit','sėsk'],'сесть'],
+['👀',['смотр','глянь','дивись','see','look','žiūr'],'смотреть'],
+['👂',['слыш','слуш','чути','hear','listen','girdi'],'слышать'],
+['🗣',['говор','сказ','скаж','кажи','say','speak','kalb'],'говорить'],
+['📝',['пиш','напиш','write','rašy'],'писать'],
+['📖',['чит','read','skaity'],'читать'],
+['💡',['понял','поним','розумі','understand','supran'],'понимать'],
+['🔁',['повтор','repeat','kartok'],'повторить'],
+['🐢',['медлен','повільн','slow','lėtai'],'медленно'],
+['🎂',['рожд','birthday'],'день рождения'],
+['🎁',['подар','gift','present','dovan'],'подарок'],
+['🏫',['школ','school','mokykl'],'школа'],
+['💼',['работ','робот','work','job','darb'],'работа'],
+['☀️',['солнц','жарк','sun','hot','saul'],'солнце'],
+['🌧',['дожд','rain','lietus'],'дождь'],
+['❄️',['холод','мороз','cold','šalt'],'холодно'],
+['🍞',['хлеб','хліб','bread','duon'],'хлеб'],
+['🥛',['молок','milk','pien'],'молоко'],
+['🍎',['яблок','фрукт','apple','fruit','obuol'],'фрукты'],
+['🍵',['чай','tea','arbat'],'чай'],
+['☕',['кофе','кава','coffee','kav'],'кофе'],
+['🤝',['помочь','допомогти','поможем','чем помочь'],'помочь'],
+['🙂',['весел','радост','happy','džiaug'],'радость'],
+['🙁',['устал','втом','tired','pavarg'],'устал'],
+['😡',['злой','злит','сердит','angry','pyk'],'злость'],
+];
+function symbolsOf(text){
+ const words=(String(text).toLowerCase().match(/[\p{L}\p{N}]+|[?!]/gu)||[]);
+ const out=[];
+ for(const w of words){
+  if(w==='?'){if(!out.length||out[out.length-1].e!=='❓')out.push({e:'❓',w:''});continue}
+  if(w==='!')continue;
+  if(/^\d+$/.test(w)){out.push({e:'🔢',w});continue}
+  let hit=null;
+  for(const [e,st,lab] of DICT){
+   if(st.some(x=>x.length<=2?w===x:w.startsWith(x))){hit={e,w:lab};break}
+  }
+  // «не» + слово → ❌ слово: порядок сохраняется
+  out.push(hit?{e:hit.e,w:(hit.e==='❓'||hit.e==='❌'||hit.e==='✅'||hit.e==='📅')?w:hit.w}:{e:'',w});
+ }
+ // убираем подряд идущие повторы и служебные короткие слова без смысла
+ const skip=new Set(['и','а','но','в','на','с','к','по','за','из','у','о','от','до','же','ли','бы','то','это','the','a','an','is','are','to','of']);
+ return out.filter((c,i)=>!(c.e===''&&skip.has(c.w))&&!(i&&c.e&&c.e===out[i-1].e&&c.w===out[i-1].w));
+}
+function renderSymbols(cards,simple){
+ const S=$('sy');if(!cards.length){S.innerHTML='<p class="note">Нет слов для показа.</p>';$('sm').textContent='';return}
+ S.style.setProperty('--z',$('fs').value/1.4);
+ S.innerHTML=cards.map(c=>`<div class="sy ${c.e?'':'u'}"><i>${c.e?esc(c.e):'🔤'}</i>${c.w?`<span>${esc(c.w)}</span>`:''}</div>`).join('');
+ $('sm').textContent=simple?'Простыми словами: '+simple:'';
+}
+let lastPhrase='';
+function showSymbols(text){lastPhrase=text;renderSymbols(symbolsOf(text),'')}
+$('fs').addEventListener('change',()=>{if(lastPhrase)showSymbols(lastPhrase)});
+$('sb').onclick=async()=>{
+ const t=(lastPhrase||$('wt').value||$('hr').textContent).trim();if(!t){$('hs').textContent='Сначала скажите или напишите фразу.';return}
+ $('sb').disabled=true;$('hs').textContent='Шурик подбирает картинки…';
+ try{
+  const r=await fetch('/api/shurik',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:'symbols',page:'/nbn-zerkalo/gestus/',messages:[{role:'user',content:t.slice(0,600)}]})});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok){$('hs').textContent=d.text||'Не получилось. Остались простые символы без Шурика.';$('sb').disabled=false;return}
+  let a=null;try{const x=(d.text||'').trim(),m=x.match(/\{[\s\S]*\}/);a=JSON.parse(m?m[0]:x)}catch(e){}
+  if(!a||!Array.isArray(a.cards)||!a.cards.length){$('hs').textContent='Не удалось улучшить, остались простые символы.';$('sb').disabled=false;return}
+  renderSymbols(a.cards.slice(0,10).map(c=>({e:String(c.e||'').slice(0,12),w:String(c.w||'').slice(0,30)})),String(a.simple||'').slice(0,200));
+  $('hs').textContent='Готово.';
+ }catch(e){$('hs').textContent='Связь прервалась.'}
+ $('sb').disabled=false;
+};
+</script>
+<style>.sfx{max-width:1200px;margin:24px auto 0;padding:0 16px}.sfx h2{font-size:15px;color:#e0b45c;margin:0 0 8px}.sfx div{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.sfx a{display:block;background:#161e33;border:1px solid #2a3554;border-radius:10px;padding:9px 12px;color:#ecebe6;text-decoration:none;font-size:14px}.sfx a:hover{border-color:#e0b45c}.sfx small{display:block;color:#9aa3bd;font-size:12px}</style>
+<nav class="sfx" aria-label="Другие программы студии"><h2>Другие программы Studio Factura</h2><div>
+<a href="/nbn-zerkalo/vehiculorum/">🚕 Реклама на транспорте в 3D<small>Vehiculorum</small></a>
+<a href="/nbn-zerkalo/arbitrium/">⚽ Разбор матча по видео<small>Arbitrium</small></a>
+<a href="/nbn-zerkalo/collectio/">🪙 Каталог коллекции по фото<small>Collectio</small></a>
+<a href="/nbn-zerkalo/gestus/">🤟 Переводчик жестов<small>Gestus</small></a>
+<a href="/nbn-zerkalo/talentus/">🌟 Поиск и рост талантов<small>Talentus</small></a>
+<a href="/nbn-zerkalo/zhorik/">🎙 Жорик — голосовой помощник<small>приложение для Android</small></a>
+<a href="/safe/">🔐 Сейф с семью печатями<small>документы и пароли</small></a>
+<a href="/nbn-zerkalo/lyalya/">💛 Шурик и Ляля<small>друзья и помощники</small></a>
+<a href="/nbn-zerkalo/">🏠 Весь сайт студии<small>studiofactura.com</small></a>
+</div></nav>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script><script src="/nbn-zerkalo/sf-ai-note.js?v=2" defer></script></body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодние открытки на всех языках · Note by Note</title>
+<meta name="description" content="Новогодние открытки Note by Note на 40 языках: выбери картинку и язык, впиши своё пожелание и подпись, скачай открытку или поделись ею. Бесплатно.">
+<meta property="og:title" content="Новогодние открытки на всех языках — Note by Note">
+<meta property="og:image" content="https://notebynote.world/img/otkrytki/novyj-god/elka-flagi-2.webp">
+<link rel="canonical" href="https://notebynote.world/otkrytki/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Noto+Serif:ital@1&family=Noto+Serif+Georgian:wght@500&family=Noto+Serif+Armenian:wght@500&family=Noto+Serif+JP:wght@600&family=Noto+Serif+KR:wght@600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14100d;--card:#221b16;--line:#3d3128;--fg:#f4ede3;--mut:#b9ab98;--gold:#e8c36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#3a2618,var(--bg));color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin:8px 0 18px}
+.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;object-fit:cover}
+h1{font:700 clamp(28px,5vw,46px)/1.1 Georgia,serif;margin:0 0 8px;color:var(--gold)}
+h2{font:700 21px Georgia,serif;margin:26px 0 8px;color:var(--gold)}
+.lead,.note{color:var(--mut);margin:0 0 8px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.thumbs button{flex:none;height:110px;padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;scroll-snap-align:start}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs img{height:100%;width:auto;display:block}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.langs button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.langs button.on{background:var(--gold);color:#2a1c05;border-color:var(--gold);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.prev{flex:1 1 520px;min-width:0}
+.prev img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 26px #0008;cursor:zoom-in}
+.side{flex:1 1 280px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.side label{display:block;font-size:14px;color:var(--mut);margin:8px 0 4px}
+.side input{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#16110d;color:var(--fg);font:inherit}
+.btn{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;padding:12px 14px;font:700 16px system-ui,sans-serif;cursor:pointer;background:var(--gold);color:#2a1c05;text-align:center;text-decoration:none}
+.btn.alt{background:#3a2d22;color:var(--fg)}
+.gal{display:flex;flex-wrap:wrap;gap:10px}
+.gal img{height:auto;border-radius:12px;cursor:zoom-in;box-shadow:0 6px 16px #0007;display:block;max-width:100%}
+a{color:var(--gold)}
+</style>
+</head><body><div class="wrap">
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/otkrytki/novyj-god/elka-flagi-2.webp" alt="Ёлка с флагами всех стран" data-nozoom><div>
+<h1>Новогодние открытки на всех языках</h1>
+<p class="lead">Выбери картинку и язык — надпись «С Новым годом!» сама встанет на открытку. Можно вписать своё пожелание и подпись, потом скачать открытку или сразу отправить другу.</p>
+<p class="note">1 января Новый год встречает почти весь мир. Здесь — 40 языков, от литовского и украинского до японского и грузинского. Всё бесплатно.</p>
+</div></div>
+
+<h2>1. Картинка</h2>
+<div class="thumbs" id="th"></div>
+<h2>2. Язык</h2>
+<div class="langs" id="lg"></div>
+<h2>3. Открытка</h2>
+<div class="row">
+ <div class="prev"><img id="pv" alt="Новогодняя открытка"></div>
+ <div class="side">
+  <label for="t1">Главная надпись</label><input id="t1" maxlength="60">
+  <label for="t2">Пожелание или подпись (необязательно)</label><input id="t2" maxlength="80" placeholder="например: от Жоры и всей семьи">
+  <button class="btn" id="dl" type="button">⬇ Скачать открытку</button>
+  <button class="btn alt" id="sh" type="button">📤 Отправить другу</button>
+  <p class="note" style="margin-top:10px;font-size:14px">Открытка собирается прямо у тебя в браузере и никуда не отправляется, пока ты сам её не пошлёшь.</p>
+ </div>
+</div>
+
+<h2>Готовые открытки с пожеланиями</h2>
+<p class="note">Эти открытки сразу с тёплыми пожеланиями на русском. Нажми, чтобы открыть крупно.</p>
+<div class="gal" id="ready"></div>
+
+<h2>🎄 Ещё к празднику</h2>
+<p><a href="/nbn-zerkalo/novyj-god-mira/">Новый год у народов мира</a> · <a href="/nbn-zerkalo/yolka/">Ёлочка 3D</a> · <a href="/nbn-zerkalo/pozdravleniya/">Поздравления наставников</a> · <a href="/nbn-zerkalo/calendarium/">Calendarium 2027</a></p>
+</div>
+<script>
+const P='/nbn-zerkalo/img/otkrytki/novyj-god/';
+// [файл, x, y, ширина зоны, цвет, тень]  — x,y — центр надписи в долях картинки
+const C=[
+['elka-flagi-2',.5,.84,.86,'#8b1a1a','#fff8'],['elka-flagi',.25,.3,.42,'#9b1c1c','#fff8'],
+['kollazh',.5,.47,.42,'#8a2e12','#fff8'],['kollazh-2',.5,.875,.86,'#7a3b14','#fff6'],
+['ulica',.36,.18,.56,'#ffe7a8','#000c'],['ulica-2',.5,.12,.7,'#ffe7a8','#000c'],
+['zemlya-2',.5,.17,.8,'#ffe7a8','#000c'],['zemlya-1',.32,.2,.55,'#ffe7a8','#000c'],
+['semya-stol',.3,.24,.5,'#7a3b14','#fff6'],['pes-kot',.5,.82,.86,'#8a3b12','#fff6'],
+['konvert',.5,.86,.8,'#ffd98a','#000c'],['konvert-2',.47,.73,.5,'#7a2e12','#fff6'],
+['roboty-1',.25,.33,.44,'#ffffff','#1d2a70'],['roboty-2',.24,.35,.42,'#2d4ba0','#fff8'],['roboty-4',.22,.33,.4,'#2d4ba0','#fff8'],
+['roboty-podarok',.22,.45,.38,'#7a3b14','#fff6'],['roboty-zal',.5,.21,.5,'#8a2e12','#fff8'],
+['istoriya-1',.5,.35,.8,'#ffe7a8','#000c'],['istoriya-2',.5,.3,.86,'#ffe7a8','#000c'],
+['loshad-koza',.5,.2,.86,'#ffe7a8','#000c'],['loshad-koza-2',.5,.2,.86,'#ffe7a8','#000c'],['loshad-koza-list',.86,.45,.24,'#8a3b12','#fff6'],
+['koza-fakel-2',.5,.2,.86,'#ffe7a8','#000c'],['koza-fakel',.5,.92,.9,'#7a1f2b','#fff8'],
+['koza-fonar',.5,.12,.86,'#ffffff','#5a2a40'],['koza-fonar-2',.5,.13,.86,'#fff2d0','#000a'],['koza-tort',.5,.15,.86,'#8a3b12','#fff6']];
+const L=[['ru','Русский','С Новым годом!'],['uk','Українська','З Новим роком!'],['lt','Lietuvių','Laimingų Naujųjų metų!'],['en','English','Happy New Year!'],
+['be','Беларуская','З Новым годам!'],['lv','Latviešu','Laimīgu Jauno gadu!'],['et','Eesti','Head uut aastat!'],['pl','Polski','Szczęśliwego Nowego Roku!'],
+['de','Deutsch','Frohes neues Jahr!'],['fr','Français','Bonne année !'],['it','Italiano','Buon anno!'],['es','Español','¡Feliz Año Nuevo!'],
+['pt','Português','Feliz Ano Novo!'],['nl','Nederlands','Gelukkig nieuwjaar!'],['sv','Svenska','Gott nytt år!'],['no','Norsk','Godt nytt år!'],
+['da','Dansk','Godt nytår!'],['fi','Suomi','Hyvää uutta vuotta!'],['is','Íslenska','Gleðilegt nýtt ár!'],['ga','Gaeilge','Athbhliain faoi mhaise!'],
+['cy','Cymraeg','Blwyddyn Newydd Dda!'],['cs','Čeština','Šťastný nový rok!'],['sk','Slovenčina','Šťastný nový rok!'],['sl','Slovenščina','Srečno novo leto!'],
+['hr','Hrvatski','Sretna Nova godina!'],['sr','Српски','Срећна Нова година!'],['bg','Български','Честита Нова година!'],['mk','Македонски','Среќна Нова година!'],
+['ro','Română','La mulți ani!'],['hu','Magyar','Boldog új évet!'],['el','Ελληνικά','Καλή Χρονιά!'],['tr','Türkçe','Mutlu yıllar!'],
+['ka','ქართული','გილოცავთ ახალ წელს!'],['hy','Հայերեն','Շնորհավոր Նոր տարի։'],['az','Azərbaycan','Yeni iliniz mübarək!'],['kk','Қазақша','Жаңа жылыңызбен!'],
+['uz',"Oʻzbekcha",'Yangi yilingiz bilan!'],['ja','日本語','あけましておめでとう！'],['ko','한국어','새해 복 많이 받으세요!'],['zh','中文','新年快乐！'],
+['id','Indonesia','Selamat Tahun Baru!'],['la','Latina','Felix sit annus novus!']];
+const FONT={ka:"'Noto Serif Georgian'",hy:"'Noto Serif Armenian'",ja:"'Noto Serif JP'",ko:"'Noto Serif KR'",zh:"'Noto Serif SC'",el:"'Noto Serif'",ro:"'Noto Serif'",az:"'Noto Serif'",uz:"'Noto Serif'",kk:"'Noto Serif'"};
+const READY=['t-sbudetsya','t-okno-v','t-drug-pes','t-pes-kot','t-loshad-koza-2','t-koza-ramka','t-shariki','t-druzya','t-para','t-svecha','t-kafe','t-bloknot','t-podushka','t-mama','t-mama-2','t-okno-169','t-loshad-koza'];
+let ci=0,li=0,imgs={},ed=false;
+const $=id=>document.getElementById(id),t1=$('t1'),t2=$('t2');
+C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<img loading="lazy" src="'+P+c[0]+'.webp" alt="">';b.onclick=()=>{ci=i;mark();draw()};$('th').appendChild(b)});
+L.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l[1];b.onclick=()=>{li=i;ed=false;t1.value=l[2];mark();draw()};$('lg').appendChild(b)});
+READY.forEach(n=>{const i=new Image();i.src=P+n+'.webp';i.alt='Новогодняя открытка';i.loading='lazy';i.style.width='calc(25% - 8px)';i.style.minWidth='150px';i.style.flex='1 1 150px';$('ready').appendChild(i)});
+function mark(){[...$('th').children].forEach((b,i)=>b.classList.toggle('on',i==ci));[...$('lg').children].forEach((b,i)=>b.classList.toggle('on',i==li))}
+function load(n){return imgs[n]||(imgs[n]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=P+n+'.webp'}))}
+function wrap(ctx,txt,w){const ws=txt.split(' '),out=[];let s='';for(const x of ws){const t=s?s+' '+x:x;if(ctx.measureText(t).width>w&&s){out.push(s);s=x}else s=t}if(s)out.push(s);return out}
+let cv=document.createElement('canvas'),busy=0;
+async function draw(){const my=++busy,c=C[ci],im=await load(c[0]);if(my!==busy)return;
+ const lang=L[li][0],fam=(FONT[lang]?FONT[lang]+",":"")+"'Marck Script','Noto Serif',serif";
+ try{await document.fonts.load('60px '+fam,t1.value+t2.value)}catch(e){}
+ const W=im.naturalWidth,H=im.naturalHeight;cv.width=W;cv.height=H;const x=cv.getContext('2d');x.drawImage(im,0,0);
+ const zw=c[3]*W,base=Math.min(W,H)*(c[3]<.3?.08:.13);
+ const lines=[];let fs=base;x.textAlign='center';x.textBaseline='middle';
+ for(;fs>12;fs*=.92){x.font=fs+'px '+fam;const a=wrap(x,t1.value.trim(),zw);if(a.length<=3&&a.every(l=>x.measureText(l).width<=zw)){lines.length=0;lines.push(...a.map(t=>[t,fs]));break}}
+ if(t2.value.trim()){let f2=fs*.55;x.font=f2+'px '+fam;wrap(x,t2.value.trim(),zw).slice(0,3).forEach(t=>lines.push([t,f2]))}
+ const tot=lines.reduce((s,l)=>s+l[1]*1.18,0);let y=c[2]*H-tot/2;
+ for(const [t,f] of lines){x.font=f+'px '+fam;y+=f*.59;x.shadowColor=c[5];x.shadowBlur=f*.35;x.fillStyle=c[4];x.fillText(t,c[1]*W,y);x.shadowBlur=f*.12;x.fillText(t,c[1]*W,y);y+=f*.59}
+ x.shadowBlur=0;$('pv').src=cv.toDataURL('image/jpeg',.9)}
+t1.oninput=()=>{ed=true;draw()};t2.oninput=draw;
+function blob(){return new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}
+const fname=()=>'novyj-god-2027-'+L[li][0]+'-'+C[ci][0]+'.jpg';
+$('dl').onclick=async()=>{const b=await blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+$('sh').onclick=async()=>{const b=await blob(),f=new File([b],fname(),{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:L[li][2],text:L[li][2]+' — https://notebynote.world/otkrytki/'})}catch(e){}}else $('dl').click()};
+t1.value=L[0][2];mark();draw();
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script><script src="/nbn-zerkalo/sf-share.js"></script><script src="/nbn-zerkalo/sf-zoom.js"></script>
+</body></html>

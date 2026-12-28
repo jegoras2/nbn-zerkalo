@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Переводчик Жоры — Studio Factura</title>
+<meta name="description" content="Скажи или напиши фразу — Жора переведёт её на итальянский, английский, литовский и другие языки, озвучит и поможет повторить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#f4f1ea;--panel:#fff;--ink:#1f1d1a;--muted:#6c675f;--line:#e2dccf;--gold:#e8a33a;--red:#d9412b;--ok:#2f8f4e;--stage:#1a1a2e;--stage2:#2a2747;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101117;--panel:#1b1d27;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2f3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101117;--panel:#1b1d27;--ink:#f1efe9;--muted:#a7a3b4;--line:#2c2f3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b)}
+.wrap{max-width:1000px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:20px}
+.top{display:flex;gap:14px;flex-wrap:wrap}.top a{color:var(--red);font-weight:800;text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center;background:radial-gradient(120% 90% at 50% 15%,var(--stage2),var(--stage));color:#fff;border-radius:24px;padding:22px}
+.hero h1{margin:0;font:800 clamp(1.8rem,5vw,2.7rem)/1.05 var(--f-d)}.hero p{margin:8px 0 0;color:#ddd6ee}
+.hero img{width:100%;filter:drop-shadow(0 10px 16px #0009)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+h2{margin:0 0 6px;font:800 1.4rem/1.2 var(--f-d)}.sub{margin:0 0 14px;color:var(--muted)}
+.langs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:12px}
+select{width:100%;font:700 1rem var(--f-b);padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.swap{border:0;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#1a1406;font-size:20px;cursor:pointer}
+.pane{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+textarea,.out{width:100%;min-height:150px;border-radius:16px;border:1px solid var(--line);padding:14px;font:700 1.15rem/1.45 var(--f-b);background:var(--bg);color:var(--ink);resize:vertical}
+.out{white-space:pre-wrap;background:color-mix(in srgb,var(--gold) 10%,var(--panel))}.out:empty::before{content:"Здесь появится перевод";color:var(--muted);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:999px;padding:11px 16px;font:800 .98rem var(--f-b);cursor:pointer;background:var(--gold);color:#1a1406}
+.btn.ghost{background:transparent;border:2px solid var(--gold);color:var(--ink)}.btn.rec{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 14px;font:700 .95rem var(--f-b);cursor:pointer}
+.status{min-height:1.4em;margin:10px 0 0;color:var(--muted);font-size:.95rem}
+.score{margin-top:10px;font:800 1.15rem/1.4 var(--f-d)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.how div{background:var(--bg);border-radius:14px;padding:12px}.how b{display:block;font:800 1.05rem var(--f-d)}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{width:120px;justify-self:center}.pane,.how{grid-template-columns:1fr}}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/looks-trainer/">🧠 Тренажёр образов</a><a href="/nbn-zerkalo/myachi/">⚽ Мячи</a></nav>
+  <header class="hero">
+    <div><h1>Переводчик Жоры</h1><p>Скажи или напиши фразу — Жора переведёт её на другой язык, произнесёт вслух и поможет повторить. Учимся вместе: итальянский, английский, литовский и другие языки.</p></div>
+    <img src="/nbn-zerkalo/figurki/thumbs/zhora.webp" alt="Жора">
+  </header>
+
+  <section class="card">
+    <div class="langs">
+      <select id="from" aria-label="С какого языка"></select>
+      <button class="swap" id="swap" type="button" title="Поменять языки местами" aria-label="Поменять языки местами">⇄</button>
+      <select id="to" aria-label="На какой язык"></select>
+    </div>
+    <div class="pane">
+      <div>
+        <textarea id="src" translate="no" placeholder="Напиши или скажи фразу…" aria-label="Текст для перевода"></textarea>
+        <div class="row"><button class="btn rec" id="mic" type="button">🎙 Сказать</button><button class="btn ghost" id="clr" type="button">✕ Очистить</button></div>
+      </div>
+      <div>
+        <div class="out" id="out" translate="no" aria-live="polite"></div>
+        <div class="row"><button class="btn" id="play" type="button" disabled>🔊 Послушать</button><button class="btn ghost" id="slow" type="button" disabled>🐢 Медленно</button><button class="btn ghost" id="copy" type="button" disabled>📋 Копировать</button></div>
+      </div>
+    </div>
+    <p class="status" id="st"></p>
+  </section>
+
+  <section class="card">
+    <h2>🎤 Повтори за Жорой</h2>
+    <p class="sub">Послушай перевод, нажми кнопку и скажи то же самое. Жора проверит, сколько слов у тебя получилось.</p>
+    <div class="row"><button class="btn rec" id="rep" type="button" disabled>🎙 Повторить</button></div>
+    <p class="score" id="sc" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>Первые фразы</h2>
+    <p class="sub">Нажми на фразу — и сразу узнаешь, как она звучит на другом языке.</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Как это работает</h2>
+    <div class="how">
+      <div><b>🔒 Перевод на устройстве</b>В новых Chrome и Edge переводит сам браузер — бесплатно, быстро и без отправки текста на сервер.</div>
+      <div><b>🌍 Запасной путь</b>В других браузерах фразу переводит бесплатный сервис MyMemory. Длинные тексты удобнее открыть в Google Переводчике.</div>
+      <div><b>🌐 Весь сайт</b>Кнопка 🌐 внизу слева переводит любую страницу Studio Factura на ваш язык.</div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const L = [["ru", "🇷🇺 Русский", "ru-RU"], ["it", "🇮🇹 Итальянский", "it-IT"], ["en", "🇬🇧 Английский", "en-GB"], ["lt", "🇱🇹 Литовский", "lt-LT"], ["uk", "🇺🇦 Украинский", "uk-UA"], ["pl", "🇵🇱 Польский", "pl-PL"], ["de", "🇩🇪 Немецкий", "de-DE"], ["fr", "🇫🇷 Французский", "fr-FR"], ["es", "🇪🇸 Испанский", "es-ES"], ["he", "🇮🇱 Иврит", "he-IL"]];
+  const PH = ["Привет! Как тебя зовут?", "Как дела?", "Давай играть в мяч!", "Я люблю маму и папу.", "Спасибо, бабушка!", "Какой красивый мячик!", "Доброе утро!", "Спокойной ночи, сладких снов.", "Сколько это стоит?", "Где здесь туалет?"];
+  const $ = (id) => document.getElementById(id), ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+  const from = $("from"), to = $("to"), src = $("src"), out = $("out"), st = $("st");
+  from.innerHTML = `<option value="auto">✨ Определить язык</option>` + L.map((l) => `<option value="${l[0]}">${l[1]}</option>`).join("");
+  to.innerHTML = L.map((l) => `<option value="${l[0]}">${l[1]}</option>`).join("");
+  from.value = ls("sf-pv-from") || "ru"; to.value = ls("sf-pv-to") || "it";
+  $("chips").innerHTML = PH.map((p) => `<button type="button">${p}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach((b, i) => (b.onclick = () => { src.value = PH[i]; from.value = "ru"; if (to.value === "ru") to.value = "it"; go(); }));
+  const sr = (c) => (L.find((l) => l[0] === c) || L[0])[2];
+  const pool = new Map(), bad = new Set();
+  let last = "", lastLang = "", seq = 0;
+
+  async function detect(text) {
+    if ("LanguageDetector" in self) { try { const d = await LanguageDetector.create(); const r = await d.detect(text); if (r && r[0] && r[0].confidence > 0.4) return r[0].detectedLanguage.split("-")[0]; } catch {} }
+    return /[А-Яа-яЁё]/.test(text) ? (/[ІіЇїЄєҐґ]/.test(text) ? "uk" : "ru") : /[֐-׿]/.test(text) ? "he" : "en";
+  }
+  async function device(a, b, text) {
+    if (!("Translator" in self)) return null;
+    const k = a + ">" + b; if (bad.has(k)) return null;
+    try {
+      if (!pool.has(k)) {
+        const av = await Translator.availability({ sourceLanguage: a, targetLanguage: b });
+        if (av === "unavailable") return null;
+        if (av !== "available") st.textContent = "Загружаю переводчик для этой пары языков… Это нужно только один раз.";
+        const t = await new Promise((res) => {
+          let tm = 0; const kick = () => { clearTimeout(tm); tm = setTimeout(() => res(null), av === "available" ? 30000 : 10000); };
+          kick();
+          Translator.create({ sourceLanguage: a, targetLanguage: b, monitor(m) { m.addEventListener("downloadprogress", (e) => { kick(); st.textContent = `Загружаю переводчик… ${Math.round(e.loaded * 100)}%`; }); } }).then((x) => { clearTimeout(tm); res(x); }, () => { clearTimeout(tm); res(null); });
+        });
+        if (!t) { bad.add(k); return null; }
+        pool.set(k, t);
+      }
+      return await pool.get(k).translate(text);
+    } catch { pool.delete(k); return null; }
+  }
+  async function web(a, b, text) {
+    const parts = text.match(/[^.!?\n]{1,450}[.!?\n]*/g) || [text], res = [];
+    for (const p of parts) {
+      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(p)}&langpair=${a}|${b}`);
+      if (!r.ok) throw new Error("net");
+      const j = await r.json(); if (j.responseStatus != 200 && j.responseStatus !== 200) throw new Error("limit");
+      res.push(j.responseData.translatedText);
+    }
+    return res.join(" ");
+  }
+  async function go() {
+    const text = src.value.trim(); const my = ++seq;
+    if (!text) { out.textContent = ""; st.textContent = ""; buttons(false); return; }
+    let a = from.value; const b = to.value;
+    if (a === "auto") { a = await detect(text); st.textContent = "Язык: " + ((L.find((l) => l[0] === a) || [0, a])[1]); }
+    if (a === b) { out.textContent = text; done(text, b, my); return; }
+    st.textContent = "Перевожу…";
+    let t = null, how = "Иной Разум";
+    try { const r = await fetch("/api/perevod", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, from: a, to: b }) }); const j = await r.json(); if (j.ok) t = j.text; } catch {}
+    if (my !== seq) return;
+    if (t == null) { t = await device(a, b, text); how = "на устройстве"; }
+    if (t == null) { try { t = await web(a, b, text); how = "через MyMemory"; } catch { t = null; } }
+    if (my !== seq) return;
+    if (t == null) {
+      out.textContent = ""; buttons(false);
+      st.innerHTML = `Не получилось перевести. <a href="https://translate.google.com/?sl=${a}&tl=${b}&text=${encodeURIComponent(text)}&op=translate" target="_blank" rel="noopener">Открыть в Google Переводчике →</a>`;
+      return;
+    }
+    out.textContent = t; st.textContent = "Готово ✓ (" + how + ")"; done(t, b, my);
+  }
+  function done(t, b, my) { if (my !== seq) return; last = t; lastLang = b; buttons(true); }
+  function buttons(on) { ["play", "slow", "copy", "rep"].forEach((id) => ($(id).disabled = !on)); }
+  function speak(rate) {
+    if (!last || !("speechSynthesis" in self)) return;
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(last); u.lang = sr(lastLang); u.rate = rate;
+    const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lastLang)); if (v) u.voice = v;
+    if (!v && speechSynthesis.getVoices().length) st.textContent = "На этом устройстве нет голоса для этого языка — озвучка может звучать с акцентом.";
+    speechSynthesis.speak(u);
+  }
+  $("play").onclick = () => speak(0.95); $("slow").onclick = () => speak(0.6);
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(last); $("copy").textContent = "Скопировано ✓"; setTimeout(() => ($("copy").textContent = "📋 Копировать"), 1500); } catch {} };
+  $("clr").onclick = () => { src.value = ""; go(); src.focus(); };
+  $("swap").onclick = () => { const a = from.value === "auto" ? "ru" : from.value; from.value = to.value; to.value = a; if (last) src.value = last; save(); go(); };
+  const save = () => { ls("sf-pv-from", from.value); ls("sf-pv-to", to.value); };
+  from.onchange = to.onchange = () => { save(); go(); };
+  let tm = 0; src.oninput = () => { clearTimeout(tm); tm = setTimeout(go, 600); };
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function listen(lang, btn, label, onText) {
+    if (!SR) { st.textContent = "Этот браузер не умеет слушать микрофон. Попробуйте Chrome."; return; }
+    const r = new SR(); r.lang = lang; r.interimResults = true; r.continuous = false;
+    btn.textContent = "⏹ Слушаю…"; let txt = "";
+    r.onresult = (e) => { txt = [...e.results].map((x) => x[0].transcript).join(" "); onText(txt, false); };
+    r.onerror = (e) => { st.textContent = e.error === "not-allowed" ? "Разрешите доступ к микрофону." : "Не расслышал, попробуйте ещё раз."; };
+    r.onend = () => { btn.textContent = label; onText(txt, true); };
+    btn.onclick = () => r.stop(); r.start();
+  }
+  function micBtn() { $("mic").onclick = () => listen(sr(from.value === "auto" ? "ru" : from.value), $("mic"), "🎙 Сказать", (t, end) => { if (t) src.value = t; if (end) { micBtn(); if (t) go(); } }); }
+  micBtn();
+  const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+  function repBtn() {
+    $("rep").onclick = () => listen(sr(lastLang), $("rep"), "🎙 Повторить", (t, end) => {
+      if (!end) { $("sc").textContent = "🗣 " + t; return; }
+      repBtn(); if (!t) return;
+      const want = norm(last), got = new Set(norm(t)), hit = want.filter((w) => got.has(w)).length, p = want.length ? Math.round((hit / want.length) * 100) : 0;
+      $("sc").textContent = `🗣 «${t}» — совпало ${hit} из ${want.length} слов (${p}%). ` + (p >= 90 ? "Браво! Звучит как у настоящего итальянца! 🏆".replace("итальянца", lastLang === "it" ? "итальянца" : "носителя языка") : p >= 50 ? "Очень хорошо! Послушай ещё раз медленно и повтори." : "Ничего страшного! Нажми «🐢 Медленно» и попробуй снова.");
+    });
+  }
+  repBtn();
+  if (speechSynthesis && speechSynthesis.getVoices) speechSynthesis.getVoices();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-apps.js" data-app="perevod" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

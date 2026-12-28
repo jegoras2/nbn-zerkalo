@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Страны и континенты — Studio Factura</title>
+<meta name="description" content="Вселенная стран и континентов: семь континентов простыми словами, живые впечатления Жоры об Африке — Алжир и Гвинея, советы путешественнику и защита от солнца по ВОЗ.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#1a1206;--panel:#2a1d0c;--panel2:#3a2913;--ink:#fff4e3;--muted:#d6c1a0;--line:#5a4220;--acc:#ffb35c;--gold:#ffd166;--green:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#7a4a12,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.myth{border-left:4px solid var(--gold);padding-left:12px}
+.note{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+a{color:var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--panel2);color:var(--acc)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;background:var(--panel2);border-radius:14px;padding:10px 12px 10px 48px;position:relative}.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#06122a;font-weight:800;display:grid;place-items:center;font-size:14px}
+.ladder{display:grid;gap:10px;list-style:none;padding:0}
+.ladder li{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;align-items:start}
+.ladder .k{font:800 1.25rem "Rubik",sans-serif;color:var(--gold)}
+.ladder .k small{display:block;font:700 12px "Nunito",sans-serif;color:var(--muted);letter-spacing:.02em}
+.ladder p{margin:0}
+@media (max-width:520px){.ladder li{grid-template-columns:minmax(0,1fr)}}
+.planes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.plane{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.plane b{font:800 1.05rem "Rubik",sans-serif}
+.plane .tag{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.plane .num{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hero-sky{font-size:clamp(2.2rem,9vw,3.4rem);text-align:center;margin:0;letter-spacing:.2em}
+
+.ph{display:inline-block;background:#3a2a00;color:var(--gold);border:1px dashed var(--gold);border-radius:8px;padding:0 6px;font-size:14px;font-weight:800}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line)}.zimg{float:right;width:min(42%,260px);margin:0 0 12px 16px;border-radius:14px;border:1px solid var(--line)}.photo{background:var(--panel2);border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.time{list-style:none;padding:0;display:grid;gap:8px}
+.time li{background:var(--panel2);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}
+.time b.y{font:800 1.1rem "Rubik",sans-serif;color:var(--gold)}
+
+.stance{background:linear-gradient(135deg,#123d2a,#0c1d3d);border:2px solid var(--green);border-radius:22px;padding:20px}.stance h2{color:var(--green)}
+.warn{border-left:4px solid #ff8a7a;padding-left:12px}
+.cont{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cont div{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.cont b{font:800 1.1rem "Rubik",sans-serif;display:block}
+.cont span{font-size:14px;color:var(--muted)}
+.sun{background:linear-gradient(135deg,#4a2a00,#2a1d0c);border:2px solid var(--gold);border-radius:22px;padding:20px}.sun h2{color:var(--gold)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a> · <a href="/peoples-of-the-world/">🌍 Народы мира</a> · <a href="/fishing/">🎣 Рыбалка в Гвинейском заливе</a> · <a href="/driving-abroad/">🚗 За рулём по миру</a></nav>
+<p class="hero-sky" aria-hidden="true">🌍🧭✈️</p>
+<h1>Страны и континенты</h1>
+<p class="lead">Путешествовать по свету — это не только лежать на пляже. Это люди, обычаи, запахи рынков, другой воздух и другое небо. Здесь — континенты простыми словами и живые впечатления Жоры, который в детстве жил в Африке.</p>
+<div class="tabs"><a href="#kontinenty">Семь континентов</a><a href="#afrika">Африка Жоры</a><a href="#alzhir">Алжир</a><a href="#gvineya">Гвинея</a><a href="#solnce">Солнце опасно</a><a href="#sovety">Советы путешественнику</a><a href="#istochniki">Источники</a></div>
+
+<section class="card" id="kontinenty">
+<h2>🗺 Семь континентов</h2>
+<p>Обычно на Земле выделяют семь частей суши. Цифры округлены: границы и число стран в разных справочниках считают немного по-разному.</p>
+<div class="cont">
+<div><b>🌍 Африка</b><span>Около 30 млн км², больше 1,4 млрд человек, 54 страны. Самая большая пустыня — Сахара, самая длинная река — Нил.</span></div>
+<div><b>🌏 Азия</b><span>Самый большой и самый населённый континент: около 44 млн км² и больше 4,5 млрд человек. Здесь Эверест — высшая точка Земли.</span></div>
+<div><b>🌍 Европа</b><span>Около 10 млн км², около 45 стран. Маленькая, но очень разная — от Лапландии до Средиземного моря. Литва — в её географическом центре.</span></div>
+<div><b>🌎 Северная Америка</b><span>Около 24 млн км², 23 страны — от Канады и США до островов Карибского моря.</span></div>
+<div><b>🌎 Южная Америка</b><span>Около 18 млн км², 12 стран. Амазонка — самая полноводная река мира, Анды — самые длинные горы.</span></div>
+<div><b>🌏 Австралия и Океания</b><span>Около 8,5 млн км², 14 стран: Австралия, Новая Зеландия и тысячи островов Тихого океана.</span></div>
+<div><b>🧊 Антарктида</b><span>Около 14 млн км² льда. Постоянных жителей нет — только учёные на станциях. По Договору об Антарктике 1959 года она принадлежит науке и миру.</span></div>
+</div>
+</section>
+
+<section class="card" id="afrika">
+<h2>🌍 Африка Жоры</h2>
+<p>Жора провёл в Африке несколько лет детства: около четырёх лет в Алжире и потом Гвинею, где он учился в третьем классе. Отец работал там в командировке, семьи жили в советской колонии при посольстве. Впечатления того времени он помнит до сих пор — яркие, тёплые и иногда очень поучительные.</p>
+<p class="note">Отметки <span class="ph">[Жора дополнит]</span> — места, где ждём ещё его рассказов и фото.</p>
+</section>
+
+<section class="card" id="alzhir">
+<h2>🇩🇿 Алжир</h2>
+<p><b>Коротко о стране.</b> Алжир — самая большая по площади страна Африки (около 2,4 млн км²). Больше 80 % территории занимает Сахара, а жизнь сосредоточена на узкой полосе у Средиземного моря. Столица — город Алжир. Официальные языки — арабский и тамазигхт (берберский), а французский до сих пор слышен повсюду: страна была французской колонией до 1962 года.</p>
+<h3>Воспоминания Жоры</h3>
+<ul>
+<li>Жоре было три-четыре года. Есть фотография: маленький Жора на военном корабле держит в руках винтовку — моряки разрешили подержать. Для мальчишки это было событие на всю жизнь.</li>
+<li>В 1973 году в Алжире отец подарил ему французскую книгу о йоге. Жора делал почти все упражнения из неё и называет её своей настольной книгой.</li>
+<li><span class="ph">[Жора дополнит]</span> город, море, базары, люди, что ели, чем удивлял Алжир.</li>
+</ul>
+</section>
+
+<section class="card" id="gvineya">
+<h2>🇬🇳 Гвинея</h2>
+<p><b>Коротко о стране.</b> Гвинея — страна в Западной Африке на берегу Атлантики, у Гвинейского залива. Столица — Конакри, официальный язык — французский. Климат тропический: долгий сезон дождей и жаркий сухой сезон. В Гвинее одни из крупнейших в мире запасов бокситов — руды, из которой делают алюминий. В горах Фута-Джаллон начинаются реки Нигер, Сенегал и Гамбия.</p>
+<h3>Воспоминания Жоры</h3>
+<ul>
+<li>Жора учился там в третьем классе. Радио и телевизора не было совсем — зато посольство устраивало занятия для детей. Там он научился играть в русский бильярд (любит до сих пор), плавать, играть в бадминтон и волейбол, кататься на роликах и впервые по-настоящему увлёкся книгами.</li>
+<li>Детям строго запрещали выходить на улицу с часу дня до пяти: в эти часы тропическое солнце самое опасное. Подробнее — ниже, в разделе «Солнце опасно».</li>
+<li>Рыбалка в Гвинейском заливе — отдельная история: <a href="/fishing/#zhora">читайте во вселенной рыбалки</a>.</li>
+<li><span class="ph">[Жора дополнит]</span> природа, фрукты, животные, люди, школа, праздники в колонии.</li>
+</ul>
+</section>
+
+<section class="card" id="dvojniki">
+<h2>👯 Страны-близнецы: что общего и в чём разница</h2>
+<p>В мире есть страны с похожими названиями, общей историей или общей границей. Давай посмотрим, что их роднит и что различает.</p>
+
+<h3>🇮🇳🇵🇰 Индия и Пакистан</h3>
+<p><b>Что общего.</b> До 1947 года это была одна Британская Индия, а до неё те же империи, например, Могольская. Они на одном субконтиненте: Индо-Гангская равнина, Гималаи, Каракорум, пустыня Тар. Тут одна кухня: карри, тандури, бирьяни, самосы, чаат, ласси, чапати и наан. Одинаковая одежда: сальвар-камиз, курта, сари. Очень похожая музыка (хиндустани, ситар, табла) и огромные киноиндустрии: Болливуд и Лолливуд. Урду и хинди в разговоре почти одинаковы, общие региональные языки (панджаби, синдхи) и английский как наследие империи. Обе нации любят крикет, а матчи Индия — Пакистан смотрят сотни миллионов человек. Важные ценности: сильные семьи, уважение к старшим, праздники.</p>
+<p><b>Что разделило.</b> Религия (в Индии большинство индуистов, в Пакистане мусульман) и политика. В 1947 году страну разделили, миллионы людей переселились, многие семьи остались по разные стороны границы. С тех пор шли войны и споры, прежде всего из-за Кашмира. О том, как это случилось, ты можешь прочитать в разделе <a href="/nbn-zerkalo/conflicts/#india-pakistan">«Конфликты»</a>.</p>
+
+<h3>🌍 Четыре «Гвинеи»</h3>
+<ul>
+<li><b>Гвинея</b> (столица Конакри) — бывшая колония Франции, независимость с 1958 года, язык французский. Здесь учился Жора.</li>
+<li><b>Гвинея-Бисау</b> (столица Бисау) — бывшая колония Португалии, независимость объявлена в 1973 году, признана в 1974 году, язык португальский.</li>
+<li><b>Экваториальная Гвинея</b> (столица Малабо) — бывшая колония Испании, независимость с 1968 года. Единственная страна Африки, где официальный язык испанский (кроме него ещё французский и португальский).</li>
+<li><b>Папуа — Новая Гвинея</b> (столица Порт-Морсби) — на другом конце света, в Океании, на острове Новая Гвинея. Здесь более восьми сотен языков.</li>
+</ul>
+<p><b>Откуда одно имя?</b> Слово «Гвинея» пришло от португальцев, которые так называли берег Западной Африки. Откуда оно взялось у них, спорят: по одной из версий, от берберского слова, которое означало «чёрные люди». Остров Новая Гвинея назвал испанский мореплаватель в 1545 году за то, что местные жители напомнили ему жителей африканской Гвинеи. Так что общее у них только название и тёплый океан, а языки, истории и культуры у всех разные.</p>
+
+<h3>Другие пары</h3>
+<ul>
+<li><b>Республика Конго и Демократическая Республика Конго.</b> Страны по обе стороны реки Конго. Столицы Браззавиль и Киншаса стоят прямо друг напротив друга через реку. Первая была французской колонией, вторая бельгийской, поэтому языки у них французские, но истории разные.</li>
+<li><b>Судан и Южный Судан.</b> Южный Судан стал отдельной страной в 2011 году после референдума. До этого десятилетиями шли тяжёлые войны между севером и югом.</li>
+<li><b>Южная Корея и КНДР.</b> Один народ и один язык. Страну разделили в 1945 году, война 1950–1953 годов закончилась перемирием, а мирного договора до сих пор нет.</li>
+<li><b>Нигер и Нигерия.</b> Названы по реке Нигер, но это разные страны: Нигер был французской колонией, Нигерия британской, и сейчас это самая населённая страна Африки.</li>
+</ul>
+<p class="note">Одинаковое имя или общая граница не делают народы похожими, но общая история часто оставляет общие песни, еду и слова.</p>
+</section>
+
+<section class="sun" id="solnce">
+<h2>☀️ Солнце опасно: лучше тень, чем загар</h2>
+<p>В Гвинее правило было железным: с часу до пяти — только в помещении. И это не перестраховка. В тропиках ультрафиолетовый индекс днём часто выше 11 — по шкале ВОЗ это «экстремальный» уровень, когда незащищённая кожа обгорает за считаные минуты.</p>
+<p><b>История, которую Жора запомнил на всю жизнь.</b> В колонии жила молодая, очень красивая женщина. Моря там не было — был открытый залив океана, и она каждый день ходила загорать. Её загар был потрясающий, все вокруг восхищались. А вернувшись домой после командировки, она тяжело заболела и умерла совсем молодой. Жора рассказывает эту историю, чтобы люди знали: красивый загар не стоит здоровья.</p>
+<h3>Что говорит медицина</h3>
+<p>ВОЗ относит солнечный ультрафиолет к главным причинам рака кожи, в том числе меланомы — самого опасного его вида. Солнечные ожоги, особенно в детстве, заметно повышают этот риск. Солнце также вызывает тепловой удар, повреждает глаза (катаракта) и старит кожу.</p>
+<h3>Как защищаться (по рекомендациям ВОЗ)</h3>
+<ol class="steps">
+<li>В самые жаркие часы — примерно с 11 до 16, а в тропиках с 12 до 17 — оставайтесь в тени или в помещении. Простое правило: если ваша тень короче вас — пора в тень.</li>
+<li>Носите шляпу с широкими полями, одежду с длинными рукавами и солнцезащитные очки с защитой от UV.</li>
+<li>Наносите крем SPF 30 или выше за 20 минут до выхода и обновляйте каждые 2 часа и после купания.</li>
+<li>Детей до года вообще не держите на прямом солнце.</li>
+<li>Пейте много воды. Вода и песок отражают лучи — у моря обгорают быстрее.</li>
+<li>Не ходите в солярий: ВОЗ относит его ультрафиолет к той же группе канцерогенов, что и солнце.</li>
+<li>Следите за родинками: если родинка растёт, меняет цвет или форму, кровит — покажите её дерматологу.</li>
+</ol>
+</section>
+
+<section class="card" id="sovety">
+<h2>🧳 Советы путешественнику в тропики</h2>
+<ul>
+<li><b>Прививки и малярия.</b> Для многих стран Африки нужна прививка от жёлтой лихорадки, а от малярии назначают таблетки. За 4–6 недель до поездки сходите к врачу-инфекционисту или в кабинет медицины путешествий.</li>
+<li><b>Вода и еда.</b> Пейте только бутилированную или кипячёную воду, без льда из неизвестной воды. Фрукты — те, что чистите сами.</li>
+<li><b>Комары.</b> Репеллент, сетка над кроватью, светлая одежда с длинными рукавами вечером.</li>
+<li><b>Уважение к обычаям.</b> Спросите разрешения, прежде чем фотографировать людей. В мусульманских странах одевайтесь скромнее.</li>
+<li><b>Документы.</b> Копии паспорта и страховки — отдельно от оригиналов и в телефоне. Перед поездкой проверьте рекомендации МИД своей страны.</li>
+</ul>
+<p class="note">Правила въезда и требования к прививкам меняются — перед поездкой проверяйте их у врача и на официальных сайтах.</p>
+</section>
+
+<section class="card" id="istochniki">
+<h2>📚 Источники</h2>
+<ul class="note">
+<li><a href="https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index">ВОЗ: ультрафиолетовый индекс</a></li>
+<li><a href="https://www.who.int/news-room/questions-and-answers/item/radiation-sun-protection">ВОЗ: защита от солнца</a></li>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation">ВОЗ: ультрафиолетовое излучение и здоровье</a></li>
+<li><a href="https://www.cia.gov/the-world-factbook/countries/algeria/">CIA World Factbook: Алжир</a></li>
+<li><a href="https://www.cia.gov/the-world-factbook/countries/guinea/">CIA World Factbook: Гвинея</a></li>
+<li><a href="https://wwwnc.cdc.gov/travel/destinations/traveler/none/guinea">CDC: здоровье путешественника — Гвинея</a></li>
+<li><a href="https://www.ats.aq/e/antarctictreaty.html">Секретариат Договора об Антарктике</a></li>
+</ul>
+<p class="note">Страница познавательная и не заменяет консультацию врача.</p>
+</section>
+</main>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

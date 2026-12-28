@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Что можно и чего нельзя питомцам — Studio Factura</title>
+<meta name="description" content="Собаки, кошки, попугаи, морские свинки, кролики: что можно давать и чего категорически нельзя — с объяснением почему. И игра «Можно или нельзя?».">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07070f;--panel:#12131f;--ink:#f1efe9;--muted:#a7a3b4;--line:#2a2c3d;--gold:#f6cf63;--ok:#7fd88f;--no:#ff8a7a;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a2350,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;text-align:center;font:800 clamp(1.9rem,6vw,3.1rem)/1.1 var(--f-d);color:var(--gold)}
+.lead{margin:0 auto;max-width:62ch;text-align:center;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tabs button{border:2px solid #f6cf6366;background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font:800 16px var(--f-b);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.col{border-radius:20px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.col.ok{background:#0f1d14;border:1px solid #2f6b3c}.col.no{background:#1f1110;border:1px solid #8a3a30}
+.col h2{margin:0;font:800 1.35rem var(--f-d)}.col.ok h2{color:var(--ok)}.col.no h2{color:var(--no)}
+.it{display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:#0006}.it b{font-size:1.02rem}.it span{color:var(--muted);font-size:.95rem}
+.game{border:1px solid var(--gold);border-radius:22px;background:#1a1508;padding:18px;display:grid;gap:12px;justify-items:center;text-align:center}
+.game h2{margin:0;font:800 1.4rem var(--f-d);color:var(--gold)}
+.card{font:800 clamp(1.3rem,4.5vw,1.9rem)/1.25 var(--f-d);min-height:2.6em;display:grid;place-items:center;max-width:30ch}
+.who{color:var(--muted);font-weight:800}
+.gb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.gb button{border:0;border-radius:999px;padding:12px 26px;font:800 18px var(--f-b);cursor:pointer}
+#gy{background:var(--ok);color:#06210d}#gn{background:var(--no);color:#2a0a06}#gnext{background:var(--gold);color:#1a1406}
+#gres{max-width:56ch;font-weight:700}
+.alarm{border:1px solid #c0563f;border-radius:20px;background:#1d1210;padding:16px;display:grid;gap:6px}.alarm b{color:#ff9a7a}
+.fine{color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/vet-advice/">🩺 Советы ветеринара</a><a href="/nbn-zerkalo/memory-stones/">🪨 Камешки питомцев</a></nav>
+<h1>✅ Можно и ⛔ нельзя</h1>
+<p class="lead">Что можно давать домашним любимцам, а чего категорически нельзя — и почему. Многие привычные нам продукты и вещи для животных опасны, а иногда смертельны.</p>
+<div class="alarm"><p><b>🚨 Питомец что-то съел из списка «нельзя»?</b> Не ждите признаков и не лечите сами — сразу звоните ветеринару или в круглосуточную ветклинику. Скажите, что и сколько съел и когда. Заранее запишите их телефон на видном месте.</p></div>
+<div class="tabs" id="tabs"></div>
+<div class="cols"><section class="col ok"><h2>✅ Можно</h2><div id="ok" style="display:grid;gap:8px"></div></section><section class="col no"><h2>⛔ Категорически нельзя</h2><div id="no" style="display:grid;gap:8px"></div></section></div>
+<section class="game"><h2>🎮 Игра: можно или нельзя?</h2><div class="who" id="gwho"></div><div class="card" id="gcard"></div>
+<div class="gb" id="gbtn"><button type="button" id="gy">✅ Можно</button><button type="button" id="gn">⛔ Нельзя</button></div>
+<p id="gres" hidden></p><button type="button" id="gnext" hidden>Дальше →</button><p class="who" id="gscore"></p></section>
+<p class="fine">Это общие правила, а не замена врачу. Всё, что касается здоровья, лечения и питания вашего питомца, решает ветеринар. Проверено по материалам ASPCA, RSPCA, VCA и Merck Veterinary Manual.</p>
+</div>
+<script>
+(async()=>{const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const D=await (await fetch("/nbn-zerkalo/data/mozhno.json?v=1")).json();let cur=D.tabs[0].id;
+function tab(){$("tabs").innerHTML=D.tabs.map(t=>`<button type="button" data-id="${t.id}" aria-pressed="${t.id===cur}">${esc(t.t)}</button>`).join("");$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.id;tab();try{localStorage.setItem("sf-mozhno",cur)}catch{}});
+ const t=D.tabs.find(x=>x.id===cur),it=a=>a.map(([h,s])=>`<div class="it"><b>${esc(h)}</b><span>${esc(s)}</span></div>`).join("");$("ok").innerHTML=it(t.ok);$("no").innerHTML=it(t.no)}
+try{const s=localStorage.getItem("sf-mozhno");if(D.tabs.some(t=>t.id===s))cur=s}catch{}tab();
+// игра
+const Q=[];D.tabs.forEach(t=>{t.ok.forEach(([h,s])=>Q.push({w:t.t,h,s,y:1}));t.no.forEach(([h,s])=>Q.push({w:t.t,h,s,y:0}))});
+for(let i=Q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[Q[i],Q[j]]=[Q[j],Q[i]]}let k=0,sc=0,n=0;
+function ask(){const q=Q[k%Q.length];$("gwho").textContent=q.w;$("gcard").textContent=q.h;$("gres").hidden=true;$("gnext").hidden=true;$("gbtn").hidden=false}
+function ans(y){const q=Q[k%Q.length],r=y===q.y;n++;if(r)sc++;$("gres").hidden=false;$("gres").innerHTML=(r?"🎉 Правильно! ":"🙈 Не угадал. ")+(q.y?"<b style='color:var(--ok)'>Можно.</b> ":"<b style='color:var(--no)'>Нельзя!</b> ")+esc(q.s);$("gbtn").hidden=true;$("gnext").hidden=false;$("gscore").textContent=`Правильных ответов: ${sc} из ${n}`}
+$("gy").onclick=()=>ans(1);$("gn").onclick=()=>ans(0);$("gnext").onclick=()=>{k++;ask()};ask();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

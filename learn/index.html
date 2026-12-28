@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Научись у нас · Disce Nobiscum — Studio Factura</title>
+<meta name="description" content="Не знаешь, как сделать картинку, музыку или видео для своей записки? Покажем по шагам и дадим готовые слова, которые остаётся скопировать.">
+<meta property="og:title" content="Научись у нас · Learn with us — Note by Note">
+<meta property="og:description" content="Как сделать картинку, музыку и видео для своей записки: простые шаги и готовые слова для копирования.">
+<meta property="og:image" content="https://notebynote.world/img/emblemy/shurik.webp">
+<link rel="canonical" href="https://notebynote.world/learn/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0f1210;--panel:#171c18;--panel2:#202721;--ink:#eef3ee;--muted:#a7b5a9;--line:#2e3a30;--green:#6fd08a;--gold:#e9b44c;--red:#ef6b5b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1b3322,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:24px}
+.w>*{min-width:0}
+a{color:var(--green)}
+header{text-align:center;padding-top:8px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--green);text-transform:uppercase}
+h1{margin:.2em 0 .3em;font:800 clamp(2rem,6.5vw,3.3rem)/1.08 "Rubik",sans-serif;text-wrap:balance}
+h1 em{font-style:normal;color:var(--green)}
+header p{margin:0 auto;max-width:720px;color:var(--muted)}
+.hero{width:100%;border-radius:18px;border:1px solid var(--line);cursor:zoom-in;margin-top:16px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+nav.jump a{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:800;color:var(--ink)}
+h2{margin:0 0 12px;font:800 1.5rem/1.2 "Rubik",sans-serif;text-wrap:balance}
+h3{margin:0 0 6px;font:800 1.1rem/1.25 "Rubik",sans-serif;color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card>p{margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.box{background:var(--panel2);border-radius:14px;padding:14px;min-width:0}
+.box p{margin:0;color:var(--muted);font-size:15.5px}
+.list{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.list label{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border-radius:10px;padding:9px 12px;cursor:pointer}
+.list input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none}
+.list span{min-width:0}
+.list small{display:block;color:var(--muted);font-size:14px}
+.list label:has(input:checked){outline:1px solid var(--green)}
+.prog{font-weight:800;color:var(--green);margin:6px 0 0}
+.warn{border-left:4px solid var(--red)}
+.note{border-left:4px solid var(--gold)}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:10px 18px;font:800 15px "Nunito",sans-serif;background:var(--green);color:#0b1d10;cursor:pointer}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--muted)}
+.lat{margin:6px auto 0;max-width:760px;font-size:14px;color:var(--muted)}
+.lat b{color:var(--gold)}
+.uni{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.uni a{display:block;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.uni a:hover{border-color:var(--green)}
+.uni b{display:block;font:800 1.08rem/1.25 "Rubik",sans-serif;color:var(--gold);margin-bottom:4px}
+.uni span{color:var(--muted);font-size:15px}
+.uni .big{border-color:var(--green)}
+ol.steps{margin:6px 0 0;padding-left:22px}
+ol.steps li{margin:4px 0}
+.src a{word-break:break-word}
+select.cty{font:800 16px "Nunito",sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--green);border-radius:12px;padding:10px 14px;max-width:100%;margin:4px 0 12px}
+table.kg{border-collapse:collapse;width:100%;font-size:15px}
+table.kg th,table.kg td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+table.kg th{background:var(--panel2);color:var(--gold)}
+table.kg td:first-child{text-align:left}
+.tw{overflow-x:auto}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left}.hrow>div{min-width:0}.hrow p{margin-left:0!important;margin-right:0!important}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover}
+</style><style>.cp{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px;margin:10px 0 0}.cp pre{margin:0 0 10px;white-space:pre-wrap;word-break:break-word;font:15px/1.5 "Nunito",sans-serif;color:var(--ink)}.cp .btn{padding:8px 16px}</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/shurik.webp" alt="Шурик — друг и помощник Studio Factura" width="320" height="320"><div>
+<p class="kick">Disce nobiscum</p>
+<h1>Научись <em>у нас</em></h1>
+<p>Написал записку, но не знаешь, как сделать к ней картинку или музыку? Это нормально: все когда-то начинали с первого раза. Покажем по шагам, а слова для копирования дадим готовые.</p>
+<p class="lat"><b>Disce nobiscum</b> — по-латыни «учись с нами».</p>
+</div></div>
+<nav class="jump"><a href="#kartinka">🖼 Картинка</a><a href="#muzyka">🎵 Музыка</a><a href="#video">🎬 Видео</a><a href="#instrumenty">🧰 Наши инструменты</a></nav>
+</header>
+
+<section class="card note">
+<h2>С чего начать</h2>
+<p>Главное — идея, а не умение. Скажи её одним предложением по-русски, как другу: <b>кто или что, где, что происходит, какое настроение</b>. Остальное сделают программы, а мы покажем, как с ними разговаривать.</p>
+<p class="small">Картинки и музыку для личного пользования можно делать бесплатно. Аккаунты на чужих сервисах ты заводишь сам: пароли и коды мы никогда не просим.</p>
+</section>
+
+<section class="card" id="kartinka">
+<h2>🖼 Как сделать картинку</h2>
+<ol class="steps">
+<li><b>Придумай кадр.</b> Кто или что в кадре, где, какой свет, какое настроение. Например: бутылка с запиской на волне на закате.</li>
+<li><b>Открой генератор картинок.</b> Мы работаем в Arena AI, но подойдёт любой: русский язык они понимают.</li>
+<li><b>Вставь описание</b> и нажми создать. Выбери лучший из вариантов.</li>
+<li><b>Не нравится?</b> Не начинай заново: поменяй одну деталь (свет, цвет, время суток) и создай ещё раз.</li>
+<li><b>Подготовь файл.</b> Сжать, обрезать или изменить размер можно в нашей <a href="/nbn-zerkalo/foto/">Фото-мастерской</a>.</li>
+</ol>
+<div class="cp"><pre id="t1">Старая стеклянная бутылка с запиской плывёт по тихой волне на закате. Тёплый золотой свет, спокойное настроение, мягкие блики на воде, вид чуть сверху. Без надписей и букв.</pre><button class="btn" data-c="t1">Скопировать</button></div>
+<p class="small">Совет: слова «без надписей и букв» избавляют от кривых букв на картинке.</p>
+</section>
+
+<section class="card" id="muzyka">
+<h2>🎵 Как написать музыку</h2>
+<ol class="steps">
+<li><b>Реши, о чём песня.</b> Одна мысль: например, «я жду ответа на свою записку».</li>
+<li><b>Открой Suno</b> — сервис, который по словам и описанию стиля делает песню.</li>
+<li><b>Сначала вставь слова</b> в поле Lyrics. Сам текст не умеешь? Напиши четыре строчки простыми словами, как говоришь.</li>
+<li><b>Потом опиши стиль</b> в поле Style of Music: какая музыка, какой голос, какое настроение.</li>
+<li><b>Послушай два-три варианта</b> и оставь тот, где слышно твоё настроение.</li>
+</ol>
+<div class="cp"><pre id="t2">Тёплая мягкая песня под гитару и пианино, неторопливый ритм, нежный женский голос, настроение ожидания и надежды, чистый звук.</pre><button class="btn" data-c="t2">Скопировать стиль</button></div>
+<p class="small">Живой пример всего пути, от мелодии до готового ролика: <a href="/nbn-zerkalo/sotvorenie/">как создавалось «Сотворение Мира»</a>. Все слова оттуда открыты, бери и делай свою версию. Готовую музыку студии можно послушать в <a href="/nbn-zerkalo/muzyka-studii/">«Музыке студии»</a>.</p>
+</section>
+
+<section class="card" id="video">
+<h2>🎬 Как оживить картинку</h2>
+<p>Оживить картинку в короткий ролик, где герой говорит или поёт, сложнее: тут нужны и картинка, и голос, и точное движение губ. Этот шаг мы пока делаем сами в нашей студии. Пришли нам картинку и одну фразу о том, что должно происходить, и мы подскажем, как лучше.</p>
+<div class="acts"><a class="btn" href="/nbn-zerkalo/porta/">Написать нам</a><a class="btn o" href="/nbn-zerkalo/idei/">Вселенная идей</a></div>
+<p class="small">Нет возможности воплотить идею самому? В «Вселенной идей» можно прислать её нам: вместе с партнёрами постараемся её реализовать.</p>
+</section>
+
+<section class="card" id="instrumenty">
+<h2>🧰 Наши инструменты</h2>
+<div class="uni">
+<a href="/nbn-zerkalo/foto/"><b>Фото-мастерская</b><span>Сжать, обрезать, изменить размер и преобразовать картинку, не выходя с сайта.</span></a>
+<a href="/nbn-zerkalo/muzyka-studii/"><b>Музыка студии</b><span>Послушать, как звучат наши треки, и взять настроение для своей.</span></a>
+<a href="/nbn-zerkalo/sotvorenie/"><b>Как создавалось «Сотворение Мира»</b><span>Весь путь по шагам с открытыми словами для копирования.</span></a>
+<a href="/moi-klyuchi/"><b>Мои ключи</b><span>Подключи свои ключи и пользуйся инструментами за свой счёт.</span></a>
+</div>
+</section>
+
+<section class="card">
+<h2>А что научиться первым?</h2>
+<p>Картинку, песню или ролик? Напиши нам, с чего тебе интереснее начать и где застрял. Лучший ответ мы опубликуем главным на нашем ресурсе.</p>
+<div class="acts"><a class="btn" href="/nbn-zerkalo/porta/">Написать нам</a><a class="btn o" href="/nbn-zerkalo/stena/">Стена признаний</a><a class="btn o" href="/nbn-zerkalo/compitum/">Камень на распутье</a><a class="btn o" href="/nbn-zerkalo/mare/">Море страстей</a></div>
+</section>
+</div>
+<script>
+document.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.c).textContent,o=b.textContent;function ok(){b.textContent='Скопировано ✓';setTimeout(function(){b.textContent=o},1500)}
+try{navigator.clipboard.writeText(t).then(ok,function(){fb(t,ok)})}catch(e){fb(t,ok)}});});
+function fb(t,ok){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+</script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

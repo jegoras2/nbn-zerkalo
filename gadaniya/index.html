@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вселенная гаданий · Divinatio</title>
+<meta name="description" content="Старая и молодая цыганки гадают вместе: карты, кольцо на нитке, кофейная гуща, книга Пушкина, святочные гадания и гадания народов мира. Бесплатно и по-доброму.">
+<meta property="og:image" content="https://notebynote.world/img/gadaniya/obe.webp"><link rel="stylesheet" href="/nbn-zerkalo/sonnik/stil.css?v=2">
+<style>.kr{display:flex;gap:clamp(8px,2vw,18px);justify-content:center;margin:16px 0}.kt{width:min(29%,170px);aspect-ratio:5/7;perspective:900px;border:0;background:none;padding:0;cursor:pointer}.kt i{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s;font-style:normal}.kt.o i{transform:rotateY(180deg)}.kt span{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 18px #0008}.kt .z{background:repeating-linear-gradient(45deg,#7a1f2b 0 8px,#8f2a38 8px 16px);border:5px solid #f3e3bd}.kt .l{transform:rotateY(180deg);background:#fbf4e2;color:#1b1420;display:grid;place-content:center;text-align:center;font:700 clamp(26px,7vw,52px)/1.1 Georgia,serif}.kt .l.r{color:#b3202f}.kt small{display:block;font:600 13px system-ui;color:#6a5a48}.kt:focus-visible{outline:3px solid var(--gold);border-radius:14px}.pos{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);color:var(--mut);font-size:14px}.pos span{width:min(29%,170px);text-align:center}
+#may{display:block;margin:0 auto;width:min(100%,420px);height:auto}#cup{display:block;margin:0 auto 12px;width:min(100%,360px);height:auto;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.kt i{transition:none}}.gr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.gr2 img{aspect-ratio:16/9;object-fit:cover}@media(max-width:560px){.gr2{gap:8px}}</style></head><body><main class="wrap"><p style="margin:0 0 10px"><a href="/nbn-zerkalo/">← Studio Factura</a></p>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/divinatio.webp" alt="Studio Factura · Divinatio: три старинные карты и кольцо на нитке"><div>
+<h1>Вселенная гаданий</h1><p class="lat" translate="no">DIVINATIO · гадание</p>
+<p>Здесь гадают вдвоём. Старая цыганка читает знаки так, как читала её бабушка. Молодая слушает, улыбается и говорит, что с этим делать завтра утром. Обе ничего за это не берут.</p></div></div>
+
+<div class="gr2"><img class="img" src="/nbn-zerkalo/img/gadaniya/obe.webp" alt="Старая и молодая цыганки гадают вместе" loading="lazy"><img class="img" src="/nbn-zerkalo/img/gadaniya/molodaya.webp" alt="Молодая цыганка показывает карту" loading="lazy"></div>
+<section class="card" id="karty"><h2>Карты: было, есть, будет</h2><p>Задумай, о чём спросить. Потом открой карты, слева направо.</p><div class="kr" id="kr"></div><div class="pos"><span>было</span><span>есть</span><span>будет</span></div><div id="ko" aria-live="polite"></div><div class="row" style="justify-content:center"><button class="btn m" id="kn">Разложить заново</button></div></section>
+
+<section class="card" id="kolco"><h2>Кольцо на нитке: да или нет</h2><label for="vq">Твой вопрос</label><input type="text" id="vq" maxlength="140" placeholder="Соглашаться ли мне?"><canvas id="may" width="840" height="560" aria-label="Кольцо качается на нитке"></canvas><div class="row" style="justify-content:center"><button class="btn m" id="mb">Отпустить кольцо</button></div><div id="mo" aria-live="polite"></div></section>
+
+<section class="card" id="kofe"><h2>Кофейная гуща</h2><p>Чашку перевернули, гуща стекла. Смотри, не торопись: что ты там видишь?</p><canvas id="cup" width="720" height="720" aria-label="Чашка с кофейной гущей"></canvas><div class="chips" id="cw" style="justify-content:center"></div><div id="co" aria-live="polite"></div><div class="row" style="justify-content:center"><button class="btn" id="cn">Другая чашка</button></div></section>
+
+<section class="card" id="kniga"><h2>Гадание по книге</h2><p>Так гадали в каждом доме: задумать вопрос, открыть наугад и прочесть строку. У нас раскрыт Пушкин.</p><div class="row"><button class="btn m" id="pb">Открыть страницу</button></div><div id="po" aria-live="polite"></div></section>
+
+<section class="card" id="svyatki"><h2>Святки: время гадать</h2><p>От Рождества до Крещения граница между «было» и «будет» считалась тонкой. Жуковский записал это в «Светлане»: «Раз в крещенский вечерок девушки гадали: за ворота башмачок, сняв с ноги, бросали».</p><div class="grid">
+<div class="tile"><h3>Башмачок</h3><p>Брось через ворота. Куда носок показал, оттуда и ждать жениха. На дом показал: год дома посидишь.</p></div>
+<div class="tile"><h3>Воск на воду</h3><p>Растопи огарок, вылей в холодную воду и гляди, что застыло. Со взрослыми и над раковиной.</p></div>
+<div class="tile"><h3>Яблочная кожура</h3><p>Сними одной лентой и брось через левое плечо. Легла буквой, с неё и имя начнётся.</p></div>
+<div class="tile"><h3>Подслушать слово</h3><p>Загадай и выйди за дверь. Первое услышанное слово и есть ответ.</p></div>
+<div class="tile"><h3>Гребень под подушкой</h3><p>«Суженый-ряженый, приди, расчеши». А что приснилось, расскажи <a href="/nbn-zerkalo/sonnik/">бабушке</a>.</p></div>
+<div class="tile"><h3>Лучина</h3><p>Горит ровно, жизнь ровная, трещит, шумная. Нынче берут длинную спичку и мисочку с водой рядом.</p></div></div></section>
+
+<section class="card" id="mir"><h2>Как гадали на земле</h2><img class="img" src="/nbn-zerkalo/img/cygane-gadanie/karty.webp" alt="Гадание на старых картах при свече" loading="lazy" style="margin-bottom:14px"><div class="grid">
+<div class="tile"><h3>Китай: Книга Перемен</h3><p>Стебли тысячелистника или три монеты складывают одну из 64 гексаграмм. Книге около трёх тысяч лет.</p></div>
+<div class="tile"><h3>Греция: Дельфы</h3><p>Пифия говорила загадками. Крёзу сказали: перейдёшь реку, разрушишь великое царство. Он перешёл и разрушил своё.</p></div>
+<div class="tile"><h3>Рим: авгуры</h3><p>По полёту птиц решали, начинать ли сражение. Отсюда слово «инаугурация».</p></div>
+<div class="tile"><h3>Вавилон: печень</h3><p>По печени овцы читали волю богов. Сохранились глиняные модели для учеников.</p></div>
+<div class="tile"><h3>Север: руны</h3><p>Тацит писал, как германцы бросали на белую ткань палочки со знаками. Нынешние толкования рун намного моложе.</p></div>
+<div class="tile"><h3>Йоруба: Ифа</h3><p>Восемь половинок ореха на цепочке и 256 знаков со стихами. ЮНЕСКО хранит Ифа как наследие человечества.</p></div>
+<div class="tile"><h3>Европа: Таро</h3><p>В XV веке в Италии этими картами просто играли. Гадать по ним стали лишь в XVIII веке.</p></div>
+<div class="tile"><h3>Индия: ладонь</h3><p>Линии руки читают в Индии, Китае и у цыган. Ладонь помнит труд, а судьбу пишет хозяин.</p></div>
+<div class="tile"><h3>Кавказ и Восток: бобы и кофе</h3><p>Сорок один боб на платке или гуща на блюдце. Гадают после разговора, а не вместо него.</p></div></div></section>
+
+<section class="card" id="chestno"><h2>Скажем честно</h2><p>Карты и кольцо не знают будущего, у них всё выпадает случайно. А вот ты, пока смотришь на них, вдруг понимаешь, чего хочешь и чего боишься. В этом и вся сила.</p><p><b>Настоящая гадалка не пугает.</b> Если тебе сказали «порча», «венец безбрачия», «сними деньги, я их почищу», это обман. Уходи, не прощаясь, и расскажи близким. <a href="/nbn-zerkalo/ne-popast-na-moshennikov/">Как не попасться мошенникам</a>.</p><p>Важное про здоровье, деньги и суд решай не по картам, а с врачом, с цифрами и с юристом.</p></section>
+
+<section class="card"><h2>А тебе гадали?</h2><div class="gr2"><img class="img" src="/nbn-zerkalo/img/gadaniya/obe-2.webp" alt="Две цыганки за столом с картами" loading="lazy"><img class="img" src="/nbn-zerkalo/img/gadaniya/molodaya-2.webp" alt="Молодая цыганка с картой" loading="lazy"></div><p>Что сказали и сбылось ли? Лучшую историю опубликуем здесь: <b>partners@studiofactura.com</b></p><div class="grid"><a class="tile" href="/nbn-zerkalo/sonnik/"><b>Сонник бабушки</b><p>Расскажи, что снилось</p></a><a class="tile" href="/nbn-zerkalo/predchuvstvie/"><b>Предчувствие и знаки судьбы</b><p>Тревога это или знак</p></a><a class="tile" href="/nbn-zerkalo/cygane-gadanie/"><b>Цыганское гадание</b><p>Драбарипе, живая история из нашей семьи</p></a><a class="tile" href="/nbn-zerkalo/tayny-dar/"><b>Вселенная тайного дара</b><p>Исцеление, ясновидящие, интуиция</p></a><a class="tile" href="/nbn-zerkalo/compitum/"><b>Компас судьбы</b><p>Камень на распутье</p></a><a class="tile" href="/nbn-zerkalo/kartochnye-igry/"><b>Карточные игры</b><p>А в карты ещё и играют</p></a></div></section>
+</main><script src="/nbn-zerkalo/gadaniya/gadaniya.js?v=3"></script>
+<script src="/nbn-zerkalo/sf-lang.js"></script><script src="/nbn-zerkalo/sf-share.js"></script><script src="/nbn-zerkalo/sf-zoom.js"></script><script src="/nbn-zerkalo/sf-back.js?v=3"></script></body></html>

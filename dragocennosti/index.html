@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная драгоценностей — Studio Factura</title>
+<meta name="description" content="Вселенная драгоценностей Studio Factura: камни и металлы простыми словами. Чем бронза отличается от золота, жемчуг от бриллианта, и почему каждый друг — драгоценный.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0b0912;--panel:#15121d;--ink:#f3eee6;--muted:#b7aec4;--line:#2d2738;--gold:#f6cf63;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#2c1f45,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:18px 0 0;display:grid;gap:10px;justify-items:center}
+h1{margin:0;font:800 clamp(2rem,6vw,3.6rem)/1.05 var(--f-d);background:linear-gradient(90deg,#ff7a8a,#f6cf63,#6fd3a0,#7ea8ff,#e6e3ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+header p{margin:0;max-width:62ch;color:var(--muted)}
+h2{margin:0 0 4px;font:800 1.6rem/1.2 var(--f-d);text-wrap:balance}
+.sub{margin:0 0 14px;color:var(--muted);max-width:70ch}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:820px){.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:12px;display:grid;gap:6px;text-align:center;align-content:start;min-width:0}
+.c img{width:100%;aspect-ratio:3/4;object-fit:contain;filter:drop-shadow(0 10px 14px #000b)}
+.c b{font:800 1.15rem/1.2 var(--f-d)}
+.c small{color:var(--muted);font-size:.9rem;line-height:1.35}
+.sp{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin:4px 0 0;text-align:left;font-size:.88rem}.sp dt{color:var(--muted);font-weight:700}.sp dd{margin:0;font-weight:800;min-width:0}.meter{display:grid;gap:4px;text-align:left;font-size:.82rem;color:var(--muted);font-weight:700}.meter i{display:block;height:8px;border-radius:9px;background:#2d2738;position:relative;overflow:hidden}.meter i:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:linear-gradient(90deg,#f6cf63,#ff9a6b);border-radius:9px}.c .fact{font-size:.92rem;color:#e7e0f0;text-align:left;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.fb-stage{position:relative;border:1px solid #f6cf6355;border-radius:22px;overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,#3a2c52,#0d0a14);aspect-ratio:4/3;max-height:560px;width:100%;max-width:100%}.fb-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.fb-msg{position:absolute;inset:auto 0 12px;text-align:center;color:var(--muted);font-size:.9rem;pointer-events:none}.fb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.fb-tab{border:1px solid #f6cf6366;background:#1a1522;color:var(--ink);border-radius:999px;padding:8px 14px;font:700 .95rem var(--f-b);cursor:pointer}.fb-tab[aria-pressed="true"]{background:var(--gold);color:#1d1a14}.fb-tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fbk{border:1px solid #f6cf6355;border-radius:22px;padding:18px;background:#1a1522;display:grid;gap:10px}.fbk-steps{margin:0;padding-left:1.3em;display:grid;gap:6px}.fbk-prompt{border:1px dashed #f6cf6388;border-radius:14px;padding:12px;display:grid;gap:10px;background:#0006}.fbk-prompt p{margin:0;font-size:.92rem;line-height:1.5}.fbk-prompt button{justify-self:start}.fbk-prize{margin:0;font-weight:700;color:var(--gold)}.sel{user-select:all;color:var(--gold)}
+.fbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.fbs-c{margin:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}.fbs-i{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff}.fbs-i img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}.fbs-c figcaption{padding:12px;font-size:.92rem;color:var(--muted)}.fbs-c b{color:var(--ink)}
+.fb-note{margin:10px 0 0;color:var(--muted);font-size:.85rem}
+.quiz{border:1px solid #f6cf6355;border-radius:22px;background:#1a1522;padding:18px;display:grid;gap:12px}
+.quiz .q{font:800 1.2rem/1.3 var(--f-d)}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz button{border:2px solid #f6cf6388;background:transparent;color:var(--ink);border-radius:999px;padding:10px 16px;font:800 1rem var(--f-b);cursor:pointer}
+.quiz button.ok{background:#2f7a52;border-color:#2f7a52}.quiz button.no{background:#7a2f3a;border-color:#7a2f3a}
+.quiz .res{min-height:1.5em;color:var(--muted);font-weight:700}
+.soul{border:1px dashed #f6cf6388;border-radius:22px;padding:20px;display:grid;gap:8px;background:#f6cf630a}
+.soul a{color:var(--gold);font-weight:800}
+footer{color:var(--muted);text-align:center;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/memory-stones/">🪨 Камешки питомцев</a></nav>
+<header>
+<h1>Вселенная драгоценностей</h1>
+<p>Золото и серебро, рубин и изумруд, жемчуг и бриллиант. Здесь мы простыми словами рассказываем, откуда берутся драгоценности, чем они отличаются и почему их так ценят. А помогает нам король Жора: его статуэтки сделаны из всего, что блестит!</p>
+</header>
+
+<section>
+<h2>🥇 Металлы наград</h2>
+<p class="sub">Сравни четыре статуэтки: цвет, блеск и вес. Если отлить Жору размером со стакан (250 см³), платиновый будет весить в два с половиной раза больше бронзового!</p>
+<div class="grid g4" id="metals"></div>
+</section>
+
+<section>
+<h2>💎 Драгоценные камни</h2>
+<p class="sub">Жемчуг рождается в раковине, изумруд и рубин растут в горах миллионы лет, а бриллиант — самый твёрдый камень на Земле. Твёрдость камней измеряют по шкале Мооса от 1 (тальк) до 10 (алмаз): более твёрдый камень царапает более мягкий.</p>
+<div class="grid g5" id="gems"></div>
+</section>
+
+<section id="faberzhe">
+<h2>🥚 Яйца Фаберже в 3D</h2>
+<div class="fb-tabs" role="group" aria-label="Выбери яйцо"><button type="button" class="fb-tab" data-m="kurochka" aria-pressed="true">🐔 «Курочка», 1885</button><button type="button" class="fb-tab" data-m="transsib" aria-pressed="false">🚂 «Транссибирский экспресс», 1900</button></div>
+<p class="sub" id="fbText"></p>
+<div class="fb-stage"><canvas id="fbCanvas" aria-label="3D-модель яйца Фаберже «Курочка», можно вращать"></canvas><div class="fb-msg" id="fbMsg">Загружаю 3D-модель…</div></div>
+<p class="fb-note" id="fbNote"></p>
+</section>
+
+<section id="skoro-3d"><h2>✨ Скоро в 3D</h2><p class="sub">Эти яйца мы сейчас готовим в 3D: отдельно скорлупа, подставка и сюрприз, чтобы яйцо можно было открыть. Картинки сделала Studio Factura, это не фотографии оригиналов.</p><div class="fbs"><figure class="fbs-c"><div class="fbs-i"><img src="/nbn-zerkalo/img/faberzhe/zimnee.webp" alt="«Зимнее»" loading="lazy"><img src="/nbn-zerkalo/img/faberzhe/zimnee-otkryto.webp" alt="«Зимнее»: что внутри" loading="lazy"></div><figcaption><b>«Зимнее»</b> · 1913<br>Яйцо из горного хрусталя, на нём морозные узоры и бриллианты, как иней на окне. Стоит на льдине из хрусталя. Сюрприз внутри — корзинка весенних цветов: лесные ветреницы из белого кварца с листьями из нефрита. Зима прячет внутри весну.</figcaption></figure><figure class="fbs-c"><div class="fbs-i"><img src="/nbn-zerkalo/img/faberzhe/pavlin.webp" alt="«Павлин»" loading="lazy"><img src="/nbn-zerkalo/img/faberzhe/pavlin-chasti.webp" alt="«Павлин»: что внутри" loading="lazy"></div><figcaption><b>«Павлин»</b> · 1908<br>Прозрачное яйцо из горного хрусталя на золотой подставке. Внутри на золотом деревце сидит заводной павлин из золота и эмали: если его завести, он ходит, поворачивает голову и раскрывает хвост.</figcaption></figure><figure class="fbs-c"><div class="fbs-i"><img src="/nbn-zerkalo/img/faberzhe/landyshi.webp" alt="«Ландыши»" loading="lazy"><img src="/nbn-zerkalo/img/faberzhe/landyshi-chasti.webp" alt="«Ландыши»: что внутри" loading="lazy"></div><figcaption><b>«Ландыши»</b> · 1898<br>Розовая эмаль, ландыши из жемчуга и зелёные листья, на четырёх изогнутых ножках. Если повернуть жемчужную кнопку, из яйца поднимаются три маленьких портрета: император Николай II и две его дочки, Ольга и Татьяна.</figcaption></figure></div></section>
+
+<section id="konkurs-faberzhe" class="fbk">
+<h2>🏆 Конкурс «Следующее яйцо Фаберже»</h2>
+<p class="sub">Последнее императорское яйцо сделали больше ста лет назад. А каким было бы следующее, если бы его делали сегодня? Придумай своё: тему, цвет эмали, камень подставки и сюрприз внутри. Сгенерируй картинку и пришли нам.</p>
+<ol class="fbk-steps">
+<li>Скопируй задумка ниже и замени слова в квадратных скобках своими.</li>
+<li>Вставь его в любой генератор картинок, например Arena или Kling, и сделай картинку.</li>
+<li>Пришли картинку на <b class="sel">partners@studiofactura.com</b>: напиши своё имя и название яйца.</li>
+<li>Все работы появятся здесь. Победителя выберут люди своими голосами, без жюри.</li>
+</ol>
+<div class="fbk-prompt"><p id="fbkP">An imagined new imperial Easter egg in the style of Carl Fabergé, as if made in 2026, on the theme of [YOUR THEME]. The shell is covered in translucent [COLOUR] guilloché enamel with fine gold ornaments and small diamonds, standing on a stand of [STONE]. The egg is shown slightly open, revealing the surprise inside: [SURPRISE]. Museum photo, soft studio light, white background, photorealistic, high detail</p><button type="button" class="fb-tab" id="fbkCopy">Копировать задумку</button></div>
+<p class="fb-note">По-русски: «Придуманное новое императорское яйцо в стиле Фаберже 2026 года на тему [ТЕМА]. Эмаль цвета [ЦВЕТ], золото и бриллианты, подставка из [КАМЕНЬ], внутри сюрприз: [СЮРПРИЗ]». Пример: тема — «наша семья», цвет — тёмно-зелёный, камень — малахит, сюрприз — золотое деревце с крошечными портретами.</p>
+<p class="fbk-prize">🎁 Победителю — приз от Studio Factura, а его яйцо мы сделаем в 3D и поставим здесь рядом с настоящими.</p>
+</section>
+
+<section class="quiz" aria-labelledby="qz">
+<div class="q" id="qz"></div>
+<div class="opts" id="qo"></div>
+<div class="res" id="qr" aria-live="polite"></div>
+</section>
+
+<section class="soul">
+<h2>💛 Самое драгоценное</h2>
+<p>Самые дорогие сокровища не лежат в шкатулке. Это мама и папа, бабушка и дедушка, друзья и наши любимые питомцы. Каждый друг — драгоценный камешек, которого невозможно купить.</p>
+<p><a href="/nbn-zerkalo/memory-stones/">Положить драгоценный камешек для друга →</a></p>
+</section>
+
+<footer>© 2026 Studio Factura · Вселенная драгоценностей</footer>
+</div>
+<script>
+(()=>{
+const M=[["bronze","Бронза","3-е место","Сплав меди и олова. Из бронзы делали первые инструменты — был даже «бронзовый век».",{"Состав":"медь ≈ 88% + олово ≈ 12%","Плотность":"≈ 8,8 г/см³","Плавится":"≈ 950 °C"},2.2],
+["silver","Серебро","2-е место","Блестит ярче всех металлов, а со временем темнеет. Серебряные ложки чистят зубной пастой.",{"Знак":"Ag (№ 47)","Плотность":"10,5 г/см³","Плавится":"962 °C","Твёрдость":"2,5–3 по Моосу"},2.6],
+["gold","Золото","1-е место","Не ржавеет тысячи лет. Всё золото мира поместилось бы в куб со стороной примерно 22 метра.",{"Знак":"Au (№ 79)","Плотность":"19,3 г/см³","Плавится":"1064 °C","Твёрдость":"2,5–3 по Моосу"},4.8],
+["platinum","Платина","за 10 золотых","Тяжелее и реже золота. Её используют в украшениях и даже в автомобилях.",{"Знак":"Pt (№ 78)","Плотность":"21,4 г/см³","Плавится":"1768 °C","Твёрдость":"3,5–4 по Моосу"},5.4]];
+const G=[["pearl","Жемчуг","рождается в раковине","Песчинка попадает в раковину, и моллюск годами покрывает её перламутром.",{"Из чего":"перламутр","Твёрдость":"2,5–4,5 по Моосу","Плотность":"≈ 2,7 г/см³"},3.5],
+["emerald","Изумруд","зелёный камень","Почти у каждого изумруда внутри есть «сад» — крошечные трещинки и включения.",{"Минерал":"берилл","Цвет даёт":"хром и ванадий","Твёрдость":"7,5–8 по Моосу","Плотность":"≈ 2,7 г/см³"},7.75],
+["sapphire","Сапфир","синий камень","Сапфиры бывают не только синими, но и розовыми, жёлтыми и даже зелёными.",{"Минерал":"корунд","Цвет даёт":"железо и титан","Твёрдость":"9 по Моосу","Плотность":"≈ 4,0 г/см³"},9],
+["ruby","Рубин","красный камень","Рубин и сапфир — один и тот же минерал, корунд. Отличается только цвет.",{"Минерал":"корунд","Цвет даёт":"хром","Твёрдость":"9 по Моосу","Плотность":"≈ 4,0 г/см³"},9],
+["diamond","Бриллиант","самый твёрдый","Бриллиант — это гранёный алмаз. Алмаз состоит из углерода, как и простой графит в карандаше.",{"Минерал":"алмаз (углерод)","Твёрдость":"10 по Моосу — максимум","Плотность":"3,5 г/см³"},10]];
+const card=([k,n,t,f,sp,v],kind)=>{const c=document.createElement("article");c.className="c";c.innerHTML='<img alt="" loading="lazy"><b></b><small></small><dl class="sp"></dl><div class="meter"><span></span><i></i></div><p class="fact"></p>';const dl=c.querySelector("dl");Object.entries(sp).forEach(([a,b])=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=a;dd.textContent=b;dl.append(dt,dd)});const me=c.querySelector(".meter");if(kind==="m"){me.querySelector("span").textContent="Статуэтка размером со стакан весила бы ≈ "+String(v).replace(".",",")+" кг";me.querySelector("i").style.setProperty("--w",(v/5.4*100)+"%")}else{me.querySelector("span").textContent="Твёрдость: "+String(v).replace(".",",")+" из 10";me.querySelector("i").style.setProperty("--w",(v*10)+"%")}const i=c.querySelector("img");i.src="/nbn-zerkalo/img/awards/king-"+k+"-lg.webp";i.alt="Статуэтка короля Жоры: "+n.toLowerCase();c.querySelector("b").textContent=n;c.querySelector("small").textContent=t;c.querySelector(".fact").textContent=f;return c};
+M.forEach(x=>document.getElementById("metals").append(card(x,"m")));G.forEach(x=>document.getElementById("gems").append(card(x,"g")));
+const Q=[["Какой камень самый твёрдый?",["Рубин","Алмаз","Жемчуг"],1],["Где рождается жемчуг?",["В горах","В раковине","В реке"],1],["Рубин и сапфир — это…",["один минерал","разные металлы","стекло"],0],["Какой металл не ржавеет тысячи лет?",["Золото","Железо","Бронза"],0],["Что тяжелее: золото или платина?",["Золото","Платина","Одинаково"],1],["Что из этого твёрже?",["Изумруд","Сапфир","Жемчуг"],1],["Из чего состоит алмаз?",["Из углерода","Из стекла","Из кварца"],0],["Какой металл плавится при самой высокой температуре?",["Серебро","Золото","Платина"],2]];
+let i=0;const qz=document.getElementById("qz"),qo=document.getElementById("qo"),qr=document.getElementById("qr");
+const show=()=>{const [q,o,a]=Q[i%Q.length];qz.textContent="❓ "+q;qr.textContent="";qo.innerHTML="";o.forEach((t,j)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{qo.querySelectorAll("button").forEach(x=>x.disabled=true);b.classList.add(j===a?"ok":"no");if(j!==a)qo.children[a].classList.add("ok");qr.textContent=j===a?"Правильно! ✨":"Почти! Правильный ответ подсвечен.";setTimeout(()=>{i++;show()},1800)};qo.append(b)})};show();
+})();
+</script>
+<script>document.getElementById('fbkCopy').addEventListener('click',async e=>{const t=document.getElementById('fbkP').textContent,b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='Скопировано ✓'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('fbkP'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделено — скопируй'}setTimeout(()=>b.textContent='Копировать задумку',2500)});</script>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from '/nbn-zerkalo/lib/three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from '/nbn-zerkalo/lib/three/addons/controls/OrbitControls.js';
+const M={kurochka:{t:"«Курочка» — самое первое императорское пасхальное яйцо. Его сделал ювелир Карл Фаберже в 1885 году: император Александр III подарил его на Пасху жене, Марии Фёдоровне. Снаружи — простое белое яйцо из эмали. Внутри — золотой желток, а в желтке — золотая курочка с рубиновыми глазками. Покрути пальцем и загляни внутрь.",n:"Модель сделана Studio Factura по фотографиям, это не скан оригинала. Настоящее яйцо хранится в Музее Фаберже в Санкт-Петербурге."},
+transsib:{t:"«Транссибирский экспресс» — яйцо 1900 года в честь Великого Сибирского железного пути. Его заказал император Николай II для императрицы Александры Фёдоровны. На серебряном поясе выгравирована карта дороги, яйцо держат золотые грифоны на подставке из белого оникса. Сюрприз внутри — крошечный заводной поезд из золота и платины: паровоз и пять вагонов.",n:"Модель сделана Studio Factura по фотографиям, это не скан оригинала. Настоящее яйцо хранится в Оружейной палате Московского Кремля."}};
+const cv=document.getElementById('fbCanvas'),msg=document.getElementById('fbMsg'),txt=document.getElementById('fbText'),note=document.getElementById('fbNote');
+let r,sc,cam,oc,cur=null,cache={},ready=false;
+function show(id){txt.textContent=M[id].t;note.textContent=M[id].n;document.querySelectorAll('.fb-tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===id));if(ready)load(id)}
+function init(){
+ r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+ sc=new THREE.Scene();const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.BoxGeometry(10,10,10),new THREE.MeshBasicMaterial({color:0x8a7a6a,side:THREE.BackSide})));
+ [[0,4.9,0,6,6,0xffffff,4],[4.9,1,1,3,3,0xfff1d6,3],[-4.9,1,-1,3,3,0xd6e4ff,2],[0,1,4.9,3,3,0xffffff,2]].forEach(([x,y,z,w,h,c,k])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)});
+ sc.environment=new THREE.PMREMGenerator(r).fromScene(es,0.04).texture;
+ sc.add(new THREE.HemisphereLight(0xfff4e0,0x2a2030,0.6));const d=new THREE.DirectionalLight(0xffffff,1.6);d.position.set(2,3,2);sc.add(d);
+ cam=new THREE.PerspectiveCamera(35,1,0.01,50);oc=new OrbitControls(cam,cv);oc.enableDamping=true;oc.autoRotate=true;oc.autoRotateSpeed=1.2;oc.enablePan=false;
+ cv.addEventListener('pointerdown',()=>oc.autoRotate=false);
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+ (function loop(){requestAnimationFrame(loop);oc.update();r.render(sc,cam)})();ready=true;
+}
+function place(g){if(cur)sc.remove(cur);cur=g;sc.add(g);const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3()).length();oc.target.copy(c);cam.position.set(c.x+sz*0.55,c.y+sz*0.35,c.z+sz*0.8);oc.minDistance=sz*0.35;oc.maxDistance=sz*3;oc.autoRotate=true;oc.update();msg.hidden=false;msg.textContent='Крути пальцем · приближай двумя пальцами';clearTimeout(place.t);place.t=setTimeout(()=>msg.hidden=true,4000)}
+function load(id){if(cache[id])return place(cache[id]);msg.hidden=false;msg.textContent='Загружаю 3D-модель…';
+ new GLTFLoader().load('/nbn-zerkalo/models/faberzhe/'+id+'.glb',g=>{cache[id]=g.scene;if(document.querySelector('.fb-tab[aria-pressed="true"]').dataset.m===id)place(g.scene)},e=>{if(e.total)msg.textContent='Загружаю 3D-модель… '+Math.round(e.loaded/e.total*100)+'%'},()=>msg.textContent='Не удалось загрузить модель. Обнови страницу.')}
+document.querySelectorAll('.fb-tab').forEach(b=>b.onclick=()=>show(b.dataset.m));
+show('kurochka');
+const go=()=>{init();load(document.querySelector('.fb-tab[aria-pressed="true"]').dataset.m)};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'300px'});io.observe(cv)}else go();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

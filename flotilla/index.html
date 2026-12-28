@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flotilla — дежурство дронов парами и блоками · Studio Factura</title>
+<meta name="description" content="Планировщик и симулятор автоматической работы дронов: пары и блоки, мобильные станции зарядки и замены батарей, охрана периметра, поиск людей, тушение. Считает, сколько дронов, батарей и зарядок нужно для непрерывной работы, и сравнивает более мощные и дополнительные батареи.">
+<style>
+:root{--bg:#0e1612;--panel:#151f1a;--line:#2a3a31;--ink:#ecebe6;--mut:#9fb0a5;--acc:#8be08a;--gold:#e0b45c;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:100vh}
+.stage{padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.brand{font-weight:800;letter-spacing:.5px}.brand b{color:var(--acc)}.brand small{display:block;color:var(--mut);font-weight:500;letter-spacing:0;font-size:12.5px}
+#map{width:100%;height:auto;background:#0b120e;border:1px solid var(--line);border-radius:12px;display:block;touch-action:none}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+.bar button,.btn{border:1px solid var(--line);background:#1b2b22;color:var(--ink);border-radius:9px;padding:8px 11px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.bar button.on{background:var(--acc);color:#082008;border-color:var(--acc)}
+.btn.gold{background:var(--acc);color:#082008;border-color:var(--acc)}
+.kpi{display:flex;flex-wrap:wrap;gap:6px}.kpi span{background:#101a15;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px}.kpi b{color:var(--acc)}
+.side{background:var(--panel);border-left:1px solid var(--line);padding:12px 14px 40px;overflow:auto;max-height:100vh}
+h3{font-size:14px;color:var(--acc);margin:16px 0 6px}h3:first-child{margin-top:2px}
+label{display:block;color:var(--mut);font-size:12.5px;margin:7px 0 3px}
+input[type=number],select{width:100%;background:#0f1914;border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:#8be08a}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.note{color:var(--mut);font-size:12.5px;margin:6px 0}
+.warn{color:#ffd9a8;font-size:12.5px;margin:8px 0;padding:8px 10px;border:1px solid #6a5a2a;border-radius:8px;background:#241f12}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+tr.sel td{background:#1d3326}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kv div{background:#101a15;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--mut)}.kv b{display:block;color:var(--ink);font-size:14.5px}
+.legal{font-size:12px;color:var(--mut);margin:12px 0 4px}.legal a{color:var(--acc)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);max-height:none}}
+.av{width:52px;height:52px;border-radius:13px;vertical-align:middle;margin-right:10px;flex:none;float:left}</style>
+</head>
+<body>
+<div class="app">
+<div class="stage">
+ <div class="brand"><img class="av" src="/nbn-zerkalo/img/ava/flotilla.webp" alt="Flotilla"><h1 style="all:unset"><b>FLOTILLA</b> AERIA<small>Дежурство дронов парами и блоками · Studio Factura</small></h1></div>
+ <div class="bar" id="tools">
+  <button data-t="poly" class="on">✏️ Рисовать зону</button><button data-t="st">🔌 Станция</button><button data-t="fire">🔥 Очаг</button><button id="clr">Очистить зону</button>
+ </div>
+ <canvas id="map" width="1000" height="600"></canvas>
+ <div class="bar"><button id="play" class="on">▶ Пуск</button><button id="rst">↺ Сначала</button>
+  <select id="spd" style="width:auto"><option value="1">×1</option><option value="10">×10</option><option value="60" selected>×60</option><option value="300">×300</option><option value="900">×900</option></select></div>
+ <div class="kpi" id="kpi"></div>
+ <p class="note">Нажимайте на карте: «Рисовать зону» ставит углы охраняемого участка или области поиска (сделайте не меньше 3 точек), «Станция» ставит мобильную станцию зарядки и замены батарей, «Очаг» ставит место пожара или спасения. Масштаб карты 1000 × 600 м.</p>
+</div>
+<div class="side">
+ <h3>Что делаем</h3>
+ <select id="mode"><option value="patrol">Охрана периметра (дежурство без перерывов)</option><option value="search">Поиск людей на площади</option><option value="fire">Тушение: рейсы за водой</option><option value="win">Тушение через окна: капсулы с пусковой</option></select>
+ <div id="winc" hidden class="row"><div><label>Зарядов в пусковой</label><input id="wN" type="number" min="1" max="12"></div><div><label>Секунд зависания на выстрел</label><input id="wH" type="number" min="2" max="30"></div><div><label>Окон потушить (выстрелов всего)</label><input id="wW" type="number" min="1" max="200"></div><p class="mut" style="font-size:13px;margin:0">Данные берутся со страницы <a href="/nbn-zerkalo/dronum/shary">«Дрон тушит через окно»</a>. Время полёта берётся из Dronum: учти там массу пусковой и зарядов.</p></div>
+ <h3>Дрон (из Dronum)</h3>
+ <div id="dinfo"></div>
+ <div class="btns"><a class="btn" href="/nbn-zerkalo/dronum/" style="text-decoration:none;display:inline-block;margin-top:6px">Изменить в Dronum</a></div>
+ <h3>Флот</h3>
+ <div class="r3"><div><label>Пар дронов</label><input type="number" id="pairs" min="1" max="20" value="3"></div><div><label>Блоков (групп пар)</label><input type="number" id="blocks" min="1" max="8" value="1"></div><div><label>Высота, м</label><input type="number" id="alt" min="20" max="120" value="60"></div></div>
+ <p class="note">Пара: один дрон в воздухе, второй заряжается и сменяет первого. Блок: несколько пар на общей станции под одним управлением.</p>
+ <h3>Станция</h3>
+ <div class="r3"><div><label>Зарядных мест</label><input type="number" id="chg" min="1" max="20" value="2"></div><div><label>Запасных батарей на станции</label><input type="number" id="spare" min="0" max="30" value="4"></div><div><label>Смена батареи, сек</label><input type="number" id="swap" min="10" max="600" value="30"></div></div>
+ <h3>Батареи</h3>
+ <select id="bopt"></select>
+ <p class="note">Выберите замену на более мощные или добавьте батареи: все расчёты ниже пересчитаются под выбранный вариант.</p>
+ <div class="r2" id="mode-extra"></div>
+ <h3>Итоги симуляции</h3><div class="kv" id="res"></div>
+ <h3>Сколько нужно для работы без перерыва</h3>
+ <p class="note">Для охраны: сколько дронов, батарей и зарядных мест нужно на ваши участки при выбранной батарее.</p>
+ <div id="sz"></div>
+ <h3>Сравнение батарей</h3>
+ <div id="cmp"></div>
+ <h3>Файлы для наземной станции</h3>
+ <div class="r2"><div><label>Широта точки взлёта</label><input type="number" id="lat" step="0.0001" value="54.6872"></div><div><label>Долгота</label><input type="number" id="lon" step="0.0001" value="25.2797"></div></div>
+ <div class="btns"><button class="btn gold" id="plan">Скачать маршруты (.plan для QGroundControl)</button></div>
+ <p class="warn">Файл маршрутов нужен для проверки в симуляторе и для планирования. Настоящий полёт дронов делают только по правилам EASA и разрешениям местных властей, с обученным пилотом-оператором и с наземной станцией, на которой утверждён автопилот (например, ArduPilot или PX4). Программа не заменяет сертификацию. Оружие и опасные грузы не поддерживаются.</p>
+ <p class="legal">⚖️ Платные версии и подписки на наши программы мы не оформляем заказчикам из России и Беларуси: этого требуют санкции Европейского союза.</p>
+ <p class="legal">Другие программы: <a href="/nbn-zerkalo/dronum/">Dronum</a> · <a href="/nbn-zerkalo/">все проекты Studio Factura</a></p>
+</div>
+</div>
+<script type="module">
+import {DEFAULT,compute,batteryOptions} from '/nbn-zerkalo/dronum/spec.js';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f0=n=>Math.round(n).toLocaleString('ru-RU'),f1=n=>(Math.round(n*10)/10).toLocaleString('ru-RU'),f2=n=>(Math.round(n*100)/100).toLocaleString('ru-RU');
+const W=1000,H=600;
+let CFG={...DEFAULT};
+try{const s=JSON.parse(localStorage.getItem('dronum-cfg')||'null');if(s&&s.cfg&&s.cfg.frame)CFG={...DEFAULT,...s.cfg}}catch(e){}
+let WC={N:4,hov:8,W:6,m:.35};try{const w=JSON.parse(localStorage.getItem('shary-cfg')||'null');if(w&&w.N)WC={...WC,...w}}catch(e){}
+const isF=()=>S.mode==='fire'||S.mode==='win';
+let S={mode:'patrol',poly:[{x:150,y:120},{x:850,y:120},{x:850,y:480},{x:150,y:480}],stations:[{x:120,y:540}],fire:{x:820,y:200},tool:'poly'};
+let OPT=null,R=null,sim=null;
+const cv=$('map'),cx=cv.getContext('2d');
+/* ---------- дрон и батарея ---------- */
+function opts(){return batteryOptions(CFG)}
+function fillOpts(){
+ const o=opts();const cur=compute(CFG);
+ let h=`<option value="cur">Как в Dronum: ${CFG.packs} × ${CFG.S}S ${CFG.Ah} А·ч (${f0(cur.t)} мин)</option>`;
+ h+=o.map((x,i)=>`<option value="${i}">${esc(x.label)}: ${f0(x.t)} мин, ${f1(x.mass)} кг${x.ok?'':' (тяги мало)'}</option>`).join('');
+ $('bopt').innerHTML=h;$('bopt')._o=o;
+}
+function drone(){
+ const v=$('bopt').value;let c={...CFG};
+ if(v!=='cur'){const o=$('bopt')._o[+v];c={...c,packs:o.packs,Ah:o.Ah,cell:o.ct}}
+ const r=compute(c);return {c,r};
+}
+function params(){
+ const d=drone();const r=d.r,c=d.c;
+ const P={tAir:Math.max(3,c.tether?999:r.t),v:c.vcruise||12,chg:r.tChg,L:r.fireWater||15,hot:!!c.hot,mass:r.mass,Wh:r.Wh,name:r.F.n};
+ P.tChg=Math.max(5,r.tChg);return P;
+}
+/* ---------- геометрия ---------- */
+function perim(){const a=S.poly;const L=[];let t=0;for(let i=0;i<a.length;i++){const p=a[i],q=a[(i+1)%a.length];const d=Math.hypot(q.x-p.x,q.y-p.y);L.push({p,q,d,t0:t});t+=d}return {segs:L,total:t}}
+function atPer(pr,s){s=((s%pr.total)+pr.total)%pr.total;for(const g of pr.segs){if(s<=g.t0+g.d){const u=(s-g.t0)/Math.max(g.d,1e-6);return {x:g.p.x+(g.q.x-g.p.x)*u,y:g.p.y+(g.q.y-g.p.y)*u}}}return pr.segs[0].p}
+function inside(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)c=!c}return c}
+function lanes(swath){
+ const xs=S.poly.map(p=>p.x),ys=S.poly.map(p=>p.y);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const L=[];let k=0;for(let x=x0+swath/2;x<=x1;x+=swath){let a=null,b=null;for(let y=y0;y<=y1;y+=4){if(inside(S.poly,x,y)){if(a==null)a=y;b=y}}
+  if(a!=null&&b>a+4){const down=k%2===0;L.push({x,y0:down?a:b,y1:down?b:a,len:Math.abs(b-a),prog:0,owner:-1});k++}}
+ return L;
+}
+/* ---------- симуляция ---------- */
+function stationFor(block){return S.stations.length?S.stations[block%S.stations.length]:{x:60,y:560}}
+function build(){
+ const P=params();const np=Math.max(1,+$('pairs').value|0),nb=Math.min(Math.max(1,+$('blocks').value|0),np);
+ const per=Math.ceil(np/nb);
+ const st=S.stations.length?S.stations:[{x:60,y:560}];
+ const sts=st.map((s,i)=>({x:s.x,y:s.y,spare:+$('spare').value|0,charging:[],chargers:+$('chg').value|0||1,rest:[],swaps:0,i}));
+ const pr=perim();
+ const sw=(S.mode==='search')?60:0;
+ const ln=S.mode==='search'?lanes(60):[];
+ const drones=[];
+ for(let p=0;p<np;p++){const b=Math.floor(p/per);for(let k=0;k<2;k++){const stn=sts[b%sts.length];drones.push({id:p*2+k,pair:p,block:b,st:stn,x:stn.x,y:stn.y,batt:1,state:'rest',timer:0,seg:p,u:0,dir:1,lane:null,tgt:null,sorties:0})}}
+ sim={P,np,nb,pr,sts,drones,t:0,lanes:ln,cov:new Array(np).fill(0),litres:0,shots:0,winLeft:WC.W,unas:WC.W,sorties:0,swaps:0,gaps:0,searched:0,done:false,hist:[]};
+ drones.forEach(d=>{if(d.id%2===1)d.state='rest'});
+}
+const RES=.2;
+function drainPerSec(){return 1/(sim.P.tAir*60)}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function segTarget(d){const pr=sim.pr,L=pr.total/sim.np;const s=d.pair*L+d.u*L;return atPer(pr,s)}
+function step(dt){
+ const P=sim.P,dr=drainPerSec();
+ // зарядка на станциях
+ sim.sts.forEach(s=>{
+  // горячие батареи
+  if(s.charging.length){const share=Math.min(1,s.chargers/s.charging.length);for(let i=s.charging.length-1;i>=0;i--){s.charging[i]-=dt*share;if(s.charging[i]<=0){s.charging.splice(i,1);s.spare++}}}
+  // дроны с встроенной батареей
+  const rest=sim.drones.filter(d=>d.st===s&&d.state==='rest'&&d.batt<1);
+  if(!P.hot&&rest.length){const share=Math.min(1,s.chargers/rest.length);rest.forEach(d=>{d.batt=Math.min(1,d.batt+dt*share/(P.tChg*60/.9))})}
+ });
+ sim.drones.forEach(d=>{
+  const s=d.st;
+  if(d.state==='rest'){
+   const ready=d.batt>=.9&&(S.mode!=='win'||sim.unas>0);
+   if(S.mode==='patrol'){
+    const mate=sim.drones.find(o=>o.pair===d.pair&&o!==d);
+    const mateFlying=mate&&(mate.state==='fly'||mate.state==='patrol');
+    let go=false;
+    if(!mateFlying&&ready)go=true;
+    else if(mateFlying&&mate.state==='patrol'&&ready){const tr=dist(s,segTarget(mate))/P.v;if(mate.batt<=RES+.08+dr*(tr+20))go=true}
+    if(go){d.state='fly';d.u=0.0;d.dir=1;d.tgt=null}
+   }else if(S.mode==='search'){
+    if(ready){const ln=sim.lanes.find(l=>l.owner===-1&&l.prog<1);if(ln){ln.owner=d.id;d.lane=ln;d.state='fly'}
+     else{const rm=sim.lanes.find(l=>l.prog<1&&l.owner===-2);if(rm){rm.owner=d.id;d.lane=rm;d.state='fly'}}}
+   }else{ // fire
+    if(ready){const cost=(2*dist(s,S.fire)/P.v+(S.mode==='win'?WC.N*WC.hov:12))*dr;if(d.batt>cost+RES&&d.timer<=0){d.state='fly';if(S.mode==='win'){d.assign=Math.min(WC.N,sim.unas);sim.unas-=d.assign}}}
+    else if(d.timer>0)d.timer-=dt;
+   }
+  }
+  else if(d.state==='fly'||d.state==='patrol'){
+   let t=null,mode=S.mode;
+   if(mode==='patrol'){t=segTarget({...d,u:d.state==='fly'?0:d.u,pair:d.pair})}
+   else if(mode==='search'){const l=d.lane;if(!l){d.state='home';return}t={x:l.x,y:l.y0+(l.y1-l.y0)*l.prog}}
+   else t=S.fire;
+   const dd=dist(d,t);const mv=P.v*dt;
+   if(dd>mv+.5&&!(mode==='patrol'&&d.state==='patrol')){d.x+=(t.x-d.x)/dd*mv;d.y+=(t.y-d.y)/dd*mv}
+   else{
+    if(mode==='patrol'){
+     if(d.state==='fly'){d.state='patrol';d.x=t.x;d.y=t.y}
+     else{ // патруль вдоль участка туда-обратно
+      const L=sim.pr.total/sim.np;d.u+=d.dir*(P.v*dt)/L;if(d.u>=1){d.u=1;d.dir=-1}else if(d.u<=0){d.u=0;d.dir=1}
+      const q=segTarget(d);d.x=q.x;d.y=q.y;sim.cov[d.pair]+=dt}
+    }else if(mode==='search'){
+     d.state='patrol';const l=d.lane;l.prog=Math.min(1,l.prog+mv/l.len);d.x=l.x;d.y=l.y0+(l.y1-l.y0)*l.prog;
+     if(l.prog>=1){d.lane=null;l.owner=-1;d.state='fly'; // следующая полоса
+      const nx=sim.lanes.find(z=>z.owner===-1&&z.prog<1);if(nx){nx.owner=d.id;d.lane=nx}else d.state='home'}
+    }else if(S.mode==='win'){ // зависание у фасада, выстрелы по окнам
+     if(d.work==null)d.work=(d.assign||0)*WC.hov;
+     d.work-=dt;
+     if(d.work<=0){const n=d.assign||0;d.assign=0;sim.winLeft-=n;sim.shots+=n;sim.sorties++;d.sorties++;d.work=null;d.state='home'}
+    }else{ // fire: сброс воды и домой
+     sim.litres+=P.L;sim.sorties++;d.sorties++;d.state='home'}
+   }
+   d.batt-=dr*dt;
+   // условия возврата
+   const home=dist(d,s)/P.v*dr;
+   if((d.state==='patrol'||d.state==='fly')&&d.batt<=RES*.6+home){
+    if(S.mode==='search'&&d.lane){d.lane.owner=-1}
+    d.lane=null;d.state='home'}
+   if(d.batt<=0){d.batt=0;d.state='home'}
+  }
+  else if(d.state==='home'){
+   const dd=dist(d,s),mv=P.v*dt;
+   if(dd>mv){d.x+=(s.x-d.x)/dd*mv;d.y+=(s.y-d.y)/dd*mv;d.batt-=dr*dt}
+   else{d.x=s.x;d.y=s.y;d.state='swap';d.timer=P.hot?+$('swap').value:5}
+  }
+  else if(d.state==='swap'){
+   d.timer-=dt;
+   if(d.timer<=0){
+    if(P.hot){if(s.spare>0){s.spare--;s.charging.push(P.tChg*60);d.batt=1;d.state='rest';sim.swaps++;s.swaps++;d.timer=isF()?60:0}}
+    else{d.state='rest';d.timer=isF()?60:0}
+   }
+  }
+ });
+ if(isF()){sim.drones.forEach(d=>{if(d.state==='rest'&&d.timer>0)d.timer=Math.max(0,d.timer-dt)})}
+ // метрики
+ sim.t+=dt;
+ if(S.mode==='search'){let tot=0,done=0;sim.lanes.forEach(l=>{tot+=l.len;done+=l.len*l.prog});sim.searched=tot?done/tot:0;if(sim.searched>=.999)sim.done=true}
+ if(Math.floor(sim.t)%30===0&&sim.hist.length<5000)sim.hist.push(S.mode==='patrol'?sim.cov.reduce((a,b)=>a+b,0)/(sim.np*Math.max(1,sim.t)):sim.searched)
+}
+/* ---------- рисование ---------- */
+const COL=['#8be08a','#5bc0ff','#ffd166','#ff9a7a','#c79aff','#7affd1','#ff7ac8','#c0e060'];
+function draw(){
+ cx.clearRect(0,0,W,H);
+ cx.fillStyle='#0b120e';cx.fillRect(0,0,W,H);
+ cx.strokeStyle='#17261d';cx.lineWidth=1;for(let x=0;x<=W;x+=100){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}for(let y=0;y<=H;y+=100){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+ cx.fillStyle='#3d5a48';cx.font='11px system-ui';cx.fillText('100 м',8,H-8);
+ // зона
+ if(S.poly.length){cx.beginPath();S.poly.forEach((p,i)=>i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));if(S.poly.length>2)cx.closePath();cx.fillStyle='rgba(139,224,138,.07)';if(S.poly.length>2)cx.fill();cx.strokeStyle='#5aa86a';cx.lineWidth=2;cx.stroke();S.poly.forEach(p=>{cx.fillStyle='#8be08a';cx.fillRect(p.x-3,p.y-3,6,6)})}
+ // полосы поиска
+ if(sim&&S.mode==='search'){sim.lanes.forEach(l=>{cx.strokeStyle='rgba(91,192,255,.25)';cx.lineWidth=3;cx.beginPath();cx.moveTo(l.x,l.y0);cx.lineTo(l.x,l.y0+(l.y1-l.y0)*l.prog);cx.stroke();cx.strokeStyle='rgba(255,255,255,.08)';cx.lineWidth=1;cx.beginPath();cx.moveTo(l.x,l.y0);cx.lineTo(l.x,l.y1);cx.stroke()})}
+ // участки охраны
+ if(sim&&S.mode==='patrol'&&S.poly.length>2){const L=sim.pr.total/sim.np;for(let p=0;p<sim.np;p++){cx.strokeStyle=COL[sim.drones.find(d=>d.pair===p).block%COL.length];cx.globalAlpha=.9;cx.lineWidth=4;cx.beginPath();for(let k=0;k<=24;k++){const q=atPer(sim.pr,p*L+L*k/24);k?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y)}cx.stroke();cx.globalAlpha=1}}
+ // очаг
+ if(isF()){cx.font='28px system-ui';cx.fillText('🔥',S.fire.x-14,S.fire.y+10)}
+ // станции
+ (S.stations.length?S.stations:[{x:60,y:560}]).forEach((s,i)=>{cx.fillStyle='#e0b45c';cx.fillRect(s.x-9,s.y-9,18,18);cx.fillStyle='#241a05';cx.font='bold 11px system-ui';cx.fillText('⚡',s.x-5,s.y+4);cx.fillStyle='#e0b45c';cx.fillText('Ст.'+(i+1),s.x-11,s.y+22)});
+ // дроны
+ if(sim)sim.drones.forEach(d=>{
+  const c=COL[d.block%COL.length];
+  if(d.state==='rest'||d.state==='swap'){cx.fillStyle='#6a7a70';cx.beginPath();cx.arc(d.x+(d.id%2?6:-6),d.y-14-(d.pair%4)*5,3.2,0,7);cx.fill();return}
+  cx.fillStyle=c;cx.strokeStyle='#000';cx.lineWidth=1;cx.beginPath();cx.arc(d.x,d.y,5.5,0,7);cx.fill();cx.stroke();
+  cx.fillStyle='#fff';cx.fillRect(d.x-8,d.y+8,16,3);cx.fillStyle=d.batt<.3?'#ff6a5a':'#8be08a';cx.fillRect(d.x-8,d.y+8,16*Math.max(0,d.batt),3);
+ });
+}
+function kpi(){
+ if(!sim)return;const P=sim.P;
+ const air=sim.drones.filter(d=>d.state==='fly'||d.state==='patrol'||d.state==='home').length;
+ const hh=Math.floor(sim.t/3600),mm=Math.floor(sim.t%3600/60);
+ let extra='';
+ if(S.mode==='patrol'){const u=sim.cov.reduce((a,b)=>a+b,0)/(sim.np*Math.max(1,sim.t));extra=`<span>🛡 охраняется <b>${f1(u*100)}%</b> времени</span>`}
+ else if(S.mode==='search')extra=`<span>🔎 осмотрено <b>${f1(sim.searched*100)}%</b></span>`;
+ else if(S.mode==='win')extra=`<span>🪟 потушено окон <b>${WC.W-sim.winLeft}</b> из ${WC.W}</span><span>выстрелов <b>${sim.shots}</b></span><span>вылетов <b>${sim.sorties}</b></span>`;
+ else extra=`<span>💧 доставлено <b>${f0(sim.litres)}</b> л</span><span>рейсов <b>${sim.sorties}</b></span>`;
+ $('kpi').innerHTML=`<span>⏱ <b>${hh} ч ${mm} мин</b></span><span>🚁 в воздухе <b>${air}</b> из ${sim.drones.length}</span>${extra}<span>🔋 замен <b>${sim.swaps}</b></span>`;
+ let r=`<div>Время в воздухе одной батареи<b>${f0(P.tAir)} мин</b></div><div>Зарядка 0→80%<b>${f0(P.tChg)} мин</b></div><div>Скорость<b>${f1(P.v)} м/с</b></div><div>Масса дрона<b>${f1(P.mass)} кг</b></div>`;
+ if(S.mode==='patrol')r+=`<div>Длина периметра<b>${f0(sim.pr.total)} м</b></div><div>Участок на пару<b>${f0(sim.pr.total/sim.np)} м</b></div>`;
+ if(S.mode==='search'){const tot=sim.lanes.reduce((a,l)=>a+l.len,0);r+=`<div>Площадь поиска<b>${f1(tot*60/10000)} га</b></div><div>Полос по 60 м<b>${sim.lanes.length}</b></div>`;if(sim.done)r+=`<div>Осмотр завершён за<b>${f0(sim.t/60)} мин</b></div>`}
+ if(S.mode==='win')r+=`<div>Зарядов в пусковой<b>${WC.N}</b></div><div>Зависание на выстрел<b>${WC.hov} с</b></div><div>Окон надо потушить<b>${WC.W}</b></div><div>Вылетов нужно<b>${Math.ceil(WC.W/WC.N)}</b></div><div>Расстояние станция→фасад<b>${f0(dist(S.stations[0]||{x:60,y:560},S.fire))} м</b></div>`;
+ if(S.mode==='fire')r+=`<div>Бак<b>${f0(P.L)} л</b></div><div>Расстояние станция→очаг<b>${f0(dist(S.stations[0]||{x:60,y:560},S.fire))} м</b></div><div>Литров в час<b>${f0(sim.litres/Math.max(sim.t/3600,.01))}</b></div>`;
+ $('res').innerHTML=r;
+}
+/* ---------- расчёт «сколько нужно» ---------- */
+function sizing(){
+ const P0=params();const np=Math.max(1,+$('pairs').value|0);const st=S.stations.length?S.stations:[{x:60,y:560}];
+ const pr=perim();const L=pr.total/np;
+ const dTravel=S.poly.length>2?Math.max(0,...[0,.5].map(k=>{const q=atPer(pr,L*k);return dist(st[0],q)})):300;
+ const rows=[];
+ const base=[{label:'Как в Dronum',t:compute(CFG).t,mass:compute(CFG).mass,Ah:CFG.Ah,packs:CFG.packs,ct:CFG.cell}];
+ batteryOptions(CFG).filter(o=>o.ok).slice(0,40).forEach(o=>base.push(o));
+ const seen=new Set();const out=[];
+ base.forEach(o=>{
+  const t=o.t;const usable=t*(1-.25);const tr=dTravel/P0.v/60;const onT=usable-2*tr;
+  const swapMin=P0.hot?(+$('swap').value/60):P0.tChg;
+  if(onT<=1)return;
+  const period=onT+2*tr+swapMin;const nd=Math.max(2,Math.ceil(period/onT));
+  const bcycle=onT+2*tr+P0.tChg;const nb=Math.ceil(bcycle/onT)+(P0.hot?0:0);
+  const chg=Math.max(1,Math.ceil(P0.tChg/onT));
+  out.push({o,onT,nd:nd*np,nb:(P0.hot?nb:nd)*np,chg:chg*np,t});
+ });
+ // уникальные по времени, показываем разные
+ const pick=[];out.forEach(x=>{const k=Math.round(x.t);if(!seen.has(k)){seen.add(k);pick.push(x)}});
+ return {pick,dTravel,np,P0};
+}
+function szUI(){
+ const z=sizing();const cur=z.pick[0];
+ if(!cur){$('sz').innerHTML='<p class="note">Расстояние до участка слишком велико для этой батареи: нужна ёмкая батарея или станция ближе.</p>';$('cmp').innerHTML='';return}
+ $('sz').innerHTML=`<div class="kv"><div>Участков<b>${z.np}</b></div><div>Удаление станция→участок<b>≈${f0(z.dTravel)} м</b></div><div>Дронов нужно<b>${cur.nd}</b></div><div>Батарей нужно<b>${cur.nb}</b></div><div>Зарядных мест<b>${cur.chg}</b></div><div>Полезная работа за вылет<b>${f0(cur.onT)} мин</b></div></div><p class="note">${z.P0.hot?'Горячая замена: дрон меняет батарею за секунды, заряженные батареи ждут на станции.':'Встроенные батареи: дрон ждёт зарядки на станции, поэтому нужно больше дронов.'} Запас батареи 25% не используется.</p>`;
+ $('cmp').innerHTML='<table><thead><tr><th>Вариант</th><th class="n">Вылет, мин</th><th class="n">Дронов</th><th class="n">Батарей</th><th class="n">Заряд.</th></tr></thead><tbody>'+z.pick.slice(0,10).map((x,i)=>`<tr class="${i===0?'sel':''}"><td>${esc(x.o.label||'')}</td><td class="n">${f0(x.t)}</td><td class="n">${x.nd}</td><td class="n">${x.nb}</td><td class="n">${x.chg}</td></tr>`).join('')+'</tbody></table><p class="note">Чем ёмче батарея, тем дольше полёт и тем меньше нужно дронов и смен. Но дрон тяжелее и ему нужен запас тяги: варианты с нехваткой тяги в таблицу не попадают.</p>';
+}
+function dinfo(){const P=params();const d=drone();$('dinfo').innerHTML=`<div class="kv"><div>Рама<b>${esc(P.name)}</b></div><div>Батарея<b>${d.c.packs} × ${d.c.S}S ${d.c.Ah} А·ч</b></div><div>Полёт<b>${f0(P.tAir)} мин</b></div><div>Масса<b>${f1(P.mass)} кг</b></div></div>${CFG.fire&&CFG.fire!=='none'?`<p class="note">Бак: ${esc(({tank5:'5 л',tank15:'15 л',tank30:'30 л'})[CFG.fire]||'')}</p>`:''}`}
+/* ---------- ввод ---------- */
+let drag=null;
+function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return {x:(t.clientX-r.left)*W/r.width,y:(t.clientY-r.top)*H/r.height}}
+cv.addEventListener('pointerdown',e=>{
+ const p=pos(e);
+ if(S.tool==='poly'){const k=S.poly.findIndex(q=>Math.hypot(q.x-p.x,q.y-p.y)<10);if(k>=0){drag=k;cv.setPointerCapture(e.pointerId)}else{S.poly.push({x:Math.round(p.x),y:Math.round(p.y)});reset()}}
+ else if(S.tool==='st'){const k=S.stations.findIndex(q=>Math.hypot(q.x-p.x,q.y-p.y)<14);if(k>=0&&e.shiftKey){S.stations.splice(k,1)}else S.stations.push({x:Math.round(p.x),y:Math.round(p.y)});reset()}
+ else if(S.tool==='fire'){S.fire={x:Math.round(p.x),y:Math.round(p.y)};reset()}
+});
+cv.addEventListener('pointermove',e=>{if(drag!=null){const p=pos(e);S.poly[drag]={x:Math.round(p.x),y:Math.round(p.y)}}});
+cv.addEventListener('pointerup',()=>{if(drag!=null){drag=null;reset()}});
+$('tools').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;S.tool=b.dataset.t;document.querySelectorAll('#tools button[data-t]').forEach(x=>x.classList.toggle('on',x===b))};
+$('clr').onclick=()=>{S.poly=[];S.tool='poly';reset()};
+function wsync(){$('winc').hidden=S.mode!=='win';$('wN').value=WC.N;$('wH').value=WC.hov;$('wW').value=WC.W}
+['wN','wH','wW'].forEach(i=>$(i).addEventListener('input',()=>{WC={...WC,N:Math.max(1,+$('wN').value|0),hov:Math.max(2,+$('wH').value|0),W:Math.max(1,+$('wW').value|0)};reset()}));
+$('mode').onchange=()=>{S.mode=$('mode').value;wsync();reset()};
+if(new URLSearchParams(location.search).get('mode')==='win'||(localStorage.getItem('shary-cfg')&&location.hash==='#win')){S.mode='win';$('mode').value='win'}
+wsync();
+['pairs','blocks','chg','spare','swap','bopt','alt'].forEach(k=>$(k).addEventListener('change',()=>{dinfo();reset()}));
+let playing=true;$('play').onclick=()=>{playing=!playing;$('play').classList.toggle('on',playing);$('play').textContent=playing?'▶ Пуск':'⏸ Пауза'};
+$('rst').onclick=()=>reset();$('spd').onchange=()=>{};
+function reset(){if(S.poly.length<3&&!isF()){sim=null;kpi();szUI();return}build();kpi();szUI()}
+/* ---------- экспорт .plan ---------- */
+function ll(p){const lat0=+$('lat').value||54.6872,lon0=+$('lon').value||25.2797;const st=S.stations[0]||{x:60,y:560};
+ return [lat0+(-(p.y-st.y))/111320,lon0+(p.x-st.x)/(111320*Math.cos(lat0*Math.PI/180))]}
+function planFor(pts,v,alt){
+ const items=[];let n=1;const home=S.stations[0]||{x:60,y:560};const h=ll(home);
+ items.push({AMSLAltAboveTerrain:null,Altitude:alt,AltitudeMode:1,autoContinue:true,command:22,doJumpId:n++,frame:3,params:[0,0,0,null,h[0],h[1],alt],type:'SimpleItem'});
+ pts.forEach(p=>{const q=ll(p);items.push({AMSLAltAboveTerrain:null,Altitude:alt,AltitudeMode:1,autoContinue:true,command:16,doJumpId:n++,frame:3,params:[0,0,0,null,q[0],q[1],alt],type:'SimpleItem'})});
+ items.push({autoContinue:true,command:20,doJumpId:n++,frame:2,params:[0,0,0,0,0,0,0],type:'SimpleItem'});
+ return {fileType:'Plan',geoFence:{circles:[],polygons:[],version:2},groundStation:'QGroundControl',mission:{cruiseSpeed:v,firmwareType:12,globalPlanAltitudeMode:1,hoverSpeed:5,items,plannedHomePosition:[h[0],h[1],alt],vehicleType:2,version:2},rallyPoints:{points:[],version:2},version:1};
+}
+function save(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('plan').onclick=()=>{
+ if(!sim){alert('Сначала нарисуйте зону: не меньше 3 точек.');return}
+ const P=sim.P,alt=+$('alt').value||60;let k=0;
+ if(S.mode==='patrol'){const L=sim.pr.total/sim.np;for(let p=0;p<sim.np;p++){const pts=[];for(let i=0;i<=12;i++)pts.push(atPer(sim.pr,p*L+L*i/12));save(`flotilla-patrol-pair${p+1}.plan`,planFor(pts,P.v,alt));k++}}
+ else if(S.mode==='search'){const ls=lanes(60);let i=0;const groups=Math.max(1,sim.np);const per=Math.ceil(ls.length/groups);for(let g=0;g<groups;g++){const part=ls.slice(g*per,(g+1)*per);if(!part.length)continue;const pts=[];part.forEach(l=>{pts.push({x:l.x,y:l.y0},{x:l.x,y:l.y1})});save(`flotilla-search-group${g+1}.plan`,planFor(pts,P.v,alt));k++}}
+ else{save('flotilla-fire.plan',planFor([S.fire],P.v,alt));k=1}
+ $('plan').textContent=`Скачано файлов: ${k}`;setTimeout(()=>$('plan').textContent='Скачать маршруты (.plan для QGroundControl)',2500);
+};
+/* ---------- цикл ---------- */
+fillOpts();dinfo();reset();
+let last=performance.now(),acc=0;
+(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.1,(t-last)/1000);last=t;
+ if(sim&&playing&&!sim.done){const mult=+$('spd').value;acc+=dt*mult;let n=0;while(acc>=1&&n<2000){step(1);acc-=1;n++}if(n>=2000)acc=0}
+ draw();if(sim&&Math.floor(t/250)!==Math.floor((t-16)/250))kpi()})(last);
+window.__fl={S,get sim(){return sim},step,reset,build};
+</script>
+</body>
+</html>

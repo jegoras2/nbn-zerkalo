@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тур по помещению 360° — Studio Factura</title>
+<meta name="description" content="Соберите прогулку по дому или залу из 360°-фото с телефона: нажимаете на точку в пространстве и переходите в неё, как в Matterport. Файлы остаются у вас.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+:root{--bg:#0d1016;--panel:#161b24;--ink:#eef2f8;--muted:#a7b1c2;--line:#2a3242;--gold:#f2cf6b;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding-block:12px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:0;font:900 clamp(2rem,6vw,3.2rem)/1.1 "Nunito",sans-serif;color:var(--gold)}
+p{margin:0}.muted{color:var(--muted)}
+.drop{border:2px dashed #f2cf6b77;border-radius:20px;padding:22px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--panel)}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 16px "Nunito",sans-serif;padding:11px 20px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f2cf6b88}
+.btn[aria-pressed=true]{background:var(--gold);color:#1a1406}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;border-radius:18px;overflow:hidden;background:#000;touch-action:none;cursor:grab}
+#stage canvas{width:100%;height:100%;display:block}
+#stage.vr{position:fixed;inset:0;aspect-ratio:auto;border-radius:0;z-index:50}
+#vrx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:3;background:#000a;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:800 15px "Nunito",sans-serif}
+#stage.vr::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#000;transform:translateX(-1px)}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px}
+.how h2{margin:0;font-size:1.25rem}.how li{margin:4px 0}
+#msg{color:var(--gold);font-weight:800}
+.gal{display:grid;gap:10px}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gg button{display:grid;gap:4px;text-align:left;padding:8px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit}
+.gg button:hover{border-color:var(--gold)}.gg img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;display:block}.gg b{font-size:1rem}.gg small{color:var(--muted)}
+
+#stage{aspect-ratio:16/10}
+#stage canvas{transition:opacity .25s}
+.hs{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #fff;background:#f2cf6bcc;color:#1a1406;font:900 22px/48px "Nunito",sans-serif;text-align:center;cursor:pointer;box-shadow:0 0 0 6px #0005;transform:perspective(200px) rotateX(55deg);z-index:2;padding:0}
+.hs:hover{background:#fff}.hs small{position:absolute;left:50%;top:60px;transform:translateX(-50%) rotateX(-55deg);white-space:nowrap;background:#000b;color:#fff;border-radius:8px;padding:2px 8px;font:800 12px "Nunito",sans-serif}
+#stage #plan{position:absolute;left:10px;bottom:10px;width:min(34%,220px);height:auto;aspect-ratio:4/3;background:#000a;border:1px solid #fff4;border-radius:12px;z-index:3;touch-action:none}
+.sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sc button{padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;display:grid;gap:4px;text-align:left}
+.sc button.on{border-color:var(--gold)}.sc img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:8px}.sc b{font-size:.9rem;word-break:break-word}
+.hint{background:#f2cf6b22;border:1px solid #f2cf6b66;border-radius:14px;padding:10px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/vr360/">🥽 Смотрелка 360°</a></nav>
+<h1>🚪 Тур по помещению</h1>
+<p class="muted">Как в Matterport: вы стоите в точке и видите кружок на полу там, куда можно «шагнуть». Нажали, и вы уже в соседней комнате. Снимите каждую комнату 360°-фото (камерой 360° или режимом «панорама» на телефоне), загрузите по порядку и соедините точки. Фото остаются на вашем телефоне и никуда не отправляются.</p>
+<label class="drop" id="drop"><b style="font-size:1.2rem">📂 Добавить 360°-фото комнат</b><span class="muted">Можно выбрать сразу несколько файлов, формат 2:1</span><span class="btn">Выбрать файлы</span><input type="file" id="file" accept="image/*" multiple hidden></label>
+<div id="msg" class="hint" hidden></div>
+<div id="stage" hidden><canvas id="gl"></canvas><canvas id="plan" width="440" height="330"></canvas><button type="button" id="vrx" hidden>✕</button></div>
+<div class="bar" id="bar" hidden>
+<button type="button" class="btn" id="bedit" aria-pressed="false">✏️ Соединять точки</button>
+<button type="button" class="btn l" id="bgyro">📱 Поворачивать телефоном</button>
+<button type="button" class="btn l" id="bfs">⛶ Во весь экран</button>
+<button type="button" class="btn l" id="bdel">🗑 Убрать это фото</button>
+<button type="button" class="btn l" id="bclear">Очистить всё</button>
+</div>
+<div id="how2" class="hint" hidden></div>
+<div class="sc" id="sc"></div>
+<section class="how"><h2>Как собрать тур</h2><ol>
+<li><b>Снимите комнаты.</b> В приложении Жорик есть «Камера 360», подойдут и камеры Insta360, Ricoh Theta, режим «панорама 360» в телефоне. Встаньте в центре комнаты, а соседнюю точку снимайте в проходе или в соседней комнате.</li>
+<li><b>Загрузите фото</b> в том порядке, как идёте по дому.</li>
+<li><b>Нажмите «Соединять точки».</b> Посмотрите на дверь или проход, коснитесь пола там и выберите, в какую комнату он ведёт. Обратный переход появится сам, при необходимости его можно поправить.</li>
+<li><b>Выключите «Соединять точки»</b> и ходите по дому нажатием на кружки. Внизу слева мини-план: перетащите точки, чтобы расставить их как в доме, и нажимайте на них, чтобы перейти.</li>
+</ol>
+<p class="muted">Честно: у Matterport есть датчик глубины, и он строит объёмную модель «кукольного домика». У нас пока только панорамы с переходами: этого достаточно для показа квартиры, зала, мастерской или музея.</p></section>
+</div>
+<script>
+(()=>{const $=i=>document.getElementById(i),cv=$("gl"),st=$("stage"),pc=$("plan"),px=pc.getContext("2d");
+const gl=cv.getContext("webgl",{antialias:false});
+if(!gl){$("msg").hidden=false;$("msg").textContent="Ваш браузер не поддерживает WebGL.";return}
+const VS="attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}";
+const FS="precision highp float;varying vec2 v;uniform sampler2D t;uniform mat3 R;uniform float k,a;void main(){vec3 d=normalize(R*vec3(v.x*k*a,v.y*k,-1.));float lon=atan(d.x,-d.z),lat=asin(clamp(d.y,-1.,1.));gl_FragColor=texture2D(t,vec2(lon/6.2831853+.5,.5-lat/3.1415926));}";
+const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o};const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const lp=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const uR=gl.getUniformLocation(pr,"R"),uK=gl.getUniformLocation(pr,"k"),uA=gl.getUniformLocation(pr,"a");
+const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
+const MAX=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),8192);let fitC=null;
+function upload(el,w,h){let s=el;if(w>MAX){fitC=fitC||document.createElement("canvas");fitC.width=MAX;fitC.height=Math.round(h*MAX/w);fitC.getContext("2d").drawImage(el,0,0,fitC.width,fitC.height);s=fitC}gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s)}
+// --- взгляд
+let yaw=0,pitch=0,fov=85,gyro=false,q=null,edit=false,have=false,busy=false;
+const mul=(A,B)=>{const C=new Array(9);for(let r=0;r<3;r++)for(let c=0;c<3;c++)C[r*3+c]=A[r*3]*B[c]+A[r*3+1]*B[3+c]+A[r*3+2]*B[6+c];return C};
+const Ry=a=>[Math.cos(a),0,Math.sin(a),0,1,0,-Math.sin(a),0,Math.cos(a)],Rx=a=>[1,0,0,0,Math.cos(a),-Math.sin(a),0,Math.sin(a),Math.cos(a)];
+const qm=([x,y,z,w])=>[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)];
+const qmul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+function devQ(e){const D=Math.PI/180,al=(e.alpha||0)*D,be=(e.beta||0)*D,ga=(e.gamma||0)*D,or=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*D;
+ const c1=Math.cos(be/2),c2=Math.cos(al/2),c3=Math.cos(-ga/2),s1=Math.sin(be/2),s2=Math.sin(al/2),s3=Math.sin(-ga/2);
+ let r=[s1*c2*c3+c1*s2*s3,c1*s2*c3-s1*c2*s3,c1*c2*s3-s1*s2*c3,c1*c2*c3+s1*s2*s3];r=qmul(r,[-Math.SQRT1_2,0,0,Math.SQRT1_2]);r=qmul(r,[0,0,-Math.sin(or/2),Math.cos(or/2)]);return r}
+addEventListener("deviceorientation",e=>{if(gyro&&e.alpha!=null)q=devQ(e)});
+const R=()=>gyro&&q?mul(Ry(yaw),qm(q)):mul(Ry(yaw),Rx(pitch));
+function size(){const d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
+// --- данные: IndexedDB
+let db,S=[],cur=0,img=null;
+const idb=()=>new Promise(r=>{try{const o=indexedDB.open("tour360",1);o.onupgradeneeded=()=>o.result.createObjectStore("s",{keyPath:"id"});o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch{r(null)}});
+const dbAll=()=>new Promise(r=>{if(!db)return r([]);const q=db.transaction("s").objectStore("s").getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])});
+const dbPut=s=>{if(!db)return;try{db.transaction("s","readwrite").objectStore("s").put(s)}catch{}};
+const dbDel=id=>{if(!db)return;try{db.transaction("s","readwrite").objectStore("s").delete(id)}catch{}};
+const dbClr=()=>{if(!db)return;try{db.transaction("s","readwrite").objectStore("s").clear()}catch{}};
+const url=s=>s._u||(s._u=URL.createObjectURL(s.blob));
+// --- сцены
+function load(i,keep){return new Promise(res=>{const s=S[i];if(!s)return res();const im=new Image();im.onload=()=>{img=im;upload(im,im.naturalWidth,im.naturalHeight);cur=i;if(!keep){yaw=0;pitch=0;fov=85}render();res()};im.src=url(s)})}
+function render(){$("sc").innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" class="${i===cur?"on":""}"><img src="${url(s)}" alt=""><b>${i+1}. ${esc(s.name)}</b></button>`).join("");$("sc").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));st.hidden=!S.length;$("bar").hidden=!S.length;drawHs();drawPlan()}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function go(i){if(busy||i===cur)return;busy=true;cv.style.opacity=0;await new Promise(r=>setTimeout(r,250));await load(i,true);cv.style.opacity=1;busy=false}
+// --- стрелки
+const hsEls=[];
+function drawHs(){hsEls.forEach(e=>e.remove());hsEls.length=0;const s=S[cur];if(!s)return;(s.hs||[]).forEach((h,n)=>{const b=document.createElement("button");b.className="hs";b.type="button";b.innerHTML="➜"+(S[h.to]?`<small>${esc(S[h.to].name)}</small>`:"");b._h=h;b.onclick=ev=>{ev.stopPropagation();if(edit){if(confirm("Убрать этот переход?")){s.hs.splice(n,1);dbPut(strip(s));drawHs()}}else walk(h)};st.appendChild(b);hsEls.push(b)})}
+function pos(lon,lat){const w=[Math.cos(lat)*Math.sin(lon),Math.sin(lat),-Math.cos(lat)*Math.cos(lon)],M=R();const v=[M[0]*w[0]+M[3]*w[1]+M[6]*w[2],M[1]*w[0]+M[4]*w[1]+M[7]*w[2],M[2]*w[0]+M[5]*w[1]+M[8]*w[2]];if(v[2]>=-.01)return null;const k=Math.tan(fov*Math.PI/360),a=cv.clientWidth/cv.clientHeight;return[v[0]/-v[2]/(k*a),v[1]/-v[2]/k]}
+function unpos(x,y){const k=Math.tan(fov*Math.PI/360),a=cv.clientWidth/cv.clientHeight,v=[x*k*a,y*k,-1],M=R(),w=[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],M[3]*v[0]+M[4]*v[1]+M[5]*v[2],M[6]*v[0]+M[7]*v[1]+M[8]*v[2]],n=Math.hypot(...w);return[Math.atan2(w[0],-w[2]),Math.asin(Math.max(-1,Math.min(1,w[1]/n)))]}
+function place(){hsEls.forEach(b=>{const p=pos(b._h.lon,b._h.lat);if(!p||Math.abs(p[0])>1.1||Math.abs(p[1])>1.1){b.style.display="none";return}b.style.display="";b.style.left=((p[0]+1)/2*cv.clientWidth)+"px";b.style.top=((1-p[1])/2*cv.clientHeight)+"px"})}
+async function walk(h){if(busy)return;busy=true;const t0=performance.now(),y0=yaw,p0=pitch,f0=fov,ty=-h.lon,tp=h.lat*.3;
+ await new Promise(r=>{const f=t=>{const u=Math.min(1,(t-t0)/450);yaw=y0+(ty-y0)*0*u;fov=f0-30*u;cv.style.opacity=1-u*.9;if(u<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
+ const to=S[h.to]?h.to:cur;await load(to,true);fov=f0;cv.style.opacity=1;busy=false}
+// --- рисование
+function loop(){if(have&&img){size();const W=cv.width,H=cv.height,M=R();gl.uniformMatrix3fv(uR,false,[M[0],M[3],M[6],M[1],M[4],M[7],M[2],M[5],M[8]]);gl.uniform1f(uK,Math.tan(fov*Math.PI/360));gl.uniform1f(uA,W/H);gl.viewport(0,0,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);place()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+// --- мини-план
+function drawPlan(){const W=pc.width,H=pc.height;px.clearRect(0,0,W,H);S.forEach((s,i)=>{(s.hs||[]).forEach(h=>{const t=S[h.to];if(!t)return;px.strokeStyle="#f2cf6b88";px.lineWidth=3;px.beginPath();px.moveTo(s.px*W,s.py*H);px.lineTo(t.px*W,t.py*H);px.stroke()})});S.forEach((s,i)=>{px.beginPath();px.arc(s.px*W,s.py*H,i===cur?15:11,0,7);px.fillStyle=i===cur?"#f2cf6b":"#fff";px.fill();px.fillStyle="#111";px.font="800 16px sans-serif";px.textAlign="center";px.fillText(i+1,s.px*W,s.py*H+6)})}
+let drag=-1,moved=false;
+pc.addEventListener("pointerdown",e=>{e.stopPropagation();const r=pc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;drag=S.findIndex(s=>Math.hypot((s.px-x)*r.width,(s.py-y)*r.height)<20);moved=false;if(drag>=0)pc.setPointerCapture(e.pointerId)});
+pc.addEventListener("pointermove",e=>{if(drag<0)return;moved=true;const r=pc.getBoundingClientRect();S[drag].px=Math.max(.05,Math.min(.95,(e.clientX-r.left)/r.width));S[drag].py=Math.max(.08,Math.min(.92,(e.clientY-r.top)/r.height));drawPlan()});
+pc.addEventListener("pointerup",e=>{if(drag<0)return;const i=drag;drag=-1;if(moved)dbPut(strip(S[i]));else go(i)});
+// --- пальцы и мышь
+const pts=new Map();let pd=0,down=null;
+st.addEventListener("pointerdown",e=>{if(e.target.closest("button")||e.target===pc)return;st.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);down=[e.clientX,e.clientY,performance.now()]});
+st.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const [x0,y0]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)fov=Math.max(30,Math.min(110,fov*pd/d));pd=d;return}
+ const s=fov/cv.getBoundingClientRect().height*Math.PI/180;yaw+=(e.clientX-x0)*s;if(!gyro)pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-y0)*s))});
+const up=e=>{pts.delete(e.pointerId);pd=0;if(edit&&down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<8&&performance.now()-down[2]<400)addLink(e);down=null};
+st.addEventListener("pointerup",up);st.addEventListener("pointercancel",e=>{pts.delete(e.pointerId);pd=0;down=null});
+st.addEventListener("wheel",e=>{e.preventDefault();fov=Math.max(30,Math.min(110,fov*(1+e.deltaY*.001)))},{passive:false});
+// --- соединение точек
+function strip(s){return{id:s.id,name:s.name,blob:s.blob,hs:s.hs||[],px:s.px,py:s.py}}
+function addLink(e){if(S.length<2){say("Сначала добавьте хотя бы два фото.");return}const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2,[lon,lat]=unpos(x,y);
+ const names=S.map((s,i)=>i===cur?null:`${i+1}. ${s.name}`).filter(Boolean).join("\n");const a=prompt("В какую комнату ведёт этот переход? Введите номер:\n"+names);const to=(parseInt(a,10)||0)-1;if(!S[to]||to===cur)return;
+ const s=S[cur];(s.hs=s.hs||[]).push({lon,lat,to});const t=S[to];t.hs=t.hs||[];if(!t.hs.some(h=>h.to===cur))t.hs.push({lon:lon+Math.PI,lat:Math.min(lat,-.15),to:cur});
+ dbPut(strip(s));dbPut(strip(t));drawHs();drawPlan()}
+function say(t){$("msg").hidden=false;$("msg").textContent=t}
+function hint(){$("how2").hidden=!edit;$("how2").textContent="Режим соединения: коснитесь пола или двери там, куда можно «шагнуть», и выберите номер комнаты. Нажатие на готовый кружок убирает переход."}
+$("bedit").onclick=()=>{edit=!edit;$("bedit").setAttribute("aria-pressed",edit);hint()};
+// --- файлы
+$("file").onchange=async e=>{const fs=[...e.target.files];for(const f of fs){const s={id:Date.now()+Math.random(),name:f.name.replace(/\.[^.]+$/,"").slice(0,30),blob:f,hs:[],px:.15+.7*Math.random(),py:.2+.6*Math.random()};if(S.length){const p=S[S.length-1];s.px=Math.min(.9,p.px+.18);s.py=p.py}S.push(s);dbPut(strip(s))}e.target.value="";have=true;await load(S.length-fs.length,false);if(S.length>1&&!edit){say("Фото добавлены. Нажмите «Соединять точки», чтобы показать, где проходы между комнатами.")}};
+["dragover","drop"].forEach(n=>$("drop").addEventListener(n,ev=>{ev.preventDefault()}));
+$("bdel").onclick=()=>{if(!S.length||!confirm("Убрать это фото из тура?"))return;const s=S[cur];S.splice(cur,1);S.forEach(o=>{o.hs=(o.hs||[]).filter(h=>h.to!==cur).map(h=>({...h,to:h.to>cur?h.to-1:h.to}));dbPut(strip(o))});dbDel(s.id);if(!S.length){have=false;img=null;render()}else load(Math.min(cur,S.length-1),false)};
+$("bclear").onclick=()=>{if(!S.length||!confirm("Очистить весь тур?"))return;S=[];dbClr();have=false;img=null;render()};
+async function gyroOn(){if(gyro){gyro=false;$("bgyro").textContent="📱 Поворачивать телефоном";return}
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted")throw 0}}catch{say("Телефон не дал доступ к датчику движения. Смотрите пальцем.");return}
+ gyro=true;q=null;yaw=0;$("bgyro").textContent="✋ Смотреть пальцем"}
+$("bgyro").onclick=gyroOn;
+$("bfs").onclick=()=>{(document.fullscreenElement?document.exitFullscreen():st.requestFullscreen()).catch(()=>{})};
+(async()=>{db=await idb();S=(await dbAll()).sort((a,b)=>a.id-b.id);if(S.length){have=true;await load(0,false)}})();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script> <script src="/nbn-zerkalo/sf-lang.js" defer></script> <script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script> <script src="/nbn-zerkalo/sf-back.js?v=3" defer></script> 
+<script src="/nbn-zerkalo/sf-pomoshnik.js?v=2" defer></script></body>
+</html>

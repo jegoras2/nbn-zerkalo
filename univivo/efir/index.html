@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UniVivo — живой эфир Вселенной — Studio Factura</title>
+<meta name="description" content="UniVivo: первый живой эфир Вселенной Note by Note. Четыре канала — Ребятишки, Боги Олимпа, Песни и Газета Acta. Эфир идёт по часам Вильнюса: все видят одно и то же.">
+<meta property="og:title" content="UniVivo — живой эфир Вселенной">
+<meta property="og:description" content="Четыре канала, эфир по часам Вильнюса: все зрители видят один и тот же момент. Можно спросить героя, который сейчас на экране.">
+<meta property="og:image" content="https://notebynote.world/img/krug/olimp/ogromnyj-olimp.webp">
+<link rel="canonical" href="https://notebynote.world/univivo/efir/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0c0f17;--panel:#141926;--panel2:#1d2434;--ink:#eef1f8;--muted:#a4adc2;--line:#2b3550;--gold:#f0b94a;--red:#ef5b4d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1c2540,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:20px}
+.w>*{min-width:0}
+a{color:var(--gold)}
+.top a{text-decoration:none;font-weight:800}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--gold);text-transform:uppercase}
+h1{margin:.2em 0 .3em;font:800 clamp(1.9rem,6vw,3.1rem)/1.08 "Rubik",sans-serif;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+h2{margin:0 0 10px;font:800 1.35rem/1.2 "Rubik",sans-serif}
+header p{margin:0;color:var(--muted)}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left}.hrow>div{min-width:0}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.chs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:5px 14px 5px 5px;font:800 15px "Nunito",sans-serif;cursor:pointer;min-height:44px}
+.ch img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff;pointer-events:none}
+.ch.on{background:var(--gold);color:#221803;border-color:var(--gold)}
+.now{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.live{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:13px;border-radius:6px;padding:2px 9px;letter-spacing:1px}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.25}}
+.now b{font-size:18px;min-width:0;overflow-wrap:anywhere}.now .clock{margin-left:auto;color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
+.tv{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.tv .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff2}.tv .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.tv .tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;background:#000b;color:#fff;font:800 16px "Nunito",sans-serif;padding:12px 20px;cursor:pointer}
+.tv:fullscreen{border-radius:0;border:0}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:0;border-radius:999px;padding:10px 18px;font:800 15px "Nunito",sans-serif;background:var(--gold);color:#221803;cursor:pointer;min-height:44px}
+.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.next{margin:10px 0 0;color:var(--muted)}.next b{color:var(--ink)}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:340px;overflow:auto}
+.sched li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--panel2);min-width:0}
+.sched li.on{outline:1px solid var(--gold)}
+.sched time{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;flex:none}
+.sched span{min-width:0;overflow-wrap:anywhere}
+.askrow{display:flex;gap:12px;align-items:flex-start}
+.askrow>img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.askrow>div{flex:1;min-width:0}
+.ask{display:flex;gap:8px;margin-top:8px}
+.ask textarea{flex:1;min-width:0;font:16px/1.4 "Nunito",sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:48px}
+@media(max-width:520px){.ask{flex-direction:column}}
+.ans{margin-top:10px;display:grid;gap:8px}
+.ans div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;white-space:pre-line;overflow-wrap:anywhere}
+.ans div.q{background:#2a2412;justify-self:end;max-width:92%}
+.small{font-size:14px;color:var(--muted)}
+.note{border-left:4px solid var(--gold);background:var(--panel2);border-radius:10px;padding:10px 14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="/nbn-zerkalo/univivo/">← UniVivo: что это</a></div>
+<header>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/univivo/univivo-ava.webp" alt="UniVivo — живой эфир" width="320" height="320"><div>
+<p class="kick">Aether Universi Vivus · живой эфир</p>
+<h1>UniVivo: <em>эфир</em></h1>
+<p>Первый живой эфир Вселенной. Он идёт по часам Вильнюса: кто бы ни зашёл, в эту минуту все видят одно и то же, как в настоящем телевизоре. Выберите канал и смотрите.</p>
+</div></div>
+</header>
+
+<section class="card">
+<div class="chs" id="chs" role="tablist" aria-label="Каналы"></div>
+<p class="now"><span class="live"><i></i>СЕЙЧАС</span><b id="nowt">…</b><span class="clock" id="clock" title="Время в Вильнюсе"></span></p>
+<div class="tv" id="tv"><video id="v" muted playsinline autoplay preload="auto"></video><button class="tap" id="tap" type="button" hidden>▶ Включить эфир</button><div class="bar"><i id="bar"></i></div></div>
+<div class="ctl"><button class="btn" id="snd" type="button">🔇 Включить звук</button><button class="btn o" id="fs" type="button">⛶ Во весь экран</button><button class="btn o" id="mine" type="button">📡 Мой эфир — скоро</button></div>
+<div class="note" id="minenote" hidden>Скоро у каждого будет свой эфир: свой канал, свои передачи и свои зрители.</div>
+<p class="next">Далее: <b id="nextt">…</b> <span id="nexttime"></span></p>
+</section>
+
+<section class="card">
+<h2>Спросить героя в эфире</h2>
+<div class="askrow"><img id="aava" src="/nbn-zerkalo/img/shurik-ava.webp" alt=""><div>
+<p style="margin:0">Сейчас на экране: <b id="awho">…</b>. Задайте вопрос, он ответит.</p>
+<div class="ask"><textarea id="q" rows="2" maxlength="400" placeholder="Ваш вопрос герою…" aria-label="Вопрос герою"></textarea><button class="btn" id="qs" type="button">Спросить</button></div>
+<div class="ans" id="ans"></div>
+<p class="small" style="margin:8px 0 0">Отвечает Иной Разум от имени героя. Бесплатно несколько ответов в день, как у Шурика.</p>
+</div></div>
+</section>
+
+<section class="card">
+<h2>Программа на сегодня</h2>
+<ul class="sched" id="sched"></ul>
+<p class="small" style="margin:10px 0 0">Время вильнюсское. Передачи идут по кругу весь день; программа собирается из готовых роликов сайта и растёт вместе с ним.</p>
+</section>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = t => String(t || "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const v = $("v");
+let P = null, ch = null, curIdx = -1, userMuted = true;
+/* seconds since midnight in Vilnius — the same for every viewer */
+const fmt = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/Vilnius", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false});
+function vilnius(ms){ const p = fmt.formatToParts(new Date(ms)); const g = k => +p.find(x => x.type === k).value; return (g("hour") % 24)*3600 + g("minute")*60 + g("second") + (ms % 1000)/1000; }
+const hm = s => { s = ((s % 86400) + 86400) % 86400; return String(Math.floor(s/3600)).padStart(2, "0") + ":" + String(Math.floor(s % 3600/60)).padStart(2, "0"); };
+function where(c, sec){ let t = sec % c.total; for(let i = 0; i < c.items.length; i++){ if(t < c.items[i].d) return {i, off: t}; t -= c.items[i].d; } return {i: 0, off: 0}; }
+
+function tick(force){
+  if(!ch) return;
+  const now = vilnius(Date.now()), w = where(ch, now), it = ch.items[w.i];
+  $("clock").textContent = "Вильнюс " + hm(now) + ":" + String(Math.floor(now % 60)).padStart(2, "0");
+  if(w.i !== curIdx || force){
+    curIdx = w.i;
+    v.poster = it.poster || ""; v.src = it.src; v.muted = userMuted;
+    const seek = () => { try{ v.currentTime = Math.min(where(ch, vilnius(Date.now())).off, Math.max(0, (v.duration || it.d) - 0.3)); }catch(e){} };
+    v.addEventListener("loadedmetadata", seek, {once:true});
+    const pl = v.play(); if(pl && pl.catch) pl.catch(() => { $("tap").hidden = false; });
+    $("tv").style.aspectRatio = innerWidth < 700 ? String(Math.min(16/9, Math.max((it.w || 16)/(it.h || 9), 0.66))) : "";
+    $("nowt").textContent = it.t;
+    const nx = ch.items[(w.i + 1) % ch.items.length]; $("nextt").textContent = nx.t; $("nexttime").textContent = "в " + hm(now - w.off + it.d);
+    $("awho").textContent = it.who || ch.name; $("aava").src = it.ava || ch.ava;
+    sched(now, w);
+  } else if(!v.paused && v.readyState >= 2 && Math.abs(v.currentTime - w.off) > 2.5 && w.off < it.d - 0.5){ try{ v.currentTime = w.off; }catch(e){} }
+  $("bar").style.width = Math.min(100, w.off/it.d*100) + "%";
+}
+function sched(now, w){
+  let t = now - w.off, h = "", i = w.i;
+  for(let k = 0; k < Math.min(40, ch.items.length*2); k++){ const it = ch.items[i]; h += `<li class="${k ? "" : "on"}"><time>${hm(t)}</time><span>${esc(it.t)}</span></li>`; t += it.d; i = (i + 1) % ch.items.length; }
+  $("sched").innerHTML = h;
+}
+function setCh(id){
+  ch = P.channels.find(c => c.id === id) || P.channels[0]; curIdx = -1;
+  try{ localStorage.setItem("univivo-ch", ch.id); }catch(e){}
+  [...$("chs").children].forEach(b => { const on = b.dataset.id === ch.id; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  tick(true);
+}
+v.addEventListener("ended", () => tick());
+v.addEventListener("error", () => { /* a broken file: wait for the next one by the clock */ });
+$("tap").addEventListener("click", () => { $("tap").hidden = true; v.play().catch(() => {}); });
+$("snd").addEventListener("click", () => { userMuted = !userMuted; v.muted = userMuted; $("snd").textContent = userMuted ? "🔇 Включить звук" : "🔊 Звук включён"; if(!userMuted) v.play().catch(() => {}); });
+$("fs").addEventListener("click", () => { const tv = $("tv");
+  if(document.fullscreenElement){ document.exitFullscreen(); return; }
+  if(tv.requestFullscreen) tv.requestFullscreen().catch(() => {}); else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+$("mine").addEventListener("click", () => { $("minenote").hidden = !$("minenote").hidden; });
+
+/* ask the hero who is on the screen now: the existing /api/shurik with its own daily limit */
+async function ask(){
+  const q = $("q").value.trim(); if(!q || !ch) return;
+  const it = ch.items[curIdx] || ch.items[0], b = $("qs"); $("q").value = ""; b.disabled = true;
+  const add = (t, c) => { const d = document.createElement("div"); if(c) d.className = c; d.textContent = t; $("ans").appendChild(d); return d; };
+  add(q, "q"); const w = add((it.who || "Герой") + " думает…");
+  let t = "";
+  try{
+    const r = await fetch("/api/shurik", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({page:"/nbn-zerkalo/univivo/efir/", messages:[{role:"user", content:`Ты сейчас в живом эфире UniVivo. Ответь от первого лица как ${it.ask || it.who}. Коротко: 2–4 предложения, по-доброму, на языке вопроса. Вопрос зрителя: ${q}`}]})});
+    const j = await r.json().catch(() => ({})); t = (j.text || "").trim() || "Сейчас ответить не получилось. Попробуйте ещё раз чуть позже.";
+  }catch(e){ t = "Связь прервалась. Попробуйте ещё раз чуть позже."; }
+  w.textContent = (it.who ? it.who + ": " : "") + t; b.disabled = false;
+}
+$("qs").addEventListener("click", ask);
+$("q").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); ask(); } });
+
+fetch("program.json").then(r => r.json()).then(p => {
+  P = p; P.channels = P.channels.filter(c => c.items && c.items.length && c.total > 0);
+  $("chs").innerHTML = P.channels.map(c => `<button class="ch" type="button" role="tab" data-id="${c.id}"><img src="${c.ava}" alt="">${esc(c.name)}</button>`).join("");
+  $("chs").addEventListener("click", e => { const b = e.target.closest(".ch"); if(b) setCh(b.dataset.id); });
+  let saved = ""; try{ saved = localStorage.getItem("univivo-ch") || ""; }catch(e){}
+  const hash = location.hash.slice(1);
+  setCh(P.channels.some(c => c.id === hash) ? hash : saved);
+  setInterval(tick, 1000);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) tick(); });
+}).catch(() => { $("nowt").textContent = "Программа не загрузилась. Обновите страницу."; });
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дерево жизни — Studio Factura</title>
+<meta name="description" content="Для тех, кто потерял близкого человека: посадите живое деревце памяти с фото и песенкой — оно растёт от каждого воспоминания, качает ветками, а погода и время суток меняются, потому что жизнь продолжается. И создайте своё родовое (генеалогическое) древо.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0f140f;--panel:#172017;--ink:#eef4ea;--muted:#aebfa8;--line:#2b3a2a;--gold:#f2cf6b;--leaf:#8fd16a;--f-d:"Lora",Georgia,serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#263a22,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.6 var(--f-b);min-height:100vh}
+.wrap{max-width:1060px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;display:grid;gap:8px;justify-items:center;padding-top:10px}
+h1{margin:0;font:700 clamp(2.2rem,7vw,3.8rem)/1.05 var(--f-d);color:var(--gold)}
+header p{margin:0;max-width:62ch;color:var(--muted)}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tabs button{border:2px solid #f2cf6b66;background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;font:800 16px var(--f-b);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.panel{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:16px;display:grid;gap:12px;min-width:0}
+.panel h2{margin:0;font:700 1.6rem var(--f-d)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:4px;font-weight:800;font-size:14px;flex:1;min-width:150px}
+input,select,textarea{border-radius:12px;border:1px solid var(--line);background:#0b100b;color:var(--ink);padding:10px 12px;font:700 15px var(--f-b);width:100%}
+textarea{min-height:76px;font-weight:600;resize:vertical}
+.btn{border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 15px var(--f-b);padding:10px 18px;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);border:2px solid #f2cf6b88}
+.btn.r{background:transparent;color:#ffa0a0;border:2px solid #ffa0a066}
+.note{color:var(--muted);font-size:14px;margin:0}
+.quote{border-left:4px solid var(--gold);padding:4px 0 4px 14px;font:500 italic 1.15rem/1.5 var(--f-d);margin:0}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#cfe7f2;aspect-ratio:4/3;max-width:100%}
+.stage canvas{width:100%;height:100%;display:block}
+.stage .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;text-shadow:0 2px 6px #000a;font:700 1.4rem var(--f-d);text-shadow:0 1px 0 #fff8}
+.stage .cap small{display:block;font:700 .95rem var(--f-b);opacity:.8}
+.tip{position:absolute;max-width:260px;background:#fffdf5;color:#2a2a1a;border-radius:12px;padding:8px 10px;font:600 14px/1.4 var(--f-b);box-shadow:0 6px 18px #0004;pointer-events:none;transform:translate(-50%,-110%)}
+.mem{display:grid;gap:6px}.mem div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#0b100b}.mem small{color:var(--gold);font-weight:800}
+.trees{display:flex;gap:8px;flex-wrap:wrap}.trees button{border:1px solid var(--line);background:#0b100b;color:var(--ink);border-radius:999px;padding:6px 14px;font:800 14px var(--f-b);cursor:pointer}.trees button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.ftree{overflow:auto;border-radius:16px;background:#f7f3e8;border:1px solid var(--line);max-width:100%}
+.ftree svg{display:block}
+.plist{display:grid;gap:8px}
+.pp{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px;background:#0b100b}
+.pp .hd{display:flex;gap:8px;align-items:center}.pp .hd b{font:700 1.1rem var(--f-d);flex:1}
+.sub{background:#0b100b}.sub summary{cursor:pointer;font:700 1.15rem var(--f-d)}.panel a{color:var(--gold)}.mono{font:600 14px/1.5 ui-monospace,monospace;min-height:90px}.ph{display:grid;gap:8px;border:1px dashed var(--line);border-radius:14px;padding:10px}
+.lgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}.lgal button,.lgal label{position:relative;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#0b100b;color:var(--ink);padding:0;cursor:pointer;display:grid;font:800 15px var(--f-b);text-align:center;min-width:0}.lgal img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .4s}.lgal button:hover img{transform:scale(1.06)}.lgal span{padding:8px 6px}.lgal button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px #f2cf6b44}.lgal .soon{opacity:.55;cursor:default}.lgal .soon i,.lgal label i{display:grid;place-items:center;aspect-ratio:16/10;font-size:2.4rem;font-style:normal;background:linear-gradient(135deg,#1b2a1b,#2c3d22)}
+#lfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.lstage.grow{animation:lgrow .7s cubic-bezier(.2,.8,.2,1)}@keyframes lgrow{from{transform:scale(.55);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+.lstage{position:relative;border-radius:16px;overflow:hidden;background:#000;max-width:100%}.lstage canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+footer{color:var(--muted);text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/memory/">🕯 Память о близких</a><a href="/nbn-zerkalo/memory-stones/">🪨 Камешки питомцев</a><a href="/nbn-zerkalo/memoirs/">🎙 Мемуары</a><a href="/nbn-zerkalo/vr360/">🥽 Смотрелка 360°</a></nav>
+<header><h1>🌳 Дерево жизни</h1><p>Не памятник — живое дерево. Когда уходит близкий человек, его жизнь продолжается в нас: в наших словах, привычках, детях и внуках. Посадите деревце — и пусть оно растёт от каждого доброго воспоминания.</p></header>
+<video class="intro-vid" src="/nbn-zerkalo/media/derevo/derevo-zhizni-intro.mp4" poster="/nbn-zerkalo/img/derevo/derevo-zhizni-intro.webp" autoplay muted loop playsinline preload="metadata" aria-label="Заставка «Дерево жизни»: звёздное дерево превращается в живое" style="width:100%;max-width:960px;display:block;margin:4px auto 16px;border-radius:18px;aspect-ratio:16/9;object-fit:cover;background:#0b0a14"></video>
+<div class="tabs"><button type="button" id="t1" aria-pressed="true"><img src="/nbn-zerkalo/img/derevo/ico/drevo.webp" alt="" width="22" height="22" loading="lazy" style="width:22px;height:22px;border-radius:5px;object-fit:cover;vertical-align:-5px;margin-right:7px"> Древо памяти</button><button type="button" id="t2" aria-pressed="false"><img src="/nbn-zerkalo/img/derevo/ico/rodovoe.webp" alt="" width="22" height="22" loading="lazy" style="width:22px;height:22px;border-radius:5px;object-fit:cover;vertical-align:-5px;margin-right:7px"> Родовое древо</button><button type="button" id="t3" aria-pressed="false"><img src="/nbn-zerkalo/img/derevo/ico/lik.webp" alt="" width="22" height="22" loading="lazy" style="width:22px;height:22px;border-radius:5px;object-fit:cover;vertical-align:-5px;margin-right:7px"> Лик памяти в дереве и музыка «Дерево памяти»</button><button type="button" id="t4" aria-pressed="false"><img src="/nbn-zerkalo/img/derevo/ico/nasledie.webp" alt="" width="22" height="22" loading="lazy" style="width:22px;height:22px;border-radius:5px;object-fit:cover;vertical-align:-5px;margin-right:7px"> Живое наследие</button></div>
+
+<section id="p1" style="display:grid;gap:16px">
+<section class="panel" id="agent" aria-label="Мобильный агент Жорик" style="border-color:#f6cb5c88"><h2 style="margin:0">🤖 Жорик — запишите свои мысли голосом</h2><p style="margin:0">Не хочется печатать? Скачайте мобильного агента <b>Жорика</b> на телефон (Android) и просто расскажите ему вслух о бабушке, дедушке или другом близком человеке: какие слова он говорил, чем пахло у него дома, что вы помните. Жорик поможет сложить из ваших слов историю, подпись и готовую задумку — останется скопировать их сюда.</p><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><a href="/nbn-zerkalo/zhorik/" style="display:inline-flex;align-items:center;gap:8px;background:#f6cb5c;color:#1a1406;font-weight:800;text-decoration:none;padding:11px 20px;border-radius:999px">📲 Скачать Жорика</a><a href="/memory/#zhorik" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #f6cb5c88;color:#f6cb5c;font-weight:800;text-decoration:none;padding:11px 20px;border-radius:999px">📖 Как им пользоваться</a></p></section>
+<section class="panel" id="univivo-pamyat" style="border-color:#f6cb5c88"><h2 style="margin:0">🌍 Древо и дом UniVivo</h2><p style="margin:0">В <a href="/nbn-zerkalo/univivo/#pamyat">UniVivo</a>, прямом эфире Вселенной, ты общаешься с друзьями, рассказываешь мемуары, выступаешь перед Советом ИР. Всё это может стать листьями твоего Древа: запись голоса, видео, слова друга. Остаётся детям, внукам и правнукам. Что оставить, решаешь только ты, остальное закрыто.</p></section>
+<section class="panel" id="sakura-video"><h2>🌸 Бабушка становится лепестками сакуры</h2><div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center"><video src="/nbn-zerkalo/media/derevo/babushka-sakura.mp4?v=3" poster="/nbn-zerkalo/img/derevo/babushka-sakura-poster.webp?v=3" controls playsinline loop preload="metadata" style="width:100%;border-radius:16px;background:#000;display:block"></video><div><p style="margin:0 0 8px">Бабушка ловит лепесток, улыбается, закрывает глаза, вокруг неё появляется розовое сияние — и она становится лепестками цветущей сакуры. Человек уходит, а память остаётся живой и цветёт каждую весну.</p><p style="margin:0;font-size:14px;opacity:.8">Пример сделан в CapCut по задумкам из набора «CapCut: бабушка с сакурой». Образ бабушки нарисован ИР — это не фото реального человека.</p></div></div><style>@media(max-width:640px){#sakura-video>div{grid-template-columns:minmax(0,1fr)!important}}</style></section>
+<section class="panel" id="dub-bereza"><h2>🌳💛🌿 Дуб и берёзка — живое Древо</h2><p style="margin:0 0 12px">Дуб — сила и род, берёзка — нежность и любовь. Они растут рядом и сплетаются ветвями в сердце: так две семьи становятся одной. Ролики созданы ИР по нашим задумкам.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start"><figure style="margin:0;display:grid;gap:6px;min-width:0"><video src="/nbn-zerkalo/media/derevo/dub-bereza-1.mp4" poster="/nbn-zerkalo/img/derevo/dub-bereza-1.webp" controls muted loop playsinline preload="metadata" aria-label="Дуб стоит один — и рядом вырастает берёзка" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#000;display:block"></video><figcaption style="font-size:.92rem;opacity:.85">Дуб стоит один — и рядом вырастает берёзка</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><video src="/nbn-zerkalo/media/derevo/dub-bereza-2.mp4" poster="/nbn-zerkalo/img/derevo/dub-bereza-2.webp" controls muted loop playsinline preload="metadata" aria-label="Волшебный дуб под солнцем" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#000;display:block"></video><figcaption style="font-size:.92rem;opacity:.85">Волшебный дуб под солнцем</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><video src="/nbn-zerkalo/media/derevo/dub-bereza-3.mp4" poster="/nbn-zerkalo/img/derevo/dub-bereza-3.webp" controls muted loop playsinline preload="metadata" aria-label="Дуб и берёзка сплелись в сердце" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#000;display:block"></video><figcaption style="font-size:.92rem;opacity:.85">Дуб и берёзка сплелись в сердце</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><video src="/nbn-zerkalo/media/derevo/dub-bereza-4.mp4" poster="/nbn-zerkalo/img/derevo/dub-bereza-4.webp" controls muted loop playsinline preload="metadata" aria-label="Сердце светится ночью" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#000;display:block"></video><figcaption style="font-size:.92rem;opacity:.85">Сердце светится ночью</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><video src="/nbn-zerkalo/media/derevo/dub-bereza-5.mp4" poster="/nbn-zerkalo/img/derevo/dub-bereza-5.webp" controls muted loop playsinline preload="metadata" aria-label="Под луной и звёздами" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#000;display:block"></video><figcaption style="font-size:.92rem;opacity:.85">Под луной и звёздами</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><video src="/nbn-zerkalo/media/derevo/dub-bereza-6.mp4" poster="/nbn-zerkalo/img/derevo/dub-bereza-6.webp" controls muted loop playsinline preload="metadata" aria-label="Древо познания: Змейка с короной и яблоки" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#000;display:block"></video><figcaption style="font-size:.92rem;opacity:.85">Древо познания: Змейка с короной и яблоки</figcaption></figure></div></section>
+<section class="panel" id="ne-ushyol" style="border-color:#f6cb5c88"><h2>✨ Он не ушёл. Он рядом.</h2>
+<p style="margin:0 0 10px">Есть мысль, которая многих утешает. Человек не исчезает: он становится частью Вселенной, из которой мы все сделаны. То, что было в нём, не пропадает. Оно возвращается в мир и живёт дальше: в дереве, которое растёт у дома, в цветке, в птице на ветке, в ветре, в свете, в ребёнке, который родился с его улыбкой.</p>
+<p style="margin:0 0 10px"><b>Он не отдалился.</b> Он просто стал другим образом, чтобы быть рядом с теми, кого любил. Когда вы сажаете деревце, слушаете птиц, смотрите на звёзды, вы можете помнить: он тут.</p>
+<p style="margin:0 0 10px">Это не спор с верой. Для кого-то это рай, для кого-то Вселенная, для кого-то память, которая живёт в сердцах. Все эти слова об одном: любовь не кончается вместе с жизнью.</p>
+<p class="note" style="margin:0">Эта страница для тех, кто остался и скучает. Если вам сейчас очень тяжело, <a href="/nbn-zerkalo/ostansya/">здесь телефоны, по которым ответят прямо сейчас</a>.</p>
+</section>
+<section class="panel" id="obrazy-dereva"><h2>🌳 Образы Дерева жизни</h2><p style="margin:0 0 12px">Корни — это наши предки, ствол — мы, ветви и листья — дети и внуки. Нажми на картинку, чтобы открыть её целиком.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;align-items:start"><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o1.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o1.webp" alt="Дерево между космосом и землёй" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Дерево между космосом и землёй</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o2.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o2.webp" alt="Звёздное дерево и живое дерево" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Звёздное дерево и живое дерево</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o3.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o3.webp" alt="Малыш открывает мир" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Малыш открывает мир</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o4.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o4.webp" alt="Утро в саду: всё живое рядом" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Утро в саду: всё живое рядом</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o5.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o5.webp" alt="Древо жизни" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Древо жизни</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o6.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o6.webp" alt="Дедушка и внучка сажают дерево" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Дедушка и внучка сажают дерево</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o7.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o7.webp" alt="Первое деревце — вместе" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Первое деревце — вместе</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o8.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o8.webp" alt="Корни рода: фото предков" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Корни рода: фото предков</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o9.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o9.webp" alt="Корни держат семью" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Корни держат семью</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o10.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o10.webp" alt="Два дерева: познания и жизни" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Два дерева: познания и жизни</figcaption></figure><figure style="margin:0;display:grid;gap:6px;min-width:0"><a href="/nbn-zerkalo/img/derevo/obrazy/o11.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/obrazy/o11.webp" alt="Древо поколений" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"></a><figcaption style="font-size:.92rem;opacity:.85">Древо поколений</figcaption></figure></div></section>
+<section class="panel" id="vidy-derev"><h2>🌳 Какое дерево посадить</h2><p style="margin:0 0 10px">Липа, каштан, сосна, клён, яблоня — у каждого дерева свой характер, как у человека. Выбери то, что ближе твоей семье. Картинки созданы ИР.</p><div class="vdg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px"><figure><a href="/nbn-zerkalo/img/derevo/vidy/v1.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/vidy/v1.webp" alt="Липа у дома с качелями" loading="lazy"></a><figcaption><b>Липа у дома с качелями</b><br><small>Медовый запах, пчёлы и сердечко на коре</small></figcaption></figure><figure><a href="/nbn-zerkalo/img/derevo/vidy/v2.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/vidy/v2.webp" alt="Каштан в парке" loading="lazy"></a><figcaption><b>Каштан в парке</b><br><small>Белые свечи цветов и блестящие каштаны в траве</small></figcaption></figure><figure><a href="/nbn-zerkalo/img/derevo/vidy/v3.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/vidy/v3.webp" alt="Сосна на холме" loading="lazy"></a><figcaption><b>Сосна на холме</b><br><small>Белка, шишки и туман над лесом</small></figcaption></figure><figure><a href="/nbn-zerkalo/img/derevo/vidy/v4.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/vidy/v4.webp" alt="Старая сосна" loading="lazy"></a><figcaption><b>Старая сосна</b><br><small>Мощный ствол, переживший века</small></figcaption></figure><figure><a href="/nbn-zerkalo/img/derevo/vidy/v5.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/vidy/v5.webp" alt="Клён осенью" loading="lazy"></a><figcaption><b>Клён осенью</b><br><small>Красные и золотые листья, скамейка на холме</small></figcaption></figure><figure><a href="/nbn-zerkalo/img/derevo/vidy/v6.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/vidy/v6.webp" alt="Волшебная сосна" loading="lazy"></a><figcaption><b>Волшебная сосна</b><br><small>Светлячки в кроне</small></figcaption></figure><figure><a href="/nbn-zerkalo/img/derevo/vidy/v7.webp" target="_blank" rel="noopener"><img src="/nbn-zerkalo/img/derevo/vidy/v7.webp" alt="Яблоня" loading="lazy"></a><figcaption><b>Яблоня</b><br><small>Цветы и яблоки сразу, корзина урожая</small></figcaption></figure></div><style>.vdg figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid #ffffff22;background:#0003}.vdg img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.vdg figcaption{padding:6px 10px;font-size:14px}</style></section>
+<section class="panel" id="plant"><h2>🌱 Посадить деревце</h2>
+<div class="row"><button type="button" class="btn l" id="dgd">👴 Для дедушки</button><button type="button" class="btn l" id="dgb">👵 Для бабушки</button><button type="button" class="btn l" id="dgp">👵👴 Одно на двоих</button></div>
+<div class="row"><label>Имя близкого человека<input id="dn" maxlength="50" placeholder="Например: бабушка Валя"></label><label>Годы жизни<input id="dy" maxlength="30" placeholder="1938 — 2021"></label></div>
+<label>Кем он(а) был(а) для вас<input id="dw" maxlength="120" placeholder="Научила печь пироги и никогда не сдаваться"></label>
+<label>Какое дерево<select id="dk"><option value="oak">🌳 Дуб — сила и опора</option><option value="birch">🌿 Берёза — нежность и свет</option><option value="apple">🍎 Яблоня — забота и плоды</option><option value="cherry">🌸 Вишня — радость и весна</option><option value="pine">🌲 Сосна — верность навсегда</option></select></label>
+<div class="ph"><label>Фото — можно старое, выцветшее, чёрно-белое<input type="file" id="dph" accept="image/*"></label>
+<div id="phbox" hidden style="display:grid;gap:8px"><canvas id="phc" style="max-width:100%;max-height:360px;border-radius:12px;justify-self:center;background:#fff"></canvas>
+<div class="row"><button type="button" class="btn" data-fx="fix">✨ Улучшить старое фото</button><button type="button" class="btn l" data-fx="bw">Ч/Б</button><button type="button" class="btn l" data-fx="sep">Сепия</button><button type="button" class="btn l" data-fx="warm">Тёплый цвет</button><button type="button" class="btn l" data-fx="orig">Оригинал</button></div>
+<div class="row"><label style="flex:0 1 auto;min-width:0;display:flex;gap:8px;align-items:center"><input type="checkbox" id="dcut" style="width:auto"> Убрать фон</label><button type="button" class="btn l" id="phdl">⬇ Скачать улучшенное</button><button type="button" class="btn l" id="phpr">🖨 Печать в рамке</button></div>
+<p class="note">Улучшение выравнивает яркость и контраст, убирает желтизну, мягко убирает шум и добавляет резкость. Если фото сильно повреждено (царапины, сгибы), воспользуйтесь задумкой «Восстановить фото» ниже: в Arena его можно ещё и раскрасить.</p></div></div>
+<label>Песенка от них — ссылка Suno (можно добавить потом)<input id="dsong" placeholder="https://suno.com/song/…"></label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="dnev" style="width:auto"> Я их не застал(а), но знаю: они видят меня и помогают</label>
+<div class="row"><button type="button" class="btn" id="dgo">🌱 Посадить</button></div>
+<p class="note">Древо и фото хранятся только в вашем браузере. Скачайте открытку, чтобы сохранить их навсегда или подарить родным.</p></section>
+<section class="panel" id="realnoe-derevo" style="border-color:#8fd16a88;background:linear-gradient(160deg,#1d2a17,#13190f)">
+<h2>🌍 Посади своё дерево и в реальной Вселенной</h2>
+<p>Ты вырастил дерево здесь, во Вселенной Studio Factura. Теперь постарайся сделать его и в жизни: <b>пойди и посади дерево, куст или цветок</b> — у дома, на даче, у школы, на могиле близкого. Пусть это будет твой вклад в развитие реальной Вселенной.</p>
+<p>Наше Древо Жизни — корни-предки, ствол-семья, ветви-дети и внуки, листья-память — растёт только тогда, когда растёт и живая планета. Не вырубая леса, а сажая их, мы оставляем будущее детям, внукам и правнукам.</p>
+<ul style="margin:6px 0 10px;padding-left:20px">
+<li>🌱 <b>Посади сам</b> — дерево, куст или цветок в память о близком или в честь рождения ребёнка.</li>
+<li>📸 <b>Сфотографируй</b> и пришли нам на <a href="mailto:partners@studiofactura.com?subject=Моё дерево в реальной Вселенной">partners@studiofactura.com</a> — мы соберём общий живой лес Вселенной.</li>
+<li>🌲 <b>Негде посадить?</b> В Литве деревья сажает инициатива <a href="https://myliumiska.lt/en/" target="_blank" rel="noopener">Myliu mišką</a> («Люблю лес») — весной и осенью, вместе с людьми.</li>
+</ul>
+<p>И пусть на твоём деревце, кустике и цветке поселится целый мир: жучки, паучки, улитки, бабочки, птицы. <b>Открой глаза — весь мир большой</b>, и в каждом листике кто-то живёт. Как в нашем мультике <a href="/cartoons/">«Весь мир большой»</a>.</p>
+<p style="margin:0;font-weight:800;color:#8fd16a">Одно дерево во Вселенной — одно дерево на Земле.</p>
+</section>
+
+<p class="note">🎵 Песни и музыка к деревцу — во вкладке <a href="#lik" id="tomus">«Лик памяти в дереве и музыка»</a>.</p>
+<div class="trees" id="tl"></div>
+<section class="panel" id="grow" hidden>
+<div class="stage" id="stage"><canvas id="cv" width="1200" height="900"></canvas><div class="cap" id="cap"></div></div>
+<div class="row"><label>Время суток<select id="tod"><option value="auto">🕰 Как сейчас</option><option value="dawn">🌅 Рассвет</option><option value="day">☀️ День</option><option value="dusk">🌇 Закат</option><option value="night">🌙 Ночь</option></select></label><label>Погода<select id="wx"><option value="auto">🗓 По времени года</option><option value="clear">Ясно</option><option value="clouds">☁️ Облака</option><option value="rain">🌧 Тёплый дождик</option><option value="snow">❄️ Снег</option><option value="fall">🍂 Листопад</option></select></label><label style="flex:0 1 auto;min-width:0;display:flex;gap:8px;align-items:center"><input type="checkbox" id="cyc" style="width:auto"> 🔁 Сутки за минуту</label></div>
+<div class="row" id="pairbox" hidden><label>💞 Соединить с деревцем<select id="pairsel"></select></label><button type="button" class="btn" id="pairgo">💞 Соединить — ветви переплетутся</button><button type="button" class="btn l" id="pairoff" hidden>Разъединить</button></div>
+<p class="quote" id="dwq"></p>
+<div id="songbox" style="display:grid;gap:8px"></div>
+<p class="note" id="lvl"></p>
+<h2 style="font-size:1.3rem">🍃 Добавить воспоминание — и деревце подрастёт</h2>
+<label>Воспоминание, слово, привычка, рецепт — всё, что осталось с вами<textarea id="mt" maxlength="400" placeholder="Каждое утро она говорила: «Ну что, солнышко, начнём новый день?»"></textarea></label>
+<div class="row"><label>От кого<input id="mf" maxlength="40" placeholder="Внук Саша"></label><button type="button" class="btn" id="madd">🍃 Добавить листик</button></div>
+<div class="mem" id="mem"></div>
+<details class="panel sub" id="sgen"><summary>🎵 Песенка от них — создать в Suno (у соединённых деревьев: внукам и о своей любви)</summary>
+<p class="note">Песня, которую бабушка и дедушка спели бы вам. Скопируйте Lyrics и Style в Suno (Custom), создайте песню, нажмите «Share» и вставьте ссылку ниже: песенка зазвучит прямо у деревца.</p>
+<div class="row" id="gtrow" hidden><label>Какая песня<select id="gtype"><option value="kids">🎵 Поют внукам</option><option value="love">💞 О своей любви</option></select></label></div>
+<div class="row"><label>Ваше имя<input id="gn" maxlength="30" placeholder="Жора"></label><label>Вы<select id="gs"><option value="m">внук</option><option value="f">внучка</option></select></label><label>Кто поёт<select id="gw"><option value="both">бабушка и дедушка</option><option value="ba">бабушка</option><option value="de">дедушка</option></select></label></div>
+<div class="row"><b style="flex:1">Lyrics</b><button type="button" class="btn l" data-cp="gl">Копировать</button></div><textarea id="gl" readonly class="mono" style="min-height:220px"></textarea>
+<div class="row"><b style="flex:1">Style of Music</b><button type="button" class="btn l" data-cp="gst">Копировать</button></div><textarea id="gst" readonly class="mono"></textarea>
+<div class="row"><label>Ссылка на готовую песенку<input id="gsl" placeholder="https://suno.com/s/…"></label><button type="button" class="btn" id="gsave">🎵 Повесить на деревце</button></div>
+<p class="note"><a href="https://suno.com/" target="_blank" rel="noopener">Открыть Suno →</a></p></details>
+<details class="panel sub"><summary>🪄 Мастерская: восстановить фото, 3D в рамке, превращение в деревце</summary>
+<p class="note">Загрузите фото в <a href="https://arena.ai/" target="_blank" rel="noopener">Arena</a> (картинка или видео), вставьте задумку. Готовую 3D-картинку можно превратить в модель в <a href="https://www.tripo3d.ai/" target="_blank" rel="noopener">Tripo</a> и напечатать на 3D-принтере (формат STL или 3MF).</p><p class="note" style="border-left:3px solid #f6cb5c;padding-left:10px">🔒 <b>О приватности.</b> Arena — чужой сервис, и регистрация там своя. Загруженное фото уходит на его серверы: его могут сохранить, показать в сравнениях картинок или использовать для обучения моделей. Поэтому фото близких людей туда лучше не загружать. У нас на сайте регистрироваться не нужно: «Лик памяти в дереве» и «Улучшить старое фото» работают прямо в вашем браузере, и фото никуда не уходит.</p>
+<div class="row"><b style="flex:1">1. Восстановить старое фото (Arena, картинка)</b><button type="button" class="btn l" data-cp="w1">Копировать</button></div><textarea id="w1" readonly class="mono"></textarea>
+<div class="row"><b style="flex:1">2. 3D-портрет в рамке для печати (Arena → Tripo)</b><button type="button" class="btn l" data-cp="w2">Копировать</button></div><textarea id="w2" readonly class="mono"></textarea>
+<div class="row"><b style="flex:1">3. Превращение в деревце (Arena, видео)</b><button type="button" class="btn l" data-cp="w3">Копировать</button></div><textarea id="w3" readonly class="mono"></textarea>
+</details>
+<div class="row"><button type="button" class="btn l" id="dpng">⬇ Открытка с деревцем</button><button type="button" class="btn l" id="dpr2">🖨 Печать фото в рамке</button><button type="button" class="btn r" id="ddel">Удалить деревце</button></div>
+<p class="note">Нажмите на золотой листик — прочитаете воспоминание. Каждый новый день с деревцем добавляет ему роста: жизнь продолжается.</p>
+</section>
+</section>
+
+<section id="p2" hidden style="display:grid;gap:16px">
+<section class="panel"><h2>🌳 Ваше родовое древо</h2>
+<p class="note">Добавляйте людей и связывайте их: у каждого можно выбрать маму, папу и супруга. Древо нарисуется само — поколение за поколением. Всё хранится в вашем браузере; скачайте картинку или файл, чтобы не потерять.</p>
+<div class="row"><button type="button" class="btn" id="fadd">➕ Добавить человека</button><button type="button" class="btn l" id="fpng">⬇ Картинка древа</button><button type="button" class="btn l" id="fprint">🖨 Печать</button><button type="button" class="btn l" id="fjson">💾 Сохранить файл</button><label class="btn l" style="flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px">📂 Открыть файл (.json или GEDCOM)<input type="file" id="fopen" accept=".json,.ged,.gedcom,application/json,text/plain" hidden></label></div>
+<div class="row" id="cloudRow" style="align-items:center"><button type="button" class="btn" id="fcloud">☁️ Древо на всех устройствах</button><span class="note" id="fcst" style="margin:0"></span></div>
+<div id="cloudBox" hidden style="border:1px solid #6b8f4e;border-radius:14px;padding:12px;display:grid;gap:8px">
+<p class="note" style="margin:0">Ваше древо хранится в облаке Studio Factura по семейному коду. Откройте эту ссылку на телефоне, в приложении Жорика или на другом компьютере — и там появится то же древо. Любые изменения сохраняются сами на всех устройствах. Код знает только ваша семья.</p>
+<div class="row" style="align-items:center"><input id="fclink" readonly style="flex:1;min-width:200px"><button type="button" class="btn l" id="fccopy">Копировать ссылку</button><button type="button" class="btn l" id="fcshare">📤 Отправить</button></div>
+<div class="row" style="align-items:center"><input id="fccode" placeholder="Есть код с другого устройства? Вставьте сюда" style="flex:1;min-width:200px"><button type="button" class="btn l" id="fcload">📥 Загрузить древо</button></div>
+</div>
+<div class="ftree" id="ft"></div>
+<div class="plist" id="pl"></div>
+</section></section>
+<section id="p3" hidden style="display:grid;gap:16px">
+<section class="panel"><h2>🖼 Лик памяти в дереве</h2>
+<p class="note">1) Выберите дерево — оно откроется крупно. 2) Загрузите портрет — подует ветерок и сдует одуванчики. Их пушинки превратятся в золотые пылинки, пылинки соберутся в образ вашего близкого, и он споёт песню. Потом образ плавно перейдёт в дерево: лицо останется в коре, а дерево будет тихо качаться — оно живое. Двигайте лицо пальцем прямо на картинке, меняйте размер и яркость. Всё происходит только в вашем браузере.</p>
+<div class="lgal" id="lt"></div>
+<input type="file" id="lown" accept="image/*" hidden>
+<div id="lwork" hidden style="display:grid;gap:12px">
+<div class="lstage" id="lstage"><canvas id="lcv"></canvas><canvas id="lfx"></canvas><p class="note" id="lhint" style="position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;text-shadow:0 1px 4px #000">Загрузите портрет — и начнётся волшебство ✨</p></div>
+<div class="row"><label>Портрет<input type="file" id="lph" accept="image/*"></label><label>Второй портрет — для двух деревьев вместе<input type="file" id="lph2" accept="image/*"></label></div>
+<div class="row"><label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="lsg" checked style="width:auto">🎵 Образ поёт песню</label><label>Песня<select id="lsgs"><option value="/nbn-zerkalo/img/derevo/my-s-toboj.mp3">«Мы с тобой»</option><option value="/nbn-zerkalo/img/derevo/my-s-toboj-2.mp3">«Мы с тобой» · вторая версия</option><option value="/nbn-zerkalo/img/derevo/dub-i-berezka.mp3">💞 «Дуб и берёзка»</option></select></label></div>
+<audio id="lsong" controls hidden preload="none" style="width:100%"></audio>
+<div class="row"><label>Размер лица<input type="range" id="ls" min="0.15" max="0.7" step="0.01" value="0.39"></label><label>Яркость черт<input type="range" id="lk" min="0.6" max="2.2" step="0.05" value="1.45"></label><label>Приблизить лицо на фото<input type="range" id="lz" min="1" max="2.5" step="0.05" value="1"></label><label>Лицо на фото выше / ниже<input type="range" id="lo" min="-0.25" max="0.25" step="0.01" value="0"></label></div>
+<div class="row"><button type="button" class="btn" id="ldl">⬇ Скачать картинку</button><button type="button" class="btn l" id="lpr">🖨 Печать</button><button type="button" class="btn l" id="lreset">↺ Лицо на место</button><button type="button" class="btn l" id="lmagic">✨ Ещё раз волшебство</button><button type="button" class="btn l" id="lback">← Выбрать другое дерево</button></div></div>
+<details class="panel sub"><summary>🪄 Сделать ещё живее в Arena</summary><p class="note">Прикрепите в <a href="https://arena.ai/" target="_blank" rel="noopener">Arena</a> скачанную картинку (или дерево и портрет) и вставьте задумку.</p>
+<div class="row"><b style="flex:1">Лик в коре</b><button type="button" class="btn l" data-cp="la1">Копировать</button></div><textarea id="la1" readonly class="mono">Use the attached images: the tree picture and the portrait photo. Gently blend the face from the portrait into the bark of the tree trunk so it looks naturally grown in the wood, the eyes, nose, mouth and face shape clearly recognizable and exactly the same person, the bark texture and moss flowing around the face, kind calm expression, warm golden light through the leaves, keep the rest of the tree, hill and sky unchanged, magical and peaceful, life goes on, no horror, no scary look, 16:9</textarea>
+<div class="row"><b style="flex:1">Видео: дерево оживает</b><button type="button" class="btn l" data-cp="la2">Копировать</button></div><textarea id="la2" readonly class="mono">Gentle cinematic video from this image: the face in the bark of the tree softly opens its eyes and smiles kindly, the branches and leaves sway in a light breeze, golden sparkles float up, birds fly by, the sky slowly changes from bright day to golden sunset, slow camera move toward the tree, peaceful hopeful mood, life goes on, no horror, no sadness</textarea></details>
+</section>
+<section class="panel" id="music"><h2>🎵 Музыка «Дерево памяти»</h2>
+<p class="note">Наша песня «Мы с тобой» — от бабушки и дедушки внукам:</p>
+<audio controls preload="none" src="/nbn-zerkalo/img/derevo/my-s-toboj.mp3" style="width:100%"></audio>
+<p class="note">Вторая версия:</p><audio controls preload="none" src="/nbn-zerkalo/img/derevo/my-s-toboj-2.mp3" style="width:100%"></audio>
+<p class="note">💞 «Дуб и берёзка» — песня о любви двоих:</p><audio controls preload="none" src="/nbn-zerkalo/img/derevo/dub-i-berezka.mp3" style="width:100%"></audio>
+<p class="note">Создайте свою музыку в <a href="https://suno.com/" target="_blank" rel="noopener">Suno</a> (режим Custom): сначала вставьте Lyrics, потом Style of Music.</p>
+<div class="row"><label>Песня<select id="mtype"><option value="pom">🌳 «Дерево памяти»</option><option value="love">💞 «Дуб и берёзка» — о любви двоих</option></select></label></div>
+<div class="row"><label>Имя близкого<input id="mn" maxlength="30" placeholder="Дедушка Ваня"></label><label id="mn2l" hidden>Её имя<input id="mn2" maxlength="30" placeholder="Бабушка Валя"></label><label>Он / она<select id="mg"><option value="m">он</option><option value="f">она</option></select></label><label>Дерево<select id="mtk"><option value="могучий дуб">дуб</option><option value="белая берёзка">берёзка</option><option value="наша яблонька">яблоня</option><option value="нежная вишня">вишня</option><option value="стройная сосна">сосна</option></select></label><label>Музыка<select id="mv"><option value="w">🎤 со словами</option><option value="i">🎻 без слов</option></select></label></div>
+<div id="mwbox"><div class="row"><b style="flex:1">Lyrics</b><button type="button" class="btn l" data-cp="ml">Копировать</button></div><textarea id="ml" readonly class="mono" style="min-height:220px"></textarea></div>
+<p class="note" id="minote" hidden>Для музыки без слов: в Suno включите переключатель <b>Instrumental</b>, в поле Lyrics ничего не пишите (или напишите [Instrumental]), а Style вставьте ниже.</p>
+<div class="row"><b style="flex:1">Style of Music</b><button type="button" class="btn l" data-cp="mst">Копировать</button></div><textarea id="mst" readonly class="mono"></textarea>
+</section></section>
+
+<section id="p4" hidden style="display:grid;gap:16px">
+<section class="panel"><h2>🎙 Живое наследие</h2>
+<p class="note">Не памятник и не архив в коробке, а живой голос, истории и любовь, которые продолжают звучать для внуков. Голос близкого человека помнится дольше всего. Здесь его можно сохранить для детей и внуков: настоящие записи, любимые слова, озвученные тёплым голосом, а если захотите — голос, похожий на родной. Всё хранится только в вашем браузере и никуда не отправляется.</p></section>
+<details class="panel sub" open><summary>🗣 Как записать рассказы старших — по темам</summary>
+<p class="note">Лучшее время — сейчас, пока бабушке или дедушке самим хочется рассказывать. Включите диктофон на телефоне, сядьте рядом и просто слушайте.</p>
+<ol style="margin:0;padding-left:22px;display:grid;gap:6px">
+<li>Записывайте понемногу — по 15–20 минут, чтобы человек не уставал. Одна тема — одна запись.</li>
+<li>Задавайте простые вопросы и не перебивайте. Паузы — это хорошо: в них приходят воспоминания.</li>
+<li>Сохраняйте каждую запись ниже, в «Настоящие записи», и подписывайте тему и год.</li>
+</ol>
+<p class="note"><b>Вопросы по темам:</b> 👪 Родословная: «Как звали твоих бабушку и дедушку? Откуда они?» · 🏡 Детство: «Какой был ваш дом? Во что вы играли?» · 🛠 Работа: «Кем ты работал и чем гордишься?» · 💞 Любовь: «Как вы познакомились?» · 🎖 Трудные времена: «Как вы пережили войну, эвакуацию?» · 🍲 Традиции: «Какие блюда готовили на праздники?» · 🎵 Песни: «Какую песню тебе пела мама?» · 💡 Советы: «Что ты хочешь сказать правнукам?»</p></details>
+<section class="panel"><h2>1. Настоящие записи</h2>
+<p class="note">Старые видео, голосовые сообщения, песня или сказка, которую рассказывала бабушка. Её настоящие слова, без подделки.</p>
+<div class="row"><label>Чей голос<input id="gm-gw" maxlength="40" placeholder="Бабушка Валя"></label><label>О чём запись<input id="gm-gn" maxlength="80" placeholder="Поёт колыбельную, 1998"></label><label>Файл (звук или видео)<input type="file" id="gm-gf" accept="audio/*,video/*"></label></div>
+<div id="gm-glist" style="display:grid;gap:10px"></div><p class="note" id="gm-gempty">Пока нет записей. Добавьте первую — она сохранится в этом браузере.</p></section>
+<section class="panel"><h2>2. Её слова тёплым голосом</h2>
+<p class="note">Запишите любимые поговорки, письмо, рецепт или пожелание — так, как говорил ваш близкий. Читать будет голос вашего устройства. Подстройте его по памяти: ниже или выше, медленнее или быстрее.</p>
+<div class="row"><label>Чьи слова<input id="gm-sw" maxlength="40" placeholder="Дедушка Володя"></label><label>Он / она<select id="gm-sg"><option value="f">она</option><option value="m">он</option></select></label><label>Возраст, каким вы его помните<input type="number" id="gm-sa" min="3" max="110" placeholder="70"></label></div>
+<div class="row"><label>Любимое словечко<input id="gm-sl" maxlength="60" placeholder="Красавчик!"></label><button type="button" class="btn l" id="gm-sltry">▶ Как он это говорил</button></div>
+<p class="note">Сначала укажите возраст — голос сразу подберётся примерно по возрасту. Потом скажите любимое словечко и подвиньте ползунки, пока не станет похоже. Голос устройства не станет точной копией, но интонацию и высоту можно поймать.</p>
+<label>Слова<textarea id="gm-st" rows="3" maxlength="1500" placeholder="«Не спеши, внучок, всё успеется. Главное — чтобы дома было тепло»"></textarea></label>
+<div class="row"><label>Голос<select id="gm-sv"></select></label><label>Ниже — выше<input type="range" id="gm-sp" min="0.3" max="1.8" step="0.05" value="0.9"></label><label>Медленнее — быстрее<input type="range" id="gm-sr" min="0.5" max="1.4" step="0.05" value="0.85"></label></div>
+<div class="row"><button type="button" class="btn l" data-pr="0.85,0.82">👵 Бабушка</button><button type="button" class="btn l" data-pr="0.55,0.82">👴 Дедушка</button><button type="button" class="btn l" data-pr="1,0.95">🧑 Мама / папа</button><button type="button" class="btn l" data-pr="1.6,1">🧒 Детский</button></div>
+<div class="row"><button type="button" class="btn" id="gm-splay">▶ Послушать</button><button type="button" class="btn l" id="gm-ssave">💾 Сохранить слова</button><button type="button" class="btn l" id="gm-sstop">⏹ Стоп</button></div>
+<p class="note" id="gm-snov" hidden>В этом браузере нет голосов для чтения. Попробуйте Chrome или Safari на телефоне.</p>
+<div id="gm-slist" style="display:grid;gap:10px"></div></section>
+<details class="panel sub"><summary>3. Голос, похожий на родной — по ноткам</summary>
+<p class="note">Это делают отдельные сервисы клонирования голоса, например <a href="https://elevenlabs.io/" target="_blank" rel="noopener">ElevenLabs ↗</a>. Их правила: нужны настоящие записи голоса и согласие. Если человека уже нет — решает вся семья.</p>
+<ol style="margin:0;padding-left:22px;display:grid;gap:8px">
+<li>Соберите 1–3 минуты чистых записей голоса: без музыки и шума, один человек говорит.</li>
+<li>Поговорите с семьёй: согласны ли все, чтобы голос бабушки звучал снова. Кому-то это тепло, кому-то больно — важно услышать каждого.</li>
+<li>Зарегистрируйтесь в сервисе, выберите создание голоса (Voice Cloning), загрузите записи и подтвердите, что у вас есть право на этот голос.</li>
+<li>Озвучьте её настоящие слова из пункта 2 — поговорки, письма, пожелания. Лучше не придумывать за неё новых.</li>
+<li>Скачайте готовый звук (mp3) и добавьте его сюда, в пункт 1, с пометкой «голос, созданный ИР».</li>
+</ol>
+<p class="note">🔒 Помните: загруженные в чужой сервис записи уходят на его серверы. Прочитайте его правила хранения перед загрузкой.</p></details>
+<p class="note" style="text-align:center">🎙 Хотите поговорить с помощником, у которого есть лицо? <a href="/talk/">Поговорите с Лялей и Шуриком голосом</a>.</p>
+<p class="note" style="text-align:center">🔊 Записи, озвученные голосом устройства или сервисом ИР, помечены — чтобы в семье всегда было понятно, где настоящий голос, а где созданный.</p>
+</section>
+<footer>© 2026 Studio Factura · Дерево жизни. Если вам сейчас очень тяжело — поговорите с близкими или специалистом. Вы не одни.</footer>
+</div>
+<script>
+(()=>{const $=i=>document.getElementById(i);const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const tabTo=n=>{[1,2,3,4].forEach(k=>{$("t"+k).setAttribute("aria-pressed",k===n);$("p"+k).hidden=k!==n});if(n===2)fdraw();if(n===3&&window.SFLik)SFLik.open();if(n===4&&window.SFGolos)SFGolos.open();try{history.replaceState(null,"","#"+["","pamyat","rod","lik","golos"][n])}catch{}};
+[1,2,3,4].forEach(k=>$("t"+k).onclick=()=>tabTo(k));$("tomus").onclick=e=>{e.preventDefault();tabTo(3);setTimeout(()=>$("music").scrollIntoView({behavior:"smooth"}),200)};
+// ============ ДЕРЕВЦЕ ПАМЯТИ ============
+const TK="sf-derevo";let T=ls(TK)||[],cur=0,hits=[];
+const KIND={oak:{bark:"#6b4a2b",leaf:["#4f8f2f","#6aa83f","#3f7a25"],spread:.62,len:.74,flower:null},birch:{bark:"#e9e4d8",leaf:["#9bd06a","#b9e07f","#7fbf55"],spread:.45,len:.78,flower:null,stripes:1},apple:{bark:"#7a5534",leaf:["#5aa13a","#73b84a"],spread:.6,len:.72,flower:"#d9342b"},cherry:{bark:"#5e3b2a",leaf:["#f5b6c8","#f7c9d6","#efa3b9"],spread:.58,len:.73,flower:"#fff"},pine:{bark:"#5a3d26",leaf:["#2f6b3a","#3c7d45"],spread:.35,len:.82,flower:null,pine:1}};
+function rng(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;s=s||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+function growth(t){const days=Math.floor((Date.now()-t.at)/864e5);return Math.min(1,.25+t.m.length*.07+Math.min(days,60)*.006+(t.v||[]).length*.004)}
+// --- небо: время суток (0..24) и погода
+const lerp=(a,b,k)=>a+(b-a)*k,mix=(c1,c2,k)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=p(c1),b=p(c2);return"rgb("+a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(",")+")"};
+const SKY=[[0,"#0b1430","#1d2a4a"],[5,"#1d2a4a","#3a3a5e"],[6.5,"#f6a97a","#fde3c0"],[8,"#8fc3e6","#e3f1f7"],[12,"#6fb4e8","#dff0fa"],[17,"#8fc3e6","#f3e6c6"],[19,"#f08a5d","#f7c88f"],[20.5,"#3b2e5a","#7a4e6e"],[22,"#0b1430","#1d2a4a"],[24,"#0b1430","#1d2a4a"]];
+function skyAt(h){for(let i=0;i<SKY.length-1;i++){const a=SKY[i],b=SKY[i+1];if(h>=a[0]&&h<=b[0]){const k=(h-a[0])/(b[0]-a[0]);return[mix(a[1],b[1],k),mix(a[2],b[2],k)]}}return[SKY[0][1],SKY[0][2]]}
+const TODH={dawn:6.6,day:12,dusk:19.2,night:23};
+function hourNow(){const m=$("tod").value;if($("cyc").checked)return(performance.now()/2500)%24;if(m!=="auto")return TODH[m];const d=new Date();return d.getHours()+d.getMinutes()/60}
+function wxNow(){const m=$("wx").value;if(m!=="auto")return m;const mo=new Date().getMonth();return mo===11||mo<2?"snow":mo>=8&&mo<=10?"fall":mo>=5&&mo<=7?"clear":"clouds"}
+function sky(x,W,H,h,wx,tm){const[c1,c2]=skyAt(h),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(.75,c2);x.fillStyle=g;x.fillRect(0,0,W,H);
+ const night=h<5.5||h>20.5;
+ if(night){const r=rng("stars");for(let i=0;i<90;i++){const a=.4+.6*Math.abs(Math.sin(tm*.001*(1+r())+i));x.fillStyle=`rgba(255,255,240,${a})`;x.fillRect(r()*W,r()*H*.6,2,2)}x.fillStyle="#fff8dc";x.shadowColor="#fff8dc";x.shadowBlur=30;x.beginPath();x.arc(W*.82,H*.16,34,0,7);x.fill();x.shadowBlur=0;x.fillStyle=c1;x.beginPath();x.arc(W*.82+14,H*.16-8,30,0,7);x.fill()}
+ else{const k=(h-6)/14,sx=lerp(W*.08,W*.92,Math.max(0,Math.min(1,k))),sy=H*.62-Math.sin(Math.max(0,Math.min(1,k))*Math.PI)*H*.5;x.fillStyle=h<8||h>18?"#ffb36b":"#fff3b0";x.shadowColor=x.fillStyle;x.shadowBlur=60;x.beginPath();x.arc(sx,sy,40,0,7);x.fill();x.shadowBlur=0}
+ if(wx==="clouds"||wx==="rain"||wx==="snow"){const n=wx==="clouds"?5:7;for(let i=0;i<n;i++){const cx=((i*271+tm*.012*(1+i%3))%(W+400))-200,cy=H*(.08+(i%4)*.07);x.fillStyle=wx==="rain"?"rgba(150,160,175,.85)":night?"rgba(80,90,120,.6)":"rgba(255,255,255,.85)";for(let j=0;j<4;j++){x.beginPath();x.ellipse(cx+j*55,cy+(j%2)*12,70,34,0,0,7);x.fill()}}}
+ // земля
+ x.fillStyle=wx==="snow"?"#eef3f7":night?"#3d5a37":"#9cc77a";x.beginPath();x.ellipse(W/2,H*.95,W*.6,H*.09,0,0,7);x.fill();
+ if(night||h<6.5||h>19){x.fillStyle=`rgba(10,20,50,${night?.35:.15})`;x.fillRect(0,0,W,H)}}
+function weather(x,W,H,wx,tm){const r=rng("wx"+wx);if(wx==="rain"){x.strokeStyle="rgba(190,215,240,.7)";x.lineWidth=2;for(let i=0;i<140;i++){const px=(r()*W+tm*.05)%W,py=(r()*H+tm*.9)%H;x.beginPath();x.moveTo(px,py);x.lineTo(px-6,py+20);x.stroke()}}
+ if(wx==="snow"){x.fillStyle="rgba(255,255,255,.95)";for(let i=0;i<130;i++){const s=1+r()*3,px=(r()*W+Math.sin(tm*.001+i)*30+W)%W,py=(r()*H+tm*.05*s)%H;x.beginPath();x.arc(px,py,s+1,0,7);x.fill()}}
+ if(wx==="fall"){for(let i=0;i<26;i++){const px=(r()*W+tm*.04+Math.sin(tm*.0015+i)*40+W)%W,py=(r()*H+tm*.06)%H;x.save();x.translate(px,py);x.rotate(tm*.002+i);x.fillStyle=["#e8a33c","#d9622b","#f2c94c"][i%3];x.beginPath();x.ellipse(0,0,9,5,0,0,7);x.fill();x.restore()}}}
+const byAt=a=>T.find(q=>q.at===a);
+function drawTree(cv,t,tm=0){const x=cv.getContext("2d"),W=cv.width,H=cv.height,h=hourNow(),wx=wxNow(),night=h<5.5||h>20.5;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);sky(x,W,H,h,wx,tm);hits=[];let g;
+ const pt=t.pair&&byAt(t.pair);
+ if(pt){const L=t.side==="r"?pt:t,Rr=t.side==="r"?t:pt;const one=(q,bx,lean)=>{x.save();x.translate(bx,H*.93);x.rotate(lean);x.scale(.8,.8);x.translate(-W/2,-H*.93);const gg=treeBody(x,W,H,q,tm,wx,night);x.restore();return gg};
+  // переплетённые ветви между кронами
+  g=one(L,W*.37,.13);one(Rr,W*.63,-.13);
+  const KL=KIND[L.k]||KIND.oak,KR=KIND[Rr.k]||KIND.oak,sw=Math.sin(tm*.0012)*6;x.lineCap="round";
+  for(let i=0;i<5;i++){const y=H*(.36+i*.045),k=i%2;x.strokeStyle=k?KR.bark:KL.bark;x.lineWidth=7-i;x.beginPath();x.moveTo(W*.43,y+20);x.bezierCurveTo(W*.48,y-30+sw,W*.52,y+40-sw,W*.57,y+10);x.stroke()}
+  const hx=W/2,hy=H*.3+Math.sin(tm*.0015)*4,hs=26;x.save();x.shadowColor="#ffd86b";x.shadowBlur=30;x.fillStyle="#f2c94c";x.beginPath();x.moveTo(hx,hy+hs);x.bezierCurveTo(hx-hs*2,hy-hs*.4,hx-hs*.6,hy-hs*1.6,hx,hy-hs*.5);x.bezierCurveTo(hx+hs*.6,hy-hs*1.6,hx+hs*2,hy-hs*.4,hx,hy+hs);x.fill();x.restore()}
+ else g=treeBody(x,W,H,t,tm,wx,night);
+ if(night){const fr=rng("ff");for(let i=0;i<14;i++){const fx=W*.25+fr()*W*.5+Math.sin(tm*.001+i)*30,fy=H*.35+fr()*H*.45+Math.cos(tm*.0013+i)*20;x.fillStyle="rgba(255,240,140,.9)";x.shadowColor="#fff09a";x.shadowBlur=14;x.beginPath();x.arc(fx,fy,3,0,7);x.fill()}x.shadowBlur=0}
+ weather(x,W,H,wx,tm);return g}
+function treeBody(x,W,H,t,tm,wx,night){
+ const K=KIND[t.k]||KIND.oak,r=rng(t.n+t.k),g=growth(t);const wind=(wx==="rain"||wx==="fall"?1.8:1)*(.6+.4*Math.sin(tm*.0004));
+ const depth=Math.round(3+g*6),leaves=[];
+ function br(x0,y0,ang,len,w,d){ang+=Math.sin(tm*.0016+d*.9+x0*.01)*.018*d*wind;const x1=x0+Math.cos(ang)*len,y1=y0+Math.sin(ang)*len;x.strokeStyle=K.bark;x.lineWidth=w;x.lineCap="round";x.beginPath();x.moveTo(x0,y0);x.quadraticCurveTo((x0+x1)/2+(r()-.5)*len*.2,(y0+y1)/2,x1,y1);x.stroke();
+  if(K.stripes&&w>5){x.strokeStyle="#2a2a2a";x.lineWidth=1.5;for(let i=0;i<3;i++){const k=r();x.beginPath();x.moveTo(x0+(x1-x0)*k-w*.3,y0+(y1-y0)*k);x.lineTo(x0+(x1-x0)*k+w*.2,y0+(y1-y0)*k);x.stroke()}}
+  if(d>=depth){leaves.push([x1,y1]);return}const n=K.pine?2:(r()<.3?3:2);for(let i=0;i<n;i++){const a=ang+(i-(n-1)/2)*K.spread*(.8+r()*.5)+(r()-.5)*.25;br(x1,y1,a,len*K.len*(.85+r()*.25),w*.68,d+1)}if(K.pine)leaves.push([x1,y1])}
+ const L0=H*(.14+g*.14);br(W/2,H*.93,-Math.PI/2,L0,Math.max(6,28*g),1);
+ const bare=wx==="snow"&&t.k!=="pine";
+ for(const [lx,ly] of leaves){const n=bare?1:K.pine?5:4;for(let i=0;i<n;i++){x.fillStyle=bare?"#ffffff":K.leaf[(r()*K.leaf.length)|0];const s=(K.pine?10:13)*(.7+g*.6)*(bare?.7:1);x.beginPath();x.ellipse(lx+(r()-.5)*s*2.4+Math.sin(tm*.002+lx)*2*wind,ly+(r()-.5)*s*2,s,s*.62,r()*3,0,7);x.fill()}
+  if(K.flower&&g>.45&&!bare&&r()<.35){x.fillStyle=K.flower;x.beginPath();x.arc(lx+(r()-.5)*14,ly+(r()-.5)*14,6*(.7+g*.5),0,7);x.fill()}}
+ const cand=leaves.slice().sort((a,b)=>a[1]-b[1]);t.m.forEach((m,i)=>{const p=cand[Math.floor((i*7919)%Math.max(1,cand.length))]||[W/2,H*.4];const px=p[0]+((i*37)%17-8),py=p[1]+((i*53)%15-7);
+  x.save();x.translate(px,py);x.rotate(-.6+((i*13)%10)/10+Math.sin(tm*.003+i)*.15);if(night){x.shadowColor="#ffd86b";x.shadowBlur=18}x.fillStyle="#f2c94c";x.strokeStyle="#a7791b";x.lineWidth=2;x.beginPath();x.moveTo(0,-16);x.quadraticCurveTo(14,-4,0,16);x.quadraticCurveTo(-14,-4,0,-16);x.fill();x.stroke();x.beginPath();x.moveTo(0,-14);x.lineTo(0,14);x.stroke();x.restore();{const q=x.getTransform().transformPoint(new DOMPoint(px,py));hits.push([q.x,q.y,m])}});
+ medal(x,W,H,t,leaves,g,night);return g}
+const PH={};function phImg(t){if(!t.ph)return null;let i=PH[t.at];if(!i){i=new Image();i.src=t.ph;PH[t.at]=i}return i.complete&&i.naturalWidth?i:null}
+function medal(x,W,H,t,leaves,g,night){const im=phImg(t);if(!im)return;let cy=H*.45;if(leaves.length)cy=leaves.reduce((a,l)=>a+l[1],0)/leaves.length;const cx=W/2,r=H*.11*(.7+g*.45);
+ x.save();x.shadowColor="#f2cf6b";x.shadowBlur=night?60:36;x.fillStyle="#fffbe9";x.beginPath();x.arc(cx,cy,r+8,0,7);x.fill();x.restore();
+ x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();const k=t.cut?Math.min(2*r/im.width,2*r/im.height)*.95:Math.max(2*r/im.width,2*r/im.height);const w=im.width*k,h=im.height*k;x.fillStyle="#f5efdc";x.fillRect(cx-r,cy-r,2*r,2*r);x.drawImage(im,cx-w/2,cy-h/2,w,h);x.restore();
+ x.strokeStyle="#c9a24a";x.lineWidth=7;x.beginPath();x.arc(cx,cy,r+4,0,7);x.stroke()}
+let raf=0;function loop(tm){const t=T[cur];if(t&&!$("grow").hidden&&!$("p1").hidden)drawTree($("cv"),t,tm);raf=requestAnimationFrame(loop)}
+const suid=u=>{const m=String(u||"").match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);return m?m[0]:""};
+function songEmbed(u,title){u=(u||"").trim();if(!u)return"";if(/^\/img\/.*\.mp3$/.test(u))return `<b style="font:700 1.15rem var(--f-d)">${title}</b><audio controls preload="none" src="${u}" style="width:100%"></audio>`;const id=suid(u);return `<b style="font:700 1.15rem var(--f-d)">${title}</b>`+(id?`<iframe src="https://suno.com/embed/${id}" width="100%" height="152" style="border:0;border-radius:14px;max-width:100%" loading="lazy" allow="autoplay; clipboard-write" title="${esc(title)}"></iframe>`:/^https:\/\//.test(u)?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none;justify-self:start">▶ Слушать</a>`:"")}
+function pairLR(t){const o=t.pair&&byAt(t.pair);if(!o)return null;return t.side==="r"?[o,t]:[t,o]}
+function songbox(t){const P=pairLR(t);let h="";
+ if(P){const[L,Rr]=P;h=songEmbed(L.s||Rr.s||"/nbn-zerkalo/img/derevo/my-s-toboj.mp3",`🎵 ${esc(L.n)} и ${esc(Rr.n)} поют внукам`)+songEmbed(L.sl||"/nbn-zerkalo/img/derevo/dub-i-berezka.mp3",`💞 ${esc(L.n)} и ${esc(Rr.n)} поют о своей любви`)}
+ else h=songEmbed(t.s,`🎵 Песенка от ${esc(t.n)}`);$("songbox").innerHTML=h}
+const TW={oak:["могучий дуб","дуб"],birch:["белая берёзка","берёзка"],apple:["яблонька","яблонька"],cherry:["вишенка","вишня"],pine:["стройная сосна","сосна"]};
+function loveLyr(L,Rr){const a=TW[L.k]||TW.oak,b=TW[Rr.k]||TW.birch,A=L.n,B=Rr.n;
+ return `[Intro: acoustic guitar, soft violin, birds]
+
+[Verse 1: male voice]
+Помнишь, как встретились мы на рассвете —
+Молоды были, смешны и легки?
+Время летело, росли наши дети,
+Ты всё держала меня за руки.
+
+[Verse 2: female voice]
+Помню, родной, твою добрую силу,
+Как ты чинил и смеялся в ответ.
+Сколько бы зим за окном ни кружило —
+Ближе тебя у меня в мире нет.
+
+[Chorus: duet]
+${A} и ${B} — ${a[1]} и ${b[1]},
+Ветками держим друг друга в руках.
+Солнце и дождик, и звёздная россыпь —
+Наша любовь шелестит в облаках.
+
+[Verse 3: duet]
+Мы не ушли — мы корнями сплелись,
+В каждом листочке у внуков живём.
+Слышишь, как ветви тихонько сошлись?
+Значит, мы снова, как прежде, вдвоём.
+
+[Bridge: soft, almost whispered]
+Если ветер нас качнёт —
+Ветка ветку не уронит.
+Кто любил — тот не уйдёт,
+Тот, как дерево, всё помнит.
+
+[Final Chorus: duet, bigger]
+${A} и ${B} — ${a[1]} и ${b[1]},
+Ветками держим друг друга в руках.
+Солнце и дождик, и звёздная россыпь —
+Наша любовь шелестит в облаках.
+
+[Outro: whispered duet]
+Вместе… навсегда…`}
+function lyr(){const Pp=T[cur]&&pairLR(T[cur]);$("gtrow").hidden=!Pp;if(Pp&&$("gtype").value==="love"){$("gl").value=loveLyr(Pp[0],Pp[1]);$("gst").value="Tender romantic folk ballad duet of an elderly grandfather and grandmother singing to each other about their life-long love, warm male baritone and soft female voice, acoustic guitar, warm piano, violin and accordion, light strings, gentle bells, waltz feel in 3/4, major key, 90 bpm, touching love story, smile through tears, life goes on, no sadness, no minor key, no heavy drums";$("gsl").value=Pp[0].sl||"";return}
+ if(Pp){$("gw").value="both";$("gsl").value=Pp[0].s||Pp[1].s||""}
+ const N=$("gn").value.trim()||"[Имя]",f=$("gs").value==="f",w=$("gw").value,dear=f?"родная":"родной",both=w==="both",ba=w==="ba";
+ const we=both?{I:"Мы",i:"мы",my:"наш",myN:"наше",root:"твои корни",ros:"наш росток",with:"с нами",help:"Мы подскажем",grow:"мы растём",keep:"Мы бережём",left:"мы не ушли",met:"Мы не встретились",know:"мы знаем",h2:"Мы помогаем, мы"}:{I:"Я",i:"я",my:"мой",myN:"моё",root:"твой корень",ros:"мой росток",with:"со мною",help:"Я подскажу",grow:"я расту",keep:"Я берегу",left:ba?"я не ушла":"я не ушёл",met:ba?"Я не встретилась":"Я не встретился",know:"я знаю",h2:"Я помогаю, я"};
+ $("gl").value=`[Intro: soft acoustic guitar, warm humming]
+
+[Verse 1]
+${we.met} с тобой на этом свете,
+Но ${we.know}, как ты смеёшься по утрам.
+${we.I} — тот тёплый ветер, ласковый и светлый,
+Что заглядывает в окна по ночам.
+
+[Chorus]
+${N}, ${we.i} рядом, ${we.i} с тобой,
+${we.I} — ${we.root}, ты — ${we.ros} живой.
+Каждый твой шаг и каждый твой день
+${we.keep}, как листвы светлой сень.
+
+[Verse 2]
+Ты растёшь — и ${we.grow} в тебе ветвями,
+В твоих глазах ${we.my} свет, в ладонях — ${we.myN} тепло.
+Если трудно, ты поговори ${we.with} —
+${we.help} сердцем, чтобы повезло.
+
+[Bridge: ${both?"grandmother and grandfather together, gentle":"gentle, almost whispered"}]
+Не грусти — ${we.left} далеко,
+${we.I} в каждом листике, что шепчет высоко.
+
+[Final Chorus]
+${N}, ${we.i} рядом, ${we.i} с тобой,
+${we.I} — ${we.root}, ты — ${we.ros} живой.
+Жизнь продолжается — в тебе, ${dear},
+${we.h2} всегда с тобой.
+
+[Outro: whispered]
+${we.I} с тобой…`;
+ const V=both?"sung as a gentle duet of an elderly grandmother and grandfather to their grandchild, soft warm aged female and male voices":ba?"sung by an elderly grandmother to her grandchild, soft warm aged female voice":"sung by an elderly grandfather to his grandchild, soft warm aged male baritone voice";
+ $("gst").value=`Warm tender folk ballad ${V}, fingerpicked acoustic guitar, warm piano, soft accordion, light strings and gentle bells, major key, 84 bpm, hopeful and touching, smile through tears, life goes on, no sadness, no minor key, no heavy drums, no comedy`}
+function work(){const t=T[cur]||{},N=(t.n||"[Name]").replace(/[«»"]/g,"");
+ $("w1").value="Restore this old damaged photograph: remove scratches, dust, creases, stains and film grain, recover faded details, gently sharpen the faces while keeping them exactly the same people with the same facial features, natural skin, realistic soft colorization with warm natural tones, high resolution, keep the original pose, clothing, hairstyle and composition, no added people, no beautification";
+ $("w2").value=`A cherished keepsake 3D sculpture made from this photo: a realistic relief portrait of the same person, exact likeness, set inside an oval carved frame of oak wood decorated with small leaves and young branches growing around it, standing on a small wooden base with a brass name plate engraved "${N}", warm soft light, suitable for 3D printing, solid closed shapes, isolated on pure white background, no shadow`;
+ $("w3").value="Gentle magical transformation: the person from this photo smiles warmly at the camera, then softly turns into warm golden light that flows down to the ground and grows into a young blossoming tree on a green hill, the branches sway in a light breeze, leaves sparkle in the sun, birds fly around, the sky changes from dawn to bright day, peaceful hopeful mood, life goes on, cinematic slow camera move, no sadness, no darkness"}
+function tlist(){$("tl").innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">🌳 ${esc(t.n)}</button>`).join("");$("tl").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;show()})}
+function show(){tlist();const t=T[cur];if(!t){$("grow").hidden=true;return}$("grow").hidden=false;t.v=t.v||[];const d=new Date().toDateString();if(!t.v.includes(d)){t.v.push(d);ls(TK,T)}
+ const g=growth(t);const pp=t.pair&&byAt(t.pair);$("cap").innerHTML=pp?`${esc(t.side==="r"?pp.n:t.n)} и ${esc(t.side==="r"?t.n:pp.n)}<small>вместе навсегда</small>`:`${esc(t.n)}<small>${esc(t.y||"")}</small>`;
+ const others=T.filter(q=>q!==t);$("pairbox").hidden=!others.length;$("pairsel").innerHTML=others.map(q=>`<option value="${q.at}"${q.at===t.pair?" selected":""}>${esc(q.n)}</option>`).join("");$("pairoff").hidden=!pp;$("pairgo").textContent=pp?"💞 Соединены":"💞 Соединить — ветви переплетутся";$("dwq").textContent=(t.w?`«${t.w}»`:"")+(t.nev?(t.w?" ":"")+"Мы не встретились, но вы видите меня и помогаете. Жизнь продолжается.":"");$("dwq").hidden=!t.w&&!t.nev;songbox(t);$("gsl").value=t.s||"";lyr();$("dpr2").hidden=!t.ph;
+ $("lvl").textContent=`Древо выросло на ${Math.round(g*100)}% · листиков-воспоминаний: ${t.m.length} · дней с деревцем: ${t.v.length}`;
+ $("mem").innerHTML=t.m.slice().reverse().map(m=>`<div>${esc(m.t)}${m.f?` <small>— ${esc(m.f)}</small>`:""}</div>`).join("");work();if(!raf)raf=requestAnimationFrame(loop)}
+// --- фото: улучшение старого снимка
+let P0=null,PFX="orig";const phc=$("phc");
+function fx(kind){if(!P0)return;PFX=kind;const sc=Math.max(1,Math.min(2,1100/Math.max(P0.width,P0.height))),W=Math.round(P0.width*sc),H=Math.round(P0.height*sc);phc.width=W;phc.height=H;const x=phc.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(P0,0,0,W,H);if(kind==="orig")return;
+ let id=x.getImageData(0,0,W,H),d=id.data,N=W*H;
+ // выравнивание: 1% / 99% по каждому каналу (убирает желтизну и серость)
+ const lo=[],hi=[];for(let c=0;c<3;c++){const hs=new Uint32Array(256);for(let i=0;i<N;i++)hs[d[i*4+c]]++;let s=0,a=0;while(a<255&&(s+=hs[a])<N*.01)a++;s=0;let b=255;while(b>0&&(s+=hs[b])<N*.01)b--;lo[c]=a;hi[c]=Math.max(a+1,b)}
+ const gray=lo.reduce((a,v)=>a+v,0)/3,grayH=hi.reduce((a,v)=>a+v,0)/3;
+ for(let i=0;i<N;i++)for(let c=0;c<3;c++){const L=kind==="fix"||kind==="warm"?lo[c]:gray,Hh=kind==="fix"||kind==="warm"?hi[c]:grayH;let v=(d[i*4+c]-L)/(Hh-L);v=Math.pow(Math.max(0,Math.min(1,v)),.92);d[i*4+c]=v*255}
+ x.putImageData(id,0,0);
+ // мягкое шумоподавление + резкость (нерезкая маска)
+ const b=document.createElement("canvas");b.width=W;b.height=H;const bx=b.getContext("2d");bx.filter="blur(1.6px)";bx.drawImage(phc,0,0);const bl=bx.getImageData(0,0,W,H).data;
+ const n=document.createElement("canvas");n.width=W;n.height=H;const nx=n.getContext("2d");nx.filter="blur(0.6px)";nx.drawImage(phc,0,0);const sm=nx.getImageData(0,0,W,H).data;
+ id=x.getImageData(0,0,W,H);d=id.data;for(let i=0;i<N*4;i++){if(i%4===3)continue;d[i]=Math.max(0,Math.min(255,sm[i]+.7*(sm[i]-bl[i])))}
+ if(kind!=="fix"&&kind!=="warm"||kind==="warm"){for(let i=0;i<N;i++){const r=d[i*4],g=d[i*4+1],bb=d[i*4+2],l=.299*r+.587*g+.114*bb;
+  if(kind==="bw"){d[i*4]=d[i*4+1]=d[i*4+2]=l}else if(kind==="sep"){d[i*4]=Math.min(255,l*1.07+20);d[i*4+1]=Math.min(255,l*.95+8);d[i*4+2]=l*.78}else if(kind==="warm"){d[i*4]=Math.min(255,r*1.04+6);d[i*4+2]=bb*.94}}}
+ x.putImageData(id,0,0)}
+$("dph").onchange=()=>{const f=$("dph").files[0];if(!f)return;const i=new Image();i.onload=()=>{P0=i;$("phbox").hidden=false;fx("fix")};i.src=URL.createObjectURL(f)};
+document.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>fx(b.dataset.fx));
+const dl=(u,n)=>{const a=document.createElement("a");a.href=u;a.download=n;a.click()};
+$("phdl").onclick=()=>P0&&dl(phc.toDataURL("image/jpeg",.92),"foto-uluchshennoe.jpg");
+function printFrame(src,n,y){const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(n)}</title><style>@page{margin:12mm}body{margin:0;display:grid;place-items:center;min-height:95vh;font-family:Georgia,serif;color:#3a2e1a}.f{padding:34px;border-radius:50%/46%;background:radial-gradient(#fff8e6,#f1dfb2);box-shadow:inset 0 0 0 10px #c9a24a,inset 0 0 0 16px #f6e7bf,inset 0 0 0 19px #a7791b}.f img{display:block;width:120mm;height:150mm;object-fit:cover;border-radius:50%/46%}h1{margin:18px 0 0;text-align:center;font-size:30px}p{margin:4px 0;text-align:center;font-size:18px}.l{font-size:22px;letter-spacing:6px;color:#6b8f4e}</style><div><div class="l" style="text-align:center">🌿 🌿 🌿</div><div class="f"><img src="${src}" onload="setTimeout(()=>print(),400)"></div><h1>${esc(n)}</h1><p>${esc(y||"")}</p><p class="l">🌳</p></div>`);w.document.close()}
+$("phpr").onclick=()=>P0&&printFrame(phc.toDataURL("image/jpeg",.92),$("dn").value||"",$("dy").value);
+$("dpr2").onclick=()=>{const t=T[cur];t&&t.ph&&printFrame(t.ph,t.n,t.y)};
+async function photoData(cut){if(!P0)return"";if(cut&&window.SFPetCut){try{const mc=await SFPetCut.mask(phc,{mode:"fast"});const o=SFPetCut.compose(phc,mc,{max:640});return o.toDataURL("image/png")}catch{}}
+ const k=Math.min(1,700/Math.max(phc.width,phc.height)),c=document.createElement("canvas");c.width=Math.round(phc.width*k);c.height=Math.round(phc.height*k);c.getContext("2d").drawImage(phc,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.86)}
+["gn","gs","gw","gtype"].forEach(i=>$(i).oninput=$(i).onchange=lyr);lyr();
+document.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{const e=$(b.dataset.cp);const ok=()=>{b.textContent="Скопировано ✓";setTimeout(()=>b.textContent="Копировать",1500)};(navigator.clipboard?navigator.clipboard.writeText(e.value):Promise.reject()).then(ok).catch(()=>{e.select();try{document.execCommand("copy");ok()}catch{}})});
+$("gsave").onclick=()=>{const t=T[cur];if(!t)return;const Pp=pairLR(t),v=$("gsl").value.trim();if(Pp){if($("gtype").value==="love")Pp[0].sl=v;else Pp[0].s=v}else t.s=v;ls(TK,T);show();$("songbox").scrollIntoView({behavior:"smooth",block:"center"})};
+const preset=(n,k,w,sing)=>{$("dn").value=n;$("dk").value=k;if(!$("dw").value)$("dw").value=w;$("dnev").checked=true;$("gw").value=sing;lyr();$("dph").focus()};
+$("dgd").onclick=()=>preset("Дедушка","oak","Ты всегда рядом","de");$("dgb").onclick=()=>preset("Бабушка","birch","Ты всегда рядом","ba");
+$("dgp").onclick=()=>{$("dn").value="Бабушка и дедушка";$("dk").value="oak";if(!$("dw").value)$("dw").value="Вы всегда рядом";$("dnev").checked=true;$("gw").value="both";lyr();$("dph").focus()};
+$("dgo").onclick=async()=>{const n=$("dn").value.trim();if(!n){$("dn").focus();return}const cut=$("dcut").checked;let ph="";if(P0){$("dgo").textContent="⏳ Готовлю фото…";$("dgo").disabled=true;try{ph=await photoData(cut)}catch{}$("dgo").textContent="🌱 Посадить";$("dgo").disabled=false}
+ const t={n,y:$("dy").value.trim(),w:$("dw").value.trim(),k:$("dk").value,m:[],at:Date.now(),v:[],ph,cut:!!(ph&&ph.startsWith("data:image/png")),s:$("dsong").value.trim(),nev:$("dnev").checked};T.push(t);
+ try{localStorage.setItem(TK,JSON.stringify(T))}catch{}cur=T.length-1;["dn","dy","dw","dsong"].forEach(i=>$(i).value="");$("dph").value="";$("dnev").checked=false;P0=null;$("phbox").hidden=true;show();$("grow").scrollIntoView({behavior:"smooth"})};
+$("madd").onclick=()=>{const t=T[cur],v=$("mt").value.trim();if(!t||!v)return;t.m.push({t:v,f:$("mf").value.trim()});ls(TK,T);$("mt").value="";show()};
+$("ddel").onclick=()=>{if($("ddel").dataset.s!=="1"){$("ddel").dataset.s="1";$("ddel").textContent="Точно удалить? Нажмите ещё раз";return}T.splice(cur,1);cur=0;ls(TK,T);$("ddel").dataset.s="";$("ddel").textContent="Удалить деревце";show()};
+$("pairgo").onclick=()=>{const t=T[cur],o=byAt(+$("pairsel").value);if(!t||!o)return;T.forEach(q=>{if(q.pair===t.at||q.pair===o.at){q.pair=0}});t.pair=o.at;o.pair=t.at;t.side="l";o.side="r";ls(TK,T);show()};
+$("pairoff").onclick=()=>{const t=T[cur];const o=t&&byAt(t.pair);if(o)o.pair=0;if(t)t.pair=0;ls(TK,T);show()};
+let tip=null;$("cv").addEventListener("click",e=>{const r=$("cv").getBoundingClientRect(),k=$("cv").width/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;const h=hits.find(([x,y])=>Math.hypot(x-px,y-py)<26);if(tip)tip.remove();tip=null;if(!h)return;tip=document.createElement("div");tip.className="tip";tip.textContent=h[2].t+(h[2].f?" — "+h[2].f:"");tip.style.left=(h[0]/k)+"px";tip.style.top=(h[1]/k)+"px";$("stage").append(tip);setTimeout(()=>{tip&&tip.remove();tip=null},6000)});
+$("dpng").onclick=()=>{const t=T[cur];if(!t)return;const c=document.createElement("canvas");c.width=1200;c.height=1500;const x=c.getContext("2d");x.fillStyle="#f4efe0";x.fillRect(0,0,1200,1500);
+ const tc=document.createElement("canvas");tc.width=1200;tc.height=900;drawTree(tc,t,performance.now());x.drawImage(tc,0,120);x.textAlign="center";x.fillStyle="#20341d";x.font="700 70px Lora, Georgia, serif";x.fillText(t.n,600,1130);x.font="700 38px Nunito, sans-serif";x.fillText(t.y||"",600,1185);
+ if(t.w){x.font="italic 500 36px Lora, Georgia, serif";const w=t.w.split(" ");let l="",y=1260;for(const s of w){if(x.measureText(l+" "+s).width>1000){x.fillText(l,600,y);l=s;y+=48}else l=l?l+" "+s:s}x.fillText(l,600,y)}
+ if(t.nev){x.font="italic 500 32px Lora, Georgia, serif";x.fillText("Мы не встретились, но вы видите меня и помогаете",600,1395)}
+ x.font="700 30px Nunito, sans-serif";x.fillStyle="#3d5a37";x.fillText("Жизнь продолжается · studiofactura.com",600,1450);x.font="700 46px Lora, Georgia, serif";x.fillText("🌳 Дерево жизни",600,80);dl(c.toDataURL("image/png"),"derevo-zhizni.png")};
+["tod","wx"].forEach(i=>$(i).onchange=()=>ls("sf-derevo-sky",{tod:$("tod").value,wx:$("wx").value}));{const k=ls("sf-derevo-sky");if(k){$("tod").value=k.tod||"auto";$("wx").value=k.wx||"auto"}}
+tlist();if(T.length)show();
+// ============ ЛИК В ДЕРЕВЕ ============
+(()=>{const LT=[{n:"🌳 Волшебный дуб",u:"/nbn-zerkalo/img/derevo/dub.webp",cx:.516,cy:.483,s:.39},
+{n:"💞 Дуб и берёзка · места для двух лиц",u:"/nbn-zerkalo/img/derevo/para-den-ovaly.webp",cx:.452,cy:.64,cx2:.553,cy2:.64,s:.19},
+{n:"💞 Дуб и берёзка · день",u:"/nbn-zerkalo/img/derevo/para-den.webp",cx:.455,cy:.62,cx2:.565,cy2:.57,s:.17},
+{n:"💞 Дуб и берёзка · ночь",u:"/nbn-zerkalo/img/derevo/para-noch.webp",cx:.445,cy:.63,cx2:.57,cy2:.6,s:.17},
+{n:"💞 Дуб и берёзка · лунная ночь",u:"/nbn-zerkalo/img/derevo/para-noch-2.webp",cx:.465,cy:.66,cx2:.575,cy2:.6,s:.16},
+{n:"💞 Дуб и берёзка · звёзды",u:"/nbn-zerkalo/img/derevo/para-noch-kv.webp",cx:.47,cy:.7,cx2:.59,cy2:.68,s:.14}];let li=0,TI=null,PI=null,PI2=null,P={cx:.516,cy:.483},P2={cx:.62,cy:.45},own=null;const lcv=$("lcv");
+const SOON=[["🌿","Берёзка"],["🍎","Яблоня"],["🌸","Вишня"],["🌲","Сосна"]];
+function ltabs(){const all=LT.concat(own?[own]:[]);$("lt").innerHTML=all.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${TI&&i===li}"><img src="${t.u}" alt=""><span>${esc(t.n)}</span></button>`).join("")+SOON.map(([e,n])=>`<div class="soon lgal-s" style="border:2px dashed var(--line);border-radius:16px;overflow:hidden;display:grid;text-align:center;font-weight:800"><i style="display:grid;place-items:center;aspect-ratio:16/10;font-size:2.4rem;font-style:normal;background:linear-gradient(135deg,#1b2a1b,#2c3d22)">${e}</i><span style="padding:8px 6px;color:var(--muted)">${n}<br><small>скоро</small></span></div>`).join("")+`<label for="lown"><i>＋</i><span>Своё дерево</span></label>`;
+ $("lt").querySelectorAll("button").forEach(b=>b.onclick=()=>{li=+b.dataset.i;loadTree(true)})}
+function loadTree(open){const all=LT.concat(own?[own]:[]),t=all[li];const i=new Image();i.onload=()=>{TI=i;ltabs();if(open){$("lwork").hidden=false;const st=$("lstage");st.classList.remove("grow");void st.offsetWidth;st.classList.add("grow");setTimeout(()=>st.scrollIntoView({behavior:"smooth",block:"center"}),60)}P.cx=t.cx;P.cy=t.cy;P2.cx=t.cx2||Math.min(.9,t.cx+.12);P2.cy=t.cy2||t.cy;$("ls").value=t.s;lr()};i.src=t.u}
+function face(x,W,H,PI,P){const fh=Math.round(H*+$("ls").value),fw=Math.round(fh*.8),x0=Math.round(P.cx*W-fw/2),y0=Math.round(P.cy*H-fh/2);
+ const z=+$("lz").value,off=+$("lo").value,pw=PI.naturalWidth,ph=PI.naturalHeight;let sh=ph/z,sw=sh*.8;if(sw>pw/z){sw=pw/z;sh=sw/.8}const sx=(pw-sw)/2,sy=Math.max(0,Math.min(ph-sh,(ph-sh)*.45+off*ph));
+ const fc=document.createElement("canvas");fc.width=fw;fc.height=fh;const fx=fc.getContext("2d");fx.filter="blur(0.8px) grayscale(1)";fx.drawImage(PI,sx,sy,sw,sh,0,0,fw,fh);const fd=fx.getImageData(0,0,fw,fh).data;
+ const hs=new Uint32Array(256);for(let i=0;i<fw*fh;i++)hs[fd[i*4]]++;let a=0,s=0;while(a<255&&(s+=hs[a])<fw*fh*.01)a++;let b=255;s=0;while(b>0&&(s+=hs[b])<fw*fh*.01)b--;b=Math.max(a+1,b);
+ const rx=Math.max(0,x0),ry=Math.max(0,y0),rw=Math.min(W,x0+fw)-rx,rh=Math.min(H,y0+fh)-ry;if(rw<=0||rh<=0)return;
+ const reg=x.getImageData(rx,ry,rw,rh);const bc=document.createElement("canvas");bc.width=W;bc.height=H;const bx=bc.getContext("2d");bx.filter=`blur(${Math.max(4,fh*.08)}px)`;bx.drawImage(x.canvas,0,0);const base=bx.getImageData(rx,ry,rw,rh).data;
+ bx.filter="blur(3px)";bx.clearRect(0,0,W,H);bx.drawImage(x.canvas,0,0);const b3=bx.getImageData(rx,ry,rw,rh).data;const d=reg.data,hi=+$("lk").value;
+ for(let yy=0;yy<rh;yy++)for(let xx=0;xx<rw;xx++){const X=xx+rx-x0,Y=yy+ry-y0,i=(yy*rw+xx)*4;const ex=(X-fw/2)/(fw*.47),ey=(Y-fh*.52)/(fh*.52),m0=1-(ex*ex+ey*ey);if(m0<=0)continue;const m=Math.min(1,m0/.4),mm=m*m*(3-2*m);
+  const L=Math.max(0,Math.min(1,(fd[(Y*fw+X)*4]-a)/(b-a)));for(let c=0;c<3;c++){const nv=base[i+c]*(.18+hi*L)+(d[i+c]-b3[i+c])*.55;d[i+c]=d[i+c]*(1-mm)+Math.max(0,Math.min(255,nv))*mm}}
+ x.putImageData(reg,rx,ry)}
+const FC=document.createElement("canvas");let MK=1,anim=0;
+function lr(){if(!TI)return;if(!anim||SW){const f=$("lfx");f.getContext("2d").clearRect(0,0,f.width,f.height)}const W=TI.naturalWidth,H=TI.naturalHeight;FC.width=W;FC.height=H;const fx=FC.getContext("2d",{willReadFrequently:true});fx.drawImage(TI,0,0);$("lhint").hidden=!!(PI||PI2);
+ if(PI)face(fx,W,H,PI,P);if(PI2)face(fx,W,H,PI2,P2);paint()}
+// дерево живое: крона качается на ветру (лицо в стволе остаётся на месте)
+const CC=document.createElement("canvas");let SW=0,swRAF=0,SWTOP=.3,AD=null,AN=null;
+function compose(){const W=TI.naturalWidth,H=TI.naturalHeight;if(CC.width!==W||CC.height!==H){CC.width=W;CC.height=H}const x=CC.getContext("2d");x.globalAlpha=1;x.drawImage(TI,0,0);x.globalAlpha=MK;x.drawImage(FC,0,0);x.globalAlpha=1}
+function paint(now){if(!TI)return;const W=TI.naturalWidth,H=TI.naturalHeight;if(lcv.width!==W||lcv.height!==H){lcv.width=W;lcv.height=H}compose();const x=lcv.getContext("2d");x.drawImage(CC,0,0);
+ if(SW>0){const t=(now||performance.now())*.001,top=SWTOP*H;for(let y=0;y<top;y+=4){const w=Math.pow((top-y)/top,1.3),dx=(Math.sin(t*1.2+y*.0035)*.7+Math.sin(t*.5+y*.0012)*.5)*W*.006*w*SW;if(Math.abs(dx)>.15)x.drawImage(CC,0,y,W,4,dx,y,W,4)}}}
+function sway(on){cancelAnimationFrame(swRAF);SW=on?1:0;if(!on)return;const tops=[PI&&P,PI2&&P2].filter(Boolean).map(q=>q.cy-+$("ls").value*.62);SWTOP=Math.max(.15,Math.min(...(tops.length?tops:[.45])));
+ const f=now=>{if(!SW)return;if(!$("p3").hidden&&!document.hidden)paint(now);swRAF=requestAnimationFrame(f)};swRAF=requestAnimationFrame(f)}
+// песня: звучит, пока образ из пылинок «поёт»
+function song(){const s=$("lsong");if(!$("lsg").checked){s.pause();return}const src=$("lsgs").value;if(!s.src.endsWith(src))s.src=src;s.hidden=false;
+ try{if(!AD){AD=new(window.AudioContext||window.webkitAudioContext)();const n=AD.createMediaElementSource(s);AN=AD.createAnalyser();AN.fftSize=256;n.connect(AN);AN.connect(AD.destination)}AD.resume()}catch{}
+ try{s.currentTime=0}catch{}s.play().catch(()=>{})}
+const LV=new Uint8Array(128);function level(now){const s=$("lsong");if(AN&&!s.paused){AN.getByteFrequencyData(LV);let a=0;for(let i=2;i<40;i++)a+=LV[i];return Math.min(1,a/38/170)}return .45+.35*Math.sin(now*.007)}
+function crop(im){const z=+$("lz").value,off=+$("lo").value,pw=im.naturalWidth,ph=im.naturalHeight;let sh=ph/z,sw=sh*.8;if(sw>pw/z){sw=pw/z;sh=sw/.8}return[(pw-sw)/2,Math.max(0,Math.min(ph-sh,(ph-sh)*.45+off*ph)),sw,sh]}
+// волшебство: ветерок сдувает одуванчики → семена становятся золотыми пылинками → пылинки собираются в образ → образ поёт → и переходит в кору дерева
+function magic(targets){if(!TI||!targets.length)return;cancelAnimationFrame(anim);sway(false);const W=TI.naturalWidth,H=TI.naturalHeight,fxc=$("lfx");fxc.width=W;fxc.height=H;const g=fxc.getContext("2d"),fh=H*+$("ls").value,fw=fh*.8,U=Math.max(W,H)/1000;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){g.clearRect(0,0,W,H);MK=1;paint();sway(true);return}
+ const R=Math.random,n=targets.length,SH=H*(n>1?.6:.74),SWd=SH*.8;
+ const DN=[.08,.24,.42,.7,.89].map((u,i)=>({x:u*W,y:H*(.8+((i*37)%7)/100),r:36*U,sw:R()*6}));
+ const pt=[];targets.forEach((q,k)=>{const im=q===P?PI:PI2,gw=56,gh=70,c=document.createElement("canvas");c.width=gw;c.height=gh;const cx=c.getContext("2d",{willReadFrequently:true});const[sx,sy,sw,sh]=crop(im);cx.filter="grayscale(1)";cx.drawImage(im,sx,sy,sw,sh,0,0,gw,gh);const d=cx.getImageData(0,0,gw,gh).data;
+  let mn=255,mx=0;for(let i=0;i<gw*gh;i++){const v=d[i*4];if(v<mn)mn=v;if(v>mx)mx=v}mx=Math.max(mn+1,mx);const ccx=W*(k+1)/(n+1),ccy=H*.47;
+  for(let Y=0;Y<gh;Y++)for(let X=0;X<gw;X++){const ex=(X/gw-.5)/.47,ey=(Y/gh-.52)/.52,m=1-(ex*ex+ey*ey);if(m<=0)continue;const L=(d[(Y*gw+X)*4]-mn)/(mx-mn);if(R()>.12+L*.88)continue;
+   const dn=DN[(R()*DN.length)|0],a=R()*6.283,rr=R()*dn.r,hx=dn.x+Math.cos(a)*rr,hy=dn.y-dn.r*1.2+Math.sin(a)*rr;
+   const jx=R()-.5,jy=R()-.5;pt.push({hx,hy,dx:hx+(.12+R()*.55)*W,dy:hy-(.12+R()*.5)*H,sx:ccx+((X+jx)/gw-.5)*SWd,sy:ccy+((Y+jy)/gh-.52)*SH,fx:q.cx*W+(X/gw-.5)*fw,fy:q.cy*H+(Y/gh-.52)*fh,L,m:Math.min(1,m*3),d:R(),w:R()*6.283,mouth:X/gw>.36&&X/gw<.64&&Y/gh>.66&&Y/gh<.8,seed:R()<.16})}});
+ const cl=v=>Math.max(0,Math.min(1,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)},io=v=>{v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2},TT=16500,PRE=1800,t0=performance.now();MK=0;paint();
+ const cap=(txt,a)=>{if(a<=0)return;g.save();g.globalAlpha=a;g.font=`800 ${Math.round(30*U)}px Nunito, system-ui, sans-serif`;g.textAlign="center";g.fillStyle="#fff";g.shadowColor="rgba(0,0,0,.85)";g.shadowBlur=10*U;g.fillText(txt,W/2,H*.09);g.restore()},win=(t,a,b)=>ss((t-a)/400)*(1-ss((t-b)/400));
+ const step=now=>{const t=now-t0-PRE;g.clearRect(0,0,W,H);
+  // лицо проступает в коре в самом конце
+  MK=ss((t-11200)/1900);paint(now);
+  // мягкое затемнение, пока пылинки собираются в образ
+  const dk=Math.max(1-ss((t+PRE)/1200),.62*ss((t-4600)/1000)*(1-ss((t-10400)/1600)));if(dk>0){g.fillStyle=`rgba(8,10,20,${dk})`;g.fillRect(0,0,W,H)}
+  // одуванчики: ветер качает, пух улетает
+  const da=1-ss((t-5200)/900);if(da>0){const left=1-ss((t-300)/2900);g.lineCap="round";DN.forEach(o=>{const b=Math.sin(now*.0025+o.sw)*o.r*.35*(1+left),tx=o.x+b,ty=o.y-o.r*1.2;g.strokeStyle=`rgba(86,140,60,${.9*da})`;g.lineWidth=5*U;g.beginPath();g.moveTo(o.x-8*U,H);g.quadraticCurveTo(o.x+10*U,(H+ty)/2,tx,ty);g.stroke();
+   g.fillStyle=`rgba(120,110,70,${.9*da})`;g.beginPath();g.arc(tx,ty,3.5*U,0,7);g.fill();if(left>0){const rr=o.r*(.35+.65*left),gr=g.createRadialGradient(tx,ty,0,tx,ty,rr);gr.addColorStop(0,`rgba(255,255,255,${.25*left*da})`);gr.addColorStop(.8,`rgba(255,255,255,${.55*left*da})`);gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.beginPath();g.arc(tx,ty,rr,0,7);g.fill();g.strokeStyle=`rgba(255,255,255,${.9*left*da})`;g.lineWidth=1.3*U;for(let i=0;i<44;i++){const a=i/44*6.283;g.beginPath();g.moveTo(tx,ty);g.lineTo(tx+Math.cos(a)*rr,ty+Math.sin(a)*rr);g.stroke()}}})}
+  // пылинки
+  g.globalCompositeOperation="lighter";const lv=t>8000&&t<10600?level(now):0,gold=ss((t-3600)/1500),sing=ss((t-8000)/500)*(1-ss((t-10300)/400));
+  for(const p of pt){let x,y;const a0=300+p.d*2400,u1=io((t-a0)/2600);
+   if(t<5200){x=p.hx+(p.dx-p.hx)*u1+Math.sin(now*.002+p.w)*14*U*u1;y=p.hy+(p.dy-p.hy)*u1+Math.cos(now*.0017+p.w)*10*U*u1;if(t<a0){x=p.hx;y=p.hy}}
+   else if(t<10300){const u=io((t-5200-p.d*600)/2400),wx=p.dx+Math.sin(now*.002+p.w)*14*U,wy=p.dy+Math.cos(now*.0017+p.w)*10*U;x=wx+(p.sx-wx)*u;y=wy+(p.sy-wy)*u;
+    if(sing>0){const k=sing*lv;x+=Math.sin(now*.004+p.w)*3*U*k;y+=Math.cos(now*.005+p.w)*3*U*k;if(p.mouth)y+=Math.sin(now*.03)*7*U*k}}
+   else{const u=io((t-10300-p.d*500)/1900);x=p.sx+(p.fx-p.sx)*u;y=p.sy+(p.fy-p.sy)*u}
+   const fade=(t<a0?ss((t-a0+500)/500):1)*(1-ss((t-12300)/1300));if(fade<=0)continue;
+   const br=(.35+.65*p.L)*p.m*(1+.5*sing*lv),s=(2.2+2.6*p.L)*U*(1-.4*ss((t-10300)/1800)),r=255,gg=255-(255-208)*gold,b=255-(255-110)*gold,al=Math.min(1,br*fade*(t<5200?.9:1));
+   g.fillStyle=`rgba(${r},${gg|0},${b|0},${al})`;g.fillRect(x-s/2,y-s/2,s,s);
+   if(p.seed&&gold<1){g.strokeStyle=`rgba(255,255,255,${.7*fade*(1-gold)})`;g.lineWidth=1*U;for(let i=0;i<7;i++){const a=-1.57+(i-3)*.42;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*9*U,y+Math.sin(a)*9*U);g.stroke()}}}
+  // свечение вокруг поющего образа и вокруг лица в коре
+  const cy=H*.47;targets.forEach((q,k)=>{const ccx=W*(k+1)/(n+1),gl=ss((t-6800)/1200)*(1-ss((t-10300)/1000))*(.6+.4*lv);if(gl>0){const gr=g.createRadialGradient(ccx,cy,0,ccx,cy,SH*.62);gr.addColorStop(0,`rgba(255,226,140,${.18*gl})`);gr.addColorStop(1,"rgba(255,226,140,0)");g.fillStyle=gr;g.fillRect(0,0,W,H)}
+   const fl=Math.sin(cl((t-11600)/1800)*Math.PI);if(fl>0){const fx=q.cx*W,fy=q.cy*H,gr=g.createRadialGradient(fx,fy,0,fx,fy,fh*.75);gr.addColorStop(0,`rgba(255,236,160,${.3*fl})`);gr.addColorStop(1,"rgba(255,236,160,0)");g.fillStyle=gr;g.beginPath();g.arc(fx,fy,fh*.75,0,7);g.fill()}});
+  g.globalCompositeOperation="source-over";
+  cap("🍃 Подул ветерок…",win(t,-1300,1800));cap("✨ Пушинки стали золотыми пылинками",win(t,2300,5000));cap($("lsg").checked?"🎵 Пылинки собрались в образ — и он поёт":"💛 Пылинки собрались в родной образ",win(t,6400,10200));cap("🌳 И остался в дереве — живой",win(t,10600,13300));
+  const fin=a=>{if(a<=0)return;g.save();g.globalAlpha=a;g.font=`italic 700 ${Math.round(48*U)}px Lora, Georgia, serif`;g.textAlign="center";g.fillStyle="#fff6d6";g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=14*U;g.fillText("Жизнь продолжается",W/2,H*.93);g.restore()};fin(ss((t-13500)/900));
+  if(t<TT-PRE)anim=requestAnimationFrame(step);else{g.clearRect(0,0,W,H);fin(1);MK=1;paint();sway(true)}};anim=requestAnimationFrame(step)}
+["ls","lk","lz","lo"].forEach(i=>$(i).oninput=lr);
+$("lph").onchange=()=>{const f=$("lph").files[0];if(!f)return;song();const i=new Image();i.onload=()=>{PI=i;lr();magic([P])};i.src=URL.createObjectURL(f)};
+$("lph2").onchange=()=>{const f=$("lph2").files[0];if(!f)return;song();const i=new Image();i.onload=()=>{PI2=i;if(PI&&Math.abs(P.cx-P2.cx)<.08){P.cx-=.07;P2.cx=P.cx+.16}lr();magic([P2])};i.src=URL.createObjectURL(f)};
+$("lsg").onchange=()=>{if(!$("lsg").checked)$("lsong").pause()};
+$("lown").onchange=()=>{const f=$("lown").files[0];if(!f)return;own={n:"🖼 Своё дерево",u:URL.createObjectURL(f),cx:.5,cy:.55,s:.3};li=LT.length;loadTree(true)};
+let drag=null;const pos=e=>{const r=lcv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+lcv.addEventListener("pointerdown",e=>{if(!PI&&!PI2)return;const [u,v]=pos(e);drag=!PI2?P:!PI?P2:(Math.hypot(u-P.cx,v-P.cy)<=Math.hypot(u-P2.cx,v-P2.cy)?P:P2);lcv.setPointerCapture(e.pointerId);[drag.cx,drag.cy]=[u,v];lr()});lcv.addEventListener("pointermove",e=>{if(!drag)return;[drag.cx,drag.cy]=pos(e);lr()});lcv.addEventListener("pointerup",()=>drag=null);lcv.addEventListener("pointercancel",()=>drag=null);
+$("lreset").onclick=()=>{const all=LT.concat(own?[own]:[]),t=all[li];P.cx=t.cx;P.cy=t.cy;$("ls").value=t.s;$("lk").value=1.45;$("lz").value=1;$("lo").value=0;lr()};
+$("ldl").onclick=()=>{if(!TI)return;const a=document.createElement("a");a.href=lcv.toDataURL("image/jpeg",.93);a.download="lik-v-dereve.jpg";a.click()};
+$("lpr").onclick=()=>{if(!TI)return;const w=window.open("","_blank");if(!w)return;w.document.write(`<title>Лик памяти в дереве</title><style>@page{margin:10mm}body{margin:0;text-align:center}img{max-width:100%}</style><img src="${lcv.toDataURL("image/jpeg",.93)}" onload="setTimeout(()=>print(),300)">`);w.document.close()};
+window.SFLik={open:()=>{if(!$("lt").innerHTML)ltabs()}};
+$("lmagic").onclick=()=>{const q=[PI&&P,PI2&&P2].filter(Boolean);if(!q.length)return;song();magic(q)};
+$("lback").onclick=()=>{$("lt").scrollIntoView({behavior:"smooth",block:"center"})};
+// --- музыка
+function mus(){const N=$("mn").value.trim()||"[Имя]",f=$("mg").value==="f",tr=$("mtk").value,inst=$("mv").value==="i",left=f?"ушла":"ушёл",love=$("mtype").value==="love";$("mwbox").hidden=inst;$("minote").hidden=!inst;$("mn2l").hidden=!love;["mg","mtk"].forEach(i=>$(i).closest("label").hidden=love);$("mn").previousSibling.textContent=love?"Его имя":"Имя близкого";
+ if(love){const A=$("mn").value.trim()||"[Он]",B=$("mn2").value.trim()||"[Она]";$("ml").value=LOVE(A,B);$("mst").value=inst?"Instrumental only, no vocals, tender romantic folk waltz in 3/4, warm acoustic guitar, piano, violin and accordion, light strings, gentle bells, quiet rustle of leaves and birdsong, major key, 90 bpm, touching love story, life goes on, no sadness, no minor key, no drums, no vocals":"Tender romantic folk ballad duet of an elderly man and woman, warm male baritone and soft female voice singing together, acoustic guitar, warm piano, violin and accordion, light strings, gentle bells, waltz feel in 3/4, major key, 90 bpm, touching love story, smile through tears, life goes on, no sadness, no minor key, no heavy drums";return}
+ $("ml").value=`[Intro: soft acoustic guitar, rustle of leaves, birds]
+
+[Verse 1]
+На холме растёт ${tr},
+В нём твоя улыбка и тепло.
+Ветер шепчет нам слова родные,
+И на сердце снова так светло.
+
+[Chorus]
+${N}, ты с нами — в каждом листике,
+В каждой ветке, что к солнцу растёт.
+Жизнь продолжается — тихо, по-доброму,
+Дерево помнит и нас бережёт.
+
+[Verse 2]
+Мы приходим к дереву с рассветом,
+Расскажем, как прожит этот год.
+Ты ответишь шелестом и светом —
+Так любовь сквозь годы к нам идёт.
+
+[Bridge: soft, family choir]
+Корни глубоко, крона высоко —
+Ты не ${left} далеко.
+
+[Final Chorus]
+${N}, ты с нами — в каждом листике,
+В каждой ветке, что к солнцу растёт.
+Жизнь продолжается — тихо, по-доброму,
+Дерево помнит и нас бережёт.
+
+[Outro: whispered]
+Дерево помнит…`;
+ $("mst").value=inst?"Instrumental only, no vocals, gentle cinematic folk piece, warm piano, fingerpicked acoustic guitar, cello, soft strings, light bells, quiet rustle of leaves and birdsong ambience, slowly building, major key, 76 bpm, hopeful and touching, life goes on, no sadness, no minor key, no drums, no vocals":"Warm tender folk ballad, warm mixed vocals with a soft family choir in the chorus, fingerpicked acoustic guitar, warm piano, light strings and gentle bells, quiet rustle of leaves, major key, 84 bpm, hopeful and touching, smile through tears, life goes on, no sadness, no minor key, no heavy drums, no comedy"}
+const LOVE=(A,B)=>`[Intro: acoustic guitar, soft violin, birds]
+
+[Verse 1: male voice]
+Я — дуб на холме, я стою много лет,
+Корнями держу я родимый наш край.
+А рядом берёзка — мой тихий рассвет,
+Мой ласковый свет, мой единственный рай.
+
+[Verse 2: female voice]
+Я — белая берёзка у старого дуба,
+С ним мне не страшен ни ветер, ни снег.
+Мы ветками сплелись так нежно и любо,
+И корни у нас — на века, навек.
+
+[Chorus: duet]
+${A} и ${B} — дуб и берёзка,
+Ветками держим друг друга в руках.
+Солнце и дождик, и звёздная россыпь —
+Наша любовь шелестит в облаках.
+
+[Verse 3: duet]
+Мы видели вёсны, мы видели вьюги,
+Растили детей — молодые ростки.
+И внуки играют у нас на опушке,
+Им наши ладони, как листья, близки.
+
+[Bridge: soft, almost whispered]
+Если ветер нас качнёт —
+Ветка ветку не уронит.
+Кто любил — тот не уйдёт,
+Тот, как дерево, всё помнит.
+
+[Final Chorus: duet, bigger]
+${A} и ${B} — дуб и берёзка,
+Ветками держим друг друга в руках.
+Солнце и дождик, и звёздная россыпь —
+Наша любовь шелестит в облаках.
+
+[Outro: whispered duet]
+Вместе… навсегда…`;
+["mn","mn2","mg","mtk","mv","mtype"].forEach(i=>$(i).oninput=$(i).onchange=mus);mus();
+document.querySelectorAll("#p3 [data-cp]").forEach(b=>b.onclick=()=>{const e=$(b.dataset.cp);const ok=()=>{b.textContent="Скопировано ✓";setTimeout(()=>b.textContent="Копировать",1500)};(navigator.clipboard?navigator.clipboard.writeText(e.value):Promise.reject()).then(ok).catch(()=>{e.select();try{document.execCommand("copy");ok()}catch{}})});
+})();
+
+// ============ РОДОВОЕ ДРЕВО ============
+const FK="sf-rod";let F=ls(FK)||{p:[{id:"me",n:"Я",b:"",d:"",s:"m",mo:"",fa:"",sp:""}]};let save=()=>ls(FK,F);
+const uid=()=>Math.random().toString(36).slice(2,9);
+function plist(){const opts=(sel,ex)=>`<option value="">—</option>`+F.p.filter(q=>q.id!==ex).map(q=>`<option value="${q.id}"${q.id===sel?" selected":""}>${esc(q.n)}</option>`).join("");
+ $("pl").innerHTML=F.p.map(p=>`<div class="pp" data-id="${p.id}"><div class="hd"><span>${p.s==="f"?"👩":"👨"}</span><b>${esc(p.n||"Без имени")}</b><button type="button" class="btn l" data-find style="padding:4px 10px" title="Искать родню в REPERIO">🧭 Искать</button><button type="button" class="btn r" data-del style="padding:4px 10px">✕</button></div>
+ <div class="row"><label>Имя и фамилия<input data-k="n" value="${esc(p.n)}" maxlength="60"></label><label style="min-width:110px;flex:0 1 120px">Пол<select data-k="s"><option value="m"${p.s!=="f"?" selected":""}>муж.</option><option value="f"${p.s==="f"?" selected":""}>жен.</option></select></label><label style="min-width:100px;flex:0 1 110px">Год рожд.<input data-k="b" value="${esc(p.b)}" maxlength="10"></label><label style="min-width:100px;flex:0 1 110px">Год ухода<input data-k="d" value="${esc(p.d)}" maxlength="10"></label></div>
+ <div class="row"><label>Мама<select data-k="mo">${opts(p.mo,p.id)}</select></label><label>Папа<select data-k="fa">${opts(p.fa,p.id)}</select></label><label>Супруг(а)<select data-k="sp">${opts(p.sp,p.id)}</select></label></div></div>`).join("");
+ $("pl").querySelectorAll(".pp").forEach(e=>{const p=F.p.find(q=>q.id===e.dataset.id);e.querySelectorAll("[data-k]").forEach(f=>f.onchange=f.oninput=()=>{p[f.dataset.k]=f.value;if(f.dataset.k==="sp"){const o=F.p.find(q=>q.id===f.value);F.p.forEach(q=>{if(q.sp===p.id&&q.id!==f.value)q.sp=""});if(o)o.sp=p.id}save();fdraw();if(f.tagName==="SELECT"||f.dataset.k==="n"&&f.type!=="text")plist();if(f.dataset.k==="n")e.querySelector(".hd b").textContent=f.value||"Без имени"});
+  e.querySelector("[data-find]").onclick=()=>findRel(p);e.querySelector("[data-del]").onclick=()=>{F.p=F.p.filter(q=>q.id!==p.id);F.p.forEach(q=>["mo","fa","sp"].forEach(k=>{if(q[k]===p.id)q[k]=""}));save();plist();fdraw()}})}
+function gens(){const G={};const get=id=>{if(G[id]!==undefined)return G[id];G[id]=0;const p=F.p.find(q=>q.id===id);if(!p)return 0;const up=[p.mo,p.fa].filter(Boolean).map(get);G[id]=up.length?Math.max(...up)+1:0;return G[id]};F.p.forEach(p=>get(p.id));
+ F.p.forEach(p=>{if(p.sp&&G[p.sp]!==undefined){const m=Math.max(G[p.id],G[p.sp]);G[p.id]=G[p.sp]=m}});return G}
+function fsvg(){const G=gens(),BW=170,BH=64,GX=26,GY=70,rows={};F.p.forEach(p=>{(rows[G[p.id]]=rows[G[p.id]]||[]).push(p)});const lv=Object.keys(rows).map(Number).sort((a,b)=>a-b);
+ // упорядочить: супруги рядом, дети под родителями
+ const X={};lv.forEach(l=>{let r=rows[l];r.sort((a,b)=>{const pa=[a.mo,a.fa].filter(id=>X[id]!==undefined).map(id=>X[id]),pb=[b.mo,b.fa].filter(id=>X[id]!==undefined).map(id=>X[id]);const ma=pa.length?pa.reduce((s,v)=>s+v,0)/pa.length:1e6,mb=pb.length?pb.reduce((s,v)=>s+v,0)/pb.length:1e6;return ma-mb});
+  const out=[];r.forEach(p=>{if(out.includes(p))return;out.push(p);const s=r.find(q=>q.id===p.sp);if(s&&!out.includes(s))out.push(s)});rows[l]=out;out.forEach((p,i)=>X[p.id]=i)});
+ const maxN=Math.max(...lv.map(l=>rows[l].length)),W=Math.max(600,maxN*(BW+GX)+GX),H=lv.length*(BH+GY)+GY;const pos={};
+ lv.forEach((l,li)=>{const r=rows[l],tw=r.length*(BW+GX)-GX,x0=(W-tw)/2;r.forEach((p,i)=>pos[p.id]=[x0+i*(BW+GX),GY/2+li*(BH+GY)])});
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Georgia, serif"><rect width="${W}" height="${H}" fill="#f7f3e8"/>`;
+ F.p.forEach(p=>{if(p.sp&&pos[p.sp]&&p.id<p.sp){const a=pos[p.id],b=pos[p.sp];s+=`<line x1="${a[0]+BW/2}" y1="${a[1]+BH/2}" x2="${b[0]+BW/2}" y2="${b[1]+BH/2}" stroke="#c9a24a" stroke-width="3"/>`}});
+ F.p.forEach(p=>{const ps=[p.mo,p.fa].filter(id=>pos[id]);if(!ps.length)return;const c=pos[p.id];const mx=ps.reduce((a,id)=>a+pos[id][0]+BW/2,0)/ps.length,my=Math.max(...ps.map(id=>pos[id][1]))+BH;const midY=(my+c[1])/2;
+  s+=`<path d="M${mx} ${my} V${midY} H${c[0]+BW/2} V${c[1]}" fill="none" stroke="#6b8f4e" stroke-width="2.5"/>`});
+ F.p.forEach(p=>{const [x,y]=pos[p.id],f=p.s==="f",gone=!!p.d;s+=`<g><rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="14" fill="${f?"#fde9ef":"#e6f0fb"}" stroke="${gone?"#9a8f7a":"#6b8f4e"}" stroke-width="2"${gone?' stroke-dasharray="5 3"':""}/><text x="${x+BW/2}" y="${y+27}" text-anchor="middle" font-size="16" font-weight="700" fill="#2a2a1a">${esc((p.n||"").slice(0,22))}</text><text x="${x+BW/2}" y="${y+48}" text-anchor="middle" font-size="13" fill="#5a5a48">${esc(p.b||"")}${p.b||p.d?" — ":""}${esc(p.d||(p.b?"":""))}</text></g>`});
+ s+=`<text x="${W-12}" y="${H-10}" text-anchor="end" font-size="12" fill="#8a8a70">Studio Factura · Дерево жизни</text></svg>`;return {s,W,H}}
+function fdraw(){$("ft").innerHTML=fsvg().s}
+$("fadd").onclick=()=>{F.p.push({id:uid(),n:"",b:"",d:"",s:"f",mo:"",fa:"",sp:""});save();plist();fdraw();const l=$("pl").lastElementChild;l.scrollIntoView({behavior:"smooth",block:"center"});l.querySelector("input").focus()};
+function png(cb){const {s,W,H}=fsvg(),img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=Math.min(2,4000/W);c.width=W*k;c.height=H*k;const x=c.getContext("2d");x.scale(k,k);x.drawImage(img,0,0);cb(c.toDataURL("image/png"))};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}
+$("fpng").onclick=()=>png(u=>{const a=document.createElement("a");a.href=u;a.download="rodovoe-drevo.png";a.click()});
+$("fprint").onclick=()=>png(u=>{const w=window.open("","_blank");if(!w)return;w.document.write(`<title>Родовое древо</title><style>body{margin:0;text-align:center}img{max-width:100%}</style><img src="${u}" onload="setTimeout(()=>print(),300)">`);w.document.close()});
+// ☁️ облако: одно древо на всех устройствах
+const CK="sf-rod-code";let CODE=ls(CK)||"";let pushT=null;
+const newCode=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(v=>"abcdefghijkmnpqrstuvwxyz23456789"[v%32]).join("")};
+const clink=()=>location.origin+"/nbn-zerkalo/derevo/?rod="+CODE;
+function cst(t){$("fcst").textContent=t}
+async function push(){if(!CODE)return;try{const r=await fetch("/api/rod",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({c:CODE,data:F})});const j=await r.json();if(j.ok){cst("☁️ Сохранено в облаке · "+F.p.length+" чел.")}else cst("Облако: "+(j.error||"ошибка"))}catch{cst("Нет связи — сохраню в облако, когда появится интернет")}}
+const save0=save;save=function(){save0();if(CODE){clearTimeout(pushT);pushT=setTimeout(push,1500)}};
+async function pull(code,ask){try{const r=await fetch("/api/rod?c="+code);if(!r.ok){cst("Древо с таким кодом не найдено");return false}const j=await r.json();if(!j.data||!Array.isArray(j.data.p))return false;
+ const mine=F.p.length>1;if(ask&&mine&&JSON.stringify(F)!==JSON.stringify(j.data)&&!confirm(`Заменить древо на этом устройстве (${F.p.length} чел.) древом из облака (${j.data.p.length} чел.)?`))return false;
+ F=j.data;CODE=code;ls(CK,CODE);save0();plist();fdraw();cst("☁️ Древо из облака · "+F.p.length+" чел.");return true}catch{cst("Нет связи с облаком");return false}}
+function showBox(){$("cloudBox").hidden=false;$("fclink").value=clink()}
+$("fcloud").onclick=async()=>{if(!CODE){CODE=newCode();ls(CK,CODE);await push()}showBox()};
+$("fccopy").onclick=()=>{navigator.clipboard?.writeText(clink());$("fccopy").textContent="Скопировано ✓"};
+$("fcshare").onclick=()=>{const d={title:"Наше родовое древо",text:"Наше родовое древо — Studio Factura",url:clink()};if(navigator.share)navigator.share(d).catch(()=>{});else{navigator.clipboard?.writeText(clink());$("fcshare").textContent="Ссылка скопирована ✓"}};
+$("fcload").onclick=()=>{let v=$("fccode").value.trim();const m=v.match(/rod=([a-z0-9]{16})/);if(m)v=m[1];if(!/^[a-z0-9]{16}$/.test(v)){cst("Код — 16 букв и цифр, или вставьте всю ссылку");return}pull(v,true).then(ok=>{if(ok)showBox()})};
+{const q=new URLSearchParams(location.search).get("rod");if(q&&/^[a-z0-9]{16}$/.test(q)){pull(q,q!==CODE).then(ok=>{if(ok){showBox();document.getElementById("fcloud").scrollIntoView({block:"center"})}})}else if(CODE){pull(CODE,false);cst("☁️ Синхронизация включена")}}
+$("fjson").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(F,null,1)],{type:"application/json"}));a.download="rodovoe-drevo.json";a.click()};
+function parseGed(t){const rec={};let cur=null,sub=null;
+ const ent=v=>(v||"").replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCharCode(parseInt(n,16))).replace(/&amp;/g,"&");
+ for(const l of t.replace(/^\uFEFF/,"").replace(/\r/g,"").split("\n")){const m=/^\s*(\d+)\s+(?:(@[^@]+@)\s+)?(\w+)\s*(.*)$/.exec(l);if(!m)continue;const lv=+m[1],id=m[2],tag=m[3],val=ent(m[4].trim());
+  if(lv===0){cur=id?{id,tag,sub:[]}:null;if(cur)rec[id]=cur;sub=null;continue}
+  if(!cur)continue;if(lv===1){sub={tag,val,sub:[]};cur.sub.push(sub)}else if(sub&&lv===2)sub.sub.push({tag,val})}
+ const yr=v=>{const m=/(\d{4})/.exec(v||"");return m?m[1]:""};
+ const g=(r,...ts)=>r.sub.find(x=>ts.includes(x.tag)),sv=(e,t)=>e?.sub.find(x=>x.tag===t)?.val||"";
+ const ev=(r,...ts)=>{const e=g(r,...ts);return {y:yr(sv(e,"DATE")),pl:sv(e,"PLAC").replace(/\s+/g," ").trim()}};
+ const map={},out=[];
+ Object.values(rec).filter(r=>r.tag==="INDI").forEach(r=>{
+  const nm=g(r,"NAME");let sur=(sv(nm,"SURN")||"").trim(),gv=(sv(nm,"GIVN")||"").trim();
+  if(!sur&&!gv){const x=/^(.*?)\s*\/(.*?)\/\s*(.*)$/.exec(nm?.val||"");if(x){gv=(x[1]+" "+x[3]).trim();sur=x[2].trim()}else gv=(nm?.val||"").trim()}
+  const mn=(sv(nm,"_MARN")||g(r,"_MARN")?.val||"").trim();
+  let n=(gv+" "+sur).replace(/\s+/g," ").trim();if(mn&&mn!==sur)n+=" (урожд. "+mn+")";
+  const b=ev(r,"BIRT","BIRTH"),d=ev(r,"DEAT","DEATH");
+  const q={id:uid(),n:n.slice(0,70),b:b.y,d:d.y,s:(g(r,"SEX")?.val||"M")[0]==="F"?"f":"m",mo:"",fa:"",sp:""};if(b.pl)q.pl=b.pl.slice(0,80);
+  map[r.id]=q;out.push(q)});
+ Object.values(rec).filter(r=>r.tag==="FAM").forEach(r=>{const h=map[g(r,"HUSB")?.val],w=map[g(r,"WIFE")?.val];if(h&&w){h.sp=w.id;w.sp=h.id}
+  const kids=[];r.sub.filter(x=>/^CHIL/.test(x.tag)).forEach(c=>{if(/^@/.test(c.val))kids.push(c.val);c.sub.filter(y=>/^CHIL/.test(y.tag)).forEach(y=>kids.push(y.val))});
+  kids.forEach(id=>{const k=map[id];if(k){if(h)k.fa=h.id;if(w)k.mo=w.id}})});
+ out.forEach(k=>{const f=out.find(x=>x.id===k.fa),m=out.find(x=>x.id===k.mo);if(f&&m&&!f.sp&&!m.sp){f.sp=m.id;m.sp=f.id}});
+ return out}
+$("fopen").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{
+  if(/\.(ged|gedcom)$/i.test(f.name)||/^\s*0\s+HEAD/.test(r.result)){const a=parseGed(r.result);if(!a.length){cst("В файле не нашлось людей");return}
+   if(F.p.length>1&&confirm(`В файле ${a.length} чел. Добавить их к вашему древу (${F.p.length} чел.)? «Отмена» — заменить древо этим файлом.`))F.p=F.p.concat(a);else F={p:a};
+   save();plist();fdraw();cst("📂 Загружено из файла GEDCOM: "+a.length+" чел.");return}
+  const d=JSON.parse(r.result);if(Array.isArray(d.p)){F=d;save();plist();fdraw()}}catch{cst("Не получилось прочитать файл")}};r.readAsText(f)};
+// 🧭 REPERIO: искать потерянную родню по древу — переносим человека и его родню в объявление
+function findRel(p){const by=id=>F.p.find(q=>q.id===id),nm=q=>q?q.n+(q.b?" ("+q.b+")":""):"",parts=[],f=by(p.fa),m=by(p.mo);
+ if(f)parts.push("отец: "+nm(f));if(m)parts.push("мать: "+nm(m));
+ [f,m].forEach(x=>{if(!x)return;const gf=by(x.fa),gm=by(x.mo);if(gf)parts.push("дед: "+nm(gf));if(gm)parts.push("бабушка: "+nm(gm))});
+ const sib=F.p.filter(q=>q.id!==p.id&&((p.fa&&q.fa===p.fa)||(p.mo&&q.mo===p.mo))).map(q=>q.n).filter(Boolean).slice(0,12);if(sib.length)parts.push("братья и сёстры: "+sib.join(", "));
+ const mm=/\(урожд\.\s*([^)]*)\)/.exec(p.n||""),pn=(p.n||"").replace(/\s*\(урожд\.[^)]*\)/,"").trim(),d={kind:"search",name:pn,aliases:mm?mm[1].trim():"",by:p.b,bp:p.pl||"",anc:parts.join("; ").slice(0,400),note:"Ищу родню по линии: "+(p.n||"")+". Данные из родового древа Studio Factura."};
+ try{localStorage.setItem("rp-draft",JSON.stringify(d))}catch{}location.href="/nbn-zerkalo/reperio/#draft=tree"}
+plist();
+{const h=location.hash.slice(1);const m={rod:2,lik:3,golos:4};if(m[h])tabTo(m[h])}
+})();
+</script>
+<script src="/nbn-zerkalo/sf-petcut.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js?v=9" defer></script><script src="/nbn-zerkalo/sf-audio.js?v=1" defer></script>
+<script src="/nbn-zerkalo/sf-shurik-chat.js?v=6" defer></script><script src="/nbn-zerkalo/sf-share.js?v=3" defer></script><script>
+// Голос памяти: настоящие записи (IndexedDB), любимые слова голосом устройства, инструкция по клонированию голоса
+(()=>{const $=i=>document.getElementById(i),esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);let db=null,inited=false;
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const open=()=>new Promise(r=>{try{const q=indexedDB.open("sf-golos",1);q.onupgradeneeded=()=>q.result.createObjectStore("rec",{keyPath:"id"});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const tx=(m,f)=>new Promise(r=>{if(!db)return r(null);try{const t=db.transaction("rec",m),s=t.objectStore("rec"),q=f(s);t.oncomplete=()=>r(q&&q.result);t.onerror=()=>r(null)}catch{r(null)}});
+const urls=[];async function recs(){const all=(await tx("readonly",s=>s.getAll()))||[];urls.splice(0).forEach(u=>URL.revokeObjectURL(u));all.sort((a,b)=>b.at-a.at);$("gm-gempty").hidden=all.length>0;
+ $("gm-glist").innerHTML=all.map(r=>{const u=URL.createObjectURL(r.blob);urls.push(u);const v=/^video/.test(r.type);return `<div style="border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px"><b>${esc(r.who||"Без имени")}${r.ai?' <small style="color:var(--muted)">· голос, созданный ИР</small>':""}</b><span class="note">${esc(r.name)}</span>${v?`<video controls preload="metadata" src="${u}" style="width:100%;border-radius:12px"></video>`:`<audio controls preload="metadata" src="${u}" style="width:100%"></audio>`}<div class="row"><button type="button" class="btn r" data-del="${r.id}">Удалить</button></div></div>`}).join("");
+ $("gm-glist").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Точно удалить? Нажмите ещё раз";return}await tx("readwrite",s=>s.delete(b.dataset.del));recs()})}
+$("gm-gf").onchange=async()=>{const f=$("gm-gf").files[0];if(!f)return;if(!db){alert("Этот браузер не даёт сохранять записи. Попробуйте обычное (не приватное) окно.");return}
+ const r={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),who:$("gm-gw").value.trim(),name:$("gm-gn").value.trim()||f.name,type:f.type,blob:f,at:Date.now(),ai:/ИР|AI|elevenlabs/i.test($("gm-gn").value)};await tx("readwrite",s=>s.put(r));$("gm-gf").value="";$("gm-gn").value="";recs()};
+// голос устройства
+const syn=window.speechSynthesis;let V=[];const pref=ls("sf-golos-voice")||{};
+function voices(){V=syn?syn.getVoices():[];const ru=V.filter(v=>/^ru/i.test(v.lang)),list=ru.length?ru:V;$("gm-snov").hidden=list.length>0;$("gm-sv").innerHTML=list.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");if(pref.v)$("gm-sv").value=pref.v}
+if(syn){voices();syn.onvoiceschanged=voices}else $("gm-snov").hidden=false;
+if(pref.p)$("gm-sp").value=pref.p;if(pref.r)$("gm-sr").value=pref.r;
+const save=()=>ls("sf-golos-voice",{v:$("gm-sv").value,p:$("gm-sp").value,r:$("gm-sr").value});["gm-sv","gm-sp","gm-sr"].forEach(i=>$(i).onchange=save);
+document.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{const[p,r]=b.dataset.pr.split(",");$("gm-sp").value=p;$("gm-sr").value=r;save();say("Здравствуй, мой хороший. Я тебя очень люблю.")});
+function say(t,o){if(!syn||!t)return;syn.cancel();const u=new SpeechSynthesisUtterance(t),v=V.find(x=>x.name===(o&&o.v||$("gm-sv").value));if(v){u.voice=v;u.lang=v.lang}else u.lang="ru-RU";u.pitch=+(o&&o.p||$("gm-sp").value);u.rate=+(o&&o.r||$("gm-sr").value);syn.speak(u)}
+// голос по возрасту: высота и скорость, мужской/женский голос устройства
+const MALE=/(yuri|юрий|pavel|павел|dmitr|дмитр|maxim|макс|ivan|иван|male|мужск)/i,FEM=/(milena|милена|irina|ирина|svetlana|светлана|katya|катя|elena|елена|female|женск|google)/i;
+function byAge(){const a=+$("gm-sa").value,m=$("gm-sg").value==="m";if(!a)return;let p,r;
+ if(a<13){p=1.6;r=1}else if(a<18){p=m?1.05:1.4;r=1}else{const k=Math.min(1,Math.max(0,(a-25)/60));p=m?0.85-0.35*k:1.2-0.4*k;r=1-0.2*Math.max(0,(a-55)/35)}
+ $("gm-sp").value=p.toFixed(2);$("gm-sr").value=Math.max(.7,r).toFixed(2);
+ const o=[...$("gm-sv").options],f=o.find(x=>(m?MALE:FEM).test(x.value));if(f)$("gm-sv").value=f.value;save()}
+["gm-sa","gm-sg"].forEach(i=>$(i).addEventListener("change",byAge));$("gm-sa").addEventListener("input",byAge);
+$("gm-sltry").onclick=()=>say($("gm-sl").value.trim()||"Красавчик!");
+$("gm-splay").onclick=()=>say($("gm-st").value.trim());$("gm-sstop").onclick=()=>syn&&syn.cancel();
+const W=()=>ls("sf-golos-words")||[];
+function words(){const w=W();$("gm-slist").innerHTML=w.map((x,i)=>`<div style="border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:6px"><b>${esc(x.who||"Без имени")} <small style="color:var(--muted)">· озвучено голосом устройства</small></b><span style="font-style:italic">«${esc(x.t)}»</span><div class="row"><button type="button" class="btn l" data-sp="${i}">▶ Послушать</button><button type="button" class="btn r" data-sd="${i}">Удалить</button></div></div>`).join("");
+ $("gm-slist").querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{const x=W()[+b.dataset.sp];say(x.t,x)});
+ $("gm-slist").querySelectorAll("[data-sd]").forEach(b=>b.onclick=()=>{if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Точно удалить?";return}const w=W();w.splice(+b.dataset.sd,1);ls("sf-golos-words",w);words()})}
+$("gm-ssave").onclick=()=>{const t=$("gm-st").value.trim().replace(/^«|»$/g,"");if(!t)return;const w=W();w.unshift({who:$("gm-sw").value.trim(),age:$("gm-sa").value,t,v:$("gm-sv").value,p:$("gm-sp").value,r:$("gm-sr").value});ls("sf-golos-words",w);$("gm-st").value="";words()};
+window.SFGolos={open:async()=>{if(inited)return;inited=true;db=await open();recs();words()}};
+if(location.hash==="#golos")SFGolos.open();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script>/* ссылка /nbn-zerkalo/derevo/#lik открывает «Лик памяти в дереве», #rod — родовое древо, #nasledie — живое наследие */(()=>{const m={"#lik":"t3","#rod":"t2","#nasledie":"t4"}[location.hash];if(m)addEventListener("load",()=>{const b=document.getElementById(m);if(b){b.click();b.scrollIntoView({behavior:"smooth"})}})})()</script><script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script><script src="/nbn-zerkalo/sf-songs.js?v=5" defer></script>
+</body>
+</html>

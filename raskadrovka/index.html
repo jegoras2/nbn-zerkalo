@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Раскадровка — Studio Factura</title>
+<meta name="description" content="Прямая раскадровка: из сюжета в кадры с готовыми задумками. Обратная: загрузи видео, и оно раскладывается на картинки.">
+<style>
+:root{--bg:#f6f1ea;--p:#fffaf4;--ink:#140d09;--soft:#2f241d;--line:#e4d8cc;--acc:#d97757;--gold:#e8a33a}
+@media(prefers-color-scheme:dark){:root{--bg:#17110d;--p:#241a14;--ink:#f3ebe2;--soft:#d3c6b8;--line:#3a2d24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;padding:26px max(16px,env(safe-area-inset-left)) 60px}
+.w{max-width:980px;margin:0 auto}a{color:var(--acc)}
+h1{font:600 clamp(28px,5vw,42px)/1.1 Georgia,serif;margin:.2em 0}h2{font:600 22px Georgia,serif;margin:0 0 .3em}
+.lead,.note{color:var(--soft)}.note{font-size:14px}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{border:2px solid var(--line);background:var(--p);color:var(--ink);border-radius:14px;padding:10px 16px;font:800 15px system-ui;cursor:pointer}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 14px system-ui;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{background:var(--gold);color:#140d09;border:0;border-radius:12px;padding:11px 18px;font:800 15px system-ui;cursor:pointer}.go:disabled{opacity:.6}
+textarea,input[type=text],select,input[type=number]{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;font:16px system-ui;width:100%;min-width:0}
+textarea{min-height:110px;resize:vertical}label{font-size:14px;color:var(--soft);display:block}
+.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.fr figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}.fr img{width:100%;display:block;cursor:zoom-in}.fr figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;font-size:13px}
+.fr button{border:1px solid var(--line);background:var(--p);color:var(--ink);border-radius:8px;padding:3px 8px;font:700 12px system-ui;cursor:pointer}
+.sc{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg);overflow:hidden}.sc .h{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.sc .n{background:var(--ink);color:var(--bg);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}.sc .t{font-weight:800;flex:1;min-width:0}
+.sc .en{font:13px/1.5 ui-monospace,Menlo,monospace;padding:10px 12px;white-space:pre-wrap;word-break:break-word}.sc .ru{padding:0 12px 12px;color:var(--soft);font-size:14px;white-space:pre-wrap}
+.pane[hidden]{display:none}
+progress{width:100%;height:10px}
+</style></head><body><div class="w">
+<p><a href="/nbn-zerkalo/">← Studio Factura</a> · <a href="/pult/">Пульт Жоры</a></p>
+<h1>Раскадровка</h1>
+<p class="lead">Два помощника для видео. <b>Прямая</b>: пишешь сюжет, получаешь кадры с готовыми задумками для Арены и Lovable. <b>Обратная</b>: загружаешь видео, и оно раскладывается на картинки. Всё считается у тебя на устройстве, видео и тексты никуда не отправляются.</p>
+<div class="tabs"><button class="tab on" id="t1" type="button">🎬 Сюжет → кадры</button><button class="tab" id="t2" type="button">🎞 Видео → картинки</button></div>
+
+<div class="pane" id="p1">
+<div class="card"><h2>Сюжет в кадры</h2>
+<label>Сюжет. Каждое предложение станет отдельным кадром. Лучше короткие предложения.</label>
+<textarea id="story" placeholder="Старик на скамейке учит молодого. Молодой смеётся. Женщина в кафе слышит комплимент. Улыбка замирает. На торте светится 30, а за ним тень 50. Женщина смеётся."></textarea>
+<div class="col"><div><label>Герои (один раз, чтобы везде были одни и те же)</label><input type="text" id="chars" placeholder="старик в кепке и сером кардигане, кудрявый молодой в льняной рубашке"></div>
+<div><label>Стиль картинки</label><select id="style"><option value="photorealistic cinematic, soft golden light">Кино, золотой свет</option><option value="warm Pixar-like 3D cartoon, bright colours">Мультфильм 3D</option><option value="watercolor storybook illustration, gentle colours">Акварельная книжка</option><option value="black and white documentary photo">Чёрно-белое документальное</option></select></div>
+<div><label>Формат</label><select id="ar"><option value="16:9">16:9 (горизонтально)</option><option value="9:16">9:16 (рилс)</option><option value="1:1">1:1 (квадрат)</option></select></div></div>
+<div class="row"><button class="go" id="mk" type="button">Сделать раскадровку</button><button class="chip" id="cpall" type="button">Скопировать всё одним текстом</button></div>
+<p class="note">Планы чередуются сами: общий, средний, крупный, деталь, чтобы кадры не повторяли друг друга. Текст кадра остаётся на твоём языке: Арена и Lovable понимают русский.</p></div>
+<div id="out1"></div></div>
+
+<div class="pane" id="p2" hidden>
+<div class="card"><h2>Видео в картинки</h2>
+<div class="row"><input type="file" id="vf" accept="video/*"></div>
+<div class="row"><span class="note">Как брать кадры:</span><button class="chip on" data-m="a" type="button">Авто по длине ролика</button><button class="chip" data-m="n" type="button">Равномерно, N кадров</button><button class="chip" data-m="s" type="button">Каждые N секунд</button><button class="chip" data-m="c" type="button">Смена сцены</button></div>
+<div class="col"><div><label id="lab">Сколько кадров</label><input type="number" id="num" value="12" min="1" max="120" hidden><p class="note" id="autonote" style="margin:4px 0">Количество подберётся само: чем длиннее ролик, тем реже кадры. Выбери видео — скажу, сколько возьму.</p></div><div><label>Ширина картинки, px</label><select id="wd"><option>640</option><option selected>1280</option><option>1920</option></select></div></div>
+<div class="row"><button class="go" id="go2" type="button">Разложить на кадры</button><button class="chip" id="zip" type="button" hidden>⬇ Скачать всё архивом</button></div>
+<progress id="pg" max="1" value="0" hidden></progress><p class="note" id="info2">Выбери видео. Файл остаётся на устройстве. Нажми на кадр, чтобы открыть его на весь экран.</p></div>
+<div class="fr" id="out2"></div></div>
+
+<p class="note" style="margin-top:22px">Честно о том, что здесь: страница сама ничего не рисует. Для картинок и видео по этим кадрам ты берёшь задумки в Арену, Lovable или Kling.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function tab(n){$("p1").hidden=n!==1;$("p2").hidden=n!==2;$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2)}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+/* прямая раскадровка */
+var SHOTS=[["Wide establishing shot","Общий план"],["Medium shot","Средний план"],["Close-up on faces and emotion","Крупный план"],["Detail shot of an object or hands","Деталь"],["Over-the-shoulder shot","Из-за плеча"],["Low-angle shot","Съёмка снизу"]];
+function copy(t,b){var done=function(){var o=b.textContent;b.textContent="Скопировано ✓";setTimeout(function(){b.textContent=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t);done()})}else{fb(t);done()}}
+function fb(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+var all=[];
+$("mk").onclick=function(){
+ var st=$("story").value.trim();if(!st){$("story").focus();return}
+ var parts=st.replace(/\s+/g," ").split(/(?<=[.!?…])\s+/).filter(function(x){return x.trim().length>2});
+ var ch=$("chars").value.trim(),sty=$("style").value,ar=$("ar").value,out=$("out1");out.textContent="";all=[];
+ parts.forEach(function(p,i){
+  var s=SHOTS[i%SHOTS.length];
+  var en=s[0]+", "+(ch?"characters: "+ch+", ":"")+"scene: "+p+" — keep the exact same characters and setting in every frame, "+sty+", "+ar+", highly detailed, no text, no watermark";
+  var ru=s[1]+". "+(ch?"Герои: "+ch+". ":"")+"Что в кадре: "+p+" Герои и место одни и те же во всех кадрах. Формат "+ar+", без текста.";
+  all.push("Кадр "+(i+1)+" ("+s[1]+")\n"+en);
+  var d=document.createElement("div");d.className="sc";
+  d.innerHTML='<div class="h"><span class="n">'+(i+1)+'</span><span class="t"></span><button class="chip" type="button">Копировать</button></div><div class="en"></div><div class="ru"></div>';
+  d.querySelector(".t").textContent="Кадр "+(i+1)+" · "+s[1];d.querySelector(".en").textContent=en;d.querySelector(".ru").textContent=ru;
+  d.querySelector("button").onclick=function(){copy(en,this)};out.appendChild(d)});
+ if(!parts.length)out.textContent="Не нашёл предложений. Поставь в конце точки."};
+$("cpall").onclick=function(){if(all.length)copy(all.join("\n\n"),this)};
+/* обратная раскадровка */
+var mode="a",frames=[];
+document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){mode=b.dataset.m;document.querySelectorAll("[data-m]").forEach(function(x){x.classList.toggle("on",x===b)});$("lab").textContent=mode==="a"?"Сколько кадров — подберу сам":mode==="n"?"Сколько кадров":mode==="s"?"Каждые сколько секунд":"Чувствительность смены сцены (1 — часто, 10 — редко)";$("num").hidden=(mode==="a");$("autonote").hidden=(mode!=="a");if(mode!=="a")$("num").value=mode==="n"?12:mode==="s"?2:5;else autoInfo()}});
+// сколько кадров брать, если считаем сами: короткий ролик — чаще, длинный — реже
+function autoN(dur){var step=dur<=15?0.8:dur<=60?1.25:dur<=300?3:dur<=900?6:10;
+ return Math.max(8,Math.min(120,Math.round(dur/step)))}
+function autoInfo(){var f=$("vf").files&&$("vf").files[0];
+ if(!f){$("autonote").textContent="Количество подберётся само: чем длиннее ролик, тем реже кадры. Выбери видео — скажу, сколько возьму.";return}
+ var v=document.createElement("video");v.preload="metadata";v.muted=true;var u=URL.createObjectURL(f);
+ v.onloadedmetadata=function(){var d=v.duration,n=autoN(d);
+  $("autonote").textContent="Ролик "+fmt(d)+" — возьму "+n+" кадров, примерно каждые "+(d/n).toFixed(1)+" с.";URL.revokeObjectURL(u)};
+ v.onerror=function(){$("autonote").textContent="Не смог прочитать длину ролика — попробуй MP4.";URL.revokeObjectURL(u)};v.src=u}
+if($("vf"))$("vf").addEventListener("change",function(){if(mode==="a")autoInfo()});
+function seek(v,t){return new Promise(function(r){var h=function(){v.removeEventListener("seeked",h);r()};v.addEventListener("seeked",h);v.currentTime=Math.min(Math.max(t,0),Math.max(v.duration-.05,0))})}
+function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+":"+(s<10?"0":"")+s}
+$("num").hidden=true;$("lab").textContent="Сколько кадров — подберу сам";
+$("go2").onclick=async function(){
+ var f=$("vf").files[0];if(!f){$("info2").textContent="Сначала выбери видео.";return}
+ var b=this;b.disabled=true;$("zip").hidden=true;$("out2").textContent="";frames=[];
+ var v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";var url=URL.createObjectURL(f);v.src=url;
+ try{await new Promise(function(res,rej){v.onloadedmetadata=res;v.onerror=function(){rej(new Error("Не удалось открыть видео. Попробуй MP4."))}});
+  var dur=v.duration,W=+$("wd").value,sc=Math.min(1,W/v.videoWidth),cw=Math.round(v.videoWidth*sc),ch=Math.round(v.videoHeight*sc);
+  var cv=document.createElement("canvas");cv.width=cw;cv.height=ch;var cx=cv.getContext("2d");
+  var times=[],N=(mode==="a")?autoN(dur):(+$("num").value||12);
+  if(mode==="n"||mode==="a"){for(var i=0;i<N;i++)times.push(N===1?0:dur*i/N+dur/N/2)}
+  else if(mode==="s"){for(var t=0;t<dur;t+=N)times.push(t)}
+  else{var step=Math.max(.25,dur/200);for(var t2=0;t2<dur;t2+=step)times.push(t2)}
+  $("pg").hidden=false;$("pg").value=0;var prev=null,last=-99,thr=(11-N)*3.2;
+  for(var k=0;k<times.length;k++){
+   await seek(v,times[k]);cx.drawImage(v,0,0,cw,ch);
+   var keep=true;
+   if(mode==="c"){var sm=document.createElement("canvas");sm.width=32;sm.height=18;var sx=sm.getContext("2d");sx.drawImage(cv,0,0,32,18);var d=sx.getImageData(0,0,32,18).data;
+     if(prev){var df=0;for(var q=0;q<d.length;q+=4)df+=Math.abs(d[q]-prev[q])+Math.abs(d[q+1]-prev[q+1])+Math.abs(d[q+2]-prev[q+2]);df/=(d.length/4)*3;keep=df>thr&&times[k]-last>.6}
+     prev=d;if(k===0)keep=true}
+   if(keep){last=times[k];var data=cv.toDataURL("image/jpeg",.9);frames.push({t:times[k],data:data});add(frames.length,times[k],data)}
+   $("pg").value=(k+1)/times.length;
+   if(frames.length>=200)break}
+  $("info2").textContent="Готово: "+frames.length+" кадров из видео длиной "+fmt(dur)+". Нажми на кадр, чтобы увеличить.";
+  if(frames.length)$("zip").hidden=false;
+ }catch(e){$("info2").textContent=e.message||"Не получилось.";}
+ URL.revokeObjectURL(url);$("pg").hidden=true;b.disabled=false};
+function add(n,t,data){var fg=document.createElement("figure"),im=document.createElement("img");im.src=data;im.alt="Кадр "+n+", "+fmt(t);var cap=document.createElement("figcaption"),sp=document.createElement("span");sp.textContent="№"+n+" · "+fmt(t);var bt=document.createElement("button");bt.type="button";bt.textContent="⬇";bt.title="Скачать кадр";bt.onclick=function(){var a=document.createElement("a");a.href=data;a.download="kadr_"+String(n).padStart(3,"0")+".jpg";document.body.appendChild(a);a.click();a.remove()};cap.appendChild(sp);cap.appendChild(bt);fg.appendChild(im);fg.appendChild(cap);$("out2").appendChild(fg)}
+$("zip").onclick=async function(){var b=this,o=b.textContent;b.textContent="⏳ Собираю…";try{var z=new JSZip();frames.forEach(function(f,i){z.file("kadr_"+String(i+1).padStart(3,"0")+"_"+f.t.toFixed(1)+"s.jpg",f.data.split(",")[1],{base64:true})});var bl=await z.generateAsync({type:"blob"});var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="kadry.zip";document.body.appendChild(a);a.click();a.remove()}catch(e){$("info2").textContent="Архив не собрался: "+e.message}b.textContent=o};
+})();
+</script>
+<script src="/nbn-zerkalo/sf-face.js"></script><script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script><script src="/nbn-zerkalo/sf-share.js" defer></script><script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body></html>

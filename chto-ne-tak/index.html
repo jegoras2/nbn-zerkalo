@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Что не так? — Studio Factura</title>
+<meta property="og:image" content="https://studiofactura.com/img/chto-ne-tak/oblozhka.jpg"><meta name="description" content="Весёлые картинки-нелепицы: найди 6 ошибок на каждой картинке. Тренирует внимание и смекалку — для детей и всей семьи.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#140f08;--panel:#201810;--ink:#fbf3e6;--muted:#c4b296;--line:#3b2e1d;--gold:#f6cb5c;--acc:#ff8a3d;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#55320f,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left)) 80px;display:grid;gap:18px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+h1{margin:10px 0 0;text-align:center;font:800 clamp(2.2rem,8vw,3.6rem)/1.05 Rubik,sans-serif;background:linear-gradient(90deg,#ffd23f,#ff8a3d,#ff5d8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{text-align:center;color:var(--muted);margin:6px auto 0;max-width:60ch}
+.gal{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.gal button{flex:none;width:96px;padding:3px;border-radius:14px;border:3px solid transparent;background:#000;cursor:pointer}
+.gal button[aria-pressed=true]{border-color:var(--gold)}
+.gal img{width:100%;height:96px;object-fit:cover;border-radius:10px;display:block}
+.gal span{display:block;font:800 12px Nunito;color:var(--ink);padding:3px 0 1px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media(max-width:760px){.game{grid-template-columns:1fr}}
+.mk{position:absolute;width:13%;aspect-ratio:1;border:4px solid #3cff7a;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #0008,0 0 18px #3cff7a;pointer-events:none;animation:pp .4s}@keyframes pp{0%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}.miss{position:absolute;transform:translate(-50%,-50%);font-size:34px;pointer-events:none;animation:mm .7s forwards}@keyframes mm{to{opacity:0;transform:translate(-50%,-90%)}}
+.pic img{width:100%;border-radius:16px;display:block;box-shadow:0 10px 40px #0008}
+.panel{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:14px;display:grid;gap:10px}
+.panel h2{margin:0;font:800 1.2rem Rubik}
+.cnt{font:800 1.6rem Rubik;color:var(--gold);text-align:center}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold)}
+.dots i.on{background:var(--gold)}
+button.b{border:2px solid #ff8a3d88;background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font:800 15px Nunito;cursor:pointer;min-height:44px}
+button.go{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+ol{margin:0;padding-left:22px;display:grid;gap:6px}
+li.hid{color:transparent;text-shadow:0 0 9px #c4b296;user-select:none}
+li label{cursor:pointer}
+.win{text-align:center;font:800 1.15rem Rubik;padding:10px;border-radius:12px;background:linear-gradient(135deg,#3a5a1a,#6a3a1a)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/coloring/">Раскраски</a><a href="/spot-the-difference/">Найди отличия</a></nav>
+<header><h1>Что не так на картинке?</h1><p>На каждой картинке спрятаны нелепицы. <b>Нажимай прямо на них</b> — найденная обведётся зелёным кружком. Застрял — открой подсказку.</p></header>
+<div class="gal" id="gal"></div>
+<section class="game">
+<div class="pic" id="pic" style="position:relative;cursor:crosshair"><img id="img" alt="Найди нелепицы — нажимай на них"><div id="marks"></div></div>
+<aside class="panel">
+<h2 id="tt"></h2>
+<div class="cnt" id="cnt"></div>
+<div class="dots" id="dots"></div>
+<button type="button" class="b" id="bHint">💡 Подсказка</button>
+<button type="button" class="b" id="bAll">👀 Все ответы</button>
+<ol id="ans"></ol>
+<div class="win" id="win" hidden>🎉 Молодец! Все нелепицы найдены!</div>
+<button type="button" class="b" id="bNext">➡️ Следующая картинка</button>
+<button type="button" class="b" id="bPrint">🖨 Распечатать</button>
+</aside>
+</section>
+</div>
+<script>
+const S=[["kuhnya", "Кухня", [["Газета вверх ногами", 0.4, 0.55], ["Чай льётся из чайника вверх", 0.88, 0.4], ["На часах неправильные цифры", 0.69, 0.3], ["В окне день, а за дверью ночь", 0.88, 0.32], ["В сахарнице плавает рыбка", 0.7, 0.73], ["У стула не хватает ножки", 0.18, 0.82]]], ["zima", "Зима во дворе", [["Мальчик в шортах и сандалиях на снегу", 0.2, 0.85], ["Морковка вместо руки у снеговика", 0.4, 0.49], ["Зимой на дереве листья и яблоки", 0.84, 0.21], ["Бабочка зимой", 0.91, 0.65], ["Девушка загорает на снегу", 0.82, 0.8], ["Часы стоят посреди двора", 0.43, 0.33]]], ["klass", "Класс", [["Пример на доске точками — неверный", 0.47, 0.39], ["Мальчик пишет морковкой", 0.48, 0.85], ["Кит в окне городской школы", 0.9, 0.42], ["У учительницы разные туфли", 0.22, 0.68], ["Перевёрнутый стул на парте", 0.7, 0.77], ["Квадратный глобус", 0.06, 0.52]]], ["park", "Парк", [["Собака выгуливает человека", 0.63, 0.72], ["Пингвин среди уток", 0.87, 0.9], ["Зонтик при ясном небе", 0.17, 0.63], ["Мороженое брызжет вверх", 0.31, 0.68], ["Дерево растёт корнями вверх", 0.63, 0.28], ["Скамейка без сиденья", 0.22, 0.86]]], ["ferma", "Ферма", [["Корова сидит на крыше амбара", 0.49, 0.29], ["Морковка растёт на дереве", 0.13, 0.42], ["Свинья в очках читает книгу", 0.3, 0.58], ["Курица снесла квадратное яйцо", 0.43, 0.62], ["У лошади утиный клюв", 0.57, 0.59], ["И на втором дереве морковка", 0.89, 0.42]]], ["plyazh", "Пляж", [["Мужчина загорает в тёплой куртке и шапке", 0.55, 0.69], ["Снеговик на пляже", 0.33, 0.48], ["Парус снизу у лодки", 0.65, 0.39], ["Рыба летит по небу", 0.41, 0.15], ["Солнце и луна одновременно", 0.88, 0.08], ["Девочка плывёт с книгой", 0.9, 0.43]]], ["masterskaya", "Мастерская Жоры", [["Бульдог спит на потолке", 0.66, 0.28], ["Пила пилит стакан воды", 0.8, 0.65], ["Отвёртка завязана узлом", 0.78, 0.9], ["Два молотка срослись в один", 0.19, 0.72]]], ["romy", "Цыганский праздник", [["Скрипач играет ложкой вместо смычка", 0.21, 0.5], ["У кибитки квадратные колёса", 0.35, 0.43], ["Костёр горит в ведре с водой", 0.23, 0.81], ["Ботинки у коня на ушах", 0.96, 0.27], ["Тень танцует не так, как люди", 0.32, 0.93], ["Чайник висит на луне", 0.85, 0.19]]]];const $=id=>document.getElementById(id);let cur=0,found=0,shown=0;
+S.forEach(([k,t],i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=`<img src="/nbn-zerkalo/img/chto-ne-tak/${k}-m.webp" alt=""><span>${t}</span>`;b.onclick=()=>load(i);$("gal").append(b)});
+let got=[];
+function draw(){const a=S[cur][2];$("cnt").textContent=`Найдено: ${got.length} из ${a.length}`;$("dots").innerHTML=a.map((_,i)=>`<i class="${i<got.length?"on":""}"></i>`).join("");
+ $("ans").innerHTML=a.map((x,i)=>{const o=got.includes(i)||i<shown;return `<li class="${o?"":"hid"}">${o?(got.includes(i)?"✅ ":"")+x[0]:"• • • • • • • •"}</li>`}).join("");
+ $("marks").innerHTML=got.map(i=>`<div class="mk" style="left:${a[i][1]*100}%;top:${a[i][2]*100}%"></div>`).join("");$("win").hidden=got.length<a.length}
+function load(i){cur=i;got=[];shown=0;$("img").src=i===0?"/nbn-zerkalo/img/chto-ne-tak/oblozhka-web.webp":`/nbn-zerkalo/img/chto-ne-tak/${S[i][0]}.webp`;$("tt").textContent=S[i][1];$("gal").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));draw()}
+$("pic").addEventListener("click",e=>{const r=$("img").getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,asp=r.height/r.width;let best=-1,bd=1;
+ S[cur][2].forEach((p,i)=>{if(got.includes(i))return;const d=Math.hypot(x-p[1],(y-p[2])*asp);if(d<bd){bd=d;best=i}});
+ if(best>=0&&bd<0.085){got.push(best);draw()}else{const m=document.createElement("div");m.className="miss";m.textContent="🤔";m.style.left=x*100+"%";m.style.top=y*100+"%";$("pic").append(m);setTimeout(()=>m.remove(),700)}});
+$("bHint").onclick=()=>{if(shown<S[cur][2].length){shown++;draw()}};
+$("bAll").onclick=()=>{shown=S[cur][2].length;draw()};
+$("bNext").onclick=()=>load((cur+1)%S.length);
+$("bPrint").onclick=()=>{const w=window.open("","_blank");if(!w)return;w.document.write(`<title>Что не так?</title><style>body{margin:0;text-align:center;font-family:sans-serif}img{max-width:100%;max-height:92vh}</style><h2>Что не так на этой картинке? Найди 6 нелепиц!</h2><img src="${location.origin}/img/chto-ne-tak/${S[cur][0]}.webp" onload="setTimeout(()=>print(),300)">`);w.document.close()};
+load(0);
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-reakcii.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

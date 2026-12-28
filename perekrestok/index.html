@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Встреча у перекрёстка — Studio Factura</title>
+<meta name="description" content="Кто живёт внутри человека и в каких органах: кишечник, печень, лёгкие, мышцы, кровь, мозг, глаза, кожа. Как попадают, по каким признакам заметить, какие анализы сдать.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#121019;--panel:#1c1926;--panel2:#262233;--ink:#f3eff8;--muted:#bab3c9;--line:#3a3448;--acc:#7fd6c8;--gold:#ffd27a;--rose:#f2a7b8;--green:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1f3a40,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+.latin{margin:4px 0 0;text-align:center;letter-spacing:.25em;color:var(--gold);font:800 .9rem "Rubik",sans-serif}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif}
+.lead{margin:0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.note{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+a{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.tile b{display:block;font:800 1.02rem "Rubik",sans-serif;margin-bottom:4px}
+.tile .i{font-size:1.6rem;line-height:1}
+.rule{border-left:4px solid var(--gold);padding-left:12px}
+.ok{color:var(--green);font-weight:800}.no{color:var(--rose);font-weight:800}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--panel2);color:var(--acc)}
+figure.pic{margin:12px 0 4px}figure.pic img{display:block;width:100%;height:auto;border-radius:18px}figure.pic.sq img{max-width:480px;margin:0 auto}h1 .av{width:1.3em;height:1.3em;border-radius:50%;vertical-align:-.3em;margin-right:.3em}
+figure.ph{margin:12px 0 4px;border-radius:18px;border:1px dashed #5a4f72;background:linear-gradient(135deg,#2a2440,#1d1a2a);aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:14px}
+figure.ph b{display:block;color:var(--gold);font-size:15px;margin-bottom:4px}
+figure.pic{margin:12px 0 4px}figure.pic img{width:100%;height:auto;border-radius:18px;display:block}
+.why{border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin:8px 0;padding:0 14px}.why summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--gold)}.why[open] summary{border-bottom:1px solid var(--line)}.why p{margin:10px 0 12px}
+.myth{display:grid;gap:10px}.myth div{background:var(--panel2);border-radius:14px;padding:10px 12px}
+.why{border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin:8px 0;padding:0 14px}.why summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--gold)}.why[open] summary{border-bottom:1px solid var(--line)}.why p{margin:10px 0 12px}
+.alarm{border:2px solid var(--rose);background:#2a1820}.alarm h2{color:var(--rose)}
+.story{border-left:5px solid var(--acc)}
+.tile a{font-weight:800}
+.prow{display:flex;gap:10px;overflow-x:auto;margin:10px 0}.prow img{height:220px;width:auto;max-width:none;flex:0 0 auto;border-radius:12px;cursor:zoom-in;display:block}@media(max-width:600px){.prow img{height:170px}}.ans .prow img{height:180px}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left;margin:6px 0 10px}.hrow>div{min-width:0;flex:1 1 0}.hrow h1{margin-top:0}.hrow p{margin-left:0!important;margin-right:0!important;text-align:left}@media(max-width:600px){.hrow{align-items:flex-start}}.hava{flex:none;width:clamp(120px,26vw,260px)!important;height:auto!important;aspect-ratio:1;border-radius:22%!important;box-shadow:0 8px 22px #0006;cursor:zoom-in;object-fit:cover;display:block;margin:0!important;border:0!important;max-width:none}
+</style>
+<style>
+.pk label{display:block;font-weight:700;margin:14px 0 6px}
+.pk select,.pk input[type=text],.pk textarea{width:100%;box-sizing:border-box;background:#141210;color:inherit;border:1px solid var(--line,#3a3833);border-radius:12px;padding:11px 12px;font:inherit}
+.pk textarea{min-height:92px;resize:vertical}
+.pk .opt{display:block;border:1px solid var(--line,#3a3833);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;font-weight:400}
+.pk .opt input{margin-right:8px}
+.pk .opt:has(input:checked){border-color:var(--gold,#d9b25a);background:#211d14}
+.pk .go{display:inline-block;background:var(--gold,#d9b25a);color:#1a1916;font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 18px;margin-top:14px;cursor:pointer}
+.pk .go[disabled]{opacity:.5}
+.pk .alt{background:none;border:1px solid var(--gold,#d9b25a);color:var(--gold,#d9b25a);font:inherit;font-weight:700;border-radius:12px;padding:9px 14px;cursor:pointer;margin:6px 6px 0 0}
+.pk .lnk{background:#141210;border:1px dashed var(--gold,#d9b25a);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace;font-size:.92rem;margin:6px 0}
+.pk .msg{min-height:1.4em;margin:8px 0 0;font-weight:700}
+.pk .msg.err{color:#ff9d8a}.pk .msg.ok{color:#8fd19e}
+.dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.dva .tile b.kto{color:var(--gold,#d9b25a)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a href="/nbn-zerkalo/">← Studio Factura</a></div>
+<header>
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/compitum-duorum.webp" alt="Значок STUDIO FACTURA · COMPITUM DUORUM" width="320" height="320"><div>
+<h1>Встреча у перекрёстка</h1>
+<p class="latin">COMPITUM DUORUM · ПЕРЕКРЁСТОК ДВОИХ</p>
+<p class="lead">Позови близкого человека — любимого, друга, сына, отца, партнёра по делу — встать с тобой у перекрёстка и понять, идёте ли вы дальше вместе. Каждый отвечает на четыре вопроса, а ответы открываются обоим сразу и только тогда, когда ответили оба.</p>
+</div></div>
+</header>
+
+
+<section class="card">
+<div class="prow"><img src="/nbn-zerkalo/img/perekrestok/priglashenie.webp" alt="1. Приглашение: человек оставляет у камня конверт с запиской" loading="lazy"><img src="/nbn-zerkalo/img/perekrestok/voprosy.webp" alt="2. Двое по разные стороны камня пишут ответы, не видя друг друга" loading="lazy"><img src="/nbn-zerkalo/img/perekrestok/otvety.webp" alt="3. Ответы открылись: двое вместе читают у светящегося камня" loading="lazy"><img src="/nbn-zerkalo/img/perekrestok/priglashenie-2.webp" alt="Приглашённый подходит к камню на перекрёстке" loading="lazy"><img src="/nbn-zerkalo/img/perekrestok/voprosy-2.webp" alt="Двое пишут ответы у камня" loading="lazy"><img src="/nbn-zerkalo/img/perekrestok/otvety-2.webp" alt="Двое вместе читают ответы" loading="lazy"></div><p class="note" style="margin:0 0 10px;opacity:.8">Как это бывает: приглашение → четыре вопроса → ответы открываются обоим сразу.</p>
+<h2>Зачем это</h2>
+<p>Самый трудный разговор — «мы ещё вместе?». Его откладывают годами, потому что страшно спросить первым: вдруг другой уже всё решил, а ты раскроешься зря.</p>
+<p>Здесь первым не раскрывается никто. Ты зовёшь человека к перекрёстку, и каждый из вас отдельно, спокойно, у себя дома отвечает на одни и те же вопросы. Пока не ответили оба, ответы закрыты. Потом они открываются обоим одновременно — и разговор начинается с правды, а не с догадок.</p>
+<p class="note">Это не приговор и не тест. Это способ начать разговор, который иначе не начинается. Сам разговор — вживую.</p>
+</section>
+
+<div class="pk">
+<section class="card" id="s-new" hidden>
+<h2>🛣 Позвать к перекрёстку</h2>
+<label for="komu">Кого ты зовёшь</label>
+<select id="komu">
+<option value="lyubimyi">любимого человека</option>
+<option value="suprug">мужа или жену</option>
+<option value="drug">друга</option>
+<option value="rebenok">сына или дочь</option>
+<option value="roditel">отца или мать</option>
+<option value="brat">брата или сестру</option>
+<option value="partner">партнёра по делу</option>
+<option value="drugoi">другого близкого человека</option>
+</select>
+<label for="name">Как он тебя узнает <span class="note" style="font-weight:400">(имя или как он тебя зовёт)</span></label>
+<input type="text" id="name" maxlength="40" placeholder="Например: Жора, папа, твой Серёга">
+<label for="slovo">Пара слов от себя <span class="note" style="font-weight:400">(не обязательно)</span></label>
+<textarea id="slovo" maxlength="400" placeholder="Например: мы давно не говорили по-настоящему. Мне важно понять, где мы с тобой."></textarea>
+<button class="go" id="mk" type="button">Создать встречу</button>
+<p class="msg" id="mk-msg"></p>
+<p class="note">Ни почты, ни телефона мы не спрашиваем. Ссылку своему человеку ты передашь сам — так, как вы обычно пишете друг другу.</p>
+</section>
+
+<section class="card" id="s-link" hidden>
+<h2>✉ Встреча создана</h2>
+<p><b>1. Отправь ему это приглашение.</b> Оно уже со ссылкой — можно править под себя.</p>
+<textarea id="inv" readonly style="min-height:150px"></textarea>
+<button class="alt" id="cp-inv" type="button">📋 Копировать приглашение</button>
+<p style="margin-top:14px"><b>2. Сохрани свою ссылку</b> — по ней ты вернёшься посмотреть, ответил ли он, и прочитать оба ответа.</p>
+<div class="lnk" id="mylink"></div>
+<button class="alt" id="cp-my" type="button">📋 Копировать мою ссылку</button>
+<p style="margin-top:14px"><b>3. Ответь сам</b> — можно прямо сейчас, не дожидаясь его.</p>
+<button class="go" id="to-ans" type="button">Ответить на вопросы</button>
+</section>
+
+<section class="card" id="s-ans" hidden>
+<h2 id="ans-h">Четыре вопроса</h2>
+<p class="note" id="ans-who"></p>
+<label>1. Где мы, по-твоему, сейчас на дороге?</label>
+<label class="opt"><input type="radio" name="gde" value="obnimku">В обнимку — мы одно целое</label>
+<label class="opt"><input type="radio" name="gde" value="ruku">За руку — держимся, но уже не как раньше</label>
+<label class="opt"><input type="radio" name="gde" value="ryadom">Рядом — идём в одну сторону, каждый о своём</label>
+<label class="opt"><input type="radio" name="gde" value="kamen">У камня — пора решать</label>
+<label>2. Как ты хочешь идти дальше?</label>
+<label class="opt"><input type="radio" name="hochu" value="blizhe">Вместе — и ближе, чем сейчас</label>
+<label class="opt"><input type="radio" name="hochu" value="kak">Вместе — как сейчас, меня всё устраивает</label>
+<label class="opt"><input type="radio" name="hochu" value="pogovorit">Не знаю — хочу сначала поговорить</label>
+<label class="opt"><input type="radio" name="hochu" value="razoitis">По разным дорогам, но по-доброму</label>
+<label for="vazhno">3. Что тебе важно, чтобы он услышал</label>
+<textarea id="vazhno" maxlength="800" placeholder="То, что давно не получается сказать вслух. Без упрёков — про себя: чего мне не хватает, чего я боюсь, что я ценю."></textarea>
+<label for="sdelayu">4. Что ты готов сделать сам</label>
+<textarea id="sdelayu" maxlength="500" placeholder="Одно конкретное дело, а не «буду стараться». Например: звонить первым раз в неделю."></textarea>
+<button class="go" id="send" type="button">Положить ответ у перекрёстка</button>
+<p class="msg" id="send-msg"></p>
+<p class="note">Он не увидит твой ответ, пока не ответит сам. И ты его — тоже. Пока он не ответил, свой ответ можно поправить.</p>
+</section>
+
+<section class="card" id="s-wait" hidden>
+<h2>⏳ Твой ответ лежит у перекрёстка</h2>
+<p id="wait-txt"></p>
+<p class="note">Не торопи. Человеку нужно время, чтобы решиться на честный ответ, — иногда день, иногда неделя. Если он не ответит вовсе, это тоже что-то значит, но не всё: бывает, что человек просто не готов. Тогда поговори с ним сам, без ссылок.</p>
+<button class="alt" id="edit" type="button">✏️ Поправить мой ответ</button>
+<button class="alt" id="again" type="button">🔄 Проверить, ответил ли он</button>
+</section>
+
+<section class="card" id="s-both" hidden>
+<h2>🤝 Вы оба у перекрёстка</h2>
+<div class="dva" id="both-box"></div>
+<div id="vyvod" style="margin-top:14px"></div>
+<p class="note" style="margin-top:12px">Дальше — только вживую. Сядьте рядом и начните с того, что каждый написал в четвёртом вопросе.</p>
+</section>
+
+<section class="card" id="s-err" hidden>
+<h2>Такой встречи нет</h2>
+<p>Ссылка устарела или скопирована не целиком. Встречи хранятся 60 дней, потом стираются.</p>
+<p><a href="/nbn-zerkalo/perekrestok/">Позвать к перекрёстку заново →</a></p>
+</section>
+</div>
+
+<section class="card">
+<h2>Как звать, чтобы человек пришёл</h2>
+<ul>
+<li><b>Не в ссоре.</b> Приглашение, отправленное сгоряча, читается как ультиматум.</li>
+<li><b>Не «нам надо поговорить».</b> От этих слов у любого холодеет внутри. Лучше: «Мне важно понять, где мы с тобой. Ответишь на четыре вопроса?»</li>
+<li><b>Без условий.</b> Не «если ты меня любишь — ответь». Он вправе не ответить.</li>
+<li><b>Отвечай первым.</b> Тогда в приглашении можно честно написать: «Я уже ответил, мой ответ ждёт твоего».</li>
+</ul>
+<h2 style="margin-top:18px">Это не только про любовь</h2>
+<p><b>Друг,</b> с которым не виделись три года. <b>Сын,</b> который вырос и отдалился. <b>Отец,</b> с которым так и не поговорили о главном. <b>Компаньон,</b> с которым пора решить, одно ли у вас ещё дело. Вопросы одни и те же — потому что и дорога одна и та же.</p>
+</section>
+
+<section class="card"><h2>🧭 Куда дальше</h2><div class="grid">
+<a class="tile" href="/nbn-zerkalo/rasstavaniya/"><b>🛣 Вселенная расставаний →</b><p>Вся дорога двоих: в обнимку, за руку, рядом, камень.</p></a>
+<a class="tile" href="/nbn-zerkalo/compitum/"><b>🪨 Подойти к камню →</b><p>Если решение за тобой одним — камень разложит каждую дорогу.</p></a>
+<a class="tile" href="/nbn-zerkalo/mare/#rasstavanie"><b>🕊 Как расставаться →</b><p>Если дороги всё же расходятся — как сделать это по-человечески.</p></a>
+</div></section>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var KOMU={lyubimyi:"любимого человека",suprug:"мужа или жену",drug:"друга",rebenok:"сына или дочь",roditel:"отца или мать",brat:"брата или сестру",partner:"партнёра по делу",drugoi:"близкого человека"};
+var GDE={obnimku:"В обнимку — мы одно целое",ruku:"За руку — держимся, но уже не как раньше",ryadom:"Рядом — идём в одну сторону, каждый о своём",kamen:"У камня — пора решать"};
+var HOCHU={blizhe:"Вместе — и ближе, чем сейчас",kak:"Вместе — как сейчас",pogovorit:"Не знаю — хочу сначала поговорить",razoitis:"По разным дорогам, но по-доброму"};
+var ORD=["obnimku","ruku","ryadom","kamen"];
+var P=(new URLSearchParams(location.search).get("p")||"").toUpperCase(), ST=null;
+function show(id){["s-new","s-link","s-ans","s-wait","s-both","s-err"].forEach(function(x){$("#"+x).hidden=(x!==id)});var el=$("#"+id);if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})}
+function say(el,t,k){el.textContent=t;el.className="msg "+(k||"")}
+function post(a,body){return fetch("/api/perekrestok?a="+a,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}})})}
+function copy(t,btn){var done=function(){var o=btn.textContent;btn.textContent="✔ Скопировано";setTimeout(function(){btn.textContent=o},1500)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();
+ function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()}}
+function link(k){return location.origin+"/nbn-zerkalo/perekrestok/?p="+k}
+
+function fillAns(m){ if(!m)return;
+ [].forEach.call(document.querySelectorAll('input[name=gde]'),function(i){i.checked=(i.value===m.gde)});
+ [].forEach.call(document.querySelectorAll('input[name=hochu]'),function(i){i.checked=(i.value===m.hochu)});
+ $("#vazhno").value=m.vazhno||"";$("#sdelayu").value=m.sdelayu||"" }
+function card(kto,a){return '<div class="tile"><b class="kto">'+esc(kto)+'</b><p><b>Где мы:</b> '+esc(GDE[a.gde]||"")+'</p><p><b>Как дальше:</b> '+esc(HOCHU[a.hochu]||"")+'</p>'+(a.vazhno?'<p><b>Важно, чтобы ты услышал:</b><br>'+esc(a.vazhno).replace(/\n/g,"<br>")+'</p>':'')+(a.sdelayu?'<p><b>Готов сделать сам:</b><br>'+esc(a.sdelayu).replace(/\n/g,"<br>")+'</p>':'')+'</div>'}
+function vyvod(m,h){var o=[],vm=function(x){return x==="blizhe"||x==="kak"};
+ if(vm(m.hochu)&&vm(h.hochu)) o.push("<b>Вы оба хотите идти дальше вместе.</b> "+(m.hochu==="blizhe"&&h.hochu==="blizhe"?"И оба хотите быть ближе, чем сейчас, — значит, обоим чего-то не хватало, и оба молчали.":m.hochu!==h.hochu?"Но одному хорошо как есть, а другому хочется ближе. Тому, кому «и так хорошо», стоит спросить второго: чего тебе не хватает?":"Это хорошая новость, которую вы теперь знаете наверняка, а не догадываетесь."));
+ else if(m.hochu==="razoitis"&&h.hochu==="razoitis") o.push("<b>Вы оба это уже знали.</b> Теперь не нужно гадать и тянуть. Разойтись можно по-доброму — и то, что вы сказали это друг другу прямо, уже половина дела. Как это сделать бережно — в разделе «Как расставаться».");
+ else if(m.hochu==="razoitis"||h.hochu==="razoitis") o.push("<b>Вы видите дорогу по-разному.</b> Это больно читать — и тому, кто хочет остаться, и тому, кто написал правду. Но это сказано прямо, а не молчанием, и это честнее, чем годы рядом у камня. Поговорите вживую, спокойно. Тому, кто хочет остаться: не уговаривай сразу — сначала выслушай.");
+ else o.push("<b>Кто-то из вас ещё не решил — и это не отказ.</b> «Хочу поговорить» значит ровно это: человек не уходит, он просит разговора. Дайте его друг другу — на этой неделе, без телефонов.");
+ var d=Math.abs(ORD.indexOf(m.gde)-ORD.indexOf(h.gde));
+ if(d>=2) o.push("<b>И вы очень по-разному видите, где вы сейчас.</b> Один считает, что вы «"+GDE[m.gde].split(" — ")[0].toLowerCase()+"», другой — что «"+GDE[h.gde].split(" — ")[0].toLowerCase()+"». С этого и начните: расскажите друг другу, почему каждый видит так.");
+ else if(d===0) o.push("Вы одинаково видите, где вы сейчас, — значит, говорите на одном языке, и разговор будет проще.");
+ return o.map(function(x){return "<p>"+x+"</p>"}).join("")}
+
+function load(){
+ fetch("/api/perekrestok?a=get&p="+encodeURIComponent(P)).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ok){show("s-err");return}
+  ST=j;
+  var zovet=j.name?esc(j.name):"Близкий тебе человек";
+  if(j.both){
+   $("#both-box").innerHTML=card("Ты",j.mine)+card(j.me==="a"?"Он(а)":(j.name||"Он(а)"),j.his);
+   $("#vyvod").innerHTML=vyvod(j.mine,j.his)+(j.mine.hochu==="razoitis"||j.his.hochu==="razoitis"?'<p><a href="/nbn-zerkalo/mare/#rasstavanie">Как расставаться по-человечески →</a></p>':'');
+   show("s-both");return}
+  if(j.iAnswered){
+   $("#wait-txt").textContent=j.heAnswered?"":"Теперь ждём второго. Как только он ответит, оба ответа откроются вам одновременно. Загляни сюда по своей ссылке позже.";
+   show("s-wait");return}
+  if(j.me==="b"){
+   $("#ans-h").textContent="Тебя зовут к перекрёстку";
+   $("#ans-who").innerHTML="<b>"+zovet+"</b> хочет понять, идёте ли вы дальше вместе, и зовёт тебя ответить на четыре вопроса."+(j.slovo?"<br><br>«"+esc(j.slovo)+"»":"")+"<br><br>"+(j.heAnswered?"Его ответ уже лежит у перекрёстка — он откроется, когда ответишь ты.":"Он ответит на те же вопросы. Ответы откроются вам обоим одновременно.");
+  } else {
+   $("#ans-who").textContent="Ты позвал "+(KOMU[j.komu]||"близкого человека")+". Ответь на те же вопросы, что и он."+(j.heAnswered?" Он уже ответил — его ответ откроется, как только ответишь ты.":"");
+  }
+  show("s-ans");
+ }).catch(function(){show("s-err")});
+}
+
+$("#mk").onclick=function(){var btn=this;btn.disabled=true;
+ post("new",{komu:$("#komu").value,name:$("#name").value,slovo:$("#slovo").value}).then(function(j){
+  if(!j||!j.ok){say($("#mk-msg"),j&&j.error==="limit"?"Сегодня уже создано много встреч — попробуй завтра.":"Не получилось создать встречу.","err");return}
+  P=j.mine;try{history.replaceState(null,"","?p="+j.mine)}catch(e){}
+  try{localStorage.setItem("perekrestok-mine",j.mine)}catch(e){}
+  $("#inv").value="Мне важно понять, где мы с тобой сейчас и идём ли дальше вместе.\n\nДавай встретимся у перекрёстка: каждый ответит на четыре вопроса — отдельно, спокойно. Ответы откроются нам обоим одновременно и только когда ответим оба, так что первым не раскрывается никто.\n\n"+link(j.his);
+  $("#mylink").textContent=link(j.mine);
+  show("s-link");
+ }).catch(function(){say($("#mk-msg"),"Нет связи.","err")}).then(function(){btn.disabled=false})};
+$("#cp-inv").onclick=function(){copy($("#inv").value,this)};
+$("#cp-my").onclick=function(){copy($("#mylink").textContent,this)};
+$("#to-ans").onclick=function(){load()};
+$("#send").onclick=function(){
+ var g=document.querySelector('input[name=gde]:checked'),h=document.querySelector('input[name=hochu]:checked');
+ if(!g||!h){say($("#send-msg"),"Ответь на первые два вопроса — без них перекрёсток не поймёт, где ты стоишь.","err");return}
+ var btn=this;btn.disabled=true;
+ post("ans",{p:P,gde:g.value,hochu:h.value,vazhno:$("#vazhno").value,sdelayu:$("#sdelayu").value}).then(function(j){
+  if(j&&j.ok){say($("#send-msg"),"","");load()} else say($("#send-msg"),j&&j.error==="done"?"Вы оба уже ответили — ответы открыты, менять их нельзя.":"Не получилось отправить.","err");
+ }).catch(function(){say($("#send-msg"),"Нет связи.","err")}).then(function(){btn.disabled=false})};
+$("#edit").onclick=function(){fillAns(ST&&ST.mine);$("#ans-who").textContent="Поправь свой ответ. Пока второй не ответил, это можно.";show("s-ans")};
+$("#again").onclick=function(){load()};
+
+if(P.length===16) load(); else show("s-new");
+})();
+</script>
+</main>
+<p class="sf-ost" style="max-width:760px;margin:26px auto 8px;padding:12px 16px;text-align:center;border:1px solid #ffd27a66;border-radius:16px;background:#15131f;color:#f1efe9;font:600 15px/1.5 system-ui,sans-serif">Если совсем тяжело и не хочется жить — <a href="/nbn-zerkalo/ostansya/" style="color:#ffd27a;font-weight:800">останься: здесь телефоны, по которым ответят прямо сейчас →</a></p>
+
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js?v=3" defer></script><script src="/nbn-zerkalo/sf-metka.js?v=3" data-m="ideya tekst vmeste nastroyka" defer></script>
+</body>
+</html>

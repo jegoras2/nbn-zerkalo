@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tabulae Aetatis — карточки возраста для фото малыша</title>
+<meta name="description" content="Печатные карточки для фото ребёнка: от рождения, каждый месяц до года и каждый год. 48 языков, имя и дата, три стиля. Распечатай и положи рядом с малышом.">
+<style>
+:root{--bg:#17110d;--p:#241a14;--ink:#f3ebe2;--soft:#d3c6b8;--line:#3a2d24;--acc:#e0a95a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:26px max(16px,env(safe-area-inset-left)) 60px}
+.w{max-width:980px;margin:0 auto}a{color:var(--acc)}
+h1{font:600 clamp(26px,5vw,42px)/1.1 Georgia,serif;margin:.2em 0}h1 small{display:block;font:italic 500 clamp(15px,2.5vw,20px) Georgia,serif;color:var(--soft);letter-spacing:.06em;margin-top:6px}
+.lead{color:var(--soft);max-width:68ch}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--soft)}
+select,input{font:inherit;color:var(--ink);background:var(--p);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:700 15px system-ui,sans-serif;cursor:pointer;background:var(--acc);color:#2a1a0a}
+.btn.g{background:var(--p);color:var(--ink);border:1px solid var(--line)}
+.stage{display:flex;justify-content:center}
+.sheet{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:5% 6%;container-type:size}
+.pv{width:min(100%,720px);aspect-ratio:var(--ar,1.4142);border-radius:10px;box-shadow:0 10px 40px #0008}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.t-gold{background:radial-gradient(ellipse at 50% 40%,#2a1d12,#0e0a07);color:#f1cf86;border:1.2cqmin solid #c59a45}
+.t-soft{background:#fbf3e8;color:#6d4d3b;border:1.2cqmin solid #e9c9b6}
+.t-bright{background:#fff;color:#1f2d5a;border:1.2cqmin solid #ff7a59}
+.t-bright .big{color:#ff7a59}.t-soft .big{color:#d98a7a}
+.t-eco{background:#fff;color:#111;border:.5cqmin solid #999}
+.top{font:600 7cqmin/1.15 Georgia,serif;max-width:92%;text-wrap:balance}
+.big{font:700 38cqmin/1 Georgia,serif;letter-spacing:-.02em}
+.big.txt{font-size:11cqmin;line-height:1.1;max-width:90%;text-wrap:balance;letter-spacing:0}
+.bot{font:600 5.4cqmin/1.2 Georgia,serif;min-height:6cqmin;opacity:.9}
+.mark{font:italic 3cqmin Georgia,serif;opacity:.55}
+#print{display:none}
+@media print{
+ body{background:#fff;padding:0}.w>*:not(#print){display:none!important}
+ #print{display:block}#print .sheet{width:100vw;height:100vh;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{margin:0}
+}
+</style></head><body><div class="w">
+<h1>Карточки возраста<small>Tabulae Aetatis</small></h1>
+<p class="lead">Для фото малыша: «Я родился», каждый месяц до года и каждый год. Выбери язык, впиши имя, распечатай и положи карточку рядом с ребёнком. Надписи каждый раз разные: возраст, поздравление, тёплое слово.</p>
+<div class="ctl">
+<label>Язык<select id="lang"></select></label>
+<label>Возраст<select id="age"></select></label>
+<label>Имя на карточке (по желанию)<input id="nm" maxlength="30" placeholder="Например, Кая"></label>
+<label>Дата (по желанию)<input id="dt" type="date"></label>
+<label>Мальчик или девочка<select id="gn"><option value="0">Мальчик</option><option value="1">Девочка</option></select></label>
+<label>Стиль<select id="st"><option value="gold">Золото на тёмном</option><option value="soft">Нежный</option><option value="bright">Яркий</option><option value="eco">Экономный: белый фон</option></select></label>
+<label>Лист<select id="or"><option value="land">A4 горизонтально</option><option value="port">A4 вертикально</option></select></label>
+</div>
+<div class="btns"><button class="btn" id="p1">Распечатать эту карточку</button><button class="btn g" id="pall">Распечатать весь набор (31 лист)</button></div>
+<div class="stage"><div class="sheet pv t-gold" id="pv"></div></div>
+<p class="note" id="chk"></p>
+<p class="note">Совет: при печати выбери «Без полей» и включи «Фон и графика». Тексты на многих языках пока ждут проверки носителем: ты можешь сам исправить любую надпись и напечатать.</p>
+<div id="print"></div>
+</div>
+<script>
+(function(){
+var T={
+en:["I was born!","Hello, world!","I am {n} old","Happy birthday!","We love you"],
+lt:["Aš gimiau!","Labas, pasauli!","Man {n}","Su gimtadieniu!","Mes tave mylime"],
+uk:["Я народився!|Я народилася!","Привіт, світе!","Мені {n}","З днем народження!","Ми тебе любимо"],
+ru:["Я родился!|Я родилась!","Привет, мир!","Мне {n}","С днём рождения!","Мы тебя любим"],
+it:["Sono nato!|Sono nata!","Ciao, mondo!","Ho {n}","Buon compleanno!","Ti vogliamo bene"],
+pl:["Urodziłem się!|Urodziłam się!","Witaj, świecie!","Mam {n}","Wszystkiego najlepszego!","Kochamy cię"],
+de:["Ich bin geboren!","Hallo, Welt!","Ich bin {n} alt","Alles Gute zum Geburtstag!","Wir haben dich lieb"],
+fr:["Je suis né !|Je suis née !","Bonjour, le monde !","J’ai {n}","Joyeux anniversaire !","On t’aime"],
+es:["¡He nacido!","¡Hola, mundo!","Tengo {n}","¡Feliz cumpleaños!","Te queremos"],
+pt:["Eu nasci!","Olá, mundo!","Tenho {n}","Parabéns!","Amamos você"],
+nl:["Ik ben geboren!","Hallo wereld!","Ik ben {n} oud","Gefeliciteerd!","We houden van je"],
+sv:["Jag är född!","Hej världen!","Jag är {n} gammal","Grattis på födelsedagen!","Vi älskar dig"],
+no:["Jeg er født!","Hei, verden!","Jeg er {n} gammel","Gratulerer med dagen!","Vi elsker deg"],
+da:["Jeg er født!","Hej verden!","Jeg er {n} gammel","Tillykke med fødselsdagen!","Vi elsker dig"],
+fi:["Olen syntynyt!","Hei maailma!","Olen {n} vanha","Hyvää syntymäpäivää!","Rakastamme sinua"],
+et:["Ma sündisin!","Tere, maailm!","Olen {n} vana","Palju õnne sünnipäevaks!","Me armastame sind"],
+lv:["Es piedzimu!","Sveika, pasaule!","Man ir {n}","Daudz laimes dzimšanas dienā!","Mēs tevi mīlam"],
+be:["Я нарадзіўся!|Я нарадзілася!","Прывітанне, свеце!","Мне {n}","З днём нараджэння!","Мы цябе любім"],
+cs:["Narodil jsem se!|Narodila jsem se!","Ahoj, světe!","Je mi {n}","Všechno nejlepší!","Máme tě rádi"],
+sk:["Narodil som sa!|Narodila som sa!","Ahoj, svet!","Mám {n}","Všetko najlepšie!","Máme ťa radi"],
+hu:["Megszülettem!","Helló, világ!","Ennyi idős vagyok: {n}","Boldog születésnapot!","Szeretünk"],
+ro:["M-am născut!","Salut, lume!","Am {n}","La mulți ani!","Te iubim"],
+bg:["Родих се!","Здравей, свят!","На {n} съм","Честит рожден ден!","Обичаме те"],
+sr:["Рођен сам!|Рођена сам!","Здраво, свете!","Имам {n}","Срећан рођендан!","Волимо те"],
+hr:["Rođen sam!|Rođena sam!","Bok, svijete!","Imam {n}","Sretan rođendan!","Volimo te"],
+sl:["Rodil sem se!|Rodila sem se!","Živjo, svet!","Star sem {n}","Vse najboljše!","Imamo te radi"],
+el:["Γεννήθηκα!","Γεια σου, κόσμε!","Είμαι {n}","Χρόνια πολλά!","Σ’ αγαπάμε"],
+tr:["Doğdum!","Merhaba dünya!","Bugün {n} oldum","İyi ki doğdun!","Seni seviyoruz"],
+ka:["დავიბადე!","გამარჯობა, სამყარო!","ჩემი ასაკი: {n}","გილოცავ დაბადების დღეს!","გვიყვარხარ"],
+hy:["Ես ծնվեցի։","Բարև, աշխարհ։","Իմ տարիքը՝ {n}","Ծնունդդ շնորհավոր։","Սիրում ենք քեզ"],
+az:["Mən doğuldum!","Salam, dünya!","Yaşım: {n}","Ad günün mübarək!","Səni sevirik"],
+kk:["Мен дүниеге келдім!","Сәлем, әлем!","Жасым: {n}","Туған күнің құтты болсын!","Біз сені жақсы көреміз"],
+uz:["Men tug‘ildim!","Salom, dunyo!","Yoshim: {n}","Tug‘ilgan kuning bilan!","Seni yaxshi ko‘ramiz"],
+he:["נולדתי!","שלום, עולם!","גילי: {n}","יום הולדת שמח!","אנחנו אוהבים אותך"],
+ar:["لقد وُلدت!","مرحبًا أيها العالم!","عمري {n}","عيد ميلاد سعيد!","نحبك"],
+fa:["من به دنیا آمدم!","سلام دنیا!","سن من: {n}","تولدت مبارک!","دوستت داریم"],
+hi:["मेरा जन्म हुआ!","नमस्ते, दुनिया!","मेरी उम्र: {n}","जन्मदिन मुबारक!","हम तुमसे प्यार करते हैं"],
+bn:["আমি জন্মেছি!","হ্যালো, পৃথিবী!","আমার বয়স {n}","শুভ জন্মদিন!","আমরা তোমাকে ভালোবাসি"],
+ur:["میں پیدا ہوا!|میں پیدا ہوئی!","ہیلو، دنیا!","میری عمر: {n}","سالگرہ مبارک!","ہم تم سے محبت کرتے ہیں"],
+zh:["我出生啦！","你好，世界！","我{n}啦","生日快乐！","我们爱你"],
+ja:["生まれました！","こんにちは、世界！","{n}になりました","お誕生日おめでとう！","大好きだよ"],
+ko:["태어났어요!","안녕, 세상아!","저는 {n}","생일 축하해요!","사랑해요"],
+vi:["Con chào đời rồi!","Xin chào thế giới!","Con {n}","Chúc mừng sinh nhật!","Cả nhà yêu con"],
+th:["ฉันเกิดแล้ว!","สวัสดีชาวโลก!","ฉันอายุ {n}","สุขสันต์วันเกิด!","เรารักหนู"],
+id:["Aku lahir!","Halo dunia!","Aku berumur {n}","Selamat ulang tahun!","Kami sayang kamu"],
+ms:["Saya sudah lahir!","Hello dunia!","Saya berumur {n}","Selamat hari lahir!","Kami sayang kamu"],
+tl:["Ipinanganak ako!","Kumusta, mundo!","Ako ay {n}","Maligayang kaarawan!","Mahal ka namin"],
+sw:["Nimezaliwa!","Habari, dunia!","Nina {n}","Heri ya siku ya kuzaliwa!","Tunakupenda"]};
+var YR={zh:"{y}岁",ja:"{y}歳",ko:"{y}살",vi:"{y} tuổi"};
+var $=function(i){return document.getElementById(i)};
+var L=$('lang'),A=$('age'),meta={};
+fetch('/nbn-zerkalo/lang/languages.json').then(function(r){return r.json()}).then(function(d){d.forEach(function(x){meta[x.code]=x});init()}).catch(init);
+function init(){
+ Object.keys(T).forEach(function(c){var m=meta[c]||{};var o=document.createElement('option');o.value=c;o.textContent=(m.flag||'')+' '+(m.native||c)+(m.ru&&m.ru!==m.native?' · '+m.ru:'');L.appendChild(o)});
+ var g=document.createElement('optgroup');g.label='Рождение';A.appendChild(g);add(g,'b0','Я родился (родилась)');
+ g=document.createElement('optgroup');g.label='Месяцы';A.appendChild(g);for(var m=1;m<=12;m++)add(g,'m'+m,m+' мес.');
+ g=document.createElement('optgroup');g.label='Годы';A.appendChild(g);for(var y=1;y<=18;y++)add(g,'y'+y,y+' '+(y==1?'год':y<5?'года':'лет'));
+ var u=(navigator.language||'ru').slice(0,2);L.value=T[u]?u:'ru';
+ ['lang','age','nm','dt','gn','st','or'].forEach(function(i){$(i).addEventListener('input',draw)});
+ $('p1').onclick=function(){$('print').innerHTML=card(A.value,true);go()};
+ $('pall').onclick=function(){var h=card('b0',true);for(var m=1;m<=12;m++)h+=card('m'+m,true);for(var y=1;y<=18;y++)h+=card('y'+y,true);$('print').innerHTML=h;go()};
+ draw()}
+function add(g,v,t){var o=document.createElement('option');o.value=v;o.textContent=t;g.appendChild(o)}
+function go(){var s=document.getElementById('pgst')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'pgst'}));s.textContent='@media print{@page{size:A4 '+($('or').value=='port'?'portrait':'landscape')+';margin:0}}';setTimeout(function(){window.print()},150)}
+function num(l,n,u){try{return new Intl.NumberFormat(l,{style:'unit',unit:u,unitDisplay:'long'}).format(n)}catch(e){return n+' '+u}}
+function pick(s,g){var p=s.split('|');return p[g&&p[1]?1:0]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function card(k,forPrint){
+ var l=L.value,t=T[l],g=+$('gn').value,nm=$('nm').value.trim(),dv=$('dt').value,top,big,txt=false,bot='';
+ var fmt=function(n,u){return t[2].replace('{n}',num(l,n,u))};
+ if(k=='b0'){top=pick(t[1],g);big=pick(t[0],g);txt=true}
+ else if(k[0]=='m'){var m=+k.slice(1);top=fmt(m,'month');big=new Intl.NumberFormat(l).format(m);if(m%2==0)bot=t[4]}
+ else{var y=+k.slice(1);var yy=YR[l]?YR[l].replace('{y}',y):num(l,y,'year');var ft=t[2].replace('{n}',yy);big=new Intl.NumberFormat(l).format(y);
+  var v=y%3;if(v==1){top=ft}else if(v==2){top=t[3];bot=ft}else{top=t[4];bot=ft}}
+ var d='';if(dv){try{d=new Intl.DateTimeFormat(l,{dateStyle:'long'}).format(new Date(dv+'T12:00'))}catch(e){d=dv}}
+ var line=[nm,d].filter(Boolean).join(' · ');
+ var rtl=['he','ar','fa','ur'].indexOf(l)>=0;
+ var ar=$('or').value=='port'?'0.7071':'1.4142';
+ return '<div class="sheet t-'+$('st').value+(forPrint?'':'')+'" dir="'+(rtl?'rtl':'ltr')+'" lang="'+l+'" style="'+(forPrint?'':'--ar:'+ar)+'"><div class="top">'+esc(top)+'</div><div class="big'+(txt?' txt':'')+'">'+esc(big)+'</div><div><div class="bot">'+esc(bot||line)+'</div>'+(bot&&line?'<div class="bot" style="font-size:4.4cqmin;margin-top:1cqmin">'+esc(line)+'</div>':'')+'</div></div>'}
+function draw(){var pv=$('pv');var h=card(A.value,false);var w=document.createElement('div');w.innerHTML=h;var n=w.firstChild;pv.className=n.className+' pv';pv.setAttribute('dir',n.getAttribute('dir'));pv.setAttribute('lang',n.getAttribute('lang'));pv.style.setProperty('--ar',$('or').value=='port'?'0.7071':'1.4142');pv.innerHTML=n.innerHTML;
+ var m=meta[L.value]||{};$('chk').textContent=m.checked?'Язык проверил: '+m.checked+'.':'Надписи на этом языке подготовил Шурик, носитель языка ещё не проверял. Если увидишь ошибку, напиши нам.'}
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+</body></html>

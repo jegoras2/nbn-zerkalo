@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Древние цивилизации — Studio Factura</title>
+<meta name="description" content="Пирамиды по всему миру, гигантская полигональная кладка инков и микенцев, остатки древних городов — от Гёбекли-Тепе до Помпей. Как строили, что нашли археологи и какие загадки ещё не разгаданы.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0a0c10;--panel:#14171e;--ink:#eef1f5;--muted:#a8b0bd;--line:#262b36;--gold:#f6cf63;--steel:#8fb8ff;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#1d2a3d,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding-top:16px;display:grid;gap:10px;justify-items:center}
+h1{margin:0;font:800 clamp(2rem,6vw,3.6rem)/1.05 var(--f-d);background:linear-gradient(90deg,#f6cf63,#ff9a6b,#8fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+header p{margin:0;max-width:64ch;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs button{border:2px solid #f6cf6366;background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;font:800 16px var(--f-b);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1406;border-color:var(--gold)}
+.tabs small{opacity:.7;font-weight:700}
+input[type=search]{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0c0e13;color:var(--ink);padding:0 14px;font:600 16px var(--f-b)}
+.grp{margin:8px 0 0;font:800 1.3rem/1.2 var(--f-d);color:var(--steel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.c{border:1px solid var(--line);border-radius:18px;background:var(--panel);display:grid;align-content:start;overflow:hidden;min-width:0}
+.ph{aspect-ratio:16/10;background:radial-gradient(70% 70% at 50% 45%,#22293a,#0d1016);display:grid;place-items:center;color:var(--muted);font:700 14px var(--f-b);text-align:center;padding:10px}
+.ph span{font-size:42px;display:block}
+.c .in{padding:12px 14px;display:grid;gap:6px}
+.c b{font:800 1.12rem/1.25 var(--f-d)}
+.c p{margin:0;font-size:15px;line-height:1.5}
+.c .sp{color:#dfe5ee}
+.c details summary{cursor:pointer;color:var(--gold);font-weight:800;font-size:15px}
+.c details p{margin-top:6px;color:#d4dbe6}
+.soon{border:1px dashed #f6cf6388;border-radius:20px;padding:20px;display:grid;gap:8px;background:#f6cf630a;text-align:center}
+.soon h2{margin:0;font:800 1.5rem var(--f-d)}
+.mine{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:8px}
+.mine h2{margin:0;font:800 1.4rem var(--f-d)}
+.mine code{user-select:all;background:#0c0e13;border:1px dashed var(--gold);border-radius:8px;padding:2px 8px;color:var(--gold);font:800 16px var(--f-b)}
+footer{color:var(--muted);text-align:center;font-size:.95rem}
+.c details.pm code{display:block;margin-top:6px;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;background:#0c0e13;border:1px solid var(--line);border-radius:8px;padding:8px;color:#dfe5ee}
+.c details.pm .tr{font-size:13px;color:var(--muted)}
+.cp{margin-top:6px;border:0;border-radius:999px;background:var(--gold);color:#1a1406;font:800 14px var(--f-b);padding:7px 14px;cursor:pointer}
+[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/puzzles/">🧩 Пазлы</a></nav>
+<header>
+<h1>Вселенная древних цивилизаций</h1>
+<p>Пирамиды по всему миру, гигантская полигональная кладка инков и микенцев, остатки древних городов — от Гёбекли-Тепе до Помпей. Как строили, что нашли археологи и какие загадки ещё не разгаданы.</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<input type="search" id="q" placeholder="Найти: Хеопс, Саксайуаман, Помпеи…" aria-label="Поиск">
+<div id="tlb" hidden></div>
+<div id="out"></div>
+<section class="mine">
+<h2>✍️ Предложи своё</h2>
+<p>🔺 Был в древнем городе или у пирамид? Пришли фото и расскажи — добавим!</p>
+<p>Пиши: <code>partners@studiofactura.com</code></p>
+</section>
+<footer>© 2026 Studio Factura · Вселенная древних цивилизаций</footer>
+</div>
+<script>window.SF_CARDS={url:"/nbn-zerkalo/data/drevnie.json?v=1",tabs:[["p","🔺","Пирамиды мира"],["k","🧱","Полигональная кладка"],["o","🏛","Древние цивилизации"]],notes:{k:["🤔 Мысли Егора: четыре мысли о древней кладке","<b>1. Зачем так сложно?</b> Если древние строители умели подгонять многотонные глыбы так, что в шов не войдёт лезвие, они могли сделать всё проще: блоки одного размера, плоские, с замками и зацепами. Но они этого не делали. Похоже, они использовали камень по максимуму, таким, какой он есть: брали глыбу, чуть-чуть обтёсывали, подгоняли под соседние камни, насколько могли, и укладывали. Если бы такая работа была для них трудозатратной, они бы так не строили. Выходит, для них это не было проблемой.<br><br><b>2. Почему именно камень?</b> Сегодня у нас куча строительных материалов, а так, как они, мы камень использовать не можем. Если трудозатраты были такими серьёзными, почему не взять материалы, которые можно произвести на месте?<br><br><b>3. Зачем строить на века?</b> Современные здания считают на 50–150 лет, а они строили на тысячелетия. Даже хижину или лачугу сейчас никто не строит на века. Так зачем им это было нужно?<br><br><b>4. Трилитоны Баальбека.</b> Три блока по 800 тонн лежат на высоте нескольких метров. Их надо было вырубить, дотащить и поднять. Автор, который сам работает с камнем, считает, что сил и ресурсов на это нужно столько, что сложно представить. И какой смысл, если камень можно было разрезать и сложить из мелких частей проще? Его вывод: для строителей вырезать, доставить и поставить блок было не проблемой, и поэтому они это сделали. Если бы это было трудно, никто бы так не строил. Про Южный камень весом около 1200 тонн автор считает так: чтобы сдвинуть его, по расчётам понадобилось бы около 40 тысяч человек, канаты не выдержали бы, а брёвна под катками раздавило бы. Современные тросы для такого груза должны были бы быть очень толстыми, поэтому он думает, что это в принципе невозможно. Что отвечают на это: Южный камень строители никуда не двигали, он до сих пор лежит в карьере, и возможно, римляне сами решили, что он слишком тяжёл. Двигали блоки трилитона, около 800 тонн, и то на короткое расстояние (карьер выше храма примерно в полукилометре). По оценке инженеров, чтобы тащить груз по каткам с хорошей опорой, нужно усилие около 5 процентов от веса, то есть для 1200 тонн это примерно 60 тонн силы, а это несколько тысяч человек с канатами и лебёдками, а не 40 тысяч. Канаты делали из многих жил, много параллельных канатов с блоками. Нагрузка на брёвна распределяется по большой площади. Всё равно вопрос «зачем» остаётся открытым. Учёные отвечают так: Баальбек строили римляне в I–III веках, и они умели поднимать огромные грузы кабестанами, рычагами и насыпями, а следы работы остались в карьере. Например, в 1586 году обелиск весом около 330 тонн поднимали в Риме 900 человек и 140 лошадей, а в 1770 году в Петербурге передвинули гранитную глыбу весом около 1250 тонн. Современные краны поднимают и тысячи тонн, но как именно римляне подняли блоки по 800 тонн, до сих пор обсуждают.<br><br>Это размышления автора, вопросы, а не готовые ответы. Как строили на самом деле, учёные обсуждают до сих пор."],p:["🧭 Мысль Егора: пирамиды и стороны света","Грани Великой пирамиды повёрнуты на север, юг, восток и запад с очень малой ошибкой, примерно в одну двадцатую долю градуса. Основание размером с несколько футбольных полей почти ровное. Автор считает, что верёвками и приборами на земле такую точность на таких объёмах получить невозможно, и для этого нужен был взгляд сверху, как у нашего GPS. Значит, пирамиды строили не просто так, а с какой-то целью. Что говорят учёные: ошибка в три угловые минуты достижима и без спутников. Египтяне умели ориентироваться по звёздам (по двум звёздам на севере) и по тени вертикального шеста в день равноденствия, а мерные верёвки у них были, и землемеры были важной профессией. Как именно они это сделали, спорят до сих пор, но следов «взгляда из космоса» нет. Пирамиды считают усыпальницами, а у автора на это своя точка зрения.<br><br><b>Где жили фараоны?</b> Если пирамиды были гробницами, то во дворцах жили при жизни, но дворцы почти не сохранились: их строили из необожжённого глиняного кирпича, а камень берегли для храмов и «домов вечности». Многие дворцы разбирали на материалы или они разрушались при смене династий. Известны Малката около Фив (дворец Аменхотепа III с большим искусственным озером), Пер-Рамсес в дельте Нила (город Рамсеса II) и остатки дворца Эхнатона в Амарне. Дворец Хеопса пока не найден, но рядом с Гизой раскопали посёлок строителей с пекарнями и кладбищем, а в 2013 году нашли в Вади-эль-Джарф папирусы с дневником надсмотрщика, который возил известняк для Великой пирамиды. Это не рабы, а организованные рабочие бригады. Автор считает, что вопрос «зачем строить на века» относится и к этому: дворцы были временными, а пирамиды вечными, и это говорит о том, что для строителей пирамиды были чем-то особенным."]}};</script>
+<script src="/nbn-zerkalo/sf-timeline.js?v=3"></script>
+<script type="importmap">{"imports":{"three":"/nbn-zerkalo/lib/three/three.module.min.js"}}</script>
+<script src="/nbn-zerkalo/sf-cards.js?v=15"></script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

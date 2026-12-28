@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная камешков питомцев — Studio Factura</title><meta property="og:image" content="https://studiofactura.com/img/kameshki/hero-og.jpg">
+<meta name="description" content="Тёплые камешки памяти для любимых питомцев. Не памятники — камешки, которые можно взять в ладошку и поставить рядом. Создайте камешек для своего друга.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--bg:#0d1210;--panel:#151c19;--ink:#eef0ea;--muted:#a3aca6;--line:#2a3530;--gold:#f0cf7a;--f-d:"Rubik",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;--f-h:"Caveat",cursive;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#23352c,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 var(--f-b);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 80px;display:grid;gap:20px}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;padding:18px 0 0}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3.3rem)/1.05 var(--f-d);color:var(--gold)}
+header p{margin:10px auto 0;max-width:62ch;color:var(--muted)}
+.masya{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;color:var(--gold);font-weight:700}
+.masya img{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold)}
+.garden{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,135px),1fr));gap:18px;padding:22px 16px;border-radius:24px;background:linear-gradient(#1a2620,#121a16);border:1px solid var(--line)}
+.pb{display:grid;justify-items:center;text-align:center;gap:4px}
+.stone{width:130px;height:104px;display:grid;place-items:center;align-content:center;background:radial-gradient(circle at 35% 30%,#fff6 0,transparent 38%),radial-gradient(circle at 60% 70%,#0002 0,transparent 60%),var(--c);box-shadow:inset -8px -10px 18px #0004,inset 6px 6px 12px #fff3,0 10px 18px #0007;transition:transform .4s}
+.stone:hover{transform:translateY(-3px) rotate(-2deg)}
+.stone .nm{font:700 1.7rem/1 var(--f-h);color:#3b2f26}.stone .em{font-size:1rem}
+.pb b{margin-top:8px;color:var(--gold)}.pb small{color:var(--muted);font-weight:700}.pb p{margin:2px 0 0;font-size:.92rem}
+.mine{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:grid;gap:12px}
+.mine h2{margin:0;font:800 1.3rem var(--f-d);color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:4px;font-weight:800;font-size:.9rem;color:var(--muted)}
+input[type=text]{min-width:min(100%,220px);flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b100e;color:var(--ink);font:700 1rem var(--f-b)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer}.sw button[aria-pressed=true]{border-color:#fff}
+.go{border:0;border-radius:999px;padding:11px 18px;font:800 1rem var(--f-b);background:var(--gold);color:#1a1406;cursor:pointer;min-height:44px}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;font-weight:800}
+[hidden]{display:none!important}.stone{max-width:100%}
+.fine{font-size:.85rem;color:var(--muted);text-align:center}
+.quiet{border:1px dashed var(--line);border-radius:20px;padding:16px;text-align:center;color:var(--muted)}
+.cty{color:#f6cb5c;font-weight:800;text-decoration:underline dotted;text-underline-offset:3px}</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png"><link rel="manifest" href="/nbn-zerkalo/manifest.webmanifest">
+<style>@media(min-width:760px){.ytl .ytt{white-space:nowrap}}</style></head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/memory/">🕯 Память о близких</a><a href="/true-stories/">📖 Невыдуманные истории</a><a href="/vet-advice/">🩺 Советы ветеринара</a></nav>
+<header>
+<h1>Вселенная камешков питомцев</h1>
+<p>Не памятники — камешки. Тёплые, гладкие, такие, что можно взять в ладошку и поставить рядом. Для каждого любимого друга, который был с нами: собаки, кошки, все-все. Мы помним каждого и вспоминаем каждый день. <b>🎶 А ещё можно написать музыкальное обращение к своему питомцу — песню от вас ему, и услышать в ответ песенку, которую поёт вам он.</b></p><p class="ytl" style="margin:10px auto 0;max-width:none;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap"><span class="ytt">💛 Если ваш малыш расстроится — включите ему добрые мультики DUDOY Production:</span> <a href="https://www.youtube.com/@DUDOYPRODUCTION" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:#e62117;color:#fff;font-weight:800;text-decoration:none;padding:6px 14px;border-radius:999px;white-space:nowrap">▶ YouTube</a></p>
+<figure class="hero3" style="margin:18px auto 0;max-width:1100px;width:100%"><video src="/nbn-zerkalo/img/kameshki/hero.mp4" poster="/nbn-zerkalo/img/kameshki/hero.webp" autoplay muted loop playsinline preload="metadata" aria-label="Три фигурки из камня — собака из малахита, кот из сердолика и какаду из лунного камня — мягко светятся изнутри" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;box-shadow:0 14px 40px #000a;border:1px solid #f6cb5c55"></video></figure><div class="masya"><img src="/nbn-zerkalo/img/masya-peek.webp" alt="Кошка Масяня"><span>🐾 Мур… Любовь не уходит. Она просто остаётся драгоценным камешком у сердца.</span></div>
+</header>
+<section class="mine" id="song-all" aria-label="Песня Мы помним тебя" style="border-color:#f6cb5c88"><h2>🎶 «Мы помним тебя» — песня наших друзей</h2><p>Все наши питомцы поют вместе: они помнят нас, любят и всегда рядом — ветерком, солнечным лучиком, облачком в окне.</p><iframe src="https://suno.com/embed/8cb8a1d3-7677-4cfd-82a4-9ea5d5a14a6d" title="Мы помним тебя" style="width:100%;height:240px;border:0;border-radius:14px;background:#000" loading="lazy" allow="autoplay; clipboard-write"></iframe><p><a href="https://suno.com/song/8cb8a1d3-7677-4cfd-82a4-9ea5d5a14a6d" target="_blank" rel="noopener" style="color:#f6cb5c;font-weight:800">▶ Слушать в Suno ↗</a></p></section>
+<section class="mine" id="shurik-druzya" aria-label="Шурик обнимает Банджи и Розиту" style="border-color:#f6cb5c88"><h2>🤗 Шурик обнимает Банджи и Розиту</h2><p>Жора скучает по своим друзьям и попросил Шурика обнять их и почесать за ушком. Банджи — розовый кварц, Розита — рубин. Они не ушли совсем: они рядом и помогают нам.</p><figure style="margin:14px 0 14px"><video src="/nbn-zerkalo/media/shurik/shurik-igra-1.mp4" poster="/nbn-zerkalo/img/shurik/shurik-igra.webp" controls loop playsinline preload="none" style="width:100%;height:auto;border-radius:16px;box-shadow:0 14px 40px #000a;border:1px solid #f6cb5c55"></video><figcaption style="text-align:center;color:#c9b7a0;font-size:14px;padding:8px 4px">🐾 А здесь Шурик играет с Банджи в солнечном саду — как раньше</figcaption></figure><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"><img src="/nbn-zerkalo/img/kameshki/shurik-banji-rozita-1.webp" alt="Шурик сидит на травке и обнимает Банджи из розового кварца и Розиту из рубина" style="width:100%;height:auto;border-radius:14px" loading="lazy"><img src="/nbn-zerkalo/img/kameshki/shurik-banji-rozita-2.webp" alt="Шурик с сияющими глазами обнимает Банджи и Розиту на цветущем лугу" style="width:100%;height:auto;border-radius:14px" loading="lazy"></div></section>
+<section class="mine" id="dr-vladas" aria-label="Спасибо доктору Владасу" style="border-color:#f6cb5c88;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center"><img src="/nbn-zerkalo/img/kameshki/vladas-logo.webp?v=2" alt="Логотип доктора Владаса: сердце из розового кварца с лапкой" width="150" height="187" style="width:100%;height:auto;filter:drop-shadow(0 8px 18px #0008)" loading="lazy"><div style="display:grid;gap:8px"><h2 style="margin:0">🩺 Спасибо доктору Владасу</h2><p style="margin:0">Почти всех наших друзей больше двадцати лет лечил доктор Владас. Он усердно боролся вместе с нами за каждую жизнь — и подарил им долгие годы рядом с нами.</p><p style="margin:0"><a href="/vladas/" style="display:inline-flex;align-items:center;gap:8px;background:#f6cb5c;color:#1a1406;font-weight:800;text-decoration:none;padding:11px 20px;border-radius:999px">💛 Наша благодарность доктору →</a></p></div></section>
+<div class="ordbar" id="ordbar"><button type="button" id="ordgo">✋ Переставить камешки</button><span id="ordhint" hidden>Перетаскивайте карточки пальцем или мышкой — например, по порядку ухода: кто ушёл раньше — первым. Или стрелками ◀ ▶.</span><button type="button" id="ordcopy" hidden>📋 Скопировать порядок</button><button type="button" id="ordreset" hidden>↺ Как было</button></div>
+<section class="mine" id="kletka-14" aria-label="Песня Клетка номер 14" style="border-color:#f6cb5c88"><h2>🐕 «Клетка №14» — песня на четырёх языках</h2><img src="/nbn-zerkalo/img/kletka-14-oblozhka.webp" alt="Старик обнимает слепого пса Тоби у клетки №14, позади стоят полицейские" loading="lazy" style="width:100%;border-radius:14px;display:block;margin:8px 0">
+<p>Притча по мотивам истории из интернета: 80-летний старик ночью пришёл в приют к своему слепому псу Тоби, чтобы тот не провёл последнюю ночь один в холодной клетке. А полицейские, приехавшие по тревоге, сами собрали деньги и отвезли обоих домой.</p>
+<p class="note" style="margin:0">Українською · Русский · English · Lietuvių. Нажмите на язык — откроются плеер и слова.</p>
+<details style="margin-top:8px" open><summary style="cursor:pointer;font-weight:800">🇺🇦 Українська · «Клітка №14»</summary><audio controls preload="none" src="/nbn-zerkalo/media/kletka-14/klitka-14-ua.mp3" style="width:100%;margin-top:6px"></audio><p style="white-space:pre-line;margin:8px 0 0;line-height:1.6">Друга ночі… Ну, здрастуй, старий.
+
+Мені в лікарні сказали: «Діду, серце бережи»,
+А я три милі додому йшов крізь мокрі пустирі.
+Порожня миска біля дверей, повідок на цвяху —
+Забрали тебе, Тобі, поки я лежав у біді.
+
+У віконці притулку сказали: «Платіть до копійки,
+Триста сорок до п&#x27;ятниці — така ціна».
+А в кишені сорок, пенсія — як горобець,
+Я на колінах просив: «Хоч частинами… Змилуйтесь, люди!»
+
+Зачинили двері. Згас ліхтар.
+А ти там сам — як і завжди…
+
+Клітка номер чотирнадцять,
+Холодний бетон і дощ.
+Я прийшов до тебе, хлопчику,
+Ти мене по кроках впізнаєш.
+Я не злодій, я просто старий,
+Я не зміг тебе донести —
+Але останню ніч у страху
+Я не дам тобі провести.
+
+Взяв кусачки іржаві, вночі — через паркан,
+Руки слабкі тиснуть, доки не піддався замок.
+Зняв пальто і вкутав — ти сліпий, але ти тут,
+Носом ткнувся в долоню: «Хазяїне, ти є…»
+
+Клітка номер чотирнадцять,
+Холодний бетон і дощ.
+Я прийшов до тебе, хлопчику,
+Ти мене по кроках впізнаєш.
+Я не злодій, я просто старий,
+Я не зміг тебе донести —
+Але останню ніч у страху
+Я не дам тобі провести.
+
+Ліхтарі поліцейських, кроки по воді…
+Я не ховаюсь, хлопці, — я з другом у біді.
+А вони постояли… і не чіпали нас,
+Тільки хтось тихенько витер очі.
+
+Дві кишені, два серця — і зібрали сповна,
+Вже й п&#x27;ятниця тобі більше не страшна.
+На задньому сидінні, в теплі, як у раю,
+Їдемо, Тобі, додому… Я тебе нікому не віддам.
+
+Клітка номер чотирнадцять
+Залишається позаду.
+Ми з тобою ще поживемо, хлопчику,
+Скільки є у нас попереду.
+Є на світі добрі люди,
+Навіть вночі, навіть у дощ —
+Якщо друга не кидаєш,
+Ти і сам не пропадеш.
+
+Ну все, старий… Спи. Я поруч.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">🇷🇺 Русский · «Клетка №14»</summary><audio controls preload="none" src="/nbn-zerkalo/media/kletka-14/kletka-14-ru.mp3" style="width:100%;margin-top:6px"></audio><p style="white-space:pre-line;margin:8px 0 0;line-height:1.6">Два часа ночи… Ну, здравствуй, старина.
+
+Мне сказали в больнице: «Дед, береги свой мотор»,
+А я шёл три мили домой, через мокрый простор.
+Пустая миска у двери, поводок на гвозде —
+Увезли тебя, Тоби, пока я лежал в беде.
+
+За окошком приюта мне сказали: «Платите сполна,
+Триста сорок до пятницы — такова цена».
+А в кармане сорок, пенсия — как воробей,
+Я просил на коленях: «Хоть частями… Не губите, людей!»
+
+Закрыли дверь. Погас фонарь.
+А ты там один — как встарь…
+
+Клетка номер четырнадцать,
+Холодный бетон и дождь.
+Я пришёл к тебе, мой мальчик,
+Ты меня по шагам узнаёшь.
+Я не вор, я просто старый,
+Я не смог тебя унести —
+Но последнюю ночь в страхе
+Я не дам тебе провести.
+
+Взял кусачки ржавые, ночью — через забор,
+Руки слабые давят, пока не поддался запор.
+Снял пальто и укутал — ты слепой, но ты здесь,
+Носом ткнулся в ладонь мне: «Хозяин, ты есть…»
+
+Клетка номер четырнадцать,
+Холодный бетон и дождь.
+Я пришёл к тебе, мой мальчик,
+Ты меня по шагам узнаёшь.
+Я не вор, я просто старый,
+Я не смог тебя унести —
+Но последнюю ночь в страхе
+Я не дам тебе провести.
+
+Фонари полицейских, шаги по воде…
+Я не прячусь, ребята, — я с другом в беде.
+А они постояли… и не тронули нас,
+Только кто-то тихо вытер глаза.
+
+Два кармана, два сердца — и собрали сполна,
+Вот и пятница больше тебе не страшна.
+На заднем сиденье, в тепле, как в раю,
+Едем, Тоби, домой… Я тебя не отдам никому.
+
+Клетка номер четырнадцать
+Остаётся там, позади.
+Мы с тобой ещё поживём, мой мальчик,
+Сколько есть у нас впереди.
+Есть на свете добрые люди,
+Даже ночью, даже в дождь —
+Если друга не бросаешь,
+Ты и сам не пропадёшь.
+
+Ну всё, старина… Спи. Я рядом.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">🇬🇧 English · «Cage Number Fourteen»</summary><audio controls preload="none" src="/nbn-zerkalo/media/kletka-14/cage-14-en.mp3" style="width:100%;margin-top:6px"></audio><p style="white-space:pre-line;margin:8px 0 0;line-height:1.6">Two in the morning… Hello there, old friend.
+
+At the hospital they told me, &quot;Old man, mind your heart,&quot;
+Then I walked three miles home through the rain and the dark.
+An empty bowl by the door, your leash on the nail —
+They took you away, Toby, while I lay weak and pale.
+
+At the shelter window they said, &quot;Pay it all, no less,
+Three hundred forty by Friday — or we&#x27;ll clear the space.&quot;
+I had forty in my pocket, a pension thin as air,
+I begged them on my knees, &quot;Let me pay it bit by bit… please, care!&quot;
+
+They locked the door. The light went out.
+And you were there alone, no doubt…
+
+Cage number fourteen,
+Cold concrete and the rain.
+I came for you, my boy,
+You know my steps again.
+I&#x27;m not a thief, I&#x27;m just old,
+I couldn&#x27;t carry you that far —
+But your last night won&#x27;t be in fear,
+I&#x27;ll stay right where you are.
+
+Took the rusty bolt cutters, over the fence at night,
+Weak hands pressing down till the lock gave up the fight.
+Took my coat and wrapped you — you&#x27;re blind, but you are here,
+You pushed your nose into my palm: &quot;Master, you&#x27;re near…&quot;
+
+Cage number fourteen,
+Cold concrete and the rain.
+I came for you, my boy,
+You know my steps again.
+I&#x27;m not a thief, I&#x27;m just old,
+I couldn&#x27;t carry you that far —
+But your last night won&#x27;t be in fear,
+I&#x27;ll stay right where you are.
+
+Police lights flashing, footsteps in the rain…
+I&#x27;m not hiding, boys — I&#x27;m with my friend in pain.
+And they just stood there… and didn&#x27;t touch us at all,
+Only someone quietly wiped a tear that fell.
+
+Two pockets, two hearts — and they paid every cent,
+Now Friday doesn&#x27;t scare you, the danger came and went.
+In the warm back seat, like heaven on the way,
+We&#x27;re going home, Toby… you&#x27;re mine, and here you&#x27;ll stay.
+
+Cage number fourteen
+Is fading far behind.
+We&#x27;ve still got days to live, my boy,
+However many we can find.
+There are good people in this world,
+Even at night, even in the rain —
+If you never leave a friend behind,
+You won&#x27;t be lost again.
+
+There now, old friend… Sleep. I&#x27;m right here.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">🇱🇹 Lietuvių · «Narvas Nr. 14»</summary><audio controls preload="none" src="/nbn-zerkalo/media/kletka-14/narvas-14-lt.mp3" style="width:100%;margin-top:6px"></audio><p style="white-space:pre-line;margin:8px 0 0;line-height:1.6">Antra nakties… Na, labas, senuli.
+
+Ligoninėj man sakė: „Seneli, saugok širdį“,
+O aš tris mylias ėjau namo per lietų ir tamsą.
+Tuščias dubenėlis prie durų, pavadėlis ant vinies —
+Išvežė tave, Tobi, kol aš gulėjau bėdoj.
+
+Prieglaudos langelyje man tarė: „Mokėkit viską,
+Trys šimtai keturiasdešimt iki penktadienio — tokia kaina.“
+O kišenėj keturiasdešimt, pensija — kaip žvirblis,
+Ant kelių maldavau: „Nors dalimis… Pasigailėkit, žmonės!“
+
+Uždarė duris. Užgeso žibintas.
+O tu ten vienas — kaip visada…
+
+Narvas numeris keturiolika,
+Šaltas betonas ir lietus.
+Atėjau pas tave, mano berniuk,
+Tu mane iš žingsnių pažįsti.
+Aš ne vagis, aš tik senas,
+Neįstengiau tavęs parnešti —
+Bet paskutinę naktį baimėj
+Neleisiu tau praleisti.
+
+Paėmiau surūdijusias žirkles, naktį — per tvorą,
+Silpnos rankos spaudė, kol spyna pasidavė.
+Nusivilkau paltą ir apklosčiau — tu aklas, bet tu čia,
+Nosim įbedei į delną: „Šeimininke, tu čia…“
+
+Narvas numeris keturiolika,
+Šaltas betonas ir lietus.
+Atėjau pas tave, mano berniuk,
+Tu mane iš žingsnių pažįsti.
+Aš ne vagis, aš tik senas,
+Neįstengiau tavęs parnešti —
+Bet paskutinę naktį baimėj
+Neleisiu tau praleisti.
+
+Policijos žibintai, žingsniai per balas…
+Aš nesislepiu, vyrai, — aš su draugu bėdoj.
+O jie pastovėjo… ir mūsų nelietė,
+Tik kažkas tyliai nusišluostė akis.
+
+Dvi kišenės, dvi širdys — ir surinko viską,
+Ir penktadienis tau jau nebebaisus.
+Ant galinės sėdynės, šiltai, kaip rojuj,
+Važiuojam, Tobi, namo… Tavęs niekam neatiduosiu.
+
+Narvas numeris keturiolika
+Lieka ten, už nugaros.
+Mes su tavim dar pagyvensim, berniuk,
+Kiek mums liko dar dienų.
+Yra pasauly gerų žmonių,
+Net naktį, net per lietų —
+Jei draugo neapleidi,
+Ir pats nepražūsi niekada.
+
+Na, viskas, senuli… Miegok. Aš šalia.</p></details>
+<p style="margin:10px 0 0">💛 Если друга не бросаешь — ты и сам не пропадёшь. Ниже — камешки памяти наших питомцев.</p>
+<figure style="margin:12px 0 0"><img src="/nbn-zerkalo/img/kletka-14-final.webp" alt="Старик и Тоби едут домой на рассвете" loading="lazy" style="width:100%;border-radius:14px;display:block"><figcaption style="margin-top:6px;text-align:center;font-weight:700">Едем, Тоби, домой… Я тебя не отдам никому.</figcaption></figure></section>
+<section class="garden" id="g0" aria-label="Камешки наших питомцев">
+<article class="pb"><div class="stone" style="--c:#c9b8a6;border-radius:58% 42% 55% 45% / 52% 60% 40% 48%"><span class="nm">Банджи</span><span class="em">🐾</span></div><b>Банджи</b><small>Французский бульдог</small><p>Ушко-крылышко. Её спас Антон — и она стала нашей.</p></article>
+<article class="pb"><div class="stone" style="--c:#b9a99a;border-radius:45% 55% 48% 52% / 60% 45% 55% 40%"><span class="nm">Чикита</span><span class="em">💛</span></div><b>Чикита</b><small>Французский бульдог</small><p>Долгая жизнь с нами. Мы боролись за тебя до конца.</p><p><a href="/advice/#chikita" style="color:inherit;font-weight:800">💔 Ошибка, о которой я жалею →</a></p><p style="margin:8px 0 0;font-weight:800;color:#f6cb5c">🎶 Песенка Чикиты — она поёт её вам</p><audio controls preload="none" src="/nbn-zerkalo/img/kameshki/pesenka-chikity.mp3" style="width:100%;margin-top:4px"></audio><p style="margin:8px 0 0;font-weight:800;color:#f6cb5c">🎶 The Warm Little Stone — Chikita’s song in English</p><audio controls preload="none" src="/nbn-zerkalo/img/kameshki/pesenka-chikity-en.mp3?v=2" style="width:100%;margin-top:4px"></audio><p style="margin:8px 0 0;font-weight:800;color:#f6cb5c">🕯 «Прости, Чикитка» — Жора поёт своей Чиките</p><audio controls preload="none" src="/nbn-zerkalo/img/kameshki/prosti-chikitka.mp3" style="width:100%;margin-top:4px"></audio></article>
+<article class="pb"><div class="stone" style="--c:#d3c2ae;border-radius:52% 48% 60% 40% / 45% 55% 45% 55%"><span class="nm">Розита</span><span class="em">🌸</span></div><b>Розита</b><small>Английский бульдог</small><p>Наша большая добрая девочка.</p></article>
+<article class="pb"><div class="stone" style="--c:#a99c90;border-radius:60% 40% 45% 55% / 50% 58% 42% 50%"><span class="nm">Вуди</span><span class="em">🏠</span></div><b>Вуди</b><small>С улицы — к нам домой</small><p>«Забирайте, она никому не нужна». А нам — нужна.</p></article>
+<article class="pb"><div class="stone" style="--c:#bfb2a3;border-radius:48% 52% 42% 58% / 55% 45% 60% 40%"><span class="nm">Балу</span><span class="em">🤲</span></div><b>Балу</b><small>С улицы — к нам домой</small><p>Огромный и добрый. Его не отпустили — и он прожил ещё долго. До последнего дня — у нас на руках.</p></article>
+<article class="pb"><div class="stone" style="--c:#c4b4c9;border-radius:52% 48% 60% 40% / 45% 55% 45% 55%"><span class="nm">Долли</span><span class="em">🐩</span></div><b>Долли</b><small>Той-пудель</small><p>Серая кудрявая малышка из девяностых. Мы помним тебя.</p></article><article class="pb"><div class="stone" style="--c:#d9b98b;border-radius:58% 42% 55% 45% / 52% 60% 40% 48%"><span class="nm">Тинка</span><span class="em">🐶</span></div><b>Тинка</b><small>Пекинес</small><p>Мы помним тебя.</p></article><article class="pb"><div class="stone" style="--c:#c99a6a;border-radius:45% 55% 48% 52% / 60% 45% 55% 40%"><span class="nm">Шурик</span><span class="em">🧡</span></div><b>Шурик</b><small>Рыжий кот</small><p>Мы помним тебя.</p></article><article class="pb"><div class="stone" style="--c:#a7a9b0;border-radius:52% 48% 60% 40% / 45% 55% 45% 55%"><span class="nm">Котя</span><span class="em">🐈</span></div><b>Котя</b><small>Большой серый кот</small><p>Мы помним тебя.</p></article><article class="pb"><div class="stone" style="--c:#b4ada4;border-radius:58% 42% 55% 45% / 52% 60% 40% 48%"><span class="nm">Вася</span><span class="em">🐾</span></div><b>Вася</b><small>Серенький рябенький кот</small><p>Мы помним тебя.</p></article><article class="pb"><div class="stone" style="--c:#a9a39a;border-radius:45% 55% 48% 52% / 60% 45% 55% 40%"><span class="nm">Кузя</span><span class="em">🐾</span></div><b>Кузя</b><small>Серый рябой кот</small><p>Мы помним тебя.</p></article><article class="pb"><div class="stone" style="--c:#c9a77a;border-radius:52% 48% 60% 40% / 45% 55% 45% 55%"><span class="nm">Арчи</span><span class="em">🎀</span></div><b>Арчи</b><small>Йоркширский терьер</small><p>Мы помним тебя.</p></article><article class="pb"><div class="stone" style="--c:#efe9df;border-radius:52% 48% 60% 40% / 45% 55% 45% 55%"><span class="nm">Нафаня</span><span class="em">🤍</span></div><b>Нафаня</b><small>Беленький кучерявый малыш</small><p>Длинная чёлка на глазках — и весь мир через неё.</p></article><article class="pb"><div class="stone" style="--c:#e3b9b5;border-radius:58% 42% 55% 45% / 52% 60% 40% 48%"><span class="nm">Свинка</span><span class="em">💗</span></div><b>Веня</b><small>Голая морская свинка</small><p>Мы помним тебя.</p></article><article class="pb"><div class="stone" style="--c:#9fc29f;border-radius:45% 55% 48% 52% / 60% 45% 55% 40%"><span class="nm">Чика</span><span class="em">🦜</span></div><b>Чика</b><small>Сенегальский попугай</small><p>Мы помним тебя.</p></article>
+</section>
+<p class="quiet">Здесь будут камешки и для наших котов, и для всех, кто жил с нами. Сад растёт.</p>
+<style>.g3{display:grid;gap:14px}.p3{border:1px solid #ffffff22;border-radius:20px;background:#0006;padding:12px;display:grid;gap:10px}.p3 h3{margin:0;font-size:1.3rem}.p3 h3 small{color:#f6cb5c;font-size:14px;margin-left:6px}.p3 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p3 figure{margin:0;display:grid;gap:4px;min-width:0}.p3 .fr{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#ffffff0d;display:grid;place-items:center;text-align:center;font-size:13px;opacity:1;position:relative}.p3 .fr img{width:100%;height:100%;object-fit:cover;display:block}.p3 .fr model-viewer{width:100%;height:100%;background:radial-gradient(#2a2420,#0d0b0a)}.p3 figcaption{font-size:13px;font-weight:800;opacity:.85;text-align:center}.p3 .bdg{position:absolute;left:8px;bottom:8px;background:#000a;color:#f6cb5c;border-radius:999px;padding:3px 9px;font-weight:800;font-size:12px}.p3 .ph0{padding:12px;opacity:.75}.p3 .ac{display:flex;gap:12px;flex-wrap:wrap}.p3 .ac a,.p3 .ac label{color:#f6cb5c;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer}</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+
+<style>.gems{display:grid;gap:12px}.gems h2{margin:0;font-size:1.6rem}.gems>p{margin:0;opacity:.85}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}.gem{margin:0;border-radius:18px;overflow:hidden;background:#0006;border:1px solid #ffffff22;display:grid}.gem img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.gem figcaption{padding:10px 12px;display:grid;gap:2px}.gem b{font-size:1.15rem}.gem span{color:#f6cb5c;font-weight:800;font-size:14px}.gem small{opacity:.85}.gem a{color:#f6cb5c;font-weight:800;font-size:14px;text-decoration:none;margin-top:4px}</style>
+<section class="mine" id="priyut" aria-label="Почему стоит взять друга из приюта"><h2>🏡 Почему лучше взять друга из приюта</h2>
+<p>Когда покупаешь питомца, деньги получает тот, кто на этом зарабатывает. Когда берёшь его из приюта, ты <b>спасаешь жизнь</b>. Кто-то однажды выбросил этого зверя, а ты даёшь ему дом. И освобождаешь место в приюте для следующего, кому тоже нужна помощь.</p>
+<p>А ещё меняешься ты сам. Такой друг умеет благодарить, как никто: он помнит, что было до тебя, и каждый день показывает, как рад, что ты есть. Душа получает совсем другие чувства — не «купил», а «спас и подружились».</p>
+<div class="stg"><article class="stc"><h3>🐶 Есть и малыши</h3><p>В приютах не только взрослые. Туда попадают и щенки, и котята — иногда их находят прямо в коробке у дороги. Так было и у нас.</p></article>
+<article class="stc"><h3>💛 Друг по душе</h3><p>Приютов много, а в них сотни характеров: спокойные и озорные, большие и крошечные. При желании всегда найдёшь «своего». Волонтёры расскажут правду о характере, здоровье и привычках.</p></article>
+<article class="stc"><h3>🩺 Уже готов к дому</h3><p>Обычно в приюте зверя уже привили, обработали и часто стерилизовали. Взрослый питомец уже понятен: видно, какой он, ладит ли с детьми и кошками.</p></article>
+<article class="stc"><h3>🤝 Нет возможности завести? Стань волонтёром</h3><p>Если нет условий или сильного желания взять питомца домой, помочь всё равно можно, и ты сам выбираешь как: приходить в приют и кормить зверей, убирать за ними, гулять с собаками, расчёсывать и гладить, играть с котятами, возить к ветеринару. Ещё можно взять зверя на передержку, привезти корм и лекарства, сфотографировать подопечных или поделиться объявлением о пристройстве.</p><p>Даже час в неделю для них — праздник. А для тебя — тёплая радость и новые друзья.</p></article></div>
+<p style="margin:0">Найти приют рядом: <a href="https://www.google.com/maps/search/%D0%BF%D1%80%D0%B8%D1%8E%D1%82+%D0%B4%D0%BB%D1%8F+%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%BD%D1%8B%D1%85" target="_blank" rel="noopener" style="color:#f6cb5c;font-weight:800">🗺 приюты на карте ↗</a> · в Литве — <a href="https://www.google.com/maps/search/gyv%C5%ABn%C5%B3+prieglauda" target="_blank" rel="noopener" style="color:#f6cb5c;font-weight:800">gyvūnų prieglauda ↗</a></p>
+<p style="margin:0;font-size:14px;opacity:.8">Берёшь друга — берёшь на всю его жизнь. Перед тем как взять, подумай вместе с семьёй: кто будет гулять, кормить и лечить.</p></section>
+<section class="mine" id="stones" aria-label="Из каких камней наши камешки"><h2>💎 Из каких камней наши камешки</h2><p>Каждый наш друг — фигурка из настоящего природного камня. Почти все они <b>полудрагоценные</b>: агат, яшма, малахит, кварцы. Рубин — <b>драгоценный</b>, а янтарь — вообще не камень, а окаменевшая смола древних деревьев. Нажми на камень у питомца в Летописи — и узнаешь, какой он.</p><p class="stn2">🆕 Открылась <a href="/stones/" style="color:#f6cb5c;font-weight:800">«Вселенная камней» →</a> Там подробно: как рождаются камни, чем они отличаются, как их ищут и обрабатывают.</p><div class="stg"><article class="stc" id="st-amber"><h3><span class="sw" style="background:#e8a33a"></span>Янтарь</h3><p class="stp">🐾 Чикита</p><p>Не камень, а окаменевшая смола древних хвойных деревьев: ей 40–50 миллионов лет. Иногда внутри застывает древний комарик или листик.</p><p><b>Где добывают:</b> Берег Балтийского моря: <a href="/peoples-of-the-world/#lt" class="cty">Литва</a>, <a href="/peoples-of-the-world/#pl" class="cty">Польша</a>, Калининградская область.</p><p><b>Что делают:</b> Бусы, кулоны, шкатулки. Из янтаря была сделана знаменитая Янтарная комната.</p><p><b>Твёрдость:</b> 2–2,5 по шкале Мооса (из 10)</p><p class="stb">✨ Тёплый, лёгкий и всегда как будто хранит солнце.</p></article><article class="stc" id="st-ruby"><h3><span class="sw" style="background:#b3122e"></span>Рубин</h3><p class="stp">🐾 Розита</p><p>Драгоценный камень, красный корунд. Твёрже него только алмаз. Считается не полудрагоценным, а настоящим драгоценным камнем.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#mm" class="cty">Мьянма</a>, <a href="/peoples-of-the-world/#mz" class="cty">Мозамбик</a>, <a href="/peoples-of-the-world/#th" class="cty">Таиланд</a>, <a href="/peoples-of-the-world/#lk" class="cty">Шри-Ланка</a>.</p><p><b>Что делают:</b> Украшения, а ещё точные детали для часов. Первый в мире лазер (1960) работал на рубине.</p><p><b>Твёрдость:</b> 9 по шкале Мооса (из 10)</p><p class="stb">✨ Издавна — камень любви и горячего сердца.</p></article><article class="stc" id="st-rose"><h3><span class="sw" style="background:#f2b8c6"></span>Розовый кварц</h3><p class="stp">🐾 Банджи</p><p>Кварц нежно-розового цвета, полупрозрачный, будто с молоком.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#br" class="cty">Бразилия</a>, <a href="/peoples-of-the-world/#mg" class="cty">Мадагаскар</a>, <a href="/peoples-of-the-world/#in" class="cty">Индия</a>.</p><p><b>Что делают:</b> Бусы, шарики, фигурки, украшения.</p><p><b>Твёрдость:</b> 7 по шкале Мооса (из 10)</p><p class="stb">✨ Его называют камнем нежности и любви.</p></article><article class="stc" id="st-jade"><h3><span class="sw" style="background:#4f8f5a"></span>Нефрит</h3><p class="stp">🐾 Вуди</p><p>Очень плотный и вязкий камень из сплетённых волокон: разбить его труднее, чем многие более твёрдые камни.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#ru" class="cty">Россия</a> (Бурятия), <a href="/peoples-of-the-world/#cn" class="cty">Китай</a>, <a href="/peoples-of-the-world/#ca" class="cty">Канада</a>, <a href="/peoples-of-the-world/#nz" class="cty">Новая Зеландия</a>.</p><p><b>Что делают:</b> Резные фигурки, украшения, а ещё камни для бани. В Китае его ценят уже тысячи лет.</p><p><b>Твёрдость:</b> 6–6,5 по шкале Мооса (из 10)</p><p class="stb">✨ Символ мудрости, спокойствия и долгой жизни.</p></article><article class="stc" id="st-malachite"><h3><span class="sw" style="background:#1f8f5f"></span>Малахит</h3><p class="stp">🐾 Балу</p><p>Зелёный медный минерал с узорами колец и полос — каждый кусочек неповторим.</p><p><b>Где добывают:</b> Урал, <a href="/peoples-of-the-world/#cd" class="cty">Конго</a>, <a href="/peoples-of-the-world/#zm" class="cty">Замбия</a>.</p><p><b>Что делают:</b> Шкатулки, вазы, облицовка колонн. В Эрмитаже есть целый Малахитовый зал.</p><p><b>Твёрдость:</b> 3,5–4 по шкале Мооса (из 10)</p><p class="stb">✨ Камень Хозяйки Медной горы из уральских сказов Бажова.</p></article><article class="stc" id="st-amethyst"><h3><span class="sw" style="background:#8a5ab8"></span>Аметист</h3><p class="stp">🐾 Долли</p><p>Фиолетовый кварц. Часто растёт щётками кристаллов внутри каменных «пещерок» — жеод.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#br" class="cty">Бразилия</a>, <a href="/peoples-of-the-world/#uy" class="cty">Уругвай</a>, Урал.</p><p><b>Что делают:</b> Украшения, большие жеоды для интерьера, сувениры.</p><p><b>Твёрдость:</b> 7 по шкале Мооса (из 10)</p><p class="stb">✨ Камень спокойствия и ясной головы.</p></article><article class="stc" id="st-citrine"><h3><span class="sw" style="background:#e6b422"></span>Цитрин</h3><p class="stp">🐾 Тинка</p><p>Жёлтый кварц цвета мёда и лимона. Природный цитрин встречается редко.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#br" class="cty">Бразилия</a>, <a href="/peoples-of-the-world/#mg" class="cty">Мадагаскар</a>.</p><p><b>Что делают:</b> Украшения, вставки в кольца и серьги.</p><p><b>Твёрдость:</b> 7 по шкале Мооса (из 10)</p><p class="stb">✨ Солнечный камень радости.</p></article><article class="stc" id="st-carnelian"><h3><span class="sw" style="background:#d2552a"></span>Сердолик</h3><p class="stp">🐾 Шурик, Чика</p><p>Оранжево-красный халцедон — плотный, тёплый на вид, как огонёк.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#in" class="cty">Индия</a>, <a href="/peoples-of-the-world/#br" class="cty">Бразилия</a>, <a href="/peoples-of-the-world/#uy" class="cty">Уругвай</a>.</p><p><b>Что делают:</b> Бусы, печати и камеи — их делали ещё в Древнем Египте.</p><p><b>Твёрдость:</b> 6,5–7 по шкале Мооса (из 10)</p><p class="stb">✨ Камень смелости и бодрости.</p></article><article class="stc" id="st-labradorite"><h3><span class="sw" style="background:#5a7a8c"></span>Лабрадорит</h3><p class="stp">🐾 Котя</p><p>Серый камень, который при повороте вспыхивает синим, зелёным и золотым — как северное сияние.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#ca" class="cty">Канада</a> (полуостров Лабрадор), <a href="/peoples-of-the-world/#fi" class="cty">Финляндия</a>, <a href="/peoples-of-the-world/#ua" class="cty">Украина</a>, <a href="/peoples-of-the-world/#mg" class="cty">Мадагаскар</a>.</p><p><b>Что делают:</b> Украшения, облицовка зданий, столешницы.</p><p><b>Твёрдость:</b> 6–6,5 по шкале Мооса (из 10)</p><p class="stb">✨ Его называют камнем-хамелеоном и камнем тайны.</p></article><article class="stc" id="st-agate"><h3><span class="sw" style="background:#9a8f86"></span>Полосатый агат</h3><p class="stp">🐾 Вася</p><p>Слоистый халцедон: полоски нарастали слой за слоем в пустотах древних вулканических камней.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#br" class="cty">Бразилия</a>, <a href="/peoples-of-the-world/#uy" class="cty">Уругвай</a>, <a href="/peoples-of-the-world/#de" class="cty">Германия</a>, <a href="/peoples-of-the-world/#ru" class="cty">Россия</a>.</p><p><b>Что делают:</b> Камеи, шкатулки, бусы, а ещё ступки для лабораторий.</p><p><b>Твёрдость:</b> 6,5–7 по шкале Мооса (из 10)</p><p class="stb">✨ Камень долголетия и надёжности.</p></article><article class="stc" id="st-jasper"><h3><span class="sw" style="background:#7d7a75"></span>Серая яшма</h3><p class="stp">🐾 Кузя</p><p>Плотная непрозрачная порода с крапинками и разводами — прочная и тёплая на ощупь.</p><p><b>Где добывают:</b> Урал, <a href="/peoples-of-the-world/#in" class="cty">Индия</a>, <a href="/peoples-of-the-world/#au" class="cty">Австралия</a>.</p><p><b>Что делают:</b> Вазы, столешницы, облицовка, бусы.</p><p><b>Твёрдость:</b> 6,5–7 по шкале Мооса (из 10)</p><p class="stb">✨ Камень защиты и стойкости.</p></article><article class="stc" id="st-tigereye"><h3><span class="sw" style="background:#b07a2a"></span>Тигровый глаз</h3><p class="stp">🐾 Арчи</p><p>Кварц с тонкими волокнами внутри: при повороте по нему бежит шёлковая полоска света.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#za" class="cty">ЮАР</a>, <a href="/peoples-of-the-world/#au" class="cty">Австралия</a>, <a href="/peoples-of-the-world/#in" class="cty">Индия</a>.</p><p><b>Что делают:</b> Бусы, кабошоны в кольцах, браслеты.</p><p><b>Твёрдость:</b> 7 по шкале Мооса (из 10)</p><p class="stb">✨ Камень уверенности.</p></article><article class="stc" id="st-rhodonite"><h3><span class="sw" style="background:#d77a8a"></span>Родонит</h3><p class="stp">🐾 Веня</p><p>Розовый камень с чёрными прожилками.</p><p><b>Где добывают:</b> Урал, <a href="/peoples-of-the-world/#au" class="cty">Австралия</a>, <a href="/peoples-of-the-world/#br" class="cty">Бразилия</a>.</p><p><b>Что делают:</b> Вазы, шкатулки, украшения. Из уральского родонита сделано надгробие Александра II в Петропавловском соборе.</p><p><b>Твёрдость:</b> 5,5–6,5 по шкале Мооса (из 10)</p><p class="stb">✨ Камень доброго сердца.</p></article><article class="stc" id="st-chrysoprase"><h3><span class="sw" style="background:#7cc49a"></span>Хризопраз</h3><p class="stp">🐾 Чика</p><p>Яблочно-зелёный халцедон: такой цвет ему даёт никель.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#au" class="cty">Австралия</a>, <a href="/peoples-of-the-world/#pl" class="cty">Польша</a>, Урал.</p><p><b>Что делают:</b> Украшения, вставки в кольца.</p><p><b>Твёрдость:</b> 6,5–7 по шкале Мооса (из 10)</p><p class="stb">✨ Камень свежести и надежды.</p></article><article class="stc" id="st-moonstone"><h3><span class="sw" style="background:#cfd8e3"></span>Лунный камень</h3><p class="stp">🐾 Нафаня</p><p>Полевой шпат, внутри которого будто плавает голубой лунный свет.</p><p><b>Где добывают:</b> <a href="/peoples-of-the-world/#lk" class="cty">Шри-Ланка</a>, <a href="/peoples-of-the-world/#in" class="cty">Индия</a>, <a href="/peoples-of-the-world/#mg" class="cty">Мадагаскар</a>.</p><p><b>Что делают:</b> Кабошоны для колец, серьги, кулоны.</p><p><b>Твёрдость:</b> 6–6,5 по шкале Мооса (из 10)</p><p class="stb">✨ Камень нежности и снов.</p></article></div><p style="margin:0;font-size:13px;opacity:.75">Значения камней — это красивые народные поверья, а не наука. Но каждый камень правда хранит свою историю — миллионы лет.</p></section>
+<section class="lето" id="letopis" aria-label="Летопись жизни наших друзей"><h2>📖 Летопись жизни</h2><p>Как жил каждый наш друг, кто его лечил — и наше спасибо тем, кто помогал. Двигай ленту по годам.</p><div id="tlp" hidden></div><div class="lg" id="lg"></div></section>
+<style>#letopis{display:grid;gap:12px}#letopis h2{margin:0;font-size:1.6rem}#letopis>p{margin:0;opacity:.85}.lg{display:grid;gap:12px}.lp{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;border:1px solid #ffffff22;border-radius:18px;background:#0005;padding:12px;align-items:start}@media(max-width:520px){.lp{grid-template-columns:90px minmax(0,1fr)}}.lp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}.lp .stn{width:100%;aspect-ratio:1;border-radius:50% 45% 55% 48%;display:grid;place-items:center;font-weight:800;color:#3b2f26}.lp b{font-size:1.2rem}.lp .yr{color:#f6cb5c;font-weight:800;font-size:14px}.lp p{margin:4px 0 0}.lp .dc{margin-top:8px;border-left:3px solid #f6cb5c;padding-left:10px;font-style:italic}.lp .add{opacity:.6;font-size:13px}</style>
+<section id="wallhelp" class="mine" hidden><h2>📱 Как поставить камешек на экран телефона</h2>
+<p><b>1.</b> Нажми «📱 Обои» под фигуркой — картинка сохранится в телефон (или откроется меню «Поделиться» — выбери «Сохранить изображение»).</p>
+<p><b>Android:</b> открой «Галерею» → эта картинка → ⋮ (три точки) → «Установить как обои» → «Экран блокировки», «Главный экран» или оба.</p>
+<p><b>iPhone:</b> открой «Фото» → эта картинка → кнопка «Поделиться» ⬆ → «Сделать обоями» → «Добавить» → выбери экран блокировки и/или «Домой».</p>
+<p><b>🎬 Живые обои — фигурка крутится на экране.</b> Нажми «🎬 Живые обои» — скачается видео.<br><b>Android:</b> Samsung — «Галерея» → видео → ⋮ → «Установить как обои» (экран блокировки). Другие телефоны — бесплатное приложение «Video Live Wallpaper» из Google Play → выбери видео.<br><b>iPhone:</b> видео нужно превратить в «Live Photo» — бесплатным приложением intoLive из App Store, затем «Фото» → ⬆ → «Сделать обоями».</p>
+<p>Хочешь, чтобы камешки всегда были под рукой? В браузере телефона открой меню ⋮ (Android) или ⬆ (iPhone) → «Добавить на главный экран» — и страница камешков появится значком, как приложение.</p></section>
+<section class="mine" aria-label="Мой дом питомцев" style="border-color:#f6cb5c88"><h2>🏡 Создай свой дом питомцев</h2><p>Покажи родным, друзьям и близким, кто живёт у тебя дома, а кто уже ушёл и остался в сердце. Фото, истории, кто лечил — и ссылка, которой ты делишься только с теми, с кем хочешь.</p><p><a class="go" href="/dom/" style="display:inline-block;text-decoration:none">🏡 Создать свой дом</a></p></section>
+<section class="mine" id="agent" aria-label="Мобильный агент Жорик" style="border-color:#f6cb5c88"><h2 style="margin:0">🤖 Жорик — запиши свои мысли голосом</h2><p style="margin:0">Не хочется печатать? Скачай мобильного агента <b>Жорика</b> на телефон (Android) и просто расскажи ему вслух о своём питомце: каким он был, что любил, что вы пережили вместе. Жорик поможет сложить из твоих слов историю, подпись и готовую задумку — останется скопировать их сюда.</p><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><a href="/nbn-zerkalo/zhorik/" style="display:inline-flex;align-items:center;gap:8px;background:#f6cb5c;color:#1a1406;font-weight:800;text-decoration:none;padding:11px 20px;border-radius:999px">📲 Скачать Жорика</a><a href="/memory/#zhorik" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #f6cb5c88;color:#f6cb5c;font-weight:800;text-decoration:none;padding:11px 20px;border-radius:999px">📖 Как им пользоваться</a></p></section>
+<section class="mine" aria-label="Камешек для моего питомца">
+<h2>🪨 Камешек для твоего друга</h2><p class="note" style="border-left:3px solid #f6cb5c;padding-left:10px;margin:0">💛 Не старайтесь, чтобы фигурка была внешне идеально похожа. Постарайтесь передать, каким ваш друг был внутри, с каким настроением: озорным, ласковым, мудрым. Выберите это в «Каким он был» — так камешек получится живым.</p>
+<p>Напиши имя своего питомца и тёплые слова о нём, выбери цвет — и положи камешек в свой сад. Камешки хранятся только в твоём браузере.</p>
+<div class="row"><label style="flex:1">Имя<input type="text" id="kn" maxlength="20" placeholder="Например: Мурзик"></label><label style="flex:2">Тёплые слова<input type="text" id="kt" maxlength="80" placeholder="Любил спать у меня на коленях"></label></div>
+<div class="how3"><b>🪄 Как сделать драгоценную 3D-фигурку своего друга — 5 шагов</b>
+<ol>
+<li><b>Фото.</b> Нажми «Выбрать фото» ниже — фон уберётся сам. Подвинь ползунок, если что-то лишнее осталось.</li>
+<li><b>Скачай.</b> Выбери <b>JPG</b> и <b>белый фон</b> — такой файл принимает <a href="https://arena.ai/" target="_blank" rel="noopener" style="color:#f6cb5c;font-weight:800">Arena AI ↗</a>. PNG с прозрачным фоном — для дизайна, WEBP — для сайтов.</li>
+<li><b>Фигурка в Arena.</b> Выбери камень, скопируй задумку — и загрузи в <a href="https://arena.ai/" target="_blank" rel="noopener" style="color:#f6cb5c;font-weight:800">Arena AI ↗</a> фото как образец (Image edit).
+<div class="row fmt"><label>Камень<select id="kst"><optgroup label="Кварцы"><option value="soft pink rose quartz" selected>Розовый кварц</option><option value="clear rock crystal quartz">Горный хрусталь</option><option value="smoky quartz">Дымчатый кварц (раухтопаз)</option><option value="purple amethyst">Аметист</option><option value="golden citrine">Цитрин</option><option value="purple and gold ametrine">Аметрин</option><option value="milky white quartz">Молочный кварц</option><option value="rutilated quartz with golden needles">Рутиловый кварц (волосатик)</option><option value="green aventurine with sparkles">Авантюрин</option><option value="golden tiger's eye">Тигровый глаз</option><option value="blue hawk's eye">Соколиный глаз</option><option value="red bull's eye">Бычий глаз</option><option value="pale green prehnite">Пренит</option></optgroup><optgroup label="Халцедоны и агаты"><option value="orange carnelian">Сердолик</option><option value="banded agate">Агат</option><option value="moss agate">Моховой агат</option><option value="black onyx">Оникс чёрный</option><option value="banded marble onyx">Мраморный оникс</option><option value="blue chalcedony">Халцедон</option><option value="apple green chrysoprase">Хризопраз</option><option value="dark green bloodstone heliotrope">Гелиотроп</option><option value="red jasper">Яшма красная</option><option value="grey patterned jasper">Яшма серая</option><option value="ocean jasper with circles">Океаническая яшма</option></optgroup><optgroup label="Зелёные"><option value="green jade">Нефрит</option><option value="imperial green jadeite">Жадеит</option><option value="green malachite with natural rings">Малахит</option><option value="deep green emerald">Изумруд</option><option value="olive green peridot">Хризолит (перидот)</option><option value="dark green serpentine">Змеевик</option><option value="green fluorite">Флюорит зелёный</option><option value="rainbow fluorite">Флюорит радужный</option></optgroup><optgroup label="Синие и голубые"><option value="blue lapis lazuli with gold flecks">Лазурит</option><option value="turquoise with fine veins">Бирюза</option><option value="light blue aquamarine">Аквамарин</option><option value="deep blue sapphire">Сапфир</option><option value="royal blue sodalite">Содалит</option><option value="sky blue topaz">Топаз голубой</option><option value="blue apatite">Апатит</option><option value="blue-green amazonite">Амазонит</option><option value="blue kyanite">Кианит</option><option value="blue celestine">Целестин</option></optgroup><optgroup label="Красные, розовые, оранжевые"><option value="deep red ruby">Рубин</option><option value="dark red garnet">Гранат</option><option value="pink rhodonite with black veins">Родонит</option><option value="pink rhodochrosite">Родохрозит</option><option value="pink morganite">Морганит</option><option value="watermelon tourmaline">Турмалин арбузный</option><option value="pink kunzite">Кунцит</option><option value="orange sunstone with sparkles">Солнечный камень</option><option value="red coral">Коралл</option><option value="fire opal">Огненный опал</option></optgroup><optgroup label="Фиолетовые"><option value="purple charoite with swirls">Чароит</option><option value="purple lepidolite">Лепидолит</option><option value="purple sugilite">Сугилит</option><option value="violet tanzanite">Танзанит</option></optgroup><optgroup label="Жёлтые и золотые"><option value="warm honey amber">Янтарь</option><option value="golden topaz">Топаз золотой</option><option value="yellow calcite">Кальцит</option><option value="golden pyrite">Пирит</option></optgroup><optgroup label="Белые, чёрные, перламутр"><option value="white marble">Мрамор белый</option><option value="black obsidian">Обсидиан</option><option value="snowflake obsidian">Снежный обсидиан</option><option value="black tourmaline schorl">Шерл (чёрный турмалин)</option><option value="grey labradorite with blue shimmer">Лабрадорит</option><option value="white moonstone with blue glow">Лунный камень</option><option value="white opal with rainbow fire">Опал</option><option value="pearl">Жемчуг</option><option value="mother of pearl">Перламутр</option><option value="white howlite">Говлит</option><option value="black jet">Гагат</option><option value="silvery hematite">Гематит</option><option value="black spinel">Шпинель чёрная</option><option value="clear diamond-like zircon">Циркон</option></optgroup></select></label><label>Каким он был<select id="kmd"><option value="playful, mischievous and full of joy, a happy sparkle in the eyes">Весёлый озорник</option><option value="gentle and affectionate, soft loving eyes, leaning in for a cuddle" selected>Ласковый, нежный</option><option value="calm and wise, peaceful kind gaze">Спокойный, мудрый</option><option value="brave and proud, head held high, a loyal guardian">Смелый защитник</option><option value="sleepy and cozy, curled up, eyes half closed in bliss">Соня, любил поспать</option><option value="curious, head tilted, ears up, looking at the world with wonder">Любопытный</option><option value="a little shy but very loving, soft trusting look">Скромный, но очень любящий</option></select></label><button type="button" class="pbtn" id="kpcp">Копировать задумку</button></div>
+<code id="kpr"></code><span class="tr" id="kprr"></span></li>
+<li><b>3D в Tripo.</b> Загрузи готовую картинку фигурки в <a href="https://www.tripo3d.ai/" target="_blank" rel="noopener" style="color:#f6cb5c;font-weight:800">Tripo AI ↗</a> → Image to 3D → скачай файл <b>.glb</b>.</li>
+<li><b>Смотри рядом.</b> Нажми «Открыть .glb» — и твоя фигурка закрутится рядом с фото.</li>
+</ol></div>
+<div class="pcut"><b>📷 Фото питомца</b> <small>— фон уберётся сам, фото обрежется по силуэту. Всё делается прямо в твоём браузере, фото никуда не отправляется.</small>
+<div class="row"><label class="pbtn">Выбрать фото<input type="file" id="kph" accept="image/*" hidden></label><span id="kps" class="pst"></span></div>
+<div id="kpw" hidden><div class="pprev"><canvas id="kpc" style="touch-action:none"></canvas></div>
+<div class="row"><button type="button" class="pbtn" id="kfine">✨ Вырезать точнее</button><button type="button" class="pbtn" id="kbr">🖌 Подправить кистью</button></div>
+<div class="row" id="kbrw" hidden><button type="button" class="pbtn" id="kber" aria-pressed="true">🧽 Стереть лишнее</button><button type="button" class="pbtn" id="kbre" aria-pressed="false">🖌 Вернуть нужное</button><label style="flex:1;min-width:140px">Размер кисти<input type="range" id="kbsz" min="6" max="90" value="28"></label><button type="button" class="pbtn" id="kbun">↺ Сбросить правки</button><button type="button" class="pbtn" id="kbok">✅ Готово</button></div>
+<p class="pst" id="kbhint" hidden style="margin:0">Води пальцем или мышкой по картинке: «Стереть» убирает остатки фона, «Вернуть» — возвращает отрезанное (ушко, лапку, подставку).</p>
+<div class="row"><label style="flex:1">Точность вырезания<input type="range" id="kthr" min="0.15" max="0.85" step="0.05" value="0.55"></label><button type="button" class="pbtn" id="krl">⟲</button><button type="button" class="pbtn" id="krr">⟳</button></div>
+<div class="row"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="kbg"> Оставить фон</label></div><div class="row fmt"><label>Формат<select id="kfmt"><option value="jpg">JPG — для Arena и соцсетей</option><option value="png">PNG — можно прозрачный</option><option value="webp">WEBP — лёгкий для сайтов</option></select></label><label>Фон<select id="kfbg"><option value="#ffffff">Белый</option><option value="none">Прозрачный (PNG, WEBP)</option><option value="#000000">Чёрный</option><option value="#f3e6d3">Тёплый бежевый</option><option value="#cfe3ff">Нежно-голубой</option></select></label><label>Размер<select id="kfsz"><option value="1600">Большой 1600 px</option><option value="1024">Средний 1024 px</option><option value="512">Маленький 512 px</option><option value="sq">Квадрат 1080×1080</option></select></label><button type="button" class="pbtn" id="kpdl">⬇ Скачать</button><button type="button" class="pbtn" id="kpx">✕ Убрать фото</button></div><p style="margin:8px 0 0;font-size:15px;line-height:2;opacity:.9">🧊 Хочешь 3D? Скачай фото без фона (JPG), загрузи его в <a href="https://www.tripo3d.ai/" target="_blank" rel="noopener" style="color:#f6cb5c;font-weight:800">Tripo AI ↗</a> (Image to 3D). Важно: если после «Начать создание» окошко слева пустое — Tripo не переносит картинку со своей первой страницы, просто нажми там «Загрузить» и выбери скачанный файл ещё раз. Потом посмотри готовую модель рядом с фото: <label class="pbtn">Открыть .glb<input type="file" id="kglb" accept=".glb,model/gltf-binary" hidden></label></p><div id="k3d" hidden style="height:320px;border-radius:12px;overflow:hidden"></div></div></div>
+<style>.pcut{border:1px dashed #ffffff44;border-radius:14px;padding:16px;display:grid;gap:16px;line-height:1.7}.pcut .row{row-gap:12px}#kpw{display:grid;gap:16px}.pcut small{opacity:.8}.pbtn{display:inline-block;border:2px solid #f6cb5c99;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;background:transparent;color:inherit;font-size:14px}.pst{font-weight:700;opacity:.85}.fmt label{display:grid;gap:3px;font-size:13px;font-weight:800}.fmt select{min-height:38px;border-radius:10px;padding:0 8px;font:700 14px inherit}.how3{border:1px solid #f6cb5c55;border-radius:16px;padding:16px;background:#f6cb5c0d;display:grid;gap:12px;line-height:1.7}.how3 ol{margin:0;padding-left:22px;display:grid;gap:14px}.how3 code{display:block;white-space:pre-wrap;word-break:break-word;font:12.5px/1.45 ui-monospace,Consolas,monospace;background:#0008;border-radius:8px;padding:8px;margin-top:4px}.how3 .tr{font-size:13px;opacity:.8}.pprev{background:repeating-conic-gradient(#ffffff22 0 25%,#0000 0 50%) 0 0/20px 20px;border-radius:12px;display:grid;place-items:center;padding:8px;max-width:360px}.pprev canvas{max-width:100%;height:auto;display:block}.pbtn[aria-pressed=true]{background:#f6cb5c;color:#1a1406}#kpc.brush{cursor:crosshair}.stone .ph{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 2px 3px #0006);margin-bottom:-4px}</style>
+<div class="row"><label style="flex:1">Год рождения<input type="text" id="ky1" maxlength="4" inputmode="numeric" placeholder="2010"></label><label style="flex:1">Год, когда ушёл<input type="text" id="ky2" maxlength="4" inputmode="numeric" placeholder="2024"></label></div>
+<label>История жизни<textarea id="kl" maxlength="600" rows="3" placeholder="Как он попал к вам, что любил, чем был особенным" style="width:100%;border-radius:12px;padding:10px;font:inherit"></textarea></label>
+<div class="row"><label style="flex:1">Кто лечил<input type="text" id="kd" maxlength="40" placeholder="Например: доктор Анна"></label><label style="flex:2">Спасибо врачу<input type="text" id="kth" maxlength="160" placeholder="Спасибо, что боролись за него до конца"></label></div>
+<div class="row"><label>Цвет камешка<div class="sw" id="kc"></div></label><button class="go" type="button" id="ka">Положить камешек</button></div>
+<section class="garden" id="myg" aria-label="Мой сад камешков" hidden></section>
+</section>
+<section class="mine" aria-label="Как сохранить память о друге">
+<h2>🌈 Друг ушёл — а память можно сделать живой</h2>
+<p>Когда уходит питомец, особенно тяжело детям. Можно не только грустить, но и вспоминать — творчески, вместе с семьёй.</p>
+<ul style="margin:0;padding-left:22px;display:grid;gap:8px">
+<li><b>Образ.</b> Загрузите любимое фото друга и сделайте из него мультяшный образ в <a href="/editor/" style="color:var(--gold)">редакторе картинок</a>. Сохраните его на своей страничке и положите рядом камешек.</li>
+<li><b>Драгоценный камешек.</b> Каждый друг — драгоценный. Превратите его фото в фигурку из камня: розовый кварц, янтарь, рубин, нефрит, малахит или аметист — с табличкой и его именем. Готовая задумка есть в разделе задумок Жоры.</li>
+<li><b>Мелодия.</b> Сочините песенку, которую он бы хотел послушать: про его любимые игры, прогулки, смешные привычки.</li>
+<li><b>Мультик.</b> Сделайте короткий мультик, где вы снова вместе — гуляете, играете. <a href="/advice/" style="color:var(--gold)">Советы Жоры</a> подскажут, с чего начать.</li>
+<li><b>Друг во сне.</b> Скажите ребёнку: «Сделай его образ с любовью — и он сможет приходить к тебе во снах. Перед сном посмотри на картинку, скажи ему “спокойной ночи” — может быть, вы снова поиграете во сне».</li>
+<li><b>Вспоминайте.</b> Заходите иногда, пересматривайте, рассказывайте о нём друзьям.</li>
+</ul>
+<p class="fine" style="text-align:left">Родителям: делайте это вместе с ребёнком и говорите честно, что друг ушёл и не вернётся. Мультик и песенка — не замена, а способ сказать «спасибо» и сохранить память. Плакать — нормально. Если ребёнок долго не может успокоиться, поговорите с врачом или школьным психологом. А чтобы переключить внимание, включите ему добрые мультики:</p><p style="text-align:center;margin:8px 0"><a href="https://www.youtube.com/@DUDOYPRODUCTION" target="_blank" rel="noopener" style="display:inline-block;background:#f6cb5c;color:#1a1406;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 20px">▶ Мультики DUDOY Production</a></p>
+</section>
+<p class="fine">Если вам грустно — расскажите о своём питомце близким. Вспоминать вместе легче.</p>
+</div>
+<script>
+(() => {
+  const C = ["#c9b8a6", "#a99c90", "#d3c2ae", "#b7c4b8", "#c4b4c9", "#d9c3a0"];
+  const S = ["58% 42% 55% 45% / 52% 60% 40% 48%", "45% 55% 48% 52% / 60% 45% 55% 40%", "52% 48% 60% 40% / 45% 55% 45% 55%", "60% 40% 45% 55% / 50% 58% 42% 50%"];
+  const K = "sf-kameshki"; let col = C[0];
+  let L = []; try { L = JSON.parse(localStorage.getItem(K) || "[]"); if (!Array.isArray(L)) L = []; } catch { L = []; }
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(L)); } catch {} };
+  const alert0 = () => { const e=document.getElementById("kps"); if(e) e.textContent="Фото слишком большое для памяти браузера — камешек сохранён без фото."; };
+  const sw = document.getElementById("kc");
+  C.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.style.background = c; b.setAttribute("aria-label", "Цвет " + (i + 1)); b.setAttribute("aria-pressed", String(i === 0)); b.onclick = () => { col = c; [...sw.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }; sw.append(b); });
+  const g = document.getElementById("myg");
+  function draw() {
+    g.replaceChildren(); g.hidden = !L.length;
+    L.forEach((p, i) => {
+      const a = document.createElement("article"); a.className = "pb";
+      const st = document.createElement("div"); st.className = "stone"; st.style.setProperty("--c", p.c); st.style.borderRadius = S[i % S.length];
+      if (p.ph) { const im = document.createElement("img"); im.className = "ph"; im.src = p.ph; im.alt = p.n; st.append(im); }
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = p.n; st.append(nm);
+      const b = document.createElement("b"); b.textContent = p.n;
+      const t = document.createElement("p"); t.textContent = p.t;
+      const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "убрать"; x.onclick = () => { L.splice(i, 1); save(); draw(); };
+      a.append(st, b, t, x); g.append(a);
+    });
+  }
+  document.getElementById("ka").onclick = () => {
+    const n = document.getElementById("kn").value.trim(); if (!n) { document.getElementById("kn").focus(); return; }
+    const gv=(i)=>document.getElementById(i).value.trim();const ph=window.sfPetPhoto?window.sfPetPhoto():"";L.push({ n, t: gv("kt"), c: col, y1: gv("ky1"), y2: gv("ky2"), life: gv("kl"), doc: gv("kd"), thx: gv("kth"), ph }); try{save();localStorage.getItem(K)}catch{}; if(ph&&!(localStorage.getItem(K)||"").includes(ph.slice(30,80))){L[L.length-1].ph="";save();alert0()} draw(); try{fetch("/api/schet?n=kamen",{method:"POST"}).catch(()=>{})}catch{} window.sfPetReset&&window.sfPetReset(); ["ky1","ky2","kl","kd","kth"].forEach(i=>document.getElementById(i).value=""); window.sfLet&&window.sfLet();
+    document.getElementById("kn").value = ""; document.getElementById("kt").value = "";
+  };
+  draw();
+})();
+</script>
+<script>(()=>{const add=()=>document.querySelectorAll("article.pb").forEach(a=>{if(a.querySelector(".pz"))return;const st=a.querySelector(".stone"),b=a.querySelector("b");if(!st||!b)return;const c=(st.style.getPropertyValue("--c")||"").trim();const l=document.createElement("a");l.className="pz";l.href="/puzzles/?kameshek="+encodeURIComponent(b.textContent.trim())+(/^#[0-9a-f]{6}$/i.test(c)?"&c="+encodeURIComponent(c):"");l.textContent="🧩 Собрать пазлом";l.style.cssText="color:#f6cb5c;font-weight:800;font-size:14px;text-decoration:none";a.append(l)});add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();</script>
+<style>.pb.wide{grid-column:span 2;width:100%}.pb .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;align-items:end}.pb .duo .im2{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;cursor:zoom-in;box-shadow:0 6px 14px #0007}.pb .duo .stone.s3{width:100%;height:auto;aspect-ratio:4/5}.pb .duo .stone.s3 model-viewer{width:100%;height:100%}.pb .tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.pb .tools button{border:1px solid #f6cb5c77;background:#0005;color:#f6cb5c;border-radius:999px;padding:4px 10px;font:800 12.5px inherit;cursor:pointer}@media(max-width:420px){.pb.wide{grid-column:1/-1}}#zi{position:fixed;inset:0;z-index:999;background:#000e;display:grid;place-items:center;padding:16px}#zi[hidden]{display:none}#zi .zd{position:relative;width:min(96vw,860px);max-height:92vh;overflow:auto;background:#141b17;border:1px solid #ffffff22;border-radius:20px;padding:16px;display:grid;gap:12px}#zi .zbig{display:grid;place-items:center;background:#0008;border-radius:14px;min-height:200px}#zi .zbig img{max-width:100%;max-height:60vh;border-radius:12px;display:block}#zi .zth{display:flex;gap:8px;overflow-x:auto}#zi .zth img{width:84px;height:84px;object-fit:cover;border-radius:10px;cursor:pointer;opacity:.7;border:2px solid transparent;flex:none}#zi .zth img.on{opacity:1;border-color:#f6cb5c}#zi .ztx h3{margin:0;font-size:1.6rem;color:#f6cb5c}#zi .ztx p{margin:6px 0 0}#zi .ztx .dc{border-left:3px solid #f6cb5c;padding-left:10px;font-style:italic}#zi .zx{position:sticky;float:right;margin-left:auto;right:0;top:0;z-index:5;border:0;border-radius:999px;background:#fff3;color:#fff;font:800 20px inherit;width:48px;height:48px;cursor:pointer}#zs{position:fixed;inset:0;z-index:999;background:#000e;display:grid;place-items:center;padding:16px}#zs[hidden]{display:none}#zs .zd{position:relative;width:min(96vw,720px);max-height:92vh;overflow:auto;background:#141b17;border:1px solid #ffffff22;border-radius:20px;padding:16px;display:grid;gap:12px}#zs .zx{position:sticky;float:right;margin-left:auto;top:0;z-index:5;border:0;border-radius:999px;background:#fff3;color:#fff;font:800 20px inherit;width:48px;height:48px;cursor:pointer}.pc3{border:1px solid #ffffff22;border-radius:12px;padding:10px;display:grid;gap:6px;background:#0008}.pc3 pre{margin:0;white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace}.pc3 small{opacity:.75}.pc3 button{justify-self:start;border:0;border-radius:999px;background:#f6cb5c;color:#1a1406;font:800 13px inherit;padding:6px 12px;cursor:pointer}#zi .zr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#zi .zr button{border:0;border-radius:999px;background:#f6cb5c;color:#1a1406;font:800 15px inherit;padding:10px 18px;cursor:pointer}.stone.s3{background:none!important;box-shadow:none!important;width:150px;height:150px;cursor:zoom-in;position:relative;display:block!important;transform:none!important}.stone.s3 model-viewer{display:block;width:150px;height:150px;--poster-color:transparent;background:radial-gradient(#2a2420,#0d0b0a);border-radius:14px}.stone.s3 .zm{position:absolute;right:2px;bottom:2px;background:#000a;color:#f6cb5c;border-radius:999px;font-size:12px;font-weight:800;padding:2px 7px;pointer-events:none}
+.sunob{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:#f6cb5c;color:#1a1406;font:800 16px inherit;text-decoration:none;padding:11px 20px;border-radius:999px;box-shadow:0 6px 16px #0006}.sunob:hover{filter:brightness(1.08)}
+#z3{position:fixed;inset:0;z-index:999;background:#000d;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}#z3[hidden]{display:none}#z3 .zb{width:min(92vw,720px);height:min(80vh,720px);border-radius:20px;overflow:hidden;background:radial-gradient(#2c2622,#0b0908);position:relative}#z3 model-viewer{width:100%;height:100%}#z3 .zt{position:absolute;z-index:4;left:0;right:0;top:12px;text-align:center;font-weight:800;font-size:1.3rem;color:#f6cb5c;pointer-events:none}#z3 .zx{position:absolute;z-index:5;right:10px;top:10px;width:48px!important;height:48px!important;border:0;border-radius:999px;background:#fff2;color:#fff;font:800 18px inherit;width:40px;height:40px;cursor:pointer}#z3 .zh{position:absolute;z-index:4;left:0;right:0;bottom:10px;text-align:center;font-size:13px;opacity:.8;color:#fff;pointer-events:none}</style>
+<div id="zi" hidden><div class="zd"><button class="zx" id="zix" type="button" aria-label="Закрыть">✕</button><div class="zbig"><img id="zii" alt=""></div><div class="zth" id="zth"></div><div class="ztx" id="ztx"></div><div class="zr"><button type="button" id="zip">🖨 Печать</button><button type="button" id="ziw">📱 На экран телефона</button><button type="button" id="zi3">🧊 3D</button><button type="button" id="ziv">🥽 VR</button></div></div></div>
+<div id="zs" hidden><div class="zd"><button class="zx" id="zsx" type="button" aria-label="Закрыть">✕</button><h3 id="zst" style="margin:0;color:#f6cb5c;font-size:1.5rem"></h3><div id="zsa"></div><p style="margin:0;opacity:.85">Скопируй первое — в Lyrics, второе — в Style of Music, и нажми Create.</p><a class="sunob" href="https://suno.com/create" target="_blank" rel="noopener">🎵 Открыть Suno ↗</a>
+<div class="pc3"><b>1. Lyrics</b><pre id="zsl"></pre><button type="button" data-c="zsl">Копировать</button></div><div class="pc3"><b>2. Style of Music</b><pre id="zss"></pre><small id="zsr"></small><button type="button" data-c="zss">Копировать</button></div><a class="sunob" href="https://suno.com/create" target="_blank" rel="noopener">🎵 Открыть Suno ↗</a><p style="margin:0;font-size:14px;opacity:.8">Готовую песенку пришли Шурику — поставим её сюда, и она будет играть прямо под фигуркой.</p></div></div>
+<div id="z3" hidden><div class="zb"><div class="zt" id="z3t"></div><button class="zx" id="z3x" type="button" aria-label="Закрыть">✕</button><div id="z3m" style="width:100%;height:100%"></div><div class="zh">Крути пальцем · щипок или колёсико — увеличить</div></div></div>
+<script>(()=>{const M={"Чикита":"chikita","Розита":"rozita","Банджи":"bandzhi","Вуди":"vudi","Долли":"dolli","Котя":"kotya","Балу":"balu","Тинка":"tinka","Арчи":"archi","Нафаня":"nafanya","Кузя":"kuzya","Шурик":"shurik","Чика":"chika","Вася":"vasya","Веня":"venya"};const z=document.getElementById("z3");
+function open(n,k){document.getElementById("z3t").textContent=n;document.getElementById("z3m").innerHTML=`<model-viewer src="/nbn-zerkalo/img/kameshki/3d/${k}.glb?v=4" poster="" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls auto-rotate rotation-per-second="15deg" shadow-intensity="1" environment-image="neutral" exposure="1.1" min-camera-orbit="auto auto 30%" alt="${n} в 3D"></model-viewer>`;z.hidden=false}
+const close=()=>{z.hidden=true;document.getElementById("z3m").innerHTML=""};document.getElementById("z3x").onclick=close;z.onclick=e=>{if(e.target===z)close()};addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const IM={"Чикита":"chikita","Розита":"rozita","Банджи":"bandzhi","Вуди":"vudi","Долли":"dolli","Котя":"kotya","Балу":"balu","Чика":"chika","Нафаня":"nafanya","Арчи":"archi","Шурик":"shurik","Тинка":"tinka","Вася":"vasya","Веня":"venya","Кузя":"kuzya"};
+const zi=document.getElementById("zi");let cur=null;const zclose=()=>{zi.hidden=true};document.getElementById("zix").onclick=zclose;zi.onclick=e=>{if(e.target===zi)zclose()};addEventListener("keydown",e=>{if(e.key==="Escape")zclose()});
+let P={};fetch("/nbn-zerkalo/data/pitomcy.json?v=16").then(r=>r.json()).then(j=>j.p.forEach(x=>P[x.n]=x));
+const esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+function pics(n,i){const x=P[n]||{};const L=[];if(i)L.push(`/nbn-zerkalo/img/kameshki/${i}.webp`);if(x.img2)L.push(`/nbn-zerkalo/img/kameshki/${x.img2}.webp`);if(x.photo)L.push(x.photo);return [...new Set(L)]}
+function info(n){const x=P[n]||{};return `<h3>${esc(n)}</h3><p style="opacity:.85">${esc(x.who||"")}${x.stone?` · 💎 ${esc(x.stone)}`:""}${x.yt?` · ${esc(x.yt)}`:x.y1||x.y2?` · ${esc(x.y1||"?")} — ${esc(x.y2||"?")}`:""}</p>${x.life?`<p>${esc(x.life)}</p>`:""}${x.doc?`<p class="dc">🩺 Лечил(а): <b>${esc(x.doc)}</b>${x.thx?`<br>💛 ${esc(x.thx)}`:""}<br><a href="/say-thanks/?doc=${encodeURIComponent(x.doc)}&role=${encodeURIComponent("ветеринар")}&pet=${encodeURIComponent(x.n)}&kind=${encodeURIComponent(x.who||"")}" style="color:#f6cb5c;font-weight:800;font-style:normal">💌 Сказать спасибо и подарить мультик →</a></p>`:""}`}
+function zimg(n,i,k){cur={n,i,k};const L=pics(n,i);const big=document.getElementById("zii");const show=u=>{big.src=u;document.querySelectorAll("#zth img").forEach(t=>t.classList.toggle("on",t.dataset.u===u))};
+ document.getElementById("zth").innerHTML=L.length>1?L.map(u=>`<img src="${u}" data-u="${u}" alt="">`).join(""):"";document.querySelectorAll("#zth img").forEach(t=>t.onclick=()=>show(t.dataset.u));show(L[0]);big.alt=n;
+ document.getElementById("ztx").innerHTML=info(n);document.getElementById("zi3").hidden=!k;document.getElementById("ziv").hidden=!k;zi.hidden=false;zi.querySelector(".zd").scrollTop=0}
+function live(k){const a=document.createElement("a");a.href=`/nbn-zerkalo/img/kameshki/live/${k}.mp4`;a.download=`zhivye-oboi-${k}.mp4`;a.click();const h=document.getElementById("wallhelp");if(h){h.hidden=false;h.scrollIntoView({behavior:"smooth",block:"center"})}}
+function wall(n,i){const im=new Image();im.onload=()=>{const W=1170,H=2532,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ let g=x.createRadialGradient(W/2,H*.45,50,W/2,H*.45,H*.75);g.addColorStop(0,"#3a2a22");g.addColorStop(1,"#0b0807");x.fillStyle=g;x.fillRect(0,0,W,H);
+ const bw=W*.86,bh=bw*im.height/im.width,mh=H*.58,k=Math.min(bw/im.width,mh/im.height),w=im.width*k,h=im.height*k,X=(W-w)/2,Y=H*.25;
+ x.save();x.shadowColor="#000";x.shadowBlur=60;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,48):x.rect(X,Y,w,h);x.clip();x.drawImage(im,X,Y,w,h);x.restore();
+ x.textAlign="center";x.fillStyle="#f6cb5c";x.font="700 110px Georgia, serif";x.fillText(n,W/2,Y+h+170);x.fillStyle="#ffffffaa";x.font="40px Georgia, serif";x.fillText("Мы помним тебя 🤍",W/2,Y+h+250);
+ x.fillStyle="#ffffff55";x.font="30px sans-serif";x.fillText("studiofactura.com",W/2,H-110);
+ c.toBlob(b=>{const u=URL.createObjectURL(b),f=new File([b],"oboi-"+i+".jpg",{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).catch(()=>{})}else{const a=document.createElement("a");a.href=u;a.download="oboi-"+i+".jpg";a.click()}
+  const h2=document.getElementById("wallhelp");if(h2){h2.hidden=false;h2.scrollIntoView({behavior:"smooth",block:"center"})}},"image/jpeg",.92)};im.src=`/nbn-zerkalo/img/kameshki/${i}.webp`}
+function prn(n,i){const w=window.open("","_blank");if(!w)return;const L=pics(n,i).map(u=>location.origin+u);w.document.write(`<title>${esc(n)}</title><style>body{margin:24px;font-family:Georgia,serif;color:#222}h1{margin:0 0 6px;font-size:32px}.g{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.g img{max-width:48%;max-height:420px;border-radius:10px}.dc{border-left:3px solid #c9a24a;padding-left:10px;font-style:italic}footer{margin-top:20px;color:#888;font-size:13px}</style>${info(n).replace("<h3>","<h1>").replace("</h3>","</h1>")}<div class="g">${L.map(u=>`<img src="${u}">`).join("")}</div><footer>Studio Factura · Камешки питомцев · studiofactura.com</footer><script>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>print(),300))<\/script>`);w.document.close()}
+
+const SONG={"Банджи":{id:"54269dbf-2565-4a0d-ba9b-8986d608fff9",t:"Я с вами",mp3:"/nbn-zerkalo/img/kameshki/songs/bandzhi-ya-s-vami.mp3"}};
+function song(n,who){const x=(typeof P!=="undefined"&&P[n])||{};const kind=(who||x.who||"мой друг").toLowerCase();const gone=!!(x.life||x.y2)||true;
+ {const zt=document.getElementById("zst"),TK="sf-song-title";let T={};try{T=JSON.parse(localStorage.getItem(TK)||"{}")||{}}catch{}
+ const def=SONG[n]?"🎵 Песенка "+n:"🎵 Песенка для "+n;zt.textContent=T[n]||def;zt.contentEditable="true";zt.spellcheck=false;zt.title="Нажми, чтобы изменить название";zt.style.outline="none";zt.style.borderBottom="1px dashed #f6cb5c55";zt.style.cursor="text";
+ let pen=document.getElementById("zstp");if(!pen){pen=document.createElement("button");pen.id="zstp";pen.type="button";pen.textContent="✏️ Изменить название";pen.style.cssText="border:1px solid #f6cb5c77;background:#0005;color:#f6cb5c;border-radius:999px;padding:3px 12px;font:800 12.5px inherit;cursor:pointer;margin:4px 0 0;align-self:flex-start;width:auto";zt.after(pen);pen.onclick=()=>{zt.focus();const r=document.createRange();r.selectNodeContents(zt);const g=getSelection();g.removeAllRanges();g.addRange(r)}}
+ zt.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();zt.blur()}};
+ zt.onblur=()=>{let t=zt.textContent.trim();try{T=JSON.parse(localStorage.getItem(TK)||"{}")||{}}catch{T={}}if(!t||t===def){delete T[n];zt.textContent=def}else T[n]=t;try{localStorage.setItem(TK,JSON.stringify(T))}catch{}}}{let fg=document.getElementById("zsfig");if(!fg){fg=document.createElement("img");fg.id="zsfig";fg.style.cssText="display:block;width:min(220px,60%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin:4px auto 10px;box-shadow:0 10px 24px #000a;border:2px solid #f6cb5c55";(document.getElementById("zstp")||document.getElementById("zst")).after(fg)}
+ let u="";try{const E=window.sfKamEdits?sfKamEdits():{};if(E[n]&&E[n].ph)u=E[n].ph}catch{}if(!u&&IM[n])u=`/nbn-zerkalo/img/kameshki/${IM[n]}.webp`;fg.hidden=!u;if(u){fg.src=u;fg.alt=n+" — фигурка"}}
+ const sg=SONG[n];const src=x.song;document.getElementById("zsa").innerHTML=sg?`<p style="margin:0;font-weight:800">🎶 «${sg.t}» — ${n} поёт для вас</p>${sg.mp3?`<audio controls preload="none" src="${sg.mp3}" style="width:100%"></audio>`:""}<iframe src="https://suno.com/embed/${sg.id}" title="${sg.t}" style="width:100%;height:240px;border:0;border-radius:14px;background:#000" loading="lazy" allow="autoplay; clipboard-write"></iframe><a href="https://suno.com/song/${sg.id}" target="_blank" rel="noopener" style="color:#f6cb5c;font-weight:800">▶ Слушать в Suno ↗</a><hr style="border:0;border-top:1px solid #ffffff22;margin:6px 0"><p style="margin:0;opacity:.8">Хочешь такую же песенку для своего питомца? Вот задумки:</p>`:src?`<audio controls src="${src}" style="width:100%"></audio>`:`<p style="margin:0;font-weight:800">🎶 Пока своей песенки нет — послушай общую: «Мы помним тебя»</p><iframe src="https://suno.com/embed/8cb8a1d3-7677-4cfd-82a4-9ea5d5a14a6d" title="Мы помним тебя" style="width:100%;height:240px;border:0;border-radius:14px;background:#000" loading="lazy"></iframe><hr style="border:0;border-top:1px solid #ffffff22;margin:6px 0">`;
+ const L=`[Intro: soft guitar and bells]\n\n[Verse 1]\nПомнишь утро: лапки у порога,\nТёплый нос и сто прыжков в ответ?\nЯ и нынче рядом — понемногу\nЯ свечу тебе, как тёплый свет.\n\n[Chorus]\nЯ ${n}, я помню и люблю,\nТвои руки и голос родной.\nУлыбнись: я бегу по лучу\nИ всегда, всегда рядом с тобой.\n\n[Verse 2]\nЕсли ветер гладит по щеке —\nЭто я, ${n}, с тобой опять.\nЕсли зайчик прыгнул по руке —\nЗначит, мне пора тебя обнять.\n\n[Chorus]\nЯ ${n}, я помню и люблю,\nТвои руки и голос родной.\nУлыбнись: я бегу по лучу\nИ всегда, всегда рядом с тобой.\n\n[Outro: whispered]\n${n}… рядом с тобой.`;
+ const S=`Gentle uplifting acoustic pop lullaby, sweet tender vocal singing as a beloved pet (${kind}) to its family, ukulele, fingerpicked acoustic guitar, warm piano, soft strings, glockenspiel, major key, 92 bpm, joyful and touching, smile through tears, no sadness, no minor key, no heavy drums, no comedy, no cartoon voice`;
+ document.getElementById("zsl").textContent=L;document.getElementById("zss").textContent=S;document.getElementById("zsr").textContent="Перевод: нежная светлая акустическая песенка от имени питомца для семьи — укулеле, гитара, пианино, колокольчики, мажор; без грусти и без мультяшного голоса.";
+ document.getElementById("zs").hidden=false}
+document.getElementById("zsx").onclick=()=>{document.getElementById("zs").hidden=true;document.querySelectorAll("#zsa audio").forEach(a=>a.pause())};
+document.getElementById("zs").onclick=e=>{if(e.target.id==="zs")document.getElementById("zsx").click()};
+document.querySelectorAll("#zs [data-c]").forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.c).textContent;try{await navigator.clipboard.writeText(t)}catch{}b.textContent="Скопировано ✓";setTimeout(()=>b.textContent="Копировать",1500)});
+function addSongBtns(){document.querySelectorAll("article.pb").forEach(a=>{if(a.querySelector(".sgb"))return;const b=a.querySelector("b"),sm=a.querySelector("small");if(!b)return;const n=b.textContent.trim();const btn=document.createElement("button");btn.type="button";btn.className="sgb";btn.textContent=SONG[n]?"🎶 Слушать песенку":"🎵 Песенка";btn.style.cssText="border:1px solid #f6cb5c77;background:#0005;color:#f6cb5c;border-radius:999px;padding:4px 12px;font:800 12.5px inherit;cursor:pointer";btn.onclick=()=>song(n,sm?sm.textContent:"");const pz=a.querySelector(".pz");pz?pz.before(btn):a.append(btn)})}
+addSongBtns();new MutationObserver(addSongBtns).observe(document.body,{childList:true,subtree:true});
+document.getElementById("zip").onclick=()=>cur&&prn(cur.n,cur.i);document.getElementById("ziw").onclick=()=>cur&&wall(cur.n,cur.i);document.getElementById("zi3").onclick=()=>{if(cur&&cur.k){zclose();open(cur.n,cur.k)}};document.getElementById("ziv").onclick=()=>{if(cur&&cur.k){zclose();vr(cur.n,cur.k)}};
+function vr(n,k){open(n,k);setTimeout(()=>{const mv=document.querySelector("#z3m model-viewer");if(mv&&mv.canActivateAR){mv.activateAR()}else{document.querySelector("#z3 .zh").textContent="VR/AR работает на телефоне: открой эту страницу на смартфоне и нажми «🥽 VR» — фигурка появится у тебя в комнате"}},1200)}
+document.querySelectorAll("article.pb").forEach(a=>{const b=a.querySelector("b"),st=a.querySelector(".stone");if(!b||!st)return;const n=b.textContent.trim(),k=M[n],i=IM[n];if(!k&&!i)return;
+ if(k){st.className="stone s3";st.style.borderRadius="";st.innerHTML=`<model-viewer src="/nbn-zerkalo/img/kameshki/3d/mini/${k}.glb?v=4" loading="lazy" auto-rotate rotation-per-second="12deg" interaction-prompt="none" disable-zoom disable-pan environment-image="neutral" exposure="1.15" shadow-intensity="0.6" camera-orbit="0deg 75deg auto" alt="${n} — фигурка 3D"></model-viewer><span class="zm">🔍</span>`;st.setAttribute("role","button");st.setAttribute("tabindex","0");st.setAttribute("aria-label","Увеличить фигурку: "+n);st.onclick=()=>open(n,k);st.onkeydown=e=>{if(e.key==="Enter")open(n,k)}}
+ if(i){a.classList.add("wide");const duo=document.createElement("div");duo.className="duo";const im=document.createElement("img");im.className="im2";im.src=`/nbn-zerkalo/img/kameshki/${i}.webp`;im.alt=n+" — фигурка";im.loading="lazy";im.onclick=()=>zimg(n,i,k);duo.append(im);st.replaceWith(duo);duo.append(st);
+  const t=document.createElement("div");t.className="tools";t.innerHTML=`<button type="button" data-a="z">🔍 Увеличить</button><button type="button" data-a="p">🖨 Печать</button><button type="button" data-a="w">📱 Обои</button>${k?`<button type="button" data-a="lv">🎬 Живые обои</button>`:""}${k?`<button type="button" data-a="3">🧊 3D</button><button type="button" data-a="v">🥽 VR</button>`:""}`;duo.after(t);
+  t.querySelector('[data-a="z"]').onclick=()=>zimg(n,i,k);t.querySelector('[data-a="p"]').onclick=()=>prn(n,i);t.querySelector('[data-a="w"]').onclick=()=>wall(n,i);const lv=t.querySelector('[data-a="lv"]');if(lv)lv.onclick=()=>live(k);if(k){t.querySelector('[data-a="3"]').onclick=()=>open(n,k);t.querySelector('[data-a="v"]').onclick=()=>vr(n,k)}}});})();</script>
+<script src="/nbn-zerkalo/sf-petcut.js?v=3"></script>
+<script>(()=>{const $=i=>document.getElementById(i);let img=null,mc=null,rot=0,res="",ed=null,brush=false,tool="erase";
+const st=t=>$("kps").textContent=t;
+const opt=()=>({thr:+$("kthr").value,rot,keepBg:$("kbg").checked||!mc,edits:ed});
+async function redo(){if(!img)return;const c=$("kpc");let o;
+ if(brush){o=SFPetCut.compose(img,mc,{...opt(),rot:0,noCrop:true,max:900});c.width=o.width;c.height=o.height;const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.drawImage(o,0,0);return}
+ o=SFPetCut.compose(img,mc,{...opt(),max:420});c.width=o.width;c.height=o.height;c.getContext("2d").drawImage(o,0,0);
+ res=o.toDataURL("image/webp",.82);if(!res.startsWith("data:image/webp"))res=o.toDataURL("image/png")}
+async function precise(){if(!img)return;$("kfine").disabled=true;st("✨ Вырезаю точнее… первый раз загружается помощник (90 МБ, потом мгновенно)");
+ try{const m=await SFPetCut.mask(img,{mode:"precise",onp:p=>st(`✨ Загружаю точного помощника… ${Math.round(p*100)}%`)});st("✨ Обрабатываю…");mc=m;await redo();st("✅ Готово — точное вырезание. Если что-то лишнее, подправь кистью.")}
+ catch(e){st("Точный режим не запустился на этом устройстве — оставил быстрый. Подправь кистью, если нужно.")}$("kfine").disabled=false;$("kfine").hidden=mc&&mc.mode==="precise"}
+$("kph").onchange=async e=>{const f=e.target.files[0];if(!f)return;st("Загружаю фото…");rot=0;mc=null;brush=false;$("kbrw").hidden=true;$("kbhint").hidden=true;
+ img=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=r.result};r.readAsDataURL(f)});ed=SFPetCut.newEdits(img);
+ $("kpw").hidden=false;$("kbg").checked=false;$("kfine").hidden=false;await redo();st("✨ Убираю фон…");
+ try{mc=await SFPetCut.mask(img,{mode:"fast"});await redo();if(SFPetCut.lowNet()){st("✅ Готово (быстрый режим). Нажми «✨ Вырезать точнее» или подправь кистью.")}else{await precise()}}
+ catch(err){st("Не получилось убрать фон на этом устройстве — фото останется с фоном.");$("kbg").checked=true;await redo()}};
+$("kfine").onclick=precise;
+const setTool=t=>{tool=t;$("kber").setAttribute("aria-pressed",t==="erase");$("kbre").setAttribute("aria-pressed",t==="restore")};
+$("kber").onclick=()=>setTool("erase");$("kbre").onclick=()=>setTool("restore");
+$("kbr").onclick=()=>{if(!img)return;brush=true;$("kbrw").hidden=false;$("kbhint").hidden=false;$("kpc").classList.add("brush");redo()};
+$("kbok").onclick=()=>{brush=false;$("kbrw").hidden=true;$("kbhint").hidden=true;$("kpc").classList.remove("brush");redo()};
+$("kbun").onclick=()=>{if(img){ed=SFPetCut.newEdits(img);redo()}};
+let down=false,raf=0;const pt=e=>{const c=$("kpc"),r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width*ed.W,(e.clientY-r.top)/r.height*ed.H,r.width]};
+function dab(e){const [x,y,w]=pt(e),R=+$("kbsz").value*ed.W/w/2;const A=tool==="erase"?ed.erase:ed.restore,B=tool==="erase"?ed.restore:ed.erase;
+ let g=A.getContext("2d");g.globalCompositeOperation="source-over";g.fillStyle="#000";g.beginPath();g.arc(x,y,R,0,7);g.fill();
+ g=B.getContext("2d");g.globalCompositeOperation="destination-out";g.beginPath();g.arc(x,y,R,0,7);g.fill();g.globalCompositeOperation="source-over";
+ if(!raf)raf=requestAnimationFrame(()=>{raf=0;redo()})}
+$("kpc").addEventListener("pointerdown",e=>{if(!brush)return;down=true;$("kpc").setPointerCapture(e.pointerId);dab(e);e.preventDefault()});
+$("kpc").addEventListener("pointermove",e=>{if(brush&&down)dab(e)});["pointerup","pointercancel"].forEach(t=>$("kpc").addEventListener(t,()=>{down=false}));
+$("kpx").onclick=()=>window.sfPetReset();
+$("kglb").onchange=e=>{const f=e.target.files[0];if(!f)return;const b=$("k3d");b.hidden=false;b.innerHTML=`<model-viewer src="${URL.createObjectURL(f)}" camera-controls auto-rotate shadow-intensity="0.8" style="width:100%;height:100%;background:radial-gradient(#2a2420,#0d0b0a)"></model-viewer>`};
+const TR={а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"c",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"};const nmf=()=>(($("kn").value.trim()||"pitomec").toLowerCase().split("").map(c=>TR[c]??c).join("").replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"")||"pitomec");
+const jpg=(src,cb)=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas");const k=Math.min(1,2048/Math.max(i.width,i.height));c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.92))};i.src=src};
+window.sfJpg=jpg;
+$("kpdl").onclick=()=>{if(!img)return;const fm=$("kfmt").value,bg=$("kfbg").value,sz=$("kfsz").value;const o=SFPetCut.compose(img,mc,{...opt(),max:sz==="sq"?1000:+sz});
+ const c=document.createElement("canvas");if(sz==="sq"){c.width=c.height=1080}else{c.width=o.width;c.height=o.height}const x=c.getContext("2d");const tr=bg==="none"&&fm!=="jpg";if(!tr){x.fillStyle=bg==="none"?"#ffffff":bg;x.fillRect(0,0,c.width,c.height)}
+ const k=sz==="sq"?Math.min(1000/o.width,1000/o.height):1;x.drawImage(o,(c.width-o.width*k)/2,(c.height-o.height*k)/2,o.width*k,o.height*k);
+ const mime={jpg:"image/jpeg",png:"image/png",webp:"image/webp"}[fm];let u=c.toDataURL(mime,.92);if(!u.startsWith("data:"+mime)){u=c.toDataURL("image/png")}const a=document.createElement("a");a.href=u;a.download=nmf()+"."+(u.startsWith("data:image/jpeg")?"jpg":u.startsWith("data:image/webp")?"webp":"png");a.click()};
+$("kfmt").onchange=()=>{if($("kfmt").value==="jpg"&&$("kfbg").value==="none")$("kfbg").value="#ffffff"};
+window.sfPetPhoto=()=>res;window.sfPetReset=()=>{img=null;mc=null;res="";brush=false;ed=null;$("kbrw").hidden=true;$("kbhint").hidden=true;$("kpw").hidden=true;$("kph").value="";st("")};})();</script>
+<script>(()=>{const $=i=>document.getElementById(i);const RU={"soft pink rose quartz": "розового кварца", "clear rock crystal quartz": "горного хрусталя", "smoky quartz": "дымчатого кварца", "purple amethyst": "аметиста", "golden citrine": "цитрина", "purple and gold ametrine": "аметрина", "milky white quartz": "молочного кварца", "rutilated quartz with golden needles": "рутилового кварца", "green aventurine with sparkles": "авантюрина", "golden tiger's eye": "тигрового глаза", "blue hawk's eye": "соколиного глаза", "red bull's eye": "бычьего глаза", "pale green prehnite": "пренита", "orange carnelian": "сердолика", "banded agate": "агата", "moss agate": "мохового агата", "black onyx": "чёрного оникса", "banded marble onyx": "мраморного оникса", "blue chalcedony": "халцедона", "apple green chrysoprase": "хризопраза", "dark green bloodstone heliotrope": "гелиотропа", "red jasper": "красной яшмы", "grey patterned jasper": "серой яшмы", "ocean jasper with circles": "океанической яшмы", "green jade": "нефрита", "imperial green jadeite": "жадеита", "green malachite with natural rings": "малахита", "deep green emerald": "изумруда", "olive green peridot": "хризолита", "dark green serpentine": "змеевика", "green fluorite": "зелёного флюорита", "rainbow fluorite": "радужного флюорита", "blue lapis lazuli with gold flecks": "лазурита", "turquoise with fine veins": "бирюзы", "light blue aquamarine": "аквамарина", "deep blue sapphire": "сапфира", "royal blue sodalite": "содалита", "sky blue topaz": "голубого топаза", "blue apatite": "апатита", "blue-green amazonite": "амазонита", "blue kyanite": "кианита", "blue celestine": "целестина", "deep red ruby": "рубина", "dark red garnet": "граната", "pink rhodonite with black veins": "родонита", "pink rhodochrosite": "родохрозита", "pink morganite": "морганита", "watermelon tourmaline": "арбузного турмалина", "pink kunzite": "кунцита", "orange sunstone with sparkles": "солнечного камня", "red coral": "коралла", "fire opal": "огненного опала", "purple charoite with swirls": "чароита", "purple lepidolite": "лепидолита", "purple sugilite": "сугилита", "violet tanzanite": "танзанита", "warm honey amber": "янтаря", "golden topaz": "золотого топаза", "yellow calcite": "кальцита", "golden pyrite": "пирита", "white marble": "белого мрамора", "black obsidian": "обсидиана", "snowflake obsidian": "снежного обсидиана", "black tourmaline schorl": "чёрного турмалина", "grey labradorite with blue shimmer": "лабрадорита", "white moonstone with blue glow": "лунного камня", "white opal with rainbow fire": "опала", "pearl": "жемчуга", "mother of pearl": "перламутра", "white howlite": "говлита", "black jet": "гагата", "silvery hematite": "гематита", "black spinel": "чёрной шпинели", "clear diamond-like zircon": "циркона"};
+function up(){const n=($("kn").value.trim()||"MY FRIEND").toUpperCase(),st=$("kst").value,md=$("kmd").value;$("kpr").textContent=`Turn the pet in the reference photo into an exquisite hand-carved gemstone figurine carved from ${st}, keep the breed and the recognisable colours and markings, but do not aim for a photographic likeness — most of all capture who this pet was inside, its character and mood: ${md}, fine detailed fur engraving, light glowing through the translucent stone, sitting on a round polished black stone base with a thin gold rim and a small brass name plate engraved "${n}", on dark red velvet on a wooden jeweller's table, a few raw crystals and a jeweller's loupe nearby, soft warm window light, shallow depth of field, tender and peaceful mood, 4:5`;
+ $("kprr").textContent=`Перевод: преврати питомца с фото в фигурку из ${RU[st]}, сохрани породу и узнаваемый окрас, но главное — передай характер и настроение: «${$("kmd").selectedOptions[0].textContent}»; чёрная подставка с золотым ободком и табличкой «${n}», бархат, тёплый свет.`}
+$("kst").onchange=up;$("kmd").onchange=up;$("kn").addEventListener("input",up);up();
+$("kpcp").onclick=async()=>{const t=$("kpr").textContent;try{await navigator.clipboard.writeText(t)}catch{const r=document.createRange();r.selectNodeContents($("kpr"));const g=getSelection();g.removeAllRanges();g.addRange(r)}$("kpcp").textContent="Скопировано ✓";setTimeout(()=>$("kpcp").textContent="Копировать задумку",1500)};})();</script>
+<script src="/nbn-zerkalo/sf-kam-edit.js?v=9"></script>
+<style>#lg .lp .lt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}#lg .lp .thx,#lg .lp .yad{display:none}#lg .lp.op .yad{display:block}#lg .lp.op .lt{display:block;-webkit-line-clamp:unset}#lg .lp.op .thx{display:inline}#lg .lmore{border:0;background:none;color:#f6cb5c;font:800 14px inherit;cursor:pointer;padding:2px 0;margin-top:2px}</style><style>#stones .stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}#stones .stc{background:#0006;border:1px solid #ffffff22;border-radius:16px;padding:14px;display:grid;gap:6px;scroll-margin-top:80px}#stones .stc:target,#stones .stc.hl{border-color:#f6cb5c;box-shadow:0 0 0 2px #f6cb5c55}#stones h3{margin:0;display:flex;align-items:center;gap:10px;color:#f6cb5c}#stones .sw{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 6px #0006,0 0 0 2px #ffffff22}#stones .stc p{margin:0;font-size:14.5px}#stones .stp{font-weight:800;opacity:.9}#stones .stb{font-style:italic;opacity:.85}#stones .stn2{border-left:3px solid #f6cb5c;padding-left:10px}#lg a.stl{color:inherit;text-decoration:underline dotted #f6cb5c;text-underline-offset:3px}</style><style>#g0{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))!important}@media(min-width:1100px){#g0{--gw:min(1600px,calc(100vw - 180px));width:var(--gw);max-width:none;margin-left:calc((100% - var(--gw))/2);box-sizing:border-box}}#g0>article.pb.wide{grid-column:auto!important}#g0>article.pb{background:#0a120ecc;border:1px solid #f6cb5c38;border-radius:20px;padding:12px 10px 14px;box-shadow:0 8px 22px #0007,inset 0 1px 0 #ffffff10;align-content:start}#g0{gap:22px}#g0>article.pb p{text-wrap:balance;max-width:36ch;line-height:1.4}#g0>article.pb p .sn{display:block}#g0>article.pb b{font-size:1.15rem}</style><script src="/nbn-zerkalo/sf-timeline.js?v=3"></script>
+<script>(()=>{const STK={"янтарь": "amber", "рубин": "ruby", "розовый кварц": "rose", "нефрит": "jade", "малахит": "malachite", "аметист": "amethyst", "цитрин": "citrine", "сердолик": "carnelian", "лабрадорит": "labradorite", "полосатый агат": "agate", "серая яшма": "jasper", "тигровый глаз": "tigereye", "родонит": "rhodonite", "хризопраз": "chrysoprase", "лунный камень": "moonstone"};const stl=t=>String(t).split(/\s+и\s+/).map(w=>{const k=STK[w.trim().toLowerCase()];return k?`<a class="stl" href="#st-${k}">${esc(w)}</a>`:esc(w)}).join(" и ");const g=document.getElementById("lg"),esc=t=>String(t||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);let OUR=[];
+const mine=()=>{try{const a=JSON.parse(localStorage.getItem("sf-kameshki")||"[]");return Array.isArray(a)?a:[]}catch{return[]}};
+function draw(){const E=window.sfKamEdits?sfKamEdits():{};const L=[...OUR.map(x=>{const e=E[x.n]||{},o={...x,our:1};for(const k of ["who","life","y1","y2"])if(e[k])o[k]=e[k];if(e.ph){o.ph=e.ph;o.img=null}if(e.y1||e.y2)o.yt="";return o}),...mine().filter(x=>x.life||x.y1||x.doc||x.ph).map(x=>({n:x.n,who:"Мой друг",c:x.c,ph:x.ph,y1:x.y1,y2:x.y2,life:x.life||x.t,doc:x.doc,thx:x.thx}))];
+ L.forEach((x,i)=>{x._i=i;x.t=x.n;x.s=x.y1||"";x.yr=+x.y1||null});
+ g.innerHTML=L.map(x=>`<article class="lp" data-i="${x._i}">${x.img?`<img src="/nbn-zerkalo/img/kameshki/${x.img}.webp" alt="${esc(x.n)}" loading="lazy">`:x.ph?`<img src="${x.ph}" alt="${esc(x.n)}" style="object-fit:contain;background:#ffffff10">`:`<div class="stn" style="background:${esc(x.c||"#c9b8a6")}">${esc(x.n).slice(0,8)}</div>`}<div><b>${esc(x.n)}</b> <span class="yr">${x.yt?`· ${esc(x.yt)}`:x.y1||x.y2?`· ${esc(x.y1||"?")} — ${esc(x.y2||"?")}`:""}</span><div style="font-size:14px;opacity:.8">${esc(x.who||"")}${x.stone?` · 💎 ${stl(x.stone)}`:""}</div><p class="lt">${x.life?esc(x.life):"<span class=\"add\">Расскажи о нём — Шурик допишет историю.</span>"}</p>${x.doc?`<p class="dc">🩺 Лечил(а): <b>${esc(x.doc)}</b>${x.thx?`<span class="thx"><br>💛 ${esc(x.thx)}</span>`:""}</p>`:""}<button type="button" class="lmore" hidden>▾ Читать полностью</button>${x.our&&!x.y1&&x.life?`<p class="add yad">Годы жизни скоро добавим.</p>`:""}</div></article>`).join("");
+ g.querySelectorAll("article.lp").forEach(a=>{const t=a.querySelector(".lt"),b=a.querySelector(".lmore");if(!t||!b)return;if(t.scrollHeight>t.clientHeight+2||a.querySelector(".thx")){b.hidden=false;b.onclick=()=>{const o=a.classList.toggle("op");b.textContent=o?"▴ Свернуть":"▾ Читать полностью"}}});
+ const T=L.filter(x=>x.yr).map(x=>({...x,t:x.n,s:String(x.yr)}));const tb=document.getElementById("tlp");
+ if(window.SFTime&&T.length>=2)SFTime.bar(tb,T,x=>{const el=g.querySelector(`[data-i="${x._i}"]`);g.querySelectorAll(".tl-hit").forEach(e=>e.classList.remove("tl-hit"));if(el){el.classList.add("tl-hit");el.scrollIntoView({behavior:"smooth",block:"center"})}});else tb.hidden=true}
+window.sfLet=draw;fetch("/nbn-zerkalo/data/pitomcy.json?v=16").then(r=>r.json()).then(j=>{OUR=j.p;draw()});})();</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js?v=9" defer></script><script src="/nbn-zerkalo/sf-audio.js?v=1" defer></script><script src="/nbn-zerkalo/sf-masya.js" defer></script>
+
+<style>.ordbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}.ordbar button{border:1px solid #f6cb5c88;background:#0005;color:#f6cb5c;border-radius:999px;padding:8px 16px;font:800 15px inherit;cursor:pointer}.ordbar span{color:var(--muted);font-weight:700;font-size:.92rem;max-width:60ch;text-align:center}
+.garden.ord>article.pb{outline:2px dashed #f6cb5c88;outline-offset:4px;border-radius:16px;cursor:grab;touch-action:none;position:relative;user-select:none}
+.garden.ord>article.pb.drag{opacity:.55;outline-style:solid;cursor:grabbing}
+.garden.ord>article.pb *{pointer-events:none}.garden.ord>article.pb .oa{pointer-events:auto}
+.oa{position:absolute;top:-10px;z-index:3;border:0;border-radius:50%;width:34px;height:34px;background:#f6cb5c;color:#1a1406;font:900 16px inherit;cursor:pointer}.oa.l{left:-8px}.oa.r{right:-8px}
+.onum{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#1a1406;color:#f6cb5c;border:1px solid #f6cb5c;border-radius:999px;padding:0 10px;font:800 13px inherit;z-index:3}</style>
+<script>
+(()=>{const g=document.getElementById("g0");if(!g)return;const K="sf-kam-order",nm=a=>(a.querySelector("b")||{}).textContent?.trim()||"";
+const cards=()=>[...g.querySelectorAll(":scope>article.pb")];const orig=cards().map(nm);
+function apply(o){if(!o)return;const m=new Map(cards().map(a=>[nm(a),a]));o.forEach(n=>{const a=m.get(n);if(a){g.append(a);m.delete(n)}});m.forEach(a=>g.append(a))}
+function save(){const o=cards().map(nm);try{localStorage.setItem(K,JSON.stringify(o));localStorage.removeItem("sf-polka-order")}catch{}nums();const pl=document.querySelector("#polka .pl");if(pl){const m=new Map([...pl.children].map(e=>[e.dataset.n,e]));o.forEach(n=>{const e=m.get(n);if(e){pl.append(e);m.delete(n)}});m.forEach(e=>pl.append(e))}}
+function nums(){cards().forEach((a,i)=>{let n=a.querySelector(".onum");if(g.classList.contains("ord")){if(!n){n=document.createElement("span");n.className="onum";a.append(n)}n.textContent=i+1}else n&&n.remove()})}
+try{apply(JSON.parse(localStorage.getItem(K)||"null"))}catch{}
+let on=false,drag=null;const B=id=>document.getElementById(id);
+function mode(v){on=v;g.classList.toggle("ord",on);B("ordgo").textContent=on?"✓ Готово":"✋ Переставить камешки";["ordhint","ordcopy","ordreset"].forEach(i=>B(i).hidden=!on);
+ cards().forEach(a=>{a.querySelectorAll(".oa").forEach(x=>x.remove());if(on){[["l","◀",-1],["r","▶",1]].forEach(([c,t,d])=>{const b=document.createElement("button");b.type="button";b.className="oa "+c;b.textContent=t;b.title=d<0?"Раньше":"Позже";b.onclick=e=>{e.stopPropagation();const L=cards(),i=L.indexOf(a),j=i+d;if(j<0||j>=L.length)return;d<0?g.insertBefore(a,L[j]):g.insertBefore(a,L[j].nextSibling);save()};a.append(b)})}});nums()}
+B("ordgo").onclick=()=>mode(!on);
+B("ordreset").onclick=()=>{apply(orig);try{localStorage.removeItem(K)}catch{}nums()};
+B("ordcopy").onclick=()=>{const t="Порядок камешков: "+cards().map((a,i)=>(i+1)+". "+nm(a)).join(", ");const ok=()=>{B("ordcopy").textContent="Скопировано ✓ — пришли Шурику";setTimeout(()=>B("ordcopy").textContent="📋 Скопировать порядок",2500)};(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>prompt?ok():0)};
+g.addEventListener("pointerdown",e=>{if(!on||e.target.closest(".oa"))return;const a=e.target.closest("article.pb");if(!a||a.parentNode!==g)return;e.preventDefault();drag=a;a.classList.add("drag");g.setPointerCapture(e.pointerId)});
+g.addEventListener("pointermove",e=>{if(!drag)return;const el=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest("article.pb")).find(x=>x&&x!==drag&&x.parentNode===g);
+ if(innerHeight-e.clientY<60)scrollBy(0,12);else if(e.clientY<60)scrollBy(0,-12);if(!el)return;const r=el.getBoundingClientRect(),before=(e.clientY<r.top+r.height/2&&e.clientY<r.bottom)&&(r.width>innerWidth*.6||e.clientX<r.left+r.width/2)||e.clientY<r.top;g.insertBefore(drag,before?el:el.nextSibling);nums()});
+const end=()=>{if(!drag)return;drag.classList.remove("drag");drag=null;save()};g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);
+g.addEventListener("click",e=>{if(on&&!e.target.closest(".oa")){e.preventDefault();e.stopPropagation()}},true);
+})();
+</script>
+<script>(()=>{const sp=p=>{if(!p||p.dataset.sn===p.textContent)return;const t=p.textContent.trim();const parts=t.match(/[^.!?…]+[.!?…]+[»"]?|[^.!?…]+$/g);if(!parts||parts.length<2){p.dataset.sn=p.textContent;return}p.innerHTML="";parts.forEach(x=>{const s=document.createElement("span");s.className="sn";s.textContent=x.trim().replace(/ — /g,"\u00a0— ");p.append(s)});p.dataset.sn=p.textContent};
+const run=()=>document.querySelectorAll("#g0>article.pb>p").forEach(sp);run();new MutationObserver(()=>run()).observe(document.getElementById("g0")||document.body,{childList:true,subtree:true,characterData:true})})();</script><script src="/nbn-zerkalo/sf-3dsize.js?v=6"></script><script src="/nbn-zerkalo/sf-polka.js?v=7"></script><script>(()=>{const h=document.querySelector("h1");if(!h)return;let busy=0;const fit=()=>{if(busy)return;busy=1;h.style.fontSize="";h.style.whiteSpace="";h.style.overflow="";h.style.maxWidth="";if(innerWidth>=640){const box=h.clientWidth;h.style.maxWidth=box+"px";h.style.whiteSpace="nowrap";h.style.overflow="hidden";let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>box+1&&f>18){f-=1;h.style.fontSize=f+"px"}}requestAnimationFrame(()=>busy=0)};fit();addEventListener("resize",fit);new MutationObserver(()=>requestAnimationFrame(()=>requestAnimationFrame(fit))).observe(h,{childList:true,subtree:true,characterData:true});document.fonts&&document.fonts.ready.then(fit)})();</script><script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/js/sf-share-song.js?v=2" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

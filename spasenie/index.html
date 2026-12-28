@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Спасти животное — Studio Factura</title>
+<meta name="description" content="Нашли щенков или котят, раненую собаку или кошку? Что делать по шагам, куда звонить в вашем городе, как отправить фото и где пожертвовать приюту — в Литве и в любой точке мира.">
+<meta property="og:title" content="Спасти животное — что делать и куда звонить"><meta property="og:image" content="https://studiofactura.com/img/kameshki/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0b0f0c;--panel:#141b16;--panel2:#1b241e;--ink:#eef3ee;--muted:#a9b6ad;--line:#2a372f;--green:#6fd39a;--gold:#f6cf63;--red:#ff7a6b;--f-d:"Rubik","Segoe UI",system-ui,sans-serif;--f-b:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#1e3a2a,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 var(--f-b)}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+a{color:var(--green);overflow-wrap:anywhere}
+.top a{color:var(--gold);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;display:grid;gap:10px;padding-top:10px}
+h1{margin:0;font:800 clamp(2rem,6.5vw,3rem)/1.08 var(--f-d);color:var(--green)}
+.lead{margin:0 auto;max-width:60ch;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.jump a{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;text-decoration:none;color:var(--ink);font-weight:800}
+.jump a.sos{background:var(--red);color:#2a0905;border-color:var(--red)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:12px}
+section>*{min-width:0}
+h2{margin:0;font:800 1.45rem/1.2 var(--f-d);color:var(--gold)}
+h3{margin:4px 0 0;font:800 1.08rem var(--f-d)}
+p{margin:0}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;background:var(--panel2);border-radius:14px;padding:10px 12px 10px 50px}
+ol.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#06210f;font:800 15px/28px var(--f-d);text-align:center}
+.no{color:var(--red);font-weight:800}
+.cities{display:flex;flex-wrap:wrap;gap:8px}
+.cities button{font:800 15px var(--f-b);border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer}
+.cities button[aria-pressed="true"]{background:var(--green);color:#06210f;border-color:var(--green)}
+.contact{display:grid;gap:10px}
+.ct{background:var(--panel2);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.ct b{font-size:1.02rem}.ct small{color:var(--muted)}
+.tel{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:var(--green);color:#06210f;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 14px;margin-top:4px}
+.tel.alt{background:transparent;color:var(--green);border:1px solid var(--green)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:800 16px var(--f-b);border:0;border-radius:999px;padding:11px 18px;cursor:pointer;background:var(--gold);color:#1a1406;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.btn.g{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:80px}
+#prev{max-width:100%;border-radius:14px;display:none}
+.note{background:#00000040;border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px}
+.note.r{border-color:var(--red)}
+.don{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px}
+.dn{background:var(--panel2);border-radius:14px;padding:12px 14px;display:grid;gap:4px;text-decoration:none;color:var(--ink)}
+.dn b{color:var(--green)}.dn small{color:var(--muted)}
+.love{text-align:center;color:#c9a14a;font-style:italic;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px}
+</style>
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/nbn-zerkalo/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/vladas/">🩺 Доктор Владас</a><a href="/nbn-zerkalo/memory-stones/">💎 Камешки питомцев</a></nav>
+
+<header>
+  <h1>🐾 Спасти животное</h1>
+  <p class="lead">Однажды мы с Лизой нашли коробку со щенками и не знали, что с ними делать и куда звонить. Чтобы с вами так не было — здесь всё по шагам: что делать, куда звонить в вашем городе, как отправить фото и где помочь приюту.</p>
+  <div class="jump"><a class="sos" href="#nashli">🆘 Я нашёл животное</a><a href="#gorod">📞 Куда звонить</a><a href="#foto">📸 Фото и место</a><a href="#pomoch">💛 Пожертвовать</a></div>
+</header>
+
+<section id="nashli">
+  <h2>🆘 Нашли щенков, котят или раненое животное</h2>
+  <ol class="steps">
+    <li><b>Сначала безопасность.</b> Испуганное или раненое животное может укусить. Не берите его голыми руками — накройте полотенцем или курткой. Детям — только вместе со взрослыми.</li>
+    <li><b>Тепло.</b> Малыши сами не держат тепло. Оставьте их вместе в коробке, подстелите ткань, рядом — бутылку с тёплой водой, завёрнутую в полотенце, чтобы малыш мог отползти, если жарко.</li>
+    <li><b>Не кормите сразу.</b> <span class="no">Не давайте коровье молоко</span> — от него у малышей болит живот. Холодного малыша сначала согрейте, потом кормите — только смесью для щенков или котят из зоомагазина или ветаптеки.</li>
+    <li><b>Позвоните.</b> Городской службе для бездомных животных или в круглосуточную ветклинику — номера ниже, выберите свой город. Если малыши слабые, холодные или с поносом — сразу к ветеринару.</li>
+    <li><b>Сфотографируйте и отметьте место.</b> Фото и точное место помогут службе и хозяевам, если животное потерялось. Ниже — кнопка, которая сама добавит место на карте.</li>
+    <li><b>Сообщите о находке.</b> В Литве о пойманном животном нужно сообщить полиции или самоуправлению в течение 3 дней. В Вильнюсе удобно через приложение «Tvarkau miestą» → «Rasti gyvūnai».</li>
+  </ol>
+  <p class="note r">Если животное мучают прямо сейчас — звоните <a href="tel:112">112</a>. О жестоком обращении можно сообщить и в ВМВТ (VMVT) бесплатно, круглосуточно: <a href="tel:080040403">0 800 40 403</a>.</p>
+</section>
+
+<section id="gorod">
+  <h2>📞 Куда звонить в вашем городе</h2>
+  <div class="cities" role="group" aria-label="Город">
+    <button type="button" data-c="vilnius" aria-pressed="true">Вильнюс</button>
+    <button type="button" data-c="kaunas" aria-pressed="false">Каунас</button>
+    <button type="button" data-c="klaipeda" aria-pressed="false">Клайпеда</button>
+    <button type="button" data-c="siauliai" aria-pressed="false">Шяуляй</button>
+    <button type="button" data-c="panevezys" aria-pressed="false">Паневежис</button>
+    <button type="button" data-c="world" aria-pressed="false">🌍 Другой город или страна</button>
+  </div>
+  <div class="contact" id="contact"></div>
+</section>
+
+<section id="foto">
+  <h2>📸 Фото и место — отправить службе или друзьям</h2>
+  <p>Сфотографируйте животное, напишите пару слов — и отправьте в приют, службе, в группу района или друзьям через WhatsApp, Viber, Messenger или почту.</p>
+  <label class="btn" for="ph">📷 Сделать или выбрать фото</label>
+  <input type="file" id="ph" accept="image/*" capture="environment" hidden>
+  <img id="prev" alt="Фото найденного животного">
+  <textarea id="txt" placeholder="Например: нашли коробку с 4 щенками у остановки, им несколько дней, замёрзли"></textarea>
+  <div class="row">
+    <button type="button" class="btn g" id="loc">📍 Добавить моё место</button>
+    <button type="button" class="btn" id="send">📤 Отправить</button>
+  </div>
+  <p id="locinfo" style="color:var(--muted)"></p>
+  <p style="color:var(--muted);font-size:15px">Фото никуда не загружается на наш сайт — оно уходит только тому, кому вы сами отправите.</p>
+</section>
+
+<section id="pomoch">
+  <h2>💛 Пожертвовать приюту</h2>
+  <p>Даже небольшая сумма — это корм, прививки и лечение. Выберите приют в Литве или найдите приют в любом городе мира.</p>
+  <h3>🇱🇹 Литва</h3>
+  <div class="don">
+    <a class="dn" href="https://lese.lt/parama/"><b>Lesė</b><small>Вильнюс и Каунас · +370 605 33452</small></a>
+    <a class="dn" href="https://sos-gyvunai.lt/paremk/"><b>SOS gyvūnai</b><small>под Вильнюсом · +370 683 39826 · можно и SMS 1469 (5 €)</small></a>
+    <a class="dn" href="https://tautmilesgloba.lt/finansine-parama/"><b>Tautmilės globa</b><small>Вильнюс · +370 650 71786</small></a>
+    <a class="dn" href="https://nuaras.lt/parama/"><b>Nuaro fondas</b><small>Каунас, Алитус, Клайпеда · +370 37 322 333</small></a>
+    <a class="dn" href="https://penktakoja.lt/finansine-parama/"><b>Penkta koja</b><small>Каунасский район · +370 685 20133</small></a>
+    <a class="dn" href="https://www.mazasdraugas.lt/parama-2/"><b>Mažas draugas</b><small>Паневежский район · +370 678 46174</small></a>
+  </div>
+  <h3>🌍 Весь мир</h3>
+  <div class="don">
+    <a class="dn" href="https://donate.four-paws.org/s/help-strays"><b>FOUR PAWS</b><small>Бездомные животные по всему миру</small></a>
+    <a class="dn" href="https://give.ifaw.org/page/donate"><b>IFAW</b><small>Международный фонд защиты животных</small></a>
+    <a class="dn" href="https://www.worldanimalprotection.org/support-us/act-now/"><b>World Animal Protection</b><small>Защита животных в 50+ странах</small></a>
+    <a class="dn" href="https://donate.humaneworld.org/page/160655/donate/1?locale=en-US"><b>Humane World for Animals</b><small>Бывшие Humane Society / HSI</small></a>
+    <a class="dn" href="https://www.rspca.org.uk/getinvolved/donate"><b>RSPCA</b><small>Великобритания</small></a>
+    <a class="dn" href="https://www.petfinder.com/animal-shelters-and-rescues/search/"><b>Petfinder</b><small>Поиск приютов в США и Канаде</small></a>
+  </div>
+  <h3>🔎 Приют в любом городе</h3>
+  <div class="row"><input type="text" id="city" placeholder="Город, например: Львов, Рига, Варшава" aria-label="Город"><a class="btn" id="findShelter" href="https://www.google.com/maps/search/animal+shelter+near+me">🗺 Найти приюты</a></div>
+  <p class="note">Перед пожертвованием загляните на сайт приюта: настоящие приюты показывают своих животных, адрес и отчёты о том, куда идут деньги.</p>
+</section>
+
+<section>
+  <h2>🌟 Ваша история спасения</h2>
+  <p>Спасли щенка, котёнка или ёжика? Расскажите — лучшие истории станут мультиками студии, как истории Банджи, Балу и Вуди с доктором Владасом.</p>
+  <div class="row"><a class="btn g" href="mailto:partners@studiofactura.com?subject=Наша история спасения">✉️ Рассказать историю</a><a class="btn g" href="/vladas/">🩺 Доктор Владас</a><a class="btn g" href="/nbn-zerkalo/memory-stones/">💎 Камешки питомцев</a></div>
+</section>
+
+<p class="love">Сделано с любовью!</p>
+<footer>Номера проверены по сайтам служб и приютов в октябре 2026. Нашли ошибку — напишите <a href="mailto:partners@studiofactura.com">partners@studiofactura.com</a>.</footer>
+</div>
+
+<script>
+const C={
+vilnius:[
+ {t:"Vilniaus gyvūnų globos namai (Grinda)",d:"Городская служба: заберут бездомное животное, первая ветпомощь, учёт найденных. Пн–пт 7–19, сб–вс 9–16.",tel:["+370 652 57707","1355"],web:"https://vggn.grinda.lt/"},
+ {t:"8 drambliai — ветклиника 24/7",d:"Круглосуточно. Tolimoji g. 2B, Павильнис.",tel:["+370 612 88788"],web:"https://www.8drambliai.lt/71"},
+ {t:"Lesė — приют",d:"Dvaro g. 1, Буйвидишкес.",tel:["+370 605 33452"],web:"https://lese.lt/"},
+ {t:"SOS gyvūnai — приют",d:"Eglinės g. 17, Кейджяй. Ежедневно 10–18.",tel:["+370 683 39826"],web:"https://sos-gyvunai.lt/"}],
+kaunas:[
+ {t:"Nuaro fondas Kaunas",d:"Šv. Gertrūdos g. 46. Пн–пт 9–17.",tel:["+370 37 322 333","+370 600 05551"],web:"https://nuaras.lt/"},
+ {t:"Ветклиника LSMU — круглосуточно",d:"Круглосуточно, дежурный ветеринар. Tilžės g. 18, корпус 14, вход № 2.",tel:["+370 620 78353"],web:"https://sgk.lsmuni.lt/lt/kontaktai"},
+ {t:"Siaurio Šnauceris — дежурный ветеринар 24/7",d:"Technikos g. 39.",tel:["+370 655 55818"],web:"https://www.snaucerisvet.lt/paslauga/skubi-pagalba/"},
+ {t:"Lesė — Каунас",d:"Отделение приюта Lesė.",tel:["+370 604 26451"],web:"https://lese.lt/"}],
+klaipeda:[
+ {t:"Nuaras — южная часть города",d:"От ул. Sausio 15-osios до Rimkų g. Пн–пт 12–17, сб 12–15.",tel:["+370 46 314 040","+370 687 36888"],web:"https://www.klaipeda.lt/lt/gyvenimo-atvejai/turiu-augintini/beglobiai-gyvunai-pasimete-gyvunai-incidentai/12996"},
+ {t:"Būk mano draugas — северная часть и Смильтине",d:"Линия 24 часа.",tel:["+370 614 36617"],web:"https://www.klaipeda.lt/lt/gyvenimo-atvejai/turiu-augintini/beglobiai-gyvunai-pasimete-gyvunai-incidentai/12996"},
+ {t:"8 drambliai Клайпеда — ветклиника 24/7",d:"Liepų g. 73.",tel:[],web:"https://www.8drambliai.lt/"}],
+siauliai:[
+ {t:"Шяуляйское самоуправление",d:"Подскажут, какая служба заберёт животное.",tel:["1863","+370 41 509 490"],web:"https://www.siauliai.lt/page/view/749"}],
+panevezys:[
+ {t:"Panevėžio specialus autotransportas",d:"Бездомные животные: тема № 5. Пн–пт 7:30–17:00. Pilėnų g. 43.",tel:["+370 60 7777 60"],web:"https://www.psa.lt/benamiai-gyvunai/"},
+ {t:"Mažas draugas — приют",d:"Паневежский район.",tel:["+370 678 46174"],web:"https://www.mazasdraugas.lt/"}],
+world:[]};
+const fmt=n=>n;
+const box=document.getElementById("contact");
+function show(c){
+ document.querySelectorAll(".cities button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c?"true":"false"));
+ box.innerHTML="";
+ for(const x of C[c]){const d=document.createElement("div");d.className="ct";
+  d.innerHTML=`<b></b><small></small><div class="row"></div>`;d.querySelector("b").textContent=x.t;d.querySelector("small").textContent=x.d;
+  const r=d.querySelector(".row");x.tel.forEach((n,i)=>{const a=document.createElement("a");a.className="tel"+(i?" alt":"");a.href="tel:"+n.replace(/\s/g,"");a.textContent="📞 "+fmt(n);r.appendChild(a)});
+  if(x.web){const a=document.createElement("a");a.className="tel alt";a.href=x.web;a.textContent="🌐 Сайт";r.appendChild(a)}
+  box.appendChild(d)}
+ const m=document.createElement("div");m.className="ct";
+ m.innerHTML=(c==="world"?"<b>В любом городе мира</b><small>Карта сама найдёт ближайшие к вам места.</small>":"<b>Рядом с вами</b><small>Если до службы не дозвониться — ближайшие клиники и приюты на карте.</small>")+'<div class="row"><a class="tel" href="https://www.google.com/maps/search/emergency+vet+near+me">🗺 Ветклиника рядом</a><a class="tel alt" href="https://www.google.com/maps/search/animal+shelter+near+me">🗺 Приют рядом</a></div>';
+ box.appendChild(m);
+ if(c==="world"){const n=document.createElement("p");n.className="note";n.innerHTML="Экстренный номер в Европе — <a href='tel:112'>112</a>. Во многих странах есть городские службы для бездомных животных: спросите в ближайшей ветклинике.";box.appendChild(n)}
+}
+document.querySelectorAll(".cities button").forEach(b=>b.onclick=()=>show(b.dataset.c));show("vilnius");
+
+// приют в любом городе
+const city=document.getElementById("city"),fs=document.getElementById("findShelter");
+city.addEventListener("input",()=>{const v=city.value.trim();fs.href=v?"https://www.google.com/maps/search/"+encodeURIComponent("animal shelter "+v):"https://www.google.com/maps/search/animal+shelter+near+me"});
+
+// фото и место
+let file=null,where="";
+const ph=document.getElementById("ph"),prev=document.getElementById("prev"),info=document.getElementById("locinfo");
+ph.onchange=()=>{file=ph.files[0]||null;if(file){prev.src=URL.createObjectURL(file);prev.style.display="block"}};
+document.getElementById("loc").onclick=()=>{
+ if(!navigator.geolocation){info.textContent="Телефон не даёт определить место — напишите адрес в тексте.";return}
+ info.textContent="Определяю место…";
+ navigator.geolocation.getCurrentPosition(p=>{where="https://maps.google.com/?q="+p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);info.textContent="📍 Место добавлено: "+where},
+  ()=>{info.textContent="Не получилось определить место — напишите адрес в тексте."},{enableHighAccuracy:true,timeout:15000});
+};
+document.getElementById("send").onclick=async()=>{
+ const t=(document.getElementById("txt").value.trim()||"Нашли животное, нужна помощь.")+(where?"\nМесто: "+where:"")+"\n— отправлено со страницы studiofactura.com/spasenie";
+ try{
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:t});return}
+  if(navigator.share){await navigator.share({text:t});return}
+ }catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(t);info.textContent="Текст скопирован — вставьте его в мессенджер и прикрепите фото."}catch(e){info.textContent="Скопируйте текст вручную и прикрепите фото в мессенджере."}
+};
+</script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

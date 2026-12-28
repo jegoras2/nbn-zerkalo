@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мой жеребёнок и кибитка</title>
+<meta name="description" content="Детская игра: вырасти своего жеребёнка, запряги его в кибитку и проедь с табором путь цыган — от Индии до Литвы.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#0d1420;--panel:#152033;--panel2:#1c2a42;--ink:#f4f7ff;--muted:#b8c4dc;--line:#2c3e60;--blue:#3d7bd9;--green:#2f9d55;--red:#e2463c;--acc:#ffd36b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+h1{font:800 1.7rem/1.15 Rubik,sans-serif;margin:6px 0 4px;color:var(--acc)}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.top a{color:var(--muted);text-decoration:none;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.hidden{display:none!important}
+.btn{font:800 1.05rem Nunito,sans-serif;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;color:#1a1406;background:var(--acc);min-height:56px}
+.btn.alt{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.acts .btn{font-size:1.15rem}
+.stage{position:relative;height:300px;border-radius:18px;overflow:hidden;background:linear-gradient(#8fd0ff 0%,#cdeeff 55%,#7cc46a 56%,#5aa64c 100%)}
+.sun{position:absolute;right:26px;top:20px;width:54px;height:54px;border-radius:50%;background:#ffe27a;box-shadow:0 0 30px #ffe27a}
+.foal{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);height:60%;width:auto;transition:height .6s;user-select:none;filter:drop-shadow(0 8px 6px #0005)}
+.foal.hop{animation:hop .5s}
+@keyframes hop{0%,100%{transform:translateX(-50%)}40%{transform:translateX(-50%) translateY(-18px)}}
+.pop{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);font-size:2.4rem;opacity:0;pointer-events:none}
+.pop.go{animation:pop 1.1s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-60px) scale(1.2)}}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;font-weight:800}
+.bar i{display:block;height:16px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.bar i b{display:block;height:100%;width:50%;background:var(--green);border-radius:99px;transition:width .4s}
+.grow{margin-top:10px;font-weight:800;color:var(--acc)}
+.say{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:var(--panel2);border-radius:16px;padding:12px}
+.say img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:#fff2}
+.say p{margin:0}
+input[type=text]{font:inherit;font-size:1.2rem;width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#0b1220;color:var(--ink);margin:10px 0}
+canvas{display:block;width:100%;height:auto;border-radius:18px;background:#8fd0ff;touch-action:manipulation}
+.hud{display:flex;justify-content:space-between;font-weight:800;margin:8px 2px 0;gap:8px;flex-wrap:wrap}
+#yardGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}#yardGrid button{border:3px solid transparent;border-radius:14px;background:#fff8;padding:4px;cursor:pointer;height:84px;display:flex;align-items:center;justify-content:center;font:800 .8rem Nunito,sans-serif}#yardGrid button.on{border-color:var(--green)}#yardGrid img{max-width:100%;max-height:100%;object-fit:contain}
+.map{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.map span{padding:6px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:.9rem;color:var(--muted)}
+.map span.on{background:var(--acc);color:#1a1406;border-color:var(--acc)}
+.map span.done{color:var(--ink);border-color:var(--green)}
+.note{color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="/roma/">← Вселенная цыган</a><button class="btn alt" id="snd" type="button" style="min-height:44px;padding:8px 14px">🔊 Звук</button></div>
+<h1>🐴 Мой жеребёнок и кибитка</h1>
+
+<!-- 1. Имя -->
+<section class="card" id="sName">
+<p style="margin:0">У тебя родился жеребёнок! Он маленький и ещё качается на тонких ножках. Придумай ему имя.</p>
+<input type="text" id="nm" maxlength="16" placeholder="Например: Вихрь, Звёздочка, Уголёк" aria-label="Имя жеребёнка" autocomplete="off">
+<button class="btn" id="nmOk" type="button" style="width:100%">✨ Назвать</button>
+</section>
+
+<!-- 2. Забота -->
+<section class="card hidden" id="sCare">
+<div class="stage" id="stage"><div class="sun"></div><img class="foal" id="foal" src="/nbn-zerkalo/img/cygane/igra/kon-0.webp" alt="Жеребёнок"><div class="pop" id="pop"></div></div>
+<div class="bars">
+<div class="bar">🥕 Сытость<i><b id="bFood"></b></i></div>
+<div class="bar">🫧 Чистота<i><b id="bClean"></b></i></div>
+<div class="bar">💛 Радость<i><b id="bJoy"></b></i></div>
+</div>
+<p class="grow" id="growTx"></p>
+<div class="acts">
+<button class="btn" type="button" data-a="food">🥕 Покормить</button>
+<button class="btn" type="button" data-a="clean">🪥 Почистить</button>
+<button class="btn" type="button" data-a="play">🌼 Погулять на лугу</button>
+<button class="btn" type="button" data-a="song">🎻 Сыграть песенку</button>
+</div>
+<button class="btn hidden" id="toRoad" type="button" style="width:100%;margin-top:12px;background:var(--green);color:#fff">🛞 Запрячь в кибитку и отправиться в путь!</button>
+<div class="say"><img src="/nbn-zerkalo/img/shurik/front.webp" alt="Шурик"><p id="shurik1">Корми, чисти, гуляй и пой — и жеребёнок вырастет в сильного коня. Тогда он повезёт твою кибитку!</p></div>
+</section>
+
+<!-- 3. Дорога -->
+<section class="card hidden" id="sRoad">
+<div class="map" id="map"></div>
+<canvas id="cv" width="520" height="380" aria-label="Кибитка едет по дороге. Нажми на экран или пробел, чтобы перепрыгнуть камень"></canvas>
+<div class="hud"><span id="hLives"></span><span id="hNotes"></span><span id="hDist"></span></div>
+<p class="note">Нажимай на дорогу (или пробел), чтобы кибитка перепрыгнула камень. Собирай 🎵 нотки и 🌼 цветы.</p>
+<div class="say"><img src="/nbn-zerkalo/img/shurik/front.webp" alt="Шурик"><p id="shurik2"></p></div>
+<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+<button class="btn" id="go" type="button">▶ Поехали!</button>
+<button class="btn alt" id="back" type="button">🐴 К коню</button>
+<button class="btn alt" id="yardBtn" type="button">🛞 Выбрать повозку</button>
+</div>
+<div id="yard" class="hidden"><p class="note" style="margin:12px 0 6px">Выбери, на чём поедет твой конь:</p><div id="yardGrid"></div></div>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const ls={get(k,d){try{const v=localStorage.getItem("sfKon:"+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("sfKon:"+k,JSON.stringify(v))}catch{}}};
+let st=ls.get("st",null)||{name:"",food:50,clean:50,joy:50,grow:0,level:0,best:0};
+const save=()=>ls.set("st",st);
+const GROW_MAX=12; // сколько добрых дел нужно, чтобы вырос
+let sound=ls.get("snd",true);
+let ac=null;
+const beep=(f,d=.12,t="triangle",v=.15)=>{if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const tune=n=>n.forEach((f,i)=>setTimeout(()=>beep(f,.18),i*140));
+const paintSnd=()=>{$("snd").textContent=sound?"🔊 Звук":"🔇 Без звука"};
+$("snd").onclick=()=>{sound=!sound;ls.set("snd",sound);paintSnd()};paintSnd();
+
+function show(id){["sName","sCare","sRoad"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"})}
+
+// ---------- 1. Имя ----------
+$("nmOk").onclick=()=>{const v=$("nm").value.trim();if(!v){$("nm").focus();return}st.name=v.slice(0,16);save();tune([523,659,784]);care()};
+$("nm").onkeydown=e=>{if(e.key==="Enter")$("nmOk").click()};
+
+// ---------- 2. Забота ----------
+const SAY={
+ food:["Хрум-хрум! {N} любит морковку и яблоки.","Ням! Овёс делает ноги сильными."],
+ clean:["Блестит, как звёздочка! Конь любит, когда его чистят.","Грива расчёсана — теперь {N} настоящий красавец!"],
+ play:["{N} скачет по лугу и машет хвостом!","На лугу пахнет клевером. {N} счастлив!"],
+ song:["Скрипка поёт — и {N} слушает, навострив ушки.","Цыганская песня — лучшая колыбельная для коня."]};
+const POP={food:"🥕",clean:"🫧",play:"🌼",song:"🎵"};
+const NOTES={food:[392,523],clean:[659,784],play:[523,659,784],song:[659,587,523,659]};
+function stageTx(){const g=st.grow;return g>=GROW_MAX?"🐎 "+st.name+" вырос — теперь это сильный конь!":g>=GROW_MAX/2?"🐴 "+st.name+" подрос — уже бегает быстрее ветра. Ещё "+(GROW_MAX-g)+" добрых дел.":"🐴 "+st.name+" ещё маленький. До взрослого коня — "+(GROW_MAX-g)+" добрых дел."}
+function paint(){
+ $("bFood").style.width=st.food+"%";$("bClean").style.width=st.clean+"%";$("bJoy").style.width=st.joy+"%";
+ [["bFood",st.food],["bClean",st.clean],["bJoy",st.joy]].forEach(([id,v])=>$(id).style.background=v<30?"var(--red)":v<60?"var(--acc)":"var(--green)");
+ const g=Math.min(st.grow,GROW_MAX)/GROW_MAX,k=g>=1?4:Math.min(3,Math.floor(g*4));const src="/nbn-zerkalo/img/cygane/igra/kon-"+k+".webp";if(!$("foal").src.endsWith(src))$("foal").src=src;$("foal").style.height=(52+g*36)+"%";
+ $("growTx").textContent=stageTx();$("toRoad").classList.toggle("hidden",st.grow<GROW_MAX);
+}
+function care(){show("sCare");paint()}
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+ const a=b.dataset.a,key={food:"food",clean:"clean",play:"joy",song:"joy"}[a];
+ const before=st[key];st[key]=Math.min(100,st[key]+(a==="song"?20:30));
+ ["food","clean","joy"].forEach(k=>{if(k!==key)st[k]=Math.max(0,st[k]-6)});
+ if(before<95)st.grow++;
+ const ok=st.food>15&&st.clean>15&&st.joy>15;
+ const p=$("pop");p.textContent=POP[a];p.classList.remove("go");void p.offsetWidth;p.classList.add("go");
+ tune(NOTES[a]);const fo=$("foal");fo.classList.remove("hop");void fo.offsetWidth;fo.classList.add("hop");
+ const l=SAY[a];let t=l[Math.floor(Math.random()*l.length)].replaceAll("{N}",st.name);
+ if(!ok)t+=" Не забывай и про другое: смотри, какая полоска стала красной.";
+ if(st.grow===GROW_MAX){t="Ура! "+st.name+" вырос! Теперь его можно запрячь в кибитку — и в путь, как ходили наши предки.";tune([523,659,784,1047])}
+ $("shurik1").textContent=t;save();paint()});
+$("toRoad").onclick=()=>road();
+
+// ---------- 3. Дорога ----------
+const LV=[
+ {n:"Индия",to:"Индию",sky:["#ffb86b","#ffe3a8"],ground:"#c98a3c",fact:"Много сотен лет назад предки цыган жили в Индии. Оттуда начался их долгий путь на запад."},
+ {n:"Персия",to:"Персию",sky:["#f7c46c","#fff0c9"],ground:"#d1a35a",fact:"По дороге табор прошёл через Персию. Там цыгане были знамениты как музыканты."},
+ {n:"Армения",to:"Армению",sky:["#9fd3ff","#e6f4ff"],ground:"#7da35b",fact:"Потом путь лёг через горы Армении. В языке романи до сих пор живут слова, подхваченные в пути."},
+ {n:"Византия",to:"Византию",sky:["#8cc8ff","#d9efff"],ground:"#8fb35c",fact:"В Византии цыгане славились как кузнецы и знатоки коней."},
+ {n:"Европа",to:"Европу",sky:["#7fc2ff","#d5ecff"],ground:"#5aa64c",fact:"Почти шестьсот лет назад табор пришёл в Европу. Цыганская скрипка и гитара зазвучали по всему свету."},
+ {n:"Литва",to:"Литву",sky:["#6cb4ff","#cfe8ff"],ground:"#4f9a45",fact:"И вот — Литва. Цыгане живут здесь уже больше пятисот лет. Это и их дом!"}];
+const cv=$("cv"),cx=cv.getContext("2d"),W=cv.width,H=cv.height,GY=H-70;
+const NC=42,CIMG={};
+function cartImg(n){if(!n)return null;let i=CIMG[n];if(!i){i=CIMG[n]=new Image();i.src="/nbn-zerkalo/img/cygane/igra/povozki/v"+String(n).padStart(2,"0")+".webp";i.onload=()=>{if(!raf)draw()}}return i.complete&&i.naturalWidth?i:null}
+function yardPaint(){const gr=$("yardGrid");gr.innerHTML="";for(let n=0;n<=NC;n++){const b=document.createElement("button");b.type="button";b.className=(st.cart||0)===n?"on":"";if(n){const im=new Image();im.src="/nbn-zerkalo/img/cygane/igra/povozki/v"+String(n).padStart(2,"0")+".webp";im.alt="Повозка "+n;b.appendChild(im)}else b.textContent="🎪 Кибитка";b.onclick=()=>{st.cart=n;save();cartImg(n);yardPaint();if(!raf)draw()};gr.appendChild(b)}}
+$("yardBtn").onclick=()=>{const y=$("yard");y.classList.toggle("hidden");if(!y.classList.contains("hidden"))yardPaint()};
+let g=null,raf=0;const HORSE=new Image();HORSE.src="/nbn-zerkalo/img/cygane/igra/kon-4.webp";HORSE.onload=()=>{if(!raf)draw()};
+function mapPaint(){$("map").innerHTML=LV.map((l,i)=>'<span class="'+(i<st.level?"done":i===st.level?"on":"")+'">'+(i<st.level?"✅ ":"")+l.n+"</span>").join("")}
+function road(){show("sRoad");st.level=Math.min(st.level,LV.length-1);mapPaint();$("shurik2").textContent="Едем в "+LV[st.level].to+"! "+st.name+" везёт кибитку. Перепрыгивай камни!";idle()}
+$("back").onclick=()=>{stop();care()};
+function newGame(){const L=st.level;return{t:0,dist:0,goal:900+L*150,speed:4+L*.5,y:0,vy:0,lives:3,notes:0,obs:[],gifts:[],next:60,over:false,win:false,hurt:0,wheel:0}}
+function jump(){if(!g||g.over)return;if(g.y===0){g.vy=12.5;beep(660,.08)}}
+cv.addEventListener("pointerdown",e=>{e.preventDefault();jump()});
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&!$("sRoad").classList.contains("hidden")){e.preventDefault();jump()}});
+$("go").onclick=()=>{if(st.level>=LV.length){st.level=0;save();mapPaint()}g=newGame();$("go").classList.add("hidden");stop();loop()};
+function stop(){cancelAnimationFrame(raf);raf=0}
+function idle(){g=newGame();draw();hud();$("go").classList.remove("hidden");$("go").textContent="▶ Поехали!"}
+function hud(){$("hLives").textContent="Жизни: "+"❤️".repeat(g.lives)+"🤍".repeat(3-g.lives);$("hNotes").textContent="🎵 "+g.notes;$("hDist").textContent="🛤 "+Math.min(100,Math.round(g.dist/g.goal*100))+"%"}
+function loop(){
+ g.t++;g.dist+=g.speed/4;g.wheel+=g.speed*.06;
+ g.vy-=.7;g.y=Math.max(0,g.y+g.vy);if(g.y===0)g.vy=0;
+ if(--g.next<=0){if(Math.random()<.6)g.obs.push({x:W+20,w:34+Math.random()*16});else g.gifts.push({x:W+20,y:60+Math.random()*80,k:Math.random()<.6?"🎵":"🌼"});g.next=Math.max(38,80-st.level*6)+Math.random()*50}
+ g.obs.forEach(o=>o.x-=g.speed);g.gifts.forEach(o=>o.x-=g.speed);
+ const kx=150,ky=GY-g.y;
+ g.obs=g.obs.filter(o=>{if(!o.hit&&o.x<kx+40&&o.x+o.w>kx-60&&g.y<26){o.hit=1;if(!g.hurt){g.lives--;g.hurt=50;beep(180,.25,"sawtooth",.12)}}return o.x>-60});
+ g.gifts=g.gifts.filter(o=>{if(Math.abs(o.x-(kx-10))<50&&Math.abs((GY-o.y)-(ky-60))<55){g.notes++;tune([880,1175]);return false}return o.x>-40});
+ if(g.hurt)g.hurt--;
+ if(g.lives<=0){g.over=true;draw();hud();$("shurik2").textContent="Ой, кибитка задела камни. Не беда — "+st.name+" отдохнёт, и попробуем снова!";$("go").textContent="🔁 Ещё раз";$("go").classList.remove("hidden");return}
+ if(g.dist>=g.goal){g.over=true;g.win=true;draw();hud();const L=LV[st.level];st.level++;st.best+=g.notes;save();mapPaint();tune([523,659,784,1047,1319]);
+  $("shurik2").textContent="🎉 Табор проехал "+L.to+"! "+L.fact+(st.level>=LV.length?" Весь путь пройден — ты настоящий цыганский путешественник! Собрано нот за путь: "+st.best+".":" Дальше — в "+LV[st.level].to+".");
+  $("go").textContent=st.level>=LV.length?"🔁 Пройти путь заново":"▶ Ехать дальше";$("go").classList.remove("hidden");return}
+ draw();hud();raf=requestAnimationFrame(loop)}
+function draw(){
+ const L=LV[Math.min(st.level,LV.length-1)];
+ const sky=cx.createLinearGradient(0,0,0,GY);sky.addColorStop(0,L.sky[0]);sky.addColorStop(1,L.sky[1]);cx.fillStyle=sky;cx.fillRect(0,0,W,H);
+ cx.fillStyle="#ffe27a";cx.beginPath();cx.arc(W-70,55,28,0,7);cx.fill();
+ // дальние холмы
+ const off=(g?g.dist:0);
+ cx.fillStyle="#0002";for(let i=-1;i<5;i++){const x=((i*260-off*0.3)%1300+1300)%1300-260;cx.beginPath();cx.ellipse(x,GY+10,180,70,0,Math.PI,0);cx.fill()}
+ cx.fillStyle=L.ground;cx.fillRect(0,GY,W,H-GY);
+ cx.fillStyle="#0002";for(let i=0;i<14;i++){const x=((i*70-off*1.0*4)%980+980)%980-70;cx.fillRect(x,GY+26,36,6)}
+ cx.font="40px serif";cx.textBaseline="alphabetic";
+ g&&g.obs.forEach(o=>{cx.font=o.w+"px serif";cx.fillText("🪨",o.x,GY+6)});
+ g&&g.gifts.forEach(o=>{cx.font="34px serif";cx.fillText(o.k,o.x,GY-o.y)});
+ // кибитка + конь
+ const kx=150,ky=GY-(g?g.y:0),blink=g&&g.hurt&&Math.floor(g.hurt/5)%2;
+ if(!blink){
+  cx.save();
+  // кибитка (позади коня, слева)
+  const CI=cartImg(st.cart||0);
+  if(CI){const sc=Math.min(150/CI.naturalWidth,110/CI.naturalHeight),cw=CI.naturalWidth*sc,ch=CI.naturalHeight*sc,bob2=g&&g.y===0?Math.sin(g.t*.5)*1.2:0;cx.drawImage(CI,kx-20-cw,ky+6-ch+bob2,cw,ch)}else{
+  const bx=kx-150,by=ky-74;
+  cx.fillStyle="#b5382a";cx.fillRect(bx,by+20,110,44);
+  cx.fillStyle="#e9b44c";cx.beginPath();cx.moveTo(bx-6,by+22);cx.quadraticCurveTo(bx+55,by-30,bx+116,by+22);cx.closePath();cx.fill();
+  cx.fillStyle="#2f9d55";cx.fillRect(bx+40,by+30,26,22);cx.fillStyle="#ffd36b";cx.fillRect(bx+44,by+34,18,14);
+  cx.strokeStyle="#5a3a1a";cx.lineWidth=4;cx.beginPath();cx.moveTo(bx+108,by+52);cx.lineTo(kx-40,ky-30);cx.stroke();
+  [bx+22,bx+88].forEach(wx=>{cx.save();cx.translate(wx,ky-6);cx.rotate(g?g.wheel:0);cx.strokeStyle="#c0352b";cx.lineWidth=4;cx.beginPath();cx.arc(0,0,17,0,7);cx.stroke();cx.lineWidth=2;for(let s=0;s<16;s++){const a=s*Math.PI/8;cx.beginPath();cx.moveTo(0,0);cx.lineTo(17*Math.cos(a),17*Math.sin(a));cx.stroke()}cx.restore()});}
+  // конь
+  if(HORSE.complete&&HORSE.naturalWidth){const hh=112,hw=hh*HORSE.naturalWidth/HORSE.naturalHeight,bob=g&&g.y===0?Math.sin(g.t*.35)*2:0;cx.drawImage(HORSE,kx-58,ky-hh+8+bob,hw,hh)}else{cx.translate(kx+30,ky+4);cx.scale(-1,1);cx.font="86px serif";cx.fillText("🐎",0,0)}
+  cx.restore();
+ }
+ cx.fillStyle="#fff";cx.font="800 20px Nunito,sans-serif";cx.fillText(st.name+" · "+L.n,16,30);
+ if(g&&g.over&&g.win){cx.fillStyle="#0007";cx.fillRect(0,0,W,H);cx.fillStyle="#ffd36b";cx.font="800 34px Rubik,sans-serif";cx.textAlign="center";cx.fillText("🎉 "+L.n+"!",W/2,H/2);cx.textAlign="left"}
+ if(g&&g.over&&!g.win){cx.fillStyle="#0006";cx.fillRect(0,0,W,H);cx.fillStyle="#fff";cx.font="800 28px Rubik,sans-serif";cx.textAlign="center";cx.fillText("Попробуем ещё раз!",W/2,H/2);cx.textAlign="left"}
+}
+
+// старт
+if(!st.name)show("sName");else care();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body>
+</html>

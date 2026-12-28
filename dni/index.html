@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Календарь поздравлений — Studio Factura</title>
+<meta name="description" content="Какие сегодня дни профессий и именины, ближайшие даты и поиск именин по имени.">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#161018;--panel:#211822;--panel2:#2b2030;--ink:#f6eef3;--muted:#c4b5bf;--line:#473548;--acc:#f0b8c4;--gold:#ffd27a;--red:#ff7a7a;--green:#8fe3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#4a2a40,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding-block:12px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.wrap>*{min-width:0}
+.top a{color:var(--acc);font-weight:800;text-decoration:none}
+h1{margin:0;text-align:center;font:800 clamp(2rem,6.5vw,3.1rem)/1.1 "Rubik",sans-serif;color:var(--acc)}
+.latin{margin:4px 0 0;text-align:center;letter-spacing:.25em;color:var(--gold);font:800 .9rem "Rubik",sans-serif}
+h2{margin:0 0 8px;font:800 1.4rem/1.2 "Rubik",sans-serif;color:var(--acc)}
+h3{margin:14px 0 4px;font:800 1.08rem "Rubik",sans-serif;color:var(--gold)}
+.lead{margin:6px 0 0;text-align:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card p{margin:.55em 0}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.note{color:var(--muted);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+a{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.tile b{display:block;font:800 1.02rem "Rubik",sans-serif;margin-bottom:4px}
+.rule{border-left:4px solid var(--gold);padding-left:12px}
+.warn{border-left:4px solid var(--red);padding-left:12px;background:#2d1a20;border-radius:0 12px 12px 0;padding-block:8px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--panel2);color:var(--acc)}
+.why{border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin:8px 0;padding:0 14px}.why summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--gold)}.why[open] summary{border-bottom:1px solid var(--line)}.why p{margin:10px 0 12px}
+.red{color:var(--red);font-weight:800}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px);text-align:left}.hrow>div{min-width:0}.hrow h1,.hrow .latin,.hrow .lead{text-align:left}.hava{flex:none;width:clamp(110px,24vw,230px);height:auto;aspect-ratio:1;border-radius:24px;object-fit:cover}@media(max-width:600px){.hrow{align-items:flex-start}}
+.row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}.row b{min-width:92px;color:var(--gold)}input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit}.today{border:2px solid var(--gold)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a href="/nbn-zerkalo/imeniny/">← Что такое именины</a></div>
+<header class="hrow"><img class="hava" src="/nbn-zerkalo/img/angely/ico/kaplya.webp" alt="Календарь поздравлений" width="256" height="256"><div><h1>Календарь поздравлений</h1><p class="latin">DIES FESTI · КОГО СЕГОДНЯ ПОЗДРАВЛЯТЬ</p>
+<p class="lead">Дни профессий и именины (день ангела): что празднуют сегодня, что в ближайшую неделю и когда именины у твоего имени.</p></div></header>
+<section class="card today"><h2>🎉 Сегодня</h2><div id="today"></div></section>
+<section class="card"><h2>📅 Ближайшие 14 дней</h2><div id="soon"></div></section>
+<section class="card"><h2>🔎 Когда мои именины</h2><input id="q" placeholder="Введи имя: Николай, Татьяна, Жора…"><div id="res" style="margin-top:10px"></div>
+<p class="note">Что такое именины и откуда они пошли: <a href="/nbn-zerkalo/imeniny/">читать</a>. Даты по православному календарю даны по новому стилю, по католическому по григорианскому. Литовские vardadieniai и церковные календари иногда расходятся на день-два.</p></section>
+<section class="card"><h2>🎁 Поздравь по-своему</h2><p>Скажи тёплое слово близкому: <a href="/nbn-zerkalo/stena/">Стена признаний</a>, <a href="/nbn-zerkalo/spasibo/">Скажи спасибо</a>, <a href="/nbn-zerkalo/angely/#stena">Стена благодарности ангелам</a>. Особые открытки и поздравления от Studio Factura мы готовим.</p>
+<p><b>А кого вы поздравите сегодня?</b> Расскажите под нашими постами, лучший ответ опубликуем главным.</p></section>
+<section class="card"><h2>Как мы собирали даты</h2><p class="note">Первая версия: 17 дней профессий (международные, установленные ООН и ЮНЕСКО, и День радио в России) и 25 имён с их святыми. Список растёт; нет твоей профессии или имени, напиши в <a href="/nbn-zerkalo/porta/">Porta</a>. Подвижные дни (например, День медика в России в третье воскресенье июня) пока не включены.</p></section>
+</main>
+<script>
+const M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const fm=s=>{const [m,d]=s.split("-");return +d+" "+M[+m-1]};
+fetch("data.json").then(r=>r.json()).then(D=>{
+ const now=new Date(),key=(d)=>String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const at=k=>{const o=[];D.prof.filter(p=>p.d===k).forEach(p=>o.push("💼 <b>"+p.n+"</b> — "+p.w));
+  D.names.forEach(n=>{if(n.o.includes(k))o.push("🕊 именины (правосл.): <b>"+n.n+"</b>");if(n.k.includes(k))o.push("🕊 именины (катол.): <b>"+n.n+"</b>")});return o};
+ const t=at(key(now));document.getElementById("today").innerHTML=t.length?t.map(x=>"<div class=row>"+x+"</div>").join(""):"<p class=note>Сегодня в нашей базе нет дат. Загляни в ближайшие дни ниже.</p>";
+ let h="";for(let i=1;i<=14;i++){const d=new Date(now);d.setDate(d.getDate()+i);const a=at(key(d));if(a.length)h+="<div class=row><b>"+fm(key(d))+"</b><span>"+a.join("<br>")+"</span></div>"}
+ document.getElementById("soon").innerHTML=h||"<p class=note>В ближайшие 14 дней дат в базе нет.</p>";
+ document.getElementById("q").oninput=e=>{const v=e.target.value.trim().toLowerCase();const r=document.getElementById("res");if(!v){r.innerHTML="";return}
+  const f=D.names.filter(n=>n.n.toLowerCase().includes(v));
+  r.innerHTML=f.length?f.map(n=>"<div class=row><b>"+n.n+"</b><span>"+(n.o.length?"правосл.: "+n.o.map(fm).join(", ")+"<br>":"")+(n.k.length?"катол.: "+n.k.map(fm).join(", "):"")+"</span></div>").join(""):"<p class=note>Этого имени пока нет в базе. Мы добавляем новые.</p>"}});
+</script>
+<script>;(()=>{try{if(window.top!==window||window.__sfVisit)return;window.__sfVisit=1;const k="sf-v:"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:location.pathname}),keepalive:true}).catch(()=>{})}catch{}})(); // анонимный счётчик посещений</script>
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script></body>
+</html>

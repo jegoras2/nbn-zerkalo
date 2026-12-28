@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вселенная ПДД — Studio Factura</title>
+<meta name="description" content="Правила дорожного движения для детей и взрослых: как быть видимым ночью (жилет, светоотражатель, фонарик, ошейник для собаки), переход дороги, велосипед и самокат, дети в машине, дорожные знаки и игра «Правильно или нет?».">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#07090f;--panel:#121722;--ink:#eef3fb;--muted:#a7b3c6;--line:#263044;--lime:#c6f432;--gold:#ffc83d;--red:#ff5a4f;--blue:#3d8bff;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#1d2a14,var(--bg) 65%) fixed;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left)) 80px;display:grid;gap:18px}
+.top a{color:var(--lime);font-weight:800;text-decoration:none;margin-right:14px}
+header{text-align:center;display:grid;gap:8px;justify-items:center;padding-top:10px}
+header img{width:96px;height:96px;border-radius:20px;box-shadow:0 6px 24px #0008}
+h1{margin:0;font:800 clamp(2rem,7vw,3.4rem)/1.05 Rubik,sans-serif;background:linear-gradient(90deg,var(--lime),var(--gold),#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;color:var(--muted);max-width:66ch}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px;display:grid;gap:12px;min-width:0}
+.panel>h2{margin:0;font:800 1.35rem Rubik}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+button{border:2px solid #c6f43255;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:800 15px Nunito,system-ui,sans-serif;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--lime);color:#121a02;border-color:var(--lime)}
+.go{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.lbl{font-weight:800;color:var(--muted);font-size:14px;width:100%;text-align:center}
+.road{width:100%;aspect-ratio:3/1;max-height:340px;border-radius:16px;overflow:hidden;background:#05070b;box-shadow:inset 0 0 50px #000}
+.road canvas{width:100%;height:100%;display:block}
+.verdict{font:800 1.2rem/1.35 Rubik;text-align:center;min-height:2.7em}
+.ok{color:var(--lime)}.bad{color:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.num{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.num b{display:block;font:800 1.7rem Rubik}.num span{font-size:14px;color:var(--muted)}
+.story{border-left:4px solid var(--lime);padding:6px 14px;background:#c6f4320d;border-radius:0 14px 14px 0}
+.story p{margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;background:#ffffff06;padding:12px 14px}
+.card h3{margin:0 0 6px;font:800 1.08rem Rubik}
+.card ul{margin:0;padding-left:20px}.card li{margin:3px 0;font-size:15.5px;color:#dfe7f3}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.zn section{margin:0 0 18px}.zn h2{font-size:1.15rem;margin:8px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}.zn h2 small{color:var(--muted);font-weight:600}.zn .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.zn .sg{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start;cursor:pointer;background:#ffffff05}.zn .im{display:grid;place-items:center;background:#fff;border-radius:12px;padding:8px}.zn .im svg{width:88px;height:88px}.zn .sg h3{margin:0;font-size:.98rem}.zn .sg p{margin:0;color:var(--muted);font-size:13.5px}.zn [hidden]{display:none}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 12px}.courses button{min-height:64px;border-radius:14px;border:1px solid var(--line);background:#ffffff08;color:inherit;font:inherit;font-weight:800;padding:10px;text-align:left;cursor:pointer}.courses button small{display:block;color:var(--muted);font-weight:600;margin-top:4px}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sign{text-align:center;border:1px solid var(--line);border-radius:16px;padding:10px;background:#ffffff05;cursor:pointer}
+.sign svg{width:84px;height:84px}.sign b{display:block;font-size:15px}.sign small{display:block;color:var(--muted);font-size:13.5px;min-height:2.6em}
+.q{font:800 1.2rem/1.4 Rubik;text-align:center;min-height:3em}
+.qa{display:flex;gap:12px;justify-content:center}
+.qa button{font-size:18px;padding:10px 22px}
+.expl{text-align:center;color:#dfe7f3;min-height:3em}
+.score{text-align:center;color:var(--gold);font-weight:800}
+small.note{color:var(--muted);font-size:13.5px;text-align:center;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/za-rulem/">🚗 За рулём за границей</a><a href="/nbn-zerkalo/avtoshkola/">🚗 Автошкола Николы</a></nav>
+<header>
+<img src="/nbn-zerkalo/img/univ/pdd.webp" alt="" onerror="this.remove()">
+<h1>🚦 Вселенная ПДД</h1>
+<p>Правила дорожного движения для детей и взрослых — чтобы не забывали, как это на самом деле. Главное правило ночью: <b>водитель должен тебя увидеть</b>. Попробуй сам, как далеко тебя видно в разной одежде.</p>
+</header>
+
+<section class="panel">
+<h2 style="display:flex;align-items:center;gap:12px"><img src="/nbn-zerkalo/img/pdd-noch.webp" alt="" width="56" height="56" style="border-radius:12px">Видно ли тебя ночью?</h2>
+<div class="lbl">Что на пешеходе</div>
+<div class="row" id="wear">
+<button data-k="dark" aria-pressed="true">🧥 Тёмная одежда</button>
+<button data-k="light">👕 Светлая одежда</button>
+<button data-k="refl">🔆 Светоотражатель</button>
+<button data-k="vest">🦺 Салатовый жилет</button>
+<button data-k="lamp">🦺🔦 Жилет + фонарик на голове</button>
+</div>
+<div class="lbl">Собака</div>
+<div class="row" id="dog">
+<button data-k="none" aria-pressed="true">Без собаки</button>
+<button data-k="dark">🐕 Обычный ошейник</button>
+<button data-k="refl">🐕✨ Светоотражающий ошейник</button>
+<button data-k="led">🐕💡 Светящийся ошейник</button>
+</div>
+<div class="lbl">Скорость машины и дорога</div>
+<div class="row" id="spd">
+<button data-v="50" aria-pressed="true">50 км/ч · город</button>
+<button data-v="70">70 км/ч</button>
+<button data-v="90">90 км/ч · за городом</button>
+</div>
+<div class="row" id="wet">
+<button data-w="0" aria-pressed="true">☀️ Сухо</button>
+<button data-w="1">🌧 Мокро</button>
+</div>
+<div class="road"><canvas id="cv" width="1200" height="400"></canvas></div>
+<div class="row"><button class="go" id="drive">🚗 Поехали!</button></div>
+<div class="verdict" id="verdict"></div>
+<div class="nums">
+<div class="num"><b id="nSee">25 м</b><span>водитель заметит пешехода (ближний свет)</span></div>
+<div class="num"><b id="nStop">28 м</b><span>машине нужно, чтобы остановиться</span></div>
+<div class="num"><b id="nDog">—</b><span>водитель заметит собаку</span></div>
+</div>
+<small class="note">Расстояния примерные, по данным испытаний с ближним светом фар: в тёмной одежде пешехода видно лишь за 25–30 м, со светоотражателем — за 130–150 м, в ярком жилете и с фонариком — ещё дальше. Тормозной путь: 1 секунда, пока водитель среагирует, плюс торможение.</small>
+</section>
+
+<section class="panel">
+<h2>👀 Что Жора увидел сегодня на дороге</h2>
+<div class="story">
+<p>Еду вечером вдоль дороги. Идут двое с собачкой. На обоих не просто куртки, а сверху надеты светоотражающие накидки — их видно издалека. И у собачки ошейник светоотражающий. Молодцы!</p>
+<p>Еду дальше — идёт мужчина. На голове светит фонарик, сам в салатовом светоотражающем жилете, и собачку тоже ведёт. Его видно метров за двести.</p>
+<p><b>Вот так и нужно беречь себя ночью.</b> Водитель не может затормозить перед тем, кого не видит. — <i>Жора</i></p>
+</div>
+</section>
+
+<section class="panel">
+<h2>📚 Правила — коротко и по делу</h2>
+<div class="tabs" id="who">
+<button data-g="kids" aria-pressed="true"><img src="/nbn-zerkalo/img/pdd/kids.webp" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;vertical-align:middle;margin:-6px 6px -6px -6px">Детям</button>
+<button data-g="walk"><img src="/nbn-zerkalo/img/pdd/walk.webp" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;vertical-align:middle;margin:-6px 6px -6px -6px">Пешеходам</button>
+<button data-g="bike"><img src="/nbn-zerkalo/img/pdd/bike.webp" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;vertical-align:middle;margin:-6px 6px -6px -6px">Велосипед и самокат</button>
+<button data-g="drive"><img src="/nbn-zerkalo/img/pdd/drive.webp" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;vertical-align:middle;margin:-6px 6px -6px -6px">Водителям</button>
+<button data-g="dog"><img src="/nbn-zerkalo/img/pdd/dog.webp" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;vertical-align:middle;margin:-6px 6px -6px -6px">С собакой</button>
+</div>
+<div class="cards" id="rules"></div>
+<small class="note">Правила в разных странах немного отличаются. Здесь — то, что важно везде, и пометки для Литвы (KET). Перед поездкой в другую страну загляните во <a href="/nbn-zerkalo/za-rulem/" style="color:var(--lime)">«За рулём за границей»</a>.</small>
+</section>
+
+<section class="panel">
+<h2 style="display:flex;align-items:center;gap:12px"><img src="/nbn-zerkalo/img/pdd/znaki.webp" alt="" width="56" height="56" style="border-radius:12px">Дорожные знаки — нажми на знак</h2>
+<div class="signs" id="signs"></div>
+</section>
+
+<section class="panel">
+<h2 style="display:flex;align-items:center;gap:12px"><img src="/nbn-zerkalo/img/pdd/igra.webp" alt="" width="56" height="56" style="border-radius:12px">Правильно или нет?</h2>
+<div id="plan" style="display:grid;gap:10px;margin:0 0 12px"></div>
+<div id="courses" class="courses"></div>
+<div class="q" id="q"></div>
+<div class="qa"><button id="yes">✅ Правильно</button><button id="no">❌ Неправильно</button></div>
+<div class="expl" id="expl"></div>
+<div class="row"><button class="go" id="next" hidden>Дальше →</button></div>
+<div class="score" id="score"></div>
+</section>
+</div>
+
+<script src="/nbn-zerkalo/pdd/kursy.js?v=1"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+// ---------- видимость ----------
+const SEE={dark:27,light:45,refl:140,vest:170,lamp:230};
+const DOG={none:0,dark:18,refl:120,led:180};
+let wear="dark",dog="none",v=50,wet=0,anim=null,carX=0;
+function stopDist(){const ms=v/3.6,a=wet?4.5:7;return Math.round(ms*1+ms*ms/(2*a))}
+function pick(id,attr,fn){$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;$(id).querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));fn(b.dataset[attr]);reset()}}
+pick("wear","k",k=>wear=k);pick("dog","k",k=>dog=k);pick("spd","v",k=>v=+k);pick("wet","w",k=>wet=+k);
+const cv=$("cv"),g=cv.getContext("2d"),W=1200,H=400,M=W/260; // 260 метров на экране
+const PX=1110; // где стоит пешеход
+function nums(){const s=SEE[wear],d=stopDist(),dg=DOG[dog];$("nSee").textContent=s+" м";$("nStop").textContent=d+" м";$("nDog").textContent=dog==="none"?"—":dg+" м";return{s,d,dg}}
+function draw(t){g.clearRect(0,0,W,H);
+ // небо и обочина
+ g.fillStyle="#05070b";g.fillRect(0,0,W,H);
+ for(let i=0;i<60;i++){g.fillStyle="#ffffff"+(i%3?"22":"55");g.fillRect((i*197)%W,(i*71)%120,2,2)}
+ g.fillStyle="#1a2016";g.fillRect(0,150,W,40);g.fillRect(0,330,W,70);
+ g.fillStyle="#1d2128";g.fillRect(0,190,W,140);
+ g.strokeStyle="#cfd6e055";g.setLineDash([40,30]);g.lineWidth=4;g.beginPath();g.moveTo(0,260);g.lineTo(W,260);g.stroke();g.setLineDash([]);
+ const {s,d,dg}=nums();
+ // свет фар
+ const cx=carX;
+ const grd=g.createLinearGradient(cx,0,cx+60*M,0);grd.addColorStop(0,"#fff6c8aa");grd.addColorStop(1,"#fff6c800");
+ g.fillStyle=grd;g.beginPath();g.moveTo(cx+70,280);g.lineTo(cx+70+60*M,215);g.lineTo(cx+70+60*M,335);g.lineTo(cx+70,300);g.fill();
+ // машина
+ g.fillStyle="#3d8bff";g.beginPath();g.roundRect(cx-10,268,80,44,10);g.fill();g.fillStyle="#9cc4ff";g.fillRect(cx+38,274,18,32);
+ g.fillStyle="#fff6c8";g.fillRect(cx+66,274,6,8);g.fillRect(cx+66,298,6,8);
+ // расстояние от фар до пешехода в метрах
+ const dist=(PX-(cx+70))/M;
+ const lit=dist<=s; // водитель увидел
+ // пешеход на обочине
+ const py=165;
+ const vis=w=>{const k={dark:.12,light:.3,refl:.25,vest:.25,lamp:.25}[w];return k};
+ g.globalAlpha=lit?1:vis(wear);
+ g.fillStyle=wear==="light"?"#d8d8d8":"#2a2f3a";g.fillRect(PX-9,py,18,38);
+ g.beginPath();g.arc(PX,py-10,10,0,7);g.fillStyle="#c9a27e";g.fill();
+ g.globalAlpha=1;
+ if(wear==="vest"||wear==="lamp"){g.fillStyle=lit?"#c6f432":"#c6f43266";g.fillRect(PX-10,py+2,20,22);g.fillStyle=lit?"#fff":"#fff6";g.fillRect(PX-10,py+10,20,4)}
+ if(wear==="refl"){g.fillStyle=lit?"#fff":"#fff5";g.beginPath();g.arc(PX+12,py+20,5,0,7);g.fill()}
+ if(wear==="lamp"){g.fillStyle="#fff";g.beginPath();g.arc(PX-6,py-14,4,0,7);g.fill();const lg=g.createRadialGradient(PX-6,py-14,2,PX-6,py-14,60);lg.addColorStop(0,"#ffffffaa");lg.addColorStop(1,"#fff0");g.fillStyle=lg;g.beginPath();g.arc(PX-6,py-14,60,0,7);g.fill()}
+ // собака
+ if(dog!=="none"){const dx=PX-46,dy=py+22,dl=dist+46/M<=dg;g.globalAlpha=dl?1:.12;g.fillStyle="#6b4a2f";g.beginPath();g.ellipse(dx,dy,16,8,0,0,7);g.fill();g.beginPath();g.arc(dx-16,dy-6,6,0,7);g.fill();g.globalAlpha=1;
+  if(dog!=="dark"){g.fillStyle=dog==="led"?(Math.floor(t/250)%2?"#ff3df0":"#3dfff0"):(dl?"#fff":"#fff5");g.fillRect(dx-12,dy-7,6,4)}
+  g.strokeStyle="#888";g.lineWidth=1.5;g.beginPath();g.moveTo(PX-8,py+20);g.lineTo(dx-10,dy-5);g.stroke()}
+ // разметка: где водитель увидит и сколько нужно для остановки
+ const seeX=PX-s*M,stopX=PX-d*M;
+ g.font="800 34px Nunito";g.textAlign="center";
+ if(seeX>0){g.strokeStyle="#c6f432";g.setLineDash([6,6]);g.beginPath();g.moveTo(seeX,190);g.lineTo(seeX,330);g.stroke();g.setLineDash([]);g.fillStyle="#c6f432";g.fillText("👁 заметит",Math.max(90,seeX),356)}
+ else{g.fillStyle="#c6f432";g.fillText("👁 заметит за "+s+" м →",200,356)}
+ g.fillStyle="#ff5a4f";g.fillRect(Math.max(0,stopX),364,PX-Math.max(0,stopX),8);g.fillText("тормозной путь "+d+" м",Math.min(W-200,Math.max(200,(Math.max(0,stopX)+PX)/2)),398);
+ return {dist,lit}}
+function reset(){cancelAnimationFrame(anim);anim=null;carX=20;draw(0);const{s,d}=nums();
+ $("verdict").innerHTML=s>d?`<span class="ok">Успеет затормозить: заметит за ${s} м, а нужно ${d} м.</span>`:`<span class="bad">Не успеет! Заметит лишь за ${s} м, а для остановки нужно ${d} м.</span>`}
+$("drive").onclick=()=>{cancelAnimationFrame(anim);carX=20;const{s,d}=nums();let seen=null,t0=performance.now(),last=t0,speed=v/3.6*M*0.9;
+ const step=now=>{const dt=(now-last)/1000*3;last=now;
+  const dist=(PX-(carX+70))/M;
+  if(seen===null&&dist<=s)seen=now;
+  if(seen!==null&&now-seen>333){speed=Math.max(0,speed-(wet?4.5:7)*M*0.9*dt)}
+  carX+=speed*dt;const r=draw(now);
+  if(carX+70>=PX-12){carX=PX-82;draw(now);$("verdict").innerHTML=`<span class="bad">💥 Не успел! Водитель увидел пешехода слишком поздно. Надень жилет или светоотражатель!</span>`;return}
+  if(speed<=0){$("verdict").innerHTML=`<span class="ok">✅ Остановился за ${Math.round(dist)} м до пешехода. Тебя видно — ты в безопасности!</span>`;return}
+  anim=requestAnimationFrame(step)};
+ $("verdict").textContent="Едем…";anim=requestAnimationFrame(step)};
+reset();
+
+// ---------- правила ----------
+const R={
+kids:[["🚸 Переходим дорогу","Только по «зебре» или на зелёный свет.","Остановись у края, посмотри налево, потом направо, ещё раз налево.","Переходи шагом, не бегом, и не смотри в телефон.","Из-за автобуса или машины не выбегай — водитель тебя не видит."],
+["🌙 Когда темно","Надень светоотражатель (фликер) — на рюкзак, рукав или куртку, на уровне колен и пояса водителя.","Светлая куртка лучше тёмной, а жилет — лучше всего.","Фонарик в руке или на голове — тебя видно ещё дальше.","В Литве светоотражатель в темноте носить обязательно."],
+["🚗 В машине","Всегда пристёгнут — даже на короткую поездку.","Маленьким — детское кресло или бустер по росту и весу.","До 12 лет и роста 135–150 см — на заднем сиденье.","Выходи только на сторону тротуара."],
+["⚽ Игры","Не играй у дороги и на парковке.","Мяч укатился на дорогу — позови взрослого.","Зимой не катайся с горки, которая выходит к дороге."],
+["🛴 Самокат и велосипед","Шлем — всегда (в Литве до 18 лет — обязательно).","Через «зебру» — слезь и переведи самокат или велосипед рядом.","Не катайся вдвоём на одном самокате."]],
+walk:[["🚶 Где идти","Есть тротуар — иди по тротуару.","Нет тротуара — иди по обочине навстречу машинам (левой стороной), чтобы видеть их.","Идёте вдвоём и больше — гуськом, друг за другом."],
+["🌙 Ночью и в туман","В населённом пункте — светоотражатель.","За городом по обочине — яркий жилет со светоотражающими полосами или горящий фонарик (в Литве это требование KET).","Светоотражатель — на правой стороне, ближе к машинам, на уровне колена и пояса.","Тёмную одежду водитель видит лишь за 25–30 м — меньше, чем ему нужно, чтобы остановиться."],
+["🚦 Переход","Зелёный свет ещё не значит, что все машины остановились — убедись.","Наушники снимите или сделайте тише.","Если машина остановилась перед «зеброй» — посмотрите, не едет ли другая по соседней полосе.","Пожилым: не торопитесь, лучше дождитесь следующего зелёного."]],
+bike:[["🚲 Велосипед","Шлем; в Литве — обязательно до 18 лет.","Ночью: белый фонарь спереди, красный сзади, светоотражатели на колёсах и педалях.","За городом в темноте — яркий жилет.","Поворот показывай рукой заранее."],
+["🛴 Электросамокат","По велодорожке, а где её нет — по краю дороги или тротуару, уступая пешеходам.","Один человек на самокате.","Не ездить в наушниках и с телефоном в руке.","Через «зебру» — пешком рядом с самокатом."]],
+drive:[["🚗 Скорость и внимание","Телефон — только «без рук», а лучше никак.","В городе 50 км/ч — это 14 метров каждую секунду.","У школ, остановок и дворов — сбросьте скорость и будьте готовы к выбегающему ребёнку.","Устали — остановитесь и отдохните 15–20 минут."],
+["💡 Свет","Ближний свет днём и ночью (в Литве — круглый год).","Дальний свет за городом, когда никого нет впереди и навстречу.","Увидели светоотражатель на обочине — это человек: снизьте скорость и объедьте с запасом."],
+["🚸 Пешеходы","Перед «зеброй» — уступите пешеходу, который идёт или ждёт.","Перед остановившимся у «зебры» автомобилем — остановитесь и вы: за ним может идти человек.","Пожилым и детям нужно больше времени — не торопите их."],
+["🧒 Дети в машине","Детское кресло по росту и весу.","Кресло спиной вперёд на переднем сиденье — только с выключенной подушкой безопасности.","Детей в машине одних не оставляйте, особенно летом."]],
+dog:[["🐕 Прогулка с собакой ночью","Светоотражающий или светящийся ошейник, жилетка для собаки.","Короткий поводок у дороги — собака идёт с той стороны, где нет машин.","Поводок-рулетка у дороги опасен: собака может выскочить на проезжую часть.","Сами — в жилете или со светоотражателем, а лучше ещё и с фонариком."],
+["🦮 Если собака вырвалась","Не бегите за ней через дорогу — позовите и присядьте, собака чаще вернётся сама.","Водителю: животное на дороге — плавно тормозите, не выкручивайте руль резко."]]};
+function rules(gk){$("rules").innerHTML=R[gk].map(c=>`<div class="card"><h3>${c[0]}</h3><ul>${c.slice(1).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
+$("who").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("who").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));rules(b.dataset.g)};rules("kids");
+
+// ---------- знаки ----------
+const tri=(inner)=>`<svg viewBox="0 0 100 100"><path d="M50 6 96 90H4Z" fill="#fff" stroke="#e1251b" stroke-width="9" stroke-linejoin="round"/>${inner}</svg>`;
+const sq=(inner)=>`<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="8" fill="#1f5fd1"/>${inner}</svg>`;
+const ring=(inner,fill="#fff")=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="${fill}" stroke="#e1251b" stroke-width="9"/>${inner}</svg>`;
+const man=`<circle cx="50" cy="42" r="5" fill="#111"/><path d="M50 48 46 64 40 76M48 56 56 64 60 76M47 52 40 60M50 52 58 58" stroke="#111" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+const S=[
+["Пешеходный переход",sq(`<path d="M50 14 86 82H14Z" fill="#fff"/><g transform="translate(0,8) scale(.9) translate(5,0)">${man}</g>`),"Здесь водитель должен пропустить пешехода. Переходи здесь, но всё равно посмотри по сторонам."],
+["Осторожно, дети",tri(`<circle cx="40" cy="48" r="5" fill="#111"/><circle cx="60" cy="54" r="4" fill="#111"/><path d="M40 54v16M40 58l-6 8M40 58l6 6M40 70l-5 10M40 70l5 10M60 59v13M60 62l6 6M60 72l-4 8M60 72l4 8" stroke="#111" stroke-width="4" stroke-linecap="round"/>`),"Рядом школа, детский сад или площадка. Водитель сбавляет скорость."],
+["Стоп",`<svg viewBox="0 0 100 100"><path d="M30 4h40l26 26v40L70 96H30L4 70V30Z" fill="#e1251b" stroke="#fff" stroke-width="4"/><text x="50" y="60" font-size="26" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">STOP</text></svg>`,"Водитель обязан полностью остановиться и пропустить всех."],
+["Въезд запрещён",ring(`<rect x="16" y="42" width="68" height="16" fill="#fff"/>`,"#e1251b"),"Сюда ехать нельзя — например, улица с односторонним движением."],
+["Движение пешеходов запрещено",ring(`${man}<path d="M20 80 80 20" stroke="#e1251b" stroke-width="8"/>`),"Здесь пешеходам идти нельзя — ищи другую дорогу."],
+["Велосипедная дорожка",`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1f5fd1"/><circle cx="32" cy="62" r="12" fill="none" stroke="#fff" stroke-width="5"/><circle cx="68" cy="62" r="12" fill="none" stroke="#fff" stroke-width="5"/><path d="M32 62 44 42h18l6 20M44 42l8 20h-20M58 36h8" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>`,"Дорожка для велосипедов. Пешеходам здесь не место."],
+["Ограничение скорости 30",ring(`<text x="50" y="62" font-size="34" font-weight="800" text-anchor="middle" fill="#111" font-family="Arial">30</text>`),"Быстрее 30 км/ч ехать нельзя — так делают у школ и во дворах."],
+["Дикие животные",tri(`<text x="50" y="80" font-size="40" text-anchor="middle">🦌</text>`),"Может выбежать лось или косуля. Особенно опасно в сумерки."]];
+$("signs").innerHTML=S.map(s=>`<div class="sign" tabindex="0">${s[1]}<b>${s[0]}</b><small>${s[2]}</small></div>`).join("");
+$("signs").onclick=e=>{const c=e.target.closest(".sign,.sg");if(!c)return;const t=c.querySelector("b,h3").textContent+". "+c.querySelector("small,p").textContent;SFSpeak.say(t)};
+fetch("/nbn-zerkalo/znaki/").then(r=>r.text()).then(h=>{const d=new DOMParser().parseFromString(h,"text/html");const secs=[...d.querySelectorAll("section")].filter(x=>x.querySelector(".sg"));if(!secs.length)return;
+const box=$("signs");box.className="zn";box.innerHTML='<div id="vpick" style="margin:0 0 10px"></div><input id="zq" type="search" placeholder="🔎 Найти знак: стоп, поворот, дети…" style="width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#ffffff0a;color:inherit;padding:8px 12px;font:inherit;margin-bottom:10px"><p style="margin:0 0 10px;color:var(--muted)">Нажми на знак: он прозвучит. Все знаки по группам: предупреждающие, приоритета, запрещающие, предписывающие, указательные. <a href="/nbn-zerkalo/znaki/">Один лист для печати</a></p>'+secs.map(x=>x.outerHTML).join("");
+SFSpeak.mount($("vpick"));$("zq").oninput=ev=>{const t=ev.target.value.trim().toLowerCase();box.querySelectorAll(".sg").forEach(a=>a.hidden=!!t&&!a.textContent.toLowerCase().includes(t));box.querySelectorAll("section").forEach(x=>x.hidden=![...x.querySelectorAll(".sg")].some(a=>!a.hidden))}}).catch(()=>{});
+
+// ---------- игра ----------
+const COURSES=window.PDD_COURSES||[];let cur=null,pool=[],qi=0,sc=0,ans=false;
+const seenKey=id=>"pdd-seen-"+id;
+const getSeen=id=>{try{return JSON.parse(localStorage.getItem(seenKey(id))||"[]")}catch{return[]}};
+const setSeen=(id,a)=>{try{localStorage.setItem(seenKey(id),JSON.stringify(a))}catch{}};
+const LASTK="pdd-last";const getLast=()=>{try{return JSON.parse(localStorage.getItem(LASTK)||"{}")}catch{return{}}};
+const setLast=o=>{try{localStorage.setItem(LASTK,JSON.stringify(o))}catch{}};
+const qkey=q=>{for(const c of COURSES){const i=c.q.indexOf(q);if(i>=0)return c.id+":"+i}return null};
+const LEVELS=[[90,"Готов к экзамену 🏆"],[70,"Опытный 🚗"],[40,"Начинающий 🌱"],[0,"Новичок 🐣"]];
+function renderPlan(){const L=getLast(),tot=COURSES.reduce((n,c)=>n+c.q.length,0);let right=0,seen=0;const weak=[];
+ COURSES.forEach(c=>{let w=0;c.q.forEach((_,i)=>{const v=L[c.id+":"+i];if(v===1)right++;if(v!==undefined)seen++;if(v===0)w++});if(w)weak.push([c,w])});
+ const pct=Math.round(100*right/tot),lvl=LEVELS.find(l=>pct>=l[0])[1],nxt=[40,70,90].find(x=>pct<x);
+ const wrong=weak.reduce((n,x)=>n+x[1],0);
+ let h=`<div style="background:#0f2238;border:1px solid #263044;border-radius:16px;padding:14px"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><b style="font-size:2.2rem;color:var(--lime)">${pct}%</b><span>твоя готовность · <b>${lvl}</b></span></div><div style="height:10px;border-radius:99px;background:#263044;margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:linear-gradient(90deg,var(--lime),var(--gold))"></i></div><small style="color:var(--muted)">${seen?`Отвечено ${seen} из ${tot} утверждений.`:"Пройди любой курс ниже — и я покажу, что у тебя получается хуже всего."}${nxt&&seen?` До следующего уровня — ${nxt}%.`:""}</small></div>`;
+ if(weak.length){weak.sort((a,b)=>b[1]-a[1]);h+=`<div style="background:#2a1a1a;border:1px solid #5a2a2a;border-radius:16px;padding:14px"><b>🎯 Слабые места</b> <small style="color:var(--muted)">— там, где ты ошибся в последний раз</small><div class="row" style="justify-content:flex-start;margin-top:8px">${weak.slice(0,3).map(x=>`<button type="button" data-w="${x[0].id}">${x[0].t} · ${x[1]}</button>`).join("")}<button class="go" type="button" data-w="all">Повторить все ошибки (${wrong})</button></div></div>`}
+ $("plan").innerHTML=h}
+function startWeak(id){const L=getLast();let qs=[];COURSES.forEach(c=>{if(id!=="all"&&c.id!==id)return;c.q.forEach((q,i)=>{if(L[c.id+":"+i]===0)qs.push(q)})});if(!qs.length)return;
+ cur={id:"weak",t:"🎯 Слабые места",q:qs};pool=shuffle(qs).slice(0,10);qi=0;sc=0;$("courses").hidden=true;$("plan").hidden=true;$("yes").hidden=$("no").hidden=false;show()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickQ(c){// сначала вопросы, которых ещё не было; когда кончились — начинаем круг заново
+ let seen=getSeen(c.id).filter(i=>i<c.q.length);let fresh=c.q.map((_,i)=>i).filter(i=>!seen.includes(i));
+ if(fresh.length<Math.min(10,c.q.length)){seen=[];fresh=c.q.map((_,i)=>i)}
+ const take=shuffle(fresh).slice(0,10);setSeen(c.id,seen.concat(take));return take.map(i=>c.q[i])}
+function menu(){$("plan").hidden=false;renderPlan();$("q").innerHTML="Выбери курс — по каждому по 10 вопросов, и они не повторяются, пока не пройдёшь все.";$("expl").innerHTML="";$("next").hidden=true;$("score").textContent="";
+ $("yes").hidden=$("no").hidden=true;
+ $("courses").innerHTML=COURSES.map(c=>{const s=getSeen(c.id).length;return`<button type="button" data-c="${c.id}">${c.t}<small>${c.q.length} вопросов${s?` · пройдено ${Math.min(s,c.q.length)}`:""}</small></button>`}).join("")}
+function start(id){cur=COURSES.find(c=>c.id===id);if(!cur)return;pool=pickQ(cur);qi=0;sc=0;$("courses").hidden=true;$("plan").hidden=true;$("yes").hidden=$("no").hidden=false;show()}
+function show(){const q=pool[qi];$("q").textContent=q[0];$("expl").textContent="";$("next").hidden=true;ans=false;$("score").textContent=`${cur.t} · вопрос ${qi+1} из ${pool.length} · верно: ${sc}`}
+function answer(a){if(ans)return;ans=true;const q=pool[qi],ok=a===q[1];if(ok)sc++;{const k=qkey(q);if(k){const L=getLast();L[k]=ok?1:0;setLast(L)}}$("expl").innerHTML=(ok?"<b class='ok'>Верно! </b>":"<b class='bad'>Не совсем. </b>")+q[2];$("next").hidden=false;$("score").textContent=`${cur.t} · вопрос ${qi+1} из ${pool.length} · верно: ${sc}`}
+$("yes").onclick=()=>answer(1);$("no").onclick=()=>answer(0);
+$("courses").onclick=e=>{const b=e.target.closest("button[data-c]");if(b)start(b.dataset.c)};
+$("next").onclick=()=>{qi++;if(qi>=pool.length){const msg=sc>=pool.length*0.8?`🏆 ${sc} из ${pool.length}! Курс «${cur.t.replace(/^\S+\s/,"")}» пройден.`:`${sc} из ${pool.length}. Загляни в подсказки и пройди курс ещё раз: вопросы будут другие.`;menu();$("q").textContent=msg+" Выбери следующий курс:";$("courses").hidden=false;return}show()};
+$("plan").onclick=e=>{const b=e.target.closest("button[data-w]");if(b)startWeak(b.dataset.w)};
+menu();
+})();
+</script>
+<script src="/nbn-zerkalo/sf-brand.js?v=love5" defer></script><script src="/nbn-zerkalo/sf-faq.js?v=1" defer></script>
+
+<script src="/nbn-zerkalo/sf-next.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-reakcii.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script><script src="/nbn-zerkalo/sf-speak.js?v=1"></script></body>
+</html>

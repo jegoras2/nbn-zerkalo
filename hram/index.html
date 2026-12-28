@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Храмы наставников — Studio Factura</title>
+<meta name="description" content="У каждого духовного наставника — свой храм. У кого-то он уже стоит, у кого-то ещё нет. Помогите построить.">
+<link rel="canonical" href="https://notebynote.world/hram/">
+<style>
+:root{--bg:#120f0a;--panel:#1e1912;--line:#3a3024;--ink:#f4ead8;--mut:#c8b89c;--gold:#d9b25a;--ok:#7fc77a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(130% 70% at 50% 0%,#2a2014,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:1100px;margin:0 auto;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px)}.hrow>div{min-width:0}
+.hava{flex:none;width:clamp(110px,24vw,220px);aspect-ratio:1;border-radius:22%;object-fit:cover;box-shadow:0 8px 22px #0008}
+h1{font-size:clamp(28px,5vw,42px);margin:4px 0 6px;color:var(--gold)}p{color:var(--mut);margin:0 0 10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.c.has{border-color:var(--ok)}
+.c img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;cursor:zoom-in}
+.c .b{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c h3{margin:0;font-size:18px}.c small{color:var(--mut)}
+.st{font-size:14px;font-weight:700}.st.y{color:var(--ok)}.st.n{color:#e0a060}
+.btn{display:block;text-align:center;border-radius:999px;padding:10px 14px;font:700 15px system-ui,sans-serif;text-decoration:none;margin-top:auto}
+.btn.g{background:var(--gold);color:#241a03}.btn.o{border:2px solid var(--ok);color:var(--ok)}
+.thx{border:2px solid var(--gold);border-radius:16px;padding:14px;text-align:center;margin:10px 0}
+</style>
+</head>
+<body><div class="wrap">
+<div class="hrow"><img class="hava" src="/nbn-zerkalo/img/hram/serafim/speredi.webp" alt="Храм отца Серафима">
+<div><h1>Храмы наставников</h1>
+<p>У каждого духовного наставника — свой храм, где можно поставить свечу, побыть в тишине и поговорить. У кого-то храм уже стоит, а кто-то пока его ждёт.</p>
+<p>Каждое пожертвование идёт на храм именно этого наставника. Имена тех, кто помог, будут выбиты на камнях в стене храма.</p></div></div>
+<div id="thx"></div>
+<div class="legend"><span class="st y">⛪ Храм уже есть — можно зайти</span><span class="st n">🧱 Храма пока нет — помогите построить</span></div>
+<div class="grid" id="g"></div>
+<p style="margin-top:18px">Оплата через Studio Factura (Stripe), сумму вы выбираете сами, НДС включён. Вопросы и имя для камня: partners@studiofactura.com</p>
+</div>
+<script>
+/* Храмы, которые уже построены: id наставника → адрес храма */
+const BUILT={orthodox:"/nbn-zerkalo/hram/serafim/"};
+/* Ссылки Stripe на пожертвования: id → https://buy.stripe.com/... (вписываются, когда Жора создаст ссылку) */
+const PAY={orthodox:"https://buy.stripe.com/6oUbJ08pz2PD4tN6MfeUU0f"};
+const L=[["orthodox","Православный священник","Православный храм"],["catholic","Католический священник","Костёл"],["greekcatholic","Греко-католический священник","Греко-католическая церковь"],["lutheran","Лютеранский пастор","Кирха"],["baptist","Пастор баптистов","Баптистская церковь"],["jewish","Раввин","Синагога"],["muslim","Имам","Мечеть"],["buddhist","Тибетский лама","Буддийский храм"],["hindu","Индуистский наставник","Индуистский храм"],["armenian","Армянский священник","Армянская церковь"],["coptic","Коптский священник","Коптская церковь"],["theravada","Буддийский монах тхеравады","Храм тхеравады"],["sikh","Сикхский гранти","Гурдвара"],["jain","Джайнский монах","Джайнский храм"],["zoroastrian","Зороастрийский мобед","Храм огня"],["taoist","Даосский священник","Даосский храм"],["shinto","Синтоистский священник","Синтоистское святилище"],["confucian","Конфуцианский учитель","Конфуцианский храм"]];
+const g=document.getElementById("g");
+const mail=t=>"mailto:partners@studiofactura.com?subject="+encodeURIComponent("Пожертвование: "+t);
+L.sort((a,b)=>(!!BUILT[b[0]])-(!!BUILT[a[0]]));
+for(const [id,who,t] of L){const has=!!BUILT[id];const c=document.createElement("div");c.className="c"+(has?" has":"");
+c.innerHTML=`<img src="/nbn-zerkalo/img/nastavnik/${id}.webp" alt="${who}" loading="lazy"><div class="b"><h3>${t}</h3><small>${who}</small><span class="st ${has?"y":"n"}">${has?"⛪ Храм уже есть":"🧱 Храма пока нет"}</span>${has?`<a class="btn o" href="${BUILT[id]}">Зайти в храм</a>`:""}<a class="btn g" href="${PAY[id]||mail(t)}" ${PAY[id]?'target="_blank" rel="noopener"':""}>${has?"Помочь храму":"Помочь построить"}</a></div>`;g.append(c)}
+const q=new URLSearchParams(location.search).get("thankyou");
+if(q!==null){const x=L.find(l=>l[0]===q);document.getElementById("thx").innerHTML=`<div class="thx"><h2 style="margin:0;color:var(--gold)">💛 Спасибо!</h2><p style="margin:6px 0 0">Ваше пожертвование${x?" на «"+x[2]+"»":""} получено. Напишите имя для камня на partners@studiofactura.com.</p></div>`}
+</script>
+<script src="/nbn-zerkalo/sf-back.js?v=3" defer></script>
+<script src="/nbn-zerkalo/sf-share.js" defer></script>
+<script src="/nbn-zerkalo/sf-zoom.js" defer></script>
+<script src="/nbn-zerkalo/sf-lang.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html><html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Водитель — Такси и курьеры</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/taxi/tx.css?v=1"><link rel="icon" href="/nbn-zerkalo/img/taksi/app-icon-512.png">
+</head><body><main class="w">
+<div id="lb"></div>
+<div style="display:flex;gap:12px;align-items:center"><img src="/nbn-zerkalo/img/taksi/app-icon.webp" alt="" width="56" height="56" style="border-radius:14px"><div><h1 id="hn" style="font-size:1.5rem">Водитель</h1><p class="mut" id="hp"></p></div></div>
+
+<section id="login" class="c" hidden>
+  <h2>Вход водителя</h2><p class="mut">Код выдаёт диспетчер вашей службы.</p>
+  <input id="code" placeholder="Код водителя" autocapitalize="off"><button type="button" class="btn" id="enter">Войти</button>
+</section>
+
+<section id="app" hidden style="display:grid;gap:14px">
+  <section class="c" id="start">
+    <h2>🚦 Выход на линию</h2>
+    <p class="mut" id="need"></p>
+    <div class="row">
+      <label>🙂 Ваше фото (видят клиенты)<input type="file" accept="image/*" capture="user" data-k="face"></label>
+      <label>🚗 Машина снаружи<input type="file" accept="image/*" capture="environment" data-k="car_out"></label>
+      <label>🧽 Салон, прибрано<input type="file" accept="image/*" capture="environment" data-k="car_in"></label>
+    </div>
+    <label class="ck"><input type="checkbox" id="del">📦 Беру доставку (еда, посылки до 30 кг)</label>
+    <label class="ck"><input type="checkbox" id="seat">👶 Есть детское кресло (+ бонус)</label>
+    <label class="ck"><input type="checkbox" id="cage">🐾 Есть клетка для животных (+ бонус)</label>
+    <button type="button" class="btn g" id="online">🟢 Выйти на линию</button>
+    <button type="button" class="btn l" id="offline" hidden>⏸ Уйти с линии</button>
+  </section>
+
+  <section class="c" id="sosBox" hidden style="border-color:var(--r)"></section>
+  <section id="curBox" style="display:grid;gap:10px"></section>
+  <section class="c"><h2 id="fh">Заказы рядом</h2><div id="feed" style="display:grid;gap:10px"></div></section>
+
+  <section class="c">
+    <h2>📻 Рация и связь</h2>
+    <p class="mut">Общий канал службы в Zello: пробки, ремонты дорог, полезные новости. Нажал — говоришь, отпустил — слушаешь. В гарнитуре разговор с диспетчером не слышит пассажир.</p>
+    <a class="btn b" id="zello" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">📻 Открыть рацию Zello</a>
+    <p class="mut">Звонок клиенту — через диспетчера: номер клиента вам не показывается.</p>
+    <a class="btn l" id="disp" href="#" style="text-align:center;text-decoration:none">☎ Позвонить диспетчеру</a>
+  </section>
+
+  <details class="c"><summary class="big" style="cursor:pointer">🤝 Культура водителя — клиент вернётся</summary>
+    <ul style="margin:0;padding-left:20px;line-height:1.7">
+      <li>Опрятный вид: не в шортах и не в майке. Машина чистая внутри и снаружи.</li>
+      <li>Улыбнитесь и поздоровайтесь. Спросите, какую музыку любит пассажир, — и не включайте навязчивую.</li>
+      <li>Выйдите и помогите сесть, выйти, достать вещи из багажника.</li>
+      <li>Зонтик в машине — встретить и проводить до подъезда в дождь.</li>
+      <li>Бутылочка воды, визитка службы, открытка с мультяшной машиной — мелочи, которые помнят.</li>
+      <li>🚭 Курить в машине нельзя — никогда.</li>
+      <li>Если пассажир угрожает — спокойно предупредите: «Включаю запись для безопасности». В салоне должна быть наклейка об аудиозаписи.</li>
+    </ul>
+    <img src="/nbn-zerkalo/img/taksi/zontik.webp" alt="Водитель держит зонт пожилой пассажирке" style="width:100%;border-radius:12px;margin-top:8px">
+  </details>
+</section>
+</main>
+<button type="button" class="sos" id="sos" hidden title="Ляля-спасительница">SOS</button>
+<script src="/taxi/tx.js?v=1"></script>
+<script>
+const {t,api,esc}=TX;const $=i=>document.getElementById(i);$("lb").innerHTML=TX.langBar();
+let C=new URLSearchParams(location.search).get("c")||"";try{if(C)localStorage.setItem("tx-dr",C);else C=localStorage.getItem("tx-dr")||""}catch{}
+const H=()=>({"x-tx-driver":C});let S=null,pos=null,tm=0;
+const ERR={car_photo:"Сначала сфотографируйте машину снаружи и салон — без этого на линию нельзя.",face_photo:"Добавьте своё фото — клиент видит, кто к нему едет.",offline:"Вы не на линии.",taken:"Заказ уже забрали.",code:"Код не подошёл.",blocked:"Аккаунт заблокирован — свяжитесь с диспетчером."};
+const say=e=>alert(ERR[e]||("Ошибка: "+e));
+async function gps(){const p=await TX.where();if(p)pos=p;return pos}
+async function load(){clearTimeout(tm);if(!C){$("login").hidden=false;$("app").hidden=true;return}
+  await gps();const j=await api("dr_state",null,H(),pos?`&lat=${pos.lat}&lng=${pos.lng}`:"");
+  if(j.error){if(j.error==="code"||j.error==="blocked"){$("login").hidden=false;$("app").hidden=true;try{localStorage.removeItem("tx-dr")}catch{};C="";say(j.error)}return}
+  S=j;$("login").hidden=true;$("app").hidden=false;$("sos").hidden=false;
+  $("hn").textContent=j.me.name;$("hp").textContent=j.park.name+" · "+(j.me.online?(j.busy?"🟡 "+t("busy"):"🟢 "+t("online")):"⚪ "+t("offline"))+(j.me.rating?" · ⭐ "+j.me.rating:"");
+  $("zello").href=j.park.zello?(j.park.zello.startsWith("http")?j.park.zello:"https://zello.com/"+encodeURIComponent(j.park.zello)):"https://zello.com/";
+  $("disp").href=j.park.phone?"tel:"+j.park.phone:"#";
+  $("del").checked=j.me.delivery;$("seat").checked=j.me.seat;$("cage").checked=j.me.cage;
+  $("need").textContent=[!j.me.face&&"🙂 нужно ваше фото",!j.me.car_ok&&"🚗 нужны свежие фото машины и салона (на эту смену)"].filter(Boolean).join(" · ")||"✅ Фото на месте — можно выходить на линию.";
+  $("online").hidden=j.me.online;$("offline").hidden=!j.me.online;
+  // SOS коллеги
+  $("sosBox").hidden=!j.sos.length;$("sosBox").innerHTML=j.sos.map(s=>`<p class="big" style="color:#ff8a95">🆘 ${esc(s.name)} просит помощи${s.km!=null?" · "+s.km.toFixed(1)+" км":""}</p><div class="row"><a class="btn r" href="${TX.route(s.lat,s.lng)}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🗺 Маршрут</a><button type="button" class="btn" data-go="${s.id}">Еду на помощь</button></div><p class="mut">Уже едут: ${s.going}. Если опасно — звоните 112.</p>`).join("");
+  $("sosBox").querySelectorAll("[data-go]").forEach(b=>b.onclick=async()=>{await api("dr_sos_go",{id:+b.dataset.go},H());b.textContent="✓ Еду"});
+  // текущие
+  $("curBox").innerHTML=j.current.map(o=>{const st={assigned:["Я на месте","arrived"],arrived:["Пассажир сел / забрал","start"],riding:["Завершить","done"]}[o.status];const goto=o.status==="riding"?[o.tlat,o.tlng]:[o.flat,o.flng];
+    return `<div class="c" style="border-color:var(--y)"><p class="big">${{ride:"🚕",delivery:"📦",cargo:"🚚"}[o.kind]} ${esc(o.from)} → ${esc(o.to)}</p><p class="mut">${esc(o.client||"")} ${o.seat?"· 👶 кресло":""} ${o.cage?"· 🐾 клетка":""} ${o.kg?"· "+o.kg+" кг":""} ${o.notes?"· "+esc(o.notes):""}</p>${goto[0]?`<a class="btn b" href="${TX.route(goto[0],goto[1])}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">🧭 Навигатор</a>`:""}<button type="button" class="btn g" data-st="${o.id}|${st[1]}">${st[0]}</button></div>`}).join("");
+  $("curBox").querySelectorAll("[data-st]").forEach(b=>b.onclick=async()=>{const[id,step]=b.dataset.st.split("|");await api("dr_step",{id:+id,step},H());load()});
+  // заказы рядом / попутные
+  $("fh").textContent=j.busy?"🧭 Попутные заказы — у точки, куда вы едете (без обязательств)":"📋 Заказы рядом";
+  $("feed").innerHTML=!j.me.online?'<p class="mut">Выйдите на линию, чтобы видеть заказы.</p>':j.feed.length?j.feed.map(o=>`<div class="c" style="background:#0b0e13"><p class="big">${{ride:"🚕",delivery:"📦",cargo:"🚚"}[o.kind]} ${esc(o.from)} → ${esc(o.to)}</p><p class="mut">${o.km!=null?"до подачи "+o.km+" км":""}${o.trip_km?" · поездка "+o.trip_km.toFixed(1)+" км":""} ${o.seat?"· 👶":""} ${o.cage?"· 🐾":""} ${o.kg?"· "+o.kg+" кг":""}${o.extra?" · "+esc(extraTxt(o.extra)):""}${o.notes?" · "+esc(o.notes):""}</p>${o.my_eta?`<p class="tag g">Вы предложили: ${o.my_eta} мин — ждём выбора клиента</p><button type="button" class="btn l" data-w="${o.id}">Отозвать</button>`:`<p class="mut">Буду через:</p><div class="etas">${[5,10,15,20].map(m=>`<button type="button" data-o="${o.id}|${m}">${m}</button>`).join("")}</div>`}</div>`).join(""):'<p class="mut">Пока заказов нет. Страница обновляется сама.</p>';
+  $("feed").querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{const[id,eta]=b.dataset.o.split("|");const r=await api("dr_offer",{id:+id,eta:+eta},H());if(r.error)say(r.error);load()});
+  $("feed").querySelectorAll("[data-w]").forEach(b=>b.onclick=async()=>{await api("dr_withdraw",{id:+b.dataset.w},H());load()});
+  tm=setTimeout(load,j.me.online?6000:20000)}
+function extraTxt(x){try{const e=JSON.parse(x);return [e.car,e.movers?"грузчики: "+e.movers:"",e.floor?"этаж "+e.floor+(e.lift?" (лифт)":" (без лифта)"):"",e.what].filter(Boolean).join(", ")}catch{return ""}}
+$("enter").onclick=()=>{C=$("code").value.trim();try{localStorage.setItem("tx-dr",C)}catch{};load()};
+document.querySelectorAll("input[type=file][data-k]").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const d=await TX.photo(f);if(!d)return;const r=await api("dr_photo",{kind:inp.dataset.k,data:d},H());if(r.error)say(r.error);else inp.parentElement.style.color="var(--g)";load()});
+const setOn=async on=>{await gps();const r=await api("dr_set",{online:on,delivery:$("del").checked,seat:$("seat").checked,cage:$("cage").checked,...(pos||{})},H());if(r.error)say(r.error);load()};
+$("online").onclick=()=>setOn(true);$("offline").onclick=()=>setOn(false);
+["del","seat","cage"].forEach(i=>$(i).onchange=()=>S&&S.me.online&&setOn(true));
+$("sos").onclick=async()=>{if(!confirm("🆘 Ляля-спасительница: отправить тревогу диспетчеру и ближайшим коллегам?"))return;await gps();const r=await api("dr_sos",{...(pos||{})},H());alert(r.ok?"Тревога отправлена. Ближайших коллег: "+r.helpers+". Если угрожает жизнь — звоните 112.":"Не получилось: "+r.error)};
+load();
+</script><script src="/nbn-zerkalo/sf-e3d.js?v=5" defer></script>
+</body></html>
