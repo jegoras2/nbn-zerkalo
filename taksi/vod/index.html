@@ -1,6 +1,6 @@
-<!doctype html><html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Водитель — Такси и курьеры</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/taxi/tx.css?v=1"><link rel="icon" href="/nbn-zerkalo/img/taksi/app-icon-512.png">
+<link rel="stylesheet" href="/nbn-zerkalo/taksi/tx.css?v=1"><link rel="icon" href="/nbn-zerkalo/img/taksi/app-icon-512.png">
 </head><body><main class="w">
 <div id="lb"></div>
 <div style="display:flex;gap:12px;align-items:center"><img src="/nbn-zerkalo/img/taksi/app-icon.webp" alt="" width="56" height="56" style="border-radius:14px"><div><h1 id="hn" style="font-size:1.5rem">Водитель</h1><p class="mut" id="hp"></p></div></div>
@@ -53,7 +53,7 @@
 </section>
 </main>
 <button type="button" class="sos" id="sos" hidden title="Ляля-спасительница">SOS</button>
-<script src="/taxi/tx.js?v=1"></script>
+<script src="/nbn-zerkalo/taksi/tx.js?v=1"></script>
 <script>
 const {t,api,esc}=TX;const $=i=>document.getElementById(i);$("lb").innerHTML=TX.langBar();
 let C=new URLSearchParams(location.search).get("c")||"";try{if(C)localStorage.setItem("tx-dr",C);else C=localStorage.getItem("tx-dr")||""}catch{}

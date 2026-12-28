@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Вселенная ИР — Studio Factura</title>
@@ -55,7 +55,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.
 </head>
 <body>
 <div class="wrap">
-  <nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/ai-review/">🤖 Обзор ИР от Жоры</a><a href="/projects/">♟️ Проекты</a></nav>
+  <nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/ii/">🤖 Обзор ИР от Жоры</a><a href="/nbn-zerkalo/proekty/">♟️ Проекты</a></nav>
   <header class="hero">
     <div><h1>Вселенная ИР</h1><p>Кто создаёт Иной Разум, которым пользуется весь мир: лаборатории, фабрики чипов, платформы и творческие студии. Простыми словами — что каждая компания делает, что выпустила в 2026 году и насколько она большая.</p><small>33 компании · 18 главных LLM · данные на 17 октября 2026</small></div>
     <img src="/nbn-zerkalo/img/shurik/front.webp" alt="Шурик — помощник Studio Factura">
@@ -86,10 +86,10 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.
 
   <p class="fine">Сведения собраны из открытых источников (сайты компаний, новостные агентства, отчёты) 17 октября 2026 года; у каждой карточки есть ссылки на источники. Оценки стоимости и число пользователей — по данным, опубликованным на указанную дату, они быстро меняются. Значки — иконки сайтов компаний; названия и логотипы принадлежат их владельцам. Обзор независимый: Studio Factura не получает денег за упоминания. «🤝 Работаем вместе» — сервисы, которыми студия пользуется в своей работе.</p>
 </div>
-<script src="/ai-review/kompanii/llm.js"></script>
+<script src="/nbn-zerkalo/ii/kompanii/llm.js"></script>
 <script>(()=>{const e=(t)=>String(t).replace(/[<&"]/g,(c)=>({"<":"&lt;","&":"&amp;",'"':"&quot;"})[c]);const g=document.getElementById("llmg");if(!g||!window.SF_LLM)return;
 g.innerHTML=window.SF_LLM.map(([m,by,f,o,tx,site])=>`<div><b>${e(m)}${o<2?`<span class="op op${o}">${o?"открытая":"закрытая"}</span>`:""}</b><span class="by">${f} ${e(by)} · <a href="https://${e(site)}/" target="_blank" rel="noopener">${e(site)}</a></span><span>${e(tx)}</span></div>`).join("")})();</script>
-<script src="/ai-review/kompanii/data.js"></script>
+<script src="/nbn-zerkalo/ii/kompanii/data.js"></script>
 <script>
 (() => {
   const G = { lab: "🧠 Лаборатории ИР", chip: "⚙️ Чипы", platform: "🌐 Платформы и сервисы", create: "🎨 Творчество", ours: "🤝 Работаем вместе" };

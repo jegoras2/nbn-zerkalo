@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Пазлы — Studio Factura</title>
@@ -161,7 +161,7 @@ $("pr").onclick=()=>{if(!img){alertBox();return}const N=lvl,cols=img.width>=img.
  x.lineWidth=3;x.strokeStyle="#fff";x.shadowColor="#000";x.shadowBlur=2;
  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){x.save();x.translate(k*pw,r*ph);path(x,pw,ph,r?-Hs[r-1][k]:0,k<cols-1?Vs[r][k]:0,r<rows-1?Hs[r][k]:0,k?-Vs[r][k-1]:0);x.stroke();x.restore()}
  const w=window.open("","_blank");if(!w)return;w.document.write(`<title>Пазл для печати</title><style>body{margin:0;text-align:center;font-family:sans-serif}img{max-width:100%}p{margin:8px}</style><p>Распечатай, наклей на картон и вырежи по белым линиям ✂️ — Studio Factura</p><img src="${c.toDataURL("image/jpeg",.92)}" onload="setTimeout(()=>print(),300)">`);w.document.close()};
-// камешек из ссылки: /puzzles/?kameshek=Имя&c=%23c9b8a6
+// камешек из ссылки: /nbn-zerkalo/pazly/?kameshek=Имя&c=%23c9b8a6
 const Q=new URLSearchParams(location.search);{const u=Q.get("img");if(u&&/^\/img\/[a-z0-9\/_-]+\.(webp|jpg|png)$/i.test(u))ld(u).then(i=>setImg(i))}if(Q.get("kameshek")){$("sn").value=Q.get("kameshek").slice(0,18);const c=Q.get("c");if(/^#[0-9a-f]{6}$/i.test(c||"")){stCol=c}$("src").querySelector('[data-s="st"]').click()}
 })();
 </script>

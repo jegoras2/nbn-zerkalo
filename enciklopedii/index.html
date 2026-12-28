@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -97,7 +97,7 @@ a{color:var(--gold)}
 <script>
 (()=>{const $=i=>document.getElementById(i);
 $("go").onclick=async()=>{const w=$("w").value.trim();if(!w)return;$("go").disabled=true;$("out").textContent="Шурик листает словари…";
- try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"Объясни слово «"+w+"»: что оно значит (как в толковом словаре), откуда оно пришло, если это известно, и приведи пример в предложении. Если слово устаревшее — скажи, какое слово сегодня вместо него. Коротко, по-русски."}],page:"/encyclopedias/"})});const d=await r.json().catch(()=>({}));$("out").textContent=d.text||"Не получилось, попробуйте ещё раз."}
+ try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"Объясни слово «"+w+"»: что оно значит (как в толковом словаре), откуда оно пришло, если это известно, и приведи пример в предложении. Если слово устаревшее — скажи, какое слово сегодня вместо него. Коротко, по-русски."}],page:"/nbn-zerkalo/enciklopedii/"})});const d=await r.json().catch(()=>({}));$("out").textContent=d.text||"Не получилось, попробуйте ещё раз."}
  catch{$("out").textContent="Нет связи."}$("go").disabled=false};
 $("w").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 })();

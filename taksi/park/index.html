@@ -1,6 +1,6 @@
-<!doctype html><html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="ru"><head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Диспетчер — Такси и курьеры</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/taxi/tx.css?v=1"><link rel="icon" href="/nbn-zerkalo/img/taksi/app-icon-512.png">
+<link rel="stylesheet" href="/nbn-zerkalo/taksi/tx.css?v=1"><link rel="icon" href="/nbn-zerkalo/img/taksi/app-icon-512.png">
 <style>.w{max-width:1100px}</style>
 </head><body><main class="w">
 <h1>🎧 Диспетчер службы</h1>
@@ -38,7 +38,7 @@
   <section class="c"><h2>⚙ Служба</h2><div class="row"><input id="sPhone" placeholder="Телефон диспетчера"><input id="sZello" placeholder="Канал Zello"><input id="sCity" placeholder="Город"></div><button type="button" class="btn l" id="sSave">Сохранить</button></section>
 </section>
 </main>
-<script src="/taxi/tx.js?v=1"></script>
+<script src="/nbn-zerkalo/taksi/tx.js?v=1"></script>
 <script>
 const {api,esc}=TX;const $=i=>document.getElementById(i);
 let K=null;try{K=JSON.parse(localStorage.getItem("tx-op")||"null")}catch{}
@@ -53,7 +53,7 @@ const CL={eco:"Эконом",mid:"Комфорт",biz:"Бизнес",van:"Мин
 async function load(){clearTimeout(tm);if(!K)return;const j=await api("op_state",null,H());
   if(j.error){$("lerr").textContent=j.error==="pin"?"PIN не подошёл":j.error==="no_park"?"Служба не найдена":j.error;$("login").hidden=false;$("app").hidden=true;return}
   try{localStorage.setItem("tx-op",JSON.stringify(K))}catch{}$("login").hidden=true;$("app").hidden=false;
-  const link=location.origin+"/taxi/zakaz/?park="+j.park.slug;$("pname").textContent="🚕 "+j.park.name+(j.park.city?" · "+j.park.city:"");$("clink").href=link;$("clink").textContent=link;
+  const link=location.origin+"/nbn-zerkalo/taksi/zakaz/?park="+j.park.slug;$("pname").textContent="🚕 "+j.park.name+(j.park.city?" · "+j.park.city:"");$("clink").href=link;$("clink").textContent=link;
   $("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+encodeURIComponent(link);
   $("sPhone").value=j.park.phone||"";$("sZello").value=j.park.zello||"";$("sCity").value=j.park.city||"";
   const dn=Object.fromEntries(j.drivers.map(d=>[d.id,d.name]));

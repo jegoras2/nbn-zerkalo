@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -51,7 +51,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem}
 </head>
 <body>
 <div class="wrap">
-<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/peoples-chess/">♟ Шахматы народов</a><a href="/driving-abroad/">🚗 За рулём по миру</a></nav>
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/narody/">♟ Шахматы народов</a><a href="/nbn-zerkalo/za-rulem/">🚗 За рулём по миру</a></nav>
 <header>
 <h1>Народы мира</h1>
 <p>Все страны мира: флаг и что он означает, столица, история и национальный костюм. А ещё индейские народы Америки — от инуитов Арктики до мапуче Патагонии. Скоро у каждого народа появится портрет пары — мужчины и женщины в праздничных нарядах.</p>
@@ -111,7 +111,7 @@ function draw(){if(!D)return;const k=q.value.trim().toLowerCase();
  out.querySelectorAll(".c").forEach(c=>{const h=c.querySelector(".hd"),b=c.querySelector(".body");h.onclick=()=>{b.hidden=!b.hidden;h.setAttribute("aria-expanded",!b.hidden)};
   c.querySelectorAll("[data-go]").forEach(l=>l.onclick=e=>{e.preventDefault();go(l.dataset.go)});
   const ak=c.querySelector(".ask");if(ak)ak.onclick=async()=>{const o=c.querySelector(".askout");o.hidden=false;o.textContent="Шурик вспоминает всё о стране…";ak.disabled=true;
-   try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"Расскажи подробно о стране: "+ak.dataset.n}],page:"/peoples-of-the-world/",task:"country"})});const d=await r.json().catch(()=>({}));o.textContent=d.text||"Не получилось, попробуй ещё раз."}catch{o.textContent="Нет связи."}ak.disabled=false};
+   try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"Расскажи подробно о стране: "+ak.dataset.n}],page:"/nbn-zerkalo/narody-mira/",task:"country"})});const d=await r.json().catch(()=>({}));o.textContent=d.text||"Не получилось, попробуй ещё раз."}catch{o.textContent="Нет связи."}ak.disabled=false};
   const cp=c.querySelector(".cp");if(cp)cp.onclick=async()=>{const t=c.querySelector(".pr code").textContent;try{await navigator.clipboard.writeText(t)}catch{const r=document.createRange();r.selectNodeContents(c.querySelector(".pr code"));const s=getSelection();s.removeAllRanges();s.addRange(r)}cp.textContent="Скопировано ✓";setTimeout(()=>cp.textContent="Копировать",1500)}})}
 q.addEventListener("input",draw);
 function go(k){if(tab!=="c"||reg!=="all"||q.value){tab="c";reg="all";q.value="";drawTabs();draw()}const el=document.getElementById(k);if(!el)return;const b=el.querySelector(".body");if(b.hidden)el.querySelector(".hd").click();el.scrollIntoView({block:"start",behavior:"smooth"});try{history.replaceState(null,"","#"+k)}catch{}}

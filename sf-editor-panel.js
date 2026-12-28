@@ -28,7 +28,7 @@
   function open() {
     if (win) { win.hidden = false; win.classList.remove("min"); return; }
     win = document.createElement("section"); win.className = "edw"; win.setAttribute("role", "dialog"); win.setAttribute("aria-label", "Панель редактора");
-    win.innerHTML = `<div class="edh"><img class="edm" src="/nbn-zerkalo/img/masya-peek.webp" alt="Масяня"><b>🛠 Панель редактора · Масяня помогает</b><button type="button" data-a="min" title="Свернуть / развернуть" aria-label="Свернуть или развернуть окно">▁</button><button type="button" data-a="max" title="На весь экран" aria-label="На весь экран">⛶</button><button type="button" data-a="close" title="Закрыть" aria-label="Закрыть">✕</button></div><iframe src="/editor/" title="Редактор картинок" loading="lazy"></iframe>`;
+    win.innerHTML = `<div class="edh"><img class="edm" src="/nbn-zerkalo/img/masya-peek.webp" alt="Масяня"><b>🛠 Панель редактора · Масяня помогает</b><button type="button" data-a="min" title="Свернуть / развернуть" aria-label="Свернуть или развернуть окно">▁</button><button type="button" data-a="max" title="На весь экран" aria-label="На весь экран">⛶</button><button type="button" data-a="close" title="Закрыть" aria-label="Закрыть">✕</button></div><iframe src="/nbn-zerkalo/redaktor/" title="Редактор картинок" loading="lazy"></iframe>`;
     document.body.append(win);
     const W = Math.min(innerWidth - 24, 1000), H = Math.min(innerHeight - 40, 780);
     const p = get();

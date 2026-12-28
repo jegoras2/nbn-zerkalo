@@ -3,11 +3,11 @@
 (() => {
   if (window.__sfMasya || window.top !== window) return; window.__sfMasya = 1;
   const PAGES = [
-    ["/", "Главная"], ["/guess-the-hero/", "Викторина"], ["/space/", "Космос"], ["/projects/", "Проекты"],
-    ["/ai-review/", "ИР-помощники"], ["/advice/", "Мудрые советы"], ["/masters/", "Мастера"], ["/peoples-chess/", "Народы"],
-    ["/editor/", "Редактор"], ["/nbn-zerkalo/figurki/", "Фигурки"], ["/incredible/", "Невероятно"], ["/nbn-zerkalo/3d/", "3D-Вселенная"],
-    ["/translator/", "Переводчик"], ["/protect-your-idea/", "Защита"], ["/two-kings/", "Два короля"], ["/nbn-zerkalo/myachi/", "Мячи"],
-    ["/looks-trainer/", "Образы"], ["/spot-the-difference/", "Отличия"], ["/creation/", "Сотворение Мира"], ["/windows/", "Окна"], ["/signatures/", "Подписи"], ["/contacts/", "Контакты"], ["/apt-words/", "Меткие слова"], ["/true-stories/", "Невыдуманные истории"], ["/broken-promises/", "Обещания"], ["/nbn-zerkalo/memory-stones/", "Камешки"], ["/vet-advice/", "Ветеринар"], ["/angels/", "Ангелы"], ["/politeness/", "Вежливость"], ["/professionals/", "Профессионалы"], ["/open-eyes/", "Открытые глаза"], ["/nbn-zerkalo/risk/", "Риск"], ["/finance/", "Финансы"], ["/nbn-zerkalo/sport/", "Спорт"],
+    ["/", "Главная"], ["/nbn-zerkalo/viktorina/", "Викторина"], ["/nbn-zerkalo/kosmos/", "Космос"], ["/nbn-zerkalo/proekty/", "Проекты"],
+    ["/nbn-zerkalo/ii/", "ИР-помощники"], ["/nbn-zerkalo/sovety/", "Мудрые советы"], ["/nbn-zerkalo/mastera/", "Мастера"], ["/nbn-zerkalo/narody/", "Народы"],
+    ["/nbn-zerkalo/redaktor/", "Редактор"], ["/nbn-zerkalo/figurki/", "Фигурки"], ["/nbn-zerkalo/neveroyatno/", "Невероятно"], ["/nbn-zerkalo/3d/", "3D-Вселенная"],
+    ["/nbn-zerkalo/perevodchik/", "Переводчик"], ["/nbn-zerkalo/zashchita/", "Защита"], ["/nbn-zerkalo/dva-korolya/", "Два короля"], ["/nbn-zerkalo/myachi/", "Мячи"],
+    ["/nbn-zerkalo/obrazy/", "Образы"], ["/nbn-zerkalo/otlichiya/", "Отличия"], ["/nbn-zerkalo/sotvorenie/", "Сотворение Мира"], ["/nbn-zerkalo/okna/", "Окна"], ["/nbn-zerkalo/podpisi/", "Подписи"], ["/nbn-zerkalo/kontakty/", "Контакты"], ["/nbn-zerkalo/slova/", "Меткие слова"], ["/nbn-zerkalo/istorii/", "Невыдуманные истории"], ["/nbn-zerkalo/obeshchaniya/", "Обещания"], ["/nbn-zerkalo/memory-stones/", "Камешки"], ["/nbn-zerkalo/veterinar/", "Ветеринар"], ["/nbn-zerkalo/angely/", "Ангелы"], ["/nbn-zerkalo/vezhlivost/", "Вежливость"], ["/nbn-zerkalo/professionaly/", "Профессионалы"], ["/nbn-zerkalo/glaza/", "Открытые глаза"], ["/nbn-zerkalo/risk/", "Риск"], ["/nbn-zerkalo/finansy/", "Финансы"], ["/nbn-zerkalo/sport/", "Спорт"],
   ];
   const BADGES = [[5, "🥉 Юный следопыт"], [10, "🥈 Друг кошек фараонов"], [20, "🏆 Хранитель тайны Масяни"]];
   const KEY = "sf-masya-found";

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Шахматы народов мира — Studio Factura</title>
@@ -650,7 +650,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
     return pick.length ? pick : ["cover"];
   }
   const pieceName = (slot) => { const fem = (t("femPieces") || "").includes(slot[1]); return `${t((slot[0] === "w" ? "lightOne" : "darkOne") + (fem ? "F" : ""))} ${t(slot[1]).toLowerCase()}`; };
-  const profileUrl = (a) => `/peoples-chess/?author=${encodeURIComponent(a.id)}`;
+  const profileUrl = (a) => `/nbn-zerkalo/narody/?author=${encodeURIComponent(a.id)}`;
   const findSet = (id) => state.sets.find((x) => x.id === id) || state.profile?.sets?.find((x) => x.id === id);
 
   function avatar(a, size = 40) {
@@ -707,7 +707,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
     render();
   }
   async function like(set, liked) { try { replaceSet((await api("/like", { method: "POST", body: JSON.stringify({ id: set.id, liked }) })).set); } catch (e) { notice(e.message, "err"); } }
-  async function guess(set, country) { try { state.editing.delete(set.id); replaceSet((await api("/guess", { method: "POST", body: JSON.stringify({ id: set.id, country }) })).set); } catch (e) { notice(e.message, "err"); } }
+  async function guess(set, country) { try { state.editing.delete(set.id); replaceSet((await api("/nbn-zerkalo/ugadai", { method: "POST", body: JSON.stringify({ id: set.id, country }) })).set); } catch (e) { notice(e.message, "err"); } }
   async function answerQuiz(set, slot, choice) { try { replaceSet((await api("/quiz", { method: "POST", body: JSON.stringify({ id: set.id, slot, choice }) })).set); } catch (e) { notice(e.message, "err"); } }
   async function favorite(set, slot) { try { replaceSet((await api("/fav", { method: "POST", body: JSON.stringify({ id: set.id, slot }) })).set); } catch (e) { notice(e.message, "err"); } }
 
@@ -778,7 +778,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
   }
   function openDetail(id) { state.openId = id; fillDetail(id); $("dlg-detail").showModal(); }
 
-  // Открытый профиль автора: /peoples-chess/?author=ID
+  // Открытый профиль автора: /nbn-zerkalo/narody/?author=ID
   const profileId = new URLSearchParams(location.search).get("author");
   async function loadProfile() {
     if (!profileId) return;
@@ -789,10 +789,10 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
   function renderProfile() {
     const P = $("profile"), d = state.profile;
     if (!profileId || !d) return;
-    if (d.error) { P.replaceChildren(h("a", { class: "back", href: "/peoples-chess/", text: t("allSets") }), h("div", { class: "empty" }, h("h3", { text: d.error }))); return; }
+    if (d.error) { P.replaceChildren(h("a", { class: "back", href: "/nbn-zerkalo/narody/", text: t("allSets") }), h("div", { class: "empty" }, h("h3", { text: d.error }))); return; }
     const a = d.author;
     P.replaceChildren(
-      h("a", { class: "back", href: "/peoples-chess/", text: t("allSets") }),
+      h("a", { class: "back", href: "/nbn-zerkalo/narody/", text: t("allSets") }),
       h("div", { class: "prof-head" }, avatar(a, 104),
         h("div", { style: "min-width:0;display:grid;gap:6px" },
           h("div", { class: "eyebrow", text: t("profileLabel") }),

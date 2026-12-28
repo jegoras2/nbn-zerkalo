@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Вселенная мемуаров — Studio Factura</title>
@@ -111,7 +111,7 @@ footer a{color:var(--gold)}
 </head>
 <body>
 <div class="wrap">
-<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/tree-of-life/#rod">🌳 Дерево жизни</a><a href="/memory/">🕯 Память о близких</a></nav>
+<nav class="top"><a href="/nbn-zerkalo/">← Studio Factura</a><a href="/nbn-zerkalo/derevo/#rod">🌳 Дерево жизни</a><a href="/nbn-zerkalo/pamyat/">🕯 Память о близких</a></nav>
 
 <!-- ============ ЧТЕНИЕ: семья открыла книгу по ссылке ============ -->
 <section id="reader" hidden>
@@ -120,7 +120,7 @@ footer a{color:var(--gold)}
     <div class="tris" id="rTris"></div>
     <div class="book" id="rBook"></div>
     <p class="note small">Ссылку не публикуйте в соцсетях: по ней книгу может открыть любой, кто её получит.</p>
-    <div class="row"><button type="button" class="btn o" id="rMine">🎙 Записать свои воспоминания</button><a class="btn o" href="/tree-of-life/#rod">🌳 Наше Дерево жизни</a></div>
+    <div class="row"><button type="button" class="btn o" id="rMine">🎙 Записать свои воспоминания</button><a class="btn o" href="/nbn-zerkalo/derevo/#rod">🌳 Наше Дерево жизни</a></div>
   </div>
 </section>
 
@@ -242,7 +242,7 @@ footer a{color:var(--gold)}
 </section>
 </div>
 
-<footer><p>💛 Сделано с любовью · Studio Factura · <a href="/tree-of-life/">Дерево жизни</a> · <a href="/memory/">Память о близких</a></p></footer>
+<footer><p>💛 Сделано с любовью · Studio Factura · <a href="/nbn-zerkalo/derevo/">Дерево жизни</a> · <a href="/nbn-zerkalo/pamyat/">Память о близких</a></p></footer>
 </div>
 
 <script>
@@ -327,7 +327,7 @@ function mkTris(host) {
 }
 function applyAudio() { document.querySelectorAll("audio").forEach((au) => { au.volume = vol; au.playbackRate = rate; au.defaultPlaybackRate = rate; }); }
 
-// ---------- семейное Дерево жизни (из /tree-of-life/, хранится в этом же браузере) ----------
+// ---------- семейное Дерево жизни (из /nbn-zerkalo/derevo/, хранится в этом же браузере) ----------
 function treePeople() { const F = ls("sf-rod"); return F && Array.isArray(F.p) ? F.p.filter((p) => p && p.n && p.n.trim() && p.n !== "Я") : []; }
 
 // ---------- хранилище на устройстве (IndexedDB: главы и записи голоса) ----------
@@ -454,7 +454,7 @@ function fillPeople(sel) {
   const ps = treePeople();
   $("person").innerHTML = `<option value="">— Обо мне самом(ой) —</option>` + ps.map((p) => `<option value="${esc(p.id)}">🌳 ${esc(p.n)}${p.b ? " (" + esc(p.b) + ")" : ""}</option>`).join("") + `<option value="~other">✍️ Другой человек — написать имя</option>`;
   if (sel) $("person").value = sel;
-  $("treeHint").innerHTML = ps.length ? `Люди взяты из вашего <a href="/tree-of-life/#rod" style="color:var(--gold)">родового древа</a> на этом устройстве.` : `Нарисуйте <a href="/tree-of-life/#rod" style="color:var(--gold)">родовое древо</a> — и сможете выбрать здесь любого человека из семьи.`;
+  $("treeHint").innerHTML = ps.length ? `Люди взяты из вашего <a href="/nbn-zerkalo/derevo/#rod" style="color:var(--gold)">родового древа</a> на этом устройстве.` : `Нарисуйте <a href="/nbn-zerkalo/derevo/#rod" style="color:var(--gold)">родовое древо</a> — и сможете выбрать здесь любого человека из семьи.`;
 }
 function personVal() {
   const v = $("person").value; if (!v) return { person: "", pid: "" };

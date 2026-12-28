@@ -152,7 +152,7 @@ const LT = {"Шахматы": "Šachmatai", "Шашки": "Šaškės", "Инст
   function toggle() {
     if (pop) { pop.remove(); pop = null; return; }
     pop = document.createElement("div"); pop.className = "sfl-pop"; pop.setAttribute("translate", "no");
-    pop.innerHTML = `<b>Язык сайта · Language (${LANGS.length})</b><input type="search" placeholder="🔎 Найти язык · Search" aria-label="Search language" style="margin:2px 6px 6px;padding:8px 10px;border:1px solid #e6dcc6;border-radius:10px;font:inherit;color:#1d1a14;background:#fff">` + LANGS.map((l) => `<button type="button" data-l="${l[0]}" data-q="${l[3] || ''}" aria-current="${l[0] === lang}">${l[1]} ${l[2]}</button>`).join("") + `<a href="/translator/">🗣 Переводчик Жоры →</a>`;
+    pop.innerHTML = `<b>Язык сайта · Language (${LANGS.length})</b><input type="search" placeholder="🔎 Найти язык · Search" aria-label="Search language" style="margin:2px 6px 6px;padding:8px 10px;border:1px solid #e6dcc6;border-radius:10px;font:inherit;color:#1d1a14;background:#fff">` + LANGS.map((l) => `<button type="button" data-l="${l[0]}" data-q="${l[3] || ''}" aria-current="${l[0] === lang}">${l[1]} ${l[2]}</button>`).join("") + `<a href="/nbn-zerkalo/perevodchik/">🗣 Переводчик Жоры →</a>`;
     pop.querySelectorAll("button").forEach((b) => (b.onclick = () => { pop.remove(); pop = null; choose(b.dataset.l); }));
     { const q = pop.querySelector("input"); q.oninput = () => { const v = q.value.trim().toLowerCase(); pop.querySelectorAll("button").forEach((b) => { b.style.display = !v || b.textContent.toLowerCase().includes(v) || (b.dataset.q || "").includes(v) || b.dataset.l.startsWith(v) ? "" : "none"; }); }; }
     document.body.append(pop);

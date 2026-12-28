@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Вселенная живых наставников — Studio Factura</title>
@@ -48,7 +48,7 @@ main.wrap{padding-bottom:150px}
 </head>
 <body>
 <main class="wrap">
-<nav class="top"><a href="/nbn-zerkalo/">← На главную</a> · <a href="/spiritual-mentors/">Духовные наставники</a></nav>
+<nav class="top"><a href="/nbn-zerkalo/">← На главную</a> · <a href="/nbn-zerkalo/nastavnik/">Духовные наставники</a></nav>
 <h1>🌳 Вселенная живых наставников</h1><a class="ir-decr" href="/nbn-zerkalo/decretum/" style="display:block;margin:10px auto;max-width:860px;border:1px solid #c9a24a;border-radius:14px;padding:10px 14px;background:#1b170e;color:#f1e3bd;text-decoration:none;line-height:1.45;font-size:.95rem"><b style="color:#f6cf63">С 15 декабря 2026 года — Иной Разум.</b> Мы называем свой Разум не искусственным, а иным: диалоги духовных наставников не могут быть искусственными — они могут быть иными. <span style="color:#f6cf63;font-weight:800">Декрет Жоры →</span></a>
 <p class="lead"><a href="#napisat" style="position:absolute;left:-9999px">Если вы не видите экран: в правом нижнем углу есть большая кнопка — подержите её три секунды, и с вами заговорит Виктор.</a>Дом для людей с ограниченными возможностями — и для всех, кому кажется, что мир рухнул.</p>
 
@@ -121,7 +121,7 @@ main.wrap{padding-bottom:150px}
 <p>А однажды мужчина попросил у меня денег на еду. Я пошёл в магазин и купил ему бутерброды, молоко, колбасу и колу. Вышел — а его уже нет. Жаль. Но я думаю, такая помощь правильная: накормить, подвезти, помочь сесть в машину. Пройти мимо — проще всего. Эта Вселенная для того, чтобы мимо не проходили.</p>
 </section>
 
-<section class="card"><h2>🗣 Голос близкого</h2><p>Для тех, кто не слышит или не говорит: напишите текст — и ваш близкий услышит его живым голосом, который вы выберете. А его слова появятся у вас крупными буквами. <a href="/loved-ones-voice/" style="color:var(--gold);font-weight:800">Открыть →</a></p></section>
+<section class="card"><h2>🗣 Голос близкого</h2><p>Для тех, кто не слышит или не говорит: напишите текст — и ваш близкий услышит его живым голосом, который вы выберете. А его слова появятся у вас крупными буквами. <a href="/nbn-zerkalo/golos-blizkogo/" style="color:var(--gold);font-weight:800">Открыть →</a></p></section>
 <section class="card" id="napisat">
 <h2>✉️ Хотите стать частью Вселенной?</h2>
 <p>Если вы человек с ограниченными возможностями и хотите рассказать свою историю, если вам нужны друзья или помощь — или вы хотите стать волонтёром, напишите нам: <a href="mailto:partners@studiofactura.com" style="color:var(--gold)">partners@studiofactura.com</a>.</p>
@@ -194,7 +194,7 @@ empty=0;if(toSend(t)){await message();return}
 if(wantMusic(t)){await music(t);return}
 if(bye(t)){await say("Спасибо за разговор! Берегите себя. До встречи!");return}
 hist.push({role:"user",content:t});
-const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({who:"viktor",voice:true,page:"/living-mentors/",messages:hist})}).then(r=>r.json()).catch(()=>({}));
+const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({who:"viktor",voice:true,page:"/nbn-zerkalo/zhivye-nastavniki/",messages:hist})}).then(r=>r.json()).catch(()=>({}));
 if(!r.text||r.error){await say("Сегодня мы уже много поговорили, мне нужно немного отдохнуть. Но вы всегда можете передать нам ваши слова — скажите «передать».");beep();const t2=await listen(8000);if(toSend(t2)||yes(t2))await message();return}
 hist.push({role:"assistant",content:r.text});await say(r.text)}}
 finally{busy=false;B.removeAttribute("aria-pressed");setTimeout(()=>show(""),4000)}}

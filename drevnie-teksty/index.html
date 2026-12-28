@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -86,7 +86,7 @@ a{color:var(--gold)}
 <p>Библия (Синодальный перевод и другие, можно сравнивать): <a href="https://bible.by/" target="_blank" rel="noopener">bible.by</a> · <a href="https://azbyka.ru/biblia/" target="_blank" rel="noopener">azbyka.ru/biblia</a> (с толкованиями).<br>
 Тора с комментариями: <a href="https://toldot.com/" target="_blank" rel="noopener">toldot.com</a> · <a href="https://www.sefaria.org/" target="_blank" rel="noopener">sefaria.org</a> (оригинал + переводы).<br>
 Коран с разными переводами смыслов: <a href="https://quran.com/ru" target="_blank" rel="noopener">quran.com/ru</a>.<br>
-Дао Дэ Цзин, Гита, Дхаммапада — в нашей <a href="/self-knowledge/">Вселенной самопознания</a> и <a href="/aphorisms/">афоризмов</a>.</p>
+Дао Дэ Цзин, Гита, Дхаммапада — в нашей <a href="/nbn-zerkalo/samopoznanie/">Вселенной самопознания</a> и <a href="/nbn-zerkalo/aforizmy/">афоризмов</a>.</p>
 </section>
 </main>
 <script>
@@ -169,7 +169,7 @@ $("ex").innerHTML=EX.map(e=>`<button type="button">${e}</button>`).join("");
 document.querySelectorAll("#ex button").forEach(b=>b.onclick=()=>{$("qx").value=b.textContent;$("go").click()});
 $("clr").onclick=()=>{$("qx").value="";$("out").textContent=""};
 $("go").onclick=async()=>{const q=$("qx").value.trim();if(!q)return;$("go").disabled=true;$("out").textContent="Шурик читает и думает…";
- try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:q}],page:"/ancient-texts/",task:"explain"})});const d=await r.json().catch(()=>({}));$("out").textContent=d.text||"Не получилось, попробуйте ещё раз."}
+ try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:q}],page:"/nbn-zerkalo/drevnie-teksty/",task:"explain"})});const d=await r.json().catch(()=>({}));$("out").textContent=d.text||"Не получилось, попробуйте ещё раз."}
  catch{$("out").textContent="Нет связи. Проверьте интернет."}$("go").disabled=false};
 })();
 </script>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=b4a186"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
 <script src="/nbn-zerkalo/sf-ownkey.js?v=2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -78,7 +78,7 @@ function say(t){$("bn").textContent=P[who].n+":";$("bt").textContent=t}
 function setWho(w){who=w;hist=[];syn&&syn.cancel();st.classList.remove("talking");document.querySelectorAll("#pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.who===w));av.src=P[w].img;av.alt=P[w].n;$("you").textContent="";say(P[w].hi);speak(P[w].hi)}
 document.querySelectorAll("#pick button").forEach(b=>b.onclick=()=>setWho(b.dataset.who));
 async function ask(q){q=q.trim();if(!q||busy)return;busy=true;$("you").textContent="Вы: «"+q+"»";say("Думаю…");hist.push({role:"user",content:q});
- let t="";try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:hist.slice(-10),page:"/talk/",who,voice:true})});const d=await r.json().catch(()=>({}));t=d.text||"Не получилось ответить, попробуйте ещё раз."}catch{t="Нет связи. Проверьте интернет и попробуйте ещё раз."}
+ let t="";try{const r=await fetch("/api/shurik",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:hist.slice(-10),page:"/nbn-zerkalo/razgovor/",who,voice:true})});const d=await r.json().catch(()=>({}));t=d.text||"Не получилось ответить, попробуйте ещё раз."}catch{t="Нет связи. Проверьте интернет и попробуйте ещё раз."}
  hist.push({role:"assistant",content:t});say(t);speak(t);busy=false}
 $("send").onclick=()=>{ask($("txt").value);$("txt").value=""};$("txt").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("send").click()}};
 $("stop").onclick=()=>{syn&&syn.cancel();st.classList.remove("talking")};
