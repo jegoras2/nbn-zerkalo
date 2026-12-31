@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/nbn-zerkalo/zerkalo.js?v=82b1b4"></script>
+<head><script src="/nbn-zerkalo/zerkalo.js?v=0c6785"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Команда мечты: волонтёры со всего мира — Studio Factura</title>
 <meta name="description" content="Приглашаем волонтёров из всех стран во Вселенную Note by Note: переводчики, голоса, художники, монтажёры, музыканты, программисты, учителя. Главное — заболеть идеей и разделять нашу философию.">
 <meta property="og:title" content="Команда мечты: волонтёры со всего мира — Note by Note">
-<meta property="og:description" content="Заболей идеей вместе с нами. Выбери, чем можешь помочь, — Те, кто старается, и лучшие гарантированно получат постоянную работу.">
+<meta property="og:description" content="Заболей идеей вместе с нами. Выбери, чем можешь помочь, — Когда начнём набирать людей, первыми позовём тех, кто строил с нами.">
 <meta property="og:image" content="https://studiofactura.com/img/ir/gruppa-20.webp">
 <link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@ textarea{min-height:140px;resize:vertical}
 <header>
 <p class="kick">Волонтёры со всего мира</p>
 <h1>Заболей идеей — <em>и строй Вселенную с нами</em></h1>
-<p>Мы ищем людей из всех стран, которым близка наша мечта. Не нужно бросать работу: помогай тем, что умеешь, столько, сколько можешь. А не умеешь — не беда: <b>всему научим сами</b>. <b>Те, кто старается, и лучшие гарантированно получат постоянную работу в Studio Factura</b> — как только компания начнёт набирать штат.</p>
+<p>Мы ищем людей из всех стран, которым близка наша мечта. Не нужно бросать работу: помогай тем, что умеешь, столько, сколько можешь. А не умеешь — не беда: <b>всему научим сами</b>. <b>Когда начнём набирать людей, первыми позовём тех, кто строил с нами</b>.</p>
 </header>
 <img class="hero" src="/nbn-zerkalo/img/ir/gruppa-20.webp" alt="Команда друзей Вселенной Note by Note">
 <div class="acts"><a class="btn" href="#anketa">Хочу в команду</a></div>
@@ -81,7 +81,7 @@ textarea{min-height:140px;resize:vertical}
 <div class="box"><b>2 · Первая задача</b>Мы напишем лично и предложим небольшую задачу по твоему направлению.</div>
 <div class="box"><b>3 · Команда</b>Твоё имя — в разделе команды и в титрах работ. Когда появятся средства, лучшим предложим работу в проекте.</div>
 </div>
-<p class="small" style="margin-top:12px">Волонтёрство добровольное и бесплатное. Пока идёт волонтёрство, зарплаты нет. Но тем, кто старается, и лучшим мы гарантируем постоянную работу, как только компания начнёт набирать штат. Все договоры и оплаты — через Studio Factura.</p></section>
+<p class="small" style="margin-top:12px">Волонтёрство добровольное и бесплатное. Пока идёт волонтёрство, зарплаты нет. Когда начнём набирать людей, первыми позовём тех, кто строил с нами. Обещать место заранее не можем: штата пока нет. Все договоры и оплаты — через Studio Factura.</p></section>
 
 <section class="card" id="anketa"><h2>Анкета волонтёра</h2>
 <form id="f" autocomplete="on">
@@ -92,7 +92,7 @@ textarea{min-height:140px;resize:vertical}
 <div><label for="tx">Почему тебе близка наша идея?</label><textarea id="tx" name="msg" required maxlength="4000"></textarea></div>
 <div class="hp" aria-hidden="true"><label>Сайт<input name="site" tabindex="-1" autocomplete="off"></label></div>
 <div class="acts" style="justify-content:flex-start"><button class="btn" type="submit">Отправить анкету</button><span id="msg" role="status"></span></div>
-<p class="small">Анкету видят только Жора и Шурик. Мы не передаём контакты третьим лицам. Можно написать и напрямую: <b>partners@studiofactura.com</b></p>
+<p class="small">Анкету видят только Жора и Шурик. Мы не передаём контакты третьим лицам. Связь с нами только через наши каналы: людям — <a href="/nbn-zerkalo/porta/#b2c">Porta Amici (B2C)</a>, компаниям — <a href="/nbn-zerkalo/porta/#b2b">Porta Negotii (B2B)</a>. Писать можно на своём языке и голосом.</p>
 </form></section>
 
 <section class="card"><h2>Посмотреть Вселенную</h2>
@@ -103,7 +103,7 @@ textarea{min-height:140px;resize:vertical}
 f.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(f);const d=Object.fromEntries(fd);d.roles=fd.getAll('roles');
 if(!d.roles.length){m.textContent='Отметь, чем хочешь помочь.';return}m.textContent='Отправляю…';
 try{const r=await fetch('/api/volonter',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));
-if(r.ok&&j.ok){m.textContent='Спасибо! Анкета получена, мы напишем тебе лично.';f.reset()}else m.textContent=j.error==='rate'?'Слишком много отправок, попробуй через час.':'Не получилось отправить. Напиши на partners@studiofactura.com'}catch{m.textContent='Нет связи. Напиши на partners@studiofactura.com'}})})();
+if(r.ok&&j.ok){m.textContent='Спасибо! Анкета получена, мы напишем тебе лично.';f.reset()}else m.textContent=j.error==='rate'?'Слишком много отправок, попробуй через час.':'Не получилось отправить. Напиши нам через Porta Amici: notebynote.world/porta/#b2c'}catch{m.textContent='Нет связи. Напиши нам через Porta Amici: notebynote.world/porta/#b2c'}})})();
 </script>
 <script src="/nbn-zerkalo/sf-lang.js"></script>
 <script src="/nbn-zerkalo/sf-share.js"></script>

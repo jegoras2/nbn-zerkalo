@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=0c6785"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Граммофон и коллекция пластинок · Gramophonum — Studio Factura</title>
+<meta name="description" content="Граммофон Studio Factura: поставь пластинку из коллекции — музыка студии и пластинки эпохи, от советских записей аутотренинга до наших песен.">
+<meta property="og:title" content="Граммофон и коллекция пластинок · Gramophonum — Note by Note">
+<meta property="og:description" content="Поставь пластинку: музыка студии и пластинки эпохи.">
+<link rel="canonical" href="https://notebynote.world/gramofon/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#120e0a;--panel:#1c1611;--panel2:#261d16;--ink:#f3ece2;--muted:#bfae98;--line:#3a2d22;--gold:#e9b44c;--red:#c4553f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#3a2716,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:24px}
+.w>*{min-width:0}
+a{color:var(--gold)}
+header{padding-top:8px}
+.kick{margin:0;letter-spacing:3px;font-weight:800;font-size:13px;color:var(--gold);text-transform:uppercase}
+h1{margin:.2em 0 .3em;font:800 clamp(2rem,6.5vw,3.3rem)/1.08 "Rubik",sans-serif;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.lat{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lat b{color:var(--gold)}
+header p{margin:0 0 8px;color:var(--muted)}
+h2{margin:0 0 12px;font:800 1.5rem/1.2 "Rubik",sans-serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card>p{margin:0 0 10px}
+/* граммофон */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:14px;align-items:center}
+.gram{width:100%;max-width:620px;margin:0 auto;display:block}
+#disc{transform-origin:0 0}
+.spin #disc{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#arm{transform-box:view-box;transform-origin:392px 228px;transition:transform 1.2s ease}
+.spin #arm{transform:rotate(9deg)}
+#horn{transform-box:fill-box;transform-origin:20% 90%}
+.spin #horn{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.015)}}
+.now{text-align:center;margin:8px 0 0;min-height:2.4em}
+.now b{color:var(--gold)}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:800 15px "Nunito",sans-serif;background:var(--gold);color:#241808;cursor:pointer;box-shadow:0 5px 0 #8a6420,0 8px 16px #0006;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8a6420,0 3px 8px #0006}
+.btn.o{background:var(--panel2);color:var(--ink);box-shadow:0 5px 0 #0b0806,0 8px 16px #0006}
+/* громкость треугольником */
+.vol{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.tri{position:relative;width:56px;height:180px;cursor:pointer;touch-action:none}
+.tri .bg,.tri .fg{position:absolute;inset:0;clip-path:polygon(50% 100%,0 0,100% 0)}
+.tri .bg{background:#3a2d22}
+.tri .fg{background:linear-gradient(to top,#8a6420,var(--gold));clip-path:polygon(50% 100%,0 0,100% 0);-webkit-mask:linear-gradient(to top,#000 var(--v,70%),transparent var(--v,70%));mask:linear-gradient(to top,#000 var(--v,70%),transparent var(--v,70%))}
+/* полка */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.rec{background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.sleeve{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;box-shadow:0 8px 18px #0008;transition:transform .2s}
+.rec:hover .sleeve,.rec:focus-visible .sleeve{transform:translateY(-4px) rotate(-1deg)}
+.sleeve .v{position:absolute;inset:8%;border-radius:50%;background:repeating-radial-gradient(#111 0 2px,#1d1d1d 2px 4px);transform:translateX(18%);box-shadow:-4px 0 10px #0009}
+.sleeve .v::after{content:'';position:absolute;inset:36%;border-radius:50%;background:var(--lab,#c4553f)}
+.sleeve .c{position:absolute;inset:0;width:62%;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cov,#7a2e22);box-shadow:4px 0 10px #0007}
+.sleeve .c small{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}
+.sleeve .c b{font:800 13px/1.15 "Rubik",sans-serif}
+.rec .t{margin-top:8px;font-weight:800;font-size:14px;line-height:1.25}
+.rec .s{font-size:12.5px;color:var(--muted)}
+.rec.on .sleeve{outline:3px solid var(--gold);outline-offset:3px}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-top:4px;background:#2c3a26;color:#bfe3a8}
+.tag.no{background:#3a2622;color:#e3b0a8}
+@media (max-width:560px){.stage{grid-template-columns:minmax(0,1fr) 40px;gap:6px}.tri{width:36px;height:120px}.vol{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<p class="kick">Вселенная музыки</p>
+<h1>Граммофон и <em>коллекция пластинок</em></h1>
+<p class="lat"><b>GRAMOPHONUM</b> (лат.) — «граммофон», от греческого «запись звука» · Gramophone · Gramofonas · Грамофон</p>
+<p>Выбери пластинку на полке — она ляжет на диск, игла опустится, и зазвучит музыка. На полке две части: музыка нашей студии, которую можно слушать прямо сейчас, и пластинки эпохи — те, что стояли когда-то в каждом доме.</p>
+</header>
+
+<section class="card" aria-label="Граммофон">
+<div class="stage">
+<svg class="gram" viewBox="0 0 560 420" role="img" aria-label="Граммофон с латунной трубой">
+<defs>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".45" stop-color="#f0c766"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+<radialGradient id="hornIn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a1a08"/><stop offset=".7" stop-color="#a7782c"/><stop offset="1" stop-color="#f3d27a"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4424"/><stop offset="1" stop-color="#3e1f0e"/></linearGradient>
+<radialGradient id="vin" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient>
+</defs>
+<!-- ящик -->
+<rect x="70" y="300" width="380" height="96" rx="10" fill="url(#wood)" stroke="#2a150a" stroke-width="3"/>
+<rect x="88" y="318" width="344" height="60" rx="6" fill="none" stroke="#c99a52" stroke-opacity=".5" stroke-width="2"/>
+<rect x="60" y="290" width="400" height="16" rx="5" fill="#5a2f17"/>
+<circle cx="440" cy="348" r="9" fill="url(#brass)"/><rect x="448" y="344" width="34" height="8" rx="3" fill="url(#brass)"/>
+<!-- диск -->
+<ellipse cx="250" cy="288" rx="150" ry="26" fill="#2a2a2a"/>
+<g transform="translate(250 282) scale(1 .16)"><g id="disc">
+<circle r="138" fill="url(#vin)"/>
+<circle r="112" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+<circle r="88" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+<circle r="64" fill="none" stroke="#333" stroke-width="2"/>
+<path d="M-20 -130 A130 130 0 0 1 90 -94" stroke="#fff" stroke-opacity=".22" stroke-width="10" fill="none"/>
+<circle id="label" r="40" fill="#c4553f"/>
+<circle cx="22" cy="-10" r="7" fill="#f3ece2" fill-opacity=".8"/>
+<circle r="4" fill="#111"/>
+</g></g>
+<!-- труба -->
+<g id="horn">
+<path d="M330 250 C 340 190, 360 150, 395 120" stroke="url(#brass)" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M390 126 C 410 80, 440 40, 470 18 L 548 96 C 520 112, 470 130, 410 140 Z" fill="url(#brass)" stroke="#6a4612" stroke-width="2"/>
+<ellipse cx="509" cy="57" rx="22" ry="56" transform="rotate(45 509 57)" fill="url(#hornIn)" stroke="#6a4612" stroke-width="3"/>
+</g>
+<!-- тонарм -->
+<g id="arm">
+<circle cx="392" cy="228" r="12" fill="url(#brass)" stroke="#6a4612" stroke-width="2"/>
+<path d="M392 228 L 330 262" stroke="url(#brass)" stroke-width="8" stroke-linecap="round"/>
+<rect x="318" y="258" width="18" height="12" rx="3" fill="#c9c2b6" transform="rotate(-28 327 264)"/>
+</g>
+</svg>
+<div class="vol"><div class="tri" id="tri" role="slider" aria-label="Громкость" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" tabindex="0"><div class="bg"></div><div class="fg"></div></div>громкость</div>
+</div>
+<p class="now" id="now">Выбери пластинку на полке ниже.</p>
+<div class="ctl"><button class="btn" id="play" type="button">▶ Играть</button><button class="btn o" id="stop" type="button">■ Снять пластинку</button></div>
+<audio id="au" preload="none"></audio>
+</section>
+
+<section class="card" aria-label="Музыка студии">
+<h2>Музыка студии Studio Factura</h2>
+<p>Эти пластинки играют: нажми на конверт.</p>
+<div class="shelf" id="studio"></div>
+</section>
+
+<section class="card" aria-label="Пластинки эпохи">
+<h2>Пластинки эпохи</h2>
+<p>В 70–80-е на фирме «Мелодия» выходили не только песни, но и пластинки с аутотренингом: спокойный голос диктора, тихая музыка и слова о том, что руки тяжелеют и становится спокойно. Одну такую, «Аутогенная тренировка для лиц, злоупотребляющих алкоголем», Yehor Bolotin увидел по телевизору 30 декабря 2026 года — с неё и началась эта полка. Звука у этих пластинок здесь пока нет: это память о вещах, которые стояли в каждом доме. Свои записи аутотренинга мы озвучим сами.</p>
+<div class="shelf" id="epoha"></div>
+<p style="margin-top:14px">А какая пластинка стояла у вас дома? Напишите нам — лучший рассказ, который нам понравится, опубликуем главным на нашем ресурсе.</p>
+</section>
+</div>
+<script>
+(function(){
+var STUDIO=[
+ ["elegant-ticking","Elegant Ticking","Изящное тиканье","Вселенная часов","#2c3e50","#e9b44c"],
+ ["parisian-luxury","Parisian Luxury","Парижская роскошь","Вселенная часов","#5b2a3c","#f0c766"],
+ ["evening-light","Evening Light","Вечерний свет","Вселенная часов","#3b4a2a","#f3d27a"],
+ ["racing-adrenaline","Racing Adrenaline","Адреналин гонки","Вселенная машин","#7a2e22","#f2f2f2"],
+ ["night-flight-swing","Night Flight Swing","Свинг ночного полёта","Вселенная машин","#1d2f4a","#e9b44c"],
+ ["octagonal-groove","Octagonal Groove","Восьмигранный ритм","Вселенная часов","#3a2d50","#c4553f"],
+ ["passionate-russian-gypsy","Passionate Russian Gypsy","Страстный цыганский романс","Цыганская душа","#6a1f1f","#e9b44c"]
+];
+var EPOHA=[
+ ["Аутогенная тренировка для лиц, злоупотребляющих алкоголем","Мелодия · аутотренинг","#2f4a5a","#d9d2c0"],
+ ["Аутотренинг: снятие нервного напряжения","Мелодия · аутотренинг","#3d5a3a","#d9d2c0"],
+ ["Аутотренинг при бессоннице","Мелодия · аутотренинг","#25304a","#d9d2c0"],
+ ["Аутотренинг для тех, кто бросает курить","Мелодия · аутотренинг","#5a4630","#d9d2c0"]
+];
+var au=document.getElementById('au'),root=document.querySelector('.stage'),now=document.getElementById('now'),lab=document.getElementById('label'),cur=null;
+function sleeve(t,sub,cov,labc){return '<div class="sleeve" style="--cov:'+cov+';--lab:'+labc+'"><div class="v"></div><div class="c"><small>Studio Factura</small><b>'+t+'</b><small>'+sub+'</small></div></div>';}
+var st=document.getElementById('studio');
+STUDIO.forEach(function(r){var b=document.createElement('button');b.className='rec';b.type='button';
+ b.innerHTML=sleeve(r[1],r[3],r[4],r[5])+'<div class="t">'+r[2]+'</div><div class="s">'+r[1]+'</div><span class="tag">▶ играет</span>';
+ b.onclick=function(){put(b,r[2],r[5],'/nbn-zerkalo/muzyka-studii/mp3/'+r[0]+'.mp3');};st.appendChild(b);});
+var ep=document.getElementById('epoha');
+EPOHA.forEach(function(r){var b=document.createElement('button');b.className='rec';b.type='button';
+ b.innerHTML=sleeve(r[0].split(':')[0].replace(' для лиц, злоупотребляющих алкоголем',''),r[1],r[2],r[3])+'<div class="t">'+r[0]+'</div><div class="s">'+r[1]+'</div><span class="tag no">звука пока нет</span>';
+ b.onclick=function(){put(b,r[0],r[3],null);};ep.appendChild(b);});
+function put(b,title,labc,src){
+ document.querySelectorAll('.rec.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ lab.setAttribute('fill',labc);au.pause();root.classList.remove('spin');cur=src;
+ if(src){au.src=src;now.innerHTML='На диске: <b>'+title+'</b>';play();}
+ else{now.innerHTML='На диске: <b>'+title+'</b><br><span style="color:var(--muted);font-size:14px">У этой пластинки звука здесь пока нет — только память.</span>';root.classList.add('spin');setTimeout(function(){if(!cur)root.classList.remove('spin')},2400);}
+ document.querySelector('.gram').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function play(){if(!cur)return;au.play().then(function(){root.classList.add('spin')}).catch(function(){});}
+document.getElementById('play').onclick=function(){if(cur)play();else now.textContent='Сначала выбери пластинку на полке.';};
+document.getElementById('stop').onclick=function(){au.pause();au.currentTime=0;root.classList.remove('spin');cur=null;document.querySelectorAll('.rec.on').forEach(function(x){x.classList.remove('on')});now.textContent='Пластинка снята. Выбери другую.';};
+au.addEventListener('ended',function(){root.classList.remove('spin')});
+var tri=document.getElementById('tri');function setV(v){v=Math.max(0,Math.min(1,v));au.volume=v;tri.style.setProperty('--v',(v*100)+'%');tri.setAttribute('aria-valuenow',Math.round(v*100));}
+setV(.7);
+function fromEv(e){var r=tri.getBoundingClientRect();setV((r.bottom-e.clientY)/r.height);}
+tri.addEventListener('pointerdown',function(e){tri.setPointerCapture(e.pointerId);fromEv(e);tri.onpointermove=fromEv;});
+tri.addEventListener('pointerup',function(){tri.onpointermove=null;});
+tri.addEventListener('keydown',function(e){if(e.key=='ArrowUp')setV(au.volume+.1);if(e.key=='ArrowDown')setV(au.volume-.1);});
+})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

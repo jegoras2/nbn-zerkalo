@@ -2,7 +2,7 @@
 (() => {
   if (window.__sfShare || window.top !== window || document.documentElement.classList.contains("in-win")) return; window.__sfShare = 1;
   // Делиться можно с любой страницы (кроме служебных).
-  if (/^\/(kabinet|admin|login|parol|password)(\/|$)/.test(location.pathname)) return;
+  if (/^\/(kabinet|admin|login|parol|password|video-perevod)(\/|$)/.test(location.pathname)) return;
   const css = document.createElement("style");
   css.textContent = `.sfsh{max-width:900px;margin:28px auto 90px;padding:18px max(16px,env(safe-area-inset-left,0px)) 18px max(16px,env(safe-area-inset-right,0px));display:grid;gap:12px;text-align:center;font:15px/1.4 system-ui,sans-serif}
 .sfsh h2{margin:0;font-size:1.3rem;color:#f6cb5c}.sfsh p{margin:0;opacity:.8}

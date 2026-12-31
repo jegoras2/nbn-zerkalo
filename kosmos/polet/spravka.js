@@ -42,6 +42,7 @@ export function spravka(NB,B,AU,tr){
  const soz=v=>NB.soz.reduce((a,s)=>{const d=Math.min(...s.p.map(q=>q.angleTo(v)),s.v.angleTo(v));return d<a[0]?[d,s]:a},[9,null])[1],in_=s=>L?s.la:s.ru,zn=s=>L?tr(s,L-1):s;
  const vil=v=>{const de=Math.asin(v.y0)*180/Math.PI;return de>35.3?t("видно круглый год, не заходит","visible all year, never sets","matoma ištisus metus, nenusileidžia"):de>-33?t("видно, поднимается до ","visible, climbs to ","matoma, pakyla iki ")+Math.round(90-54.7+Math.min(de,54.7))+"°":t("не поднимается над горизонтом","never rises above the horizon","nepakyla virš horizonto")};
  function data(o){const r={id:o.t+":"+(o.k||o.m&&o.m.id||o.n),f:[]};
+  if(o.t==="zver")return {...o,id:"zver:"+o.id};
   if(o.t==="telo"){const q=TELO[o.k];if(!q)return null;Object.assign(r,{n:zn(B[o.k].n),k:q.k,x:q.x,w:q.w,fly:o.k,im:{vesta:"poyas-asteroidov",zemlya:"zemlya-2"}[o.k]||o.k});r.f=q.f.map(([a,b])=>[a==="d"&&o.k==="tumannost"?F.z.replace(t(" на небе"," in the sky"," danguje"),""):F[a],b]);
    if(o.k!=="zemlya"&&o.k!=="luna"&&B[o.k].au&&!["chernaya-dyra","tumannost"].includes(o.k)){const d=B[o.k].au.distanceTo(B.zemlya.au)*AU,m=d/299792.458/60;r.f.push([F.n,Math.round(d/1e6).toLocaleString(LOC)+t(" млн км"," million km"," mln. km")],[F.l,m<60?m.toLocaleString(LOC,{maximumFractionDigits:1})+t(" мин"," min"," min."):Math.floor(m/60)+t(" ч "," h "," val. ")+Math.round(m%60)+t(" мин"," min"," min.")])}
    return r}
@@ -51,7 +52,7 @@ export function spravka(NB,B,AU,tr){
   return null}
  const api={get cur(){return cur},
   show(o,h={}){const r=data(o);if(!r)return;if(h.auto&&r.id===no)return;if(r.id===cur&&!box.hidden)return;cur=r.id;if(!h.auto)no="";api.auto=!!h.auto;box.replaceChildren();
-   const x=el("button","×","x");x.type="button";x.setAttribute("aria-label",t("Закрыть","Close","Uždaryti"));x.onclick=()=>{no=cur;api.hide()};const H=el("div","","h");if(r.im){const i=el("img");i.src="/nbn-zerkalo/img/kosmos/vr/"+r.im+".webp";i.alt="";H.append(i)}const q=el("div");q.append(el("b",r.n),el("i",r.k));H.append(q);box.append(x,H);
+   const x=el("button","×","x");x.type="button";x.setAttribute("aria-label",t("Закрыть","Close","Uždaryti"));x.onclick=()=>{no=cur;api.hide()};const H=el("div","","h");if(r.im||r.img){const i=el("img");i.src=r.img||"/nbn-zerkalo/img/kosmos/vr/"+r.im+".webp";if(r.img)i.className="zv";i.alt="";H.append(i)}const q=el("div");q.append(el("b",r.n),el("i",r.k));H.append(q);box.append(x,H);
    if(r.x)box.append(el("p",r.x));const D=el("dl");for(const [a,b] of r.f){D.append(el("dt",a),el("dd",b))}box.append(D);if(r.w)box.append(el("p",r.w,"w"));
    if(h.fly&&r.fly){const b=el("button",t("Лететь сюда","Fly here","Skristi čia"),"f");b.type="button";b.onclick=()=>{api.hide();h.fly(r.fly)};box.append(b)}
    box.hidden=false;box.scrollTop=0},

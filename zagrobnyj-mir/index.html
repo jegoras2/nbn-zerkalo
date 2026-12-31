@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=0c6785"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Загробный мир · Note by Note</title>
+<meta name="description" content="Куда уходит душа? Загробный мир глазами шестнадцати традиций: дорога души верующего и неверующего, рядом духовные наставники.">
+<meta property="og:title" content="Загробный мир: куда уходит душа">
+<meta property="og:description" content="Православие, католичество, иудаизм, ислам, буддизм, индуизм и другие. Что ждёт верующего и неверующего и что могут сделать живые.">
+<meta property="og:image" content="https://notebynote.world/img/zagrobnyj-mir/og.jpg">
+<link rel="canonical" href="https://notebynote.world/zagrobnyj-mir/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#090c18;--p:#121830;--p2:#192142;--ink:#e9edf8;--m:#a4aec8;--l:#2a3458;--zar:#ffb978;--noch:#8fb4ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#090c18,#0d1330 45%,#2a1c38 82%,#5b3436) fixed;color:var(--ink);font:18px/1.62 "Nunito",system-ui,sans-serif}
+.w{max-width:1060px;margin:0 auto;padding-block:16px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:30px}
+.w>*{min-width:0}a{color:var(--zar)}p{margin:0 0 10px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.1}
+h2{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.2;margin-bottom:12px}
+h3{font-size:1.18rem;line-height:1.3}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,30px)}.hrow>div{min-width:0}
+.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:26px;object-fit:cover}
+.lat{color:var(--m);font-size:15px;margin:8px 0 12px}.lat b{color:var(--zar);letter-spacing:.06em}
+.hero{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block}
+.vyb{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 10px}
+.vyb button{background:none;border:0;padding:0;color:var(--ink);font:700 14px/1.25 "Nunito",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px}
+.vyb img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--l);transition:border-color .2s,transform .2s;background:var(--p2)}
+.vyb button:hover img{transform:translateY(-3px)}.vyb button[aria-pressed=true] img{border-color:var(--zar)}.vyb button[aria-pressed=true]{color:var(--zar)}
+.vyb button:focus-visible,.btn:focus-visible{outline:3px solid var(--noch);outline-offset:3px;border-radius:12px}
+#tr{scroll-margin-top:12px;display:grid;gap:20px}
+.shap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center}
+.shap img{width:100%;max-height:420px;object-fit:cover;border-radius:18px;display:block}
+.cit{font:italic 500 1.16rem/1.5 "Lora",serif;margin:12px 0 0;color:#ffe3c6}.cit cite{display:block;font:500 14px/1.4 "Nunito",sans-serif;color:var(--m);margin-top:4px}
+.put{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.put:before{content:"";position:absolute;left:11px;top:10px;bottom:14px;width:2px;background:linear-gradient(var(--noch),var(--zar))}
+.put li{position:relative;padding-bottom:18px}.put li:last-child{padding-bottom:0}
+.put li:before{content:"";position:absolute;left:-30px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--noch)}
+.put li:last-child:before{border-color:var(--zar);background:var(--zar);box-shadow:0 0 18px var(--zar)}
+.put p{margin:3px 0 0;color:#d3daec}
+.kar{margin:0}.kar img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block}.kar figcaption{color:var(--m);font-size:15px;margin-top:8px}
+.karr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kr{border-radius:18px;padding:20px;border:1px solid var(--l);background:var(--p)}.kr p{margin:8px 0 0}
+.kr.v{background:linear-gradient(160deg,#3b2a35,#1b2040);border-color:#7b5747}.kr.v h3{color:var(--zar)}.kr.n h3{color:var(--noch)}
+.nizh{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}.nizh h3{color:var(--ink);font-size:1.05rem}.nizh p{margin:4px 0 0;color:var(--m)}
+.kn{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px;border-radius:999px;border:1px solid var(--zar);background:#ffb97818;color:#ffe3c6;font:700 16px/1.2 "Nunito",sans-serif;text-decoration:none;cursor:pointer}
+.btn img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%;margin-left:-8px}
+.btn.g{background:var(--zar);color:#2a1609}
+.tw{overflow-x:auto;border:1px solid var(--l);border-radius:16px;background:var(--p)}
+table{border-collapse:collapse;min-width:820px;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--l)}tr:last-child td{border-bottom:0}th{color:var(--m);font-size:14px}td:first-child{font-weight:800;color:var(--zar);white-space:nowrap}
+.ob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 26px}.ob p{color:#d3daec;margin-top:4px}
+.tepl{border-radius:20px;padding:24px;background:linear-gradient(140deg,#4a2f33,#241c3b);border:1px solid #7b5747}
+.src{font-size:15px;color:var(--m)}.src li{margin:3px 0}
+@media(max-width:700px){.shap,.dva,.nizh,.karr{grid-template-columns:1fr}.hrow{align-items:flex-start}.vyb{grid-template-columns:repeat(3,minmax(0,1fr))}.vyb button{font-size:13px}.vyb img{width:76px;height:76px}}
+@media(max-width:480px){.hrow{flex-direction:column;align-items:center;text-align:center}.hava{width:220px}}
+@media(prefers-reduced-motion:reduce){.vyb img{transition:none}}
+</style>
+</head>
+<body>
+<main class="w">
+<header class="hrow"><img class="hava" src="/nbn-zerkalo/img/zagrobnyj-mir/dver.webp" alt="Огонёк души летит к открытой золотой двери среди звёзд" width="320" height="320"><div>
+<h1>Загробный мир</h1>
+<p class="lat"><b>TRANSITUS</b> (лат.) переход · passage · perėjimas · перехід</p>
+<p>Куда уходит душа, кто её встречает и что будет с тем, кто ни во что не верил? Люди отвечают на это тысячи лет, и по-разному. Здесь шестнадцать ответов рядом, без спора, чей правильный. Выбери традицию, пройди дорогу души и спроси наставника о том, что болит.</p>
+</div></header>
+<img class="hero" src="/nbn-zerkalo/stena/tot-mir/img/dva-mira.webp" alt="Два мира: день живых и ночь со свечами памяти" width="1376" height="768">
+<section><h2>Чьими глазами посмотрим</h2><div class="vyb" id="vyb"></div></section>
+<section id="tr" aria-live="polite"></section>
+<section><h2>Всё рядом</h2><div class="tw"><table><thead><tr><th></th><th>Сразу после смерти</th><th>Кто судит</th><th>Ад навсегда?</th><th>Что с неверующим</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section><h2>В чём они сходятся</h2><div class="ob">
+<div><h3>Дела не пропадают</h3><p>Весы, книга, зеркало, карма: почти везде прожитое добро остаётся с человеком.</p></div>
+<div><h3>Живые могут помочь</h3><p>Почти у всех есть своя молитва, свеча, угощение или доброе дело в память. Любовь работает и через границу.</p></div>
+<div><h3>Приговор чужому человеку не выносят</h3><p>Даже строгие учения говорят: судьбу отдельного человека знает только Бог. Поэтому о чужих умерших лучше молчать с уважением.</p></div>
+</div></section>
+<section class="tepl"><h2>Если это про твоего близкого</h2><p>Не обязательно знать, какой ответ верный, чтобы любить и помнить. Зажги свечу в «Том мире»: она горит всегда, для человека или для питомца. А если хочется поговорить, наставники рядом и ночью.</p><p class="kn"><a class="btn g" href="/nbn-zerkalo/stena/tot-mir/">Зажечь свечу в Том мире</a><a class="btn" href="/nbn-zerkalo/nastavnik/">Все наставники</a><a class="btn" href="/nbn-zerkalo/reinkarnaciya/">Дети, которые помнят прошлую жизнь</a></p><p style="margin:0">Совсем тяжело и не хочется жить? <a href="/nbn-zerkalo/ostansya/">Останься, здесь помогут прямо сейчас</a>.</p></section>
+<section><h2>А как думаешь ты?</h2><p>Во что верили у вас в семье? Что тебе рассказывала бабушка? Расскажи <a href="/nbn-zerkalo/nastavnik/">наставнику</a> или <a href="/nbn-zerkalo/kontakty/">напиши нам</a>. Самые тёплые ответы опубликуем здесь, если ты разрешишь.</p></section>
+<section class="src"><h2>Источники</h2><p>Мы пересказываем учения коротко и простыми словами. Внутри каждой веры есть разные школы, поэтому за точным словом иди к своему священнику, раввину, имаму или учителю.</p><ul>
+<li><a href="https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_12/i_the_particular_judgment.html">Катехизис Католической церкви, о частном суде</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Aerial_toll_house">О мытарствах и спорах вокруг них</a></li>
+<li><a href="https://www.lcms.org/about/beliefs/faqs/doctrine">Лютеранская церковь, Синод Миссури: вопросы о вере</a></li>
+<li><a href="https://www.myjewishlearning.com/article/heaven-and-hell-in-jewish-tradition/">My Jewish Learning: рай и ад в иудаизме</a> и <a href="https://jewfaq.org/afterlife">Judaism 101</a></li>
+<li><a href="https://yaqeeninstitute.org/read/blog/the-fate-of-non-muslims-perspectives-on-salvation-outside-of-islam">Yaqeen Institute: судьба немусульман, разные мнения</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bardo_Thodol">Бардо Тхёдол, «Тибетская книга мёртвых»</a></li>
+<li><a href="https://jainpedia.org/themes/principles/jain-beliefs/cycle-of-rebirth">JAINpedia: круг перерождений</a></li>
+<li><a href="https://patheos.com/library/sikhism/beliefs/afterlife-and-salvation">Patheos: сикхизм, жизнь после смерти</a></li>
+<li><a href="https://www.iranicaonline.org/articles/cinwad-puhl-av">Encyclopædia Iranica: мост Чинват</a></li>
+<li><a href="https://afe.easia.columbia.edu/cosmos/prb/journey.htm">Колумбийский университет: путь души в китайской вере</a></li>
+<li><a href="https://d-museum.kokugakuin.ac.jp/eos/detail/?id=8905">Университет Кокугакуин: синтоистские похороны</a></li>
+<li><a href="https://www.worldhistory.org/article/42/the-egyptian-afterlife--the-feather-of-truth/">World History Encyclopedia: перо истины в Египте</a></li>
+<li><a href="https://nyulangone.org/news/patients-recall-death-experiences-after-cardiac-arrest">NYU Langone: что вспоминают после остановки сердца</a></li>
+</ul></section>
+</main>
+<script src="/nbn-zerkalo/zagrobnyj-mir/data.js?v=3"></script>
+<script>
+(()=>{const Z=window.ZM,$=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const T={orthodox:["Прощается с землёй сорок дней","Бог","Да","Судит Бог, по совести"],catholic:["Частный суд","Христос","Да","Может спастись, если искал добро"],lutheran:["Со Христом или без Него","Христос","Да","Без Христа спасения нет; о не слышавших решает Бог"],jewish:["Рядом с домом, потом очищение","Бог","Почти для всех нет, до 12 месяцев","Судят по делам"],muslim:["Вопросы ангелов, ожидание","Бог","Для отвергших веру","Кто не знал ислама, за это не отвечает"],hindu:["Дорога к богу Яме","Яма и книга дел","Нет","Решает карма"],buddhist:["Ясный свет, до 49 дней пути","Собственный ум","Нет","Та же дорога, что у всех"],theravada:["Сразу новое рождение","Никто, закон причин","Нет","Решают дела и намерения"],jain:["Почти мгновенно новое тело","Никто, карма","Нет","Решает ненасилие"],sikh:["Двор Господа","Бог","Нет","Праведному бояться нечего"],zoroastrian:["Три ночи у тела","Михр, Срош и Рашн","Нет, до обновления мира","Решают дела"],taoist:["Десять судов","Десять судей","Нет","Решают дела"],confucian:["Остаётся в памяти рода","Не говорит","Не говорит","Вопроса нет"],shinto:["Дух рядом с домом","Никто","Нет","Становится предком"],drevnie:["Зал суда, река или чертог","Осирис, Аид, Хель","По-разному","Не спрашивали"],nauka:["Сознание гаснет","Никто","Нет","Как у всех"]};
+const im=z=>z.img||"/nbn-zerkalo/img/nastavnik/"+z.id+".webp",duh=z=>z.img||"/nbn-zerkalo/img/nastavnik/duh-"+z.id+(z.id==="shinto"?"-2":"")+".webp";
+Z.forEach(z=>{const b=E("button");b.type="button";b.dataset.id=z.id;const i=E("img");i.src=im(z);i.alt="";i.width=i.height=84;b.append(i,E("span","",z.n));b.onclick=()=>{show(z.id,1)};$("vyb").append(b);
+ const r=E("tr");r.append(E("td","",z.n),...T[z.id].map(x=>E("td","",x)));$("tb").append(r)});
+function show(id,go){const z=Z.find(q=>q.id===id)||Z[0];document.querySelectorAll("#vyb button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===z.id));const o=$("tr");o.textContent="";
+ const s=E("div","shap"),a=E("div"),pic=E("img");pic.src=duh(z);pic.alt="Образ веры: "+z.n;a.append(E("h2","",z.n));if(z.m[0])a.append(E("p","","Рассказывает "+z.m[0][1].replace(/^(Отец|Пастор|Рав|Имам|Лама|Гуру|Учитель|Даоши|Мобед|Муни|Гиани|Бханте|Каннуси)/,x=>x.toLowerCase())+"."));
+ if(z.c){const q=E("p","cit",z.c[0]);q.append(E("cite","",z.c[1]));a.append(q)}s.append(a,pic);
+ const l=E("ol","put");z.put.forEach(p=>{const i=E("li");i.append(E("h3","",p[0]),E("p","",p[1]));l.append(i)});
+ const d=E("div","dva"),v=E("div","kr v"),n=E("div","kr n");v.append(E("h3","","Верующий"),E("p","",z.ver));n.append(E("h3","","Неверующий"),E("p","",z.never));d.append(v,n);
+ const k=E("div","nizh"),k1=E("div"),k2=E("div");k1.append(E("h3","","Что делают живые"),E("p","",z.zhiv));k2.append(E("h3","","Что ещё важно знать"),E("p","",z.spor));k.append(k1,k2);
+ const b=E("div","kn");z.m.forEach(m=>{const x=E("a","btn");x.href="/nbn-zerkalo/nastavnik/?m="+m[0]+"&q="+encodeURIComponent("Что происходит с душой после смерти, у верующего и у неверующего?");const g=E("img");g.src="/nbn-zerkalo/img/nastavnik/"+m[0]+".webp";g.alt="";x.append(g,"Спросить: "+m[1]);b.append(x)});const c=E("a","btn","Зажечь свечу памяти");c.href="/nbn-zerkalo/stena/tot-mir/";b.append(c);
+ const kr=[];(z.kar||[]).forEach(q=>{const f=E("figure","kar"),g=E("img");g.src=q[0];g.alt=q[1];f.append(g,E("figcaption","",q[1]));kr.push(f)});if(kr.length>1){const k=E("div","karr");k.append(...kr);kr.splice(0,9,k)}
+ o.append(s,E("h3","","Дорога души"),...kr,l,d,k,b);
+ if(go){history.replaceState(null,"","#"+z.id);o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}}
+show(location.hash.slice(1),location.hash.length>1);addEventListener("hashchange",()=>show(location.hash.slice(1),1))})();
+</script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

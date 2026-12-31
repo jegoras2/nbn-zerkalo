@@ -1,6 +1,6 @@
 // Люди в море: научные суда, яхты, сейнеры, батискаф, аквалангисты, фридайверы, затонувшие корабли и спасение животных из сетей. Военных кораблей здесь нет.
 import * as T from "three";
-import {G,UT} from "/nbn-zerkalo/kosmos/more/zveri.js?v=2";
+import {G,UT} from "/nbn-zerkalo/kosmos/more/zveri.js?v=8";
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),mix=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,C=h=>{const c=new T.Color(h);return [c.r,c.g,c.b]};
 const M4=(x,y,z,rx=0,ry=0,rz=0,s=[1,1,1])=>new T.Matrix4().compose(V(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),V(...s));
 const box=(g,w,h,d,x,y,z,c,r=0)=>g.add(new T.BoxGeometry(w,h,d),C(c),M4(x,y,z,0,r,0)),cyl=(g,a,b,h,x,y,z,c,rx=0,rz=0,n=12)=>g.add(new T.CylinderGeometry(a,b,h,n),C(c),M4(x,y,z,rx,0,rz)),tru=(g,a,b,r,c)=>g.trub([V(...a),V(...b)],r,r,C(c),6);
@@ -42,7 +42,7 @@ export function oblomki(t,Ob,pes){const M=o=>new T.MeshStandardMaterial({roughne
 export function flot(S,Q,{slow}){const A=[],K={},mt=new T.MeshStandardMaterial({vertexColors:true,roughness:.5,side:T.DoubleSide}),pen=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false});
  const L={nis:64,parus:14,yahta:27,seiner:26,bot:8.5};
  function sozd(id,x,z,h,v,led){const k=id+(led||"");K[k]=K[k]||SUDA[id](led).get(0);const g=new T.Mesh(K[k],mt);g.frustumCulled=false;S.add(g);const w=new T.Mesh(new T.PlaneGeometry(L[id]*.34,L[id]*1.5).rotateX(-Math.PI/2),pen);w.visible=v>0&&!led;w.position.set(0,.06,-L[id]*1.05);g.add(w);const o={id,g,x,z,h,v,L:L[id],p:V(x,0,z)};A.push(o);return o}
- return {A,start(led,gl){for(const o of A)S.remove(o.g);A.length=0;const y=Q.yaw,r=(a,d)=>[Q.x+Math.sin(y+a)*d,Q.z-Math.cos(y+a)*d];const p=(id,a,d,h,v)=>{const q=r(a,d);sozd(id,q[0],q[1],h,v,led)};if(led){p("nis",.42,74,y+1.2,0);return}p("nis",-.5,115,-y+2.2,.0);if(gl<2500||Math.random()<.6)p("parus",.28,46,2.2-y,1.6);p("seiner",.72,72,-1.1-y,1.1);p("yahta",-.2,78,1.4-y,2.3);if(gl<70)p("bot",.05,26,1-y,0)},
+ return {A,start(led,gl){for(const o of A)S.remove(o.g);A.length=0;if(Q.era)return;const y=Q.yaw,r=(a,d)=>[Q.x+Math.sin(y+a)*d,Q.z-Math.cos(y+a)*d];const p=(id,a,d,h,v)=>{const q=r(a,d);sozd(id,q[0],q[1],h,v,led)};if(led){p("nis",.42,74,y+1.2,0);return}p("nis",-.5,115,-y+2.2,.0);if(gl<2500||Math.random()<.6)p("parus",.28,46,2.2-y,1.6);p("seiner",.72,72,-1.1-y,1.1);p("yahta",-.2,78,1.4-y,2.3);if(gl<70)p("bot",.05,26,1-y,0)},
   tick(dt){for(const o of A){o.x+=Math.sin(o.h)*o.v*dt;o.z+=Math.cos(o.h)*o.v*dt;const d=Math.hypot(o.x-Q.x,o.z-Q.z);if(d>210){const a=Q.yaw+(Math.random()-.5)*2.4;o.x=Q.x+Math.sin(a)*150;o.z=Q.z-Math.cos(a)*150;o.h=Math.random()*6.28}else if(d<o.L*.5+6&&o.v)o.h+=dt*.3;const t=Q.t+o.L;o.p.set(o.x,0,o.z);o.g.position.set(o.x,Math.sin(t*.9)*.012*o.L+(o.L<20?.05:0),o.z);o.g.rotation.set(Math.sin(t*.8)*.5/o.L,o.h,Math.sin(t*.7)*.7/o.L+(o.id==="parus"?.13:0),"YXZ");o.g.visible=Q.y>-130}}}}
 const OD={belukha:["Белуха","Beluga","Baltasis banginis"],narval:["Нарвал","Narwhal","Narvalas"],kosatka:["Косатка","Orca","Orka"],delfin:["Дельфин","Dolphin","Delfinas"]};
 export const imya=(ZV,id)=>OD[id]||ZV[id].n;

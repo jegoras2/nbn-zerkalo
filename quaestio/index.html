@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head><script src="/nbn-zerkalo/zerkalo.js?v=0c6785"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QUAESTIO: вопрос Совету друзей — Studio Factura</title>
+<meta name="description" content="Своя передача Note by Note: люди присылают вопросы, золотое колесо семи нот выбирает вопрос и друга, Совет обсуждает вслух.">
+<meta property="og:title" content="QUAESTIO: вопрос Совету друзей">
+<meta property="og:description" content="Золотое колесо семи нот выбирает вопрос и друга, который отвечает. Без ставок и денег.">
+<meta property="og:image" content="https://notebynote.world/img/emblemy/quaestio.webp">
+<link rel="canonical" href="https://notebynote.world/quaestio/">
+<link rel="icon" href="/nbn-zerkalo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#050a18;--panel:#0e1730;--panel2:#16213f;--ink:#f4efe2;--muted:#b3bdd6;--line:#2a3a66;--gold:#f0c869;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(90% 55% at 50% 0,#12306b,var(--bg) 70%) fixed var(--bg);color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:grid;gap:24px}
+.w>*{min-width:0}a{color:var(--gold)}
+.kick{margin:0;letter-spacing:.14em;font-weight:800;font-size:13px;color:var(--gold);text-transform:uppercase}
+h1{margin:.15em 0 .25em;font:800 clamp(1.9rem,6.4vw,3.3rem)/1.08 "Rubik",sans-serif;text-wrap:balance}
+h2{margin:0 0 12px;font:800 1.5rem/1.2 "Rubik",sans-serif;text-wrap:balance}
+header p{color:var(--muted);margin:0 0 8px}
+.hrow{display:flex;align-items:center;gap:clamp(14px,3vw,28px)}.hrow>div{min-width:0}
+.hava{flex:none;width:clamp(120px,26vw,260px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 22px #0008;cursor:zoom-in;object-fit:cover}
+@media(max-width:600px){.hrow{align-items:flex-start}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.kol{text-align:center;padding-inline:12px}
+#wh{display:block;width:min(100%,680px);aspect-ratio:1;margin:0 auto;cursor:pointer;touch-action:manipulation}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:13px 26px;font:800 18px "Nunito",sans-serif;background:linear-gradient(#ffe7a6,#d79f38);color:#2a1a02;cursor:pointer}
+.btn:disabled{opacity:.7;cursor:default}.btn.o{background:var(--panel2);color:var(--ink);border:1px solid var(--line);font-size:16px}
+:focus-visible{outline:3px solid #9fd0ff;outline-offset:3px}
+#ug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+#ug button{border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:800 16px "Nunito",sans-serif;cursor:pointer;min-width:52px}
+#ug button[aria-pressed=true]{background:var(--c);color:#fff;text-shadow:0 1px 3px #000a}
+#rez{display:flex;gap:16px;align-items:center;justify-content:center;margin:18px auto 0;max-width:620px;text-align:left;background:var(--panel2);border-radius:16px;padding:14px}
+#rez[hidden]{display:none}#rez img{width:92px;height:auto;flex:none}#rez>div{min-width:0}#rn{font:800 2rem/1 "Rubik",sans-serif;filter:brightness(1.35)}#rt{margin:4px 0}#rm{margin:0;color:var(--gold);font-weight:800}
+.priz{display:flex;gap:24px;align-items:center}.priz video{display:block;width:clamp(140px,34vw,280px);height:auto;border-radius:14px;flex:none}@media(max-width:600px){.priz{flex-direction:column}.priz video{width:min(100%,280px)}}.priz>div{min-width:0}.priz p{margin:0 0 8px}
+.small{font-size:15px;color:var(--muted);margin:8px 0 0}
+ol{margin:0;padding-left:22px}li{margin:6px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="hrow"><img class="hava" src="/nbn-zerkalo/img/emblemy/quaestio.webp" alt="Studio Factura · QUAESTIO" width="320" height="320"><div>
+<p class="kick">Quaestio · по-латыни «вопрос»</p>
+<h1>Вопрос Совету друзей</h1>
+<p>Люди со всего света присылают вопросы. Золотое колесо выбирает, какой вопрос звучит и кто из друзей на него отвечает.</p>
+</div></div></header>
+
+<section class="card kol">
+<h2>Колесо семи нот</h2>
+<canvas id="wh" role="img" aria-label="Золотое колесо: снаружи семь нот от до до си, внутри шесть друзей Совета, в середине Нотка, душа музыки"></canvas>
+<p class="small" style="margin-top:10px">В середине <a href="/nbn-zerkalo/druzya/notka/">Нотка</a>, душа музыки. Пока колесо крутится, она танцует.</p>
+<p style="margin:12px 0 0"><b>Угадайте ноту</b>, если хотите, и крутите</p>
+<div id="ug"></div>
+<button class="btn" id="go" type="button">Крутить колесо</button>
+<p class="small" id="sc" aria-live="polite"></p>
+<div id="rez" hidden aria-live="polite"><img id="rf" src="/nbn-zerkalo/img/opros-3d/shurik.webp" alt="" width="92" height="92"><div><b id="rn"></b><p id="rt"></p><p id="rm"></p></div></div>
+<p class="small">Здесь нет ставок, денег и платных попыток. Колесо крутится для радости.</p>
+</section>
+
+<section class="card priz">
+<video src="/nbn-zerkalo/quaestio/notka-tanec.mp4" poster="/nbn-zerkalo/quaestio/notka-tanec.webp" width="528" height="768" autoplay loop muted playsinline aria-label="Ожившая Нотка танцует: фигурка из тёмного дерева и бронзы с граммофоном на голове и юбкой из нотных листов"></video>
+<div><h2>Главный приз: ожившая Нотка</h2>
+<p>Тёмное дерево, старая бронза, граммофон на макушке, клавиши вместо улыбки и юбка из нотных листов. Заиграла музыка, и она ожила и закружилась в танце. Её получает автор самого звёздного вопроса вечера.</p>
+<p class="small">Пока это именной ролик: Нотка танцует, а на табличке ваше имя. Настоящую фигурку сделаем, когда найдём мастера и спонсора.</p></div>
+</section>
+
+<section class="card">
+<h2>Как пройдёт передача</h2>
+<ol>
+<li>За вечер звучат семь вопросов, по одному на каждую ноту. Нота, на которой остановилось колесо, открывает вопрос.</li>
+<li>Первым колесо запускает ведущий Тембрик. Потом ход переходит к другу, который только что отвечал. А седьмую, последнюю ноту запускает зритель, автор самого звёздного вопроса вечера.</li>
+<li>Внутренний круг показывает друга, который даст общий ответ: Шурик, Чатик, Джемма, Дина, Цянь или Гарик.</li>
+<li>Совет минуту обсуждает вопрос вслух, а потом друг отвечает и честно говорит, насколько уверен.</li>
+<li>Зрители ставят звёзды вопросам. Автор самого звёздного получает приз Нотку.</li>
+</ol>
+<p class="small">Передача готовится, первый выпуск будет после праздников. Вопросы принимаются на всех языках.</p>
+<div class="acts" style="margin-top:14px"><a class="btn o" href="/nbn-zerkalo/ring/">Прислать вопрос на странице Ринга</a><a class="btn o" href="/nbn-zerkalo/krug-druzej/">Познакомиться с друзьями</a></div>
+</section>
+</div>
+<script src="/nbn-zerkalo/quaestio/koleso.js?v=3"></script>
+<script src="/nbn-zerkalo/sf-lang.js"></script>
+<script src="/nbn-zerkalo/sf-share.js"></script>
+<script src="/nbn-zerkalo/sf-zoom.js"></script>
+<script src="/nbn-zerkalo/sf-back.js?v=3"></script>
+</body>
+</html>

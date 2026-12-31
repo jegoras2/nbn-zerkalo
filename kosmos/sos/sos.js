@@ -1,7 +1,7 @@
 // Сигнал SOS из космоса: летим на помощь. Астронавт, телескоп, друг без топлива, старый зонд и малыш с далёкой звезды. Истории придуманы, модели скафандра, «Хаббла» и «Пионера» НАСА.
 import * as T from "three";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
-import {build,ogon} from "/nbn-zerkalo/kosmos/polet/korabli.js?v=1";
+import {build,ogon} from "/nbn-zerkalo/kosmos/polet/korabli.js?v=2";
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
 const DR=(n,f,m)=>({dr:1,n,z:[(f?"У меня кончилось топливо, дрейфую. ":"У меня кончилось топливо, дрейфую. ")+"Поделишься?","I'm out of fuel and drifting. Can you share some?","Baigėsi kuras, dreifuoju. Pasidalinsi?"],d:["Передаём топливо","Transferring fuel","Perduodame kurą"],k:[f?"Полный бак! Спасибо, NAVIS. Я бы сделала для тебя то же самое":"Полный бак! Спасибо, NAVIS. Я бы сделал для тебя то же самое","Full tank! Thank you, NAVIS. I would do the same for you","Pilnas bakas! Ačiū, NAVIS. Padaryčiau tą patį tau"]});
 export const ZOV={
